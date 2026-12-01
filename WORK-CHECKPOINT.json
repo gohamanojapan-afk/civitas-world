@@ -33,6 +33,7 @@
     "R02F mobile startup and redraw performance"
   ],
   "remaining": [
+    "Precompute and publish fixed Earth dataset; eliminate runtime spherical grid and land classification",
     "original six civilizations",
     "real environmental data",
     "full entity schemas",

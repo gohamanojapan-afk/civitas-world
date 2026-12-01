@@ -27,3 +27,6 @@ Procedural canvas board-game terrain miniatures (plain, hill, mountain, wetland)
 
 ## R02F user-approved simplification
 Terrain is color only; remove terrain miniature toggle and drawing. Cities use cached low-resolution pixel sprites. Cache base map across selection and city toggles; global terrain view draws coastline only. Preserve underlying geographic resolution. Startup generation remains a potential bottleneck; no measured mobile performance yet.
+
+## Fixed Earth — user decision
+All games use the same real Earth geography. Precompute permanent cell geometry, adjacency, land classification, area, baseline terrain and climate and initial computational partition outside the browser; version and store the resulting dataset in GitHub. Browser startup loads it rather than constructing the sphere or classifying land. Seeds affect dynamic history only, never geography or baseline environment. Dynamic environmental changes remain separate. Do not claim real baseline data until sourced and validated.
