@@ -39,3 +39,6 @@ Offline Node generator and GitHub Actions build added. Candidate browser page lo
 
 ## R02I arbitrary region zoom
 Tap global map to center regional azimuthal projection at selected coordinates; zoom buttons and double click, global return. Regional tile rendering excludes distant centers. No new city data. Browser verification pending.
+
+## R02J select then zoom
+First tap selects a land tile and displays its information without changing scale. Subsequent tap on same tile zooms, even after a delay. Different tile changes selection. Native double-click handler removed to prevent duplicate zoom. Plus button supports selected tile from global view. Ocean tiles are not represented.
