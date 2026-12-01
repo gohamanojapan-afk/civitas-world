@@ -18,7 +18,8 @@
     "optional country reference lookup",
     "R02D spherical dual grid source and initial connected region partition",
     "legacy save read path",
-    "mobile layout improvements"
+    "mobile layout improvements",
+    "R02E procedural terrain miniatures and seven-stage city drawing preview"
   ],
   "unverified": [
     "browser runtime",
@@ -26,7 +27,8 @@
     "test execution",
     "semantic classification",
     "new observer browser runtime and Pages deployment",
-    "R02D actual land count, spherical area, runtime and region distribution"
+    "R02D actual land count, spherical area, runtime and region distribution",
+    "R02E rendering and mobile performance"
   ],
   "remaining": [
     "original six civilizations",

@@ -21,3 +21,6 @@ User approved hexagonal visual style and board-game miniature settlements. Curre
 
 ## R02D implementation
 Frequency-100 icosahedral triangular mesh dual, 100002 global cells including 12 pentagons; land center sampling, stable IDs, initial contiguous BFS groups of up to nine. Actual land count and performance pending. Dynamic split/merge and coastal fractions not implemented. Legacy saves remain readable without migration. Environmental values remain synthetic.
+
+## R02E visual layer
+Procedural canvas board-game terrain miniatures (plain, hill, mountain, wetland) and seven city stages. Terrain uses provisional generated proportions; reference cities use illustrative size categories. No historical population thresholds or forest/farm state inferred. Legend is illustrative. No simulation advancement.
