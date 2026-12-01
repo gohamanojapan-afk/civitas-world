@@ -1,0 +1,17 @@
+{
+  "repository": "gohamanojapan-afk/civitas",
+  "branch": "develop",
+  "commit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "access": "read-only",
+  "approvedModelRequirements": 1767,
+  "registry": [
+    "docs/audit/registry/approvals-sm01-09.json",
+    "docs/audit/registry/approvals-sm10-18.json"
+  ],
+  "sourceIndex": [
+    "docs/audit/registry/sm-source-index-01-06.json",
+    "docs/audit/registry/sm-source-index-07-18.json"
+  ],
+  "models": "src/models/",
+  "classification": "pending"
+}
