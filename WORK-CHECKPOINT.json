@@ -34,6 +34,7 @@
     "R02F mobile startup and redraw performance"
   ],
   "remaining": [
+    "Verify fixed Earth build and activate R02H after dataset exists",
     "Precompute and publish fixed Earth dataset; eliminate runtime spherical grid and land classification",
     "original six civilizations",
     "real environmental data",

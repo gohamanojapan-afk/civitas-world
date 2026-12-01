@@ -33,3 +33,6 @@ All games use the same real Earth geography. Precompute permanent cell geometry,
 
 ## R02G approved settlement symbols
 Seven cached 48x48 sprites: tent, 1–3 wooden cottages, stone wall with 1–3 towers of increasing height. No windows, doors or decorative details. Shared sprites for map and legend; wall is a scale symbol, not evidence of actual fortification. Fixed Earth optimization remains separate and pending.
+
+## R02H fixed Earth build
+Offline Node generator and GitHub Actions build added. Candidate browser page loads precomputed data, no sphere construction. Baseline environment is fixed seed 42 synthetic data, not real measured climate. Activate only after generated dataset is verified. Existing public index remains unchanged until then.
