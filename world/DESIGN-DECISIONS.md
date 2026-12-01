@@ -30,3 +30,6 @@ Terrain is color only; remove terrain miniature toggle and drawing. Cities use c
 
 ## Fixed Earth — user decision
 All games use the same real Earth geography. Precompute permanent cell geometry, adjacency, land classification, area, baseline terrain and climate and initial computational partition outside the browser; version and store the resulting dataset in GitHub. Browser startup loads it rather than constructing the sphere or classifying land. Seeds affect dynamic history only, never geography or baseline environment. Dynamic environmental changes remain separate. Do not claim real baseline data until sourced and validated.
+
+## R02G approved settlement symbols
+Seven cached 48x48 sprites: tent, 1–3 wooden cottages, stone wall with 1–3 towers of increasing height. No windows, doors or decorative details. Shared sprites for map and legend; wall is a scale symbol, not evidence of actual fortification. Fixed Earth optimization remains separate and pending.

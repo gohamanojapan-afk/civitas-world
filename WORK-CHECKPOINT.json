@@ -20,7 +20,8 @@
     "legacy save read path",
     "mobile layout improvements",
     "R02E procedural terrain miniatures and seven-stage city drawing preview",
-    "R02F color-only terrain, cached base map and pre-rendered pixel city sprites"
+    "R02F color-only terrain, cached base map and pre-rendered pixel city sprites",
+    "R02G seven approved simplified settlement symbols, shared map and legend sprites"
   ],
   "unverified": [
     "browser runtime",
