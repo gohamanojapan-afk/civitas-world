@@ -18,3 +18,6 @@ Real geography including Mediterranean and straits; actual tile count; region co
 
 ## Observer update
 User approved hexagonal visual style and board-game miniature settlements. Current observer implements decorative hex overlay only, not permanent hex geometry. Modern French cities are reference markers, not simulation entities. Existing world generator and save format retained pending true grid migration.
+
+## R02D implementation
+Frequency-100 icosahedral triangular mesh dual, 100002 global cells including 12 pentagons; land center sampling, stable IDs, initial contiguous BFS groups of up to nine. Actual land count and performance pending. Dynamic split/merge and coastal fractions not implemented. Legacy saves remain readable without migration. Environmental values remain synthetic.

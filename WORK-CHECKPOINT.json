@@ -15,14 +15,18 @@
     "decorative hex overlay",
     "16 French reference city markers and models",
     "Japanese formatted tile detail",
-    "optional country reference lookup"
+    "optional country reference lookup",
+    "R02D spherical dual grid source and initial connected region partition",
+    "legacy save read path",
+    "mobile layout improvements"
   ],
   "unverified": [
     "browser runtime",
     "actual land count",
     "test execution",
     "semantic classification",
-    "new observer browser runtime and Pages deployment"
+    "new observer browser runtime and Pages deployment",
+    "R02D actual land count, spherical area, runtime and region distribution"
   ],
   "remaining": [
     "original six civilizations",
