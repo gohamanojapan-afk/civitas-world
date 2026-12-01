@@ -36,3 +36,6 @@ Seven cached 48x48 sprites: tent, 1–3 wooden cottages, stone wall with 1–3 t
 
 ## R02H fixed Earth build
 Offline Node generator and GitHub Actions build added. Candidate browser page loads precomputed data, no sphere construction. Baseline environment is fixed seed 42 synthetic data, not real measured climate. Activate only after generated dataset is verified. Existing public index remains unchanged until then.
+
+## R02I arbitrary region zoom
+Tap global map to center regional azimuthal projection at selected coordinates; zoom buttons and double click, global return. Regional tile rendering excludes distant centers. No new city data. Browser verification pending.
