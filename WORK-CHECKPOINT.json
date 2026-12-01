@@ -1,12 +1,31 @@
 {
-  "phase": "01",
-  "status": "complete",
-  "next": "02 world state and generation",
+  "phase": "02",
+  "status": "partial",
   "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "candidateCount": 578,
+  "implemented": [
+    "world generator",
+    "map observer",
+    "region detail",
+    "candidate dictionary",
+    "empty entity registries",
+    "JSON save/load",
+    "test source"
+  ],
+  "unverified": [
+    "browser runtime",
+    "actual land count",
+    "test execution",
+    "semantic classification"
+  ],
+  "remaining": [
+    "original six civilizations",
+    "real environmental data",
+    "full entity schemas",
+    "full concept definitions",
+    "geography bundling",
+    "full save validation"
+  ],
   "modelsConnected": 0,
-  "prototypeRunnable": false,
-  "requirementsVerified": 0,
-  "notes": "Scaffold only; no runtime tests claimed.",
-  "foundationCommit": "08bc4a548806151916352fd4af068c4ff9bb6b2e",
-  "remoteTreeVerified": true
+  "prototypeRunnable": "unverified"
 }

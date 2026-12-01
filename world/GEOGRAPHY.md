@@ -1,0 +1,2 @@
+# Geography
+Natural Earth 110m land via pinned world-atlas 2.0.2 CDN. D3 7.9.0 and topojson-client 3.1.0. Center-sampled 2-degree latitude bands with longitude spacing adjusted by latitude. Actual land count must be measured in browser. Area is full spherical cell, not coastline-clipped. Environmental values synthetic, not measured. Original six civilizations pending source definition. JSON save is provisional, not full .civitas format. Serve repository root via HTTP (e.g. python -m http.server 8000). CDN access required.
