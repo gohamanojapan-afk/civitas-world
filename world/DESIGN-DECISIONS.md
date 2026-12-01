@@ -42,3 +42,6 @@ Tap global map to center regional azimuthal projection at selected coordinates; 
 
 ## R02J select then zoom
 First tap selects a land tile and displays its information without changing scale. Subsequent tap on same tile zooms, even after a delay. Different tile changes selection. Native double-click handler removed to prevent duplicate zoom. Plus button supports selected tile from global view. Ocean tiles are not represented.
+
+## R02K map modes and explicit zoom
+Tap selects only; plus zooms around selected tile. Terrain mode colors provisional terrain categories worldwide; rivers not yet sourced. Population mode dark background and yellow reference city lights (16 French cities only, not actual population). Temperature labeled provisional annual mean estimate. No actual climatology or population introduced.
