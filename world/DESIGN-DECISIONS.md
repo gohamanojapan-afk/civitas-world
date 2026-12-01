@@ -45,3 +45,6 @@ First tap selects a land tile and displays its information without changing scal
 
 ## R02K map modes and explicit zoom
 Tap selects only; plus zooms around selected tile. Terrain mode colors provisional terrain categories worldwide; rivers not yet sourced. Population mode dark background and yellow reference city lights (16 French cities only, not actual population). Temperature labeled provisional annual mean estimate. No actual climatology or population introduced.
+
+## R02L area rendering and pan
+Global thematic land cells render spherical polygons with matching edge color and coastline clipping instead of dots. Population lights remain points. Regional pointer drag pans on release; 6 CSS pixel threshold separates selection from drag. No real terrain data added. Runtime and performance pending.
