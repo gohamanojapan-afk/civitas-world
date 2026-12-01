@@ -15,3 +15,6 @@ User requests visible development of settlements, towns and cities on the map. P
 
 ## Acceptance checks pending
 Real geography including Mediterranean and straits; actual tile count; region contiguity and conservation; stable infrastructure and settlement IDs through split/merge; geographic labels and search; settlement stage rendering and historical transitions; runtime performance. No implementation or test completion claimed here.
+
+## Observer update
+User approved hexagonal visual style and board-game miniature settlements. Current observer implements decorative hex overlay only, not permanent hex geometry. Modern French cities are reference markers, not simulation entities. Existing world generator and save format retained pending true grid migration.

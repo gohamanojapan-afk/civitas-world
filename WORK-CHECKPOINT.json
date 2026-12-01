@@ -10,13 +10,19 @@
     "candidate dictionary",
     "empty entity registries",
     "JSON save/load",
-    "test source"
+    "test source",
+    "world/europe/france observer switching",
+    "decorative hex overlay",
+    "16 French reference city markers and models",
+    "Japanese formatted tile detail",
+    "optional country reference lookup"
   ],
   "unverified": [
     "browser runtime",
     "actual land count",
     "test execution",
-    "semantic classification"
+    "semantic classification",
+    "new observer browser runtime and Pages deployment"
   ],
   "remaining": [
     "original six civilizations",
