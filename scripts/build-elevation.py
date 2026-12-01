@@ -2,14 +2,23 @@ import json, math, hashlib, sys
 from pathlib import Path
 import numpy as np
 import rasterio
-from pyproj import Geod
+from pyproj import Geod, CRS
 from PIL import Image
 g=Geod(ellps="WGS84")
 src=Path(sys.argv[1])
 w=json.loads(Path("world/data/earth-v1.json").read_text())
 rows=[]
 with rasterio.open(src) as ds:
-    assert ds.crs and ds.crs.to_epsg()==4326 and ds.bounds.left<=-179.9 and ds.bounds.right>=179.9 and ds.bounds.top>=89.9 and ds.bounds.bottom<=-89.9
+    print("Raster metadata", ds.crs, ds.bounds, ds.transform, ds.width, ds.height, flush=True)
+    # ETOPO may declare a compound horizontal WGS84 / vertical EGM2008 CRS.
+    crs=CRS.from_user_input(ds.crs)
+    horizontal=crs.sub_crs_list[0] if crs.is_compound else crs
+    if not horizontal.equals(CRS.from_epsg(4326), ignore_axis_order=True):
+        raise ValueError(f"Unexpected horizontal CRS: {horizontal}")
+    if (ds.width,ds.height)!=(21600,10800) or not np.allclose(tuple(ds.bounds),(-180,-90,180,90),atol=1/60,rtol=0):
+        raise ValueError(f"Unexpected global raster geometry: {ds.bounds}")
+    if not np.allclose((ds.transform.a,ds.transform.b,ds.transform.d,ds.transform.e),(1/60,0,0,-1/60),atol=1e-9,rtol=0):
+        raise ValueError(f"Unexpected raster transform: {ds.transform}")
     # Sample center plus two concentric rings within the permanent cell.
     for t in w["tiles"]:
         lon,lat=t["lon"],t["lat"]
