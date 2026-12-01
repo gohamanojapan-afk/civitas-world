@@ -57,3 +57,6 @@ Use a real-world natural-color physical map as the fixed global terrain image, n
 
 ## Approved GEO roadmap
 GEO-01 physical raster; GEO-02 elevation/terrain; GEO-03 hydrography; GEO-04 climate; GEO-05 soils/vegetation; GEO-06 resources; GEO-07 connectivity; GEO-08 regions; GEO-09 integration. GEO-01 candidate uses Natural Earth 1 50m shaded relief and water raster, offline inverse projection matching existing D3 coordinates. Activation requires successful raster build and review. Source URL https://naturalearth.s3.amazonaws.com/50m_raster/NE1_50M_SR_W.zip ; public-domain Natural Earth candidate, source archive SHA256 recorded by build.
+
+## GEO-02 candidate
+GEO-01 Pages deployment confirmed for a4ffae6a573a7b415c0f1c2334e49b89ee0264d6. GEO-02 uses NOAA ETOPO 2022 60 arc-second surface candidate, sampled at center and two radial positions per corner. Sidecar preserves tile IDs and records source SHA256; sample extrema are not exact extrema; coastal samples may include seabed. No terrain classification or baseline replacement until source and sampling validation. GEO-01 visual/browser review still pending.

@@ -28,7 +28,8 @@
     "R02K explicit zoom and provisional terrain/population map modes",
     "R02L polygon thematic map and regional pointer drag pan",
     "R02M five generated static PNG backgrounds and directional navigation activated",
-    "GEO-01 Natural Earth raster generated and activated"
+    "GEO-01 Natural Earth raster generated and activated",
+    "GEO-01 Pages deployment confirmed; GEO-02 candidate offline elevation sampling workflow"
   ],
   "unverified": [
     "browser runtime",
@@ -40,7 +41,8 @@
     "R02E rendering and mobile performance",
     "R02F mobile startup and redraw performance",
     "R02H browser runtime and startup timings",
-    "GEO-01 visual alignment and browser runtime"
+    "GEO-01 visual alignment and browser runtime",
+    "GEO-02 source download, sampled elevation sidecar, terrain classification and integration"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",

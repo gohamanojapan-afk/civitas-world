@@ -4,3 +4,6 @@
 
 ## Mandatory publication gate (user approved)
 Every implementation must include GitHub Pages deployment, not just a commit. Verify the deployment run for the relevant revision and report its actual status, the deployment progress URL and the public game URL every time. If deployment is pending or failed, explicitly report that implementation is not yet publicly verified; never claim success prematurely. Preserve the existing public game URL.
+
+## Publication reporting clarification
+Until GEO-09 is complete, omit the game URL from reports; report deployment progress URL and actual status. Continue approved GEO stages without repeated approval after publication checks.
