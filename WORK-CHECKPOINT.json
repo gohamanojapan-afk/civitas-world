@@ -27,7 +27,8 @@
     "R02J select then zoom interaction",
     "R02K explicit zoom and provisional terrain/population map modes",
     "R02L polygon thematic map and regional pointer drag pan",
-    "R02M five generated static PNG backgrounds and directional navigation activated"
+    "R02M five generated static PNG backgrounds and directional navigation activated",
+    "GEO-01 Natural Earth raster generated and activated"
   ],
   "unverified": [
     "browser runtime",
@@ -38,7 +39,8 @@
     "R02D actual land count, spherical area, runtime and region distribution",
     "R02E rendering and mobile performance",
     "R02F mobile startup and redraw performance",
-    "R02H browser runtime and startup timings"
+    "R02H browser runtime and startup timings",
+    "GEO-01 visual alignment and browser runtime"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
