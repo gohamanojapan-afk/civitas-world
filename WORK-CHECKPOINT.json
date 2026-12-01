@@ -24,8 +24,13 @@
     "full entity schemas",
     "full concept definitions",
     "geography bundling",
-    "full save validation"
+    "full save validation",
+    "30k permanent tiles and adaptive regions",
+    "modern geographic reference labels",
+    "settlement growth visualization",
+    "tile-level transport routing"
   ],
   "modelsConnected": 0,
-  "prototypeRunnable": "unverified"
+  "prototypeRunnable": "unverified",
+  "designDecisions": "world/DESIGN-DECISIONS.md"
 }

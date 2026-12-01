@@ -1,0 +1,17 @@
+# Phase 02 design decisions — 2026-12-02
+Status: user-approved design, not implemented. Supersedes the earlier ~3000 geographic tile target in this new repository; original repository remains read-only.
+
+## Geography and observer
+Use real Earth coastlines, north-pole-centered azimuthal equidistant display, about 30,000 permanent land tiles. Never use hand-drawn continent approximations as authoritative geography. Preserve land/water fractions, island and strait connectivity; coastline rendering independent of simulation grid. Tile IDs and geometry remain stable within a world. Modern reference labels (continent, country/region, nearest representative city, natural region, river/mountain where supported) are separate from emergent CIVITAS names and political ownership. Do not fabricate missing labels. Searchable geographic dictionary and map navigation.
+
+## Adaptive computational regions
+User approved compact 3x3-equivalent regions, nominal nine tiles, range 1–12, roughly 3300 initial regions. Contiguous geography, terrain, watersheds, climate and transport connectivity inform grouping; do not merge across incompatible sovereignty or disconnected land merely to reach target size. Regions are computational abstractions, not political or geographic entities. Split/merge adaptively; conserve population, stocks, assets, debts, military and reserves; intensive variables use appropriate weighted aggregation. Exact thresholds and allocation methods pending model reconciliation. Permanent tiles retain physical geography and infrastructure references.
+
+## Transport
+User explicitly requires permanent tiles to be considered for road and railway construction. Route graph uses permanent tile adjacency and independent crossings, ports, bridges, tunnels and other infrastructure as applicable. Use actual spherical distances and terrain/technology constraints. Normal transport calculations may use cached aggregated region network (capacity, cost, time), invalidated by relevant infrastructure or region changes. Preserve routes across region split/merge. Coefficients pending original model reconciliation.
+
+## Settlement observer
+User requests visible development of settlements, towns and cities on the map. Proposed stage sequence: 集落 → 村 → 町 → 街 → 小都市 → 中都市 → 大都市; verify original approved thresholds before implementation. Distinct map symbols, size, labels and urban footprint; show road/rail/port connections as they arise. Settlements have independent stable IDs and tile locations; computational region changes must not move or erase them. Growth and decline should derive from simulation, not scripted timelines. Visual styling and exact thresholds remain provisional. No settlements have yet been initialized.
+
+## Acceptance checks pending
+Real geography including Mediterranean and straits; actual tile count; region contiguity and conservation; stable infrastructure and settlement IDs through split/merge; geographic labels and search; settlement stage rendering and historical transitions; runtime performance. No implementation or test completion claimed here.
