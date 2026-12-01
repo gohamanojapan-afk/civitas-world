@@ -24,3 +24,6 @@ Frequency-100 icosahedral triangular mesh dual, 100002 global cells including 12
 
 ## R02E visual layer
 Procedural canvas board-game terrain miniatures (plain, hill, mountain, wetland) and seven city stages. Terrain uses provisional generated proportions; reference cities use illustrative size categories. No historical population thresholds or forest/farm state inferred. Legend is illustrative. No simulation advancement.
+
+## R02F user-approved simplification
+Terrain is color only; remove terrain miniature toggle and drawing. Cities use cached low-resolution pixel sprites. Cache base map across selection and city toggles; global terrain view draws coastline only. Preserve underlying geographic resolution. Startup generation remains a potential bottleneck; no measured mobile performance yet.
