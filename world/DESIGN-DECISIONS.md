@@ -54,3 +54,6 @@ Build five fixed PNG backgrounds offline from fixed Earth; global view only blit
 
 ## Natural Earth physical map direction (user approved)
 Use a real-world natural-color physical map as the fixed global terrain image, north-pole-centered azimuthal equidistant projection matching the existing selection coordinates. Prefer documented public-domain Natural Earth raster relief/land-cover source, reproject offline; preserve forest, desert, mountain relief, ice and water colors. No runtime reprojection. Separate visual raster from simulation tile attributes; do not imply synthetic tile elevation/climate is measured. Source provenance and geographic alignment must be verified before activation. Keep existing thematic modes and directional navigation.
+
+## Approved GEO roadmap
+GEO-01 physical raster; GEO-02 elevation/terrain; GEO-03 hydrography; GEO-04 climate; GEO-05 soils/vegetation; GEO-06 resources; GEO-07 connectivity; GEO-08 regions; GEO-09 integration. GEO-01 candidate uses Natural Earth 1 50m shaded relief and water raster, offline inverse projection matching existing D3 coordinates. Activation requires successful raster build and review. Source URL https://naturalearth.s3.amazonaws.com/50m_raster/NE1_50M_SR_W.zip ; public-domain Natural Earth candidate, source archive SHA256 recorded by build.
