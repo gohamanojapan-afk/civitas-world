@@ -26,7 +26,8 @@
     "R02I arbitrary geographic zoom and zoom controls",
     "R02J select then zoom interaction",
     "R02K explicit zoom and provisional terrain/population map modes",
-    "R02L polygon thematic map and regional pointer drag pan"
+    "R02L polygon thematic map and regional pointer drag pan",
+    "R02M five generated static PNG backgrounds and directional navigation activated"
   ],
   "unverified": [
     "browser runtime",
