@@ -51,3 +51,6 @@ Global thematic land cells render spherical polygons with matching edge color an
 
 ## R02M static global map images and directional controls
 Build five fixed PNG backgrounds offline from fixed Earth; global view only blits selected image, with city lights and selection overlay. Regional drag removed; directional buttons move 180 canvas pixels per press. Candidate activation after PNG generation. Climate and terrain remain synthetic.
+
+## Natural Earth physical map direction (user approved)
+Use a real-world natural-color physical map as the fixed global terrain image, north-pole-centered azimuthal equidistant projection matching the existing selection coordinates. Prefer documented public-domain Natural Earth raster relief/land-cover source, reproject offline; preserve forest, desert, mountain relief, ice and water colors. No runtime reprojection. Separate visual raster from simulation tile attributes; do not imply synthetic tile elevation/climate is measured. Source provenance and geographic alignment must be verified before activation. Keep existing thematic modes and directional navigation.
