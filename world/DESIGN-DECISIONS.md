@@ -66,3 +66,6 @@ ETOPO EPSG:9518 horizontal CRS verified; 29136 samples records and image integri
 
 ## GEO-02 observer integration
 Terrain candidate run 46766774997 and generated revision Pages run 46766805388 succeeded. Observer loads precomputed sidecar, validates ID coverage, uses reference terrain colors in regional view and displays sampled elevation/relief separately from synthetic simulation baseline. Global physical raster unchanged. No migration of saved simulation attributes. Browser test pending.
+
+## GEO-03 hydrography candidate
+GEO-02 observer deployment 46770044081 succeeded. Natural Earth public-domain 1:50m rivers/lake centerlines and lakes are candidate visual sources; archive SHA256 recorded. Offline conversion preserves source names and geometries, assigns stable source-derived IDs, and produces a separate transparent global overlay using the fixed north-polar projection. No flow direction, discharge, watershed membership or navigability inferred from these cartographic features. HydroBASINS/HydroRIVERS evaluation and tile association remain pending. Existing raster and IDs unchanged.

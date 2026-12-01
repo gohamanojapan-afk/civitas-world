@@ -31,7 +31,8 @@
     "GEO-01 Natural Earth raster generated and activated",
     "GEO-01 Pages deployment confirmed; GEO-02 candidate offline elevation sampling workflow",
     "GEO-02 ETOPO sampling validated for 29136 tiles; generated sidecar Pages deployment successful; offline terrain candidate builder added",
-    "GEO-02 terrain candidate workflow and generated Pages deployment successful; observer integration source added"
+    "GEO-02 terrain candidate workflow and generated Pages deployment successful; observer integration source added",
+    "GEO-02 observer Pages deployment confirmed; GEO-03 Natural Earth hydrography offline candidate builder added"
   ],
   "unverified": [
     "browser runtime",
@@ -44,7 +45,8 @@
     "R02F mobile startup and redraw performance",
     "R02H browser runtime and startup timings",
     "GEO-01 visual alignment and browser runtime",
-    "GEO-02 observer runtime, land-only sampling, legacy save behavior and simulation baseline migration"
+    "GEO-02 observer runtime, land-only sampling, legacy save behavior and simulation baseline migration",
+    "GEO-03 source downloads, geometry conversion, map alignment, tile associations, flow topology and basin coverage"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
