@@ -1,0 +1,28 @@
+name: GEO-02 terrain candidate
+on:
+  push:
+    paths:
+      - 'scripts/build-terrain.py'
+      - '.github/workflows/geo-02-terrain.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: geo-02-terrain
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build-terrain.py
+      - run: |
+          git config user.name "civitas-geo-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add world/data/terrain-v1.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Generate GEO-02 provisional terrain sidecar"
+          git push origin HEAD:main

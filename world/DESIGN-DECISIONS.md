@@ -60,3 +60,6 @@ GEO-01 physical raster; GEO-02 elevation/terrain; GEO-03 hydrography; GEO-04 cli
 
 ## GEO-02 candidate
 GEO-01 Pages deployment confirmed for a4ffae6a573a7b415c0f1c2334e49b89ee0264d6. GEO-02 uses NOAA ETOPO 2022 60 arc-second surface candidate, sampled at center and two radial positions per corner. Sidecar preserves tile IDs and records source SHA256; sample extrema are not exact extrema; coastal samples may include seabed. No terrain classification or baseline replacement until source and sampling validation. GEO-01 visual/browser review still pending.
+
+## GEO-02 terrain candidate
+ETOPO EPSG:9518 horizontal CRS verified; 29136 samples records and image integrity passed in run 46766034798; sidecar deployment 46766353625 succeeded. Offline candidate uses sample relief thresholds 200/600 m and mean elevation 1500 m, provisional game classification, not area fractions. Coastal/seabed risk is retained for every tile; negative samples trigger an explicit warning, not a water classification. Existing terrain fractions and geometry are untouched. Activation awaits candidate execution and UI verification.

@@ -29,7 +29,8 @@
     "R02L polygon thematic map and regional pointer drag pan",
     "R02M five generated static PNG backgrounds and directional navigation activated",
     "GEO-01 Natural Earth raster generated and activated",
-    "GEO-01 Pages deployment confirmed; GEO-02 candidate offline elevation sampling workflow"
+    "GEO-01 Pages deployment confirmed; GEO-02 candidate offline elevation sampling workflow",
+    "GEO-02 ETOPO sampling validated for 29136 tiles; generated sidecar Pages deployment successful; offline terrain candidate builder added"
   ],
   "unverified": [
     "browser runtime",
@@ -42,7 +43,7 @@
     "R02F mobile startup and redraw performance",
     "R02H browser runtime and startup timings",
     "GEO-01 visual alignment and browser runtime",
-    "GEO-02 source download, sampled elevation sidecar, terrain classification and integration"
+    "GEO-02 terrain candidate execution, coastal land-only sampling, UI integration and browser verification"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
