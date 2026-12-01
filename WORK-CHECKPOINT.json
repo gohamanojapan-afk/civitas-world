@@ -1,10 +1,12 @@
 {
   "phase": "01",
-  "status": "foundation_registered_pending_remote_verification",
+  "status": "complete",
   "next": "02 world state and generation",
   "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
   "modelsConnected": 0,
   "prototypeRunnable": false,
   "requirementsVerified": 0,
-  "notes": "Scaffold only; no runtime tests claimed."
+  "notes": "Scaffold only; no runtime tests claimed.",
+  "foundationCommit": "08bc4a548806151916352fd4af068c4ff9bb6b2e",
+  "remoteTreeVerified": true
 }
