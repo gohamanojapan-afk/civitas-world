@@ -1,0 +1,4052 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "method": "keyword extraction; not semantic approval or implementation evidence",
+  "items": [
+    {
+      "id": "DS-01:1",
+      "title": "共通基本属性",
+      "description": "全主体に共通する基本データ構造を採用",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:2",
+      "title": "永久ID体系",
+      "description": "主体種別・世界・分岐を識別可能なID体系",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:4",
+      "title": "主体状態",
+      "description": "主体の種類に応じた状態遷移を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:5",
+      "title": "共通時間",
+      "description": "年より細かい内部時間と事件の順序を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:8",
+      "title": "関係データ",
+      "description": "関係の種類・期間・根拠・実効性を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:10",
+      "title": "三層構造",
+      "description": "法的状態・実際の状態・当事者の認識を分離",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:11",
+      "title": "情報伝播",
+      "description": "情報取得の遅延・情報源・信頼度・確認状況を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-01:13",
+      "title": "変更要求",
+      "description": "システム間の変更要求と検証を共通管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:1",
+      "title": "世界地図",
+      "description": "北極中心の正距方位図法と実地球の地理データを採用",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:2",
+      "title": "タイル構造",
+      "description": "約3000陸地タイルと恒久的な地理IDを採用",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:3",
+      "title": "距離と面積",
+      "description": "表示上の距離・面積と球面上の実距離・実面積を分離",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:4",
+      "title": "地形構成",
+      "description": "タイル内部の平野・丘陵・山岳・湿地などを割合で管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:5",
+      "title": "地理的影響",
+      "description": "地形による発展・統治・交通への影響を多面的に管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:6",
+      "title": "土地利用",
+      "description": "八種類の土地利用と面積収支を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:7",
+      "title": "土地生産性",
+      "description": "土地面積・収容能力・稼働率・技術を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:8",
+      "title": "地域状態",
+      "description": "未開発率・荒廃率・辺境化率・自治を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:9",
+      "title": "資源管理",
+      "description": "資源の種類と鉱床を独立IDで管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:13",
+      "title": "水域管理",
+      "description": "河川・湖沼・海洋・流域を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:15",
+      "title": "交通網",
+      "description": "交通拠点と接続経路を独立IDで管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:17",
+      "title": "交通容量",
+      "description": "貨物・旅客・所要時間・費用・治安・通行権を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:22",
+      "title": "地域構造",
+      "description": "都市・州・都市圏・自然地域の境界を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-02:24",
+      "title": "地理データ構造",
+      "description": "地理関連の17管理主体を相互参照可能にする。全24項目を採用し",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:1",
+      "title": "国家の独立性",
+      "description": "国家・政府・王朝・領土・国民・政治制度を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:2",
+      "title": "国家データ",
+      "description": "国家ID・建国・系譜・承継・存続状態を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:3",
+      "title": "国家状態",
+      "description": "存続・政府・承認・主権・領土・経済・権威を多次元管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:4",
+      "title": "政府管理",
+      "description": "国家とは独立した政府IDと統治機構を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:7",
+      "title": "政治制度",
+      "description": "十種類の政治制度を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:9",
+      "title": "正統性",
+      "description": "八種類の正統性評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:14",
+      "title": "自治権",
+      "description": "五分野の法的自治権と実効権力を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:15",
+      "title": "首都機能",
+      "description": "行政・立法・司法・王宮などの中心都市を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:16",
+      "title": "国際組織",
+      "description": "国際組織のID・憲章・加盟・統治機構を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:17",
+      "title": "統合段階",
+      "description": "六段階の国家統合と可逆的な移行を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:18",
+      "title": "主権委任",
+      "description": "八分野の主権委任と法的権限・実効性を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:20",
+      "title": "重複加盟",
+      "description": "複数国際組織への加盟と権限競合を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:21",
+      "title": "共同統治機関",
+      "description": "十種類の共同統治機関を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:23",
+      "title": "帝国構造",
+      "description": "八種類の帝国属性と統合段階を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:24",
+      "title": "国家承継",
+      "description": "統合・分裂・独立・復興時の旧国家IDと歴史を保存",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:25",
+      "title": "資産承継",
+      "description": "国家再編時の資産・債務・制度・軍事組織の承継を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:26",
+      "title": "行政能力",
+      "description": "八種類の行政能力評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-03:29",
+      "title": "データ接続",
+      "description": "国家・政府関連の18管理主体・構造を共通ID体系で接続。全29項目を採用し",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:1",
+      "title": "人物の独立性",
+      "description": "人物を国家・組織から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:2",
+      "title": "人物基本データ",
+      "description": "出生・死亡・所在地・健康・教育・所属・資産参照を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:3",
+      "title": "能力評価",
+      "description": "正式仕様07の八種類の能力を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:4",
+      "title": "性格評価",
+      "description": "八種類の性格指標を能力と分離して管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:7",
+      "title": "人物関係",
+      "description": "血縁・婚姻・師弟・友情・政敵・経済・保護関係を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:8",
+      "title": "忠誠心",
+      "description": "国家・王朝・人物・宗教・政党など対象別の忠誠心を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:9",
+      "title": "家系管理",
+      "description": "家系の永久ID・始祖・本家・分家・共有資産を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:10",
+      "title": "王朝管理",
+      "description": "王朝を家系・国家とは独立して管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:12",
+      "title": "世代間継承",
+      "description": "財産・教育・人脈・信用・特権・伝統の継承を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:14",
+      "title": "継承対象",
+      "description": "王位・財産・企業・官職・宗教職ごとに継承制度を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:15",
+      "title": "後継者評価",
+      "description": "血統・指名・権威・議会・民意・軍事・経済・外国支援を独立評価",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:18",
+      "title": "権力の分離",
+      "description": "官位・官職・爵位・領地・実効権力を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:19",
+      "title": "任命権",
+      "description": "任命権を独立した政治的資源として管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:27",
+      "title": "死後の影響力",
+      "description": "生前の影響力と死後の歴史的評価を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-04:30",
+      "title": "データ接続",
+      "description": "人物関連の18管理主体・構造と更新責任を共通管理。全30項目を採用し",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:1",
+      "title": "人口集団",
+      "description": "一般住民を属性別人口集団として管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:3",
+      "title": "人口基本データ",
+      "description": "年齢・性別・居住地・民族・宗教・階級・技能・資産などを接続",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:6",
+      "title": "人口動態",
+      "description": "六年齢区分を基本表示とし出生・死亡・世代交代を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:8",
+      "title": "人口収支",
+      "description": "出生・死亡・移動による人口保存則を厳密に管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:10",
+      "title": "民族管理",
+      "description": "民族を国家・祖先・言語・文化とは独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:12",
+      "title": "民族系譜",
+      "description": "民族の融合・分裂・消滅・復興と複数の起源を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:13",
+      "title": "言語管理",
+      "description": "言語の永久ID・起源・分裂・融合・標準化・復興を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:14",
+      "title": "文字体系",
+      "description": "文字体系を言語とは独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:16",
+      "title": "社会階級",
+      "description": "正式仕様06の十一種類の社会階級を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:18",
+      "title": "階級権力",
+      "description": "人口比率・資産・軍事力・政治的実効権力を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:20",
+      "title": "法的身分",
+      "description": "九種類の法的身分と重複・状態遷移を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:22",
+      "title": "帰属意識",
+      "description": "十一種類の多層的帰属意識を独立管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:24",
+      "title": "人口移動",
+      "description": "十種類の人口移動と複数の移動理由を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:25",
+      "title": "移動経路",
+      "description": "移動人口・経路・移動中の状態・資産・法的身分を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:27",
+      "title": "社会統合",
+      "description": "経済・言語・政治・法的権利・文化・帰属意識の六分野を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:29",
+      "title": "離散共同体",
+      "description": "国外共同体・送金・交易・文化保存・政治運動・帰還を管理",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-05:32",
+      "title": "データ接続",
+      "description": "人口関連の21管理主体・構造と更新責任を共通管理。全32項目を採用し",
+      "source": "docs/audit/registry/approvals-ds01-05.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:1",
+      "title": "思想の独立性",
+      "description": "思想を国家・政党・宗教・創始者から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:2",
+      "title": "思想基本データ",
+      "description": "創始者・成立地域・成立時点・背景事件・著作・系譜を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:4",
+      "title": "思想の自然生成",
+      "description": "既存思想を初期配置せず思想家による発明を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:5",
+      "title": "思想分類",
+      "description": "政治・経済・社会・宗教・哲学の重複分類を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:6",
+      "title": "思想系譜",
+      "description": "思想の改訂・分裂・融合・派生・独立発明を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:8",
+      "title": "思想間関係",
+      "description": "類似性・系譜・正統性競争・支持層競争・怨恨・協力・制度的両立性を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:10",
+      "title": "支持人口",
+      "description": "複数思想への共感と主要支持思想の人口収支を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:11",
+      "title": "思想伝播",
+      "description": "教育・宗教・交易・移住・旅行・文化・情報・政治活動・外国支援を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:13",
+      "title": "政治組織",
+      "description": "政党・宮廷派閥・貴族同盟・軍閥・利益団体などを共通構造で管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:14",
+      "title": "政党データ",
+      "description": "創設者・指導者・綱領・所属・財政・組織力・系譜を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:16",
+      "title": "組織特性",
+      "description": "正式仕様06の十種類の政治組織特性を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:18",
+      "title": "派閥管理",
+      "description": "派閥の永久ID・指導者・思想・構成員・資源・忠誠を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:21",
+      "title": "政党分裂",
+      "description": "派閥独立・組織分裂・資産配分・承継関係を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:22",
+      "title": "合法性",
+      "description": "国家・地域・政府ごとの合法性・制限・非合法化・再合法化を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:25",
+      "title": "外国支援",
+      "description": "外国政府・政党・宗教・権威などによる政治支援を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:27",
+      "title": "議会管理",
+      "description": "議会・議院・議席・代表制度・立法権を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:29",
+      "title": "選挙制度",
+      "description": "選挙権・被選挙権・選挙区・投票率・議席配分を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:31",
+      "title": "連立協定",
+      "description": "連立政権・閣外協力・少数与党・野党共闘を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:33",
+      "title": "実効権力",
+      "description": "民意・議席・法的権限・実際の権力を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-06:38",
+      "title": "データ接続",
+      "description": "政治関連の25管理主体・構造と更新責任を共通管理。全38項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:1",
+      "title": "宗教の独立性",
+      "description": "宗教・宗派・宗教組織・聖職者・聖地・権威を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:3",
+      "title": "宗教基本データ",
+      "description": "開祖・発祥地・成立時点・教義・聖典・系譜を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:5",
+      "title": "宗教制度",
+      "description": "八種類の宗教制度と組織形態を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:6",
+      "title": "宗派管理",
+      "description": "宗派の永久ID・教義・創始者・成立事件・承認関係を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:12",
+      "title": "宗教組織",
+      "description": "教団・宗教施設・教育・慈善・財政・組織能力を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:16",
+      "title": "国家宗教政策",
+      "description": "六種類の宗教政策評価軸を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:20",
+      "title": "宗教復興",
+      "description": "科学技術の進歩と独立した信仰・宗教組織の復興を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:21",
+      "title": "聖地管理",
+      "description": "聖地の永久ID・宗教的帰属・管理者・歴史を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:22",
+      "title": "聖地権益",
+      "description": "領有・施設所有・宗教的帰属・管理権・巡礼権を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:24",
+      "title": "権威の独立性",
+      "description": "権威を国家・都市・宗教組織・人物から独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:28",
+      "title": "承認関係",
+      "description": "承認主体・対象・分野・強度・条件・期間・実効性を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:29",
+      "title": "権威的権限",
+      "description": "八種類の権威的権限を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:34",
+      "title": "権威占領",
+      "description": "都市占領・権威分裂・傀儡化・亡命を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:36",
+      "title": "権威移転",
+      "description": "支援国への権威所在地移転と移転可能資産を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:39",
+      "title": "権威の自主性",
+      "description": "支援国への依存・自主性・正統性・独立を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-07:43",
+      "title": "データ接続",
+      "description": "宗教・権威関連の32管理主体・構造と更新責任を共通管理。全43項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:1",
+      "title": "産業の独立性",
+      "description": "産業を国家・企業・商品・技術から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:2",
+      "title": "産業分類",
+      "description": "十二種類の基本産業分類と拡張可能な個別産業を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:4",
+      "title": "商品管理",
+      "description": "商品を独立IDで管理し数量単位・品質・保存条件を保持",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:5",
+      "title": "商品代替",
+      "description": "商品間の代替可能性と複数の生産方法を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:6",
+      "title": "生産構造",
+      "description": "四段階の産業構造と多段階サプライチェーンを採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:7",
+      "title": "生産工程",
+      "description": "原材料・エネルギー・労働・設備・技術・生産物・副産物を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:9",
+      "title": "企業の独立性",
+      "description": "企業を国家・創業者・家系から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:14",
+      "title": "企業再編",
+      "description": "合併・買収・分割・国有化・民営化・破産・再建を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:16",
+      "title": "生産設備",
+      "description": "工場・生産設備を企業・技術とは独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:18",
+      "title": "設備維持",
+      "description": "設備の維持・老朽化・損傷・休止・再稼働を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:22",
+      "title": "産業構造",
+      "description": "産業別雇用・生産・資本・需要の変化と脱工業化を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:24",
+      "title": "物資保存則",
+      "description": "生産・投入・消費・輸送・腐敗・廃棄・損失を共通管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:25",
+      "title": "在庫管理",
+      "description": "所有者・保管場所・数量・品質・予約済み在庫を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:27",
+      "title": "戦略備蓄",
+      "description": "備蓄目標・保管能力・放出・補充を政策として管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:28",
+      "title": "市場管理",
+      "description": "地域市場・国内市場・国際市場・共通市場の重複を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:29",
+      "title": "商品需要",
+      "description": "家計・企業・政府・軍事・設備投資・備蓄・国外需要を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:31",
+      "title": "物流管理",
+      "description": "貨物の出発地・目的地・経路・数量・輸送中状態を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:32",
+      "title": "物流容量",
+      "description": "貨物・旅客・軍事・救援輸送による容量競合を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:33",
+      "title": "経路代替",
+      "description": "物流経路の中断・代替・費用・容量制約を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:35",
+      "title": "経済依存",
+      "description": "商品別・産業別・相手国別の供給依存を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:37",
+      "title": "国家分裂",
+      "description": "政治的独立と経済的自立を分離し供給網の崩壊・再建を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:38",
+      "title": "経済制裁",
+      "description": "商品・企業・国家・物流経路別の制裁と双方への影響を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:41",
+      "title": "サービス産業",
+      "description": "観光・巡礼・教育・医療などの提供能力と利用量を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:42",
+      "title": "辺境経済",
+      "description": "自治共同体・抵抗勢力・非公式市場による独立した経済活動を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:43",
+      "title": "産業衰退",
+      "description": "設備破壊・技能流出・需要不足・資金不足などの原因を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-08:45",
+      "title": "データ接続",
+      "description": "産業関連の34管理主体・構造と更新責任を共通管理。全45項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:1",
+      "title": "経済三層構造",
+      "description": "実体経済・貨幣経済・金融経済を独立管理し相互接続",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:3",
+      "title": "通貨の独立性",
+      "description": "通貨を国家・発行主体から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:5",
+      "title": "通貨制度",
+      "description": "発行規則・裏付け資産・兌換・法定通貨制度を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:7",
+      "title": "資産分類",
+      "description": "八種類の基本資産分類と拡張可能な資産構造を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:10",
+      "title": "金融台帳",
+      "description": "複式簿記と資産・負債・純資産の整合性を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:13",
+      "title": "銀行管理",
+      "description": "預金・貸付・準備資産・自己資本・決済網を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:14",
+      "title": "信用創造",
+      "description": "銀行貸付による預金通貨創造と元本返済による消滅を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:15",
+      "title": "信用制約",
+      "description": "自己資本・流動性・信用リスク・規制による融資制約を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:16",
+      "title": "融資契約",
+      "description": "元本・金利・通貨・満期・担保・保証・返済順位を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:17",
+      "title": "信用評価",
+      "description": "返済能力・資産・所得・返済履歴・政治・通貨リスクを管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:20",
+      "title": "中央銀行の独立性",
+      "description": "政策目的・政府からの独立性・金融政策権限を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:22",
+      "title": "為替市場",
+      "description": "通貨間の交換比率・取引量・市場価格・公式価格を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:23",
+      "title": "為替制度",
+      "description": "変動相場・固定相場・管理変動・通貨バスケット・共通通貨を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:24",
+      "title": "為替変動",
+      "description": "輸出入価格・購買力・外貨建て債務・外貨収入への影響を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:26",
+      "title": "金融覇権",
+      "description": "領土・軍事力とは独立した金融的覇権を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:27",
+      "title": "国家財政",
+      "description": "中央政府・地方政府・国際組織・亡命政府の財政を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:30",
+      "title": "国家予算",
+      "description": "歳入・歳出・財政移転・基礎的財政収支・利払いを管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:31",
+      "title": "公的債務",
+      "description": "国債・公的借款・債務残高・償還・借換えを管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:32",
+      "title": "債務持続可能性",
+      "description": "金利・成長率・財政収支・通貨構成・満期・債権者を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:34",
+      "title": "金融的従属",
+      "description": "借款・債権・金融依存・政策介入・主権委任を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:37",
+      "title": "金融市場",
+      "description": "株式・債券・為替・商品・短期金融・不動産市場を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:39",
+      "title": "資産価格",
+      "description": "企業収益・期待・金利・信用・流動性による価格形成を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:41",
+      "title": "レバレッジ",
+      "description": "信用取引・担保評価・追加担保要求・強制売却を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:43",
+      "title": "物価変動",
+      "description": "需給・生産費・為替・信用・期待によるインフレとデフレを管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:47",
+      "title": "国際収支",
+      "description": "経常収支・資本移転等・金融収支・対外資産負債を整合管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:48",
+      "title": "経済統合",
+      "description": "自由貿易・関税同盟・共同市場・通貨同盟・財政同盟を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:50",
+      "title": "金融承継",
+      "description": "国家分裂・統合・革命時の資産・債務・契約・預金の承継を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:52",
+      "title": "辺境金融",
+      "description": "自治共同体・抵抗勢力・亡命政府の独立した財政・金融活動を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:53",
+      "title": "金融危機",
+      "description": "八種類の金融危機と危機間の連鎖を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-09:56",
+      "title": "データ接続",
+      "description": "金融関連の44管理主体・構造と更新責任を共通管理。全56項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:1",
+      "title": "外交関係",
+      "description": "正式仕様10の十二種類の外交評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:4",
+      "title": "外交権限",
+      "description": "主権・自治権・委任関係による外交権限の制約を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:7",
+      "title": "条約管理",
+      "description": "十四種類の基本条約を永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:9",
+      "title": "条約履行",
+      "description": "条約義務・履行能力・履行拒否・違反・再交渉を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:13",
+      "title": "戦争分類",
+      "description": "正式仕様11の十四種類の戦争属性と重複分類を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:15",
+      "title": "参戦主体",
+      "description": "陣営・参戦時期・個別戦争目的・離脱を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:17",
+      "title": "軍事評価",
+      "description": "正式仕様11の十種類の軍事評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:18",
+      "title": "軍事組織",
+      "description": "軍事組織を国家・政府から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:22",
+      "title": "戦域管理",
+      "description": "軍事活動を地域・戦域単位で抽象化",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:25",
+      "title": "戦争疲労",
+      "description": "人的・経済的・財政的・政治的負担を階級・地域別に管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:27",
+      "title": "内戦管理",
+      "description": "競合政府・正統性主張・領域支配・財源・外国支援を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:28",
+      "title": "外国介入",
+      "description": "八種類の外国介入形態と介入段階を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:31",
+      "title": "冷戦",
+      "description": "思想・軍備・経済・学術・外交承認競争と緊張緩和を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:34",
+      "title": "講和条件",
+      "description": "領土・主権・賠償・政治制度・権威・軍備・人権・経済条件を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:35",
+      "title": "戦争成果",
+      "description": "軍事・領土・政治・経済・外交・文化・権威・社会的成果を独立評価",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:37",
+      "title": "辺境分類",
+      "description": "四種類の辺境属性と重複状態を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:40",
+      "title": "非国家主体",
+      "description": "非国家主体の永久ID・指導者・目的・系譜・財政・統治を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:42",
+      "title": "辺境経済",
+      "description": "地域生産・交易・徴税・寄付・外国支援による独立経済を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:47",
+      "title": "統治負担",
+      "description": "国内行政・占領地・辺境化による外交・軍事・財政能力の制約を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:48",
+      "title": "解放戦争",
+      "description": "同一解放運動の三度の終結戦争失敗による軍事奪還方針終了を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:51",
+      "title": "外国軍駐留",
+      "description": "駐留協定・同意・期間・管轄権・政治的影響力を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-10:55",
+      "title": "データ接続",
+      "description": "外交・軍事関連の44管理主体・構造と更新責任を共通管理。全55項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:2",
+      "title": "技術四層構造",
+      "description": "理論知識・実用技術・生産能力・社会普及を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:4",
+      "title": "知識管理",
+      "description": "知識の永久ID・発見者・発見地域・前提知識・関連作品を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:6",
+      "title": "知識保有",
+      "description": "人物・組織・地域ごとの知識保有・教育・保存能力を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:8",
+      "title": "技術系譜",
+      "description": "技術の派生・融合・改良・独立発明を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:10",
+      "title": "実用技術",
+      "description": "技術の必要知識・技能・設備・資源・効率・環境影響を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:13",
+      "title": "学派管理",
+      "description": "研究者・師弟関係・学術理論・学派の系譜を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:14",
+      "title": "原初文明",
+      "description": "原初六文明の初期学術的優位性と後発文明による逆転を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:15",
+      "title": "研究環境",
+      "description": "八種類の研究環境評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:19",
+      "title": "学術移民",
+      "description": "研究者・学生・知識・技能の国際移動と頭脳流出を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:20",
+      "title": "知識保存",
+      "description": "文献・教育・技能・学術施設による知識保存を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:24",
+      "title": "疾患管理",
+      "description": "疾患の永久ID・発生・分類・変異・流行履歴を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:28",
+      "title": "疫学モデル",
+      "description": "SEIRSを基本とした感染・免疫・回復・死亡状態を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:31",
+      "title": "感染経路",
+      "description": "交通・移民・難民・旅行・巡礼・軍事活動による感染伝播を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:32",
+      "title": "医療提供能力",
+      "description": "八種類の医療提供能力評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:33",
+      "title": "医療施設",
+      "description": "医療施設の永久ID・運営主体・人員・設備・物資・財源を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:34",
+      "title": "医療資源",
+      "description": "医療需要と施設・人員・医薬品・財政による供給制約を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:36",
+      "title": "公衆衛生",
+      "description": "八種類の公衆衛生分野を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:37",
+      "title": "医療政策",
+      "description": "検疫・隔離・予防接種・衛生投資・医療費補助・国際協力を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:38",
+      "title": "政策負担",
+      "description": "感染症対策による経済・教育・宗教・自由・財政への影響を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:42",
+      "title": "気候管理",
+      "description": "緯度・標高・海洋距離・気温・降水量・季節・水資源を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:44",
+      "title": "生態系",
+      "description": "森林・土壌・水質・大気・生物多様性・自然回復能力を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:46",
+      "title": "環境負荷",
+      "description": "都市化・工業化・農業・資源開発による環境変化を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:52",
+      "title": "災害復興",
+      "description": "資金・人員・資材・技術・行政・外国支援による復興を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:53",
+      "title": "環境政策",
+      "description": "資源規制・環境保護・植林・水資源・国際環境協力を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:54",
+      "title": "文明維持能力",
+      "description": "正式仕様05の八種類の文明維持能力を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-11:58",
+      "title": "データ接続",
+      "description": "学術・技術・医療・環境関連の48管理主体・構造と更新責任を共通管理。全58項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:1",
+      "title": "文化の独立性",
+      "description": "文化を国家・民族・言語・宗教から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:2",
+      "title": "文化分類",
+      "description": "正式仕様12-Cの十種類の文化分野と複合文化を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:3",
+      "title": "文化基本データ",
+      "description": "文化の発祥地・創始者・成立事件・関連民族・宗教・作品を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:4",
+      "title": "文化評価",
+      "description": "八種類の文化評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:6",
+      "title": "文化系譜",
+      "description": "文化の融合・分岐・派生・複数起源を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:9",
+      "title": "文化伝播",
+      "description": "十二種類の文化伝播経路と技術による伝播能力の変化を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:13",
+      "title": "作品分類",
+      "description": "正式仕様14-Bの十二種類の作品分類と学術作品への拡張を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:14",
+      "title": "作品の独立性",
+      "description": "作品を創作者・国家・民族・宗教から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:15",
+      "title": "作品基本データ",
+      "description": "作者・成立時点・発祥地・関連事件・人物・言語・系譜を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:17",
+      "title": "評価主体",
+      "description": "作品の評価を時代・民族・宗教・評価主体によって独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:20",
+      "title": "創作環境",
+      "description": "教育・余暇・資金・自由・交流・技術・需要による創作活動を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:23",
+      "title": "作品の版",
+      "description": "原典・写本・翻訳・改訂・加筆・誤訳を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:28",
+      "title": "政治的利用",
+      "description": "国家・王朝・政党・宗教・抵抗勢力による作品利用を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:31",
+      "title": "文化財帰属",
+      "description": "所在地・所有権・管理権・文化的帰属・宗教的帰属を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:32",
+      "title": "文化財返還",
+      "description": "文化財返還請求・共同管理・国際保存協力を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:33",
+      "title": "保存機関",
+      "description": "図書館・博物館・宗教施設・大学などによる文化財保存を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:36",
+      "title": "世界文化遺産",
+      "description": "地域・民族・国家・宗教・文明・人類共通の文化遺産を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:41",
+      "title": "観光地",
+      "description": "観光地・観光資源・文化財・聖地・受入能力を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:42",
+      "title": "旅行者集団",
+      "description": "旅行者数・出発地・目的地・経路・予算・帰還予定を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:44",
+      "title": "交通容量",
+      "description": "旅行・交易・軍事・救援輸送による交通容量競合を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:52",
+      "title": "観光負担",
+      "description": "混雑・物価・住宅・環境・文化財・社会摩擦・感染症への影響を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:56",
+      "title": "文化的影響力",
+      "description": "文化的影響力を領土・軍事・経済力から独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-12:59",
+      "title": "データ接続",
+      "description": "文化・作品・旅行関連の36管理主体・構造と更新責任を共通管理。全59項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:1",
+      "title": "事件の独立性",
+      "description": "歴史的事件を関連主体から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:2",
+      "title": "事件基本データ",
+      "description": "発生時点・地域・関係主体・原因・結果・影響・史料を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:3",
+      "title": "事件分類",
+      "description": "二十四種類の基本事件分類と重複分類を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:4",
+      "title": "事件階層",
+      "description": "上位事件・下位事件・長期事件の階層構造を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:7",
+      "title": "因果関係",
+      "description": "複数原因・複数結果・連鎖事件を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:8",
+      "title": "因果分類",
+      "description": "八種類の因果関係分類を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:14",
+      "title": "情報伝達",
+      "description": "事件発生と情報到着の時間差を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:18",
+      "title": "ニュース履歴",
+      "description": "前後移動・未読管理・履歴検索・詳細表示を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:19",
+      "title": "通知設定",
+      "description": "ウォッチリストと任意の自動停止を採用し初期設定OFF",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:21",
+      "title": "LEGACYの独立性",
+      "description": "同時代のニュース重要度と長期的歴史的重要性を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:22",
+      "title": "LEGACY分類",
+      "description": "十六種類の基本LEGACY分類と達成・変革・悲劇を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:23",
+      "title": "LEGACY基本データ",
+      "description": "達成主体・範囲・条件・期間・指標・関連事件を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:30",
+      "title": "地域別時代",
+      "description": "世界・大陸・文明圏・国家・地域の時代区分を独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:35",
+      "title": "史料管理",
+      "description": "史料の作者・成立時点・対象事件・来歴・保存状態を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:37",
+      "title": "集合的記憶",
+      "description": "国家・民族・宗教・王朝・地域ごとの歴史的記憶を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:39",
+      "title": "歴史教育",
+      "description": "教育・口承・宗教・文化財・記念行事による記憶継承を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:43",
+      "title": "歴史検索",
+      "description": "年代・地域・主体・事件分類・重要度・因果関係による検索",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:46",
+      "title": "歴史書分類",
+      "description": "十二種類の基本歴史書分類と拡張を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:48",
+      "title": "歴史書根拠",
+      "description": "歴史書の章・参照事件・史料・統計・生成方式を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:55",
+      "title": "歴史圧縮",
+      "description": "永久ID辞書化・時系列差分・圧縮・索引による長期保存を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:56",
+      "title": "歴史出力",
+      "description": "歴史書・年代記・JSON・CSV・HTML・圧縮アーカイブの独立出力を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-13:59",
+      "title": "データ接続",
+      "description": "歴史関連の36管理主体・構造と更新責任を共通管理。全59項目を採用し",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:1",
+      "title": "世界ID",
+      "description": "世界ごとの永久IDと複数世界の独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:2",
+      "title": "世界基本データ",
+      "description": "世界生成条件・地理・原初六文明・規則・バージョンを管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:3",
+      "title": "世界生成",
+      "description": "実地球地理と原初六文明を基盤とする独自文明史の生成",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:4",
+      "title": "世界状態",
+      "description": "正式なデータ管理元を一元化し派生集計を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:11",
+      "title": "変更要求",
+      "description": "各システムの正式な更新責任と変更要求を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:13",
+      "title": "同時処理",
+      "description": "共通状態に基づく判断と因果順序を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:16",
+      "title": "決定論",
+      "description": "同一初期条件・規則・操作による歴史の再現を目標とする",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:17",
+      "title": "乱数管理",
+      "description": "シード・乱数生成方式・内部状態を保存",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:18",
+      "title": "乱数系列",
+      "description": "システム別・用途別の独立乱数系列を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:22",
+      "title": "世界線ID",
+      "description": "世界IDと世界線IDを独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:23",
+      "title": "歴史分岐",
+      "description": "過去の世界状態から独立した歴史分岐を許容",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:24",
+      "title": "世界線基本データ",
+      "description": "分岐元・分岐年代・乱数・係数・歴史を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:25",
+      "title": "主体ID",
+      "description": "分岐前の共通起源と分岐後の独立状態を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:29",
+      "title": "介入分類",
+      "description": "八種類のプレイヤー介入分類を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:31",
+      "title": "係数管理",
+      "description": "数理係数の独立管理・変更履歴・自動世俗化初期値0を維持",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:33",
+      "title": "保存分類",
+      "description": "WORLD・HISTORY・BRANCH・CHECKPOINT・SCENARIO・PARAMETERS・HISTORIAを分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:34",
+      "title": "保存情報",
+      "description": "バージョン・世界ID・年代・区画・検証情報を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:37",
+      "title": "差分保存",
+      "description": "主体・関係・台帳・乱数・状態変化の差分を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:40",
+      "title": "容量管理",
+      "description": "保存容量と復元時間を測定し保存間隔を最適化",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:53",
+      "title": "データ最適化",
+      "description": "数値配列と独立レコードの適切な使い分け",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:55",
+      "title": "描画品質",
+      "description": "描画設定によって歴史結果が変化しない構造を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:56",
+      "title": "バージョン分離",
+      "description": "八種類のバージョンを独立管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:59",
+      "title": "GitHub構造",
+      "description": "ゲーム本体・正式仕様・数理モデル・検証・変更履歴を分離",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:60",
+      "title": "整合性検証",
+      "description": "人口・土地・資源・金融・主権・ID・歴史などを検証",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:61",
+      "title": "エラー管理",
+      "description": "四段階の異常分類と処理取り消し・復旧を管理",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:64",
+      "title": "係数最適化",
+      "description": "複合評価による最適化と独立検証世界を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "DS-14:65",
+      "title": "管理主体",
+      "description": "世界管理関連の40管理主体・構造を採用",
+      "source": "docs/audit/registry/approvals-ds06-14.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:2",
+      "title": "数値分類",
+      "description": "保存量・比率・評価値・蓄積量・価格・収支・確率・流量を区別",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:3",
+      "title": "ストックとフロー",
+      "description": "蓄積量と流入・流出による収支管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:16",
+      "title": "時間遅延",
+      "description": "原因と結果の時間差を分野別に管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:21",
+      "title": "正のフィードバック",
+      "description": "発展と衰退を自己増幅する循環構造",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:23",
+      "title": "非対称性",
+      "description": "建設・破壊・減衰・復興速度を独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:27",
+      "title": "係数分離",
+      "description": "数理式と調整係数・単位・変更履歴を独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-01:32",
+      "title": "共通記述形式",
+      "description": "十二種類の記述項目による数理モデルの統一管理。全32項目を採用し",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:1",
+      "title": "球面構造",
+      "description": "北極中心の正距方位図法と球面地球モデルを採用",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:3",
+      "title": "実面積",
+      "description": "球面上のタイル実面積による人口・土地・資源計算",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:4",
+      "title": "地形構成",
+      "description": "複数地形と地表被覆・標高・傾斜の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:5",
+      "title": "技術的克服",
+      "description": "技術発展による地形制約と追加費用の軽減",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:10",
+      "title": "地域状態",
+      "description": "未開発・荒廃・辺境化・自治の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:11",
+      "title": "設備劣化",
+      "description": "建設・維持・自然劣化・破壊・復興の独立計算",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:12",
+      "title": "資源分類",
+      "description": "有限鉱物・有限エネルギー・再生可能資源・自然エネルギー流の分類",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:22",
+      "title": "交通グラフ",
+      "description": "独立した交通拠点と複数交通手段のネットワーク",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-02:35",
+      "title": "暫定係数",
+      "description": "数理係数の独立管理と検証による調整",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:2",
+      "title": "人口集団",
+      "description": "年齢・性別・民族・宗教・階級・法的身分による人口集団管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:3",
+      "title": "年齢構造",
+      "description": "六種類の年齢階層と内部年齢分布による世代交代",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:14",
+      "title": "人口回復",
+      "description": "戦争・疫病・災害後の人口回復と人口構造の長期的影響",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:15",
+      "title": "移住分類",
+      "description": "正式仕様15の十種類の移住分類と複数動機",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:26",
+      "title": "民族の独立性",
+      "description": "民族を国家・宗教・言語から独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:27",
+      "title": "民族構成",
+      "description": "人口集団別の民族構成と複数起源の管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:28",
+      "title": "帰属意識",
+      "description": "正式仕様12-Bの十一種類の独立した帰属意識",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:30",
+      "title": "言語変化",
+      "description": "母語・共通語・多言語能力・言語交代の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:36",
+      "title": "民族系譜",
+      "description": "新民族の複数起源と旧民族の永久ID保存",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:38",
+      "title": "法的身分",
+      "description": "法的身分・実際の権利・民族・階級を独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:39",
+      "title": "民族間関係",
+      "description": "信頼・親和性・差別・怨恨・協力の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:43",
+      "title": "政治的動員",
+      "description": "民族意識・不満・組織・機会による自治独立運動",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-03:49",
+      "title": "係数管理",
+      "description": "出生率・死亡率・移住率・統合速度などの暫定係数管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-04:1",
+      "title": "食糧分類",
+      "description": "食糧を栄養・保存性・生産条件の異なる品目として管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-04:13",
+      "title": "栄養分類",
+      "description": "エネルギー・蛋白質・脂質・微量栄養素の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-04:22",
+      "title": "食糧備蓄",
+      "description": "家庭・企業・共同体・政府による独立備蓄",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-04:25",
+      "title": "輸送中食糧",
+      "description": "輸送中在庫・到着時間・輸送損失の管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-04:39",
+      "title": "飢饉分類",
+      "description": "生産不足・物流途絶・購買力喪失・制度的排除による飢饉",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-04:52",
+      "title": "係数管理",
+      "description": "農業・栄養・保存・価格関連の暫定係数管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:13",
+      "title": "産業分類",
+      "description": "十二種類の基本産業と新産業の自然成立",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:14",
+      "title": "生産階層",
+      "description": "一次資源・基礎素材・加工製品・高度製品の四層生産構造",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:18",
+      "title": "技術導入",
+      "description": "理論知識・実用技術・生産能力・社会普及の四層構造との接続",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:22",
+      "title": "規模の不経済",
+      "description": "管理負担・混雑・供給制約による規模の不経済",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:24",
+      "title": "産業革命",
+      "description": "持続的な複合技術革新と産業構造変化による産業革命",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:38",
+      "title": "失業",
+      "description": "摩擦的・構造的・循環的失業と労働力不足を許容",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:39",
+      "title": "階級変化",
+      "description": "産業構造・所得・資産所有による社会階級構成の変化",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:40",
+      "title": "物質収支",
+      "description": "原材料・製品・副産物・廃棄物・輸送中在庫の収支管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:42",
+      "title": "在庫管理",
+      "description": "原材料・仕掛品・製品・戦略備蓄の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:43",
+      "title": "需要分類",
+      "description": "家庭・企業・政府・軍事・投資・外国需要を分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:57",
+      "title": "経済成長",
+      "description": "労働・資本・技術・産業構造による経済成長",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:60",
+      "title": "経済的自立",
+      "description": "政治的独立と経済的自立性を分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:62",
+      "title": "辺境経済",
+      "description": "地方共同体・非国家主体・抵抗勢力の独立経済を許容",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-05:67",
+      "title": "係数管理",
+      "description": "生産・価格・集積・投資・労働関連の暫定係数管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:2",
+      "title": "貨幣機能",
+      "description": "交換手段・価値尺度・価値保存・債務決済の独立評価",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:8",
+      "title": "貨幣供給",
+      "description": "現金・預金・信用貨幣の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:14",
+      "title": "複式簿記",
+      "description": "金融主体の資産・負債・純資産の収支管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:20",
+      "title": "銀行間市場",
+      "description": "銀行間決済・準備資産・短期資金調達の管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:26",
+      "title": "中央銀行制度",
+      "description": "政策目的・独立性・発行権・政府との関係を管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:29",
+      "title": "財政主体",
+      "description": "国家・地方政府・国際連合・亡命政府の独立財政",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:43",
+      "title": "財政と主権",
+      "description": "財政依存と法的主権・実効的政策自律性を分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:45",
+      "title": "資産分類",
+      "description": "DS-09の八種類の資産分類と複数評価方式を採用",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:61",
+      "title": "為替制度",
+      "description": "変動・固定・管理変動・通貨バスケット・共通通貨を許容",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:64",
+      "title": "国際収支",
+      "description": "経常収支・資本移転・金融取引・外貨準備の整合管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:67",
+      "title": "外貨準備",
+      "description": "決済需要・為替介入・輸入保障による外貨準備管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:72",
+      "title": "通貨統合",
+      "description": "共通通貨・中央銀行・財政移転を独立した統合要素として管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:81",
+      "title": "金融危機分類",
+      "description": "八種類の基本金融危機と複合危機を採用",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:86",
+      "title": "文明間金融関係",
+      "description": "領土・軍事力と独立した文明間の債権債務関係",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-06:90",
+      "title": "係数管理",
+      "description": "信用・金利・物価・為替・資産価格関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:7",
+      "title": "独立国家",
+      "description": "原初文明の承認を必要としない国家形成を許容",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:9",
+      "title": "国家状態",
+      "description": "独立・衛星・保護・傀儡・未承認・亡命・崩壊状態を独立評価",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:27",
+      "title": "正統性分類",
+      "description": "歴史・王朝・宗教・民意・法制度・統治実績・国際承認・権威承認の八軸",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:39",
+      "title": "政治制度",
+      "description": "正式仕様05の十種類の政治制度構成要素を独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:40",
+      "title": "思想と制度",
+      "description": "政治思想・法的制度・実際の権力構造を分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:41",
+      "title": "制度形成",
+      "description": "社会構造・歴史・思想・権力関係による政治制度形成",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:45",
+      "title": "司法制度",
+      "description": "司法独立性・法治・政治的介入の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:55",
+      "title": "政治体制分類",
+      "description": "実際の制度構成から政治体制を分類し固定的進化順序を設けない",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:64",
+      "title": "地方自立",
+      "description": "地方財政・軍事・行政・正統性の独立発展",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:77",
+      "title": "政権交代",
+      "description": "国家存続と独立した政府・統治者の交代",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-07:86",
+      "title": "係数管理",
+      "description": "国家形成・行政負担・正統性・制度慣性などの暫定係数管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:1",
+      "title": "思想の独立性",
+      "description": "思想を国家・政党・宗教・人物から独立した存在として管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:2",
+      "title": "思想分類",
+      "description": "政治・経済・社会・宗教・哲学の五種類の重複可能な思想分類",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:11",
+      "title": "思想系譜",
+      "description": "原思想・派生思想・融合思想の永久的系譜管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:34",
+      "title": "階級の独立性",
+      "description": "社会階級・職業・法的身分・民族・宗教を分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:37",
+      "title": "階級資産",
+      "description": "階級別所得・資産・負債・土地所有の管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:46",
+      "title": "産業と階級",
+      "description": "産業構造変化による階級人口と権力の変化",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:62",
+      "title": "政党内派閥",
+      "description": "党内の思想・人物・階級・地域別派閥を管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:69",
+      "title": "政党合法性",
+      "description": "合法・制限・非合法・地下・亡命状態を管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:93",
+      "title": "運動目的",
+      "description": "改革・政権交代・自治・独立・復古・革命などを分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:108",
+      "title": "政治的暴力",
+      "description": "政治的暴力・弾圧・社会的影響を抽象的事件として管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-08:114",
+      "title": "係数管理",
+      "description": "思想形成・普及・階級移動・組織化・革命関連の暫定係数管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:1",
+      "title": "宗教の独立性",
+      "description": "宗教を国家・民族・思想・宗教組織から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:7",
+      "title": "補助教義",
+      "description": "財産共有・商業倫理・国家主権・自然環境への宗教的態度",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:8",
+      "title": "宗教構造",
+      "description": "八種類の宗教構造と構造の多様性",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:10",
+      "title": "教義独立性",
+      "description": "各教義評価軸の機械的連動を禁止",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:12",
+      "title": "原初文明",
+      "description": "原初六文明の宗教形成上の初期優位性",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:30",
+      "title": "宗教組織",
+      "description": "宗教と宗教組織の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:36",
+      "title": "宗教施設",
+      "description": "礼拝所・神殿・修道院・学校・病院などの独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:37",
+      "title": "施設権利",
+      "description": "施設所有・管理・宗教所属・利用権の分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:48",
+      "title": "宗派独立性",
+      "description": "宗派の永久ID・教義・組織・信仰人口管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:66",
+      "title": "自動世俗化",
+      "description": "自動世俗化係数の初期値0を維持",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:73",
+      "title": "権威独立性",
+      "description": "宗教的権威と領土・軍事力・信仰人口の分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:74",
+      "title": "権威承認",
+      "description": "国家・宗教組織・聖職者・個人による独立した承認",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:78",
+      "title": "聖地",
+      "description": "聖地の独立永久IDと宗教的意味の保存",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:79",
+      "title": "聖地権利",
+      "description": "聖地所有・実効支配・管理・アクセス権を分離",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:85",
+      "title": "聖地管理",
+      "description": "共同管理・中立化・国際保護を許容",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:89",
+      "title": "思想の独立",
+      "description": "宗教由来の思想が他宗教・無所属人口へ普及",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:100",
+      "title": "宗教消滅",
+      "description": "信仰共同体消滅後も永久IDを保存",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-09:107",
+      "title": "係数管理",
+      "description": "宗教成立・伝播・分裂・信仰慣性関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm01-09.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:1",
+      "title": "人物独立性",
+      "description": "人物を国家・王朝・官位・思想・宗教から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:7",
+      "title": "能力独立性",
+      "description": "能力・人格・思想・宗教・社会階級を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:14",
+      "title": "人物関係",
+      "description": "忠誠・信頼・友情・対立・師弟関係を独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:16",
+      "title": "王朝独立性",
+      "description": "王朝と国家を独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:17",
+      "title": "家系分類",
+      "description": "王家・貴族・政治家・商家・宗教家・軍人・学者家系を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:23",
+      "title": "婚姻独立性",
+      "description": "婚姻と国家統合を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:29",
+      "title": "官位独立性",
+      "description": "称号・官位・役職・法的権限・実効権力を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:33",
+      "title": "任命関係",
+      "description": "任命者・被任命者・役職・期間・承認を管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:34",
+      "title": "権限委任",
+      "description": "権限範囲・期間・再委任・撤回条件を管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:40",
+      "title": "継承候補",
+      "description": "法的継承権と実際の候補者を管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:62",
+      "title": "権威分類",
+      "description": "正式仕様08の六種類の文明的権威",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:63",
+      "title": "権威独立性",
+      "description": "権威と領土・軍事・人口・国家主権を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:71",
+      "title": "依存独立性",
+      "description": "権威依存と政治的服従を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:99",
+      "title": "解放戦争",
+      "description": "原初文明の解放運動と支援主体の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:103",
+      "title": "移転先自律",
+      "description": "移転先の依存・自律・独立の可逆的変化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:117",
+      "title": "人物百科",
+      "description": "死亡人物を含む人物百科事典の永久保存",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:118",
+      "title": "王朝百科",
+      "description": "断絶王朝を含む王朝百科事典の永久保存",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-10:123",
+      "title": "係数管理",
+      "description": "能力成長・継承危機・権威・王朝記憶関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:1",
+      "title": "統合独立性",
+      "description": "国家統合を領土合併・民族融合・経済統合から分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:5",
+      "title": "統合費用",
+      "description": "主権喪失・制度変更・財政負担による統合費用",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:10",
+      "title": "主権分類",
+      "description": "正式仕様12の八種類の主権",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:11",
+      "title": "主権委任",
+      "description": "分野別主権委任率の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:12",
+      "title": "法的主権",
+      "description": "法的主権と実効主権を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:13",
+      "title": "統合度",
+      "description": "分野別主権委任による総合統合度",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:14",
+      "title": "共同機関",
+      "description": "十種類の共同機関の独立成立",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:31",
+      "title": "経済統合段階",
+      "description": "六種類の経済統合制度を独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:57",
+      "title": "統治階層",
+      "description": "直轄領・構成国・自治領・保護国などの独立統治",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:64",
+      "title": "帝国縮小",
+      "description": "自発的な属国独立承認・領土縮小を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:68",
+      "title": "独立運動",
+      "description": "不満・帰属意識・組織・機会による独立運動",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:69",
+      "title": "独立成立",
+      "description": "独立運動発生と独立成功を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:70",
+      "title": "独立支持",
+      "description": "住民支持と独立国家維持能力を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:71",
+      "title": "独立段階",
+      "description": "自治要求・主権要求・事実上独立・正式独立",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:72",
+      "title": "独立可逆性",
+      "description": "自治保障・交渉による独立運動沈静化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:74",
+      "title": "独立状態",
+      "description": "法的独立・実効統治・国際承認・経済軍事自立を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:76",
+      "title": "少数民族",
+      "description": "分裂後の少数民族・市民権・居住権・財産権を独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:88",
+      "title": "対外依存",
+      "description": "独立後の外国援助・金融・市場依存",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:89",
+      "title": "独立後復興",
+      "description": "独立後の経済衰退・復興・繁栄を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:90",
+      "title": "経済結果非強制",
+      "description": "独立後の経済結果を固定しない",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:92",
+      "title": "住民意思独立",
+      "description": "住民意思に反する国家分割を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:98",
+      "title": "分割経済競争",
+      "description": "異なる制度下での独立した経済発展",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:117",
+      "title": "LEGACY",
+      "description": "国家統合・帝国・独立・国際分割・再統一・復興の歴史評価",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:118",
+      "title": "時間刻み",
+      "description": "統合・主権・共同体・分裂・再統一の個別更新間隔",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:120",
+      "title": "係数管理",
+      "description": "統合・分裂・覇権・帰属意識関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-11:123",
+      "title": "検証条件",
+      "description": "人口資産保存・主権整合・帝国多様性・経済分裂・長期創発性の検証。全123項目を採用し",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:1",
+      "title": "外交多次元性",
+      "description": "正式仕様10の十二種類の外交評価軸を独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:6",
+      "title": "外交独立性",
+      "description": "外交関係を領土・思想・宗教・経済関係から独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:9",
+      "title": "恩怨独立性",
+      "description": "歴史的恩義と怨恨の同時存在を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:16",
+      "title": "和解独立性",
+      "description": "歴史的事実を消去せず現在の外交関係を改善",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:28",
+      "title": "複数脅威",
+      "description": "複数の共通脅威を独立評価",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:36",
+      "title": "条約分類",
+      "description": "正式仕様10の十四種類の基本条約",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:37",
+      "title": "条約独立性",
+      "description": "条約の永久ID・締結主体・条件・期間の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:40",
+      "title": "条約条件",
+      "description": "発効・履行・脱退・違反条件を管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:43",
+      "title": "不履行分類",
+      "description": "不可抗力と意図的条約違反を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:78",
+      "title": "危機段階",
+      "description": "抗議・交渉・制裁・断交・軍事緊張の段階管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:81",
+      "title": "参戦独立性",
+      "description": "同盟義務と実際の参戦を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:84",
+      "title": "新対立形成",
+      "description": "冷戦終結後の新たな対立構造を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:91",
+      "title": "官民関係分離",
+      "description": "政府間関係と民間関係の独立変化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:94",
+      "title": "外交動態",
+      "description": "構造的外交関係への緩やかな収束と事件による急変",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-12:102",
+      "title": "係数管理",
+      "description": "外交調整・記憶減衰・脅威・親和性関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:1",
+      "title": "戦争独立性",
+      "description": "戦争を国家・軍事組織・外交関係から独立した永久IDで管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:2",
+      "title": "戦争分類",
+      "description": "正式仕様11の十四種類の重複可能な戦争属性",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:4",
+      "title": "参戦目的",
+      "description": "参戦主体ごとの独立した戦争目的",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:13",
+      "title": "軍事組織独立性",
+      "description": "中央軍・王朝軍・地方軍・宗教軍・抵抗勢力の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:30",
+      "title": "地理的制約",
+      "description": "地形・気候・距離による軍事活動制約",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:33",
+      "title": "軍事物資保存",
+      "description": "軍事物資の生産・消費・損失の整合管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:55",
+      "title": "占領財政",
+      "description": "占領地収入と占領維持費用の独立計算",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:58",
+      "title": "占領抵抗",
+      "description": "自治・独立・旧国家復興運動との接続",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:60",
+      "title": "占領人権",
+      "description": "法的権利・実際の権利・住民被害の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:62",
+      "title": "占領形態",
+      "description": "直接統治・自治・保護国・傀儡・国際管理を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:63",
+      "title": "占領可逆性",
+      "description": "占領状態から自治・独立・再統合への移行",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:65",
+      "title": "内戦主体",
+      "description": "内戦勢力の独立ID・人口支持・財政・行政・軍事",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:66",
+      "title": "革命独立性",
+      "description": "革命と内戦を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:72",
+      "title": "内戦外交",
+      "description": "内戦勢力による独立した外交関係",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:79",
+      "title": "受援自律性",
+      "description": "受援主体と支援主体の独立した目的",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:82",
+      "title": "世界大戦",
+      "description": "人口・経済・地理・文明的影響による世界大戦分類",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:84",
+      "title": "戦争陣営",
+      "description": "複数陣営と中立主体の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:88",
+      "title": "停戦",
+      "description": "停戦条件・期間・監視・履行・違反を管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:90",
+      "title": "講和条件",
+      "description": "領土・主権・財政・政治・王朝・権威・軍事・経済・社会条件",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:103",
+      "title": "文明復興",
+      "description": "宗教・学術・文化・経済の独立した復興",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-13:115",
+      "title": "係数管理",
+      "description": "軍事維持・疲労・占領・介入・復興関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:1",
+      "title": "辺境分類",
+      "description": "正式仕様17の四種類の重複可能な辺境分類",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:2",
+      "title": "辺境独立性",
+      "description": "辺境率・未開発率・荒廃率・経済活動率を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:6",
+      "title": "辺境可逆性",
+      "description": "辺境化・自治・再統合・独立の可逆的変化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:8",
+      "title": "辺境経済独立性",
+      "description": "政治的辺境化と経済活動の停止を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:10",
+      "title": "領土独立性",
+      "description": "法的領有と実効統治主体を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:15",
+      "title": "統治空白",
+      "description": "国家統治が及ばない地域の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:18",
+      "title": "主体分類",
+      "description": "正式仕様17の十二種類の重複可能な非国家主体属性",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:19",
+      "title": "主体独立性",
+      "description": "非国家主体の永久IDと独立した組織管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:23",
+      "title": "主体思想",
+      "description": "思想・宗教・政治目的の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:33",
+      "title": "資産権利",
+      "description": "法的所有・管理・利用権・稼働状態を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:34",
+      "title": "資産劣化",
+      "description": "維持管理不足による設備劣化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:44",
+      "title": "辺境交易",
+      "description": "国家国境と独立した地域間交易",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:58",
+      "title": "主体間外交",
+      "description": "非国家主体間の独立した外交関係",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:63",
+      "title": "支援依存",
+      "description": "外部資源への依存度の独立評価",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:72",
+      "title": "国家承認",
+      "description": "実効統治・法的独立・国際承認を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:85",
+      "title": "独立承認",
+      "description": "中央政府による自発的独立承認",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:95",
+      "title": "国際管理",
+      "description": "国際管理・共同行政・中立地域を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:99",
+      "title": "主権独立性",
+      "description": "外国資源開発と政治的主権移転を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:111",
+      "title": "文明復興",
+      "description": "国家復興と独立した文明機能復興",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-14:115",
+      "title": "係数管理",
+      "description": "辺境化・復興・組織成立・自治関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:1",
+      "title": "学術分類",
+      "description": "正式仕様18の十六種類の学術分野",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:2",
+      "title": "学術独立性",
+      "description": "学術分野ごとの独立した発展",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:3",
+      "title": "科学知識",
+      "description": "科学知識の独立した蓄積量管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:6",
+      "title": "技術前提条件",
+      "description": "物理的・理論的・産業的前提条件の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:18",
+      "title": "研究者独立性",
+      "description": "研究者と国家・学術機関・宗教を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:20",
+      "title": "学術機関独立性",
+      "description": "学術機関の永久ID・財政・人材・設備管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:26",
+      "title": "原初文明",
+      "description": "原初六文明の学術形成上の初期優位性",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:32",
+      "title": "発見独立性",
+      "description": "科学的発見と技術実用化を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:34",
+      "title": "独立発見",
+      "description": "複数文明における同一原理の独立発見",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:36",
+      "title": "研究成果",
+      "description": "論文・書物・設計図・実験記録の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:50",
+      "title": "産業革命",
+      "description": "複数産業の生産性・動力・設備・労働構造変化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:74",
+      "title": "文明復興",
+      "description": "国家復興と独立した科学技術復興",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:76",
+      "title": "医療能力",
+      "description": "八種類の独立した医療能力評価",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:77",
+      "title": "医学独立性",
+      "description": "医学知識・治療技術・医療提供能力を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:79",
+      "title": "医療施設",
+      "description": "病院・診療施設の設備・人員・維持管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:91",
+      "title": "疾病独立性",
+      "description": "疾病の永久IDと独立した疾病属性管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:92",
+      "title": "疾病分類",
+      "description": "感染性疾病と非感染性疾病を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:94",
+      "title": "感染状態",
+      "description": "感受性・潜伏・感染性・回復免疫・死亡の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:96",
+      "title": "発症独立性",
+      "description": "感染・発症・感染性・重症化を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:100",
+      "title": "人口保存",
+      "description": "感染状態と総人口の整合管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:127",
+      "title": "学術権威独立性",
+      "description": "知識量・研究能力・国際承認を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-15:138",
+      "title": "係数管理",
+      "description": "研究・普及・知識保存・医療・感染症関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:1",
+      "title": "環境独立性",
+      "description": "地理情報と動的環境情報を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:4",
+      "title": "環境状態",
+      "description": "気温・降水・土壌・水・森林・生態系・汚染・資源の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:5",
+      "title": "地形変化",
+      "description": "侵食・堆積・火山・海面変動による地形変化",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:6",
+      "title": "地理接続",
+      "description": "SM-02の球面地理・地形・資源情報との接続",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:9",
+      "title": "降水変動",
+      "description": "地形・季節・海洋・気候による降水変動",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:10",
+      "title": "自然気候",
+      "description": "文明活動と独立した自然気候変動",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:14",
+      "title": "温室効果",
+      "description": "排出・吸収・蓄積による温室効果状態管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:22",
+      "title": "森林独立性",
+      "description": "森林面積と森林資源量を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:30",
+      "title": "流域管理",
+      "description": "政治的国境から独立した河川流域管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:32",
+      "title": "水利用独立性",
+      "description": "取水・純消費・排水・再利用を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:37",
+      "title": "水利設備",
+      "description": "ダム・灌漑・上下水道の実際の設備管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:41",
+      "title": "資源分類",
+      "description": "枯渇性・再生可能・フロー型資源を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:48",
+      "title": "資源再利用",
+      "description": "回収資源・リサイクル資源の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:56",
+      "title": "環境負荷分類",
+      "description": "八種類の環境負荷を独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:63",
+      "title": "生態系",
+      "description": "地域別生態系と生物群の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:67",
+      "title": "災害分類",
+      "description": "正式仕様18の八種類の自然災害",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:68",
+      "title": "災害独立性",
+      "description": "災害の永久ID・発生地域・強度・期間管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:94",
+      "title": "標高分布",
+      "description": "タイル内部の標高分布管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:98",
+      "title": "領土独立性",
+      "description": "陸地面積減少と国家ID・民族・文化を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:100",
+      "title": "新規陸地",
+      "description": "海面低下・堆積・火山による陸地形成",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-16:120",
+      "title": "係数管理",
+      "description": "気候・資源・汚染・災害・復興関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:1",
+      "title": "文化分類",
+      "description": "正式仕様12-Cの十種類の文化分野",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:2",
+      "title": "文化独立性",
+      "description": "文化と国家・民族・宗教・思想・言語を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:3",
+      "title": "文化永久ID",
+      "description": "文化様式の永久IDと歴史系譜",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:8",
+      "title": "芸術家独立性",
+      "description": "芸術家と国家・民族・宗教・支援者を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:30",
+      "title": "多文化共存",
+      "description": "文化的同化・共存・融合を独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:32",
+      "title": "文化財分類",
+      "description": "正式仕様14-Bの十二種類の文化財",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:33",
+      "title": "文化財永久ID",
+      "description": "創作者・制作年・制作地・関連事件の永久管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:52",
+      "title": "歴史情報独立性",
+      "description": "システム歴史記録と文明の認識を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:53",
+      "title": "歴史情報分類",
+      "description": "事実・資料・伝承・解釈・政治的主張を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:60",
+      "title": "主張独立性",
+      "description": "歴史的主張と法的領有・住民意思を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:70",
+      "title": "文化経済独立性",
+      "description": "文化産業による小国の経済繁栄を許容",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:72",
+      "title": "旅行独立性",
+      "description": "一時的旅行と恒久的移住を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:79",
+      "title": "観光地形成",
+      "description": "文化・自然・歴史・交通による観光地成立",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:99",
+      "title": "文化覇権独立性",
+      "description": "文化的覇権と軍事・経済・領土を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:112",
+      "title": "文化百科",
+      "description": "文化様式・芸術家・文化財の永久百科事典",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:115",
+      "title": "係数管理",
+      "description": "文化創造・伝播・保存・観光関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-17:118",
+      "title": "検証条件",
+      "description": "文化独立性・文化財保存・観光人口経済整合・長期創発性の検証。全118項目を採用し",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:1",
+      "title": "歴史五階層",
+      "description": "EVENT・NEWS・LEGACY・CHRONICLE・HISTORIAの独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:3",
+      "title": "歴史独立性",
+      "description": "歴史記録と現在の世界状態を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:5",
+      "title": "歴史分類",
+      "description": "十六種類の重複可能な歴史分野",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:6",
+      "title": "歴史主体",
+      "description": "国家・文明・人物・民族・宗教・思想などの独立した歴史",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:7",
+      "title": "イベントID",
+      "description": "歴史イベントの永久ID",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:8",
+      "title": "イベント時刻",
+      "description": "発生日時・終了日時・継続期間の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:13",
+      "title": "因果分類",
+      "description": "直接原因・促進要因・背景条件・抑制要因",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:17",
+      "title": "因果寄与",
+      "description": "複数原因の寄与度と不確実性の管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:25",
+      "title": "ニュース履歴",
+      "description": "過去ニュース・検索・分類・未読管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:26",
+      "title": "ニュース停止",
+      "description": "重大事件による任意の自動停止・初期OFF",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:28",
+      "title": "評価独立性",
+      "description": "当時の重大性と後世の歴史的重要性を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:36",
+      "title": "LEGACY独立性",
+      "description": "LEGACYとニュース・単純なゲーム実績を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:37",
+      "title": "LEGACY分類",
+      "description": "二十四種類の主要LEGACY群",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:57",
+      "title": "分野別黄金時代",
+      "description": "経済・文化・科学などの独立した黄金時代",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:64",
+      "title": "時代自然生成",
+      "description": "世界状態の構造変化による時代区分",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:69",
+      "title": "時代転換",
+      "description": "持続的構造変化による時代転換",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:83",
+      "title": "歴史主張独立性",
+      "description": "歴史的主張と現在の権利・法的領有を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:86",
+      "title": "人物影響独立性",
+      "description": "歴史的影響の大きさと道徳的評価を分離",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:93",
+      "title": "年代記分類",
+      "description": "世界・国家・文明・人物・分野別年代記",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:95",
+      "title": "歴史地図",
+      "description": "過去の世界地図の復元",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:96",
+      "title": "歴史地図分類",
+      "description": "領土・民族・宗教・思想・経済・人口などの歴史地図",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:99",
+      "title": "歴史検索",
+      "description": "時代・地域・主体・分類・重大性による検索",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:101",
+      "title": "歴史書分類",
+      "description": "世界史・文明史・国家史・王朝史・人物史など",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:107",
+      "title": "歴史書独立性",
+      "description": "外部AIを必要としない規則ベース生成",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:113",
+      "title": "歴史百科",
+      "description": "全主要主体の永久百科事典",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:114",
+      "title": "百科相互参照",
+      "description": "人物・国家・宗教・思想・事件の相互リンク",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:117",
+      "title": "四層保存",
+      "description": "HOT・WARM・COLD・CACHEによるデータ管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:126",
+      "title": "歴史分岐",
+      "description": "過去の世界状態からの分岐世界生成",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:127",
+      "title": "分岐独立性",
+      "description": "元世界の歴史を上書きしない",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    },
+    {
+      "id": "SM-18:133",
+      "title": "係数管理",
+      "description": "歴史評価・LEGACY・時代区分関連係数の独立管理",
+      "source": "docs/audit/registry/approvals-sm10-18.json",
+      "status": "candidate"
+    }
+  ]
+}
