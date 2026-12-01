@@ -1,0 +1,9 @@
+import * as d3 from "d3-geo";
+import {feature} from "topojson-client";
+import {createCanvas} from "@napi-rs/canvas";
+import {readFile,writeFile,mkdir} from "node:fs/promises";
+const w=JSON.parse(await readFile("world/data/earth-v1.json","utf8")),geo=JSON.parse(await readFile("node_modules/world-atlas/land-110m.json","utf8")),land=feature(geo,geo.objects.land);
+const cities=[["パリ",2.3522,48.8566,3],["マルセイユ",5.3698,43.2965,2],["リヨン",4.8357,45.764,2],["トゥールーズ",1.4442,43.6047,2],["ニース",7.262,43.7102,1],["ナント",-1.5536,47.2184,1],["モンペリエ",3.8767,43.6119,1],["ストラスブール",7.7521,48.5734,1],["ボルドー",-0.5792,44.8378,1],["リール",3.0573,50.6292,1],["レンヌ",-1.6778,48.1173,1],["ルーアン",1.0993,49.4432,1],["ディジョン",5.0415,47.322,1],["ブレスト",-4.4861,48.3904,1],["ランス",4.0317,49.2583,1],["オルレアン",1.9093,47.9029,1]];
+const projection=d3.geoAzimuthalEquidistant().rotate([0,-90]).scale(348/Math.PI).translate([360,360]).clipAngle(179.999);
+await mkdir("world/maps",{recursive:true});
+for(const mode of ["terrain","temp","soil","nation","population"]){const c=createCanvas(720,720),ctx=c.getContext("2d"),path=d3.geoPath(projection,ctx);ctx.fillStyle=mode==="population"?"#091522":"#173e58";ctx.fillRect(0,0,720,720);ctx.save();ctx.beginPath();ctx.arc(360,360,348,0,Math.PI*2);ctx.clip();ctx.beginPath();path(land);ctx.fillStyle=mode==="population"?"#1d3035":"#647b60";ctx.fill();if(mode!=="population"){ctx.save();ctx.clip();for(const t of w.tiles){ctx.fillStyle=mode==="temp"?"hsl("+Math.max(0,Math.min(240,120-t.environment.temperatureC*5))+" 65% 55%)":mode==="soil"?"hsl("+t.environment.fertility*110+" 50% 45%)":mode==="nation"?"#89948e":t.terrain.mountain>.42?"#967b62":t.terrain.hills>.30?"#a6a06a":t.terrain.wetland>.09?"#629e9a":"#78965e";ctx.beginPath();path({type:"Polygon",coordinates:[t.ring]});ctx.fill();ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.7;ctx.stroke()}ctx.restore()}ctx.restore();await writeFile("world/maps/"+mode+".png",c.toBuffer("image/png"))}

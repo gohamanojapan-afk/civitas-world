@@ -48,3 +48,6 @@ Tap selects only; plus zooms around selected tile. Terrain mode colors provision
 
 ## R02L area rendering and pan
 Global thematic land cells render spherical polygons with matching edge color and coastline clipping instead of dots. Population lights remain points. Regional pointer drag pans on release; 6 CSS pixel threshold separates selection from drag. No real terrain data added. Runtime and performance pending.
+
+## R02M static global map images and directional controls
+Build five fixed PNG backgrounds offline from fixed Earth; global view only blits selected image, with city lights and selection overlay. Regional drag removed; directional buttons move 180 canvas pixels per press. Candidate activation after PNG generation. Climate and terrain remain synthetic.
