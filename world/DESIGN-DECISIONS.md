@@ -99,3 +99,6 @@ User intends personal use initially. Public redistribution is a separate licensi
 
 ## GEO-05 reference contract
 Separate immutable soil properties, modern vegetation reference and agricultural suitability from dynamic fertility and land use. Candidate sources SoilGrids, ESA WorldCover and FAO GAEZ; no license or source acquisition verified yet. Null means unknown. Initial executable contract validates all 29136 permanent IDs; no invented measurements and no publication of external data. Workflow validates locally without committing empty reference output. Future source adapters must record units, depth, period, provenance, license and coverage.
+
+## GEO-05 SoilGrids candidate sampling
+Source license CC BY 4.0 per https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_02.html . Use geodata soil_world 30 arcsecond aggregated predictions, 0–5 cm, center sampling; not measured tile averages or historic soil. Four properties in physical units, null missing, range and ID checks, generated raster hashes and attribution. Workflow artifact only until coverage and units verified; vegetation and suitability remain null. Actual download success pending.
