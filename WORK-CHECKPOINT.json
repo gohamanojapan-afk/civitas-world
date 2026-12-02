@@ -34,7 +34,8 @@
     "GEO-02 terrain candidate workflow and generated Pages deployment successful; observer integration source added",
     "GEO-02 observer Pages deployment confirmed; GEO-03 Natural Earth hydrography offline candidate builder added",
     "GEO-03 both source downloads succeeded; geometry repair and exclusion audit added after first build failed",
-    "GEO-03 generated 883 features (477 river lines, 406 lakes), seven audited exclusions; generated Pages deployment succeeded; global overlay and regional water outlines integrated in observer source"
+    "GEO-03 generated 883 features (477 river lines, 406 lakes), seven audited exclusions; generated Pages deployment succeeded; global overlay and regional water outlines integrated in observer source",
+    "GEO-03 observer Pages deployment succeeded; offline permanent tile water intersection candidate added"
   ],
   "unverified": [
     "browser runtime",

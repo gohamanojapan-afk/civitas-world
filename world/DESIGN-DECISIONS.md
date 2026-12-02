@@ -75,3 +75,6 @@ Run 46770708879 downloaded both archives successfully but failed on invalid rive
 
 ## GEO-03 observer candidate
 Run 46790794288 succeeded: 477 of 478 river features and 406 of 412 lakes retained; one empty river and six duplicate lakes excluded, audit recorded. Generated revision Pages run 46790847284 succeeded. Observer terrain mode composites cached global PNG and regional projected water outlines; other modes unchanged. Modern water features are reference only, including possible reservoirs. Regional geometry fetch is optional to preserve startup. Browser alignment and performance pending; tile links and flow topology not yet implemented.
+
+## GEO-03 tile water links candidate
+Observer Pages run 46791407772 succeeded. Offline spatial index intersects projected permanent tile rings with 883 cartographic water features in a north polar azimuthal equidistant CRS continuous across the antimeridian. All 29136 tile IDs retained, source hashes and unmatched feature IDs recorded. Empty links mean no mapped feature intersection, not absence of water. Projected straight segments approximate geographic curves; no water fractions, flow direction, discharge or navigability inferred. Execution and geographic spot checks pending.
