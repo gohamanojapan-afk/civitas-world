@@ -32,7 +32,8 @@
     "GEO-01 Pages deployment confirmed; GEO-02 candidate offline elevation sampling workflow",
     "GEO-02 ETOPO sampling validated for 29136 tiles; generated sidecar Pages deployment successful; offline terrain candidate builder added",
     "GEO-02 terrain candidate workflow and generated Pages deployment successful; observer integration source added",
-    "GEO-02 observer Pages deployment confirmed; GEO-03 Natural Earth hydrography offline candidate builder added"
+    "GEO-02 observer Pages deployment confirmed; GEO-03 Natural Earth hydrography offline candidate builder added",
+    "GEO-03 both source downloads succeeded; geometry repair and exclusion audit added after first build failed"
   ],
   "unverified": [
     "browser runtime",

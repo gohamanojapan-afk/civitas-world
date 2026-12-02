@@ -69,3 +69,6 @@ Terrain candidate run 46766774997 and generated revision Pages run 46766805388 s
 
 ## GEO-03 hydrography candidate
 GEO-02 observer deployment 46770044081 succeeded. Natural Earth public-domain 1:50m rivers/lake centerlines and lakes are candidate visual sources; archive SHA256 recorded. Offline conversion preserves source names and geometries, assigns stable source-derived IDs, and produces a separate transparent global overlay using the fixed north-polar projection. No flow direction, discharge, watershed membership or navigability inferred from these cartographic features. HydroBASINS/HydroRIVERS evaluation and tile association remain pending. Existing raster and IDs unchanged.
+
+## GEO-03 source geometry repair
+Run 46770708879 downloaded both archives successfully but failed on invalid river geometry. Candidate repair uses Shapely make_valid and retains only geometry components matching the source feature dimension; empty, unrepaired and duplicate geometries are excluded with row-level audit. No silent exclusions. Repair and coverage must be reviewed before activation.
