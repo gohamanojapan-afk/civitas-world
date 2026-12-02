@@ -111,3 +111,6 @@ Soil audit and publication succeeded; 25620 complete tiles, 3516 incomplete. Sep
 
 ## GEO-05 land cover correction
 Run 46805720900 failed because landcover(var,path) requires var. Installed package help identifies ESA WorldCover 2020 v100, CC BY 4.0, 30 arcsecond class fractions, DOI 10.5281/zenodo.5571936. Replaces provisional MODIS classification entirely. Sample eleven class rasters sequentially; preserve raw values pending scale/closure audit. No historical vegetation inference, no automatic publication.
+
+## GEO-05 land cover audit
+Run 46806253133 succeeded, artifact 15568782669. All eleven class fractions sampled in [0,1], 26571 complete, sum extrema 0.9999999519059202 and 1.0000000487780198. Independent audit checks exact IDs, Earth hash, class keys, license metadata, range and closure tolerance 1e-6; no normalization. Joint complete soil/cover count recorded. Separate landcover-v1.json, modern reference only, center sample not whole tile fraction. Geographic and browser verification pending.
