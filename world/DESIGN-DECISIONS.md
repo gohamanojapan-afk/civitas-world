@@ -105,3 +105,6 @@ Source license CC BY 4.0 per https://docs.isric.org/globaldata/soilgrids/SoilGri
 
 ## GEO-05 soil candidate audit
 Sampling run 46799354925 succeeded, artifact 15565322890. geodata soil_world documentation confirms pH, g/kg, percent units and CC BY 4.0 (https://rspatial.github.io/geodata/reference/soil_grids.html). Independent artifact audit checks Earth hash, permanent IDs, ranges, joint coverage, texture closure (1 percentage point tolerance, fail rather than normalize), missing fields and license metadata before committing candidate. Geographic spot checks, observer and dynamic fertility remain unverified.
+
+## GEO-05 modern land cover exploratory adapter
+Soil audit and publication succeeded; 25620 complete tiles, 3516 incomplete. Separate modern land cover candidate workflow probes geodata landcover API. Source identity, classification, year, license and API signature must be verified against actual output before accepting or publishing; proposed IGBP mapping is provisional and must not be used if source differs. Artifact only, no automatic commit. Modern anthropogenic cover is not historical potential vegetation.
