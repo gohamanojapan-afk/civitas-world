@@ -72,3 +72,6 @@ GEO-02 observer deployment 46770044081 succeeded. Natural Earth public-domain 1:
 
 ## GEO-03 source geometry repair
 Run 46770708879 downloaded both archives successfully but failed on invalid river geometry. Candidate repair uses Shapely make_valid and retains only geometry components matching the source feature dimension; empty, unrepaired and duplicate geometries are excluded with row-level audit. No silent exclusions. Repair and coverage must be reviewed before activation.
+
+## GEO-03 observer candidate
+Run 46790794288 succeeded: 477 of 478 river features and 406 of 412 lakes retained; one empty river and six duplicate lakes excluded, audit recorded. Generated revision Pages run 46790847284 succeeded. Observer terrain mode composites cached global PNG and regional projected water outlines; other modes unchanged. Modern water features are reference only, including possible reservoirs. Regional geometry fetch is optional to preserve startup. Browser alignment and performance pending; tile links and flow topology not yet implemented.

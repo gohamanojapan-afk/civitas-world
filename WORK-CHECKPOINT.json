@@ -33,7 +33,8 @@
     "GEO-02 ETOPO sampling validated for 29136 tiles; generated sidecar Pages deployment successful; offline terrain candidate builder added",
     "GEO-02 terrain candidate workflow and generated Pages deployment successful; observer integration source added",
     "GEO-02 observer Pages deployment confirmed; GEO-03 Natural Earth hydrography offline candidate builder added",
-    "GEO-03 both source downloads succeeded; geometry repair and exclusion audit added after first build failed"
+    "GEO-03 both source downloads succeeded; geometry repair and exclusion audit added after first build failed",
+    "GEO-03 generated 883 features (477 river lines, 406 lakes), seven audited exclusions; generated Pages deployment succeeded; global overlay and regional water outlines integrated in observer source"
   ],
   "unverified": [
     "browser runtime",
@@ -47,7 +48,7 @@
     "R02H browser runtime and startup timings",
     "GEO-01 visual alignment and browser runtime",
     "GEO-02 observer runtime, land-only sampling, legacy save behavior and simulation baseline migration",
-    "GEO-03 source downloads, geometry conversion, map alignment, tile associations, flow topology and basin coverage"
+    "GEO-03 visual alignment, browser runtime, tile associations, flow topology, basin coverage and historical reservoir separation"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
