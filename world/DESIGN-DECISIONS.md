@@ -108,3 +108,6 @@ Sampling run 46799354925 succeeded, artifact 15565322890. geodata soil_world doc
 
 ## GEO-05 modern land cover exploratory adapter
 Soil audit and publication succeeded; 25620 complete tiles, 3516 incomplete. Separate modern land cover candidate workflow probes geodata landcover API. Source identity, classification, year, license and API signature must be verified against actual output before accepting or publishing; proposed IGBP mapping is provisional and must not be used if source differs. Artifact only, no automatic commit. Modern anthropogenic cover is not historical potential vegetation.
+
+## GEO-05 land cover correction
+Run 46805720900 failed because landcover(var,path) requires var. Installed package help identifies ESA WorldCover 2020 v100, CC BY 4.0, 30 arcsecond class fractions, DOI 10.5281/zenodo.5571936. Replaces provisional MODIS classification entirely. Sample eleven class rasters sequentially; preserve raw values pending scale/closure audit. No historical vegetation inference, no automatic publication.
