@@ -93,3 +93,6 @@ User approved proceeding while HydroBASINS manual upload is deferred; run 467940
 
 ## GEO-04 climate map candidate
 Monthly generation run 46796515356 and generated Pages run 46796597932 succeeded. Offline map builder validates permanent IDs, monthly ranges and annual aggregation, reports coverage and extrema, renders fixed 720px polar maps with gray missing cells. Tile polygons approximate coastlines; no simulation migration. Observer activation deferred until maps pass and source usage conditions reviewed.
+
+## GEO-04 data licensing and replacement
+User intends personal use initially. Public redistribution is a separate licensing question. See world/CLIMATE-DATA-MIGRATION.md for replacement procedure and release gate. Climate validation run 46797451211 and Pages 46797479956 succeeded; 28961 complete tiles, 175 missing. No additional climate data publication or observer activation pending permission review.

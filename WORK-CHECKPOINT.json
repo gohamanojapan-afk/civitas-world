@@ -40,7 +40,8 @@
     "GEO-03 tile detail Pages succeeded; HydroBASINS level 3 offline topology candidate and validation workflow added",
     "GEO-03 initial basin download failed HTTP 403; official continental all-level archive route substituted and Level 3 extraction added",
     "GEO-03 second download failed 403; user authorized deferral pending manual upload; GEO-04 monthly WorldClim candidate builder added",
-    "GEO-04 monthly climate generation and Pages succeeded; offline climate map and independent aggregation validation workflow added"
+    "GEO-04 monthly climate generation and Pages succeeded; offline climate map and independent aggregation validation workflow added",
+    "GEO-04 climate maps validation succeeded; 28961 complete tiles, 175 missing; user intends personal use; replacement and licensing memo added"
   ],
   "unverified": [
     "browser runtime",
@@ -55,7 +56,8 @@
     "GEO-01 visual alignment and browser runtime",
     "GEO-02 observer runtime, land-only sampling, legacy save behavior and simulation baseline migration",
     "GEO-03 visual alignment, browser runtime, tile association geographic spot checks, flow topology, basin coverage and historical reservoir separation",
-    "GEO-04 source download, climate sampling coverage, license review, geographic spot checks and observer integration"
+    "GEO-04 source download, climate sampling coverage, license review, geographic spot checks and observer integration",
+    "WorldClim public redistribution permission; future commercial replacement and browser integration"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
