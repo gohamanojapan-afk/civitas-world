@@ -120,3 +120,6 @@ Independent land cover audit and Pages succeeded, 26571 complete cover, 25398 jo
 
 ## GEO-05 observer integration
 Map build 46808573507 and Pages 46808598569 succeeded. Three new fixed global map modes, regional matching palette, optional independent reference fetch with ID/range validation, selected tile details and missing labels. Legacy regional reference unavailable. Modern land cover and soil remain separate from fertility. Browser runtime and visual verification pending.
+
+## GEO-06 resource reference contract
+Separate occurrence evidence from discovery, extraction and reserves. Unknown coverage is not absence. Provisional commodity vocabulary and executable empty-contract validation; no fabricated deposits. See world/RESOURCE-REFERENCE.md. No approved simulation model changes. GEO-05 browser validation remains pending.

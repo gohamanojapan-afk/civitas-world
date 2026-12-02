@@ -1,0 +1,15 @@
+name: GEO-06 resource reference contract
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build-resource-contract.py
+      - .github/workflows/geo-06.yml
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/build-resource-contract.py

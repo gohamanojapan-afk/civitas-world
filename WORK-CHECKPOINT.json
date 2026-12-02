@@ -49,7 +49,8 @@
     "GEO-05 corrected landcover required var argument and source identity after failed run 46805720900; 11 ESA WorldCover classes sampled separately, raw units pending audit",
     "GEO-05 ESA WorldCover sampling success 46806253133; 26571 complete, closure within 5e-8; independent audit and publication workflow added",
     "GEO-05 land cover audit 46807851475 and Pages 46807874980 succeeded; joint complete 25398. Offline thematic map builder added.",
-    "GEO-05 thematic maps generated and published; observer integration for three modes and tile details added"
+    "GEO-05 thematic maps generated and published; observer integration for three modes and tile details added",
+    "GEO-05 observer Pages 46816698173 succeeded; GEO-06 independent resource reference contract and validation workflow added"
   ],
   "unverified": [
     "browser runtime",
@@ -66,7 +67,8 @@
     "GEO-03 visual alignment, browser runtime, tile association geographic spot checks, flow topology, basin coverage and historical reservoir separation",
     "GEO-04 source download, climate sampling coverage, license review, geographic spot checks and observer integration",
     "WorldClim public redistribution permission; future commercial replacement and browser integration",
-    "GEO-05 source licensing, acquisition, sampling, coverage, fertility model and observer integration"
+    "GEO-05 source licensing, acquisition, sampling, coverage, fertility model and observer integration",
+    "GEO-06 source acquisition, license, commodity mapping, tile links, geographic coverage and observer integration"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
