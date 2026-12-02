@@ -84,3 +84,6 @@ Run 46791720467 succeeded: 29136 tiles, 4262 river-intersecting tiles, 1238 lake
 
 ## GEO-03 basin topology candidate
 Tile detail Pages run 46792116076 succeeded. Candidate HydroBASINS v1c standard level 3 archives for nine regions; preserve HYBAS_ID, NEXT_DOWN, MAIN_BAS, ENDO, SUB_AREA and UP_AREA. Validate unique IDs, downstream references and absence of cycles; associate permanent tile centers by spatial intersection, retain missing and ambiguous matches. Level 3 chosen as coarse initial reference, not river-reach routing. Source URLs, coverage, license/attribution review and execution pending; no Antarctica coverage assumed. No simulation state changes.
+
+## GEO-03 basin download correction
+Run 46792306205 failed HTTP 403 on guessed individual archive URL. Official product page https://www.hydrosheds.org/products/hydrobasins links Africa standard archive at https://data.hydrosheds.org/file/hydrobasins/standard/hybas_af_lev01-12_v1c.zip (ZIP content type confirmed by web fetch). Apply corresponding continental filename pattern, extract only level 03 shapefile components, normalize field capitalization. Actual nine archive downloads and execution pending. Attribution: Lehner B., Grill G. (2013), Hydrological Processes 27, 2171–2186, doi:10.1002/hyp.9740. License review before final acceptance.

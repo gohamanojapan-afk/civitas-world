@@ -22,7 +22,7 @@ jobs:
       - run: |
           mkdir -p /tmp/basins
           for region in af ar as au eu gr na sa si; do
-            curl --fail --location --retry 3 "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_${region}_lev03_v1c.zip" -o "/tmp/basins/hybas_${region}_lev03_v1c.zip"
+            curl --fail --location --retry 3 "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_${region}_lev01-12_v1c.zip" -o "/tmp/basins/hybas_${region}_lev01-12_v1c.zip"
           done
           python scripts/build-basins.py /tmp/basins/*.zip
       - run: |

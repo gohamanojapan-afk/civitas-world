@@ -1,4 +1,4 @@
-import json,hashlib,sys
+import json,hashlib,sys,zipfile,tempfile
 from pathlib import Path
 import geopandas as gpd
 from shapely.geometry import Point
@@ -12,7 +12,14 @@ records={}; geoms=[]; keys=[]; sources=[]
 for arg in sys.argv[1:]:
     p=Path(arg)
     sources.append({"file":p.name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
-    g=gpd.read_file("zip://"+str(p.resolve())).to_crs(4326)
+    with zipfile.ZipFile(p) as z, tempfile.TemporaryDirectory() as tmp:
+        members=[n for n in z.namelist() if "_lev03_v1c." in n.lower()]
+        shp=[n for n in members if n.lower().endswith(".shp")]
+        assert len(shp)==1, (p.name,shp)
+        for n in members:
+            (Path(tmp)/Path(n).name).write_bytes(z.read(n))
+        g=gpd.read_file(Path(tmp)/Path(shp[0]).name).to_crs(4326)
+    g.columns=[c.upper() if c!="geometry" else c for c in g.columns]
     assert {"HYBAS_ID","NEXT_DOWN","MAIN_BAS","ENDO","SUB_AREA","UP_AREA"}<=set(g.columns)
     for _,row in g.iterrows():
         k=int(row.HYBAS_ID)
