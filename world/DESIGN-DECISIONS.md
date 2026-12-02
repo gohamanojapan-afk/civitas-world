@@ -96,3 +96,6 @@ Monthly generation run 46796515356 and generated Pages run 46796597932 succeeded
 
 ## GEO-04 data licensing and replacement
 User intends personal use initially. Public redistribution is a separate licensing question. See world/CLIMATE-DATA-MIGRATION.md for replacement procedure and release gate. Climate validation run 46797451211 and Pages 46797479956 succeeded; 28961 complete tiles, 175 missing. No additional climate data publication or observer activation pending permission review.
+
+## GEO-05 reference contract
+Separate immutable soil properties, modern vegetation reference and agricultural suitability from dynamic fertility and land use. Candidate sources SoilGrids, ESA WorldCover and FAO GAEZ; no license or source acquisition verified yet. Null means unknown. Initial executable contract validates all 29136 permanent IDs; no invented measurements and no publication of external data. Workflow validates locally without committing empty reference output. Future source adapters must record units, depth, period, provenance, license and coverage.
