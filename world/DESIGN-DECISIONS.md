@@ -102,3 +102,6 @@ Separate immutable soil properties, modern vegetation reference and agricultural
 
 ## GEO-05 SoilGrids candidate sampling
 Source license CC BY 4.0 per https://docs.isric.org/globaldata/soilgrids/SoilGrids_faqs_02.html . Use geodata soil_world 30 arcsecond aggregated predictions, 0–5 cm, center sampling; not measured tile averages or historic soil. Four properties in physical units, null missing, range and ID checks, generated raster hashes and attribution. Workflow artifact only until coverage and units verified; vegetation and suitability remain null. Actual download success pending.
+
+## GEO-05 soil candidate audit
+Sampling run 46799354925 succeeded, artifact 15565322890. geodata soil_world documentation confirms pH, g/kg, percent units and CC BY 4.0 (https://rspatial.github.io/geodata/reference/soil_grids.html). Independent artifact audit checks Earth hash, permanent IDs, ranges, joint coverage, texture closure (1 percentage point tolerance, fail rather than normalize), missing fields and license metadata before committing candidate. Geographic spot checks, observer and dynamic fertility remain unverified.

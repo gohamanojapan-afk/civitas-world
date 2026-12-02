@@ -1,0 +1,28 @@
+name: GEO-05 soil artifact audit and publication
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/validate-soil.py
+      - .github/workflows/geo-05-audit.yml
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: soil-reference-candidate
+          run-id: 46799354925
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: world/data
+      - run: python scripts/validate-soil.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add world/data/soil-vegetation-v1.json
+          git commit -m "Generate structurally validated GEO-05 soil reference"
+          git push origin HEAD:main

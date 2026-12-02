@@ -43,7 +43,8 @@
     "GEO-04 monthly climate generation and Pages succeeded; offline climate map and independent aggregation validation workflow added",
     "GEO-04 climate maps validation succeeded; 28961 complete tiles, 175 missing; user intends personal use; replacement and licensing memo added",
     "GEO-05 independent soil and vegetation reference contract and executable validation added; no external data yet",
-    "GEO-05 SoilGrids candidate sampling workflow, CC BY 4.0 verified official documentation; artifact only pending validation"
+    "GEO-05 SoilGrids candidate sampling workflow, CC BY 4.0 verified official documentation; artifact only pending validation",
+    "GEO-05 sampling run 46799354925 succeeded; pH 25646, SOC 25622, sand 25650, clay 25885. Artifact 15565322890. Independent audit and candidate publication workflow added."
   ],
   "unverified": [
     "browser runtime",
