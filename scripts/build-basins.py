@@ -1,0 +1,45 @@
+import json,hashlib,sys
+from pathlib import Path
+import geopandas as gpd
+from shapely.geometry import Point
+from shapely.strtree import STRtree
+from shapely import make_valid
+root=Path("world/data")
+ep=root/"earth-v1.json"
+tiles=json.loads(ep.read_text())["tiles"]
+assert len(tiles)==29136 and len({t["id"] for t in tiles})==len(tiles)
+records={}; geoms=[]; keys=[]; sources=[]
+for arg in sys.argv[1:]:
+    p=Path(arg)
+    sources.append({"file":p.name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+    g=gpd.read_file("zip://"+str(p.resolve())).to_crs(4326)
+    assert {"HYBAS_ID","NEXT_DOWN","MAIN_BAS","ENDO","SUB_AREA","UP_AREA"}<=set(g.columns)
+    for _,row in g.iterrows():
+        k=int(row.HYBAS_ID)
+        assert k not in records
+        geom=row.geometry
+        assert geom is not None and not geom.is_empty
+        if not geom.is_valid: geom=make_valid(geom)
+        assert geom.is_valid and not geom.is_empty
+        records[k]={"id":k,"nextDown":int(row.NEXT_DOWN),"mainBasin":int(row.MAIN_BAS),"endorheic":int(row.ENDO),"areaKm2":float(row.SUB_AREA),"upstreamAreaKm2":float(row.UP_AREA)}
+        geoms.append(geom); keys.append(k)
+assert len(sources)==9 and records
+missing=[r["id"] for r in records.values() if r["nextDown"] and r["nextDown"] not in records]
+assert not missing, missing[:20]
+done=set()
+for k in records:
+    seen=set()
+    while k and k not in done:
+        assert k not in seen, ("cycle",k)
+        seen.add(k); k=records[k]["nextDown"]
+    done.update(seen)
+tree=STRtree(geoms)
+links=[]
+for t in tiles:
+    hits=sorted(keys[int(i)] for i in tree.query(Point(t["lon"],t["lat"]),predicate="intersects"))
+    links.append({"id":t["id"],"basinIds":hits})
+stats={"basins":len(records),"tiles":len(links),"matchedTiles":sum(bool(t["basinIds"]) for t in links),"ambiguousTiles":sum(len(t["basinIds"])>1 for t in links),"terminalBasins":sum(not r["nextDown"] for r in records.values())}
+assert stats["matchedTiles"]>0
+out={"version":1,"source":"HydroBASINS v1c standard level 3","sources":sources,"earthSha256":hashlib.sha256(ep.read_bytes()).hexdigest(),"method":"Tile center intersection; not full tile area or river reach topology. Unmatched and multiple matches retained.","stats":stats,"basins":list(records.values()),"tiles":links}
+(root/"basins-v1.json").write_text(json.dumps(out,separators=(",",":")))
+print(json.dumps(stats))

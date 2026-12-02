@@ -1,0 +1,34 @@
+name: GEO-03 basin topology candidate
+on:
+  push:
+    paths:
+      - 'scripts/build-basins.py'
+      - '.github/workflows/geo-03-basins.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: geo-03-basins
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install geopandas pyogrio shapely
+      - run: |
+          mkdir -p /tmp/basins
+          for region in af ar as au eu gr na sa si; do
+            curl --fail --location --retry 3 "https://data.hydrosheds.org/file/hydrobasins/standard/hybas_${region}_lev03_v1c.zip" -o "/tmp/basins/hybas_${region}_lev03_v1c.zip"
+          done
+          python scripts/build-basins.py /tmp/basins/*.zip
+      - run: |
+          git config user.name "civitas-geo-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add world/data/basins-v1.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Generate GEO-03 basin topology candidate"
+          git push origin HEAD:main

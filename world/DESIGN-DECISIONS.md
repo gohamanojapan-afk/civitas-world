@@ -81,3 +81,6 @@ Observer Pages run 46791407772 succeeded. Offline spatial index intersects proje
 
 ## GEO-03 tile links result
 Run 46791720467 succeeded: 29136 tiles, 4262 river-intersecting tiles, 1238 lake-intersecting tiles, all 883 features matched. Generated Pages run 46791767723 succeeded. Observer tile details use optional validated ID lookup and source names, explicitly distinguish unavailable from no mapped intersection. Browser tests and geographic spot checks pending.
+
+## GEO-03 basin topology candidate
+Tile detail Pages run 46792116076 succeeded. Candidate HydroBASINS v1c standard level 3 archives for nine regions; preserve HYBAS_ID, NEXT_DOWN, MAIN_BAS, ENDO, SUB_AREA and UP_AREA. Validate unique IDs, downstream references and absence of cycles; associate permanent tile centers by spatial intersection, retain missing and ambiguous matches. Level 3 chosen as coarse initial reference, not river-reach routing. Source URLs, coverage, license/attribution review and execution pending; no Antarctica coverage assumed. No simulation state changes.
