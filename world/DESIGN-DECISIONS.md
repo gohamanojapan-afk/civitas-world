@@ -114,3 +114,6 @@ Run 46805720900 failed because landcover(var,path) requires var. Installed packa
 
 ## GEO-05 land cover audit
 Run 46806253133 succeeded, artifact 15568782669. All eleven class fractions sampled in [0,1], 26571 complete, sum extrema 0.9999999519059202 and 1.0000000487780198. Independent audit checks exact IDs, Earth hash, class keys, license metadata, range and closure tolerance 1e-6; no normalization. Joint complete soil/cover count recorded. Separate landcover-v1.json, modern reference only, center sample not whole tile fraction. Geographic and browser verification pending.
+
+## GEO-05 thematic map candidates
+Independent land cover audit and Pages succeeded, 26571 complete cover, 25398 joint complete soil and cover. Precompute 720x720 north polar maps for soil pH (3.5–9.5 ramp), SOC (0–100 g/kg ramp, clipped display only), modern cover (fraction-weighted RGB). Missing gray, ocean existing blue. No dynamic fertility inference. Image generation and visual/browser validation pending.

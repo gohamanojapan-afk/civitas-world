@@ -1,0 +1,22 @@
+name: GEO-05 soil and land cover thematic maps
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build-soil-maps.py
+      - .github/workflows/geo-05-maps.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python scripts/build-soil-maps.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add world/maps/soil-ph-v1.png world/maps/soil-carbon-v1.png world/maps/landcover-v1.png
+          git commit -m "Generate GEO-05 soil and modern land cover maps"
+          git push origin HEAD:main
