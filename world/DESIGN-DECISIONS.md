@@ -78,3 +78,6 @@ Run 46790794288 succeeded: 477 of 478 river features and 406 of 412 lakes retain
 
 ## GEO-03 tile water links candidate
 Observer Pages run 46791407772 succeeded. Offline spatial index intersects projected permanent tile rings with 883 cartographic water features in a north polar azimuthal equidistant CRS continuous across the antimeridian. All 29136 tile IDs retained, source hashes and unmatched feature IDs recorded. Empty links mean no mapped feature intersection, not absence of water. Projected straight segments approximate geographic curves; no water fractions, flow direction, discharge or navigability inferred. Execution and geographic spot checks pending.
+
+## GEO-03 tile links result
+Run 46791720467 succeeded: 29136 tiles, 4262 river-intersecting tiles, 1238 lake-intersecting tiles, all 883 features matched. Generated Pages run 46791767723 succeeded. Observer tile details use optional validated ID lookup and source names, explicitly distinguish unavailable from no mapped intersection. Browser tests and geographic spot checks pending.
