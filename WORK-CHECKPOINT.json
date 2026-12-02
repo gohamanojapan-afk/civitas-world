@@ -48,7 +48,8 @@
     "GEO-05 soil audit success 46805501183; 25620 complete tiles; published 79f440d. Modern land cover exploratory adapter and artifact workflow added.",
     "GEO-05 corrected landcover required var argument and source identity after failed run 46805720900; 11 ESA WorldCover classes sampled separately, raw units pending audit",
     "GEO-05 ESA WorldCover sampling success 46806253133; 26571 complete, closure within 5e-8; independent audit and publication workflow added",
-    "GEO-05 land cover audit 46807851475 and Pages 46807874980 succeeded; joint complete 25398. Offline thematic map builder added."
+    "GEO-05 land cover audit 46807851475 and Pages 46807874980 succeeded; joint complete 25398. Offline thematic map builder added.",
+    "GEO-05 thematic maps generated and published; observer integration for three modes and tile details added"
   ],
   "unverified": [
     "browser runtime",

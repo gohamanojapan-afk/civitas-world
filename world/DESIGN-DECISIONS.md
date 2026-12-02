@@ -117,3 +117,6 @@ Run 46806253133 succeeded, artifact 15568782669. All eleven class fractions samp
 
 ## GEO-05 thematic map candidates
 Independent land cover audit and Pages succeeded, 26571 complete cover, 25398 joint complete soil and cover. Precompute 720x720 north polar maps for soil pH (3.5–9.5 ramp), SOC (0–100 g/kg ramp, clipped display only), modern cover (fraction-weighted RGB). Missing gray, ocean existing blue. No dynamic fertility inference. Image generation and visual/browser validation pending.
+
+## GEO-05 observer integration
+Map build 46808573507 and Pages 46808598569 succeeded. Three new fixed global map modes, regional matching palette, optional independent reference fetch with ID/range validation, selected tile details and missing labels. Legacy regional reference unavailable. Modern land cover and soil remain separate from fertility. Browser runtime and visual verification pending.
