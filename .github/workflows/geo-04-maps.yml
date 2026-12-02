@@ -1,0 +1,21 @@
+name: GEO-04 climate maps and validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/build-climate-maps.py
+      - .github/workflows/geo-04-maps.yml
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python scripts/build-climate-maps.py
+      - run: |
+          git config user.name civitas-geo-builder
+          git config user.email actions@users.noreply.github.com
+          git add world/maps/climate-*-v1.png
+          git diff --cached --quiet || (git commit -m "Generate validated GEO-04 climate maps" && git push)

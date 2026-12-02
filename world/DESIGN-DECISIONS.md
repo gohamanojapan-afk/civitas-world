@@ -90,3 +90,6 @@ Run 46792306205 failed HTTP 403 on guessed individual archive URL. Official prod
 
 ## GEO-04 independent climate candidate
 User approved proceeding while HydroBASINS manual upload is deferred; run 46794066974 failed HTTP 403, Pages 46794065240 succeeded. GEO-03 remains incomplete. GEO-04 candidate WorldClim 2.1 1970–2000 monthly mean temperature and precipitation, 5 arc-minute grid, tile center sampling, missing values explicitly null. Annual mean is unweighted monthly mean, annual precipitation sum. Modern climatology reference, not ancient climate or dynamic weather. Source URLs and license review pending execution. Citation Fick & Hijmans (2017), International Journal of Climatology 37:4302–4315, doi:10.1002/joc.5086. No simulation baseline replacement or UI changes yet.
+
+## GEO-04 climate map candidate
+Monthly generation run 46796515356 and generated Pages run 46796597932 succeeded. Offline map builder validates permanent IDs, monthly ranges and annual aggregation, reports coverage and extrema, renders fixed 720px polar maps with gray missing cells. Tile polygons approximate coastlines; no simulation migration. Observer activation deferred until maps pass and source usage conditions reviewed.
