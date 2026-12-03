@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-11C",
-  "previousVerifiedCommit": "cf80c853c7586b851b31be6df967e13c221fdf3c",
-  "addedFunctions": 199,
-  "addedTests": 205,
-  "previousVerifiedAddedTests": 199,
+  "phase": "ME-11D",
+  "previousVerifiedCommit": "ed8d0ef2b32baa13c49b6887347afee3d476a896",
+  "addedFunctions": 204,
+  "addedTests": 210,
+  "previousVerifiedAddedTests": 205,
   "completeModels": 0,
-  "next": "SM10 exile and restoration, coverage audit",
+  "next": "SM10 coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Exclusive divisible delegation candidate only",
-    "Signed historical evaluation scale provisional",
+    "Weighted exile and restoration scores provisional",
+    "Retained resources continuous quantities only",
     "No world-state integration"
   ]
 }

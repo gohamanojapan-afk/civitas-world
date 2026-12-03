@@ -45,3 +45,14 @@ export function authoritySanctionEffect(authority,dependency,cooperation,legitim
 export function exclusiveDelegationBudget(total,delegated){if(typeof total!=='bigint'||total<0n||delegated.some(v=>typeof v!=='bigint'||v<0n))throw new RangeError('nonnegative integer units');const used=delegated.reduce((s,v)=>s+v,0n);if(used>total)throw new RangeError('delegation exceeds budget');return {used,remaining:total-used}}
 // §61: preserve signed, observer-specific historical evaluations.
 export function historicalImpactProfile(values){if(values.length!==8)throw new RangeError('eight axes');values.forEach(v=>finite(v,'impact'));return [...values]}
+
+// §§53,60: candidate weighted evaluation; no event decision.
+function exileWeighted(values,weights,n){if(values.length!==n||weights.length!==n)throw new RangeError('axis count');values.forEach(v=>fraction(v,'axis'));weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+v*weights[i],0)}
+export function exileDestinationScore(values,weights){return exileWeighted(values,weights,8)}
+export function dynastyRestorationScore(values,weights){return exileWeighted(values,weights,6)}
+// §§51,57: independently supplied retention fractions; no transfer of immovable assets.
+export function exileRetainedResources(stocks,retention,movable){if(stocks.length!==retention.length||stocks.length!==movable.length)throw new RangeError('axis count');return stocks.map((v,i)=>{nonnegative(v,'stock');fraction(retention[i],'retention');if(typeof movable[i]!=='boolean')throw new TypeError('mobility flag');return movable[i]?v*retention[i]:0})}
+// §54: support and autonomy are independent diagnostics.
+export function exileSupportProfile(support,autonomy){if(support.length!==5)throw new RangeError('five support types');support.forEach(v=>fraction(v,'support'));return {support:[...support],autonomy:fraction(autonomy,'autonomy')}}
+// §58: recognition by domain, without selecting a successor.
+export function rivalAuthorityRecognition(oldAuthority,newAuthority){return authorityLayers(oldAuthority,newAuthority,Array(6).fill(0)).capacity.map((v,i)=>({old:v,exile:newAuthority[i]}))}
