@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-22C",
+  "phase": "ME-22D",
   "previousVerifiedCommit": "435e6a95677f49b43184dd64c52d24b39282901d",
-  "addedFunctions": 408,
-  "addedTests": 428,
+  "addedFunctions": 411,
+  "addedTests": 433,
   "previousVerifiedAddedTests": 428,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-22D numerical integration and stability",
+  "next": "ME-22E conservation and units",
   "limitations": [
-    "Cubic bistability and scale curves are candidate equations",
-    "Feedback coupling and time integration pending",
-    "No semantic completion certification"
+    "Scalar fixed-step RK4 candidate; not positivity or conservation preserving",
+    "Step refinement is not a rigorous error bound",
+    "Coupled model integration pending"
   ],
   "checklistIdentityMatched": 1767
 }
