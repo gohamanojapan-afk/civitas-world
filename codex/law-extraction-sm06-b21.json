@@ -1,0 +1,77 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0566-assistant.txt",
+  "blob": "3cef5cb319e435d2f88e9cde6d141be45aec6272",
+  "rows": [
+    {
+      "model": "SM-06",
+      "ordinal": 1,
+      "section": "1～3",
+      "mode": "stochastic"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 13,
+      "section": "13～14",
+      "mode": "assessment"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 24,
+      "section": "22～24",
+      "mode": "assessment"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 40,
+      "section": "40～43",
+      "mode": "assessment"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 41,
+      "section": "40～43",
+      "mode": "decision"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 42,
+      "section": "40～43",
+      "mode": "assessment"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 44,
+      "section": "44～47",
+      "mode": "assessment"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 46,
+      "section": "44～47",
+      "mode": "assessment"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 72,
+      "section": "72～74",
+      "mode": "decision"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 73,
+      "section": "72～74",
+      "mode": "decision"
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 74,
+      "section": "72～74",
+      "mode": "response"
+    }
+  ],
+  "pending": [
+    "international currency succession threshold unspecified",
+    "central bank existing adapter needs source reconciliation"
+  ]
+}

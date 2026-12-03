@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as f from '../src/finance-laws.mjs';
+test('money without state',()=>assert.equal(f.moneyFormation({trade:1,barterInefficiency:1,trust:1,fiscalDemand:0,storeOfValue:1,settlementTechnology:1,conditions:[{id:'context',met:true}],hazardPerYear:1}).stateRequired,false));
+test('bank assessment external',()=>assert.equal(f.bankFormation({depositActivity:true,transferActivity:false,lendingActivity:false,assessmentMet:false}).eligible,false));
+test('liquidity independent of insolvency',()=>assert.equal(f.bankCrisis({liquidityShortage:true,insolvent:false,run:false,contagion:false}).flags.insolvent,false));
+test('fiscal assessment not automatic',()=>assert.equal(f.fiscalCrisis({taxRevenue:1,spending:2,refinancingCapacity:0,assessmentMet:false}).eligible,false));
+test('debt default permitted',()=>assert.equal(f.debtResponse({accepted:true,kind:'default'}).eligible,true));
+test('dependence no sovereignty transfer',()=>assert.equal(f.fiscalDependence({aid:1,loans:2,transfers:3,assessmentMet:true}).automaticSovereigntyTransfer,false));
+test('market assessment',()=>assert.equal(f.marketFormation({fundingDemand:1,assetTrading:1,institutions:1,assessmentMet:true}).hazard,null));
+test('equity rights separate',()=>assert.equal(f.equityFormation({jointFunding:true,ownershipDivision:true,assessmentMet:true}).separateRights.length,4));
+test('currency union independent components',()=>assert.equal(f.currencyUnion({accepted:true,commonCurrency:true,centralBank:false,fiscalTransfers:false}).politicalUnionRequired,false));
+test('retain old currency',()=>assert.equal(f.currencySplit({accepted:true,kind:'retain-old'}).effects.length,2));
+test('sanctions allow alternative settlement',()=>assert.ok(f.financialSanction({accepted:true,kind:'asset-freeze'}).effects.includes('evaluate-alternative-settlement')));
