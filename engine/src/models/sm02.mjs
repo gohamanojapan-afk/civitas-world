@@ -39,3 +39,17 @@ export function roadTravelTime(freeFlowTime, volume, capacity, coefficient, expo
   if (freeFlowTime === 0 || coefficient === 0) return freeFlowTime
   return finite(freeFlowTime * (1 + coefficient * (volume / capacity) ** exponent), 'road travel time')
 }
+
+import {fraction} from './numeric.mjs'
+// §5 technology mitigates additional terrain costs.
+export function terrainCostMultiplier(base,technology,coefficient){finite(base,'base');if(base<1)throw new RangeError('base below one');return 1+(base-1)/(1+nonnegative(technology,'technology')*nonnegative(coefficient,'coefficient'))}
+// §6 eight mutually exclusive land uses; residual in input area units.
+export function landAreaResidual(total,areas){nonnegative(total,'total');if(areas.length!==8)throw new RangeError('eight uses');return finite(total-areas.reduce((s,v)=>s+nonnegative(v,'area'),0),'residual')}
+// §7 single proposed conversion, shared resource arbitration external.
+export function landConversionProposal(area,building,legal,funding,utility){const cap=Math.min(...[area,building,legal,funding].map(v=>nonnegative(v,'area constraint')));finite(utility,'utility');return cap/(1+Math.exp(-utility))}
+// §8 intensive use.
+export function intensiveLandOutput(area,density,utilization,efficiency){return finite(nonnegative(area,'area')*nonnegative(density,'density')*fraction(utilization,'utilization')*nonnegative(efficiency,'efficiency'),'output')}
+// §9 stable income capitalization only; null indicates alternative valuation required.
+export function capitalizedLandValue(netIncome,rate,risk,growth){finite(netIncome,'income');const d=nonnegative(rate,'rate')+nonnegative(risk,'risk')-finite(growth,'growth');return d>0?finite(netIncome/d,'value'):null}
+// §11 exact solution under constant rates.
+export function infrastructureConditionAfter(condition,repair,decay,damage,years){fraction(condition,'condition');[repair,decay,damage,years].forEach(v=>nonnegative(v,'rate or time'));const k=finite(repair+decay+damage,'total rate');if(k===0)return condition;const eq=repair/k;return eq+(condition-eq)*Math.exp(-k*years)}
