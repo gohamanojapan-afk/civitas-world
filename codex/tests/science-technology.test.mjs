@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/science-technology.mjs';
+test('fusion preserves distinct parents',()=>{const x={technologyId:'c',parentIds:['a','b'],accepted:true};assert.equal(m.proposeTechnologyFusion(x).effects.length,1);assert.throws(()=>m.proposeTechnologyFusion({...x,parentIds:['a','a']}))});
+test('same principle distinct discoveries',()=>{const x={principleId:'p',discoveryId:'d1',discovererId:'a',regionId:'r',civilizationId:'c',year:100,independent:true};assert.notEqual(m.proposeIndependentDiscovery(x).discoveryId,m.proposeIndependentDiscovery({...x,discoveryId:'d2'}).discoveryId)});
+test('false theory may be accepted',()=>assert.equal(m.assessScientificTheory({theoryId:'t',worldConsistent:false,sociallyAccepted:true}).sociallyAccepted,true));
+test('revision evidence required',()=>assert.equal(m.proposeTheoryRevision({theoryId:'t',evidenceId:'e',evidenceKind:'refutation',accepted:true}).effects.length,1));
+test('discovery not automatic implementation',()=>assert.equal(m.proposePracticalTechnology({technologyId:'t',factors:{theory:1,prototypeEquipment:0,skills:0,funding:0,demand:0,resources:0},accepted:false}).effects.length,0));
+test('adoption capacity constraint',()=>{const x={technologyId:'t',proposedShare:.3,supplyCapacityShare:.4,equipmentCapacityShare:.5,infrastructureCapacityShare:.3};assert.equal(m.validateTechnologyAdoption(x).capacityShare,.3);assert.throws(()=>m.validateTechnologyAdoption({...x,proposedShare:.4}))});
+test('knowledge transfer channels',()=>assert.equal(m.proposeKnowledgeTransfer({from:'a',to:'b',knowledgeId:'k',channel:'publication',accepted:true}).effects.length,1));
