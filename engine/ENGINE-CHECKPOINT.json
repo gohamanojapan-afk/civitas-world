@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-22D",
-  "previousVerifiedCommit": "435e6a95677f49b43184dd64c52d24b39282901d",
-  "addedFunctions": 411,
-  "addedTests": 433,
-  "previousVerifiedAddedTests": 428,
+  "phase": "ME-22E",
+  "previousVerifiedCommit": "e6cd6aec5c00d7d803b7e432f13f7efa7b3fad59",
+  "addedFunctions": 414,
+  "addedTests": 438,
+  "previousVerifiedAddedTests": 433,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-22E conservation and units",
+  "next": "ME-22F sensitivity and extreme conditions",
   "limitations": [
-    "Scalar fixed-step RK4 candidate; not positivity or conservation preserving",
-    "Step refinement is not a rigorous error bound",
-    "Coupled model integration pending"
+    "Caller-supplied multiplicative unit metadata; canonical registry pending",
+    "Stock residual checks not connected to world controller",
+    "Floating tolerance supplied externally"
   ],
   "checklistIdentityMatched": 1767
 }
