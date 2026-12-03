@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/war-peace-continuity.mjs';
+test('ceasefire not peace',()=>assert.equal(m.describeCeasefireRecord({warId:'w',termsRef:'t',periodRef:'p',monitoringRef:'m',complianceRef:'c',violationRef:'v'}).automaticTermination,false));
+test('negotiation distinct parties',()=>{const p={actorId:'a',interestRef:'i',costRef:'c',acceptanceRef:'a'};assert.throws(()=>m.describePeaceNegotiation({warId:'w',parties:[p,p],termsRef:'t'}));assert.equal(m.describePeaceNegotiation({warId:'w',parties:[p,{...p,actorId:'b'}],termsRef:'t'}).committed,false)});
+test('compliance independent',()=>assert.equal(m.describePeaceCompliance({treatyId:'t',willingnessRef:'w',capacityRef:'c',residentSupportRef:'s',recoveryRef:'r',guaranteeRef:'g'}).automaticCompliance,false));
+test('victory not prosperity',()=>assert.equal(m.describeVictoryDimensions({warId:'w',actorId:'a',military:'m',political:'p',economic:'e',stateSurvival:'s',social:'c',legitimacy:'l'}).automaticProsperity,false));
+test('society restoration not forced',()=>assert.equal(m.describePostwarSociety({regionId:'r',returnRef:'a',employmentRef:'b',institutionsRef:'c',civilizationRef:'d'}).automaticRestoration,false));
+test('memory owner',()=>assert.equal(m.describeWarMemory({warId:'w',communityId:'c',eventRef:'e',recordRef:'r',interpretationRef:'i',nameRef:'n',evaluationRef:'v',legacyRef:'l'}).owner,'SM-18'));
