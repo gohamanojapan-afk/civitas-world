@@ -43,3 +43,19 @@ export function environmentalLoads(values){if(values.length!==8)throw new RangeE
 export function pollutionAfter(stock,emission,decay,cleanup,years){[stock,emission,decay,cleanup,years].forEach(v=>nonnegative(v,'stock or rate'));const net=emission-cleanup;return Math.max(0,finite(decay===0?stock+net*years:stock*Math.exp(-decay*years)+net/decay*(-Math.expm1(-decay*years)),'pollution'))}
 export function pollutionTransfer(origin,destination,amount){[origin,destination,amount].forEach(v=>nonnegative(v,'quantity'));if(amount>origin)throw new RangeError('transfer exceeds stock');return {origin:origin-amount,destination:finite(destination+amount,'destination')}}
 export function ecosystemHealth(values,weights){if(values.length!==5||weights.length!==5)throw new RangeError('five axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'health')*weights[i],0)}
+
+import {hazardProbability} from './sm01.mjs'
+// §§29–30 eight independent marginal probabilities, not joint event draws.
+export function disasterProbabilities(rates,years){if(rates.length!==8)throw new RangeError('eight hazards');return rates.map(v=>hazardProbability(v,years))}
+// §31 externally evaluated vulnerability.
+export function disasterLoss(exposure,vulnerability){return nonnegative(exposure,'exposure')*fraction(vulnerability,'vulnerability')}
+// §32 sequential losses on the same remaining stock.
+export function compoundDisasterLoss(stock,rates){nonnegative(stock,'stock');let remaining=stock;const losses=rates.map(v=>{const loss=disasterLoss(remaining,v);remaining-=loss;return loss});return {remaining,losses,total:stock-remaining}}
+// §34 candidate bottleneck recovery capacity.
+export function disasterRecoveryCapacity(values){if(values.length!==6)throw new RangeError('six inputs');return Math.min(...values.map(v=>fraction(v,'capacity')))}
+// §35 same-unit resource budget, no allocation decision.
+export function recoveryResourceBalance(available,allocations){nonnegative(available,'available');const used=finite(allocations.reduce((s,v)=>s+nonnegative(v,'allocation'),0),'used');if(used>available)throw new RangeError('resource overallocated');return available-used}
+// §36 illustrative exponential recovery, not funded investment.
+export function infrastructureRecovery(current,domestic,aid,years){fraction(current,'current');[domestic,aid,years].forEach(v=>nonnegative(v,'rate or time'));return 1-(1-current)*Math.exp(-finite(domestic+aid,'rate')*years)}
+// §38 candidate effective adaptation: adoption and maintenance both necessary.
+export function effectiveAdaptation(technology,adoption,maintenance){return fraction(technology,'technology')*fraction(adoption,'adoption')*fraction(maintenance,'maintenance')}

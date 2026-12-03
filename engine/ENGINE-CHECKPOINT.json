@@ -1,16 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-17B",
-  "previousVerifiedCommit": "a5e3a2bbd0b8713d8b4d76ea0d0c2766d0216f60",
-  "addedFunctions": 325,
-  "addedTests": 338,
-  "previousVerifiedAddedTests": 331,
+  "phase": "ME-17C",
+  "previousVerifiedCommit": "471c55aab3d0971e4c2447fe6239b949a9ac6144",
+  "addedFunctions": 332,
+  "addedTests": 345,
+  "previousVerifiedAddedTests": 338,
   "completeModels": 0,
-  "next": "SM16 disaster and recovery kernels",
+  "next": "SM16 sea level and environmental migration interfaces",
   "limitations": [
     "New tests pending CI",
-    "Forest derivative only",
-    "Candidate ecosystem weights",
+    "Marginal hazards only",
+    "Sequential losses assume remaining stock",
+    "Candidate recovery and adaptation formulas",
     "No world-state integration"
   ]
 }
