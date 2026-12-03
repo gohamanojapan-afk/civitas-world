@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/history-civilization.mjs';
+test('domains vary independently',()=>{const r=m.compareCivilizationDomains({civilizationId:'c',before:{government:10,economy:10,knowledge:10,culture:10},after:{government:0,economy:5,knowledge:12,culture:10}});assert.deepEqual(r.changes.map(x=>x.delta),[-10,-5,2,0])});
+test('golden evidence preserves separate levels',()=>assert.equal(m.describeGoldenEvidence({civilizationId:'c',domain:'science',pastLevel:1,peerLevel:2,livingLevel:3,durationYears:30}).assessmentRequired,true));
+test('diaspora preserves knowledge',()=>assert.equal(m.describeCivilizationTransmission({civilizationId:'c',carrierId:'d',carrierKind:'diaspora',assetId:'a',assetKind:'knowledge',evidenceId:'e'}).revivalAssessmentRequired,true));
+test('center transfer not automatic',()=>assert.equal(m.describeCenterChange({civilizationId:'c',priorCenterId:'a',candidateCenterId:'b',evidenceId:'e'}).automaticTransfer,false));
