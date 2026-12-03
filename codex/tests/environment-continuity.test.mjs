@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/environment-continuity.mjs';
+test('dynamic state leaves base geography unchanged',()=>assert.equal(m.describeEnvironmentalState({tileId:'t',geographyRef:'g',temperature:-20,precipitation:1,soil:1,water:1,forest:1,ecosystem:1,pollution:0,resources:1}).baseGeographyWrite,false));
+test('terrain change is evidence only',()=>assert.equal(m.describeTerrainChange({tileId:'t',kind:'erosion',evidenceId:'e'}).baseGeographyWrite,false));
+test('signed climate components and valid latitude',()=>{const x={tileId:'t',latitude:-45,components:{baseline:10,seasonal:-5,global:1,regional:0,urban:2},precipitation:1,calculationRef:'c'};assert.equal(m.describeRegionalClimate(x).components.seasonal,-5);assert.throws(()=>m.describeRegionalClimate({...x,latitude:91}))});
+test('stock balance and overdraft',()=>{const x={kind:'forest-biomass',subjectId:'t',before:10,inflow:2,outflow:3,after:9};assert.equal(m.validateEnvironmentalStock(x).committed,false);assert.throws(()=>m.validateEnvironmentalStock({...x,after:10}));assert.throws(()=>m.validateEnvironmentalStock({...x,outflow:20,after:0}))});
+test('land stress not computed',()=>assert.equal(m.describeLandStress({tileId:'t',factors:{rainfall:1,vegetation:1,landUse:1,aridity:1,overuse:1}}).erosionComputed,false));
+test('forest values independent',()=>assert.equal(m.describeForestValue({tileId:'t',axes:{timber:1,waterRetention:2,soilProtection:3,carbon:4,culture:5,tourism:6}}).aggregatePrice,null));
