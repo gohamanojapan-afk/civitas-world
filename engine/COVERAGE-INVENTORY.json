@@ -1,0 +1,187 @@
+{
+  "baseline": "2bf2a6713d5af88f5685a771ba72900635893b99",
+  "scope": "Preliminary coverage inventory, not completion rate",
+  "models": [
+    {
+      "model": 1,
+      "kind": "missing coverage table",
+      "total": null
+    },
+    {
+      "model": 2,
+      "kind": "checklist",
+      "total": 38,
+      "partial": 23,
+      "pending": 15,
+      "cross": 0,
+      "path": "engine/SM02-COVERAGE.md",
+      "sha": "4f0a81bee0680e89850837b032d7bc2e73e905c7"
+    },
+    {
+      "model": 3,
+      "kind": "section",
+      "total": 52,
+      "partial": 26,
+      "pending": 12,
+      "cross": 14,
+      "path": "engine/SM03-COVERAGE.md",
+      "sha": "4f76dee0c97169820db791eeede20045864a747b"
+    },
+    {
+      "model": 4,
+      "kind": "section",
+      "total": 55,
+      "partial": 28,
+      "pending": 8,
+      "cross": 19,
+      "path": "engine/SM04-COVERAGE.md",
+      "sha": "e4100b89398247223f8118e1a52905e4427b8521"
+    },
+    {
+      "model": 5,
+      "kind": "section",
+      "total": 70,
+      "partial": 31,
+      "pending": 39,
+      "cross": 0,
+      "path": "engine/SM05-COVERAGE.md",
+      "sha": "061176234d034b960fb96159c216ed36c5520b8b"
+    },
+    {
+      "model": 6,
+      "kind": "checklist",
+      "total": 93,
+      "partial": 50,
+      "pending": 43,
+      "cross": 0,
+      "path": "engine/SM06-COVERAGE.md",
+      "sha": "07c5bf2b47a948c000846a5dd47797a205d55cde"
+    },
+    {
+      "model": 7,
+      "kind": "checklist",
+      "total": 89,
+      "partial": 26,
+      "pending": 63,
+      "cross": 0,
+      "path": "engine/SM07-COVERAGE.md",
+      "sha": "612602b09bfb7971c15aec14f0e07f56bbcdbdd7"
+    },
+    {
+      "model": 8,
+      "kind": "checklist",
+      "total": 117,
+      "partial": 37,
+      "pending": 80,
+      "cross": 0,
+      "path": "engine/SM08-COVERAGE.md",
+      "sha": "6558aeec2b5dd62c8bfddf4b2acef758c7a98ce5"
+    },
+    {
+      "model": 9,
+      "kind": "checklist",
+      "total": 111,
+      "partial": 35,
+      "pending": 76,
+      "cross": 0,
+      "path": "engine/SM09-COVERAGE.md",
+      "sha": "6730a21c84aca97ced54d46e588afa8fda840b02"
+    },
+    {
+      "model": 10,
+      "kind": "checklist",
+      "total": 126,
+      "partial": 34,
+      "pending": 92,
+      "cross": 0,
+      "path": "engine/SM10-COVERAGE.md",
+      "sha": "588df6fcbb81e463a5ce1f089b916de74b0b88cc"
+    },
+    {
+      "model": 11,
+      "kind": "checklist",
+      "total": 123,
+      "partial": 41,
+      "pending": 82,
+      "cross": 0,
+      "path": "engine/SM11-COVERAGE.md",
+      "sha": "4a8985b6dfb5317e4f52f05eccb141e5658b6ea5"
+    },
+    {
+      "model": 12,
+      "kind": "checklist",
+      "total": 105,
+      "partial": 39,
+      "pending": 66,
+      "cross": 0,
+      "path": "engine/SM12-COVERAGE.md",
+      "sha": "b30fef211d27b81a5bcf2688fb9a318672a9f223"
+    },
+    {
+      "model": 13,
+      "kind": "checklist",
+      "total": 118,
+      "partial": 24,
+      "pending": 94,
+      "cross": 0,
+      "path": "engine/SM13-COVERAGE.md",
+      "sha": "68e66114059373150a24e68b4309a5e025bdf34d"
+    },
+    {
+      "model": 14,
+      "kind": "checklist",
+      "total": 118,
+      "partial": 32,
+      "pending": 86,
+      "cross": 0,
+      "path": "engine/SM14-COVERAGE.md",
+      "sha": "8971427577ff3a469c0a76e02a36a016ec24bcbe"
+    },
+    {
+      "model": 15,
+      "kind": "checklist",
+      "total": 141,
+      "partial": 45,
+      "pending": 96,
+      "cross": 0,
+      "path": "engine/SM15-COVERAGE.md",
+      "sha": "308e4a4247f098bcc557dbec09a294c6d83be1f2"
+    },
+    {
+      "model": 16,
+      "kind": "checklist",
+      "total": 123,
+      "partial": 32,
+      "pending": 91,
+      "cross": 0,
+      "path": "engine/SM16-COVERAGE.md",
+      "sha": "3d4dc740286d45ba61cdeb88b1d00ac6e06fd6c9"
+    },
+    {
+      "model": 17,
+      "kind": "checklist",
+      "total": 118,
+      "partial": 35,
+      "pending": 83,
+      "cross": 0,
+      "path": "engine/SM17-COVERAGE.md",
+      "sha": "08bde1f421c0e8ed2bc91768deb3c98b06bd0283"
+    },
+    {
+      "model": 18,
+      "kind": "checklist",
+      "total": 138,
+      "partial": 35,
+      "pending": 103,
+      "cross": 0,
+      "path": "engine/SM18-COVERAGE.md",
+      "sha": "d24db4245dc4586b4d7239a05d042923cd2a4e39"
+    }
+  ],
+  "limitations": [
+    "SM03–05 section numbering is not approved checklist identity",
+    "SM01 coverage table missing",
+    "Canonical 1767-item reconciliation pending",
+    "No item certified complete by this inventory"
+  ]
+}
