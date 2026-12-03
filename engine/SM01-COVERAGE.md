@@ -30,8 +30,8 @@ Pinned source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc
 | 24 | 複数安定状態 | 異なる社会的均衡と均衡間の移行を許容 | bistableRate (candidate) | Partial |
 | 25 | 規模効果 | 規模の経済と規模の不経済による自然な規模制約 | scaleBalance (candidate) | Partial |
 | 26 | 尺度統一 | 単位の異なる変数の無次元化と適切な比較 | relativeScale; convertQuantity (canonical registry pending) | Partial |
-| 27 | 係数分離 | 数理式と調整係数・単位・変更履歴を独立管理 | — | Pending |
-| 28 | 係数状態 | 固定・暫定・調整済み・検証済み・実験用を区別 | — | Pending |
+| 27 | 係数分離 | 数理式と調整係数・単位・変更履歴を独立管理 | validateParameter; validateParameterRegistry (registry population and enforcement pending) | Partial |
+| 28 | 係数状態 | 固定・暫定・調整済み・検証済み・実験用を区別 | validateParameter; validateParameterRegistry (registry population and enforcement pending) | Partial |
 | 29 | 感度分析 | 係数変更による直接効果と他分野への波及を検証 | parameterSensitivity; outputRange (cross-model pending) | Partial |
 | 30 | 極端条件 | 文明崩壊・世界統一などの極端条件での検証 | evaluateBoundaryCases; stepConvergence (world scenarios pending) | Partial |
 | 31 | 結果の非強制性 | 特定の思想・宗教・国家形態を恣意的に優遇しない | — | Pending |
