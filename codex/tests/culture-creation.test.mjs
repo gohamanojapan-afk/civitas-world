@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/culture-creation.mjs';
+test('resources constrain creation',()=>{const required={labor:2,time:1,equipment:1,materials:1};assert.deepEqual(m.assessCreativeResources({projectId:'p',required,available:{...required,labor:1}}).deficits,['labor'])});
+test('historical subject not automatic bonus',()=>assert.equal(m.describeCreationEvidence({regionId:'r',artistId:'a',historicalEventIds:['e'],expressionFreedom:1,censorship:0,persecution:0}).automaticHardshipBonus,false));
+test('transmission preserves current and target',()=>{const r=m.describeTransmissionEvidence({cultureId:'c',from:'a',to:'b',contact:1,attractiveness:1,transport:1,acceptance:1,currentPrevalence:.1,targetPrevalence:.8,elapsedYears:1});assert.equal(r.currentPrevalence,.1);assert.equal(r.instantAssimilation,false)});
