@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "rows": [
+    {
+      "model": "SM-03",
+      "ordinal": 20,
+      "section": 20,
+      "path": "docs/approved_sources/transcript/0560-assistant.txt",
+      "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+      "mode": "stochastic"
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 21,
+      "section": 21,
+      "path": "docs/approved_sources/transcript/0560-assistant.txt",
+      "blob": "d8466f376e9bc40516fbbbcb1233149f618acb42",
+      "mode": "response-not-automatic-conflict"
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 9,
+      "section": 9,
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4",
+      "mode": "decision"
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 11,
+      "section": 11,
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4",
+      "mode": "historical-assessment"
+    }
+  ],
+  "pending": [
+    {
+      "model": "SM-05",
+      "ordinals": [
+        26,
+        31,
+        32,
+        33,
+        44
+      ],
+      "reason": "summary located; detailed sections not verified"
+    }
+  ]
+}

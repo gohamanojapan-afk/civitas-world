@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {proposeRefugees,assessRefugeeReception,proposeCropSwitch,assessAgriculturalRevolution} from '../src/migration-agriculture.mjs';
+const r={severity:1,vulnerability:1,access:1,exposedPopulation:100,evacuationCapacity:20,hazardPerYear:2};
+test('refugee capacity and non-evacuated preservation',()=>{const a=proposeRefugees(r);assert.equal(a.maxMovable,20);assert.equal(a.preserveNonEvacuated,true);assert.equal(a.hazard,2)});
+test('no access blocks evacuation',()=>assert.equal(proposeRefugees({...r,access:0}).eligible,false));
+test('reception never automatically causes conflict',()=>{const a=assessRefugeeReception({housingShortage:true,foodShortage:false,employmentShortage:false});assert.equal(a.automaticConflict,false);assert.deepEqual(a.effects,['evaluate-secondary-migration'])});
+const c={availableArea:100,seedArea:10,equipmentArea:50,skillArea:30,contractArea:40,calendarArea:20,computedArea:10,utility:3,accepted:true,from:'wheat',to:'rice'};
+test('crop switching respects inertia constraints',()=>{assert.equal(proposeCropSwitch(c).proposedArea,10);assert.throws(()=>proposeCropSwitch({...c,computedArea:11}));assert.equal(proposeCropSwitch({...c,accepted:false}).proposedArea,0)});
+const a={yieldPerArea:1,outputPerWorker:1,harvestStability:1,surplusRate:1,nonAgriculturalPopulation:1,sustainedChange:true,multipleTechnologies:true,assessmentMet:true,alreadyRecorded:false};
+test('revolution requires sustained composite change',()=>{assert.equal(assessAgriculturalRevolution(a).eligible,true);assert.equal(assessAgriculturalRevolution({...a,multipleTechnologies:false}).eligible,false);assert.equal(assessAgriculturalRevolution({...a,sustainedChange:false}).eligible,false)});
+test('no duplicate legacy proposal after record',()=>assert.deepEqual(assessAgriculturalRevolution({...a,alreadyRecorded:true}).effects,[]));
