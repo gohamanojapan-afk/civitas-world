@@ -92,3 +92,16 @@ export function foodSurplus(net,local,seed,reserve){for(const v of [net,local,se
 export function reserveDepletionTime(stock,supply,demand){for(const v of [stock,supply,demand])nonnegative(v,'food');return supply>=demand?null:finite(stock/(demand-supply),'time')}
 // §9: utility only, crop conversion is a separate decision.
 export function cropSwitchUtility(expectedProfit,cost,risk){return finite(finite(expectedProfit,'profit')-nonnegative(cost,'cost')-nonnegative(risk,'risk'),'utility')}
+
+// §25: integer commodity units; arrivals and losses are explicit, not generated.
+export function foodTransitBalance(origin,transit,destination,departures,arrivals,losses){const v=[origin,transit,destination,departures,arrivals,losses];if(v.some(n=>!Number.isSafeInteger(n)||n<0)||departures>origin)throw new RangeError('invalid shipment');const pending=BigInt(transit)+BigInt(departures)-BigInt(arrivals)-BigInt(losses);const dest=BigInt(destination)+BigInt(arrivals);if(pending<0n||pending>BigInt(Number.MAX_SAFE_INTEGER)||dest>BigInt(Number.MAX_SAFE_INTEGER))throw new RangeError('invalid shipment balance');return {origin:origin-departures,transit:Number(pending),destination:Number(dest),losses}}
+// §26: shared route load, all quantities per same interval.
+export function routeFoodCapacity(capacity,otherLoads,unitLoad){nonnegative(capacity,'capacity');nonnegative(unitLoad,'unit load');if(unitLoad===0)throw new RangeError('positive unit load required');const used=finite(otherLoads.reduce((s,v)=>s+nonnegative(v,'load'),0),'load');return finite(Math.max(0,capacity-used)/unitLoad,'remaining food capacity')}
+// §28: production, demand and consumed provenance must not be conflated.
+export function foodDependency(production,demand,domesticConsumed,importedConsumed){for(const v of [production,demand,domesticConsumed,importedConsumed])nonnegative(v,'food');const consumed=finite(domesticConsumed+importedConsumed,'consumed');return {selfSufficiency:demand===0?null:finite(production/demand,'self sufficiency'),importDependence:consumed===0?null:importedConsumed/consumed}}
+// §19: affordability ceiling only; allocation remains external.
+export function affordableFood(budget,price,desired){for(const v of [budget,price,desired])nonnegative(v,'input');return price===0?desired:Math.min(desired,budget/price)}
+// §42: explicit delivery and distribution constraints, not a relief event.
+export function effectiveFoodAid(offered,transport,distribution,reach){for(const v of [offered,transport,distribution])nonnegative(v,'food');fraction(reach,'reach');return Math.min(offered,transport,distribution)*reach}
+// §34: investment feasibility, not an investment decision.
+export function feasibleFarmInvestment(desired,availableCash,availableCredit){for(const v of [desired,availableCash,availableCredit])nonnegative(v,'money');return Math.min(desired,finite(availableCash+availableCredit,'funding'))}
