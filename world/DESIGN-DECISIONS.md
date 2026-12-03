@@ -135,3 +135,6 @@ Level 06 approved subject to validation. Current purpose personal experimental W
 
 ## GEO-03 Level 6 graph audit
 Run 47026143483 succeeded: 16397 basins, 11248 downstream edges, 5149 terminals, 26455 matched tiles, zero ambiguous. Pages 47026518856 succeeded. Add independent topological ordering, terminal assignment, tile membership and synthetic unit tracer conservation test. No real discharge inferred; summary only, no derived dataset publication. Geographic checks pending.
+
+## GEO-03 independent audit result / GEO-06 source probe
+Run 47027189468 succeeded; 11358 basins contain tile centers, 2681 unmatched tiles, synthetic tracer conservation passed. Pages 47027187521 succeeded. Geographic and observer integration pending. GEO-06 probes candidate USGS MRDS CSV ZIP URL; official page could not be retrieved during review, so URL, identity and license remain unverified. Report archive hash, table names, headers and row counts only; no resource records published or mapped until source and schema verified.
