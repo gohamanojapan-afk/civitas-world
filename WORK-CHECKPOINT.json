@@ -50,7 +50,8 @@
     "GEO-05 ESA WorldCover sampling success 46806253133; 26571 complete, closure within 5e-8; independent audit and publication workflow added",
     "GEO-05 land cover audit 46807851475 and Pages 46807874980 succeeded; joint complete 25398. Offline thematic map builder added.",
     "GEO-05 thematic maps generated and published; observer integration for three modes and tile details added",
-    "GEO-05 observer Pages 46816698173 succeeded; GEO-06 independent resource reference contract and validation workflow added"
+    "GEO-05 observer Pages 46816698173 succeeded; GEO-06 independent resource reference contract and validation workflow added",
+    "GEO-03 GitHub Release hydrobasins-v1c verified: all 9 expected continental ZIP assets present, published 2026-12-03. Added offline batch ingestion workflow from Release; outputs only summary artifact pending license review."
   ],
   "unverified": [
     "browser runtime",
@@ -68,7 +69,8 @@
     "GEO-04 source download, climate sampling coverage, license review, geographic spot checks and observer integration",
     "WorldClim public redistribution permission; future commercial replacement and browser integration",
     "GEO-05 source licensing, acquisition, sampling, coverage, fertility model and observer integration",
-    "GEO-06 source acquisition, license, commodity mapping, tile links, geographic coverage and observer integration"
+    "GEO-06 source acquisition, license, commodity mapping, tile links, geographic coverage and observer integration",
+    "GEO-03 GitHub Release nine ZIP full byte downloads, archives SHA-256 validation, Level-3 fields/topology/tile link coverage, and HydroSHEDS raw/derived redistribution permission"
   ],
   "remaining": [
     "Verify fixed Earth build and activate R02H after dataset exists",
@@ -83,7 +85,7 @@
     "modern geographic reference labels",
     "settlement growth visualization",
     "tile-level transport routing",
-    "GEO-03 manual HydroBASINS archive ingestion and topology verification"
+    "GEO-03 GitHub Release HydroBASINS Level-3 batch run and topology verification; defer derived dataset publication pending license review"
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",

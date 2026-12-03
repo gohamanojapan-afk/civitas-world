@@ -11,7 +11,13 @@ assert len(tiles)==29136 and len({t["id"] for t in tiles})==len(tiles)
 records={}; geoms=[]; keys=[]; sources=[]
 for arg in sys.argv[1:]:
     p=Path(arg)
-    sources.append({"file":p.name,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+    assert p.name in {"hybas_"+x+"_lev01-12_v1c.zip" for x in "af ar as au eu gr na sa si".split()},p.name
+    h=hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda:f.read(4*1024*1024),b""):
+            h.update(chunk)
+    sources.append({"file":p.name,"sha256":h.hexdigest(),"bytes":p.stat().st_size})
+    print("Archive",p.name,"bytes",p.stat().st_size,"sha256",h.hexdigest(),flush=True)
     with zipfile.ZipFile(p) as z, tempfile.TemporaryDirectory() as tmp:
         members=[n for n in z.namelist() if "_lev03_v1c." in n.lower()]
         shp=[n for n in members if n.lower().endswith(".shp")]
@@ -30,7 +36,8 @@ for arg in sys.argv[1:]:
         assert geom.is_valid and not geom.is_empty
         records[k]={"id":k,"nextDown":int(row.NEXT_DOWN),"mainBasin":int(row.MAIN_BAS),"endorheic":int(row.ENDO),"areaKm2":float(row.SUB_AREA),"upstreamAreaKm2":float(row.UP_AREA)}
         geoms.append(geom); keys.append(k)
-assert len(sources)==9 and records
+assert len(sources)==9 and len({x["file"] for x in sources})==9 and records
+print("Level-3 basin records",len(records),"archives",len(sources),flush=True)
 missing=[r["id"] for r in records.values() if r["nextDown"] and r["nextDown"] not in records]
 assert not missing, missing[:20]
 done=set()
