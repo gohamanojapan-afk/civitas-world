@@ -1,0 +1,17 @@
+name: GEO-09 integrated geography audit
+on:
+  push:
+    paths:
+      - 'scripts/audit-geography-integration.py'
+      - '.github/workflows/geo-09.yml'
+      - 'world/data/**'
+      - 'world/maps/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/audit-geography-integration.py

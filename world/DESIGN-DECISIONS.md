@@ -201,3 +201,6 @@ Compactness run 47088665567 and Pages 47088662519 passed, 3303 split geometry te
 
 ## GEO-08 transport aggregation audit
 Stock fixture run 47091469897 passed; successor Pages 47091610588 passed. Rebuild region adjacency after simultaneous connected splits, count every permanent land edge exactly once as internal or crossing, restore original ownership and require exact graph equality. Geometry only, not live infrastructure, costs or capacity. No engine changes.
+
+## GEO-09 integrated reference audit
+GEO-08 transport run 47092324374 and Pages 47092325558 passed. Audit existing six tile reference datasets against exact permanent Earth IDs and declared Earth hash when present; record file hashes and sizes, check six precomputed PNG headers and dimensions. Structural only, no license clearance, pixel alignment, browser performance, live model integration or new publication of restricted datasets implied. GEO-08 geography-aware grouping and authoritative stock migration remain pending.
