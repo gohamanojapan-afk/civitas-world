@@ -102,3 +102,5 @@ Batch 101: SM13 A-B rows 1-18 reviewed; seven identity/institutional evidence co
 Batch 102: batch 101 CI 47160245117 passed. SM13 C-D rows 19-38 reviewed. Six population, civilian economy, public budget, debt, welfare and abstract regional evidence contracts and tests registered. Historical count 511. C-D partial only; remaining integration and capability references pending. No new coefficients. CI and Pages pending. Next E-F review.
 
 Batch 103: batch 102 CI 47160803349 passed. SM13 E-F rows 39-64 reviewed; seven civilian/social continuity evidence contracts and seven tests registered, original provisional fatigue weights registered but not applied. Historical count 518. Deduplication is local referral only, not global death ledger enforcement. No new coefficients. CI/Pages pending. Next G-H review.
+
+Batch 104: batch 103 CI 47161202971 passed. SM13 G-H rows 65-86 reviewed; seven political continuity and historical classification evidence contracts and seven tests registered. Historical count 525. Scope deduplication only participant IDs, not overlapping population/economy records. No new coefficients. CI/Pages pending. Next I-J review.
