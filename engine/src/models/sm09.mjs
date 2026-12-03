@@ -60,3 +60,14 @@ export function feasibleClergyTraining(applicants,education,funding,placements){
 export function religiousExpressionTransfer(publicCount,privateCount,toPrivate,toPublic){return hiddenSupportTransfer(publicCount,privateCount,toPrivate,toPublic)}
 // §18: candidate resource-constrained aid, no automatic conversion.
 export function feasibleReligiousAid(demand,resources,delivery){return Math.min(...[demand,resources,delivery].map(v=>nonnegative(v,'capacity')))}
+
+// §24 candidate normalized weighted distance, doctrine axes 0–100.
+export function doctrineDistance(a,b,weights){doctrineProfile(a);doctrineProfile(b);return weightedAxes(a.map((v,i)=>Math.abs(v-b[i])/100),weights,12)}
+// §24 candidate reconciliation score; no merger decision.
+export function reconciliationScore(distance,grievance,threat,trust,compromise,weights){return weightedAxes([1-fraction(distance,'distance'),1-fraction(grievance,'grievance'),threat,trust,compromise],weights,5)}
+// §42 candidate revival capacity, not event eligibility.
+export function religiousRevivalCapacity(values,weights){return weightedAxes(values,weights,6)}
+// §34 demand by sector, not realized spending.
+export function pilgrimageSectorDemand(visitors,perVisitor){nonnegative(visitors,'visitors');return perVisitor.map(v=>finite(visitors*nonnegative(v,'per visitor'),'demand'))}
+// §45 illustrative two-state propagation; all scale coefficients external.
+export function faithAffiliationAfter(current,mission,trust,contact,compatibility,halfLife,years,compatScale,trustScale){[current,mission,trust,contact,compatibility].forEach(v=>fraction(v,'driver'));[halfLife,compatScale,trustScale].forEach(v=>{if(nonnegative(v,'scale')===0)throw new RangeError('positive scale')});nonnegative(years,'years');const target=1/(1+Math.exp(-((compatibility-.5)/compatScale+(trust-.5)/trustScale)));return current+(target-current)*(-Math.expm1(-Math.LN2/halfLife*mission*contact*years))}

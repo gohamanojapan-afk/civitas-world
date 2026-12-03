@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-10C",
-  "previousVerifiedCommit": "922108359c6bc6a2f252ab01e62b2a296925604e",
-  "addedFunctions": 177,
-  "addedTests": 181,
-  "previousVerifiedAddedTests": 174,
+  "phase": "ME-10D",
+  "previousVerifiedCommit": "50a7b36479cb9166d3b6b034f2f615f237827f8f",
+  "addedFunctions": 182,
+  "addedTests": 187,
+  "previousVerifiedAddedTests": 181,
   "completeModels": 0,
-  "next": "SM09 remaining religion dynamics and coverage",
+  "next": "SM09 approved checklist audit and SM10 source review",
   "limitations": [
     "New tests pending CI",
-    "Candidate inheritance, training and aid kernels",
-    "Largest remainder fixed tie bias",
+    "Distance, reconciliation and revival are candidate formulas",
+    "Two-state propagation illustrative only",
     "No world-state integration"
   ]
 }
