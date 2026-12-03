@@ -105,3 +105,20 @@ export function hysteresis(active, value, formationThreshold, retentionThreshold
   }
   return value >= (active ? retentionThreshold : formationThreshold)
 }
+
+// SM-01 §6: x and halfSaturation share units; maximum sets output units.
+export function diminishingReturn(x, halfSaturation, maximum) {
+  for (const [v,n] of [[x,'input'],[halfSaturation,'half saturation'],[maximum,'maximum']]) requireNonnegativeFinite(v,n)
+  if (halfSaturation === 0) throw new RangeError('half saturation must be positive')
+  const ratio = x > halfSaturation ? 1/(1+halfSaturation/x) : (x/halfSaturation)/(1+x/halfSaturation)
+  return maximum * ratio
+}
+
+// SM-01 §17: exact constant-target relaxation; elapsed and tau share units.
+export function relaxToward(current, target, elapsed, tau) {
+  if (![current,target].every(Number.isFinite)) throw new RangeError('values must be finite')
+  requireNonnegativeFinite(elapsed,'elapsed'); requireNonnegativeFinite(tau,'tau')
+  if (tau === 0) throw new RangeError('tau must be positive')
+  const exposure=elapsed/tau, w=-Math.expm1(-exposure)
+  return current*Math.exp(-exposure)+target*w
+}
