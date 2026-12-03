@@ -1,0 +1,10806 @@
+{
+  "status": "keyword triage only; not semantic review or law count",
+  "counts": {
+    "ME": 266,
+    "WS": 119,
+    "WL": 590,
+    "cross": 102
+  },
+  "rows": [
+    {
+      "model": "SM-01",
+      "ordinal": 1,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 2,
+      "candidateRoles": [
+        "ME",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 3,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 7,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 8,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 10,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 11,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 12,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 14,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 15,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 19,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 21,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 23,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 27,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-01",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 2,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 3,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 5,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 6,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 8,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 11,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 12,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 13,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 14,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 16,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 17,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 19,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 22,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 23,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 25,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 27,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 29,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 30,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 35,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 36,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 37,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 38,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 1,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 8,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 12,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 13,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 14,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 15,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 17,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 19,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 20,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 24,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 26,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 28,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 29,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 32,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 33,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 34,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 35,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 37,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 38,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 41,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 42,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 43,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 46,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 47,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 48,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 49,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 50,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-03",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 8,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 10,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 11,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 12,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 15,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 20,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 21,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 22,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 27,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 28,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 29,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 30,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 32,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 43,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 46,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 49,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 50,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 51,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 52,
+      "candidateRoles": [
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 53,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 54,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 55,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 12,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 14,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 20,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 22,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 24,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 25,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 26,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 28,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 29,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 34,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 35,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 37,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 38,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 40,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 41,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 42,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 43,
+      "candidateRoles": [
+        "ME",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 44,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 46,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 47,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 48,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 49,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 50,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 51,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 53,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 57,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 58,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 59,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 60,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 61,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 62,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 63,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 64,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 65,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 66,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 67,
+      "candidateRoles": [
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 68,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 6,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 7,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 9,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 12,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 14,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 16,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 19,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 21,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 22,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 25,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 26,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 27,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 28,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 29,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 34,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 35,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 37,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 38,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 39,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 42,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 44,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 45,
+      "candidateRoles": [
+        "ME",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 46,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 48,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 49,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 50,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 51,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 54,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 55,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 56,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 59,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 60,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 63,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 65,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 67,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 73,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 74,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 75,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 78,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 80,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 81,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 82,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 85,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 86,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 87,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 88,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 89,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 90,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 91,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 92,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-06",
+      "ordinal": 93,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 5,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 6,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 8,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 12,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 15,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 18,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 20,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 21,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 24,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 25,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 26,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 27,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 28,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 38,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 40,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 41,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 46,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 50,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 51,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 53,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 55,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 59,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 61,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 63,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 65,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 68,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 70,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 72,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 73,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 74,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 75,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 76,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 77,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 78,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 80,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 81,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 82,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 83,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 84,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 85,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 86,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 87,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-07",
+      "ordinal": 89,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 3,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 5,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 6,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 12,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 16,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 18,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 23,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 24,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 25,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 26,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 34,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 35,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 39,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 40,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 46,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 50,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 65,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 66,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 68,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 69,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 72,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 73,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 74,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 75,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 77,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 82,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 85,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 88,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 89,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 91,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 92,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 93,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 95,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 96,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 97,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 98,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 100,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 101,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 103,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 104,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 105,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 106,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 108,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 110,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 111,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 112,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 113,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 114,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 115,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 116,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-08",
+      "ordinal": 117,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 6,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 12,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 14,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 19,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 25,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 35,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 39,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 42,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 44,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 45,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 46,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 47,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 48,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 50,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 51,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 54,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 56,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 57,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 65,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 69,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 70,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 72,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 73,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 74,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 75,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 76,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 77,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 78,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 81,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 82,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 85,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 87,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 89,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 91,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 92,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 93,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 94,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 95,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 100,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 101,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 102,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 103,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 104,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 105,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 106,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 108,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 109,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 110,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 111,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 8,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 14,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 16,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 17,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 20,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 21,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 22,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 23,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 26,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 27,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 29,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 30,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 38,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 40,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 41,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 42,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 43,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 44,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 46,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 50,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 53,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 54,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 56,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 59,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 62,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 63,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 64,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 65,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 68,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 69,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 70,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 71,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 72,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 73,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 74,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 75,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 77,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 82,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 85,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 89,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 91,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 92,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 93,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 99,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 100,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 101,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 102,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 103,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 104,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 105,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 106,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 108,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 110,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 111,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 112,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 113,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 114,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 115,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 116,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 117,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 118,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 119,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 120,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 121,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 122,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 123,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 124,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 125,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 126,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 5,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 6,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 11,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 14,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 24,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 25,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 32,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 33,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 37,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 38,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 41,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 42,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 46,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 47,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 49,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 50,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 53,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 54,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 55,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 56,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 57,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 62,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 63,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 65,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 66,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 67,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 68,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 71,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 73,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 74,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 75,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 76,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 77,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 78,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 79,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 80,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 82,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 85,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 86,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 87,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 89,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 90,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 91,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 92,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 93,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 97,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 98,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 99,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 100,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 101,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 103,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 104,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 105,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 106,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 108,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 109,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 110,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 111,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 112,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 113,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 114,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 115,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 116,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 117,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 118,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 119,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 120,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 121,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 122,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 123,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 6,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 8,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 11,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 13,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 16,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 17,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 23,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 24,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 28,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 29,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 37,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 39,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 43,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 44,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 45,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 46,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 49,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 50,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 51,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 54,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 60,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 64,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 65,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 66,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 68,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 69,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 70,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 71,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 73,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 74,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 75,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 81,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 82,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 84,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 85,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 88,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 89,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 91,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 92,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 93,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 94,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 100,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 101,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 102,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 103,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 104,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-12",
+      "ordinal": 105,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 6,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 9,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 20,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 21,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 27,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 39,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 46,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 48,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 50,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 52,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 55,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 58,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 59,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 63,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 65,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 66,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 67,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 69,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 73,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 74,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 75,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 79,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 82,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 84,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 85,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 89,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 90,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 91,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 92,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 93,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 94,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 95,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 96,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 97,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 100,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 101,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 103,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 104,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 105,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 106,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 108,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 110,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 111,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 112,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 113,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 114,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 115,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 116,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 117,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-13",
+      "ordinal": 118,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 6,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 15,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 16,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 19,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 20,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 21,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 23,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 27,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 28,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 29,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 31,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 32,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 33,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 41,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 44,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 45,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 46,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 47,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 50,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 51,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 58,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 63,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 64,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 65,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 66,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 73,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 74,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 75,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 76,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 78,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 80,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 82,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 83,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 84,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 85,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 86,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 88,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 89,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 91,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 92,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 93,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 100,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 101,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 103,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 104,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 105,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 106,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 108,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 109,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 110,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 111,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 112,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 113,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 114,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 115,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 116,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 117,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 118,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 4,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 8,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 19,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 20,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 26,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 28,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 29,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 30,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 31,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 32,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 33,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 34,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 39,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 41,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 45,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 46,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 48,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 50,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 52,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 58,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 59,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 60,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 65,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 69,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 71,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 73,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 74,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 75,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 76,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 77,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 80,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 81,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 82,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 83,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 85,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 88,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 89,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 91,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 92,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 93,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 96,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 99,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 100,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 101,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 103,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 104,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 105,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 106,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 107,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 108,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 110,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 111,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 112,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 113,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 114,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 115,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 116,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 117,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 118,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 119,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 120,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 121,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 122,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 123,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 124,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 125,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 126,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 127,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 128,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 129,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 130,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 131,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 132,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 133,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 134,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 135,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 136,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 137,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 138,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 139,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 140,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-15",
+      "ordinal": 141,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 3,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 8,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 10,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 12,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 18,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 19,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 22,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 28,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 29,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 31,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 32,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 33,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 35,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 37,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 39,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 40,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 41,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 45,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 46,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 48,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 49,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 50,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 51,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 53,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 54,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 55,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 56,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 57,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 58,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 60,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 64,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 65,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 66,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 67,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 68,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 72,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 73,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 74,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 75,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 82,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 83,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 84,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 85,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 86,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 87,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 89,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 91,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 92,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 93,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 97,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 98,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 99,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 100,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 101,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 103,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 104,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 105,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 106,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 108,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 110,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 111,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 112,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 113,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 114,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 115,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 116,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 117,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 118,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 119,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 120,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 121,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 122,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-16",
+      "ordinal": 123,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 2,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 5,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 6,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 7,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 9,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 10,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 13,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 18,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 19,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 20,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 22,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 24,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 25,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 28,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 29,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 30,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 31,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 32,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 33,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 34,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 35,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 36,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 37,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 39,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 40,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 41,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 42,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 43,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 45,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 46,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 47,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 48,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 49,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 50,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 53,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 54,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 56,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 57,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 58,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 60,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 61,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 62,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 65,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 69,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 70,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 72,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 73,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 74,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 75,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 76,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 79,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 80,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 81,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 82,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 83,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 84,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 85,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 86,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 88,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 89,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 91,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 92,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 93,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 95,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 96,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 98,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 100,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 101,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 103,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 104,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 105,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 106,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 107,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 108,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 110,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 111,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 112,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 113,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 114,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 115,
+      "candidateRoles": [
+        "WL",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 116,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 117,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 118,
+      "candidateRoles": [
+        "WL",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 1,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 2,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 3,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 4,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 5,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 6,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 7,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 8,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 9,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 10,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 11,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 12,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 13,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 14,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 15,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 16,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 17,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 18,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 19,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 20,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 21,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 22,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 23,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 24,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 25,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 26,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 27,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 28,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 29,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 30,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 31,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 32,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 33,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 34,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 35,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 36,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 37,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 38,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 39,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 40,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 41,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 42,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 43,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 44,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 45,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 46,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 47,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 48,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 49,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 50,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 51,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 52,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 53,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 54,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 55,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 56,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 57,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 58,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 59,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 60,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 61,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 62,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 63,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 64,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 65,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 66,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 67,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 68,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 69,
+      "candidateRoles": [
+        "WL",
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 70,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 71,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 72,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 73,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 74,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 75,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 76,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 77,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 78,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 79,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 80,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 81,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 82,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 83,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 84,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 85,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 86,
+      "candidateRoles": [
+        "WL",
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 87,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 88,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 89,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 90,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 91,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 92,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 93,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 94,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 95,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 96,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 97,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 98,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 99,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 100,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 101,
+      "candidateRoles": [
+        "WS"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 102,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 103,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 104,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 105,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 106,
+      "candidateRoles": [
+        "ME"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 107,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 108,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 109,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 110,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 111,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 112,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 113,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 114,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 115,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 116,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 117,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 118,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 119,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 120,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 121,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 122,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 123,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 124,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 125,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 126,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 127,
+      "candidateRoles": [
+        "WL"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 128,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 129,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 130,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 131,
+      "candidateRoles": [
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 132,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 133,
+      "candidateRoles": [
+        "WL",
+        "ME",
+        "WS",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 134,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 135,
+      "candidateRoles": [
+        "ME",
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 136,
+      "candidateRoles": []
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 137,
+      "candidateRoles": [
+        "cross"
+      ]
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 138,
+      "candidateRoles": [
+        "WL"
+      ]
+    }
+  ]
+}
