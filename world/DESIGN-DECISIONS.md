@@ -165,3 +165,6 @@ Run 47047547706 succeeded, Pages 47047545702 succeeded; TPS item only JPG/XML. S
 
 ## GEO-06 assessment service fallback
 Run 47048240327 failed because ScienceBase files array contains only thumbnail; shapefile extension is separate. Pages 47048238600 succeeded. Use distinct USGS operational assessment service https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/World_Petroleum_Assessments/FeatureServer layers 1 continuous and 2 conventional; fetch IDs and batches of 50 polygon features in EPSG:4326, validate counts and geometry type, retain summary only. Not the 2000 archive, not proven reserves. License and spatial validity pending.
+
+## GEO-06 assessment province center links
+Run 47053910125 passed 80 continuous and 282 conventional polygon records; Pages 47053907401 succeeded. Official service describes assessment geography, not deposits. Candidate EPSG:4326 point intersection uses permanent tile centers, records repairs, unique feature IDs and coverage counts. Geographic planar interpretation and antimeridian crossing require separate audit before acceptance. No offshore snapping, stock assignment or derived publication.
