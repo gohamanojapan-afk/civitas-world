@@ -6,6 +6,8 @@ on:
       - 'scripts/audit-geography-pixels.py'
       - 'scripts/audit-geography-semantics.py'
       - '.github/workflows/geo-09.yml'
+      - 'world/geography-reference.mjs'
+      - 'scripts/test-geography-reference.mjs'
       - 'world/data/**'
       - 'world/maps/**'
   workflow_dispatch:
@@ -20,3 +22,8 @@ jobs:
       - run: python -m pip install Pillow
       - run: python scripts/audit-geography-pixels.py
       - run: python scripts/audit-geography-semantics.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-geography-reference.mjs

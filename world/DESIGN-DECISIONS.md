@@ -225,3 +225,6 @@ Climate pixel run 47095946765 and Pages 47095944254 passed. Reconstruct retained
 
 ## GEO-09 semantic reference regression
 Hydrography raster run 47096505616 and Pages 47096503965 passed. Check tile hydrography references against feature IDs and kinds, duplicates and coverage; check annual climate aggregation and missing value propagation. This does not establish geographic accuracy or license clearance. No runtime changes.
+
+## GEO-09 read-only geography reference adapter
+Semantic run 47097065105 and Pages 47097062940 passed. Candidate adapter indexes six existing reference datasets by exact permanent tile IDs, returns detached copies, rejects unknown IDs and returns null for unavailable datasets. Caller owns input datasets and must not mutate them. No engine wiring, state migration, implicit missing-value substitution or new data publication. Model-specific units and eligibility remain subject to approved contracts.
