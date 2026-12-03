@@ -30,3 +30,5 @@ Batch 63 CI 47150494791 passed. Batch 64: four adapters, four tests, 6 newly map
 Batch 64 CI 47150736753 passed. Batch 65: four adapters, four tests, 10 newly mapped items (122/138 partial, 16 unmapped), 338 cumulative started, aggregate candidate 488/539. No local decay, actual persistence and revision computation unresolved. CI and Pages pending. Next history search/export and remaining governance.
 
 Batch 65 CI 47150930309 passed. Batch 66: five adapters, five tests, 8 newly mapped items (130/138 partial, 8 unmapped), 343 cumulative started, aggregate candidate 496/539. Export returns JSON content, not file download; persistent lineage, statistics ingestion and integration unresolved. CI and Pages pending. Next remaining storage and governance.
+
+Batch 66 CI 47151137240 passed. Batch 67: five adapters, five tests, 8 newly mapped items (138/138 partial, 0 unmapped), 348 cumulative started, aggregate candidate 504/539. Mapping coverage only; actual scheduling, storage, ownership enforcement, long simulation and semantic re-audit unresolved. CI and Pages pending. Next audit other model ledgers and integration.
