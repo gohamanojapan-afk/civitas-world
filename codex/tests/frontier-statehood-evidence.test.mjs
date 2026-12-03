@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/frontier-statehood-evidence.mjs';
+test('recognition independent',()=>assert.equal(m.describeStateRecognition({actorId:'a',effectiveGovernance:1,legalIndependence:false,recognizingActors:[]}).legalIndependence,false));
+test('restoration identity',()=>{const x={actorId:'a',stateId:'s',kind:'restoration',previousStateId:'s',parentContinues:true,formationRef:'f'};assert.equal(m.describeStateLineage(x).formationOwner,'SM-07');assert.throws(()=>m.describeStateLineage({...x,previousStateId:'t'}))});
+test('burden external calculation',()=>assert.equal(m.describeDomesticBurden({stateId:'s',regionId:'r',population:100,administrativeDemand:10,regionalImportance:.5,calculationRef:'c'}).computed,false));
+test('resources conserved',()=>{const x={stateId:'s',administration:{available:10,domestic:8,foreign:2},finance:{available:10,recovery:5,foreignAid:1,military:3,other:1},ledgerRef:'l'};assert.equal(m.validateGovernmentResources(x).pools.finance.remaining,0);assert.throws(()=>m.validateGovernmentResources({...x,finance:{...x.finance,military:4}}))});
+test('negotiation not committed',()=>assert.equal(m.describeCentralNegotiation({centralId:'a',localId:'b',fiscalRef:'f',authorityRef:'a',legitimacyRef:'l',agreementRef:null}).committed,false));
+test('coercion not legitimacy',()=>assert.equal(m.describeCoercionCost({regionId:'r',compliance:1,socialCostRef:'s',assessmentRef:'a'}).automaticLegitimacy,false));
+test('autonomy does not expire',()=>assert.equal(m.describeAutonomyContinuity({regionId:'r',institutionRef:'i',elapsedYears:1000}).automaticExpiry,false));
