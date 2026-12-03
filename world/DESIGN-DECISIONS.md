@@ -228,3 +228,6 @@ Hydrography raster run 47096505616 and Pages 47096503965 passed. Check tile hydr
 
 ## GEO-09 read-only geography reference adapter
 Semantic run 47097065105 and Pages 47097062940 passed. Candidate adapter indexes six existing reference datasets by exact permanent tile IDs, returns detached copies, rejects unknown IDs and returns null for unavailable datasets. Caller owns input datasets and must not mutate them. No engine wiring, state migration, implicit missing-value substitution or new data publication. Model-specific units and eligibility remain subject to approved contracts.
+
+## GEO-09 reference snapshot isolation
+Adapter run 47097629404 and Pages 47097626642 passed 174816 reads. Clone reference rows at construction as well as on retrieval to isolate caller input mutations; test nested arrays, null preservation and duplicate rejection. Additional memory cost not benchmarked. No engine or UI wiring.

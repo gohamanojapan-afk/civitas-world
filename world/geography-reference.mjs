@@ -5,7 +5,7 @@ export function createGeographyReference(earth, datasets) {
   const indexes=new Map();
   for(const [name,doc] of Object.entries(datasets)){
     const rows=Array.isArray(doc)?doc:doc.tiles;
-    const index=new Map(rows.map(t=>[t.id,t]));
+    const index=new Map(rows.map(t=>[t.id,structuredClone(t)]));
     if(index.size!==ids.size||rows.length!==ids.size||[...index.keys()].some(id=>!ids.has(id))) throw Error("Reference identity mismatch: "+name);
     indexes.set(name,index);
   }

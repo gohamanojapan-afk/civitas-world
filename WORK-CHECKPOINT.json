@@ -85,7 +85,8 @@
     "GEO-09 landcover run 47095271982 passed; successor Pages 47095789596 passed with identical audit script. Added climate raster interior pixel checks.",
     "GEO-09 climate pixel run 47095946765 and Pages 47095944254 passed: five maps, 1491665 interior pixels, zero mismatches. Added full RGBA hydrography overlay reconstruction audit.",
     "GEO-09 hydrography raster run 47096505616 and Pages 47096503965 passed 518400 pixels, zero mismatches. Added cross-reference and annual climate aggregation regression audit.",
-    "GEO-09 semantic run 47097065105 and Pages 47097062940 passed. Added candidate read-only geography reference adapter and full tile lookup tests."
+    "GEO-09 semantic run 47097065105 and Pages 47097062940 passed. Added candidate read-only geography reference adapter and full tile lookup tests.",
+    "GEO-09 adapter run 47097629404 and Pages 47097626642 passed 174816 reads. Added input snapshot isolation and nested mutation/duplicate ID regression tests."
   ],
   "unverified": [
     "browser runtime",
