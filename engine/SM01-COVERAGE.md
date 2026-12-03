@@ -5,7 +5,7 @@ Pinned source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc
 | # | Approved item | Requirement | Related function | Status |
 |---|---|---|---|---|
 | 1 | 創発的歴史 | 歴史を予定せず社会現象の相互作用から歴史を生成 | — | Pending |
-| 2 | 数値分類 | 保存量・比率・評価値・蓄積量・価格・収支・確率・流量を区別 | — | Pending |
+| 2 | 数値分類 | 保存量・比率・評価値・蓄積量・価格・収支・確率・流量を区別 | validateClassifiedValue (field binding and units pending) | Partial |
 | 3 | ストックとフロー | 蓄積量と流入・流出による収支管理 | stockAfterFlows; exactStockResidual; floatingStockResidual | Partial |
 | 4 | 成長関数 | 線形・指数・ロジスティック・飽和・閾値・複合型を使い分け | linearGrowthAfter; exponentialGrowthAfter; logisticGrowthAfter; diminishingReturn; thresholdReached (composite pending) | Partial |
 | 5 | 動的収容能力 | 技術・資源・物流・環境による収容能力の変化 | logisticRate (capacity supplied externally) | Partial |
@@ -13,7 +13,7 @@ Pinned source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc
 | 7 | 加重平均 | 相互補完可能な要因の加重平均評価 | weightedMean | Partial |
 | 8 | 幾何平均 | 相互依存する要因の幾何平均評価 | weightedGeometricMean | Partial |
 | 9 | ボトルネック | 必須資源・必須条件による最小値制約 | bottleneck | Partial |
-| 10 | 評価階層 | 個別能力を保持した多層的な複合評価 | — | Pending |
+| 10 | 評価階層 | 個別能力を保持した多層的な複合評価 | hierarchicalEvaluation (model profiles pending) | Partial |
 | 11 | 確率的事件 | 条件充足度に応じた確率的事件発生 | eventTendency; hazardProbability | Partial |
 | 12 | シグモイド関数 | 事件発生傾向の非線形評価 | eventTendency | Partial |
 | 13 | 時間補正 | ハザード率による時間刻み別発生確率の補正 | hazardProbability | Partial |
