@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-22G",
-  "previousVerifiedCommit": "9947134f7ad64a4364bf80571eb3375d5e752626",
-  "addedFunctions": 419,
-  "addedTests": 446,
-  "previousVerifiedAddedTests": 443,
+  "phase": "ME-23A",
+  "previousVerifiedCommit": "a55720a485adfb6c1b3ebd0f05496f0bd86cfcdc",
+  "addedFunctions": 421,
+  "addedTests": 450,
+  "previousVerifiedAddedTests": 450,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23 remaining mathematical kernels and parameter registry",
+  "next": "ME-23B remaining SM01 contracts and cross-model boundaries",
   "limitations": [
-    "SM01 24 partial, 8 pending; none certified complete",
-    "Parameter contract not populated or enforced globally",
-    "Cross-model integration pending"
+    "SM01 26 partial, 6 pending; no complete certification",
+    "Numeric classes not bound to all fields; flow sign model-specific",
+    "Hierarchy aggregation supplied externally"
   ],
   "checklistIdentityMatched": 1767
 }
