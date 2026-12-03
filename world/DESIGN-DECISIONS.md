@@ -138,3 +138,6 @@ Run 47026143483 succeeded: 16397 basins, 11248 downstream edges, 5149 terminals,
 
 ## GEO-03 independent audit result / GEO-06 source probe
 Run 47027189468 succeeded; 11358 basins contain tile centers, 2681 unmatched tiles, synthetic tracer conservation passed. Pages 47027187521 succeeded. Geographic and observer integration pending. GEO-06 probes candidate USGS MRDS CSV ZIP URL; official page could not be retrieved during review, so URL, identity and license remain unverified. Report archive hash, table names, headers and row counts only; no resource records published or mapped until source and schema verified.
+
+## GEO-06 MRDS source profile
+Run 47027512206 succeeded; 304632 rows, zero malformed, archive SHA256 31be4baaa86b082787bc74989146183db21badf7157db39b3f0a6fe0b38a5477. USGS official service https://energy.usgs.gov/arcgis/rest/services/Hosted/Mineral_Resource_Data_System/FeatureServer/0 confirms worldwide occurrence data but incomplete non-US coverage and potentially outdated operational information. Profile actual commodity strings, coordinates, duplicate IDs and country counts before mapping; no guessed token delimiters or reserve estimates. Exact archive redistribution terms still pending. Summary only.
