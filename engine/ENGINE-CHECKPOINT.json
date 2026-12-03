@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-21E",
+  "phase": "ME-22A",
   "previousVerifiedCommit": "5df1a7b982c7e9163000f44480b59f9c9ab2e080",
-  "addedFunctions": 397,
-  "addedTests": 413,
-  "previousVerifiedAddedTests": 413,
+  "addedFunctions": 401,
+  "addedTests": 418,
+  "previousVerifiedAddedTests": 418,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-22 common numerical kernels and evidence validation",
+  "next": "ME-22B delay and memory reactivation",
   "limitations": [
-    "Checklist identity verified, semantic coverage pending",
-    "No model certified complete",
-    "No world-state integration"
+    "Constant coefficients within each growth step",
+    "Composite growth model-specific",
+    "No semantic completion certification"
   ],
   "checklistIdentityMatched": 1767
 }
