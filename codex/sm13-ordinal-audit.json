@@ -1,0 +1,832 @@
+{
+  "sourceBlob": "d93faf1693cce3c53dce1f05fa56f63c1263aa52",
+  "sourcePath": "docs/approved_sources/transcript/0580-assistant.txt",
+  "rows": [
+    {
+      "ordinal": 1,
+      "group": "A 戦争の成立と目的",
+      "name": "戦争独立性",
+      "description": "戦争を国家・軍事組織・外交関係から独立した永久IDで管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 2,
+      "group": "A 戦争の成立と目的",
+      "name": "戦争分類",
+      "description": "正式仕様11の十四種類の重複可能な戦争属性",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 3,
+      "group": "A 戦争の成立と目的",
+      "name": "戦争目的",
+      "description": "公表目的・実際の目的・国内政治目的を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 4,
+      "group": "A 戦争の成立と目的",
+      "name": "参戦目的",
+      "description": "参戦主体ごとの独立した戦争目的",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 5,
+      "group": "A 戦争の成立と目的",
+      "name": "目的変化",
+      "description": "戦争中の目的追加・変更を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 6,
+      "group": "A 戦争の成立と目的",
+      "name": "戦争成立",
+      "description": "外交危機・交渉・政治判断による確率的戦争成立",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 7,
+      "group": "A 戦争の成立と目的",
+      "name": "戦争非強制性",
+      "description": "外交対立からの自動的戦争発生を禁止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 8,
+      "group": "A 戦争の成立と目的",
+      "name": "法的交戦状態",
+      "description": "宣戦・事実上の交戦・内戦・停戦・講和を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 9,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事能力",
+      "description": "正式仕様11の十種類の軍事能力評価軸",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 10,
+      "group": "B 軍事組織と軍事能力",
+      "name": "潜在軍事力",
+      "description": "人口・経済・技術・財政による潜在軍事力",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 11,
+      "group": "B 軍事組織と軍事能力",
+      "name": "動員軍事力",
+      "description": "実際に組織・装備された軍事力",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 12,
+      "group": "B 軍事組織と軍事能力",
+      "name": "実効軍事力",
+      "description": "地域的・経済的制約を受ける実効軍事力",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 13,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事組織独立性",
+      "description": "中央軍・王朝軍・地方軍・宗教軍・抵抗勢力の独立管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 14,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事指揮権",
+      "description": "所属・指揮権・財政負担主体を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 15,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事忠誠",
+      "description": "国家・政府・王朝・人物・宗教・思想への忠誠を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 16,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事組織発展",
+      "description": "社会制度・技術・財政による軍事組織の自然発展",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 17,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事経験",
+      "description": "訓練・経験・組織知識の蓄積と喪失",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 18,
+      "group": "B 軍事組織と軍事能力",
+      "name": "軍事組織存続",
+      "description": "中央政府崩壊後の軍事組織存続を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 19,
+      "group": "C 動員・戦時経済",
+      "name": "人口保存",
+      "description": "軍事動員による人口の二重計上を禁止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 20,
+      "group": "C 動員・戦時経済",
+      "name": "動員費用",
+      "description": "軍事動員による民間労働力減少",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 21,
+      "group": "C 動員・戦時経済",
+      "name": "戦時経済",
+      "description": "民間需要と軍事需要の競合",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 22,
+      "group": "C 動員・戦時経済",
+      "name": "軍事生産",
+      "description": "実際の資源・労働・設備による軍事物資生産",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 23,
+      "group": "C 動員・戦時経済",
+      "name": "軍事財政",
+      "description": "軍事支出を金融財政台帳に接続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 24,
+      "group": "C 動員・戦時経済",
+      "name": "戦争資金",
+      "description": "徴税・国債・外国援助による戦争資金調達",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 25,
+      "group": "C 動員・戦時経済",
+      "name": "戦争債務",
+      "description": "戦争終結後の債務残存",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 26,
+      "group": "C 動員・戦時経済",
+      "name": "財政競合",
+      "description": "軍事支出と公共サービス支出の競合",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 27,
+      "group": "C 動員・戦時経済",
+      "name": "動員解除",
+      "description": "戦後の軍人の社会復帰・職業転換",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 28,
+      "group": "C 動員・戦時経済",
+      "name": "軍事社会保障",
+      "description": "軍人・戦争被害者への社会保障と財政負担",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 29,
+      "group": "D 地域的交戦モデル",
+      "name": "地域交戦",
+      "description": "個別戦闘手順ではなく地域単位の抽象的交戦モデル",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 30,
+      "group": "D 地域的交戦モデル",
+      "name": "地理的制約",
+      "description": "地形・気候・距離による軍事活動制約",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 31,
+      "group": "D 地域的交戦モデル",
+      "name": "補給能力",
+      "description": "食糧・装備・医療・輸送による軍事維持能力",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 32,
+      "group": "D 地域的交戦モデル",
+      "name": "物流共有",
+      "description": "民間物流と軍事物流の輸送容量共有",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 33,
+      "group": "D 地域的交戦モデル",
+      "name": "軍事物資保存",
+      "description": "軍事物資の生産・消費・損失の整合管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 34,
+      "group": "D 地域的交戦モデル",
+      "name": "軍事的優勢",
+      "description": "軍事的優勢と行政支配・住民支持を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 35,
+      "group": "D 地域的交戦モデル",
+      "name": "結果不確実性",
+      "description": "軍事能力だけで戦争結果を固定しない",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 36,
+      "group": "D 地域的交戦モデル",
+      "name": "軍事情報",
+      "description": "実際の軍事能力と推定能力を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 37,
+      "group": "D 地域的交戦モデル",
+      "name": "軍事技術",
+      "description": "軍事知識・実用技術・生産能力・普及を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 38,
+      "group": "D 地域的交戦モデル",
+      "name": "装備維持",
+      "description": "装備保有と実際の稼働能力を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 39,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "戦争疲労",
+      "description": "人的・経済的・政治的負担による戦争疲労",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 40,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "疲労分布",
+      "description": "地域・階級・民族・宗教別の戦争疲労",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 41,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "疲労回復",
+      "description": "休戦・生活改善・社会支援による疲労回復",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 42,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "人口損失",
+      "description": "軍事的損失・民間人被害・疾病・飢饉の分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 43,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "死亡整合",
+      "description": "人口モデルとの死亡者二重計上防止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 44,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "出生影響",
+      "description": "戦争による出生率・人口構成変化",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 45,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "戦争難民",
+      "description": "戦争による人口移動と難民形成",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 46,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "資本損失",
+      "description": "住宅・工場・農地・交通・公共施設の損失",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 47,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "文化財損失",
+      "description": "戦争による文化財・歴史資料の損失",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 48,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "価値損失",
+      "description": "物理的破壊と経済的評価損失を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 49,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "戦争支持",
+      "description": "戦争目的への支持と戦争疲労を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 50,
+      "group": "E 戦争疲労と社会的損失",
+      "name": "戦争政治",
+      "description": "戦争疲労による政府不信・政権交代・政治運動",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 51,
+      "group": "F 占領と領土統治",
+      "name": "領土五層",
+      "description": "法的領有・軍事支配・行政支配・政治統合・社会統合を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 52,
+      "group": "F 占領と領土統治",
+      "name": "占領政策",
+      "description": "正式仕様11の八種類の占領政策評価軸",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 53,
+      "group": "F 占領と領土統治",
+      "name": "占領実態",
+      "description": "法的占領政策と実際の運用を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 54,
+      "group": "F 占領と領土統治",
+      "name": "占領時間差",
+      "description": "短期的統治結果と長期的社会経済影響を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 55,
+      "group": "F 占領と領土統治",
+      "name": "占領財政",
+      "description": "占領地収入と占領維持費用の独立計算",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 56,
+      "group": "F 占領と領土統治",
+      "name": "占領行政",
+      "description": "占領地の徴税・司法・公共サービス能力",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 57,
+      "group": "F 占領と領土統治",
+      "name": "占領住民支持",
+      "description": "住民支持・服従・無関心・反対を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 58,
+      "group": "F 占領と領土統治",
+      "name": "占領抵抗",
+      "description": "自治・独立・旧国家復興運動との接続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 59,
+      "group": "F 占領と領土統治",
+      "name": "占領経済",
+      "description": "経済収奪・復興投資・産業変化との接続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 60,
+      "group": "F 占領と領土統治",
+      "name": "占領人権",
+      "description": "法的権利・実際の権利・住民被害の管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 61,
+      "group": "F 占領と領土統治",
+      "name": "旧権威尊重",
+      "description": "占領下の旧王朝・宗教・文明的権威の存続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 62,
+      "group": "F 占領と領土統治",
+      "name": "占領形態",
+      "description": "直接統治・自治・保護国・傀儡・国際管理を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 63,
+      "group": "F 占領と領土統治",
+      "name": "占領可逆性",
+      "description": "占領状態から自治・独立・再統合への移行",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 64,
+      "group": "F 占領と領土統治",
+      "name": "領土統合非強制",
+      "description": "軍事占領による自動的民族融合・政治統合を禁止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 65,
+      "group": "G 内戦・継承戦争",
+      "name": "内戦主体",
+      "description": "内戦勢力の独立ID・人口支持・財政・行政・軍事",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 66,
+      "group": "G 内戦・継承戦争",
+      "name": "革命独立性",
+      "description": "革命と内戦を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 67,
+      "group": "G 内戦・継承戦争",
+      "name": "継承戦争",
+      "description": "複数継承候補と国内外支持勢力による継承戦争",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 68,
+      "group": "G 内戦・継承戦争",
+      "name": "首都荒廃",
+      "description": "内戦による首都の行政・経済基盤衰退",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 69,
+      "group": "G 内戦・継承戦争",
+      "name": "地方自立",
+      "description": "中央統治低下による地方財政・軍事・外交自立",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 70,
+      "group": "G 内戦・継承戦争",
+      "name": "軍事組織分裂",
+      "description": "中央軍の地方・王朝・政治勢力への分裂",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 71,
+      "group": "G 内戦・継承戦争",
+      "name": "内戦正統性",
+      "description": "複数政府・王朝・抵抗勢力の競合正統性",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 72,
+      "group": "G 内戦・継承戦争",
+      "name": "内戦外交",
+      "description": "内戦勢力による独立した外交関係",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 73,
+      "group": "G 内戦・継承戦争",
+      "name": "内戦終結",
+      "description": "交渉・制度改革・統合・分裂による内戦終結",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 74,
+      "group": "G 内戦・継承戦争",
+      "name": "内戦後国家",
+      "description": "旧国家復興・新国家・連邦・分裂・機能不全を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 75,
+      "group": "H 外国介入・世界大戦",
+      "name": "外国介入",
+      "description": "八種類の外国介入形態",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 76,
+      "group": "H 外国介入・世界大戦",
+      "name": "介入非固定性",
+      "description": "介入段階の固定的進行を禁止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 77,
+      "group": "H 外国介入・世界大戦",
+      "name": "介入財政",
+      "description": "外国介入による財政・経済負担",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 78,
+      "group": "H 外国介入・世界大戦",
+      "name": "介入国内制約",
+      "description": "国内危機による外国介入縮小・停止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 79,
+      "group": "H 外国介入・世界大戦",
+      "name": "受援自律性",
+      "description": "受援主体と支援主体の独立した目的",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 80,
+      "group": "H 外国介入・世界大戦",
+      "name": "同盟参戦",
+      "description": "条約義務と実際の参戦を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 81,
+      "group": "H 外国介入・世界大戦",
+      "name": "戦争拡大",
+      "description": "外交・同盟・国際共同体による戦争波及",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 82,
+      "group": "H 外国介入・世界大戦",
+      "name": "世界大戦",
+      "description": "人口・経済・地理・文明的影響による世界大戦分類",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 83,
+      "group": "H 外国介入・世界大戦",
+      "name": "世界規模整合",
+      "description": "参加国・共同体の人口経済二重計上防止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 84,
+      "group": "H 外国介入・世界大戦",
+      "name": "戦争陣営",
+      "description": "複数陣営と中立主体の独立管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 85,
+      "group": "H 外国介入・世界大戦",
+      "name": "陣営流動性",
+      "description": "途中参戦・離脱・単独講和・陣営変更を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 86,
+      "group": "H 外国介入・世界大戦",
+      "name": "戦争規模非強制",
+      "description": "世界大戦・陣営数・参加国数の固定上限を禁止",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 87,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "戦争継続意思",
+      "description": "軍事能力・財政・国内支持による戦争継続判断",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 88,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "停戦",
+      "description": "停戦条件・期間・監視・履行・違反を管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 89,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "再交戦",
+      "description": "停戦後の再交戦を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 90,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "講和条件",
+      "description": "領土・主権・財政・政治・王朝・権威・軍事・経済・社会条件",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 91,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "講和交渉",
+      "description": "各交戦主体の利益・費用・受容による講和交渉",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 92,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "多次元勝利",
+      "description": "軍事・政治・経済・国家存続・社会・正統性の勝利評価",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 93,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "勝利非固定性",
+      "description": "軍事的勝利と長期的繁栄を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 94,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "講和履行",
+      "description": "講和条約の履行意思と履行能力を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 95,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "講和持続性",
+      "description": "住民支持・経済復興・国際保障による講和持続性",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 96,
+      "group": "I 停戦・講和・戦後秩序",
+      "name": "戦後国際秩序",
+      "description": "講和後の外交・国際共同体・覇権関係の再編",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 97,
+      "group": "J 戦後復興・文明史",
+      "name": "復興資源",
+      "description": "残存人口・技能・設備・資産・制度・知識による復興",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 98,
+      "group": "J 戦後復興・文明史",
+      "name": "戦勝国衰退",
+      "description": "戦争債務・占領負担・過剰拡張による戦勝国衰退",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 99,
+      "group": "J 戦後復興・文明史",
+      "name": "敗戦国復興",
+      "description": "敗戦国の制度改革・技術導入・産業復興を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 100,
+      "group": "J 戦後復興・文明史",
+      "name": "歴史的逆転",
+      "description": "戦勝国と敗戦国の長期的影響力逆転",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 101,
+      "group": "J 戦後復興・文明史",
+      "name": "戦後社会",
+      "description": "難民帰還・軍人復帰・階級・民族・政治制度変化",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 102,
+      "group": "J 戦後復興・文明史",
+      "name": "文明非同期性",
+      "description": "国家敗北と文明機能衰退を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 103,
+      "group": "J 戦後復興・文明史",
+      "name": "文明復興",
+      "description": "宗教・学術・文化・経済の独立した復興",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 104,
+      "group": "J 戦後復興・文明史",
+      "name": "文明解放戦争",
+      "description": "原初文明の解放運動と戦争を接続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 105,
+      "group": "J 戦後復興・文明史",
+      "name": "三度の失敗",
+      "description": "同一解放運動の三度の終結戦争失敗による方針転換",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 106,
+      "group": "J 戦後復興・文明史",
+      "name": "失敗判定",
+      "description": "個別戦闘・一時停戦を解放戦争失敗回数に含めない",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 107,
+      "group": "J 戦後復興・文明史",
+      "name": "権威移転",
+      "description": "解放失敗後の権威機関移転・再建との接続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 108,
+      "group": "J 戦後復興・文明史",
+      "name": "戦争記憶",
+      "description": "国家・民族・王朝・宗教による戦争記憶継承",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 109,
+      "group": "J 戦後復興・文明史",
+      "name": "戦争解釈",
+      "description": "実際の戦争経過と記録・伝承・政治的解釈を分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 110,
+      "group": "J 戦後復興・文明史",
+      "name": "戦争名称",
+      "description": "戦争目的・地域・参加主体・歴史的評価による戦争名称",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 111,
+      "group": "J 戦後復興・文明史",
+      "name": "戦争再評価",
+      "description": "後世の歴史的評価変化を許容",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 112,
+      "group": "J 戦後復興・文明史",
+      "name": "戦争LEGACY",
+      "description": "世界大戦・解放・悲劇・帝国崩壊・復興・平和の歴史評価",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 113,
+      "group": "K 計算・検証",
+      "name": "時間刻み",
+      "description": "軍事組織・財政・交戦・占領・疲労・復興の個別更新間隔",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 114,
+      "group": "K 計算・検証",
+      "name": "更新責任",
+      "description": "軍事・人口・産業・金融・国家・外交・権威の更新責任分離",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 115,
+      "group": "K 計算・検証",
+      "name": "係数管理",
+      "description": "軍事維持・疲労・占領・介入・復興関連係数の独立管理",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 116,
+      "group": "K 計算・検証",
+      "name": "モデル接続",
+      "description": "人口・食糧・産業・金融・政治・宗教・外交・技術との接続",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 117,
+      "group": "K 計算・検証",
+      "name": "歴史保存",
+      "description": "戦争・参戦・占領・講和・内戦・復興の永久保存",
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 118,
+      "group": "K 計算・検証",
+      "name": "検証条件",
+      "description": "人口物資財政保存・占領・世界大戦・戦後復興・長期創発性の検証",
+      "semanticVerified": false
+    }
+  ]
+}
