@@ -1,15 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-09D",
-  "previousVerifiedCommit": "f8bb31a8827af6b0799b481272394c7f74027ffb",
+  "phase": "ME-09E",
+  "previousVerifiedCommit": "68bc5c9ddc49aaebafdcde03c5afc3d25867e42c",
   "addedFunctions": 157,
   "addedTests": 160,
-  "previousVerifiedAddedTests": 155,
+  "previousVerifiedAddedTests": 160,
   "completeModels": 0,
-  "next": "SM08 approved checklist audit and SM09 source review",
+  "next": "SM09 religion and religious organizations (SM10 persons, verify source)",
   "limitations": [
-    "New tests pending CI",
-    "Faction relaxation candidate; foreign support is diagnostic only",
-    "Restoration utility and world-state integration pending"
+    "Preliminary checklist only",
+    "No world-state integration"
   ]
 }
