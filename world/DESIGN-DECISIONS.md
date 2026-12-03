@@ -237,3 +237,6 @@ Snapshot isolation run 47098555748 and Pages 47098553657 passed. Measure adapter
 
 ## GEO-09 scalar reference lookup
 Benchmark run 47102407553 and Pages 47102406852 passed: Node build 411ms, full reads 459ms, heap delta 55.1MB. Add scalar-only field lookup avoiding row cloning; preserve input snapshot isolation and existing detached-copy API. Reject object fields, preserve null, no implicit defaults. This improves potential allocation overhead but does not reduce snapshot memory. Browser and mobile measurements pending.
+
+## GEO-09 retained reference memory diagnostic
+Scalar run 47102775746 and Pages 47102774562 passed. Measure retained heap after releasing caller-owned source objects in an isolated Node process, then verify all reference IDs remain readable. No browser integration or memory reduction claim before results.

@@ -9,6 +9,7 @@ on:
       - 'world/geography-reference.mjs'
       - 'scripts/test-geography-reference.mjs'
       - 'scripts/benchmark-geography-reference.mjs'
+      - 'scripts/benchmark-geography-retained.mjs'
       - 'world/data/**'
       - 'world/maps/**'
   workflow_dispatch:
@@ -30,3 +31,5 @@ jobs:
       - run: node scripts/test-geography-reference.mjs
 
       - run: node --expose-gc scripts/benchmark-geography-reference.mjs
+
+      - run: node --expose-gc scripts/benchmark-geography-retained.mjs

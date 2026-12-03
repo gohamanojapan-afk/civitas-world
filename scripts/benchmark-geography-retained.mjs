@@ -1,0 +1,21 @@
+import {readFileSync} from "node:fs";
+import {performance} from "node:perf_hooks";
+import {createGeographyReference} from "../world/geography-reference.mjs";
+const names=["elevation","terrain","hydro-links","climate","soil-vegetation","landcover"];
+const load=n=>JSON.parse(readFileSync("world/data/"+n+"-v1.json","utf8"));
+global.gc();
+const baseline=process.memoryUsage().heapUsed;
+let earth=load("earth");
+let data=Object.fromEntries(names.map(n=>[n,load(n)]));
+const ids=earth.tiles.map(t=>t.id);
+global.gc();
+const loaded=process.memoryUsage().heapUsed;
+const ref=createGeographyReference(earth,data);
+global.gc();
+const duplicated=process.memoryUsage().heapUsed;
+earth=null;data=null;
+global.gc();
+const retained=process.memoryUsage().heapUsed;
+let reads=0;
+for(const id of ids)for(const n of names){if(ref.scalar(id,n,"id")!==id)throw Error("ID mismatch");reads++;}
+console.log(JSON.stringify({baseline,loaded,duplicated,retained,releasedBytes:duplicated-retained,reads,scope:"isolated Node process; not browser"}));
