@@ -7019,364 +7019,610 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-10：人物独立性=人物を国家・王朝・官位・思想・宗教から独立した永久IDで管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 2,
       "text": "人物出現=人口・教育・社会環境による重要人物の自然出現",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 3,
       "text": "人口保存=重要人物と人口集団の二重計上防止",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 4,
       "text": "人物類型=十二種類の重複可能な人物類型",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 5,
       "text": "人物能力=正式仕様07の八種類の人物能力",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 6,
       "text": "人物特性=正式仕様07の八種類の人物特性",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 7,
       "text": "能力独立性=能力・人格・思想・宗教・社会階級を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 8,
       "text": "人物成長=教育・経験・訓練による能力成長",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 9,
       "text": "加齢=年齢・疾病・経験による能力変化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 10,
       "text": "人物寿命=人口・医療モデルに接続した人物死亡",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 11,
       "text": "政策判断=人物能力・思想・人格・利益・制度による判断",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 12,
       "text": "不完全情報=人物の認識と実際の世界状態を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 13,
       "text": "人物移動=就職・婚姻・亡命・教育による人物移動",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 14,
       "text": "人物関係=忠誠・信頼・友情・対立・師弟関係を独立管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 15,
       "text": "死後影響=著作・弟子・制度・王朝・文化財による死後影響",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 16,
       "text": "王朝独立性=王朝と国家を独立した永久IDで管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 17,
       "text": "家系分類=王家・貴族・政治家・商家・宗教家・軍人・学者家系を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 18,
       "text": "家系形成=社会的地位・資産・組織・歴史的実績による家系形成",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 19,
       "text": "血統=生物学的血統と法的家系を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 20,
       "text": "養子継承=養子・家名継承・法的承認を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 21,
       "text": "王朝分岐=分家・支流王朝の形成と永久系譜保存",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 22,
       "text": "王朝間婚姻=婚姻による外交・継承・王朝関係の変化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 23,
       "text": "婚姻独立性=婚姻と国家統合を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 24,
       "text": "王朝資産=王朝私有資産と国家財政を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 25,
       "text": "王朝階級=家系の社会階級・官位・資産の変化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 26,
       "text": "王朝状態=統治・退位・亡命・潜伏・断絶・復興を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 27,
       "text": "王朝断絶=政治的消滅と血統断絶を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 28,
       "text": "王朝記憶=歴史・文化財・教育・支持組織による王朝記憶維持",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 29,
       "text": "官位独立性=称号・官位・役職・法的権限・実効権力を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 30,
       "text": "実効権力=権力資源と実際の動員能力による実効権力評価",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 31,
       "text": "名目的権力=象徴的元首と実質的統治者を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 32,
       "text": "任命制度=世襲・任命・選挙・議会・政党・宗教承認を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 33,
       "text": "任命関係=任命者・被任命者・役職・期間・承認を管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 34,
       "text": "権限委任=権限範囲・期間・再委任・撤回条件を管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 35,
       "text": "権限保存=委任による権限の無制限複製を禁止",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 36,
       "text": "官位形骸化=官位存続と実効権力喪失を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 37,
       "text": "非公式権力=正式官位を持たない人物の実権掌握を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 38,
       "text": "官位継承=人物死亡後の官位・役職・権限の個別継承",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 39,
       "text": "継承制度=十種類の継承方式と複合継承制度",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 40,
       "text": "継承候補=法的継承権と実際の候補者を管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 41,
       "text": "継承評価=血統・指名・権威・制度・民衆・軍事・経済・外国支持の八軸",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 42,
       "text": "継承重み=制度・社会環境による継承評価重みの変化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 43,
       "text": "継承順位=法的継承順位と実際の即位を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 44,
       "text": "継承危機=候補者競合・支持分裂・制度曖昧性による継承危機",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 45,
       "text": "継承交渉=譲位・共同統治・婚姻・仲裁による平和的解決",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 46,
       "text": "摂政制度=幼年・疾病・不在による摂政成立",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 47,
       "text": "摂政権力=摂政の権力返還・実権維持を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 48,
       "text": "分割相続=複数相続人への領土・資産・権利分割",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 49,
       "text": "同君連合=複数国家による元首共有と国家ID維持",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 50,
       "text": "同君連合解消=統治者死亡・継承制度差による連合解消",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 51,
       "text": "王朝交代=国家存続と王朝交代を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 52,
       "text": "国家継承=新王朝による行政・債務・外交・歴史の継承",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7396,168 +7642,278 @@
       "ordinal": 54,
       "text": "首都荒廃=継承戦争による首都・行政・経済基盤の破壊",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 55,
       "text": "地方自立=中央統治低下による地方財政・軍事・外交の自立",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 56,
       "text": "旧官位存続=中央崩壊後も旧官位・王朝権威が存続",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 57,
       "text": "地方権威利用=地方勢力による旧王朝の保護・権威利用",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 58,
       "text": "相互依存=旧王朝と実効統治勢力の財政・権威相互依存",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 59,
       "text": "地方勢力競争=地方勢力間の同盟・競争・統合",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 60,
       "text": "再統一=地方勢力による国家再統一と制度再編",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 61,
       "text": "象徴的王権=再統一後も旧王朝を象徴的元首として維持可能",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 62,
       "text": "権威分類=正式仕様08の六種類の文明的権威",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 63,
       "text": "権威独立性=権威と領土・軍事・人口・国家主権を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 64,
       "text": "権威保有=歴史・組織・知識・制度・実績による権威保有能力",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 65,
       "text": "権威承認=国家・人物・宗教組織・政党による権威承認",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 66,
       "text": "権威影響=権威保有・承認・実際の影響力を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 67,
       "text": "権威蓄積=実績・歴史・信頼による権威蓄積",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 68,
       "text": "権威喪失=失政・濫用・制度崩壊による権威低下",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 69,
       "text": "承認方向性=主体間の方向性を持つ権威承認",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 70,
       "text": "権威依存=分野別・主体別の権威依存度",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 71,
       "text": "依存独立性=権威依存と政治的服従を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 72,
       "text": "六文明系譜=原初六文明の永久的歴史系譜を維持",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 73,
       "text": "相対影響力=六文明内部の相対的権威割合",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 74,
       "text": "絶対影響力=世界全体に対する絶対的権威評価",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 75,
       "text": "後発権威=領土国家・宗教組織などの新規権威成立",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 76,
       "text": "権威逆転=後発権威が原初文明を上回ることを許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 77,
       "text": "権威需要=時代・社会環境による権威重要性の変化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7577,35 +7933,61 @@
       "ordinal": 79,
       "text": "授与階層=原初文明・皇帝・国王・地方統治者間の権威委任",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 80,
       "text": "授与拒否=権威承認・官位授与・統治委任の拒否を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 81,
       "text": "官位価値=授与主体・適格性・信頼・希少性による官位価値",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 82,
       "text": "官位希薄化=授与基準の低下による官位価値低下",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 83,
       "text": "任命濫用=短期的利益と長期的権威喪失を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7638,21 +8020,37 @@
       "ordinal": 86,
       "text": "制裁実効性=権威・依存度・第三者協力・正当性による制裁効果",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 87,
       "text": "制裁失敗=制裁無視・反発・制裁主体の権威低下を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 88,
       "text": "対抗権威=制裁・任命権競争による対抗権威成立",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7672,7 +8070,13 @@
       "ordinal": 90,
       "text": "制裁解除=後継者・交渉・和解による制裁解除",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7692,56 +8096,98 @@
       "ordinal": 92,
       "text": "亡命資源=人物・資産・文書・文化財・ネットワークの移転",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 93,
       "text": "固定資産=土地・宮殿・聖地の物理的移転を禁止",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 94,
       "text": "亡命政府=亡命王朝と亡命政府を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 95,
       "text": "亡命先選択=安全・親和性・経済・学術・交通・自律性による選択",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 96,
       "text": "亡命支援=外国からの財政・外交・組織支援",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 97,
       "text": "亡命依存=支援による組織強化と自律性低下を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 98,
       "text": "原初文明陥落=都市占領と文明系譜・権威機関の存続を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 99,
       "text": "解放戦争=原初文明の解放運動と支援主体の管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7756,56 +8202,98 @@
       "ordinal": 101,
       "text": "権威移転=支援国都市への権威機関移転と新拠点形成",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 102,
       "text": "移転資源=実際に移転可能な資源による権威残存率計算",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 103,
       "text": "移転先自律=移転先の依存・自律・独立の可逆的変化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 104,
       "text": "競合継承=旧都市と移転先による競合正統性",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 105,
       "text": "分野別承認=異なる権威機関への分野別承認",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 106,
       "text": "権威再建=学術・宗教・金融・政治・歴史的権威の再建",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 107,
       "text": "権威和解=旧権威と新権威の和解・統合・役割分担",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 108,
       "text": "帰還=旧都市への平和的帰還・解放後の帰還を許容",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
@@ -7838,126 +8326,204 @@
       "ordinal": 111,
       "text": "人物歴史評価=人物の政治・経済・学術・宗教・文化などの多軸評価",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 112,
       "text": "評価多様性=民族・国家・思想・宗教による人物評価の相違",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 113,
       "text": "人物神話化=伝記・文学・宗教・伝承による人物神話化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 114,
       "text": "英雄形成=歴史的人物の民族的・宗教的・政治的象徴化",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 115,
       "text": "歴史的事実=事実・資料・伝承・解釈・政治的主張を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 116,
       "text": "系譜主張=実際の血統と政治的に主張される血統を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 117,
       "text": "人物百科=死亡人物を含む人物百科事典の永久保存",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 118,
       "text": "王朝百科=断絶王朝を含む王朝百科事典の永久保存",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 119,
       "text": "歴史的再評価=著作・文化財・歴史資料の再発見による人物再評価",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 120,
       "text": "LEGACY=人物・王朝・継承・権威移転・復興の歴史評価",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 121,
       "text": "時間刻み=人物・王朝・継承・権威の個別更新間隔",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 122,
       "text": "更新責任=人口・人物・王朝・国家・金融・権威の更新責任分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 123,
       "text": "係数管理=能力成長・継承危機・権威・王朝記憶関連係数の独立管理",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 124,
       "text": "モデル接続=人口・産業・金融・国家・思想・宗教・外交・戦争との接続",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 125,
       "text": "歴史保存=人物・家系・任命・継承・亡命・権威の永久保存",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-10",
       "ordinal": 126,
       "text": "検証条件=人口保存・系譜整合・継承・権威移転・長期創発性の検証。全126項目を採用し",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-11：統合独立性=国家統合を領土合併・民族融合・経済統合から分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 2,
       "text": "統合段階=六種類の可逆的な政治統合段階",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
@@ -7977,14 +8543,22 @@
       "ordinal": 4,
       "text": "統合利益=安全保障・市場・財政・技術・権威による統合利益",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 5,
       "text": "統合費用=主権喪失・制度変更・財政負担による統合費用",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
@@ -8004,343 +8578,567 @@
       "ordinal": 7,
       "text": "国内支持=地域・階級・民族・政党別の統合支持",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 8,
       "text": "統合自発性=自発的統合・外交圧力・経済的強制・軍事的強制を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 9,
       "text": "統合可逆性=統合段階の進行・後退・飛び越しを許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 10,
       "text": "主権分類=正式仕様12の八種類の主権",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 11,
       "text": "主権委任=分野別主権委任率の独立管理",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 12,
       "text": "法的主権=法的主権と実効主権を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 13,
       "text": "統合度=分野別主権委任による総合統合度",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 14,
       "text": "共同機関=十種類の共同機関の独立成立",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 15,
       "text": "共同機関能力=共同機関の法的権限・財政・人材・実効能力を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 16,
       "text": "権限競合=排他的権限の矛盾する委任を防止",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 17,
       "text": "重複加盟=複数の国際共同体への同時加盟を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 18,
       "text": "入れ子統合=共同体の上位共同体への加盟を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 19,
       "text": "循環防止=共同体所属の循環と人口・資産・権限の二重計上を禁止",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 20,
       "text": "脱退制度=条約・国内制度・交渉による共同体脱退",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 21,
       "text": "議決権=国家平等・人口・経済・歴史的特権による議決権",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 22,
       "text": "意思決定=多数決・全会一致・拒否権・二院制を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 23,
       "text": "実効発言力=議決権と実際の政治的発言力を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 24,
       "text": "覇権形成=経済・軍事・金融・権威による覇権国成立",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 25,
       "text": "覇権交代=共同体内部の中心国交代を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 26,
       "text": "分野別依存=食糧・産業・金融・軍事・物流・権威による依存",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 27,
       "text": "依存方向性=加盟国間の方向性を持つ依存関係",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 28,
       "text": "覇権抵抗=依存度と政治的服従を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 29,
       "text": "覇権負担=共同防衛・援助・制度維持による覇権国負担",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 30,
       "text": "覇権撤退=覇権国自身による統合縮小・撤退を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 31,
       "text": "経済統合段階=六種類の経済統合制度を独立管理",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 32,
       "text": "政治経済分離=政治統合と経済統合の段階を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 33,
       "text": "取引費用=関税・国境・為替・制度・輸送費による取引費用",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 34,
       "text": "国際分業=共通市場による比較優位と産業特化",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 35,
       "text": "共同予算=共同体独自の財政・予算・債務",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 36,
       "text": "財政移転=地域間格差・人口・政策による財政移転",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 37,
       "text": "財政保存=財政移転を金融台帳に接続",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 38,
       "text": "共通通貨=共通通貨・中央銀行・財政統合を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 39,
       "text": "通貨統合費用=独自金融政策・為替調整の制約",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 40,
       "text": "非対称ショック=加盟地域間の非対称経済ショック",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 41,
       "text": "ショック吸収=財政移転・労働移動・価格調整・金融支援",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 42,
       "text": "統合利益分配=統合利益と損失を地域・産業・階級別に評価",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 43,
       "text": "帰属意識=正式仕様12-Bの十一種類の帰属意識",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 44,
       "text": "複数帰属=複数の帰属意識を同時に保持",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 45,
       "text": "国家意識形成=共同生活・信頼・教育による国家帰属意識形成",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 46,
       "text": "社会統合要因=十二種類の社会統合要因",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 47,
       "text": "統合時間差=政治・経済・社会・民族統合の時間差",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 48,
       "text": "多民族共存=民族的多様性と国家安定性を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 49,
       "text": "新民族形成=長期共同生活による新民族形成をSM-03へ接続",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 50,
       "text": "民族融合非強制=国家統合による民族融合を強制しない",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 51,
       "text": "旧国家意識=国家分裂後の旧国家帰属意識を保存",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 52,
       "text": "社会統合逆行=差別・迫害・危機による社会統合の後退",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 53,
       "text": "帝国性=帝国性を領土規模・統合度・中央集権性から分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 54,
       "text": "帝国属性=正式仕様12の八種類の帝国属性",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 55,
       "text": "複合帝国=複数帝国属性の共存",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
@@ -8360,77 +9158,129 @@
       "ordinal": 57,
       "text": "統治階層=直轄領・構成国・自治領・保護国などの独立統治",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 58,
       "text": "旧国家州化=旧国家ID・文化・王朝・歴史を保存した州化",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 59,
       "text": "地方制度=帝国内の異なる地方統治制度を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 60,
       "text": "帝国行政負担=人口・行政距離・複雑性による統治負担",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 61,
       "text": "帝国規模=帝国領土の固定上限を禁止",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 62,
       "text": "過剰拡張=領土拡張利益と帝国維持費用による過剰拡張",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 63,
       "text": "帝国改革=連邦化・自治・財政改革・首都移転による帝国再編",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 64,
       "text": "帝国縮小=自発的な属国独立承認・領土縮小を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 65,
       "text": "世界統一=世界国家・世界帝国・世界連邦の成立を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 66,
       "text": "統一後継続=世界統一後も歴史・政治・経済・分裂を継続",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 67,
       "text": "分裂要因=十種類の重複可能な国家分裂要因",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
@@ -8463,224 +9313,378 @@
       "ordinal": 70,
       "text": "独立支持=住民支持と独立国家維持能力を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 71,
       "text": "独立段階=自治要求・主権要求・事実上独立・正式独立",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 72,
       "text": "独立可逆性=自治保障・交渉による独立運動沈静化",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 73,
       "text": "中央対応=自治・財政改革・投票・交渉・強制統治を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 74,
       "text": "独立状態=法的独立・実効統治・国際承認・経済軍事自立を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 75,
       "text": "境界形成=旧行政境界・実効支配・住民意思・交渉による境界形成",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 76,
       "text": "少数民族=分裂後の少数民族・市民権・居住権・財産権を独立管理",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 77,
       "text": "供給網国際化=旧国内供給網の国際取引化",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 78,
       "text": "分裂取引費用=関税・為替・国境・制度変更による費用増加",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 79,
       "text": "分裂生産制約=必須中間投入財不足による生産制約",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 80,
       "text": "経済的自立=七分野の経済的自立性評価",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 81,
       "text": "自立と自給=経済的自立と完全自給を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 82,
       "text": "分裂衰退連鎖=供給途絶・物価・失業・財政・人口流出の連鎖",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 83,
       "text": "資産承継=旧国家公共資産・国営企業・設備の承継",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 84,
       "text": "債務承継=国債・年金・金融債務の承継交渉",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 85,
       "text": "通貨分裂=旧通貨継続・新通貨・外国通貨・共通通貨を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 86,
       "text": "分裂後交易=旧国家との自由貿易・供給網維持を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 87,
       "text": "経済再編=代替供給・国内生産・産業転換・外国投資",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 88,
       "text": "対外依存=独立後の外国援助・金融・市場依存",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 89,
       "text": "独立後復興=独立後の経済衰退・復興・繁栄を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 90,
       "text": "経済結果非強制=独立後の経済結果を固定しない",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 91,
       "text": "国際分割=戦争・占領・国際条約による外部からの国家分割",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 92,
       "text": "住民意思独立=住民意思に反する国家分割を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 93,
       "text": "共通民族=同一民族・歴史を共有する複数国家",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 94,
       "text": "競合国家=旧国家の正統な後継者を主張する複数国家",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 95,
       "text": "競合正統性=歴史・法・民意・実効統治・国際承認・権威を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 96,
       "text": "国家名称=競合国家による同一国名使用を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 97,
       "text": "分割外交=冷戦・交流・相互承認・共同体形成を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 98,
       "text": "分割経済競争=異なる制度下での独立した経済発展",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 99,
       "text": "思想非決定性=政治思想による経済結果の固定を禁止",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 100,
       "text": "外国支援=分割国家への外国の財政・軍事・外交支援",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 101,
       "text": "支援国崩壊=支援国崩壊による分割国家の体制・経済変化",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
@@ -8700,35 +9704,55 @@
       "ordinal": 103,
       "text": "再統一支持=帰属意識・経済利益・歴史・文化による再統一支持",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 104,
       "text": "歴史と民意=旧国家への愛着と現在の再統一支持を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 105,
       "text": "再統一費用=制度・通貨・インフラ・社会保障・社会統合費用",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 106,
       "text": "地域格差=再統一後の地域間経済格差の持続と調整",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 107,
       "text": "再統一財政=再統一に伴う財政移転・債務・公共投資",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
@@ -8774,189 +9798,303 @@
       "ordinal": 111,
       "text": "再分裂=再統一後の再分裂を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 112,
       "text": "共同体安定性=統合利益・信頼・帰属意識・制度・格差による安定性",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 113,
       "text": "履歴依存性=過去の統合経験による経済・制度・社会的影響",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 114,
       "text": "統合循環=国家統合・帝国化・分権・分裂・再統合の可逆的変化",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 115,
       "text": "歴史非強制=固定的な統合循環・歴史進行を禁止",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 116,
       "text": "共同体歴史=消滅した共同体・帝国・構成国の永久記録",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 117,
       "text": "LEGACY=国家統合・帝国・独立・国際分割・再統一・復興の歴史評価",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 118,
       "text": "時間刻み=統合・主権・共同体・分裂・再統一の個別更新間隔",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 119,
       "text": "更新責任=国家・共同体・人口・金融・外交・軍事の更新責任分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 120,
       "text": "係数管理=統合・分裂・覇権・帰属意識関連係数の独立管理",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 121,
       "text": "モデル接続=人口・産業・金融・政治・宗教・王朝・外交・戦争との接続",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 122,
       "text": "歴史保存=統合・分裂・帝国形成・再統一の永久保存",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-11",
       "ordinal": 123,
       "text": "検証条件=人口資産保存・主権整合・帝国多様性・経済分裂・長期創発性の検証。全123項目を採用し",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-12：外交多次元性=正式仕様10の十二種類の外交評価軸を独立管理",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 2,
       "text": "外交方向性=国家間の非対称な外交関係",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 3,
       "text": "外交主体=国家・文明・共同体・王朝・宗教・政党・企業・非国家主体の外交",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 4,
       "text": "外交権限=主体ごとの法的外交権限と実際の外交活動を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 5,
       "text": "外交関係層=政府・人物・政党・階級・住民・企業・宗教・学術機関の関係を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 6,
       "text": "外交独立性=外交関係を領土・思想・宗教・経済関係から独立管理",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 7,
       "text": "歴史的怨恨=侵略・占領・迫害・条約違反などによる歴史的怨恨",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 8,
       "text": "歴史的恩義=解放・防衛・援助・亡命者保護による歴史的恩義",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 9,
       "text": "恩怨独立性=歴史的恩義と怨恨の同時存在を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 10,
       "text": "記憶継承=国家・民族・王朝・宗教・政党・地域への外交記憶継承",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 11,
       "text": "記憶減衰=世代交代と事件重大性による記憶減衰",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 12,
       "text": "記憶保存=教育・文化財・祭典・共同体による記憶保存",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 13,
       "text": "記憶再活性化=歴史的事件の再評価による恩怨の再活性化",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 14,
       "text": "歴史解釈=歴史的事実と政治的解釈を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
@@ -8976,161 +10114,275 @@
       "ordinal": 16,
       "text": "和解独立性=歴史的事実を消去せず現在の外交関係を改善",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 17,
       "text": "思想親和性=思想評価軸の距離による思想親和性",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 18,
       "text": "宗教親和性=教義距離・宗派・聖地・宗教権威による宗教親和性",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 19,
       "text": "文化親近性=言語・民族・婚姻・文化交流による文化親近性",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 20,
       "text": "正統性競争=同一思想・宗教・王朝・文明内の正統性競争",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 21,
       "text": "思想横断協力=異なる思想・宗教間の外交協力を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 22,
       "text": "同一思想対立=同一思想・宗教間の覇権争いを許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 23,
       "text": "体制変革外交=革命・復古・宗教改革による外交方針変化",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 24,
       "text": "外交継続性=体制変革後も条約・債務・供給網・歴史を保存",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 25,
       "text": "脅威認識=軍事能力・地理・拡張志向・歴史による脅威認識",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 26,
       "text": "不完全情報=実際の脅威と推定された脅威を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 27,
       "text": "共通脅威=第三国への共通脅威による外交協力",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 28,
       "text": "複数脅威=複数の共通脅威を独立評価",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 29,
       "text": "勢力均衡=強大国に対する対抗同盟の自然形成",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 30,
       "text": "強国追随=強大国への協調・保護・依存を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 31,
       "text": "安全保障ジレンマ=防衛力増強による相互脅威認識の上昇",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 32,
       "text": "軍備緩和=軍備制限・情報公開・交渉による緊張緩和",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 33,
       "text": "中立政策=永世中立・武装中立・非同盟を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 34,
       "text": "中立保障=中立宣言と他国による中立尊重を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 35,
       "text": "外交戦略=対抗・追随・中立・自主防衛・仲裁・協調の動的選択",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 36,
       "text": "条約分類=正式仕様10の十四種類の基本条約",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 37,
       "text": "条約独立性=条約の永久ID・締結主体・条件・期間の管理",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 38,
       "text": "多国間条約=二国間・多国間条約を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
@@ -9150,161 +10402,271 @@
       "ordinal": 40,
       "text": "条約条件=発効・履行・脱退・違反条件を管理",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 41,
       "text": "履行能力=条約遵守意思と実際の履行能力を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 42,
       "text": "条約違反=違反による信頼・怨恨・国際評判への影響",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 43,
       "text": "不履行分類=不可抗力と意図的条約違反を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 44,
       "text": "条約承継=政権交代・国家統合・分裂後の条約承継",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 45,
       "text": "条約競合=矛盾する条約義務と再交渉・仲裁を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 46,
       "text": "条約履歴=終了・破棄された条約の永久保存",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 47,
       "text": "分野別依存=食糧・資源・産業・技術・金融・市場・物流依存",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 48,
       "text": "依存非対称性=輸出国と輸入国の依存度を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 49,
       "text": "供給元集中度=輸入先・供給元の集中度評価",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 50,
       "text": "経済脆弱性=在庫・代替供給・輸送・外貨による脆弱性評価",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 51,
       "text": "経済制裁=関税・貿易制限・金融制裁・技術制限",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 52,
       "text": "制裁双方向性=制裁対象国・実施国双方への影響",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 53,
       "text": "第三国波及=制裁による第三国への経済波及",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 54,
       "text": "制裁適応=代替供給・国内生産・代替金融網による適応",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 55,
       "text": "経済援助=食糧・財政・技術・インフラ援助",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 56,
       "text": "借款外交=債権債務関係による外交的影響",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 57,
       "text": "援助台帳=援助・借款を実際の金融財政台帳に接続",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 58,
       "text": "依存と服従=経済依存と政治的服従を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 59,
       "text": "依存脱却=経済的依存からの脱却・反発を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 60,
       "text": "外交交渉=双方の利益と譲歩費用による交渉",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 61,
       "text": "交渉力=軍事・経済・権威・代替手段・時間による交渉力",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 62,
       "text": "外交人物=外交官・統治者の能力と人格を接続",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
@@ -9324,56 +10686,96 @@
       "ordinal": 64,
       "text": "仲裁能力=中立性・権威・信頼・実行能力による仲裁評価",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 65,
       "text": "国際機関=国際問題への共同対応による国際機関成立",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 66,
       "text": "国際規範=外交・通商・人権・難民保護などの国際規範形成",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 67,
       "text": "規範実効性=国際規範の存在・拘束力・遵守を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 68,
       "text": "国際秩序=一極・二極・多極秩序の自然形成",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 69,
       "text": "分野別秩序=軍事・経済・金融・学術・宗教・権威別の秩序",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 70,
       "text": "影響集中度=世界の分野別影響力集中度評価",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 71,
       "text": "覇権交代=国際秩序と中心国の自然な交代",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
@@ -9393,63 +10795,107 @@
       "ordinal": 73,
       "text": "代理対立=第三国政府・政党・王朝・抵抗勢力への支援",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 74,
       "text": "支援目的=支援主体と受援主体の目的を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 75,
       "text": "受援自律性=受援主体による支援国要求の拒否を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 76,
       "text": "支援依存=外国支援による能力向上と自律性低下を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 77,
       "text": "外交危機=国境・条約・聖地・外国人被害・債務などによる外交危機",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 78,
       "text": "危機段階=抗議・交渉・制裁・断交・軍事緊張の段階管理",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 79,
       "text": "危機可逆性=危機段階の省略・後退・停滞を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 80,
       "text": "危機連鎖=同盟・依存・権威・歴史による第三国への危機波及",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 81,
       "text": "参戦独立性=同盟義務と実際の参戦を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
@@ -9469,196 +10915,322 @@
       "ordinal": 83,
       "text": "冷戦終結=体制変革・経済疲弊・和解による冷戦終結",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 84,
       "text": "新対立形成=冷戦終結後の新たな対立構造を許容",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 85,
       "text": "国内外交支持=地域・階級・民族・宗教・政党別の外交支持",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 86,
       "text": "国内外交制約=財政・経済・政治危機による対外活動制約",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 87,
       "text": "外交資源=国内外への行政・財政・軍事資源配分",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 88,
       "text": "外交政治利用=外交問題の国内政治利用と長期費用",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 89,
       "text": "外交慣性=政権交代後の外交制度・条約・経済関係の継続",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 90,
       "text": "民間外交=観光・学術・商業・婚姻・巡礼・文化交流",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 91,
       "text": "官民関係分離=政府間関係と民間関係の独立変化",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 92,
       "text": "非国家外交事件=辺境・企業・宗教組織などに関する外交事件",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 93,
       "text": "責任主体=法的領有国・実効支配主体・事件責任主体を分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 94,
       "text": "外交動態=構造的外交関係への緩やかな収束と事件による急変",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 95,
       "text": "履歴依存性=過去の同盟・戦争・援助・条約による外交判断",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 96,
       "text": "外交可逆性=同盟・対立・中立・和解の可逆的変化",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 97,
       "text": "外交非強制性=固定的な陣営・同盟・歴史進行を禁止",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 98,
       "text": "外交可視化=関係行列・勢力図・条約・依存関係・外交史の表示",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 99,
       "text": "外交LEGACY=国際秩序・冷戦・和解・覇権交代・長期平和の歴史評価",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 100,
       "text": "時間刻み=外交・条約・依存・記憶・危機の個別更新間隔",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 101,
       "text": "更新責任=外交・国家・人口・経済・金融・軍事・権威の更新責任分離",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 102,
       "text": "係数管理=外交調整・記憶減衰・脅威・親和性関連係数の独立管理",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 103,
       "text": "モデル接続=人口・産業・金融・政治・宗教・王朝・戦争・文化との接続",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 104,
       "text": "歴史保存=外交関係・条約・同盟・制裁・危機・和解の永久保存",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-12",
       "ordinal": 105,
       "text": "検証条件=外交方向性・条約整合・勢力均衡・冷戦・和解・長期創発性の検証。全105項目を採用し",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-13：戦争独立性=戦争を国家・軍事組織・外交関係から独立した永久IDで管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 2,
       "text": "戦争分類=正式仕様11の十四種類の重複可能な戦争属性",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 3,
       "text": "戦争目的=公表目的・実際の目的・国内政治目的を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 4,
       "text": "参戦目的=参戦主体ごとの独立した戦争目的",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 5,
       "text": "目的変化=戦争中の目的追加・変更を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
@@ -9678,567 +11250,933 @@
       "ordinal": 7,
       "text": "戦争非強制性=外交対立からの自動的戦争発生を禁止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 8,
       "text": "法的交戦状態=宣戦・事実上の交戦・内戦・停戦・講和を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 9,
       "text": "軍事能力=正式仕様11の十種類の軍事能力評価軸",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 10,
       "text": "潜在軍事力=人口・経済・技術・財政による潜在軍事力",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 11,
       "text": "動員軍事力=実際に組織・装備された軍事力",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 12,
       "text": "実効軍事力=地域的・経済的制約を受ける実効軍事力",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 13,
       "text": "軍事組織独立性=中央軍・王朝軍・地方軍・宗教軍・抵抗勢力の独立管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 14,
       "text": "軍事指揮権=所属・指揮権・財政負担主体を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 15,
       "text": "軍事忠誠=国家・政府・王朝・人物・宗教・思想への忠誠を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 16,
       "text": "軍事組織発展=社会制度・技術・財政による軍事組織の自然発展",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 17,
       "text": "軍事経験=訓練・経験・組織知識の蓄積と喪失",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 18,
       "text": "軍事組織存続=中央政府崩壊後の軍事組織存続を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 19,
       "text": "人口保存=軍事動員による人口の二重計上を禁止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 20,
       "text": "動員費用=軍事動員による民間労働力減少",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 21,
       "text": "戦時経済=民間需要と軍事需要の競合",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 22,
       "text": "軍事生産=実際の資源・労働・設備による軍事物資生産",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 23,
       "text": "軍事財政=軍事支出を金融財政台帳に接続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 24,
       "text": "戦争資金=徴税・国債・外国援助による戦争資金調達",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 25,
       "text": "戦争債務=戦争終結後の債務残存",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 26,
       "text": "財政競合=軍事支出と公共サービス支出の競合",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 27,
       "text": "動員解除=戦後の軍人の社会復帰・職業転換",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 28,
       "text": "軍事社会保障=軍人・戦争被害者への社会保障と財政負担",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 29,
       "text": "地域交戦=個別戦闘手順ではなく地域単位の抽象的交戦モデル",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 30,
       "text": "地理的制約=地形・気候・距離による軍事活動制約",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 31,
       "text": "補給能力=食糧・装備・医療・輸送による軍事維持能力",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 32,
       "text": "物流共有=民間物流と軍事物流の輸送容量共有",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 33,
       "text": "軍事物資保存=軍事物資の生産・消費・損失の整合管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 34,
       "text": "軍事的優勢=軍事的優勢と行政支配・住民支持を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 35,
       "text": "結果不確実性=軍事能力だけで戦争結果を固定しない",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 36,
       "text": "軍事情報=実際の軍事能力と推定能力を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 37,
       "text": "軍事技術=軍事知識・実用技術・生産能力・普及を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 38,
       "text": "装備維持=装備保有と実際の稼働能力を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 39,
       "text": "戦争疲労=人的・経済的・政治的負担による戦争疲労",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 40,
       "text": "疲労分布=地域・階級・民族・宗教別の戦争疲労",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 41,
       "text": "疲労回復=休戦・生活改善・社会支援による疲労回復",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 42,
       "text": "人口損失=軍事的損失・民間人被害・疾病・飢饉の分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 43,
       "text": "死亡整合=人口モデルとの死亡者二重計上防止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 44,
       "text": "出生影響=戦争による出生率・人口構成変化",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 45,
       "text": "戦争難民=戦争による人口移動と難民形成",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 46,
       "text": "資本損失=住宅・工場・農地・交通・公共施設の損失",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 47,
       "text": "文化財損失=戦争による文化財・歴史資料の損失",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 48,
       "text": "価値損失=物理的破壊と経済的評価損失を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 49,
       "text": "戦争支持=戦争目的への支持と戦争疲労を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 50,
       "text": "戦争政治=戦争疲労による政府不信・政権交代・政治運動",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 51,
       "text": "領土五層=法的領有・軍事支配・行政支配・政治統合・社会統合を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 52,
       "text": "占領政策=正式仕様11の八種類の占領政策評価軸",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 53,
       "text": "占領実態=法的占領政策と実際の運用を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 54,
       "text": "占領時間差=短期的統治結果と長期的社会経済影響を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 55,
       "text": "占領財政=占領地収入と占領維持費用の独立計算",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 56,
       "text": "占領行政=占領地の徴税・司法・公共サービス能力",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 57,
       "text": "占領住民支持=住民支持・服従・無関心・反対を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 58,
       "text": "占領抵抗=自治・独立・旧国家復興運動との接続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 59,
       "text": "占領経済=経済収奪・復興投資・産業変化との接続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 60,
       "text": "占領人権=法的権利・実際の権利・住民被害の管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 61,
       "text": "旧権威尊重=占領下の旧王朝・宗教・文明的権威の存続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 62,
       "text": "占領形態=直接統治・自治・保護国・傀儡・国際管理を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 63,
       "text": "占領可逆性=占領状態から自治・独立・再統合への移行",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 64,
       "text": "領土統合非強制=軍事占領による自動的民族融合・政治統合を禁止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 65,
       "text": "内戦主体=内戦勢力の独立ID・人口支持・財政・行政・軍事",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 66,
       "text": "革命独立性=革命と内戦を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 67,
       "text": "継承戦争=複数継承候補と国内外支持勢力による継承戦争",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 68,
       "text": "首都荒廃=内戦による首都の行政・経済基盤衰退",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 69,
       "text": "地方自立=中央統治低下による地方財政・軍事・外交自立",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 70,
       "text": "軍事組織分裂=中央軍の地方・王朝・政治勢力への分裂",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 71,
       "text": "内戦正統性=複数政府・王朝・抵抗勢力の競合正統性",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 72,
       "text": "内戦外交=内戦勢力による独立した外交関係",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 73,
       "text": "内戦終結=交渉・制度改革・統合・分裂による内戦終結",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 74,
       "text": "内戦後国家=旧国家復興・新国家・連邦・分裂・機能不全を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 75,
       "text": "外国介入=八種類の外国介入形態",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 76,
       "text": "介入非固定性=介入段階の固定的進行を禁止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 77,
       "text": "介入財政=外国介入による財政・経済負担",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 78,
       "text": "介入国内制約=国内危機による外国介入縮小・停止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 79,
       "text": "受援自律性=受援主体と支援主体の独立した目的",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 80,
       "text": "同盟参戦=条約義務と実際の参戦を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 81,
       "text": "戦争拡大=外交・同盟・国際共同体による戦争波及",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 82,
       "text": "世界大戦=人口・経済・地理・文明的影響による世界大戦分類",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 83,
       "text": "世界規模整合=参加国・共同体の人口経済二重計上防止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 84,
       "text": "戦争陣営=複数陣営と中立主体の独立管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 85,
       "text": "陣営流動性=途中参戦・離脱・単独講和・陣営変更を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 86,
       "text": "戦争規模非強制=世界大戦・陣営数・参加国数の固定上限を禁止",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 87,
       "text": "戦争継続意思=軍事能力・財政・国内支持による戦争継続判断",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
@@ -10258,7 +12196,13 @@
       "ordinal": 89,
       "text": "再交戦=停戦後の再交戦を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
@@ -10278,98 +12222,170 @@
       "ordinal": 91,
       "text": "講和交渉=各交戦主体の利益・費用・受容による講和交渉",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 92,
       "text": "多次元勝利=軍事・政治・経済・国家存続・社会・正統性の勝利評価",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 93,
       "text": "勝利非固定性=軍事的勝利と長期的繁栄を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 94,
       "text": "講和履行=講和条約の履行意思と履行能力を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 95,
       "text": "講和持続性=住民支持・経済復興・国際保障による講和持続性",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 96,
       "text": "戦後国際秩序=講和後の外交・国際共同体・覇権関係の再編",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 97,
       "text": "復興資源=残存人口・技能・設備・資産・制度・知識による復興",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 98,
       "text": "戦勝国衰退=戦争債務・占領負担・過剰拡張による戦勝国衰退",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 99,
       "text": "敗戦国復興=敗戦国の制度改革・技術導入・産業復興を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 100,
       "text": "歴史的逆転=戦勝国と敗戦国の長期的影響力逆転",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 101,
       "text": "戦後社会=難民帰還・軍人復帰・階級・民族・政治制度変化",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 102,
       "text": "文明非同期性=国家敗北と文明機能衰退を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 103,
       "text": "文明復興=宗教・学術・文化・経済の独立した復興",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 104,
       "text": "文明解放戦争=原初文明の解放運動と戦争を接続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
@@ -10384,91 +12400,147 @@
       "ordinal": 106,
       "text": "失敗判定=個別戦闘・一時停戦を解放戦争失敗回数に含めない",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 107,
       "text": "権威移転=解放失敗後の権威機関移転・再建との接続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 108,
       "text": "戦争記憶=国家・民族・王朝・宗教による戦争記憶継承",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 109,
       "text": "戦争解釈=実際の戦争経過と記録・伝承・政治的解釈を分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 110,
       "text": "戦争名称=戦争目的・地域・参加主体・歴史的評価による戦争名称",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 111,
       "text": "戦争再評価=後世の歴史的評価変化を許容",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 112,
       "text": "戦争LEGACY=世界大戦・解放・悲劇・帝国崩壊・復興・平和の歴史評価",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 113,
       "text": "時間刻み=軍事組織・財政・交戦・占領・疲労・復興の個別更新間隔",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 114,
       "text": "更新責任=軍事・人口・産業・金融・国家・外交・権威の更新責任分離",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 115,
       "text": "係数管理=軍事維持・疲労・占領・介入・復興関連係数の独立管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 116,
       "text": "モデル接続=人口・食糧・産業・金融・政治・宗教・外交・技術との接続",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 117,
       "text": "歴史保存=戦争・参戦・占領・講和・内戦・復興の永久保存",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-13",
       "ordinal": 118,
       "text": "検証条件=人口物資財政保存・占領・世界大戦・戦後復興・長期創発性の検証。全118項目を採用し",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
