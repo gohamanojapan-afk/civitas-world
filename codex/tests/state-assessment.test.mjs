@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {assessFamine,assessCivilizationRecovery,assessPostEpidemic} from '../src/state-assessment.mjs';
+const f=()=>({causes:{production:false,logistics:false,purchasingPower:true,exclusion:false},nutritionSeverity:.8,affectedShare:.4,durationNormalized:.6,healthImpact:.5,assessmentMet:true});
+test('famine without production shortage',()=>{const x=f();assert.equal(assessFamine(x).classification,'purchasingPower');assert.equal(assessFamine(x).hazard,null)});
+test('compound causes',()=>{const x=f();x.causes.logistics=true;assert.equal(assessFamine(x).classification,'compound')});
+test('no invented threshold',()=>{const x=f();x.assessmentMet=false;assert.deepEqual(assessFamine(x).effects,[]);delete x.assessmentMet;assert.throws(()=>assessFamine(x))});
+test('invalid normalized input',()=>{const x=f();x.affectedShare=2;assert.throws(()=>assessFamine(x))});
+test('civilization function recovers independently of state',()=>{const x={stateRecovered:false,functions:[{id:'knowledge',recovered:true},{id:'economy',recovered:false}]};const before=JSON.stringify(x);assert.deepEqual(assessCivilizationRecovery(x).recoveredFunctions,['knowledge']);assert.equal(assessCivilizationRecovery(x).eligible,true);assert.equal(JSON.stringify(x),before)});
+test('state recovery alone not civilization recovery',()=>assert.equal(assessCivilizationRecovery({stateRecovered:true,functions:[{id:'knowledge',recovered:false}]}).eligible,false));
+test('post epidemic requires end and observed change',()=>{assert.equal(assessPostEpidemic({ended:false,changedDomains:['labor']}).eligible,false);assert.equal(assessPostEpidemic({ended:true,changedDomains:[]}).eligible,false);assert.deepEqual(assessPostEpidemic({ended:true,changedDomains:['labor']}).effects,['propose-post-epidemic-change-record'])});

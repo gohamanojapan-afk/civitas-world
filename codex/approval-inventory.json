@@ -1266,14 +1266,26 @@
       "ordinal": 39,
       "text": "飢饉分類=生産不足・物流途絶・購買力喪失・制度的排除による飢饉",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-FAMINE",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 40,
       "text": "飢饉判定=栄養不足の深刻度・対象人口・持続期間による飢饉判定",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-FAMINE",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
@@ -9151,7 +9163,13 @@
       "ordinal": 111,
       "text": "文明復興=国家復興と独立した文明機能復興",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-CIVILIZATION-RECOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-14",
@@ -9742,7 +9760,13 @@
       "ordinal": 74,
       "text": "文明復興=国家復興と独立した科学技術復興",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-CIVILIZATION-RECOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
@@ -10092,14 +10116,26 @@
       "ordinal": 124,
       "text": "感染症社会再編=流行終息後の人口・経済・階級・制度変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-POST-EPIDEMIC",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
       "ordinal": 125,
       "text": "感染症非決定性=疾病流行による固定的文明崩壊を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-POST-EPIDEMIC",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
