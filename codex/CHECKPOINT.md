@@ -12,3 +12,5 @@ Batch 55: five SM18 era/memory adapters, fifteen partial extraction rows; 302 cu
 Batch 54/55 CI passed. Batch 56: four SM18 person/chronicle adapters, twelve partial extraction rows; 306 cumulative started, 431 extraction rows. Five tests added. External influence assessments, archive selection, map restoration and persistence unresolved. No new coefficients or state writes. CI and Pages pending. Next HISTORIA and encyclopedia.
 
 Batch 56 CI 47148953828 passed. Batch 57: three SM18 publication adapters, thirteen partial extraction rows; 309 cumulative started, 444 extraction rows. Five tests added. Archive authenticity, causal chapters, full export and persistence unresolved. No new coefficients or state writes. CI and Pages pending. Next SM18 save/restore and branching.
+
+Batch 57 CI 47149178565 passed. Batch 58: five SM18 storage/replay adapters, eleven partial extraction rows; 314 cumulative started, 455 extraction rows. Six tests added. Actual persistence, compression, replay and branch creation unresolved. No new coefficients or state writes. CI and Pages pending. Next SM18 N and ledger audit.
