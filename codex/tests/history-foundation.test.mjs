@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/history-foundation.mjs';
+const event={eventId:'e',start:1,end:2,fields:['state','politics'],regionIds:['r'],affectedRegionIds:['s'],subjectIds:['p']};
+const cause={from:'a',to:'b',fromTime:1,toTime:2,kind:'direct',edges:[],evidenceId:'e'};
+test('event supports multiple fields',()=>assert.equal(m.describeHistoricalEvent(event).fields.length,2));
+test('event rejects reversed duration',()=>assert.throws(()=>m.describeHistoricalEvent({...event,end:0})));
+test('cause requires evidence for proposal',()=>assert.equal(m.proposeHistoricalCause({...cause,evidenceId:null}).effects.length,0));
+test('cause rejects reverse time',()=>assert.throws(()=>m.proposeHistoricalCause({...cause,toTime:0})));
+test('cause rejects indirect cycle',()=>assert.throws(()=>m.proposeHistoricalCause({...cause,edges:[{from:'b',to:'c'},{from:'c',to:'a'}]})));
+test('cause with evidence proposes only',()=>assert.deepEqual(m.proposeHistoricalCause(cause).effects,['propose-causal-link']));
+test('legacy does not require news',()=>assert.equal(m.describeHistoryLayer({layer:'LEGACY',eventId:'e'}).mandatoryPromotion,false));
