@@ -1,16 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-19B",
-  "previousVerifiedCommit": "778e7126956d036edb7a9982b3491e1594f4e70a",
-  "addedFunctions": 372,
-  "addedTests": 385,
-  "previousVerifiedAddedTests": 380,
+  "phase": "ME-19C",
+  "previousVerifiedCommit": "dc0180a70b0bb185e28931d511007df2b510bbf3",
+  "addedFunctions": 376,
+  "addedTests": 390,
+  "previousVerifiedAddedTests": 385,
   "completeModels": 0,
-  "next": "SM18 historical causal graph and records",
+  "next": "SM18 coverage audit and remaining numerical interfaces",
   "limitations": [
     "New tests pending CI",
-    "Constant reactivation rates",
-    "Candidate threshold state transition",
-    "No chronicle or world-state integration"
+    "Explicit causal edges only",
+    "Migration IDs must be supplied for selected window",
+    "Era naming and permanent record storage not implemented",
+    "No world-state integration"
   ]
 }
