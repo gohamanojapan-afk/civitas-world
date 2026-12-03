@@ -1,16 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-12C",
-  "previousVerifiedCommit": "02b756733c6584ebddbc4b74170c15eb57e9ffb2",
-  "addedFunctions": 225,
-  "addedTests": 231,
-  "previousVerifiedAddedTests": 222,
+  "phase": "ME-12D",
+  "previousVerifiedCommit": "5dbe4e08d10e7ed8f319b57c7068480f0d8a2e20",
+  "addedFunctions": 230,
+  "addedTests": 237,
+  "previousVerifiedAddedTests": 231,
   "completeModels": 0,
-  "next": "SM11 remaining kernels and coverage audit",
+  "next": "SM11 approved requirement coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Net benefits and shock absorption candidate",
-    "Autonomy inputs require sector models",
+    "Exclusive full-right claims only",
+    "Leaf stock identity must be canonical",
+    "Influence weights and memory half-life provisional",
     "No world-state integration"
   ]
 }
