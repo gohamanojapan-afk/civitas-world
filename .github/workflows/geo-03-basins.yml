@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/build-basins.py'
+      - 'scripts/validate-basin-network.py'
       - '.github/workflows/geo-03-basins.yml'
   workflow_dispatch:
 permissions:
@@ -35,6 +36,8 @@ jobs:
           done
       - name: Validate level 6 and tile intersection candidate
         run: BASIN_LEVEL=6 python scripts/build-basins.py /tmp/basins/*.zip
+      - name: Validate upstream order and synthetic tracer conservation
+        run: python scripts/validate-basin-network.py
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'
@@ -50,5 +53,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: geo-03-level6-validation-summary
-          path: basins-validation-summary.json
+          path: |
+            basins-validation-summary.json
+            basin-network-summary.json
           retention-days: 14

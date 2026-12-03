@@ -53,7 +53,8 @@
     "GEO-05 observer Pages 46816698173 succeeded; GEO-06 independent resource reference contract and validation workflow added",
     "GEO-03 GitHub Release hydrobasins-v1c verified: all 9 expected continental ZIP assets present, published 2026-12-03. Added offline batch ingestion workflow from Release; outputs only summary artifact pending license review.",
     "GEO-03 run 47025669423 success; nine archives hashed, level 3: 292 basins, 26455/29136 matched, zero ambiguous, 292 terminal. Pages 47025667218 success. Level 6 comparison workflow added.",
-    "User confirmed Level 06 adoption direction subject to validation and personal experimental use; future distribution and licensing memo recorded."
+    "User confirmed Level 06 adoption direction subject to validation and personal experimental use; future distribution and licensing memo recorded.",
+    "GEO-03 Level 6 run 47026143483 succeeded: 16397 basins, 11248 downstream edges, 5149 terminals, 26455 matched tiles, zero ambiguous. Added offline graph ordering and synthetic tracer conservation audit."
   ],
   "unverified": [
     "browser runtime",
@@ -87,7 +88,7 @@
     "modern geographic reference labels",
     "settlement growth visualization",
     "tile-level transport routing",
-    "GEO-03 GitHub Release HydroBASINS Level-3 batch run and topology verification; defer derived dataset publication pending license review"
+    "GEO-03 Level 6 independent graph audit, geographic checks and permitted integration; redistribution review pending"
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",

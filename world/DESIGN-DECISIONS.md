@@ -132,3 +132,6 @@ Run 47025669423 succeeded; 292 basins, 26455 matched permanent tiles, 2681 unmat
 
 ## GEO-03 user decision 2026-12-03
 Level 06 approved subject to validation. Current purpose personal experimental Web testing; future commercial/distribution review recorded in world/GEODATA-LICENSE-MEMO.md. Public access and personal purpose are distinct; no permission assumed.
+
+## GEO-03 Level 6 graph audit
+Run 47026143483 succeeded: 16397 basins, 11248 downstream edges, 5149 terminals, 26455 matched tiles, zero ambiguous. Pages 47026518856 succeeded. Add independent topological ordering, terminal assignment, tile membership and synthetic unit tracer conservation test. No real discharge inferred; summary only, no derived dataset publication. Geographic checks pending.
