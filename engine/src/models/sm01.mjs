@@ -168,3 +168,26 @@ export function thresholdReached(value,threshold){
  if(![value,threshold].every(Number.isFinite))throw new RangeError('threshold inputs');
  return value>=threshold
 }
+
+// §16 candidate zero-order hold on externally maintained signal history.
+export function delayedSignal(history,now,delay,initial){
+ if(!Number.isFinite(now)||!Number.isFinite(initial))throw new RangeError('time or initial');
+ requireNonnegativeFinite(delay,'delay');
+ let last=-Infinity,result=initial;
+ for(const {time,value} of history){
+  if(!Number.isFinite(time)||!Number.isFinite(value)||time<=last||time>now)throw new RangeError('invalid history');
+  last=time;if(time<=now-delay)result=value;
+ }
+ return result
+}
+// §16–17 exact relaxation after an externally supplied onset time.
+export function delayedRelaxation(current,target,start,end,onset,tau){
+ if(![start,end,onset].every(Number.isFinite)||end<start)throw new RangeError('time interval');
+ return relaxToward(current,target,Math.max(0,end-Math.max(start,onset)),tau)
+}
+// §18 candidate bounded activation; archive existence is not modified.
+export function memoryActivation(current,maximum,exposure){
+ requireNonnegativeFinite(current,'current');requireNonnegativeFinite(maximum,'maximum');requireNonnegativeFinite(exposure,'exposure');
+ if(current>maximum)throw new RangeError('memory bound');
+ return current+(maximum-current)*(-Math.expm1(-exposure))
+}
