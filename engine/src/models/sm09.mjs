@@ -29,3 +29,18 @@ export function pilgrimageDemand(population,participation,cost,beta,attraction,a
 export function feasiblePilgrimage(demand,transport,lodging,funding,entry){return Math.min(...[demand,transport,lodging,funding,entry].map(v=>nonnegative(v,'capacity')))}
 // §44: constant-target adjustment; no automatic secularization.
 export function faithStrengthAfter(current,target,halfLife,years){fraction(current,'current');fraction(target,'target');nonnegative(years,'years');if(nonnegative(halfLife,'half life')===0)throw new RangeError('positive half life');return current+(target-current)*(-Math.expm1(-Math.LN2*years/halfLife))}
+
+// §2: formation hazard, distinct from propagation.
+export function religionFormationHazard(base,drivers,coefficients){if(drivers.length!==5||coefficients.length!==5)throw new RangeError('five drivers');nonnegative(base,'base');drivers.forEach(v=>fraction(v,'driver'));coefficients.forEach(v=>nonnegative(v,'coefficient'));return finite(base*(1+drivers.slice(0,4).reduce((s,v,i)=>s+v*coefficients[i],0))*(1+drivers[4]*coefficients[4]),'hazard')}
+// §3: independent doctrine axes on approved 0–100 scale.
+export function doctrineProfile(values){if(values.length!==12)throw new RangeError('twelve axes');values.forEach(v=>fraction(v/100,'axis'));return [...values]}
+// §8
+export function religiousCompatibility(values,weights,switchCost){if(values.length!==6||weights.length!==6)throw new RangeError('six axes');values.forEach(v=>fraction(v,'axis'));weights.forEach(v=>nonnegative(v,'weight'));return finite(values.reduce((s,v,i)=>s+v*weights[i],0)-nonnegative(switchCost,'cost'),'utility')}
+// §12 exact solution for constant drivers
+export function faithExperienceAfter(current,E,D,a,b,years){[current,E,D].forEach(v=>fraction(v,'driver'));[a,b,years].forEach(v=>nonnegative(v,'coefficient'));const gain=a*E,k=finite(gain+b*D,'rate');return k===0?current:current+(gain/k-current)*(-Math.expm1(-k*years))}
+// §14
+export function religiousOrganizationCapacity(values,exponents){if(values.length!==4||exponents.length!==4)throw new RangeError('four axes');values.forEach(v=>fraction(v,'axis'));exponents.forEach(v=>nonnegative(v,'exponent'));return values.reduce((s,v,i)=>s*v**exponents[i],1)}
+// §20
+export function religiousReformPressure(values,weights){return weightedAxes(values,weights,5)}
+// §21
+export function schismHazard(base,k,R,A,T,theta){nonnegative(base,'base');nonnegative(k,'sensitivity');[R,A,T,theta].forEach(v=>fraction(v,'driver'));return base/(1+Math.exp(-k*(R-A-T-theta)))}

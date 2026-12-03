@@ -1,15 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-10A",
-  "previousVerifiedCommit": "512734b6d1a7a8bd976cc08a20baa8834d52e6f0",
-  "addedFunctions": 163,
-  "addedTests": 167,
-  "previousVerifiedAddedTests": 160,
+  "phase": "ME-10B",
+  "previousVerifiedCommit": "8f6ba01cc9db72b0c17bc6c963b5db8380370fe6",
+  "addedFunctions": 170,
+  "addedTests": 174,
+  "previousVerifiedAddedTests": 167,
   "completeModels": 0,
-  "next": "SM09 formation and affiliation dynamics",
+  "next": "SM09 integer affiliation, organization finance and propagation",
   "limitations": [
     "New tests pending CI",
-    "Pilgrimage capacity inputs must share period and units",
-    "No world-state integration"
+    "No event selection or world-state integration",
+    "Reform weights normalized; coefficients externally supplied"
   ]
 }
