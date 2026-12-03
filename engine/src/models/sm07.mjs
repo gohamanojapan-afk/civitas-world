@@ -36,3 +36,13 @@ export function separationHazard(base,sensitivity,separate,stay){nonnegative(bas
 export function policyUtility(benefits,weights,cost,risk){if(!benefits.length||benefits.length!==weights.length)throw new RangeError('invalid axes');return finite(benefits.reduce((s,v,i)=>s+finite(v,'benefit')*nonnegative(weights[i],'weight'),0)-nonnegative(cost,'cost')-nonnegative(risk,'risk'),'utility')}
 export function politicalMobilization(values,exponents){if(values.length!==4||exponents.length!==4)throw new RangeError('four axes required');values.forEach(v=>fraction(v,'axis'));exponents.forEach(v=>nonnegative(v,'exponent'));return values.reduce((s,v,i)=>s*v**exponents[i],1)}
 export function autonomyProfile(legal,effective){if(legal.length!==5||effective.length!==5)throw new RangeError('five autonomy axes required');legal.forEach(v=>fraction(v,'legal'));effective.forEach(v=>fraction(v,'effective'));return {legal:[...legal],effective:[...effective]}}
+
+// §8 illustrative cooperative reach, not allocation of sovereignty.
+export function cooperativeAdministration(central,local){fraction(central,'central');fraction(local,'local');return 1-(1-central)*(1-local)}
+// §§6,13,24: independent axes, no implicit aggregation.
+export function governanceProfile(values){if(values.length!==6)throw new RangeError('six axes required');values.forEach(v=>fraction(v,'axis'));return [...values]}
+export function politicalGrievanceProfile(values){if(values.length!==8)throw new RangeError('eight axes required');values.forEach(v=>fraction(v,'axis'));return [...values]}
+// §23 candidate resource bottleneck, all ratios supplied externally.
+export function policyImplementation(budget,personnel,materials,administration){return Math.min(...[budget,personnel,materials,administration].map(v=>fraction(v,'fulfilment')))}
+// §26 independent function dynamics; no collapse event.
+export function stateFunctionTrajectory(functions,years){nonnegative(years,'years');return functions.map(({current,target,halfLife})=>{fraction(current,'current');fraction(target,'target');if(nonnegative(halfLife,'half life')===0)throw new RangeError('positive half life required');return current+(target-current)*(-Math.expm1(-Math.LN2*years/halfLife))})}
