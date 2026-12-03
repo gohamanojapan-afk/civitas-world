@@ -1,0 +1,11 @@
+const id=x=>{if(typeof x!=='string'||!x.trim())throw new TypeError('id');return x};
+const score=x=>{if(!Number.isFinite(x)||x<0||x>100)throw new RangeError('score');return x};
+const result=(name,data)=>({lawId:'WL-SM13-'+name,hazard:null,...data,effects:[]});
+export const fatigueWeights=Object.freeze({humanLoss:.25,livingStandards:.20,shortage:.15,fiscalBurden:.15,duration:.10,politicalDissatisfaction:.10,socialDivision:.05});
+export function describeFatigueEvidence(x){const factors=Object.fromEntries(Object.keys(fatigueWeights).map(k=>[k,score(x.factors[k])]));return result('FATIGUE-EVIDENCE',{groupId:id(x.groupId),regionId:id(x.regionId),before:score(x.before),after:score(x.after),factors,recoveryRef:id(x.recoveryRef),calculationRef:id(x.calculationRef),computed:false})}
+export function describePopulationLossReview(x){const records=[...new Set(x.recordIds.map(id))];return result('POPULATION-LOSS-REVIEW',{warId:id(x.warId),records,owner:'SM-03',committed:false})}
+export function describeDisplacementEvidence(x){return result('DISPLACEMENT-EVIDENCE',{warId:id(x.warId),migrationRef:id(x.migrationRef),birthRef:id(x.birthRef),populationRef:id(x.populationRef),owner:'SM-03',committed:false})}
+export function describeCivilianAssetLoss(x){if(!['housing','industry','farmland','transport','public-facility','heritage','historical-record'].includes(x.kind))throw new TypeError('kind');return result('CIVILIAN-ASSET-LOSS',{assetId:id(x.assetId),kind:x.kind,physicalLoss:score(x.physicalLoss),valuationRef:id(x.valuationRef),damageRef:id(x.damageRef),committed:false})}
+export function describeTerritorialLayers(x){const refs=Object.fromEntries(['legal','military','administrative','political','social'].map(k=>[k,x[k]===null?null:id(x[k])]));return result('TERRITORIAL-LAYERS',{regionId:id(x.regionId),refs,automaticIntegration:false})}
+export function describeCivilianRightsEvidence(x){return result('CIVILIAN-RIGHTS',{regionId:id(x.regionId),legalRightsRef:id(x.legalRightsRef),effectiveRightsRef:id(x.effectiveRightsRef),harmRef:id(x.harmRef),authorityContinuityRef:id(x.authorityContinuityRef),committed:false})}
+export function describeRecoveryTimeline(x){return result('RECOVERY-TIMELINE',{regionId:id(x.regionId),shortTermRef:id(x.shortTermRef),longTermRef:id(x.longTermRef),economicRef:id(x.economicRef),automaticRecovery:false})}
