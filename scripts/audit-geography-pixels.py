@@ -1,0 +1,32 @@
+import json,math
+from pathlib import Path
+from PIL import Image,ImageDraw
+root=Path("world/data")
+tiles=json.loads((root/"earth-v1.json").read_bytes())["tiles"]
+soil={t["id"]:t["soil"] for t in json.loads((root/"soil-vegetation-v1.json").read_bytes())["tiles"]}
+def project(lon,lat):
+    r=348*(90-lat)/180
+    a=math.radians(lon)
+    return 360+r*math.sin(a),360+r*math.cos(a)
+# Reproduce polygon ownership independently of the color map.
+owner=Image.new("I",(720,720),0)
+draw=ImageDraw.Draw(owner)
+for i,t in enumerate(tiles,1):
+    draw.polygon([project(*p) for p in t["ring"]],fill=i)
+for mode,key,lo,hi,a,b in [("soil-ph","pH",3.5,9.5,(185,75,55),(65,110,180)),("soil-carbon","organicCarbonGKg",0,100,(215,190,150),(55,70,40))]:
+    im=Image.open(Path("world/maps")/(mode+"-v1.png")).convert("RGB")
+    colors=[(23,62,88)]
+    for t in tiles:
+        v=soil[t["id"]][key]
+        f=0 if v is None else max(0,min(1,(v-lo)/(hi-lo)))
+        colors.append((115,115,115) if v is None else tuple(round(u+(w-u)*f) for u,w in zip(a,b)))
+    # Only compare interiors; rounding at polygon edges can differ.
+    checked=0;bad=0
+    for y in range(1,719):
+        for x in range(1,719):
+            i=owner.getpixel((x,y))
+            if not i or any(owner.getpixel((x+dx,y+dy))!=i for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))):continue
+            checked+=1
+            bad+=im.getpixel((x,y))!=colors[i]
+    print(json.dumps({"map":mode,"interiorPixels":checked,"mismatches":bad}))
+    assert checked>1000 and bad==0

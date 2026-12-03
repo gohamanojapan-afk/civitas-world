@@ -210,3 +210,6 @@ Run 47092662339 and Pages 47092663800 passed. Record local manifest of observed 
 
 ## GEO-09 projection coordinate diagnostic
 Gzip run 47093322085 and Pages 47093320509 passed. Check all tile centers and ring vertices against common north-polar azimuthal equidistant projection bounds, poles and antimeridian continuity. This is not a raster pixel alignment or browser rendering test. No UI changes.
+
+## GEO-09 soil map interior pixel audit
+Projection run 47093748467 and Pages 47093747245 passed 233085 coordinates. Independently reconstruct tile ownership raster and compare soil pH and carbon map interior pixels against reference values and documented palettes; exclude polygon boundaries. No claim of independent geographic ground truth or browser alignment. No UI changes.

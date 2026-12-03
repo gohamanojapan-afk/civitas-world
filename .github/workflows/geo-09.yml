@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/audit-geography-integration.py'
+      - 'scripts/audit-geography-pixels.py'
       - '.github/workflows/geo-09.yml'
       - 'world/data/**'
       - 'world/maps/**'
@@ -15,3 +16,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/audit-geography-integration.py
+      - run: python -m pip install Pillow
+      - run: python scripts/audit-geography-pixels.py
