@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-15A",
-  "previousVerifiedCommit": "b4ad71d58313030835eb808805309928f8e191f4",
-  "addedFunctions": 278,
-  "addedTests": 289,
-  "previousVerifiedAddedTests": 283,
+  "phase": "ME-15B",
+  "previousVerifiedCommit": "e9ef8023169d37770f44185b51d0b3c90fde8e24",
+  "addedFunctions": 284,
+  "addedTests": 295,
+  "previousVerifiedAddedTests": 289,
   "completeModels": 0,
-  "next": "SM14 civilian organization and support dynamics",
+  "next": "SM14 asset rights and civilian governance integration",
   "limitations": [
     "New tests pending CI",
-    "Constant governance rates",
-    "End-period investment convention",
+    "Constant organization rates",
+    "Support target supplied externally",
     "No world-state integration"
   ]
 }
