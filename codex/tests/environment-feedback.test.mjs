@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/environment-feedback.mjs';
+test('natural climate independent',()=>assert.equal(m.describeNaturalClimate({components:{shortTerm:-1,mediumTerm:0,longTerm:2,volcanic:-3},calculationRef:'c'}).humanActivityRequired,false));
+test('response time positive',()=>assert.throws(()=>m.describeClimateResponse({elapsedYears:0})));
+test('feedback not forced collapse',()=>assert.equal(m.describeClimateFeedback({regionId:'r',emissionsRef:'e',landUseRef:'l',climateRef:'c',foodRef:'f',industryRef:'i'}).automaticCollapse,false));
+test('crop shift distinct regions',()=>assert.throws(()=>m.describeCropRegionShift({from:'a',to:'a'})));
+test('water impact domains',()=>assert.equal(m.describeWaterShortageImpact({regionId:'r',satisfaction:.5,assessmentRef:'a'}).domains.length,5));
+test('facility capacity',()=>assert.throws(()=>m.describeWaterFacility({kind:'dam',capacity:1,throughput:2})));
+test('river link distinct',()=>assert.throws(()=>m.describeRiverLink({upstream:'a',downstream:'a'})));
+test('resource dependence zero revenue undefined',()=>assert.equal(m.describeResourceDependence({stateId:'s',resourceRevenue:0,totalRevenue:0,remaining:1}).dependence,null));
+test('energy transition not forced',()=>assert.equal(m.describeEnergyTransition({from:'a',to:'b',technologyRef:'t',investment:1,priceRef:'p',costRef:'c'}).automaticTransition,false));
+test('pollution referral not committed',()=>assert.equal(m.describePollutionImpact({regionId:'r',pollutionRef:'p',assessmentRef:'a'}).committed,false));
