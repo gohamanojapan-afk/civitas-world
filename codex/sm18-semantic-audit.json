@@ -790,8 +790,14 @@
       "group": "F 文明興隆・衰退",
       "name": "文明非同期性",
       "description": "国家・経済・学術・文化の非同期的変化",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "compareCivilizationDomains"
+        }
+      ],
       "complete": false
     },
     {
@@ -814,8 +820,14 @@
       "group": "F 文明興隆・衰退",
       "name": "黄金時代基準",
       "description": "過去水準・同時代水準・生活水準・持続性の評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "describeGoldenEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -823,8 +835,14 @@
       "group": "F 文明興隆・衰退",
       "name": "分野別黄金時代",
       "description": "経済・文化・科学などの独立した黄金時代",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "describeGoldenEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -853,6 +871,11 @@
           "file": "codex/src/history-legacy.mjs",
           "blob": "b68f4260f290e11de125712e363036fb733a1183",
           "function": "describeCivilizationEra"
+        },
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "compareCivilizationDomains"
         }
       ],
       "complete": false
@@ -862,8 +885,14 @@
       "group": "F 文明興隆・衰退",
       "name": "文明継承",
       "description": "地方・宗教・離散共同体による文明継承",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "describeCivilizationTransmission"
+        }
+      ],
       "complete": false
     },
     {
@@ -871,8 +900,14 @@
       "group": "F 文明興隆・衰退",
       "name": "文明復興",
       "description": "保存知識・文化・制度による文明復興",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "describeCivilizationTransmission"
+        }
+      ],
       "complete": false
     },
     {
@@ -880,8 +915,14 @@
       "group": "F 文明興隆・衰退",
       "name": "文明中心交代",
       "description": "文明中心地と権威の自然な交代",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-civilization.mjs",
+          "blob": "521bea59f36573a89186b5906c810638b86fb1e2",
+          "function": "describeCenterChange"
+        }
+      ],
       "complete": false
     },
     {
