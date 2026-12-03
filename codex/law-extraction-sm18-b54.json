@@ -1,0 +1,109 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0590-assistant.txt",
+  "blob": "c85b7a5b7e05aba1338530e1f7f0871dbd683059",
+  "rows": [
+    {
+      "model": "SM-18",
+      "ordinal": 35,
+      "section": 9,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 36,
+      "section": 9,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 37,
+      "section": 9,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 38,
+      "section": 10,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 43,
+      "section": 10,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 46,
+      "section": 10,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 47,
+      "section": 10,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 48,
+      "section": 11,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 49,
+      "section": 11,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 50,
+      "section": 11,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 51,
+      "section": 11,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 52,
+      "section": 12,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 53,
+      "section": 13,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 55,
+      "section": 13,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 57,
+      "section": 14,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 62,
+      "section": 14,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 138,
+      "section": null,
+      "mode": "partial-contract"
+    }
+  ]
+}
