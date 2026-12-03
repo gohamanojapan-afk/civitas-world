@@ -33,3 +33,21 @@ export function imperialAdministrativeLoad(population,complexity,distance,capaci
 export function separationMovementHazard(base,drivers,weights){if(drivers.length!==6||weights.length!==6)throw new RangeError('six axes');const z=finite(drivers.reduce((s,v,i)=>s+(i<4?1:-1)*fraction(v,'driver')*nonnegative(weights[i],'weight'),0),'signal');return nonnegative(base,'base')/(1+Math.exp(-z))}
 // §50: illustrative supply coverage, not GDP.
 export function postSplitSupply(domestic,trade,aid){if(!domestic.length)throw new RangeError('supply axes');fraction(trade,'trade');fraction(aid,'aid');const coverage=domestic.map(v=>fraction(v,'domestic')+(1-v)*(trade+(1-trade)*aid));return {coverage,bottleneck:Math.min(...coverage)}}
+
+// §15: directional dependence; null means no demand in that domain.
+export function memberDependency(supplied,required){sameLength(supplied,required);if(supplied.length!==6)throw new RangeError('six domains');return supplied.map((v,i)=>{nonnegative(v,'supply');const d=nonnegative(required[i],'demand');if(v>d)throw new RangeError('supply exceeds demand');return d===0?null:v/d})}
+// §§17,22: candidate net benefit, common monetary basis and period.
+export function hegemonyNetBenefit(benefits,costs){return integrationUtility(benefits,benefits.map(()=>1),costs,costs.map(()=>1))}
+export function currencyUnionNetBenefit(benefits,costs){return hegemonyNetBenefit(benefits,costs)}
+// §23: candidate residual shock after nonoverlapping absorption.
+export function residualRegionalShock(shock,absorptions){nonnegative(shock,'shock');if(absorptions.length!==4)throw new RangeError('four channels');const total=finite(absorptions.reduce((s,v)=>s+nonnegative(v,'absorption'),0),'absorption');return Math.max(0,shock-total)}
+// §49: independent autonomy axes; inputs from sector models.
+export function economicAutonomyProfile(values){if(values.length!==7)throw new RangeError('seven domains');return values.map(v=>fraction(v,'autonomy'))}
+// §52: negotiated allocation shares represented by integer weights; exact conservation.
+export function partitionInheritedStock(total,weights){return fiscalTransfers(total,weights,weights.map(()=>1n))}
+// §58: independent legitimacy axes.
+export function competingLegitimacyProfile(values){if(values.length!==6)throw new RangeError('six axes');return values.map(v=>fraction(v,'legitimacy'))}
+// §65: same currency and valuation date.
+export function reunificationCost(costs){if(costs.length!==5)throw new RangeError('five costs');return finite(costs.reduce((s,v)=>s+nonnegative(v,'cost'),0),'cost')}
+// §69: stability index, not an event probability.
+export function communityStability(values,weights){if(values.length!==7||weights.length!==7)throw new RangeError('seven axes');const z=finite(values.reduce((s,v,i)=>s+(i<4?1:-1)*fraction(v,'axis')*nonnegative(weights[i],'weight'),0),'signal');return 1/(1+Math.exp(-z))}

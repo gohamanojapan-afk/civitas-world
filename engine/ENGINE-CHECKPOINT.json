@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-12B",
-  "previousVerifiedCommit": "7747f00675d628f47c2afee92b484cc4d57834d7",
-  "addedFunctions": 216,
-  "addedTests": 222,
-  "previousVerifiedAddedTests": 216,
+  "phase": "ME-12C",
+  "previousVerifiedCommit": "02b756733c6584ebddbc4b74170c15eb57e9ffb2",
+  "addedFunctions": 225,
+  "addedTests": 231,
+  "previousVerifiedAddedTests": 222,
   "completeModels": 0,
-  "next": "SM11 fragmentation, dependency and succession of assets",
+  "next": "SM11 remaining kernels and coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Fiscal gap integer scaling and rounding candidate",
-    "Supply coverage illustrative",
+    "Net benefits and shock absorption candidate",
+    "Autonomy inputs require sector models",
     "No world-state integration"
   ]
 }
