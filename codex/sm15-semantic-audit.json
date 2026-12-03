@@ -230,8 +230,14 @@
       "description": "外国製品・部品・技能・設備への依存",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/science-dependency-contracts.mjs",
+          "blob": "03298c7534a08d1915325c8d7c9ff10fd6ae8d7e",
+          "symbol": "describeTechnologyDependency"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -1996,6 +2002,11 @@
           "file": "codex/src/health-laws.mjs",
           "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
           "symbol": "proposeHealthIntervention"
+        },
+        {
+          "file": "codex/src/science-dependency-contracts.mjs",
+          "blob": "03298c7534a08d1915325c8d7c9ff10fd6ae8d7e",
+          "symbol": "describeInterventionCosts"
         }
       ],
       "status": "partial-contract",
@@ -2015,6 +2026,11 @@
           "file": "codex/src/health-laws.mjs",
           "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
           "symbol": "proposeHealthIntervention"
+        },
+        {
+          "file": "codex/src/science-dependency-contracts.mjs",
+          "blob": "03298c7534a08d1915325c8d7c9ff10fd6ae8d7e",
+          "symbol": "describeInterventionAcceptance"
         }
       ],
       "status": "partial-contract",
@@ -2091,6 +2107,11 @@
           "file": "codex/src/health-laws.mjs",
           "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
           "symbol": "assessEpidemicEconomy"
+        },
+        {
+          "file": "codex/src/science-dependency-contracts.mjs",
+          "blob": "03298c7534a08d1915325c8d7c9ff10fd6ae8d7e",
+          "symbol": "describeEpidemicLogistics"
         }
       ],
       "status": "partial-contract",
