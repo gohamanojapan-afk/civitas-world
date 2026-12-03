@@ -243,3 +243,6 @@ Scalar run 47102775746 and Pages 47102774562 passed. Measure retained heap after
 
 ## GEO-09 sequential reference loader candidate
 Retained memory run 47103878814 and Pages 47103877177 passed. Add sequential asynchronous dataset loader, preserve snapshot isolation, exact IDs, scalar and detached copy APIs. Full equivalence test; per-dataset identity sets add overhead, peak memory benefit not measured. No browser wiring.
+
+## GEO-09 shared identity index
+Sequential equivalence run 47104184144 and Pages 47104182807 passed. Both loading paths now use one permanent ID set per adapter and common index construction and lookup code. Removes redundant per-dataset identity sets, preserves snapshot isolation. Memory benefit not measured; no runtime wiring.

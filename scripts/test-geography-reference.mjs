@@ -49,3 +49,11 @@ for(const t of earth.tiles)for(const n of names){assert.deepEqual(sequential.get
 await assert.rejects(()=>loadGeographyReference(earth,["x","x"],async()=>[]));
 await assert.rejects(()=>loadGeographyReference(earth,["x"],async()=>[]));
 console.log(JSON.stringify({sequentialReads,sequentialEquivalence:true}));
+
+const sequentialFixture={tiles:[{id:"a",nested:[1,null]}]};
+const sequentialIsolated=await loadGeographyReference({tiles:[{id:"a"}]},["sample"],async()=>sequentialFixture);
+sequentialFixture.tiles[0].nested[0]=99;
+assert.deepEqual(sequentialIsolated.get("a","sample").nested,[1,null]);
+assert.equal(sequentialIsolated.get("a","missing"),null);
+assert.throws(()=>sequentialIsolated.get("bad","sample"));
+console.log(JSON.stringify({sequentialIsolation:true,sharedIdentityImplementation:true}));
