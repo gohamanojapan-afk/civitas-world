@@ -2,7 +2,7 @@
 
 Source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3, docs/approved_sources/transcript/0558-assistant.txt; approval 0559-user.txt.
 
-38 approved items; 30 partial numerical evidence; 8 pending evidence; zero certified complete. Other layers not inspected.
+38 approved items; 33 partial numerical evidence; 5 pending evidence; zero certified complete. Other layers not inspected.
 
 | # | Approved item | Requirement | Related function | Status |
 |---|---|---|---|---|
@@ -37,12 +37,12 @@ Source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3, docs
 | 29 | 経路代替 | 交通網の崩壊・迂回・容量不足・再建を許容 | leastCostRoute (disruption and bottleneck capacity) | Partial |
 | 30 | 地理価値 | 八種類の戦略的地理価値と主体別評価 | geographicalValueProfile | Partial |
 | 31 | 統治負担 | 実効距離・人口・交通・制度による行政負担 | administrativeDistanceBurden | Partial |
-| 32 | 地理変化 | 海面・河川・砂漠化・森林・干拓などの地理的変化 | — | Pending |
+| 32 | 地理変化 | 海面・河川・砂漠化・森林・干拓などの地理的変化 | geographicAreaTransition (area and ID only) | Partial |
 | 33 | 地理的記憶 | 旧首都・旧街道・廃墟・枯渇資源産地の永久保存 | — | Pending |
 | 34 | 共進化 | 地理と文明活動の双方向の相互作用 | — | Pending |
 | 35 | 暫定係数 | 数理係数の独立管理と検証による調整 | — | Pending |
-| 36 | 時間刻み | 地理・土地・資源・交通ごとの更新間隔 | — | Pending |
+| 36 | 時間刻み | 地理・土地・資源・交通ごとの更新間隔 | periodicUpdateDue (scheduler pending) | Partial |
 | 37 | モデル接続 | 人口・産業・金融・政治・環境などとの共通変数接続 | — | Pending |
-| 38 | 検証条件 | 保存則・資源枯渇・交通途絶・文明復興などの検証 | — | Pending |
+| 38 | 検証条件 | 保存則・資源枯渇・交通途絶・文明復興などの検証 | sm02-boundaries.test.mjs (local scenarios; integration pending) | Partial |
 
 Function presence is not semantic completion. Actual geography, network routing, shared allocation, coefficient provenance, timestep convergence and world integration remain pending.
