@@ -86,3 +86,5 @@ Batch 93 CI 47157243291 passed. Batch 94 SM14 exact inventory confirmed 118 rows
 Batch 94 CI 47158005211 passed. Batch 95 SM14 C-D rows 18-47 reviewed; nine contracts and nine tests registered. Historical count 474. Comparable production capacity units assumed, split/merge uses distinct new IDs (continuation semantics pending), no new coefficients. Resource posting, actual formation, enterprise/labor integration, persistence, CI and Pages unverified. Next E-F rows 48-67.
 
 Batch 95 CI 47158320073 passed. Batch 96 SM14 E-F rows 48-67 reviewed; seven evidence contracts and seven tests registered. Historical count 481. Normalized support/autonomy and positive elapsed time adapter choices; no new coefficients. Actual support dynamics, resource posting, diplomacy, CI and Pages unverified. Next G-H rows 68-87.
+
+Batch 96 CI 47158548801 passed. Batch 97 SM14 G-H rows 68-87 reviewed; seven contracts and seven tests registered. Historical count 488. Restoration same-ID rule, comparable resource units and normalized governance adapter choices; no new coefficients. Actual formation, budget posting, recognition, integration, CI and Pages unverified. Next I-K rows 88-118.
