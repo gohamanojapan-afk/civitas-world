@@ -2,7 +2,7 @@
 
 Source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3, docs/approved_sources/transcript/0558-assistant.txt; approval 0559-user.txt.
 
-38 approved items; 23 partial numerical evidence; 15 pending evidence; zero certified complete. Other layers not inspected.
+38 approved items; 26 partial numerical evidence; 12 pending evidence; zero certified complete. Other layers not inspected.
 
 | # | Approved item | Requirement | Related function | Status |
 |---|---|---|---|---|
@@ -27,14 +27,14 @@ Source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3, docs
 | 19 | 水収支 | 降水・流入・流出・蒸発・純消費による水資源収支 | netWaterConsumption | Partial |
 | 20 | 国際河川 | 上流・下流地域の水資源依存と外交的相互作用 | riverSupplyChain | Partial |
 | 21 | 河川価値 | 農業・都市・交通・発電・漁業・文化・防衛の複合的価値 | geographicalValueProfile | Partial |
-| 22 | 交通グラフ | 独立した交通拠点と複数交通手段のネットワーク | — | Pending |
+| 22 | 交通グラフ | 独立した交通拠点と複数交通手段のネットワーク | leastCostRoute (directed multimodal graph) | Partial |
 | 23 | 交通費用 | 輸送費・時間・危険性・国境費用の一般化交通費用 | generalizedTransportCost | Partial |
-| 24 | 経路選択 | 主体と目的によって異なる経路選択と複数経路への分散 | — | Pending |
+| 24 | 経路選択 | 主体と目的によって異なる経路選択と複数経路への分散 | leastCostRoute; routeChoiceShares (candidate logit) | Partial |
 | 25 | 混雑 | 交通需要と容量による非線形の混雑費用 | roadTravelTime | Partial |
 | 26 | 容量競合 | 貨物・旅客・軍事・救援輸送の容量競合 | transportCapacityBalance | Partial |
 | 27 | 交通投資 | 交通需要・将来収益・政策価値による交通網の自然発展 | transportInvestmentNPV | Partial |
 | 28 | 交通拠点 | 通過交通・市場・人口・中心性による交通拠点の成長 | hubDemand | Partial |
-| 29 | 経路代替 | 交通網の崩壊・迂回・容量不足・再建を許容 | — | Pending |
+| 29 | 経路代替 | 交通網の崩壊・迂回・容量不足・再建を許容 | leastCostRoute (disruption and bottleneck capacity) | Partial |
 | 30 | 地理価値 | 八種類の戦略的地理価値と主体別評価 | geographicalValueProfile | Partial |
 | 31 | 統治負担 | 実効距離・人口・交通・制度による行政負担 | administrativeDistanceBurden | Partial |
 | 32 | 地理変化 | 海面・河川・砂漠化・森林・干拓などの地理的変化 | — | Pending |
