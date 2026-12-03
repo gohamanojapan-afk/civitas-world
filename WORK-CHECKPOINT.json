@@ -51,7 +51,8 @@
     "GEO-05 land cover audit 46807851475 and Pages 46807874980 succeeded; joint complete 25398. Offline thematic map builder added.",
     "GEO-05 thematic maps generated and published; observer integration for three modes and tile details added",
     "GEO-05 observer Pages 46816698173 succeeded; GEO-06 independent resource reference contract and validation workflow added",
-    "GEO-03 GitHub Release hydrobasins-v1c verified: all 9 expected continental ZIP assets present, published 2026-12-03. Added offline batch ingestion workflow from Release; outputs only summary artifact pending license review."
+    "GEO-03 GitHub Release hydrobasins-v1c verified: all 9 expected continental ZIP assets present, published 2026-12-03. Added offline batch ingestion workflow from Release; outputs only summary artifact pending license review.",
+    "GEO-03 run 47025669423 success; nine archives hashed, level 3: 292 basins, 26455/29136 matched, zero ambiguous, 292 terminal. Pages 47025667218 success. Level 6 comparison workflow added."
   ],
   "unverified": [
     "browser runtime",

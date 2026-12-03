@@ -33,8 +33,8 @@ jobs:
               --output "/tmp/basins/${file}"
             test -s "/tmp/basins/${file}"
           done
-      - name: Validate level 3 and tile intersection candidate
-        run: python scripts/build-basins.py /tmp/basins/*.zip
+      - name: Validate level 6 and tile intersection candidate
+        run: BASIN_LEVEL=6 python scripts/build-basins.py /tmp/basins/*.zip
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'
@@ -42,13 +42,13 @@ jobs:
           from pathlib import Path
           p=Path("world/data/basins-v1.json")
           data=json.loads(p.read_text())
-          print("GEO-03 level 3 stats",json.dumps(data["stats"],sort_keys=True))
+          print("GEO-03 level 6 stats",json.dumps(data["stats"],sort_keys=True))
           with open("basins-validation-summary.json","w") as f:
             json.dump({"stats":data["stats"],"sources":data["sources"],"version":data["version"],
                        "note":"HydroBASINS derived layer not published pending redistribution terms."},f,indent=2)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: geo-03-basin-validation-summary
+          name: geo-03-level6-validation-summary
           path: basins-validation-summary.json
           retention-days: 14
