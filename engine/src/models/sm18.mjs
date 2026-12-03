@@ -32,3 +32,12 @@ export function impairedCivilizationAxes(values,thresholds){sameLength(values,th
 export function personHistoricalProfile(impacts,assessment){if(impacts.length!==8)throw new RangeError('eight axes');finite(assessment,'assessment');if(Math.abs(assessment)>1)throw new RangeError('assessment range');return {impacts:impacts.map(v=>fraction(v,'impact')),assessment}}
 // §18 reconciliation changes memory intensity, not event facts.
 export function reconciledHistoricalMemory(gratitude,grievance,reconciliation){return {gratitude:nonnegative(gratitude,'gratitude'),grievance:nonnegative(grievance,'grievance')*(1-fraction(reconciliation,'reconciliation'))}}
+
+// §3 validate explicit causal edges; temporal precedence alone never creates edges.
+export function validateHistoricalGraph(events,edges){const nodes=new Map();for(const e of events){if(typeof e.id!=='string'||!e.id||nodes.has(e.id))throw new RangeError('event ID');nodes.set(e.id,finite(e.time,'time'))}const adj=new Map([...nodes.keys()].map(k=>[k,[]]));const degree=new Map([...nodes.keys()].map(k=>[k,0]));for(const e of edges){if(!nodes.has(e.from)||!nodes.has(e.to)||nodes.get(e.from)>nodes.get(e.to))throw new RangeError('invalid temporal edge');if(!['direct','promoting','background','inhibiting'].includes(e.kind))throw new RangeError('edge kind');adj.get(e.from).push(e.to);degree.set(e.to,degree.get(e.to)+1)}const q=[...degree].filter(([k,v])=>v===0).map(([k])=>k);for(let i=0;i<q.length;i++)for(const k of adj.get(q[i])){degree.set(k,degree.get(k)-1);if(degree.get(k)===0)q.push(k)}if(q.length!==nodes.size)throw new RangeError('causal cycle');return q}
+// §10 distinct persons within externally selected time window.
+export function uniqueMigrants(ids){for(const id of ids)if(typeof id!=='string'||!id)throw new RangeError('person ID');return new Set(ids).size}
+// §15 signed changes only; era naming and thresholds belong to other layers.
+export function historicalAxisChanges(before,after){sameLength(before,after);return before.map((v,i)=>finite(finite(after[i],'after')-finite(v,'before'),'change'))}
+// §29 strict record improvement; ties retain incumbent.
+export function historicalRecordImproved(previous,current,direction){finite(current,'current');if(direction!=='max'&&direction!=='min')throw new RangeError('direction');if(previous===null)return true;finite(previous,'previous');return direction==='max'?current>previous:current<previous}
