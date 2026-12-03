@@ -80,7 +80,8 @@
     "GEO-08 transport run 47092324374 and Pages 47092325558 passed: 83011 permanent edges, 3303 splits, exact restoration. GEO-09 integrated reference ID/hash and PNG dimension audit added.",
     "GEO-09 run 47092662339 and Pages 47092663800 passed six exact tile ID sets and six PNG dimensions. Added local audit manifest and reproducible gzip size diagnostic; no historical provenance inferred.",
     "GEO-09 gzip run 47093322085 and Pages 47093320509 passed: 34728438 raw bytes, 5569288 gzip bytes. Added polar projection coordinate bounds diagnostic.",
-    "GEO-09 projection run 47093748467 and Pages 47093747245 passed 233085 coordinates. Added soil map interior pixel audit."
+    "GEO-09 projection run 47093748467 and Pages 47093747245 passed 233085 coordinates. Added soil map interior pixel audit.",
+    "GEO-09 soil pixel run 47094493432 passed; successor Pages 47094703868 passed and audit script unchanged. Added modern landcover pixel audit."
   ],
   "unverified": [
     "browser runtime",

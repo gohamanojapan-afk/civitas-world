@@ -213,3 +213,6 @@ Gzip run 47093322085 and Pages 47093320509 passed. Check all tile centers and ri
 
 ## GEO-09 soil map interior pixel audit
 Projection run 47093748467 and Pages 47093747245 passed 233085 coordinates. Independently reconstruct tile ownership raster and compare soil pH and carbon map interior pixels against reference values and documented palettes; exclude polygon boundaries. No claim of independent geographic ground truth or browser alignment. No UI changes.
+
+## GEO-09 landcover pixel audit
+Soil pixel run 47094493432 passed; successor Pages 47094703868 succeeded with unchanged audit script. Verify eleven-class weighted palette and missing-data color against existing raster interior pixels. Modern reference only; no historical vegetation or browser alignment claim.
