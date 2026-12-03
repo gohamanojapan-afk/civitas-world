@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0574-assistant.txt",
+  "blob": "7fdd8f766f63f60e740ac7983439c27ac7d650c9",
+  "rows": [
+    {
+      "model": "SM-10",
+      "ordinal": 2,
+      "section": 1,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 21,
+      "section": 12,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 27,
+      "section": 15,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 46,
+      "section": 29,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-10",
+      "ordinal": 47,
+      "section": 29,
+      "mode": "partial-contract"
+    }
+  ]
+}
