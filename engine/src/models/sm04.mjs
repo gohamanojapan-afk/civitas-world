@@ -75,3 +75,20 @@ export function nutritionState(current,adequacy,recovery,decline,years){fraction
 export function effectiveLabor(groups){return finite(groups.reduce((s,g)=>s+nonnegative(g.labor,'labor')*nonnegative(g.nutrition,'nutrition')*nonnegative(g.health,'health')*nonnegative(g.skill,'skill'),0),'effective labor')}
 // §28: concentration of actual nonnegative supply volumes.
 export function supplyConcentration(volumes){const total=finite(volumes.reduce((s,v)=>s+nonnegative(v,'volume'),0),'total');return total===0?null:volumes.reduce((s,v)=>s+(v/total)**2,0)}
+
+// §31: constant drivers, coefficients per year; epsilon shares demand units.
+export function foodPriceAfter(price,demand,supply,epsilon,signals,coefficients,years){for(const v of [price,demand,supply,epsilon,years])nonnegative(v,'input');if(price===0||epsilon===0||signals.length!==3||coefficients.length!==4)throw new RangeError('invalid price inputs');coefficients.forEach(v=>nonnegative(v,'coefficient'));signals.forEach(v=>finite(v,'signal'));const denominator=finite(demand+supply+epsilon,'denominator');const rate=finite(coefficients[0]*(demand-supply)/denominator+signals.reduce((s,v,i)=>s+v*coefficients[i+1],0),'rate');const result=finite(Math.exp(Math.log(price)+rate*years),'price');if(result===0)throw new RangeError('price underflow');return result}
+// §33: monetary quantities in the same unit and accounting period.
+export function farmProfit(price,quantity,input,wages,rent,tax,interest){for(const v of [price,quantity,input,wages,rent,tax,interest])nonnegative(v,'input');return finite(price*quantity-input-wages-rent-tax-interest,'profit')}
+// §37: no forced movement of released labor; null means infeasible positive target.
+export function requiredFarmLabor(target,productivity){nonnegative(target,'target');nonnegative(productivity,'productivity');return target===0?0:productivity===0?null:finite(target/productivity,'labor')}
+// §40: normalized inputs and explicit normalized weights, no event threshold.
+export function famineSeverity(values,weights){if(values.length!==4||weights.length!==4)throw new RangeError('four dimensions required');values.forEach(v=>fraction(v,'severity'));weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-12)throw new RangeError('weights must sum to one');return values.reduce((s,v,i)=>s+v*weights[i],0)}
+// §46: six independent recovery dimensions; zero is a bottleneck.
+export function farmRecoveryCapacity(values){if(values.length!==6)throw new RangeError('six dimensions required');values.forEach(v=>fraction(v,'capacity'));return values.includes(0)?0:Math.exp(values.reduce((s,v)=>s+Math.log(v),0)/6)}
+// §47: signed surplus; deficit is not erased.
+export function foodSurplus(net,local,seed,reserve){for(const v of [net,local,seed,reserve])nonnegative(v,'food');return finite(net-local-seed-reserve,'surplus')}
+// §30: constant net supply and demand, no spoilage; null denotes no depletion.
+export function reserveDepletionTime(stock,supply,demand){for(const v of [stock,supply,demand])nonnegative(v,'food');return supply>=demand?null:finite(stock/(demand-supply),'time')}
+// §9: utility only, crop conversion is a separate decision.
+export function cropSwitchUtility(expectedProfit,cost,risk){return finite(finite(expectedProfit,'profit')-nonnegative(cost,'cost')-nonnegative(risk,'risk'),'utility')}
