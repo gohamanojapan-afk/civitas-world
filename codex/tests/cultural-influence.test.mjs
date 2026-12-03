@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/cultural-influence.mjs';
+test('travel disease includes return region',()=>assert.equal(m.proposeTravelDiseaseReview({travelerId:'p',diseaseId:'d',currentRegionId:'a',returnRegionId:'b'}).returnRegionId,'b'));
+test('tourism pressure independent',()=>assert.equal(m.describeTourismPressure({regionId:'r',loads:{housingPrice:1,congestion:2,waterShortage:3,waste:4,environmentDamage:5,heritageDamage:6}}).loads.heritageDamage,6));
+test('culture survives state',()=>assert.equal(m.describeCulturalInfluence({cultureId:'c',stateExists:false,axes:{internationalAdoption:1,attractiveness:1,creativity:1,historicalAuthority:1,exchange:1,imitationDerivation:1}}).automaticExtinction,false));
+test('admiration not submission',()=>assert.equal(m.describeCulturalAllegiance({from:'a',to:'b',admiration:1,politicalSubmission:0}).politicalSubmission,0));
+test('authority retains six lineages',()=>{assert.equal(m.proposeCulturalAuthority({cultureId:'c',axis:'historical',accepted:true}).originalLineageCount,6);assert.throws(()=>m.proposeCulturalAuthority({cultureId:'c',axis:'cultural',accepted:true}))});
+test('era not fixed cycle',()=>assert.equal(m.assessCulturalEra({cultureId:'c',kind:'golden',factors:{creation:1,artists:1,industry:1,internationalInfluence:1,diversity:1},durationYears:30,assessmentMet:false}).effects.length,0));
+test('legacy duplicate guard',()=>{assert.equal(m.culturalLegacyKinds.length,15);assert.equal(m.proposeCulturalLegacy({kind:'masterpiece',subjectId:'c',evidenceId:'e',assessmentMet:true,alreadyRecorded:true}).effects.length,0)});
+test('heritage institution required',()=>assert.equal(m.proposeWorldHeritage({heritageId:'h',recognizers:['a','b'],institutionEstablished:false,accepted:true}).effects.length,0));
