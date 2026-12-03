@@ -11,7 +11,7 @@ assert hashlib.sha256(p.read_bytes()).hexdigest()=="31be4baaa86b082787bc74989146
 earth=Path("world/data/earth-v1.json")
 tiles=json.loads(earth.read_text())["tiles"]
 assert len(tiles)==29136 and len({t["id"] for t in tiles})==len(tiles)
-from spherical_tiles import build_index
+from spherical_tiles import build_index, unit
 centers,hits_for=build_index(tiles)
 mapping={k:k.lower() for k in ("Iron","Copper","Tin","Gold","Silver","Lead","Zinc","Salt")}
 mapping.update({"Halite":"salt","Phosphorus-Phosphates":"phosphate"})
