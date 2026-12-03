@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23E",
-  "previousVerifiedCommit": "929b4c41fd62f244f14bf08cee5d96cb96c6ce31",
-  "addedFunctions": 432,
-  "addedTests": 474,
-  "previousVerifiedAddedTests": 464,
+  "phase": "ME-23F",
+  "previousVerifiedCommit": "12507e6fc226cf487d7a690b729805bc3f862086",
+  "addedFunctions": 436,
+  "addedTests": 479,
+  "previousVerifiedAddedTests": 474,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23F SM03 remaining population kernels",
+  "next": "ME-23G SM03 demographic transition and population pressure",
   "limitations": [
-    "SM02 33 partial, 5 pending; none certified complete",
-    "Area transition only; land use redistribution and connections pending",
-    "Local boundary tests not integrated world tests"
+    "SM03 29 partial, 14 cross-layer pending, 9 pending",
+    "Candidate utility and contact response; no actual migration or ethnic state mutation",
+    "Directional storage pending"
   ],
   "checklistIdentityMatched": 1767
 }
