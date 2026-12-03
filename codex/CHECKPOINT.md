@@ -106,3 +106,5 @@ Batch 103: batch 102 CI 47160803349 passed. SM13 E-F rows 39-64 reviewed; seven 
 Batch 104: batch 103 CI 47161202971 passed. SM13 G-H rows 65-86 reviewed; seven political continuity and historical classification evidence contracts and seven tests registered. Historical count 525. Scope deduplication only participant IDs, not overlapping population/economy records. No new coefficients. CI/Pages pending. Next I-J review.
 
 Batch 105: batch 104 CI 47229953694 passed. SM13 I-J rows 87-112 reviewed; six peace/social/history evidence contracts and six tests registered. Historical count 531. Liberation failure count and authority transfer remain unmapped pending source/owner review; no new coefficients. CI/Pages pending. Next K and candidate audit.
+
+Batch 106: batch 105 CI 47230143754 passed. SM13 K rows 113-118 reviewed, all 118 ordinal descriptions reviewed. Governance and archive contracts, three tests registered. Historical count 533. Registry only; no scheduler, persistence, or end-to-end verification. Candidate mapping audit remains next. No new coefficients. CI/Pages pending.
