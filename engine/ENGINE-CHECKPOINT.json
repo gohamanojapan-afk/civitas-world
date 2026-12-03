@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-14D",
-  "previousVerifiedCommit": "c88f86d13346f7ddeffce5b63cd59e0779a5438d",
-  "addedFunctions": 272,
-  "addedTests": 283,
-  "previousVerifiedAddedTests": 279,
+  "phase": "ME-15A",
+  "previousVerifiedCommit": "b4ad71d58313030835eb808805309928f8e191f4",
+  "addedFunctions": 278,
+  "addedTests": 289,
+  "previousVerifiedAddedTests": 283,
   "completeModels": 0,
-  "next": "SM14 numerical kernels",
+  "next": "SM14 civilian organization and support dynamics",
   "limitations": [
-    "Preliminary coverage only",
-    "New scenario tests pending CI",
+    "New tests pending CI",
+    "Constant governance rates",
+    "End-period investment convention",
     "No world-state integration"
   ]
 }
