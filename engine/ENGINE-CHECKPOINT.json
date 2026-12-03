@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-09A",
-  "previousVerifiedCommit": "e9afe86576681407f45bd723c518e64b06bba53e",
-  "addedFunctions": 139,
-  "addedTests": 142,
-  "previousVerifiedAddedTests": 136,
+  "phase": "ME-09B",
+  "previousVerifiedCommit": "b8186d4dd5e7e2821ced9940f58c50ce5248944d",
+  "addedFunctions": 146,
+  "addedTests": 149,
+  "previousVerifiedAddedTests": 142,
   "completeModels": 0,
-  "next": "SM08 class transitions and party organization",
+  "next": "SM08 remaining political organization and integer class transitions",
   "limitations": [
     "New tests pending CI",
-    "Accessible ideology set and unaffiliated option supplied by caller",
+    "Class transition returns expected counts, not integer allocation",
+    "Party deficit is diagnostic, not ledger mutation",
     "No world-state integration"
   ]
 }
