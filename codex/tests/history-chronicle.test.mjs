@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/history-chronicle.mjs';
+test('influence independent of moral evaluation',()=>{const r=m.describePersonInfluence({personId:'p',evaluatorId:'h',phase:'posthumous',at:100,axes:Object.fromEntries(m.personAxes.map(k=>[k,90])),moralEvaluation:-90,transmissionIds:['book']});assert.equal(r.automaticHero,false);assert.equal(r.axes.politics,90);assert.equal(r.moralEvaluation,-90)});
+test('chronicle deduplicates and sorts',()=>assert.deepEqual(m.buildChronicleReferences({kind:'world',subjectId:'w',events:[{eventId:'b',at:2},{eventId:'a',at:1},{eventId:'b',at:2}]}).eventIds,['a','b']));
+test('conflicting event time rejected',()=>assert.throws(()=>m.buildChronicleReferences({kind:'world',subjectId:'w',events:[{eventId:'a',at:1},{eventId:'a',at:2}]})));
+test('map request does not claim restoration',()=>assert.equal(m.describeHistoricalMapRequest({worldId:'w',at:1,mode:'population',checkpointId:'c',deltaIds:[]}).restorationVerified,false));
+test('comparison same units only',()=>{const a={at:1,subjectId:'s',worldId:'w',metricId:'population',unit:'persons',value:10};assert.equal(m.compareHistoricalSnapshots({before:a,after:{...a,at:2,value:15}}).difference,5);assert.throws(()=>m.compareHistoricalSnapshots({before:a,after:{...a,unit:'thousands'}}))});
