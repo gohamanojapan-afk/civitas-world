@@ -1,15 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-08A",
-  "previousVerifiedCommit": "6ab7bb5b6addad63c74df7d85b4cd2cef858ddb4",
-  "addedFunctions": 122,
-  "addedTests": 124,
-  "previousVerifiedAddedTests": 117,
+  "phase": "ME-08B",
+  "previousVerifiedCommit": "70a33f6337acabbf111b00fb5ee6bb17581ded96",
+  "addedFunctions": 128,
+  "addedTests": 130,
+  "previousVerifiedAddedTests": 124,
   "completeModels": 0,
-  "next": "SM07 central-local relations and policy kernels",
+  "next": "SM07 policy implementation and coverage audit",
   "limitations": [
     "New tests pending CI",
-    "SM06 remaining coverage",
-    "No world-state integration"
+    "Cooperative administration deferred pending source verification"
   ]
 }
