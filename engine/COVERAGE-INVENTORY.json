@@ -179,9 +179,8 @@
     }
   ],
   "limitations": [
-    "All 18 tables contain checklist identifiers; SM03–05 evidence mapping remains provisional",
-    "No item certified complete",
-    "Reconcile checklist total against canonical 1767 registry; do not assume equivalence"
+    "SM03–05 evidence mapping provisional",
+    "No item certified complete"
   ],
   "checklistInventory": [
     {
@@ -218,7 +217,7 @@
       "model": 6,
       "total": 93,
       "path": "engine/SM06-COVERAGE.md",
-      "sha": "07c5bf2b47a948c000846a5dd47797a205d55cde"
+      "sha": "dc9e2dce13cb3297672d0a39d0bfd6c829943419"
     },
     {
       "model": 7,
@@ -293,5 +292,12 @@
       "sha": "d24db4245dc4586b4d7239a05d042923cd2a4e39"
     }
   ],
-  "checklistTotal": 1767
+  "checklistTotal": 1767,
+  "identityAudit": {
+    "sourceTree": "3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3",
+    "targetCommit": "72e2794d4baf11c2d33a4b37ed68d794e5c9cb1b",
+    "matched": 1767,
+    "mismatched": 0,
+    "scope": "ordinal and exact item wording after removing approval wrapper; not semantic implementation"
+  }
 }
