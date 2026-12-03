@@ -83,8 +83,14 @@
       "group": "A 歴史基本構造",
       "name": "歴史主体",
       "description": "国家・文明・人物・民族・宗教・思想などの独立した歴史",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evidence.mjs",
+          "blob": "f465c35a6e9c908883a9a3d773905f15d973d0bb",
+          "function": "describeEventEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -143,6 +149,11 @@
           "file": "codex/src/history-foundation.mjs",
           "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
           "function": "describeHistoricalEvent"
+        },
+        {
+          "file": "codex/src/history-evidence.mjs",
+          "blob": "f465c35a6e9c908883a9a3d773905f15d973d0bb",
+          "function": "describeEventEvidence"
         }
       ],
       "complete": false
@@ -152,8 +163,14 @@
       "group": "B EVENT・因果関係",
       "name": "イベント状態",
       "description": "事件前後の世界状態変化",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evidence.mjs",
+          "blob": "f465c35a6e9c908883a9a3d773905f15d973d0bb",
+          "function": "describeEventEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -221,8 +238,14 @@
       "group": "B EVENT・因果関係",
       "name": "因果フィードバック",
       "description": "異なる時点を経由する歴史的フィードバック",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evidence.mjs",
+          "blob": "f465c35a6e9c908883a9a3d773905f15d973d0bb",
+          "function": "describeTemporalFeedback"
+        }
+      ],
       "complete": false
     },
     {
@@ -230,8 +253,14 @@
       "group": "B EVENT・因果関係",
       "name": "因果寄与",
       "description": "複数原因の寄与度と不確実性の管理",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evidence.mjs",
+          "blob": "f465c35a6e9c908883a9a3d773905f15d973d0bb",
+          "function": "describeCausalContribution"
+        }
+      ],
       "complete": false
     },
     {
@@ -239,8 +268,14 @@
       "group": "B EVENT・因果関係",
       "name": "因果重複防止",
       "description": "同一結果への複数経路による過大評価を防止",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evidence.mjs",
+          "blob": "f465c35a6e9c908883a9a3d773905f15d973d0bb",
+          "function": "groupCausalPaths"
+        }
+      ],
       "complete": false
     },
     {
