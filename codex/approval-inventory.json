@@ -7,225 +7,333 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-01：創発的歴史=歴史を予定せず社会現象の相互作用から歴史を生成",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 2,
       "text": "数値分類=保存量・比率・評価値・蓄積量・価格・収支・確率・流量を区別",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 3,
       "text": "ストックとフロー=蓄積量と流入・流出による収支管理",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 4,
       "text": "成長関数=線形・指数・ロジスティック・飽和・閾値・複合型を使い分け",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 5,
       "text": "動的収容能力=技術・資源・物流・環境による収容能力の変化",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 6,
       "text": "収穫逓減=限界効用・収穫逓減と技術革新による最大効果の変化",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 7,
       "text": "加重平均=相互補完可能な要因の加重平均評価",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 8,
       "text": "幾何平均=相互依存する要因の幾何平均評価",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 9,
       "text": "ボトルネック=必須資源・必須条件による最小値制約",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 10,
       "text": "評価階層=個別能力を保持した多層的な複合評価",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 11,
       "text": "確率的事件=条件充足度に応じた確率的事件発生",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL"
+      ],
+      "secondaryRoles": [
+        "EE"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 12,
       "text": "シグモイド関数=事件発生傾向の非線形評価",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 13,
       "text": "時間補正=ハザード率による時間刻み別発生確率の補正",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 14,
       "text": "競合事件=排他的事件の競合ハザードと同時発生可能な事件の分離",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "EE"
+      ],
+      "secondaryRoles": [
+        "WL"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 15,
       "text": "前提条件=確率判定と事件成立の必須条件を分離",
       "source": "transcript/0556-assistant.txt",
-      "review": "cross-cutting-law-contract",
-      "lawId": "WL-CONTRACT-PRECONDITIONS"
+      "review": "role-reviewed-summary",
+      "lawId": "WL-CONTRACT-PRECONDITIONS",
+      "roles": [
+        "WL"
+      ],
+      "secondaryRoles": [
+        "EE"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 16,
       "text": "時間遅延=原因と結果の時間差を分野別に管理",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "EE"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 17,
       "text": "社会的慣性=制度・思想・宗教・文化の段階的変化",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 18,
       "text": "記憶減衰=歴史的記憶の減衰と教育・作品・政治による再活性化",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 19,
       "text": "ヒステリシス=成立条件と崩壊条件の非対称性",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 20,
       "text": "経路依存性=過去の歴史・制度・資産・文化による将来条件の変化",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 21,
       "text": "正のフィードバック=発展と衰退を自己増幅する循環構造",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 22,
       "text": "負のフィードバック=過剰成長を抑制する自然な制約",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 23,
       "text": "非対称性=建設・破壊・減衰・復興速度を独立管理",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 24,
       "text": "複数安定状態=異なる社会的均衡と均衡間の移行を許容",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 25,
       "text": "規模効果=規模の経済と規模の不経済による自然な規模制約",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 26,
       "text": "尺度統一=単位の異なる変数の無次元化と適切な比較",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 27,
       "text": "係数分離=数理式と調整係数・単位・変更履歴を独立管理",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 28,
       "text": "係数状態=固定・暫定・調整済み・検証済み・実験用を区別",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 29,
       "text": "感度分析=係数変更による直接効果と他分野への波及を検証",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 30,
       "text": "極端条件=文明崩壊・世界統一などの極端条件での検証",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 31,
       "text": "結果の非強制性=特定の思想・宗教・国家形態を恣意的に優遇しない",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL"
+      ],
+      "secondaryRoles": [
+        "EE"
+      ]
     },
     {
       "model": "SM-01",
       "ordinal": 32,
       "text": "共通記述形式=十二種類の記述項目による数理モデルの統一管理。全32項目を採用し",
       "source": "transcript/0556-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-02",
@@ -3368,7 +3476,13 @@
       "ordinal": 52,
       "text": "政党成立=思想・社会的利益・支持者・指導者・資金による政党成立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-PARTY-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
@@ -3669,14 +3783,26 @@
       "ordinal": 95,
       "text": "革命成立=政治支持・組織力・制度的機会・実効権力による革命成立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-REVOLUTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 96,
       "text": "革命閾値=旧仕様の三分の二支持を暫定参考値とし絶対条件としない",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-REVOLUTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
