@@ -5428,7 +5428,13 @@
       "ordinal": 78,
       "text": "授与権=正式仕様08の八種類の権威授与権",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-AUTHORITY-GRANT",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -5470,14 +5476,26 @@
       "ordinal": 84,
       "text": "権威制裁=正式仕様08の八段階の権威制裁",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-AUTHORITY-SANCTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
       "ordinal": 85,
       "text": "制裁選択=状況に応じた制裁段階選択と段階省略",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-AUTHORITY-SANCTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -5505,7 +5523,13 @@
       "ordinal": 89,
       "text": "個人制裁=個人・王朝・国家・組織への制裁を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-AUTHORITY-SANCTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -6803,7 +6827,13 @@
       "ordinal": 15,
       "text": "外交的和解=謝罪・補償・交流・共通利益による和解",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-12-RECONCILIATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-12",
@@ -6971,7 +7001,13 @@
       "ordinal": 39,
       "text": "条約交渉=利益・費用・リスクによる条約交渉",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-12-TREATY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-12",
@@ -7139,7 +7175,13 @@
       "ordinal": 63,
       "text": "国際仲裁=第三国・文明・宗教組織・国際機関による仲裁",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-12-ARBITRATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-12",
@@ -7202,7 +7244,13 @@
       "ordinal": 72,
       "text": "冷戦成立=直接戦争を伴わない長期的国際対立",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-12-COLD-WAR",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-12",
@@ -7272,7 +7320,13 @@
       "ordinal": 82,
       "text": "緊張緩和=会談・軍備制限・通商再開・文化交流による緊張緩和",
       "source": "transcript/0578-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-12-DEESCALATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-12",
@@ -7475,7 +7529,13 @@
       "ordinal": 6,
       "text": "戦争成立=外交危機・交渉・政治判断による確率的戦争成立",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-13-WAR",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-13",
