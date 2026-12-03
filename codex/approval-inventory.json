@@ -2593,168 +2593,250 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-06：貨幣成立=物々交換・商品貨幣・信用取引からの貨幣の自然成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 2,
       "text": "貨幣機能=交換手段・価値尺度・価値保存・債務決済の独立評価",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 3,
       "text": "通貨発行=国家・銀行・商家・宗教組織・地方共同体による通貨発行",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 4,
       "text": "通貨信用=発行主体の信用・購買力・兌換性・流通実績による通貨信用",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 5,
       "text": "複数通貨=同一地域における複数通貨の並行流通",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 6,
       "text": "通貨選択=取引費用・信用・流動性・制度による使用通貨の選択",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 7,
       "text": "貨幣需要=取引需要・予備的需要・資産保有需要による貨幣需要",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 8,
       "text": "貨幣供給=現金・預金・信用貨幣の独立管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 9,
       "text": "貨幣流通速度=取引活動・信用・将来期待による貨幣流通速度の変化",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 10,
       "text": "物価形成=貨幣供給・実体供給・需要・期待による物価変化",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 11,
       "text": "通貨衰退=信用喪失・インフレ・代替通貨普及による通貨衰退",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 12,
       "text": "通貨復興=信用回復・制度改革・経済復興による通貨再普及",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 13,
       "text": "銀行成立=商家・両替商・預金保管・融資活動からの銀行成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 14,
       "text": "複式簿記=金融主体の資産・負債・純資産の収支管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 15,
       "text": "信用創造=銀行融資による貸出資産と預金負債の同時生成",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 16,
       "text": "信用消滅=元本返済による貸出資産と預金負債の減少",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 17,
       "text": "融資判断=収益・担保・信用・返済能力・将来期待による融資判断",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 18,
       "text": "貸出制約=自己資本・流動性・信用リスク・規制による貸出制約",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 19,
       "text": "金利形成=資金需給・信用リスク・期間・期待インフレによる金利形成",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 20,
       "text": "銀行間市場=銀行間決済・準備資産・短期資金調達の管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 21,
       "text": "銀行収益=利息・手数料・調達費用・貸倒損失による銀行収益",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 22,
       "text": "信用拡張=資産価格・担保・融資・投資による信用拡張循環",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 23,
       "text": "信用収縮=貸倒・担保価値低下・融資削減による信用収縮",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 24,
       "text": "銀行危機=流動性不足・債務超過・取り付け・連鎖破綻の分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
@@ -2774,294 +2856,446 @@
       "ordinal": 26,
       "text": "中央銀行制度=政策目的・独立性・発行権・政府との関係を管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 27,
       "text": "金融政策=政策金利・準備制度・資産購入・緊急融資を許容",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 28,
       "text": "金融政策波及=金利・信用・為替・資産価格・需要への時間差を伴う波及",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 29,
       "text": "財政主体=国家・地方政府・国際連合・亡命政府の独立財政",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 30,
       "text": "徴税制度=十種類の基本租税と現物税・労役を許容",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 31,
       "text": "徴税能力=法定税率・課税基盤・行政能力・納税遵守による税収",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 32,
       "text": "租税負担=階級・地域・産業別の実質租税負担",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 33,
       "text": "政府支出=行政・軍事・福祉・教育・医療・インフラなどの財政配分",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 34,
       "text": "財政収支=基礎的財政収支・利払い・総合財政収支の分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 35,
       "text": "財政乗数=供給余力・輸入依存・金融環境による財政支出効果",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 36,
       "text": "国債成立=政府の資金需要と債権者の投資需要による国債成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 37,
       "text": "国債金利=信用・期間・通貨・流動性・インフレ期待による国債金利",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 38,
       "text": "債務持続性=債務残高・経済成長・金利・財政収支による持続性評価",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 39,
       "text": "借換リスク=債務満期・外貨建債務・債権者集中による借換リスク",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 40,
       "text": "財政危機=徴税低下・支出増加・借換困難による財政危機",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 41,
       "text": "債務再編=債務不履行・返済猶予・減免・再編を許容",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 42,
       "text": "財政依存=外部援助・借款・財政移転による経済的依存",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 43,
       "text": "財政と主権=財政依存と法的主権・実効的政策自律性を分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 44,
       "text": "金融市場成立=資金需要・資産取引・制度整備による金融市場の自然成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 45,
       "text": "資産分類=DS-09の八種類の資産分類と複数評価方式を採用",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 46,
       "text": "株式成立=企業資金調達と所有権分割による株式の成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 47,
       "text": "株式権利=所有割合・議決権・配当・実効支配を分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 48,
       "text": "企業価値=将来収益・資産・成長・リスクによる企業価値評価",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 49,
       "text": "市場価格=需給・期待・流動性・信用による市場価格形成",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 50,
       "text": "資産バブル=価格上昇期待・信用拡張・投機による資産バブル",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 51,
       "text": "市場急落=期待変化・資金流出・信用収縮による市場急落",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 52,
       "text": "レバレッジ=借入・信用取引・証拠金による資産保有拡大",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 53,
       "text": "強制清算=担保不足・追証・強制売却による市場波及",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 54,
       "text": "債券市場=債券価格・利回り・期間・信用リスクの接続",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 55,
       "text": "商品市場=実物商品・在庫・期待による商品市場形成",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 56,
       "text": "デリバティブ=先物・オプションなどの自然成立とリスク移転",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 57,
       "text": "保険制度=リスク共有・保険料・保険金・保険主体の支払能力",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 58,
       "text": "金融市場伝染=共通債権者・担保・資金調達による市場間危機伝染",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 59,
       "text": "為替成立=異なる通貨圏の交易・資本移動による為替市場成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 60,
       "text": "為替形成=貿易・資本移動・金利差・信用・期待による為替変動",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 61,
       "text": "為替制度=変動・固定・管理変動・通貨バスケット・共通通貨を許容",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 62,
       "text": "購買力平価=地域別物価と長期的為替調整を接続",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 63,
       "text": "為替波及=輸出入価格・購買力・企業収益・外貨債務への影響",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 64,
       "text": "国際収支=経常収支・資本移転・金融取引・外貨準備の整合管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 65,
       "text": "対外資産=対外資産・負債・純資産・評価変動を分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 66,
       "text": "国際資本移動=期待収益・信用・制度・政治リスクによる資本移動",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 67,
       "text": "外貨準備=決済需要・為替介入・輸入保障による外貨準備管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
@@ -3081,175 +3315,266 @@
       "ordinal": 69,
       "text": "国際通貨=八種類の国際通貨評価軸による国際通貨の自然形成",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 70,
       "text": "基軸通貨交代=国際通貨の普及・衰退・複数基軸通貨の並存",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 71,
       "text": "金融覇権=債権・決済網・資本市場・信用による金融的覇権",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 72,
       "text": "通貨統合=共通通貨・中央銀行・財政移転を独立した統合要素として管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 73,
       "text": "通貨分裂=国家分裂後の通貨継続・新通貨・債務承継を許容",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 74,
       "text": "金融制裁=資産凍結・決済制限・資本規制と代替金融網の形成",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 75,
       "text": "所得分配=賃金・事業所得・地代・利息・配当・移転所得を分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 76,
       "text": "資産格差=階級・地域・世代別の資産蓄積と格差変化",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 77,
       "text": "実質所得=名目所得・物価・税・債務負担による実質生活水準",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 78,
       "text": "経済制度=八種類の経済制度評価軸と法制度・実態の分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 79,
       "text": "金融包摂=階級・地域・法的身分による金融アクセス格差",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 80,
       "text": "景気循環=実体経済と信用・資産価格・債務の内生的循環",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 81,
       "text": "金融危機分類=八種類の基本金融危機と複合危機を採用",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 82,
       "text": "債務デフレ=債務負担増加・資産売却・物価下落の自己増幅",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 83,
       "text": "危機対応=財政・金融・債務再編・制度改革による危機対応",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 84,
       "text": "辺境金融=地方共同体・商家・宗教組織・抵抗勢力による金融活動",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 85,
       "text": "金融復興=信用・決済・金融機関・実体経済の段階的復興",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 86,
       "text": "文明間金融関係=領土・軍事力と独立した文明間の債権債務関係",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 87,
       "text": "金融中心移動=金融都市・国際通貨・金融覇権の自然な交代",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 88,
       "text": "時間刻み=決済・市場・信用・財政・金融危機の個別更新間隔",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 89,
       "text": "更新責任=金融台帳・実体経済・資産所有・政治制度の更新責任分離",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 90,
       "text": "係数管理=信用・金利・物価・為替・資産価格関連係数の独立管理",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 91,
       "text": "モデル接続=人口・産業・政治・外交・戦争・権威との接続",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 92,
       "text": "歴史保存=貨幣・銀行・金融市場・財政危機・金融覇権の永久保存",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
       "ordinal": 93,
       "text": "検証条件=複式簿記・信用創造・国際収支・金融危機・金融復興の検証。全93項目を採用し",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
@@ -3295,420 +3620,630 @@
       "ordinal": 4,
       "text": "国家成立速度=行政組織・統治実績の蓄積と例外的な急速成立を許容",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 5,
       "text": "国家承認=国家成立・実効統治・国内正統性・国際承認を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 6,
       "text": "原初文明=原初六文明からの統治権威・制度・人材の供給",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 7,
       "text": "独立国家=原初文明の承認を必要としない国家形成を許容",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 8,
       "text": "国家存続=国家維持費用と統治能力による自然な国家規模制約",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 9,
       "text": "国家状態=独立・衛星・保護・傀儡・未承認・亡命・崩壊状態を独立評価",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 10,
       "text": "国家復活=旧国家の歴史・制度・帰属意識・組織を基盤とする国家復活",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 11,
       "text": "領土の分離=法的領有・軍事支配・行政支配・住民支持を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 12,
       "text": "統治能力=行政・徴税・治安・司法・公共サービス・住民支持の六分野を評価",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 13,
       "text": "行政資源=官僚・財政・交通・情報・制度・人材による行政能力",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 14,
       "text": "行政距離=首都からの実効距離と交通・通信技術による統治負担",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 15,
       "text": "行政規模=人口・領土・社会的複雑性による行政需要",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 16,
       "text": "行政配分=限られた行政資源の地域間・分野間配分",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 17,
       "text": "官僚制度=官僚組織・専門性・採用・教育・昇進制度の自然発展",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 18,
       "text": "行政効率=専門性・制度・腐敗・組織規模による行政効率",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 19,
       "text": "徴税実効性=SM-06の徴税能力と地域別実効統治を接続",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 20,
       "text": "公共サービス=財政・人材・設備による公共サービス供給",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 21,
       "text": "治安能力=治安需要・人員・財政・住民協力による治安維持",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 22,
       "text": "司法能力=司法制度・人材・執行能力・司法への信頼による司法機能",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 23,
       "text": "首都機能=首都の行政・交通・情報・象徴的機能を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 24,
       "text": "首都移転=統治効率・安全性・経済・政治的要因による首都移転",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 25,
       "text": "行政崩壊=財政・人材・交通・治安の喪失による行政機能崩壊",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 26,
       "text": "行政復興=残存制度・人材・資金・地方組織による行政復興",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 27,
       "text": "正統性分類=歴史・王朝・宗教・民意・法制度・統治実績・国際承認・権威承認の八軸",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 28,
       "text": "正統性評価=人口集団・地域・政治組織ごとに異なる正統性評価",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 29,
       "text": "正統性蓄積=統治実績・制度継続・歴史的記憶による正統性蓄積",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 30,
       "text": "正統性喪失=失政・敗戦・腐敗・迫害・制度違反による正統性低下",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 31,
       "text": "正統性継承=国家・王朝・政府・制度の正統性継承を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 32,
       "text": "競合正統性=複数政府・亡命政府・王朝・抵抗勢力の競合正統性",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 33,
       "text": "権威承認=原初文明・宗教組織・国際機関による承認との接続",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 34,
       "text": "政府支持=国家への帰属意識と現政府への支持を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 35,
       "text": "服従と支持=強制的服従・自発的支持・政治的無関心を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 36,
       "text": "社会契約=納税・義務・権利・公共サービスの相互関係",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 37,
       "text": "政治的信頼=政策実績・公正性・透明性・制度安定性による政治的信頼",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 38,
       "text": "正統性回復=改革・復興・和解・政権交代による正統性回復",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 39,
       "text": "政治制度=正式仕様05の十種類の政治制度構成要素を独立管理",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 40,
       "text": "思想と制度=政治思想・法的制度・実際の権力構造を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 41,
       "text": "制度形成=社会構造・歴史・思想・権力関係による政治制度形成",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 42,
       "text": "元首制度=世襲・選挙・任命・宗教承認・合議制などを許容",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 43,
       "text": "行政制度=元首・行政府・官僚・地方政府の権限配分",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 44,
       "text": "立法制度=議会・身分制議会・評議会・元首立法などを許容",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 45,
       "text": "司法制度=司法独立性・法治・政治的介入の独立管理",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 46,
       "text": "政治参加=選挙権・被選挙権・政治参加機会と実際の参加を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 47,
       "text": "権力資源=人口支持・資産・軍事・組織・官位・宗教権威による実効権力",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 48,
       "text": "権力集中=政治主体間の実効権力分布による権力集中度",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 49,
       "text": "権力抑制=議会・司法・地方政府・社会組織による権力抑制",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 50,
       "text": "制度実効性=法的権限と実際に行使可能な権限を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 51,
       "text": "制度慣性=制度維持費用・既得権・社会的習慣による制度慣性",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 52,
       "text": "制度移植=外国制度の導入と現地社会への適応",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 53,
       "text": "制度変革=改革・交渉・政変・革命による制度変革",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 54,
       "text": "混合制度=複数思想・制度要素を組み合わせた混合政治体制",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 55,
       "text": "政治体制分類=実際の制度構成から政治体制を分類し固定的進化順序を設けない",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 56,
       "text": "地方自治=徴税・立法・軍事・外交・文化教育の五分野の自治",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 57,
       "text": "地方権限=法的自治権と実際の地方統治能力を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 58,
       "text": "中央地方関係=中央政府と地方政府の財政・行政・軍事・政治関係",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 59,
       "text": "財政移転=中央地方間の税収配分・補助金・財政移転",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 60,
       "text": "地方人事=任命・世襲・選挙・地方組織による地方統治者選出",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 61,
       "text": "中央集権化=行政技術・財政・軍事・制度統合による中央集権化",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 62,
       "text": "地方分権化=行政負担・地方能力・政治的交渉による地方分権化",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 63,
       "text": "自治の安定性=地方自治による統治効率・住民支持・国家安定化を許容",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
@@ -3728,196 +4263,304 @@
       "ordinal": 65,
       "text": "地方離反=中央への不満・地方能力・組織・機会による離反",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 66,
       "text": "辺境化=実効統治低下による同一タイル内の政治的辺境化",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 67,
       "text": "複数統治主体=中央政府・地方政府・自治共同体・抵抗勢力の並存",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 68,
       "text": "地方統治崩壊=地方行政の崩壊と非国家主体による統治代替",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 69,
       "text": "再統合=交渉・自治保障・経済復興・制度改革による再統合",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 70,
       "text": "政策選択=統治者・政党・階級・制度・財政制約による政策選択",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 71,
       "text": "政策実施=政策決定と実施能力・実施結果を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 72,
       "text": "政策遅延=政策決定から社会経済的効果までの時間差",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 73,
       "text": "政策評価=政策目的・実際の効果・社会集団別評価を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 74,
       "text": "政治的不満=生活水準・格差・権利・治安・政策期待による不満",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 75,
       "text": "政治的動員=不満・思想・組織・指導者・政治的機会による動員",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 76,
       "text": "政治安定性=制度・正統性・経済・治安・社会統合による政治安定性",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 77,
       "text": "政権交代=国家存続と独立した政府・統治者の交代",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 78,
       "text": "革命と政変=制度変革・革命・政変・内戦を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 79,
       "text": "国家機能不全=行政・財政・治安・司法などの非同期的機能低下",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 80,
       "text": "国家崩壊=中央統治能力喪失と地方勢力・後継国家の成立",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 81,
       "text": "国家と文明=国家崩壊と文明維持能力の崩壊を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 82,
       "text": "国家復興=地方統合・制度再建・財政回復・正統性回復による国家復興",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 83,
       "text": "国家統合分裂=政治統合・国家分裂モデルへの共通状態接続",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 84,
       "text": "時間刻み=行政・政策・正統性・国家形成の個別更新間隔",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 85,
       "text": "更新責任=国家・行政・財政・人口・軍事・権威の更新責任分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 86,
       "text": "係数管理=国家形成・行政負担・正統性・制度慣性などの暫定係数管理",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 87,
       "text": "モデル接続=人口・産業・金融・思想・宗教・外交・戦争との接続",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 88,
       "text": "歴史保存=国家形成・制度改革・中央集権化・分裂・崩壊・復興の永久保存",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 89,
       "text": "検証条件=国家形成・行政限界・地方自治・制度多様性・国家復興の検証。全89項目を採用し",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-08：思想の独立性=思想を国家・政党・宗教・人物から独立した存在として管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 2,
       "text": "思想分類=政治・経済・社会・宗教・哲学の五種類の重複可能な思想分類",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 3,
       "text": "思想評価軸=正式仕様05の十二種類の政治思想評価軸と分野別補助評価軸",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
@@ -3963,7 +4606,10 @@
       "ordinal": 7,
       "text": "原初文明=原初六文明の思想形成上の優位性と他地域での思想成立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
@@ -4022,280 +4668,424 @@
       "ordinal": 12,
       "text": "思想の独創性=既存思想との類似度と独創性の評価",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 13,
       "text": "思想名称=思想家・発祥地・思想的特徴による思想名称生成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 14,
       "text": "思想家の死後=著作・弟子・学派による思想家の死後の影響力",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 15,
       "text": "思想休眠=支持者・組織の減少による思想の休眠",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 16,
       "text": "思想復興=社会環境変化・著作再発見・政治運動による思想復興",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 17,
       "text": "思想適合性=人口集団の価値観・生活条件・社会的利益による思想適合性",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 18,
       "text": "思想親和性=思想評価軸による思想間の親和性",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 19,
       "text": "思想対立=思想的相違・正統性競争・歴史的怨恨による思想対立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 20,
       "text": "思想支持=主要支持思想・複数思想への共感・支持強度を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 21,
       "text": "思想伝播=教育・著作・交易・移住・宗教・政治組織による思想伝播",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 22,
       "text": "社会的接触=人口集団間の接触頻度と思想伝播機会",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 23,
       "text": "思想選択=思想適合性・社会的影響・変更費用による思想選択",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 24,
       "text": "思想慣性=思想支持の持続性と急激な思想転換の双方を許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 25,
       "text": "世代継承=家庭・教育・社会環境による思想の世代間継承",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 26,
       "text": "思想と実績=思想を掲げる政府の実績と思想そのものへの評価を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 27,
       "text": "思想弾圧=思想弾圧による普及阻害・地下化・反発を許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 28,
       "text": "地下思想=非公然支持・秘密組織・亡命思想家による思想保存",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 29,
       "text": "思想の国際化=国境を越えた思想普及と地域別解釈",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 30,
       "text": "思想的多様性=原初文明の思想選択における多様性選好と強制的均衡の禁止",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 31,
       "text": "思想的覇権=実際の人口支持・組織力・制度的影響による思想的覇権",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 32,
       "text": "思想衰退=社会環境・政策実績・競合思想による思想衰退",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 33,
       "text": "社会階級=正式仕様06の十一種類の社会階級を採用",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 34,
       "text": "階級の独立性=社会階級・職業・法的身分・民族・宗教を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 35,
       "text": "階級形成=産業・資産所有・職業・制度による社会階級形成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 36,
       "text": "階級構成=人口集団別の社会階級構成と人口保存",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 37,
       "text": "階級資産=階級別所得・資産・負債・土地所有の管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 38,
       "text": "階級権力=人口・資産・軍事・組織・官位・権威による階級権力",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 39,
       "text": "階級利益=経済的利益・法的権利・社会的地位による階級利益",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 40,
       "text": "階級意識=共通利益・社会経験・教育・組織による階級意識形成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 41,
       "text": "階級内多様性=同一階級内の思想・宗教・民族・政治的利益の多様性",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 42,
       "text": "階級移動=教育・職業・資産・婚姻・制度による階級移動",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 43,
       "text": "世襲階級=世襲的地位・資産・教育機会による階級固定化",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 44,
       "text": "階級衰退=制度改革・産業衰退・資産喪失による階級衰退",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 45,
       "text": "階級復興=旧階級の資産・家系・組織・制度的地位の回復",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 46,
       "text": "産業と階級=産業構造変化による階級人口と権力の変化",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 47,
       "text": "階級格差=所得・資産・権利・教育機会の階級間格差",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 48,
       "text": "階級対立=利益競合・格差・歴史的経験による階級対立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 49,
       "text": "階級協力=共通利益・交渉・制度による階級間協力",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 50,
       "text": "社会流動性=階級移動機会と実際の階級移動を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 51,
       "text": "政治組織=政党成立以前の宮廷派閥・貴族連盟・宗教組織などを許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
@@ -4315,77 +5105,110 @@
       "ordinal": 53,
       "text": "政党基盤=思想・階級・民族・宗教・地域による複合的政党基盤",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 54,
       "text": "政党名称=思想・民族・宗教・地域・指導者による政党名称",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 55,
       "text": "政党特性=正式仕様06の十種類の政党特性を採用",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 56,
       "text": "政党支持=支持人口・党員・活動家・資金提供者を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 57,
       "text": "政党組織力=人材・資金・地方支部・組織経験による組織力",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 58,
       "text": "政党財政=党費・寄付・資産・公的資金・外国支援による政党財政",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 59,
       "text": "政党維持費=組織規模・活動範囲・人材による政党維持費",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 60,
       "text": "政党活動=選挙・政策提案・教育・社会活動・政治交渉を許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 61,
       "text": "政党競争=思想適合性・政策実績・組織力・信頼による政党競争",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 62,
       "text": "政党内派閥=党内の思想・人物・階級・地域別派閥を管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 63,
       "text": "派閥権力=派閥支持・資金・人事・議席による党内権力",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
@@ -4431,196 +5254,312 @@
       "ordinal": 67,
       "text": "政党連立=政策妥協・議席・共通脅威による政党連立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 68,
       "text": "連立崩壊=政策不一致・信頼低下・権力配分による連立崩壊",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 69,
       "text": "政党合法性=合法・制限・非合法・地下・亡命状態を管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 70,
       "text": "政党弾圧=組織弱体化・地下化・国外移転・支持反発を許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 71,
       "text": "外国政党支援=国境を越えた資金・思想・組織支援",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 72,
       "text": "政党対外依存=外国支援による組織強化と政策自律性低下を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 73,
       "text": "政党消滅=支持・資金・組織の喪失による政党消滅・休眠",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 74,
       "text": "政党復活=旧党員・思想・資産・歴史的支持による政党復活",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 75,
       "text": "選挙制度=比例代表・選挙区・身分代表・混合制度を許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 76,
       "text": "選挙権=法的選挙権・実際の投票可能性・政治参加を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 77,
       "text": "投票率=政治関心・信頼・動員・参加費用による投票率",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 78,
       "text": "投票選択=思想・政策・候補者・政党信頼による投票選択",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 79,
       "text": "議席配分=選挙制度に基づく整数議席配分",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 80,
       "text": "身分制議会=貴族・聖職者・都市・階級などの制度的代表",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 81,
       "text": "都市圏議会=都市代表と周辺地方代表による人口加重型共同議会",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 82,
       "text": "二院制=人口代表・地域代表・身分代表による複数議院",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 83,
       "text": "議会権力=議席・法的権限・連立・拒否権による議会権力",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 84,
       "text": "議会交渉=政策距離・利益・信頼・妥協性による議会交渉",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 85,
       "text": "政権形成=議会支持・制度・元首権限による政権形成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 86,
       "text": "少数政権=少数政権・閣外協力・不安定政権を許容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 87,
       "text": "議会と実権=議席割合と実際の政治権力を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 88,
       "text": "選挙の公正性=選挙制度の法的公正性と実際の運用を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 89,
       "text": "選挙結果受容=選挙への信頼・手続・政治的利益による結果受容",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 90,
       "text": "政治運動=政党・階級・民族・宗教・市民組織による政治運動",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 91,
       "text": "政治的不満=SM-07の政治的不満と集団別利益の接続",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 92,
       "text": "政治的動員=不満・思想・組織・指導者・政治的機会による動員",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 93,
       "text": "運動目的=改革・政権交代・自治・独立・復古・革命などを分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 94,
       "text": "政治的交渉=譲歩・妥協・制度改革による政治的不満の解消",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
@@ -4653,35 +5592,60 @@
       "ordinal": 97,
       "text": "政変=大衆革命と支配層内部の政変を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 98,
       "text": "革命と内戦=制度変革と軍事的対立の発生を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 99,
       "text": "革命後制度=革命思想・連立・実効権力・行政能力による新制度形成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 100,
       "text": "革命後分裂=革命勢力内部の思想・利益・権力競争による分裂",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 101,
       "text": "反革命=旧制度支持者・旧支配層・外国支援による反革命運動",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
@@ -4701,119 +5665,186 @@
       "ordinal": 103,
       "text": "民主化=政治参加・制度改革・権力抑制による民主化",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 104,
       "text": "共産革命=財産共有・経済的平等を求める政治運動による制度変革",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 105,
       "text": "全体主義化=権力集中・制度抑制低下・排他性・社会統制の複合変化",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 106,
       "text": "帝政化=国家統合・覇権・権威・制度変化との接続",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 107,
       "text": "無政府主義=国家不要論と実際の統治崩壊を分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 108,
       "text": "政治的暴力=政治的暴力・弾圧・社会的影響を抽象的事件として管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 109,
       "text": "政治的和解=制度改革・権利保障・歴史的和解による対立緩和",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 110,
       "text": "政治的循環=改革・革命・復古・再改革の可逆的変化",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 111,
       "text": "政治体制の非強制性=特定思想への強制収束と固定的歴史進行を禁止",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 112,
       "text": "時間刻み=思想普及・階級移動・政党活動・選挙・革命の個別更新間隔",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 113,
       "text": "更新責任=人口・思想・政党・政治制度・金融・軍事の更新責任分離",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 114,
       "text": "係数管理=思想形成・普及・階級移動・組織化・革命関連の暫定係数管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 115,
       "text": "モデル接続=人口・産業・金融・国家・宗教・権威・外交・戦争との接続",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 116,
       "text": "歴史保存=思想家・思想・階級・政党・選挙・革命・制度変革の永久保存",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 117,
       "text": "検証条件=思想多様性・人口保存・政党競争・政治循環・長期的創発性の検証。全117項目を採用し",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-09：宗教の独立性=宗教を国家・民族・思想・宗教組織から独立した永久IDで管理",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 2,
       "text": "原始信仰=自然・祖霊・英雄・共同体からの原始信仰形成",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
@@ -4833,189 +5864,276 @@
       "ordinal": 4,
       "text": "成立と普及=宗教誕生と信仰人口拡大の分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 5,
       "text": "宗教指導者=預言者・神学者・宗教改革者の自然出現",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 6,
       "text": "教義評価軸=正式仕様09の十二種類の教義評価軸を採用",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 7,
       "text": "補助教義=財産共有・商業倫理・国家主権・自然環境への宗教的態度",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 8,
       "text": "宗教構造=八種類の宗教構造と構造の多様性",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 9,
       "text": "教義生成=既存信仰・思想家・社会経験による教義生成",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 10,
       "text": "教義独立性=各教義評価軸の機械的連動を禁止",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 11,
       "text": "宗教名称=創始者・発祥地・教義による宗教名称生成",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 12,
       "text": "原初文明=原初六文明の宗教形成上の初期優位性",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 13,
       "text": "地方宗教=地方都市・農村・辺境からの宗教成立",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 14,
       "text": "宗教成立数=宗教成立数の固定上限・強制的均衡を禁止",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 15,
       "text": "主要信仰=主要信仰人口と無所属人口の保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 16,
       "text": "副次的信仰=複数宗教の慣習・伝統への帰属を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 17,
       "text": "信仰強度=宗教帰属と個人的信仰強度を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 18,
       "text": "宗教活動=信仰・礼拝・祭礼・巡礼への参加を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 19,
       "text": "宗教適合性=価値観・文化・伝統・精神的需要による宗教適合性",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 20,
       "text": "宗教選択=宗教適合性・組織信頼・変更負担による宗教選択",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 21,
       "text": "宗教伝播=九種類の宗教伝播経路を採用",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 22,
       "text": "伝播網=交通・交易・人口移動・思想伝播ネットワークとの接続",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 23,
       "text": "改宗=人口保存を伴う宗教間人口遷移",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 24,
       "text": "人口動態=宗教集団別出生・死亡・移住による信仰人口変化",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 25,
       "text": "世代継承=家庭・教育・共同体による信仰の世代間継承",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 26,
       "text": "宗教的慣性=信仰の持続性と急激な変化の双方を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 27,
       "text": "信仰経験=社会的経験による信仰強化・離反の双方を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 28,
       "text": "宗教的多様性=原初文明の宗教多様性選好と強制的均衡の禁止",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 29,
       "text": "宗教的覇権=実際の信仰人口・組織力・権威による宗教的覇権",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 30,
       "text": "宗教組織=宗教と宗教組織の独立管理",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
@@ -5035,91 +6153,134 @@
       "ordinal": 32,
       "text": "国際宗教組織=国境を越えた宗教組織活動",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 33,
       "text": "組織能力=人材・財政・施設・信頼による組織能力",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 34,
       "text": "宗教財政=寄付・土地収益・商業・政府支援による宗教財政",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 35,
       "text": "金融活動=宗教組織による貸付・資産形成と金融台帳接続",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 36,
       "text": "宗教施設=礼拝所・神殿・修道院・学校・病院などの独立管理",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 37,
       "text": "施設権利=施設所有・管理・宗教所属・利用権の分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 38,
       "text": "聖職者育成=教育・財政・職業選択による聖職者育成",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 39,
       "text": "聖職者能力=神学・教育・組織・求心力・政治判断の評価",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 40,
       "text": "聖職者任命=宗教職・人物・任命権・承認の分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 41,
       "text": "慈善活動=実際の資源消費を伴う医療・教育・救援活動",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 42,
       "text": "組織信頼=宗教組織の実績・清廉性・社会的評価による信頼",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 43,
       "text": "宗教組織維持=財政・人材・施設維持による宗教組織存続",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 44,
       "text": "文明維持=国家崩壊後の宗教組織による文明機能維持",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
@@ -5165,35 +6326,50 @@
       "ordinal": 48,
       "text": "宗派独立性=宗派の永久ID・教義・組織・信仰人口管理",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 49,
       "text": "宗派数=固定的な宗派数上限を設けない",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 50,
       "text": "宗教系譜=根源宗教・派生宗派・融合宗教の永久系譜",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 51,
       "text": "宗教親和性=教義距離による宗教間・宗派間親和性",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 52,
       "text": "宗教対立=教義差・正統性競争・歴史的怨恨の分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
@@ -5226,7 +6402,12 @@
       "ordinal": 55,
       "text": "宗派和解=信頼・共通利益・制度的妥協による宗派間和解",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -5246,308 +6427,472 @@
       "ordinal": 57,
       "text": "宗教政策=六種類の宗教政策評価軸を採用",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 58,
       "text": "政策実態=法的宗教政策と実際の運用を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 59,
       "text": "国教=国教指定と実際の信仰人口を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 60,
       "text": "統治者信仰=統治者個人の信仰と国家宗教政策を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 61,
       "text": "宗教的正統性=宗教承認による国家・王朝の正統性との接続",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 62,
       "text": "宗教迫害=信仰衰退・地下化・離散・反発の双方を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 63,
       "text": "非公然信仰=公然信仰と実際の信仰を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 64,
       "text": "宗教難民=迫害による移住・亡命・離散共同体形成",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 65,
       "text": "殉教者記憶=宗教迫害に関する歴史的記憶と後世の再評価",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 66,
       "text": "自動世俗化=自動世俗化係数の初期値0を維持",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 67,
       "text": "自然世俗化=社会的原因による信仰低下・無所属増加を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 68,
       "text": "政教分離=制度的政教分離と個人的信仰を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 69,
       "text": "宗教と科学=宗教と科学の共存・協力・対立を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 70,
       "text": "宗教学術=宗教組織による教育・学術・知識保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 71,
       "text": "宗教自由=信仰・改宗・非信仰の法的権利と実態を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 72,
       "text": "宗教権威=八種類の宗教的権威評価軸を暫定採用",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 73,
       "text": "権威独立性=宗教的権威と領土・軍事力・信仰人口の分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 74,
       "text": "権威承認=国家・宗教組織・聖職者・個人による独立した承認",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 75,
       "text": "競合権威=同一宗教内の複数最高宗教権威を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 76,
       "text": "対抗指導者=対抗最高指導者と宗派分裂を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 77,
       "text": "権威交代=領土国家の宗教権威が原初文明を上回ることを許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 78,
       "text": "聖地=聖地の独立永久IDと宗教的意味の保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 79,
       "text": "聖地権利=聖地所有・実効支配・管理・アクセス権を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 80,
       "text": "共有聖地=複数宗教・宗派による共有聖地を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 81,
       "text": "巡礼需要=信仰人口・聖地魅力・費用・安全性による巡礼需要",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 82,
       "text": "巡礼制約=交通・宿泊・資金・入域制度による巡礼制約",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 83,
       "text": "巡礼経済=巡礼による都市・産業・宗教組織への経済効果",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 84,
       "text": "聖地占領=占領政策による宗教・外交・巡礼への影響",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 85,
       "text": "聖地管理=共同管理・中立化・国際保護を許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 86,
       "text": "宗教外交=宗教的親和性・対立・権威と外交関係の接続",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 87,
       "text": "宗教思想=宗教から政治・経済・社会・哲学思想が成立",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 88,
       "text": "思想多様性=同一宗教から相反する思想が成立することを許容",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 89,
       "text": "思想の独立=宗教由来の思想が他宗教・無所属人口へ普及",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 90,
       "text": "思想の逆作用=政治・社会・哲学思想による宗教改革",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 91,
       "text": "宗教経済=教義・組織・行動を通じた経済への間接的影響",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 92,
       "text": "固定経済補正=特定宗教への固定的経済成長ボーナスを禁止",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 93,
       "text": "宗教と人権=宗教教義・法的身分・実際の権利を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 94,
       "text": "宗教文化=宗教による文学・音楽・建築・美術の形成",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 95,
       "text": "宗教的記憶=聖典・神話・祭礼・殉教者伝による歴史保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 96,
       "text": "歴史的解釈=実際の事件と宗教的解釈を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 97,
       "text": "宗教存続=信仰人口・組織・知識・記憶・国際網による存続能力",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 98,
       "text": "宗教衰退=信仰・財政・組織・権威の非同期的衰退",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 99,
       "text": "宗教休眠=活動組織消滅後の聖典・記憶・伝統の保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 100,
       "text": "宗教消滅=信仰共同体消滅後も永久IDを保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -5580,63 +6925,94 @@
       "ordinal": 103,
       "text": "宗教亡命=聖職者・資産・聖典・組織の国外移転",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 104,
       "text": "宗教文明復興=宗教組織・聖地・知識を基盤とした文明復興",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 105,
       "text": "時間刻み=宗教伝播・組織・巡礼・改革・権威の個別更新間隔",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 106,
       "text": "更新責任=宗教・人口・金融・国家・思想・権威の更新責任分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 107,
       "text": "係数管理=宗教成立・伝播・分裂・信仰慣性関連係数の独立管理",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 108,
       "text": "モデル接続=人口・産業・金融・政治・外交・学術・文化との接続",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 109,
       "text": "歴史保存=宗教創始者・宗派・聖地・宗教改革・権威交代の永久保存",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 110,
       "text": "LEGACY=宗教的達成・変革・悲劇・復興の歴史評価",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 111,
       "text": "検証条件=信仰人口保存・宗教多様性・宗教組織財政・長期宗教史の検証。全111項目を採用し",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-10",

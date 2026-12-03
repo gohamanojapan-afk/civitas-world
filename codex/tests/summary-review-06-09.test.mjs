@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';const rows=JSON.parse(readFileSync(new URL('../approval-inventory.json',import.meta.url),'utf8')).rows;
+for(const [model,count] of [['SM-06',93],['SM-07',89],['SM-08',117],['SM-09',111]])test(model+' summary coverage',()=>{const a=rows.filter(x=>x.model===model);assert.equal(a.length,count);assert.ok(a.every(x=>x.review!=='pending'&&x.roles?.length));assert.equal(new Set(a.map(x=>x.ordinal)).size,count)});
