@@ -1,18 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23D",
-  "previousVerifiedCommit": "42c2c4d3b9e76b43dcbd21405ea0625a6c5ea9b4",
-  "addedFunctions": 430,
-  "addedTests": 464,
-  "previousVerifiedAddedTests": 459,
+  "phase": "ME-23E",
+  "previousVerifiedCommit": "929b4c41fd62f244f14bf08cee5d96cb96c6ce31",
+  "addedFunctions": 432,
+  "addedTests": 474,
+  "previousVerifiedAddedTests": 464,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23E SM02 remaining numerical evidence and boundary tests",
+  "next": "ME-23F SM03 remaining population kernels",
   "limitations": [
-    "SM02 30 partial, 8 pending; no complete certification",
-    "Terrain layer totals do not prove spatial nonoverlap",
-    "Single holder per right; no shared rights or settlement",
-    "Actual geography untouched"
+    "SM02 33 partial, 5 pending; none certified complete",
+    "Area transition only; land use redistribution and connections pending",
+    "Local boundary tests not integrated world tests"
   ],
   "checklistIdentityMatched": 1767
 }
