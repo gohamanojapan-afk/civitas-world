@@ -26,3 +26,5 @@ Batch 61 CI 47150111164 passed. Batch 62: four news adapters and headline contra
 Batch 62 CI 47150299763 passed. Batch 63: three adapters and provisional source condition registry, six tests, nine newly mapped items (106/138 partial, 32 unmapped), 330 cumulative started including registry, aggregate candidate 472/539. Evidence provenance and duration validation, establishment integration unresolved. CI and Pages pending. Next civilization continuity.
 
 Batch 63 CI 47150494791 passed. Batch 64: four adapters, four tests, 6 newly mapped items (112/138 partial, 26 unmapped), 334 cumulative started, aggregate candidate 478/539. Golden era scoring, actual transmission/revival and center transfer unresolved. CI and Pages pending. Next remaining evaluation and memory.
+
+Batch 64 CI 47150736753 passed. Batch 65: four adapters, four tests, 10 newly mapped items (122/138 partial, 16 unmapped), 338 cumulative started, aggregate candidate 488/539. No local decay, actual persistence and revision computation unresolved. CI and Pages pending. Next history search/export and remaining governance.
