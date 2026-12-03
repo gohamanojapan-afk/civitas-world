@@ -1,0 +1,97 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0590-assistant.txt",
+  "blob": "c85b7a5b7e05aba1338530e1f7f0871dbd683059",
+  "rows": [
+    {
+      "model": "SM-18",
+      "ordinal": 63,
+      "section": 15,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 64,
+      "section": 15,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 65,
+      "section": 15,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 66,
+      "section": 16,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 67,
+      "section": 16,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 68,
+      "section": 16,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 69,
+      "section": 16,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 70,
+      "section": 16,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 71,
+      "section": 17,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 75,
+      "section": 17,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 76,
+      "section": 18,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 77,
+      "section": 18,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 78,
+      "section": 18,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 79,
+      "section": 19,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-18",
+      "ordinal": 82,
+      "section": 20,
+      "mode": "partial-contract"
+    }
+  ]
+}
