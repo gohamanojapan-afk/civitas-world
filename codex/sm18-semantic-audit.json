@@ -433,8 +433,14 @@
       "group": "D 歴史的重要性",
       "name": "歴史再評価",
       "description": "後続事件による歴史的重要性の再評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "proposeEvaluationRevision"
+        }
+      ],
       "complete": false
     },
     {
@@ -517,8 +523,14 @@
       "group": "D 歴史的重要性",
       "name": "評価履歴",
       "description": "過去の歴史評価と評価変更を永久保存",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "proposeEvaluationRevision"
+        }
+      ],
       "complete": false
     },
     {
@@ -1005,8 +1017,14 @@
       "group": "G 時代区分",
       "name": "時代並存",
       "description": "異なる地域の異なる時代の並存",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "describeConcurrentEras"
+        }
+      ],
       "complete": false
     },
     {
@@ -1029,8 +1047,14 @@
       "group": "G 時代区分",
       "name": "時代再評価",
       "description": "後世による時代区分の修正",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "proposeEvaluationRevision"
+        }
+      ],
       "complete": false
     },
     {
@@ -1068,8 +1092,14 @@
       "group": "H 集団記憶",
       "name": "記憶減衰",
       "description": "世代交代による歴史記憶の減衰",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "describeMemoryEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -1077,8 +1107,14 @@
       "group": "H 集団記憶",
       "name": "記憶保存",
       "description": "教育・祭典・宗教・文化財による記憶保存",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "describeMemoryEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -1086,8 +1122,14 @@
       "group": "H 集団記憶",
       "name": "記憶再活性化",
       "description": "歴史資料・文化復興による記憶再活性化",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "describeMemoryEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -1175,8 +1217,14 @@
       "group": "H 集団記憶",
       "name": "歴史再発見",
       "description": "失われた歴史資料の再発見",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "describeMemoryEvidence"
+        }
+      ],
       "complete": false
     },
     {
@@ -1184,8 +1232,14 @@
       "group": "H 集団記憶",
       "name": "歴史政治利用",
       "description": "政治・宗教・民族運動による歴史利用",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "describeHistoricalUse"
+        }
+      ],
       "complete": false
     },
     {
@@ -1283,8 +1337,14 @@
       "group": "I 人物史",
       "name": "人物再評価",
       "description": "後世による人物の歴史的再評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-reassessment.mjs",
+          "blob": "f99b94c824d854c56ec10b2e21b9838cf1e25e14",
+          "function": "proposeEvaluationRevision"
+        }
+      ],
       "complete": false
     },
     {
