@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/culture-interpretation.mjs';
+test('multiple interpretations preserve facts',()=>{const r=m.describeCulturalInterpretations({heritageId:'h',creatorIntentId:'i',interpretations:[{interpretationId:'a',actorId:'x',evidenceId:'e',text:'one'},{interpretationId:'b',actorId:'y',evidenceId:'e',text:'two'}]});assert.equal(r.interpretations.length,2);assert.equal(r.changeHistoricalFact,false)});
+test('myth is not verified fact',()=>assert.equal(m.describeMythTransmission({personId:'p',sourceId:'s',channel:'religion'}).verifiedFact,false));
+test('causal chain chronological',()=>{const nodes=[{id:'a',year:1,kind:'event'},{id:'b',year:2,kind:'heritage'},{id:'c',year:3,kind:'event'}];assert.equal(m.describeCulturalCausalChain({nodes}).causalityVerified,false);assert.throws(()=>m.describeCulturalCausalChain({nodes:[...nodes].reverse()}))});
+test('shared resources cannot be double allocated',()=>{const a={labor:5,equipment:5,materials:5};assert.equal(m.assessCulturalResourceCompetition({regionId:'r',available:a,culture:a,other:a}).resources.labor.shortfall,5)});
