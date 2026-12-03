@@ -195,3 +195,6 @@ GEO-07 run 47065544110 and Pages 47065542034 passed. Audit existing region parti
 
 ## GEO-08 compactness and split geometry audit
 Run 47067639428 and Pages 47067637786 passed: 3405 regions, 3162 nominal nine-tile regions, 8862 region edges, 35499 cross-region tile edges. Measure internal/boundary mesh edges and maximum center distance; test connected singleton removal and recombination for every non-singleton region with area conservation. Diagnostic only, no live partition mutation or dynamic stock allocation. No compactness threshold invented. Climate/watershed-aware grouping and sovereignty/stock contracts pending.
+
+## GEO-08 stock conservation fixture audit
+Compactness run 47088665567 and Pages 47088662519 passed, 3303 split geometry tests. Repartition candidate checks exact membership, connectivity, size and identical sovereignty; aggregate synthetic integer tile-owned population, food, assets, debts, military and reserves before/after split and merge. Reject mixed sovereignty. Fixtures only, not authoritative model fields or allocation rules for region-owned stocks. No live state migration, no engine or Sandbox changes.
