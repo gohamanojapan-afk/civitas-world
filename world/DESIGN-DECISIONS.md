@@ -198,3 +198,6 @@ Run 47067639428 and Pages 47067637786 passed: 3405 regions, 3162 nominal nine-ti
 
 ## GEO-08 stock conservation fixture audit
 Compactness run 47088665567 and Pages 47088662519 passed, 3303 split geometry tests. Repartition candidate checks exact membership, connectivity, size and identical sovereignty; aggregate synthetic integer tile-owned population, food, assets, debts, military and reserves before/after split and merge. Reject mixed sovereignty. Fixtures only, not authoritative model fields or allocation rules for region-owned stocks. No live state migration, no engine or Sandbox changes.
+
+## GEO-08 transport aggregation audit
+Stock fixture run 47091469897 passed; successor Pages 47091610588 passed. Rebuild region adjacency after simultaneous connected splits, count every permanent land edge exactly once as internal or crossing, restore original ownership and require exact graph equality. Geometry only, not live infrastructure, costs or capacity. No engine changes.

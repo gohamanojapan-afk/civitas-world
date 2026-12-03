@@ -5,6 +5,7 @@ on:
       - 'scripts/audit-regions.py'
       - 'scripts/audit-region-compactness.py'
       - 'scripts/audit-region-conservation.py'
+      - 'scripts/audit-region-transport.py'
       - '.github/workflows/geo-08.yml'
   workflow_dispatch:
 permissions:
@@ -17,3 +18,4 @@ jobs:
       - run: python scripts/audit-regions.py
       - run: python scripts/audit-region-compactness.py
       - run: python scripts/audit-region-conservation.py
+      - run: python scripts/audit-region-transport.py
