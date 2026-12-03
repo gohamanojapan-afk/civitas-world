@@ -1,0 +1,2485 @@
+{
+  "sourceBlob": "669f3280c882f4728d94f2bb10a98a31bcb8374a",
+  "note": "Candidate references based on inspected bodies; not semantic certification. References may cover only one aspect or metadata, not executable behavior.",
+  "rows": [
+    {
+      "ordinal": 1,
+      "group": "A 科学の分類と独立性",
+      "name": "学術分類",
+      "description": "正式仕様18の十六種類の学術分野",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeScienceStock"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 2,
+      "group": "A 科学の分類と独立性",
+      "name": "学術独立性",
+      "description": "学術分野ごとの独立した発展",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeScienceStock"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 3,
+      "group": "A 科学の分類と独立性",
+      "name": "科学知識",
+      "description": "科学知識の独立した蓄積量管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeScienceStock"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 4,
+      "group": "A 科学の分類と独立性",
+      "name": "知識上限",
+      "description": "科学知識量の固定上限を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeScienceStock"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 5,
+      "group": "A 科学の分類と独立性",
+      "name": "技術ツリー",
+      "description": "固定的技術ツリーと固定年代発明を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeScienceStock"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 6,
+      "group": "A 科学の分類と独立性",
+      "name": "技術前提条件",
+      "description": "物理的・理論的・産業的前提条件の管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "assessTechnologyPrerequisites"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 7,
+      "group": "A 科学の分類と独立性",
+      "name": "学術非均衡",
+      "description": "文明間・学術分野間の非均衡発展を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeScienceStock"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 8,
+      "group": "B 技術の四層構造",
+      "name": "技術四層",
+      "description": "理論知識・実用技術・生産能力・社会的普及を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 9,
+      "group": "B 技術の四層構造",
+      "name": "理論知識",
+      "description": "科学的原理の理解と保存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 10,
+      "group": "B 技術の四層構造",
+      "name": "実用技術",
+      "description": "理論知識と実用化能力を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 11,
+      "group": "B 技術の四層構造",
+      "name": "生産能力",
+      "description": "技術保有と実際の製造能力を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 12,
+      "group": "B 技術の四層構造",
+      "name": "社会的普及",
+      "description": "技術保有と実際の社会利用を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 13,
+      "group": "B 技術の四層構造",
+      "name": "輸入技術",
+      "description": "国内製造能力を持たない輸入技術普及を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 14,
+      "group": "B 技術の四層構造",
+      "name": "技術依存",
+      "description": "外国製品・部品・技能・設備への依存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [],
+      "status": "unmapped",
+      "complete": false
+    },
+    {
+      "ordinal": 15,
+      "group": "B 技術の四層構造",
+      "name": "技術非同期性",
+      "description": "知識・実用技術・生産・普及の非同期的変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeTechnologyLayers"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 16,
+      "group": "C 研究者と学術機関",
+      "name": "研究者出現",
+      "description": "人口・教育・社会環境による研究者の自然出現",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "proposeResearcherEmergence"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 17,
+      "group": "C 研究者と学術機関",
+      "name": "研究者能力",
+      "description": "六種類の研究者専門能力",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeResearcher"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 18,
+      "group": "C 研究者と学術機関",
+      "name": "研究者独立性",
+      "description": "研究者と国家・学術機関・宗教を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeResearcher"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 19,
+      "group": "C 研究者と学術機関",
+      "name": "学術機関",
+      "description": "八種類の学術機関の自然成立",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeResearchInstitution"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 20,
+      "group": "C 研究者と学術機関",
+      "name": "学術機関独立性",
+      "description": "学術機関の永久ID・財政・人材・設備管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeResearchInstitution"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 21,
+      "group": "C 研究者と学術機関",
+      "name": "研究能力",
+      "description": "人材・資金・設備・学術環境による研究能力",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "assessResearchResources"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 22,
+      "group": "C 研究者と学術機関",
+      "name": "研究資金",
+      "description": "実際の金融財政台帳に接続した研究支出",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeResearchInstitution"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 23,
+      "group": "C 研究者と学術機関",
+      "name": "研究資源",
+      "description": "研究人材・設備・資材の実際の投入",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "assessResearchResources"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 24,
+      "group": "C 研究者と学術機関",
+      "name": "学術環境",
+      "description": "研究自由・教育・出版・交流・資金・知識保存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeAcademicEnvironment"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 25,
+      "group": "C 研究者と学術機関",
+      "name": "研究者地位",
+      "description": "研究職の所得・社会的地位・魅力",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "proposeResearcherEmergence"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 26,
+      "group": "C 研究者と学術機関",
+      "name": "原初文明",
+      "description": "原初六文明の学術形成上の初期優位性",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "scienceParameters"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 27,
+      "group": "C 研究者と学術機関",
+      "name": "学術優位可逆性",
+      "description": "学術優位の永久固定を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeAcademicEnvironment"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 28,
+      "group": "C 研究者と学術機関",
+      "name": "地方学術",
+      "description": "地方都市・辺境・宗教共同体の学術機関成立",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-foundation.mjs",
+          "blob": "5accfde6933d7d15552f7cde4ff26f731ea787b0",
+          "symbol": "describeResearchInstitution"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 29,
+      "group": "D 知識蓄積と発見",
+      "name": "知識蓄積",
+      "description": "研究・知識移転・分野間波及による知識蓄積",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "validateKnowledgeBalance"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 30,
+      "group": "D 知識蓄積と発見",
+      "name": "研究限界収益",
+      "description": "研究投入量に対する限界収益逓減",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeResearchReturn"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 31,
+      "group": "D 知識蓄積と発見",
+      "name": "科学的発見",
+      "description": "研究者・知識・設備・需要による確率的発見",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "proposeScientificDiscovery"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 32,
+      "group": "D 知識蓄積と発見",
+      "name": "発見独立性",
+      "description": "科学的発見と技術実用化を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "proposeScientificDiscovery"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 33,
+      "group": "D 知識蓄積と発見",
+      "name": "技術融合",
+      "description": "複数学術分野の知識融合による新技術成立",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "proposeTechnologyFusion"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 34,
+      "group": "D 知識蓄積と発見",
+      "name": "独立発見",
+      "description": "複数文明における同一原理の独立発見",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "proposeIndependentDiscovery"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 35,
+      "group": "D 知識蓄積と発見",
+      "name": "知識系譜",
+      "description": "発見・理論・派生技術・融合技術の永久系譜",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeKnowledgeRecord"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 36,
+      "group": "D 知識蓄積と発見",
+      "name": "研究成果",
+      "description": "論文・書物・設計図・実験記録の独立管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeKnowledgeRecord"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 37,
+      "group": "D 知識蓄積と発見",
+      "name": "科学仮説",
+      "description": "実際の世界法則と文明の科学的認識を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "assessScientificTheory"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 38,
+      "group": "D 知識蓄積と発見",
+      "name": "科学検証",
+      "description": "観測・再現性・反証による理論修正",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "proposeTheoryRevision"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 39,
+      "group": "D 知識蓄積と発見",
+      "name": "科学的誤認",
+      "description": "誤った理論・仮説の一時的普及を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "assessScientificTheory"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 40,
+      "group": "D 知識蓄積と発見",
+      "name": "科学名称",
+      "description": "発見者・発祥地・原理による科学技術名称生成",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeScienceName"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 41,
+      "group": "E 実用化と産業革命",
+      "name": "技術実用化",
+      "description": "理論・試作・技能・資金・需要による実用化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "proposePracticalTechnology"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 42,
+      "group": "E 実用化と産業革命",
+      "name": "実用化非強制性",
+      "description": "科学的発見からの自動的実用化を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "proposePracticalTechnology"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 43,
+      "group": "E 実用化と産業革命",
+      "name": "技術生産",
+      "description": "実際の設備・労働・原料・エネルギーによる生産",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "validateTechnologyProduction"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 44,
+      "group": "E 実用化と産業革命",
+      "name": "生産制約",
+      "description": "必須投入財不足による技術生産制約",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "validateTechnologyProduction"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 45,
+      "group": "E 実用化と産業革命",
+      "name": "技術普及",
+      "description": "価格・供給・需要・社会的影響による技術普及",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyContinuity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 46,
+      "group": "E 実用化と産業革命",
+      "name": "普及制約",
+      "description": "製品供給量・設備・インフラによる普及制約",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "validateTechnologyAdoption"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 47,
+      "group": "E 実用化と産業革命",
+      "name": "技術維持",
+      "description": "設備維持・部品・技能による技術利用維持",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyContinuity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 48,
+      "group": "E 実用化と産業革命",
+      "name": "技術喪失",
+      "description": "技術利用の衰退・消滅を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyContinuity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 49,
+      "group": "E 実用化と産業革命",
+      "name": "技術代替",
+      "description": "旧技術と新技術の競争・共存・代替",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyCompetition"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 50,
+      "group": "E 実用化と産業革命",
+      "name": "産業革命",
+      "description": "複数産業の生産性・動力・設備・労働構造変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "proposeIndustrialRevolutionReview"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 51,
+      "group": "E 実用化と産業革命",
+      "name": "革命非強制性",
+      "description": "産業革命の固定年代・強制発生を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "proposeIndustrialRevolutionReview"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 52,
+      "group": "E 実用化と産業革命",
+      "name": "技術雇用",
+      "description": "技術発展による職業・雇用・階級変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyImpact"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 53,
+      "group": "E 実用化と産業革命",
+      "name": "技術格差",
+      "description": "技術発展による地域・階級間格差変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyImpact"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 54,
+      "group": "E 実用化と産業革命",
+      "name": "技術波及",
+      "description": "農業・交通・金融・行政・軍事への技術波及",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-development.mjs",
+          "blob": "b6de5c78e994cc70ff8285d9bac2b063283d934c",
+          "symbol": "describeTechnologyImpact"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 55,
+      "group": "F 知識移転と人材移動",
+      "name": "知識伝播",
+      "description": "教育・出版・交易・移住・企業・国際研究による伝播",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b38.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-technology.mjs",
+          "blob": "64e71fddb4e3e4447a09114654e4e82f0d0e3b2a",
+          "symbol": "proposeKnowledgeTransfer"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 56,
+      "group": "F 知識移転と人材移動",
+      "name": "知識吸収",
+      "description": "受入側教育・基礎知識による知識吸収能力",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessKnowledgeAbsorption"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 57,
+      "group": "F 知識移転と人材移動",
+      "name": "知識非競合性",
+      "description": "知識伝達による提供側知識の自動減少を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "proposeKnowledgeCopy"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 58,
+      "group": "F 知識移転と人材移動",
+      "name": "知識移転制約",
+      "description": "言語・制度・交通・技術制限による移転制約",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeTransferConstraints"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 59,
+      "group": "F 知識移転と人材移動",
+      "name": "人的知識移転",
+      "description": "研究者・技術者の移住による技能移転",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "proposeResearcherMigration"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 60,
+      "group": "F 知識移転と人材移動",
+      "name": "頭脳流出",
+      "description": "研究者移住による送り出し側研究能力低下",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeBrainDrain"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 61,
+      "group": "F 知識移転と人材移動",
+      "name": "頭脳流入",
+      "description": "研究者受入による研究能力向上",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeBrainDrain"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 62,
+      "group": "F 知識移転と人材移動",
+      "name": "学術亡命",
+      "description": "政治的・宗教的迫害による研究者亡命",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "proposeResearcherMigration"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 63,
+      "group": "F 知識移転と人材移動",
+      "name": "学術交流",
+      "description": "国際共同研究・学会・教育交流",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeAcademicExchange"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 64,
+      "group": "F 知識移転と人材移動",
+      "name": "技術移転政策",
+      "description": "技術輸入・共同開発・知的財産制度を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeAcademicExchange"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 65,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識保存",
+      "description": "人的・文書・制度・物的知識の四層保存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessKnowledgePreservation"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 66,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識利用",
+      "description": "保存知識量と利用可能知識量を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessDormantKnowledge"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 67,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識劣化",
+      "description": "文書劣化・技能喪失・教育制度衰退",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessKnowledgeLoss"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 68,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識破壊",
+      "description": "戦争・災害・迫害による知識基盤喪失",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessKnowledgeLoss"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 69,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識休眠",
+      "description": "理解者不在でも保存資料が残存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessDormantKnowledge"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 70,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識再発見",
+      "description": "旧文書・翻訳・研究による休眠知識再発見",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "proposeKnowledgeRediscovery"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 71,
+      "group": "G 知識喪失と文明復興",
+      "name": "知識復興",
+      "description": "保存知識を利用した学術・技術復興",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeScientificRevival"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 72,
+      "group": "G 知識喪失と文明復興",
+      "name": "産業復興制約",
+      "description": "知識復興と実際の生産設備復興を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeScientificRevival"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 73,
+      "group": "G 知識喪失と文明復興",
+      "name": "地方知識保存",
+      "description": "辺境・宗教施設・地方学校による知識保存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeKnowledgeCarrier"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 74,
+      "group": "G 知識喪失と文明復興",
+      "name": "文明復興",
+      "description": "国家復興と独立した科学技術復興",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeScientificRevival"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 75,
+      "group": "G 知識喪失と文明復興",
+      "name": "ルネサンス",
+      "description": "休眠知識再発見による歴史的文明復興",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "describeScientificRevival"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 76,
+      "group": "H 医療と公衆衛生",
+      "name": "医療能力",
+      "description": "八種類の独立した医療能力評価",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessMedicalCapacity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 77,
+      "group": "H 医療と公衆衛生",
+      "name": "医学独立性",
+      "description": "医学知識・治療技術・医療提供能力を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/knowledge-continuity.mjs",
+          "blob": "55de0ff4bda9ce2cb37f9f50162dae5cc70e813c",
+          "symbol": "assessMedicalCapacity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 78,
+      "group": "H 医療と公衆衛生",
+      "name": "医療人材",
+      "description": "教育・職業・人口モデルに接続した医療人材",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeMedicalWorkforce"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 79,
+      "group": "H 医療と公衆衛生",
+      "name": "医療施設",
+      "description": "病院・診療施設の設備・人員・維持管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeMedicalFacility"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 80,
+      "group": "H 医療と公衆衛生",
+      "name": "医薬品供給",
+      "description": "実際の医薬品・医療資材生産と物流",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "validateMedicalInventory"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 81,
+      "group": "H 医療と公衆衛生",
+      "name": "医療需要",
+      "description": "疾病・年齢・人口構成による医療需要",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeMedicalDemand"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 82,
+      "group": "H 医療と公衆衛生",
+      "name": "医療供給",
+      "description": "人材・施設・医療資材による医療供給制約",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "assessMedicalServiceCapacity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 83,
+      "group": "H 医療と公衆衛生",
+      "name": "医療逼迫",
+      "description": "医療需要超過による治療能力低下",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "assessMedicalServiceCapacity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 84,
+      "group": "H 医療と公衆衛生",
+      "name": "医療資源競合",
+      "description": "複数疾病・通常医療・戦争医療の資源共有",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "validateMedicalAllocation"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 85,
+      "group": "H 医療と公衆衛生",
+      "name": "医療財政",
+      "description": "医療支出の金融財政台帳接続",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeMedicalFinance"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 86,
+      "group": "H 医療と公衆衛生",
+      "name": "医療アクセス",
+      "description": "地域・階級・所得・法的身分別の医療アクセス",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeMedicalAccessGroup"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 87,
+      "group": "H 医療と公衆衛生",
+      "name": "医療格差",
+      "description": "医療技術水準と住民間医療格差を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeMedicalAccessGroup"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 88,
+      "group": "H 医療と公衆衛生",
+      "name": "公衆衛生",
+      "description": "水・下水・衛生・住宅・栄養による健康改善",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "assessSanitation"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 89,
+      "group": "H 医療と公衆衛生",
+      "name": "健康状態",
+      "description": "疾病・栄養・医療・生活環境による健康状態",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeHealthOutcome"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 90,
+      "group": "H 医療と公衆衛生",
+      "name": "寿命接続",
+      "description": "医療と人口モデルの死亡率・寿命への接続",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/medical-service-contracts.mjs",
+          "blob": "a5ad5564b98346efe71f1b20284d677104d1363e",
+          "symbol": "describeHealthOutcome"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 91,
+      "group": "I 疾病と感染症",
+      "name": "疾病独立性",
+      "description": "疾病の永久IDと独立した疾病属性管理",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "describeDisease"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 92,
+      "group": "I 疾病と感染症",
+      "name": "疾病分類",
+      "description": "感染性疾病と非感染性疾病を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeDiseaseClassification"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 93,
+      "group": "I 疾病と感染症",
+      "name": "感染症属性",
+      "description": "正式仕様18の十二種類の感染症属性",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "describeDisease"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 94,
+      "group": "I 疾病と感染症",
+      "name": "感染状態",
+      "description": "感受性・潜伏・感染性・回復免疫・死亡の管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "validateInfectionSnapshot"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 95,
+      "group": "I 疾病と感染症",
+      "name": "感染モデル",
+      "description": "SEIRSを基本とする疾病別感染動態",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeInfectionStep"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 96,
+      "group": "I 疾病と感染症",
+      "name": "発症独立性",
+      "description": "感染・発症・感染性・重症化を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeInfectionPresentation"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 97,
+      "group": "I 疾病と感染症",
+      "name": "無症候感染",
+      "description": "無症候感染・発症前感染を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeInfectionPresentation"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 98,
+      "group": "I 疾病と感染症",
+      "name": "疾病年齢差",
+      "description": "年齢・健康・栄養による疾病リスク差",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeDiseaseRisk"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 99,
+      "group": "I 疾病と感染症",
+      "name": "複数疾病",
+      "description": "複数疾病の同時流行と重複罹患",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "validateDiseasePopulation"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 100,
+      "group": "I 疾病と感染症",
+      "name": "人口保存",
+      "description": "感染状態と総人口の整合管理",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "validateInfectionSnapshot"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 101,
+      "group": "I 疾病と感染症",
+      "name": "死亡整合",
+      "description": "SM-03による死亡処理一元化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "proposeDiseaseDeathReview"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 102,
+      "group": "I 疾病と感染症",
+      "name": "自然免疫",
+      "description": "感染後免疫と免疫持続期間",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "describeImmunity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 103,
+      "group": "I 疾病と感染症",
+      "name": "予防免疫",
+      "description": "予防接種による疾病別免疫形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "describeImmunity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 104,
+      "group": "I 疾病と感染症",
+      "name": "免疫減衰",
+      "description": "時間経過による免疫低下",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "describeImmunity"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 105,
+      "group": "I 疾病と感染症",
+      "name": "疾病変化",
+      "description": "疾病属性変化と疾病系譜の保存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeDiseaseLineage"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 106,
+      "group": "I 疾病と感染症",
+      "name": "環境感染",
+      "description": "気候・衛生・環境による感染伝播変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeEnvironmentalTransmission"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 107,
+      "group": "I 疾病と感染症",
+      "name": "地域間伝播",
+      "description": "交易・旅行・移住・巡礼による疾病伝播",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "proposeDiseaseTransfer"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 108,
+      "group": "I 疾病と感染症",
+      "name": "感染症時間刻み",
+      "description": "日単位または適応的短時間刻み",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeInfectionStep"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 109,
+      "group": "I 疾病と感染症",
+      "name": "疾病休眠",
+      "description": "流行終息後の疾病ID・記録保存",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeDiseaseStatus"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 110,
+      "group": "I 疾病と感染症",
+      "name": "疾病再流行",
+      "description": "疾病再流入・免疫低下による再流行",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "proposeDiseaseRecurrence"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 111,
+      "group": "I 疾病と感染症",
+      "name": "疾病根絶",
+      "description": "地域的排除と世界的根絶を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-continuity-contracts.mjs",
+          "blob": "15f6a0aaca8d19ac640c2bd884bf21ab3a917f3c",
+          "symbol": "describeDiseaseStatus"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 112,
+      "group": "J 感染症と文明",
+      "name": "疾病死亡率",
+      "description": "年齢・栄養・医療・医療逼迫による死亡率変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeDiseaseMortality"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 113,
+      "group": "J 感染症と文明",
+      "name": "疾病監視",
+      "description": "疾病認識・診断能力と実際の流行状態を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeDiseaseSurveillance"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 114,
+      "group": "J 感染症と文明",
+      "name": "感染症対策",
+      "description": "衛生・予防・隔離・医療供給・移動制限",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "proposeHealthIntervention"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 115,
+      "group": "J 感染症と文明",
+      "name": "対策費用",
+      "description": "感染症対策の財政・経済・社会的費用",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "proposeHealthIntervention"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 116,
+      "group": "J 感染症と文明",
+      "name": "対策受容",
+      "description": "住民信頼・制度・社会環境による対策受容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "proposeHealthIntervention"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 117,
+      "group": "J 感染症と文明",
+      "name": "感染症労働",
+      "description": "疾病による労働力・賃金・雇用変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "assessEpidemicEconomy"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 118,
+      "group": "J 感染症と文明",
+      "name": "感染症資産",
+      "description": "人口減少による土地・住宅・設備需給変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "assessEpidemicEconomy"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 119,
+      "group": "J 感染症と文明",
+      "name": "感染症財政",
+      "description": "医療支出・税収・社会保障への影響",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "assessEpidemicEconomy"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 120,
+      "group": "J 感染症と文明",
+      "name": "感染症交易",
+      "description": "感染症による交易・観光・物流変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b40.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/health-laws.mjs",
+          "blob": "9202581dc8d903dd226bbb2adec3b86536e04293",
+          "symbol": "assessEpidemicEconomy"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 121,
+      "group": "J 感染症と文明",
+      "name": "感染症政治",
+      "description": "疾病流行による政治的不満・制度改革",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "assessEpidemicSociety"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 122,
+      "group": "J 感染症と文明",
+      "name": "感染症宗教",
+      "description": "疾病流行による信仰強化・離反の双方を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "assessEpidemicSociety"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 123,
+      "group": "J 感染症と文明",
+      "name": "感染症継承",
+      "description": "疾病死亡による人物・王朝・官位継承",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "assessEpidemicSociety"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 124,
+      "group": "J 感染症と文明",
+      "name": "感染症社会再編",
+      "description": "流行終息後の人口・経済・階級・制度変化",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeEpidemicReorganization"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 125,
+      "group": "J 感染症と文明",
+      "name": "感染症非決定性",
+      "description": "疾病流行による固定的文明崩壊を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeEpidemicReorganization"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 126,
+      "group": "K 学術権威と歴史",
+      "name": "学術権威",
+      "description": "研究・教育・信頼・歴史による学術的権威形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "assessAcademicAuthority"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 127,
+      "group": "K 学術権威と歴史",
+      "name": "学術権威独立性",
+      "description": "知識量・研究能力・国際承認を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeAcademicStanding"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 128,
+      "group": "K 学術権威と歴史",
+      "name": "学術覇権",
+      "description": "実際の学術的影響力による覇権形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "proposeAcademicHegemony"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 129,
+      "group": "K 学術権威と歴史",
+      "name": "学術覇権交代",
+      "description": "後発国家による原初文明の超越を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b41.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/disease-authority.mjs",
+          "blob": "688cda8edddce5b848b3fcffdbcf49a75e443b2b",
+          "symbol": "proposeAcademicHegemony"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 130,
+      "group": "K 学術権威と歴史",
+      "name": "科学宗教関係",
+      "description": "科学と宗教の協力・対立・相互改革",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-legacy.mjs",
+          "blob": "a4749b8a328546d921b52bfb21d3c60f1bbe42de",
+          "symbol": "assessScienceReligion"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 131,
+      "group": "K 学術権威と歴史",
+      "name": "自動世俗化",
+      "description": "自動世俗化係数0を維持",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-legacy.mjs",
+          "blob": "a4749b8a328546d921b52bfb21d3c60f1bbe42de",
+          "symbol": "assessScienceReligion"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 132,
+      "group": "K 学術権威と歴史",
+      "name": "学術黄金時代",
+      "description": "長期的学術・教育繁栄の歴史評価",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeAcademicGoldenAge"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 133,
+      "group": "K 学術権威と歴史",
+      "name": "科学史",
+      "description": "科学者・学派・発見・技術・研究機関の永久保存",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-legacy.mjs",
+          "blob": "a4749b8a328546d921b52bfb21d3c60f1bbe42de",
+          "symbol": "proposeScienceHistory"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 134,
+      "group": "K 学術権威と歴史",
+      "name": "医療史",
+      "description": "疾病・流行・医療技術・公衆衛生の永久保存",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-legacy.mjs",
+          "blob": "a4749b8a328546d921b52bfb21d3c60f1bbe42de",
+          "symbol": "proposeScienceHistory"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 135,
+      "group": "K 学術権威と歴史",
+      "name": "科学LEGACY",
+      "description": "科学革命・産業革命・医療革命・大疫病・知識復興・学術覇権交代の歴史評価",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-legacy.mjs",
+          "blob": "a4749b8a328546d921b52bfb21d3c60f1bbe42de",
+          "symbol": "proposeScienceLegacy"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 136,
+      "group": "L 計算と検証",
+      "name": "時間刻み",
+      "description": "研究・技術・医療・感染症・権威の個別更新間隔",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "scienceSchedule"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 137,
+      "group": "L 計算と検証",
+      "name": "更新責任",
+      "description": "科学・人口・産業・金融・国家・権威の更新責任分離",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeScienceGovernance"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 138,
+      "group": "L 計算と検証",
+      "name": "係数管理",
+      "description": "研究・普及・知識保存・医療・感染症関連係数の独立管理",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "scienceParameters"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 139,
+      "group": "L 計算と検証",
+      "name": "モデル接続",
+      "description": "人口・食糧・産業・金融・政治・宗教・外交・戦争・環境との接続",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "describeScienceGovernance"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 140,
+      "group": "L 計算と検証",
+      "name": "歴史保存",
+      "description": "発見・発明・学術機関・疾病・文明復興の永久保存",
+      "ledgerRefs": [
+        "codex/law-extraction-sm15-b42.json"
+      ],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-legacy.mjs",
+          "blob": "a4749b8a328546d921b52bfb21d3c60f1bbe42de",
+          "symbol": "proposeScienceHistory"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    },
+    {
+      "ordinal": 141,
+      "group": "L 計算と検証",
+      "name": "検証条件",
+      "description": "知識四層・研究資源・人口保存・感染症・学術覇権・長期創発性の検証",
+      "ledgerRefs": [],
+      "semanticVerified": false,
+      "references": [
+        {
+          "file": "codex/src/science-governance-contracts.mjs",
+          "blob": "47baec363fb0752eea8faed14a50226e29aeee39",
+          "symbol": "scienceValidationCases"
+        }
+      ],
+      "status": "partial-contract",
+      "complete": false
+    }
+  ]
+}
