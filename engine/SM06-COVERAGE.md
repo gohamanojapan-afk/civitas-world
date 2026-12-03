@@ -3,97 +3,97 @@
 Pinned source: 0566-assistant.txt, old tree 3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3. Partial means related evidence, not completion.
 
 | ID | Approved item | Status | Evidence / gap |
-|---|---|---|---|
-| 1 | 貨幣成立 | partial | moneyFormationHazard |
-| 2 | 貨幣機能 | pending | 交換手段・価値尺度・価値保存・債務決済の独立評価 |
-| 3 | 通貨発行 | pending | 国家・銀行・商家・宗教組織・地方共同体による通貨発行 |
-| 4 | 通貨信用 | partial | currencyTrustTarget |
-| 5 | 複数通貨 | pending | 同一地域における複数通貨の並行流通 |
-| 6 | 通貨選択 | partial | currencyChoiceProbabilities |
-| 7 | 貨幣需要 | partial | moneyDemand |
-| 8 | 貨幣供給 | pending | 現金・預金・信用貨幣の独立管理 |
-| 9 | 貨幣流通速度 | partial | observedMoneyVelocity |
-| 10 | 物価形成 | partial | fixedBasketPriceIndex, periodInflation |
-| 11 | 通貨衰退 | partial | monetaryAdjustment |
-| 12 | 通貨復興 | partial | monetaryAdjustment |
-| 13 | 銀行成立 | pending | 商家・両替商・預金保管・融資活動からの銀行成立 |
-| 14 | 複式簿記 | partial | balanceSheetEquity |
-| 15 | 信用創造 | partial | bankCreditProjection |
-| 16 | 信用消滅 | partial | bankCreditProjection |
-| 17 | 融資判断 | partial | expectedLoanReturn |
-| 18 | 貸出制約 | partial | lendingHeadroom |
-| 19 | 金利形成 | partial | nominalLoanRate |
-| 20 | 銀行間市場 | pending | 銀行間決済・準備資産・短期資金調達の管理 |
-| 21 | 銀行収益 | partial | bankIncome |
-| 22 | 信用拡張 | partial | collateralHeadroom |
-| 23 | 信用収縮 | partial | lendingHeadroom |
-| 24 | 銀行危機 | partial | bankStress |
-| 25 | 中央銀行成立 | pending | 決済安定・通貨統一・金融危機対応による中央銀行の自然成立 |
-| 26 | 中央銀行制度 | pending | 政策目的・独立性・発行権・政府との関係を管理 |
-| 27 | 金融政策 | partial | taylorRate |
-| 28 | 金融政策波及 | partial | delayedPolicySignal |
-| 29 | 財政主体 | pending | 国家・地方政府・国際連合・亡命政府の独立財政 |
-| 30 | 徴税制度 | pending | 十種類の基本租税と現物税・労役を許容 |
-| 31 | 徴税能力 | partial | collectedTaxes |
-| 32 | 租税負担 | pending | 階級・地域・産業別の実質租税負担 |
-| 33 | 政府支出 | pending | 行政・軍事・福祉・教育・医療・インフラなどの財政配分 |
-| 34 | 財政収支 | partial | fiscalBalances |
-| 35 | 財政乗数 | pending | 供給余力・輸入依存・金融環境による財政支出効果 |
-| 36 | 国債成立 | pending | 政府の資金需要と債権者の投資需要による国債成立 |
-| 37 | 国債金利 | partial | nominalLoanRate |
-| 38 | 債務持続性 | partial | debtRatioAfterPeriod |
-| 39 | 借換リスク | partial | refinancingGap |
-| 40 | 財政危機 | pending | 徴税低下・支出増加・借換困難による財政危機 |
-| 41 | 債務再編 | pending | 債務不履行・返済猶予・減免・再編を許容 |
-| 42 | 財政依存 | pending | 外部援助・借款・財政移転による経済的依存 |
-| 43 | 財政と主権 | pending | 財政依存と法的主権・実効的政策自律性を分離 |
-| 44 | 金融市場成立 | pending | 資金需要・資産取引・制度整備による金融市場の自然成立 |
-| 45 | 資産分類 | pending | DS-09の八種類の資産分類と複数評価方式を採用 |
-| 46 | 株式成立 | pending | 企業資金調達と所有権分割による株式の成立 |
-| 47 | 株式権利 | pending | 所有割合・議決権・配当・実効支配を分離 |
-| 48 | 企業価値 | partial | discountedCashFlows |
-| 49 | 市場価格 | partial | assetPriceAfter |
-| 50 | 資産バブル | partial | assetPriceAfter |
-| 51 | 市場急落 | partial | assetPriceAfter |
-| 52 | レバレッジ | partial | leveragedEquity |
-| 53 | 強制清算 | partial | marginRestoration |
-| 54 | 債券市場 | partial | bondPresentValue |
-| 55 | 商品市場 | pending | 実物商品・在庫・期待による商品市場形成 |
-| 56 | デリバティブ | pending | 先物・オプションなどの自然成立とリスク移転 |
-| 57 | 保険制度 | pending | リスク共有・保険料・保険金・保険主体の支払能力 |
-| 58 | 金融市場伝染 | pending | 共通債権者・担保・資金調達による市場間危機伝染 |
-| 59 | 為替成立 | pending | 異なる通貨圏の交易・資本移動による為替市場成立 |
-| 60 | 為替形成 | partial | exchangeRateAfter |
-| 61 | 為替制度 | pending | 変動・固定・管理変動・通貨バスケット・共通通貨を許容 |
-| 62 | 購買力平価 | partial | purchasingPowerParity |
-| 63 | 為替波及 | partial | foreignCurrencyValue |
-| 64 | 国際収支 | partial | internationalBalanceResidual |
-| 65 | 対外資産 | partial | externalNetAssetsAfter |
-| 66 | 国際資本移動 | pending | 期待収益・信用・制度・政治リスクによる資本移動 |
-| 67 | 外貨準備 | partial | foreignReserveCoverage |
-| 68 | 通貨危機 | partial | foreignReserveCoverage |
-| 69 | 国際通貨 | partial | internationalCurrencyScore |
-| 70 | 基軸通貨交代 | partial | monetaryAdjustment |
-| 71 | 金融覇権 | pending | 債権・決済網・資本市場・信用による金融的覇権 |
-| 72 | 通貨統合 | pending | 共通通貨・中央銀行・財政移転を独立した統合要素として管理 |
-| 73 | 通貨分裂 | pending | 国家分裂後の通貨継続・新通貨・債務承継を許容 |
-| 74 | 金融制裁 | pending | 資産凍結・決済制限・資本規制と代替金融網の形成 |
-| 75 | 所得分配 | partial | realDisposableIncome |
-| 76 | 資産格差 | partial | nonnegativeWeightedGini |
-| 77 | 実質所得 | partial | realDisposableIncome |
-| 78 | 経済制度 | partial | economicInstitutionProfile |
-| 79 | 金融包摂 | pending | 階級・地域・法的身分による金融アクセス格差 |
-| 80 | 景気循環 | partial | credit-cycle scenario |
-| 81 | 金融危機分類 | pending | 八種類の基本金融危機と複合危機を採用 |
-| 82 | 債務デフレ | partial | realDebtBurden |
-| 83 | 危機対応 | pending | 財政・金融・債務再編・制度改革による危機対応 |
-| 84 | 辺境金融 | pending | 地方共同体・商家・宗教組織・抵抗勢力による金融活動 |
-| 85 | 金融復興 | pending | 信用・決済・金融機関・実体経済の段階的復興 |
-| 86 | 文明間金融関係 | pending | 領土・軍事力と独立した文明間の債権債務関係 |
-| 87 | 金融中心移動 | pending | 金融都市・国際通貨・金融覇権の自然な交代 |
-| 88 | 時間刻み | pending | 決済・市場・信用・財政・金融危機の個別更新間隔 |
-| 89 | 更新責任 | pending | 金融台帳・実体経済・資産所有・政治制度の更新責任分離 |
-| 90 | 係数管理 | partial | external coefficient arguments |
-| 91 | モデル接続 | partial | SM05 connection scenario |
-| 92 | 歴史保存 | pending | 貨幣・銀行・金融市場・財政危機・金融覇権の永久保存 |
-| 93 | 検証条件 | partial | unit tests; not all scenarios |
+|---|---|---|---|---|
+| 1 | 貨幣成立 | 物々交換・商品貨幣・信用取引からの貨幣の自然成立 | partial | moneyFormationHazard |
+| 2 | 貨幣機能 | 交換手段・価値尺度・価値保存・債務決済の独立評価 | pending | 交換手段・価値尺度・価値保存・債務決済の独立評価 |
+| 3 | 通貨発行 | 国家・銀行・商家・宗教組織・地方共同体による通貨発行 | pending | 国家・銀行・商家・宗教組織・地方共同体による通貨発行 |
+| 4 | 通貨信用 | 発行主体の信用・購買力・兌換性・流通実績による通貨信用 | partial | currencyTrustTarget |
+| 5 | 複数通貨 | 同一地域における複数通貨の並行流通 | pending | 同一地域における複数通貨の並行流通 |
+| 6 | 通貨選択 | 取引費用・信用・流動性・制度による使用通貨の選択 | partial | currencyChoiceProbabilities |
+| 7 | 貨幣需要 | 取引需要・予備的需要・資産保有需要による貨幣需要 | partial | moneyDemand |
+| 8 | 貨幣供給 | 現金・預金・信用貨幣の独立管理 | pending | 現金・預金・信用貨幣の独立管理 |
+| 9 | 貨幣流通速度 | 取引活動・信用・将来期待による貨幣流通速度の変化 | partial | observedMoneyVelocity |
+| 10 | 物価形成 | 貨幣供給・実体供給・需要・期待による物価変化 | partial | fixedBasketPriceIndex, periodInflation |
+| 11 | 通貨衰退 | 信用喪失・インフレ・代替通貨普及による通貨衰退 | partial | monetaryAdjustment |
+| 12 | 通貨復興 | 信用回復・制度改革・経済復興による通貨再普及 | partial | monetaryAdjustment |
+| 13 | 銀行成立 | 商家・両替商・預金保管・融資活動からの銀行成立 | pending | 商家・両替商・預金保管・融資活動からの銀行成立 |
+| 14 | 複式簿記 | 金融主体の資産・負債・純資産の収支管理 | partial | balanceSheetEquity |
+| 15 | 信用創造 | 銀行融資による貸出資産と預金負債の同時生成 | partial | bankCreditProjection |
+| 16 | 信用消滅 | 元本返済による貸出資産と預金負債の減少 | partial | bankCreditProjection |
+| 17 | 融資判断 | 収益・担保・信用・返済能力・将来期待による融資判断 | partial | expectedLoanReturn |
+| 18 | 貸出制約 | 自己資本・流動性・信用リスク・規制による貸出制約 | partial | lendingHeadroom |
+| 19 | 金利形成 | 資金需給・信用リスク・期間・期待インフレによる金利形成 | partial | nominalLoanRate |
+| 20 | 銀行間市場 | 銀行間決済・準備資産・短期資金調達の管理 | pending | 銀行間決済・準備資産・短期資金調達の管理 |
+| 21 | 銀行収益 | 利息・手数料・調達費用・貸倒損失による銀行収益 | partial | bankIncome |
+| 22 | 信用拡張 | 資産価格・担保・融資・投資による信用拡張循環 | partial | collateralHeadroom |
+| 23 | 信用収縮 | 貸倒・担保価値低下・融資削減による信用収縮 | partial | lendingHeadroom |
+| 24 | 銀行危機 | 流動性不足・債務超過・取り付け・連鎖破綻の分離 | partial | bankStress |
+| 25 | 中央銀行成立 | 決済安定・通貨統一・金融危機対応による中央銀行の自然成立 | pending | 決済安定・通貨統一・金融危機対応による中央銀行の自然成立 |
+| 26 | 中央銀行制度 | 政策目的・独立性・発行権・政府との関係を管理 | pending | 政策目的・独立性・発行権・政府との関係を管理 |
+| 27 | 金融政策 | 政策金利・準備制度・資産購入・緊急融資を許容 | partial | taylorRate |
+| 28 | 金融政策波及 | 金利・信用・為替・資産価格・需要への時間差を伴う波及 | partial | delayedPolicySignal |
+| 29 | 財政主体 | 国家・地方政府・国際連合・亡命政府の独立財政 | pending | 国家・地方政府・国際連合・亡命政府の独立財政 |
+| 30 | 徴税制度 | 十種類の基本租税と現物税・労役を許容 | pending | 十種類の基本租税と現物税・労役を許容 |
+| 31 | 徴税能力 | 法定税率・課税基盤・行政能力・納税遵守による税収 | partial | collectedTaxes |
+| 32 | 租税負担 | 階級・地域・産業別の実質租税負担 | pending | 階級・地域・産業別の実質租税負担 |
+| 33 | 政府支出 | 行政・軍事・福祉・教育・医療・インフラなどの財政配分 | pending | 行政・軍事・福祉・教育・医療・インフラなどの財政配分 |
+| 34 | 財政収支 | 基礎的財政収支・利払い・総合財政収支の分離 | partial | fiscalBalances |
+| 35 | 財政乗数 | 供給余力・輸入依存・金融環境による財政支出効果 | pending | 供給余力・輸入依存・金融環境による財政支出効果 |
+| 36 | 国債成立 | 政府の資金需要と債権者の投資需要による国債成立 | pending | 政府の資金需要と債権者の投資需要による国債成立 |
+| 37 | 国債金利 | 信用・期間・通貨・流動性・インフレ期待による国債金利 | partial | nominalLoanRate |
+| 38 | 債務持続性 | 債務残高・経済成長・金利・財政収支による持続性評価 | partial | debtRatioAfterPeriod |
+| 39 | 借換リスク | 債務満期・外貨建債務・債権者集中による借換リスク | partial | refinancingGap |
+| 40 | 財政危機 | 徴税低下・支出増加・借換困難による財政危機 | pending | 徴税低下・支出増加・借換困難による財政危機 |
+| 41 | 債務再編 | 債務不履行・返済猶予・減免・再編を許容 | pending | 債務不履行・返済猶予・減免・再編を許容 |
+| 42 | 財政依存 | 外部援助・借款・財政移転による経済的依存 | pending | 外部援助・借款・財政移転による経済的依存 |
+| 43 | 財政と主権 | 財政依存と法的主権・実効的政策自律性を分離 | pending | 財政依存と法的主権・実効的政策自律性を分離 |
+| 44 | 金融市場成立 | 資金需要・資産取引・制度整備による金融市場の自然成立 | pending | 資金需要・資産取引・制度整備による金融市場の自然成立 |
+| 45 | 資産分類 | DS-09の八種類の資産分類と複数評価方式を採用 | pending | DS-09の八種類の資産分類と複数評価方式を採用 |
+| 46 | 株式成立 | 企業資金調達と所有権分割による株式の成立 | pending | 企業資金調達と所有権分割による株式の成立 |
+| 47 | 株式権利 | 所有割合・議決権・配当・実効支配を分離 | pending | 所有割合・議決権・配当・実効支配を分離 |
+| 48 | 企業価値 | 将来収益・資産・成長・リスクによる企業価値評価 | partial | discountedCashFlows |
+| 49 | 市場価格 | 需給・期待・流動性・信用による市場価格形成 | partial | assetPriceAfter |
+| 50 | 資産バブル | 価格上昇期待・信用拡張・投機による資産バブル | partial | assetPriceAfter |
+| 51 | 市場急落 | 期待変化・資金流出・信用収縮による市場急落 | partial | assetPriceAfter |
+| 52 | レバレッジ | 借入・信用取引・証拠金による資産保有拡大 | partial | leveragedEquity |
+| 53 | 強制清算 | 担保不足・追証・強制売却による市場波及 | partial | marginRestoration |
+| 54 | 債券市場 | 債券価格・利回り・期間・信用リスクの接続 | partial | bondPresentValue |
+| 55 | 商品市場 | 実物商品・在庫・期待による商品市場形成 | pending | 実物商品・在庫・期待による商品市場形成 |
+| 56 | デリバティブ | 先物・オプションなどの自然成立とリスク移転 | pending | 先物・オプションなどの自然成立とリスク移転 |
+| 57 | 保険制度 | リスク共有・保険料・保険金・保険主体の支払能力 | pending | リスク共有・保険料・保険金・保険主体の支払能力 |
+| 58 | 金融市場伝染 | 共通債権者・担保・資金調達による市場間危機伝染 | pending | 共通債権者・担保・資金調達による市場間危機伝染 |
+| 59 | 為替成立 | 異なる通貨圏の交易・資本移動による為替市場成立 | pending | 異なる通貨圏の交易・資本移動による為替市場成立 |
+| 60 | 為替形成 | 貿易・資本移動・金利差・信用・期待による為替変動 | partial | exchangeRateAfter |
+| 61 | 為替制度 | 変動・固定・管理変動・通貨バスケット・共通通貨を許容 | pending | 変動・固定・管理変動・通貨バスケット・共通通貨を許容 |
+| 62 | 購買力平価 | 地域別物価と長期的為替調整を接続 | partial | purchasingPowerParity |
+| 63 | 為替波及 | 輸出入価格・購買力・企業収益・外貨債務への影響 | partial | foreignCurrencyValue |
+| 64 | 国際収支 | 経常収支・資本移転・金融取引・外貨準備の整合管理 | partial | internationalBalanceResidual |
+| 65 | 対外資産 | 対外資産・負債・純資産・評価変動を分離 | partial | externalNetAssetsAfter |
+| 66 | 国際資本移動 | 期待収益・信用・制度・政治リスクによる資本移動 | pending | 期待収益・信用・制度・政治リスクによる資本移動 |
+| 67 | 外貨準備 | 決済需要・為替介入・輸入保障による外貨準備管理 | partial | foreignReserveCoverage |
+| 68 | 通貨危機 | 外貨不足・資本流出・固定相場維持困難による通貨危機 | partial | foreignReserveCoverage |
+| 69 | 国際通貨 | 八種類の国際通貨評価軸による国際通貨の自然形成 | partial | internationalCurrencyScore |
+| 70 | 基軸通貨交代 | 国際通貨の普及・衰退・複数基軸通貨の並存 | partial | monetaryAdjustment |
+| 71 | 金融覇権 | 債権・決済網・資本市場・信用による金融的覇権 | pending | 債権・決済網・資本市場・信用による金融的覇権 |
+| 72 | 通貨統合 | 共通通貨・中央銀行・財政移転を独立した統合要素として管理 | pending | 共通通貨・中央銀行・財政移転を独立した統合要素として管理 |
+| 73 | 通貨分裂 | 国家分裂後の通貨継続・新通貨・債務承継を許容 | pending | 国家分裂後の通貨継続・新通貨・債務承継を許容 |
+| 74 | 金融制裁 | 資産凍結・決済制限・資本規制と代替金融網の形成 | pending | 資産凍結・決済制限・資本規制と代替金融網の形成 |
+| 75 | 所得分配 | 賃金・事業所得・地代・利息・配当・移転所得を分離 | partial | realDisposableIncome |
+| 76 | 資産格差 | 階級・地域・世代別の資産蓄積と格差変化 | partial | nonnegativeWeightedGini |
+| 77 | 実質所得 | 名目所得・物価・税・債務負担による実質生活水準 | partial | realDisposableIncome |
+| 78 | 経済制度 | 八種類の経済制度評価軸と法制度・実態の分離 | partial | economicInstitutionProfile |
+| 79 | 金融包摂 | 階級・地域・法的身分による金融アクセス格差 | pending | 階級・地域・法的身分による金融アクセス格差 |
+| 80 | 景気循環 | 実体経済と信用・資産価格・債務の内生的循環 | partial | credit-cycle scenario |
+| 81 | 金融危機分類 | 八種類の基本金融危機と複合危機を採用 | pending | 八種類の基本金融危機と複合危機を採用 |
+| 82 | 債務デフレ | 債務負担増加・資産売却・物価下落の自己増幅 | partial | realDebtBurden |
+| 83 | 危機対応 | 財政・金融・債務再編・制度改革による危機対応 | pending | 財政・金融・債務再編・制度改革による危機対応 |
+| 84 | 辺境金融 | 地方共同体・商家・宗教組織・抵抗勢力による金融活動 | pending | 地方共同体・商家・宗教組織・抵抗勢力による金融活動 |
+| 85 | 金融復興 | 信用・決済・金融機関・実体経済の段階的復興 | pending | 信用・決済・金融機関・実体経済の段階的復興 |
+| 86 | 文明間金融関係 | 領土・軍事力と独立した文明間の債権債務関係 | pending | 領土・軍事力と独立した文明間の債権債務関係 |
+| 87 | 金融中心移動 | 金融都市・国際通貨・金融覇権の自然な交代 | pending | 金融都市・国際通貨・金融覇権の自然な交代 |
+| 88 | 時間刻み | 決済・市場・信用・財政・金融危機の個別更新間隔 | pending | 決済・市場・信用・財政・金融危機の個別更新間隔 |
+| 89 | 更新責任 | 金融台帳・実体経済・資産所有・政治制度の更新責任分離 | pending | 金融台帳・実体経済・資産所有・政治制度の更新責任分離 |
+| 90 | 係数管理 | 信用・金利・物価・為替・資産価格関連係数の独立管理 | partial | external coefficient arguments |
+| 91 | モデル接続 | 人口・産業・政治・外交・戦争・権威との接続 | partial | SM05 connection scenario |
+| 92 | 歴史保存 | 貨幣・銀行・金融市場・財政危機・金融覇権の永久保存 | pending | 貨幣・銀行・金融市場・財政危機・金融覇権の永久保存 |
+| 93 | 検証条件 | 複式簿記・信用創造・国際収支・金融危機・金融復興の検証 | partial | unit tests; not all scenarios |
