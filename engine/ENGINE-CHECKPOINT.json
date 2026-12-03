@@ -1,15 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-07E",
-  "previousVerifiedCommit": "b61552204dd1032626fe2d35205540fa3b021453",
+  "phase": "ME-07F",
+  "previousVerifiedCommit": "dd7b91e578bc2af490ef50a7e23d84474f42a519",
   "addedFunctions": 112,
   "addedTests": 114,
-  "previousVerifiedAddedTests": 108,
+  "previousVerifiedAddedTests": 114,
   "completeModels": 0,
-  "next": "SM06 full source coverage audit and SM07 source review",
+  "next": "SM06 remaining kernels and SM07 source review",
   "limitations": [
-    "New tests pending CI",
-    "Trust weighting and fixed basket index are candidates",
-    "No world-state integration"
+    "Preliminary coverage only"
   ]
 }
