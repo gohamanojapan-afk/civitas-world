@@ -5,6 +5,7 @@ on:
       - 'scripts/probe-mrds.py'
       - 'scripts/profile-mrds.py'
       - 'scripts/link-mrds.py'
+      - 'scripts/spherical_tiles.py'
       - '.github/workflows/geo-06-mrds.yml'
   workflow_dispatch:
 permissions:
@@ -21,7 +22,7 @@ jobs:
       - run: curl --fail --location --retry 2 --connect-timeout 30 --max-time 600 https://mrdata.usgs.gov/mrds/mrds-csv.zip -o /tmp/mrds.zip
       - run: python scripts/probe-mrds.py
       - run: python scripts/profile-mrds.py
-      - run: pip install shapely numpy scipy
+      - run: pip install shapely numpy scipy pillow
       - run: python scripts/link-mrds.py
       - uses: actions/upload-artifact@v4
         with:
@@ -30,3 +31,5 @@ jobs:
             mrds-schema-summary.json
             mrds-profile-summary.json
             mrds-tile-summary.json
+      - name: Retain diagnostic maps locally only
+        run: python -c "from pathlib import Path; assert len(list(Path('.').glob('mrds-*-diagnostic.png')))==9"

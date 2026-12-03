@@ -150,3 +150,6 @@ Run 47028061158 failed at hex:44068 validity/area assertion. Pages 47028059722 s
 
 ## GEO-06 reject projected result; spherical containment candidate
 Run 47028702385 technically succeeded but geographically failed (34 repairs, 130373 ambiguous, one linked tile). Do not use outputs. Replace projected polygons with spherical convex ring halfspaces, candidate search using 12 nearest land centers, require actual containment (no snapping), validate every center uniquely belongs to its own ring, convexity, record accounting and minimum plausible spread. Candidate count and thresholds provisional diagnostic guards, not model parameters. If ring schema fails, inspect geometry generation before changing Earth. Earlier projected map and hydro links require separate review; no change to permanent IDs.
+
+## GEO-06 spherical result and reusable index
+Run 47029266115 passed 29136 center checks, 4706 linked tiles, zero ambiguous, 2791 unmatched. Extract reusable spherical_tiles module; generate nine diagnostic center-dot maps locally in CI, no publication or map artifact pending license review. Verify per-tile commodity count conservation. Center dots show occurrence evidence only, not reserves or absence. Sandbox is independent; preserve its files and continue geography work. Candidate search completeness and geographic spot checks remain pending.
