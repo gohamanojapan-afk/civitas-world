@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-11B",
-  "previousVerifiedCommit": "c21d3e5b2a679dd52a45f228ffab173463174eba",
-  "addedFunctions": 193,
-  "addedTests": 199,
-  "previousVerifiedAddedTests": 193,
+  "phase": "ME-11C",
+  "previousVerifiedCommit": "cf80c853c7586b851b31be6df967e13c221fdf3c",
+  "addedFunctions": 199,
+  "addedTests": 205,
+  "previousVerifiedAddedTests": 199,
   "completeModels": 0,
-  "next": "SM10 remaining dynasty and authority kernels",
+  "next": "SM10 exile and restoration, coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Normalized succession weights",
-    "Undefined zero-total dependency returns null",
+    "Exclusive divisible delegation candidate only",
+    "Signed historical evaluation scale provisional",
     "No world-state integration"
   ]
 }

@@ -32,3 +32,16 @@ export function localAutonomyAfter(current,local,central,reintegration,alpha,bet
 export function authorityAfter(current,achievement,loss,alpha,beta,years){[achievement,loss].forEach(v=>fraction(v,'driver'));return approach(current,nonnegative(alpha,'alpha')*achievement,nonnegative(beta,'beta')*loss,years)}
 // §41: undefined dependency when no total activity.
 export function authorityDependency(dependent,total){nonnegative(dependent,'dependent');nonnegative(total,'total');if(dependent>total)throw new RangeError('dependent exceeds total');return total===0?null:dependent/total}
+
+// §§37–38: independent authority types and layers, normalized inputs.
+export function authorityLayers(capacity,recognition,influence){for(const a of [capacity,recognition,influence]){if(a.length!==6)throw new RangeError('six authority types');a.forEach(v=>fraction(v,'authority'))}return {capacity:[...capacity],recognition:[...recognition],influence:[...influence]}}
+// §42: relative shares among the six original civilizations only.
+export function originalCivilizationShares(matrix){if(matrix.length!==6||matrix.some(a=>a.length!==6))throw new RangeError('six by six');matrix.forEach(a=>a.forEach(v=>fraction(v/100,'authority')));const totals=Array.from({length:6},(_,k)=>matrix.reduce((s,a)=>s+a[k],0));return matrix.map(a=>a.map((v,k)=>totals[k]===0?0:v/totals[k]))}
+// §46
+export function titleValue(issuer,recipient,trust,scarcity){return [issuer,recipient,trust,scarcity].reduce((p,v)=>p*fraction(v,'factor'),1)}
+// §49
+export function authoritySanctionEffect(authority,dependency,cooperation,legitimacy){return [authority,dependency,cooperation,legitimacy].reduce((p,v)=>p*fraction(v,'factor'),1)}
+// §21: candidate exclusive divisible delegation budget; no grant decision.
+export function exclusiveDelegationBudget(total,delegated){if(typeof total!=='bigint'||total<0n||delegated.some(v=>typeof v!=='bigint'||v<0n))throw new RangeError('nonnegative integer units');const used=delegated.reduce((s,v)=>s+v,0n);if(used>total)throw new RangeError('delegation exceeds budget');return {used,remaining:total-used}}
+// §61: preserve signed, observer-specific historical evaluations.
+export function historicalImpactProfile(values){if(values.length!==8)throw new RangeError('eight axes');values.forEach(v=>finite(v,'impact'));return [...values]}
