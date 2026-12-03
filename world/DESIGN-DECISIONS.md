@@ -144,3 +144,6 @@ Run 47027512206 succeeded; 304632 rows, zero malformed, archive SHA256 31be4baaa
 
 ## GEO-06 primary occurrence linking candidate
 Profile run 47027792040 succeeded. US 266599/304632 records; 19 invalid coordinates, no duplicate/missing IDs. USGS service explicitly describes incomplete non-US coverage. Use primary commodity exact tokens for nine provisional mineral categories, exclude processing plants, retain unmatched/ambiguous counts, no nearest-land snapping. Secondary/tertiary interpretation and energy sources deferred. No count-to-stock conversion; no published occurrence dataset. Projected ring intersection is a candidate requiring geometry and geographic validation.
+
+## GEO-06 projected polygon repair
+Run 47028061158 failed at hex:44068 validity/area assertion. Pages 47028059722 succeeded. Repair invalid projected polygons locally with make_valid, retain polygonal parts only, require valid positive area, record repaired IDs and reasons. Do not change permanent tile geometry or IDs. Geographic accuracy and repair impact require review; no nearest-land fallback.

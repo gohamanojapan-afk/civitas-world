@@ -2,6 +2,9 @@ import csv,io,json,zipfile,math,hashlib
 from collections import Counter,defaultdict
 from pathlib import Path
 from shapely.geometry import Point,Polygon
+from shapely import make_valid
+from shapely.ops import unary_union
+from shapely.validation import explain_validity
 from shapely.strtree import STRtree
 p=Path("/tmp/mrds.zip")
 assert hashlib.sha256(p.read_bytes()).hexdigest()=="31be4baaa86b082787bc74989146183db21badf7157db39b3f0a6fe0b38a5477"
@@ -13,8 +16,20 @@ def project(lon,lat):
     return (360+r*math.sin(a),360+r*math.cos(a))
 # Earth rings use longitude, latitude pairs; fail closed on schema mismatch.
 polys=[]
+repairs=[]
+def polygon_parts(g):
+    if g.geom_type=='Polygon': return [g]
+    if hasattr(g,'geoms'): return [p for child in g.geoms for p in polygon_parts(child)]
+    return []
 for t in tiles:
     poly=Polygon([project(*v) for v in t["ring"]])
+    if not poly.is_valid:
+        reason=explain_validity(poly)
+        fixed=make_valid(poly)
+        parts=polygon_parts(fixed)
+        assert parts, (t["id"],reason)
+        poly=unary_union(parts)
+        repairs.append({"id":t["id"],"reason":reason,"area":poly.area})
     assert poly.is_valid and poly.area>0,t["id"]
     polys.append(poly)
 tree=STRtree(polys)
@@ -39,6 +54,6 @@ with zipfile.ZipFile(p) as z,z.open("mrds.csv") as f:
         tid=tiles[int(hits[0])]["id"]
         linked.update(codes);country[row["country"]]+=1;perTile[tid].update(codes)
 assert linked and all(linked[k]<=counts[k] for k in linked)
-out={"primaryCommodityCounts":dict(counts),"linkedCommodityCounts":dict(linked),"exclusions":dict(reasons),"linkedTiles":len(perTile),"linkedRecordsByCountry":dict(country),"earthSha256":hashlib.sha256(earth.read_bytes()).hexdigest(),"method":"projected tile polygon intersection; primary commodity exact token mapping; no nearest-land snapping; occurrence evidence only"}
+out={"geometryRepairs":repairs,"primaryCommodityCounts":dict(counts),"linkedCommodityCounts":dict(linked),"exclusions":dict(reasons),"linkedTiles":len(perTile),"linkedRecordsByCountry":dict(country),"earthSha256":hashlib.sha256(earth.read_bytes()).hexdigest(),"method":"projected tile polygon intersection; primary commodity exact token mapping; no nearest-land snapping; occurrence evidence only"}
 Path("mrds-tile-summary.json").write_text(json.dumps(out,indent=2))
 print(json.dumps(out))
