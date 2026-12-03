@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-16A",
-  "previousVerifiedCommit": "8fe9b4b3ceecd1e39778e3999b81dd622b6522a1",
-  "addedFunctions": 295,
-  "addedTests": 307,
-  "previousVerifiedAddedTests": 300,
+  "phase": "ME-16B",
+  "previousVerifiedCommit": "11bcdfd2396ab993a738615332fcb3ca60564b6e",
+  "addedFunctions": 302,
+  "addedTests": 314,
+  "previousVerifiedAddedTests": 307,
   "completeModels": 0,
-  "next": "SM15 adoption and medical capacity",
+  "next": "SM15 SEIRS population conservation",
   "limitations": [
     "New tests pending CI",
-    "External candidate research coefficients",
+    "Bounded Euler adoption approximation",
+    "Proportional healthcare allocation candidate",
     "No world-state integration"
   ]
 }

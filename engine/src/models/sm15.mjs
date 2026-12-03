@@ -28,3 +28,18 @@ export function discoveryProbability(rate,years){return hazardProbability(rate,y
 export function retainedKnowledge(stock,decay,preservation,years){return nonnegative(stock,'stock')*Math.exp(-nonnegative(decay,'decay')*(1-fraction(preservation,'preservation'))*nonnegative(years,'years'))}
 // §30–32 independent preservation media; accessible knowledge is a subset.
 export function knowledgePreservationProfile(media,saved,accessible){if(media.length!==4)throw new RangeError('four media');nonnegative(saved,'saved');nonnegative(accessible,'accessible');if(accessible>saved)throw new RangeError('accessible exceeds saved');return {media:media.map(v=>fraction(v,'preservation')),saved,accessible,dormant:saved-accessible}}
+
+// §20 normalized essential inputs.
+export function technologyOutput(maximum,inputs){if(inputs.length!==5)throw new RangeError('five inputs');return nonnegative(maximum,'maximum')*Math.min(...inputs.map(v=>fraction(v,'input')))}
+// §21 bounded substep integration, constant coefficients and capacity.
+export function adoptionAfter(current,p,q,C,loss,years,capacity){fraction(current,'adoption');fraction(C,'conditions');fraction(capacity,'capacity');[p,q,loss,years].forEach(v=>nonnegative(v,'rate or time'));const rate=finite(p+q+loss,'rate');const steps=Math.max(1,Math.ceil(years*Math.max(1,rate*20)));if(steps>1000000)throw new RangeError('step limit');let a=Math.min(current,capacity);for(let i=0;i<steps;i++)a=Math.max(0,Math.min(capacity,a+years/steps*((p+q*a)*(1-a)*C-loss*a)));return a}
+// §35 independent medical dimensions.
+export function medicalProfile(values){if(values.length!==8)throw new RangeError('eight axes');return values.map(v=>fraction(v,'medical capacity'))}
+// §36 effective healthcare bottleneck.
+export function effectiveHealthcare(technology,inputs){if(inputs.length!==4)throw new RangeError('four inputs');return fraction(technology,'technology')*Math.min(...inputs.map(v=>fraction(v,'input')))}
+// §37 no demand means no unmet demand.
+export function healthcareCoverage(supply,demand){nonnegative(supply,'supply');nonnegative(demand,'demand');return demand===0?1:Math.min(1,supply/demand)}
+// §38 candidate proportional allocation, not clinical triage.
+export function sharedHealthcare(supply,demands){const total=finite(demands.reduce((s,v)=>s+nonnegative(v,'demand'),0),'total');const c=healthcareCoverage(supply,total);return demands.map(v=>v*c)}
+// §40 independent public health axes.
+export function sanitationProfile(values){if(values.length!==6)throw new RangeError('six axes');return values.map(v=>fraction(v,'public health'))}
