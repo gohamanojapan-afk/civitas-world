@@ -31,3 +31,14 @@ export function outstandingWarDebt(previous,issued,repaid){for(const v of [previ
 export function civilizationRecoveryProfile(values){if(values.length!==5)throw new RangeError('five axes');return values.map(v=>fraction(v,'function'))}
 // §28: independent territorial state axes.
 export function territorialStateProfile(values){if(values.length!==5)throw new RangeError('five axes');return values.map(v=>fraction(v,'state'))}
+
+// §29: independent policy dimensions; legal and actual practice.
+export function occupationPolicyProfile(legal,actual){if(legal.length!==8||actual.length!==8)throw new RangeError('eight axes');return {legal:legal.map(v=>fraction(v,'legal')),actual:actual.map(v=>fraction(v,'actual'))}}
+// §32: independent resident responses, not mutually exclusive population shares.
+export function residentResponseProfile(values){if(values.length!==6)throw new RangeError('six axes');return values.map(v=>fraction(v,'response'))}
+// §50: candidate peace durability index, not a probability of renewed conflict.
+export function peaceDurability(values,weights){if(values.length!==6||weights.length!==6)throw new RangeError('six axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+weights[i]*(i===5?1-fraction(v,'grievance'):fraction(v,'factor')),0)}
+// §44: descriptive historical scale, no classification threshold.
+export function worldWarScale(population,economy,geography,civilization,weights){const v=[population,economy,geography,civilization];if(weights.length!==4)throw new RangeError('four weights');weights.forEach(w=>fraction(w,'weight'));if(Math.abs(weights.reduce((s,w)=>s+w,0)-1)>1e-12)throw new RangeError('weight sum');return 100*v.reduce((s,x,i)=>s+fraction(x,'share')*weights[i],0)}
+// §56: historical records and later evaluations are distinct inputs.
+export function historicalWarEvaluation(contemporary,later){if(contemporary.length!==6||later.length!==6)throw new RangeError('six axes');return {contemporary:warOutcomeProfile(contemporary),later:warOutcomeProfile(later)}}
