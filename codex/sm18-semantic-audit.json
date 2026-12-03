@@ -298,8 +298,14 @@
       "group": "C NEWS・報道",
       "name": "重大性補正",
       "description": "単一分野の重大事件が平均評価で埋没することを防止",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-news.mjs",
+          "blob": "2dec8a64e3b52567cc842a3e14a47bfbf70324a2",
+          "function": "describeNewsCorrection"
+        }
+      ],
       "complete": false
     },
     {
@@ -337,8 +343,14 @@
       "group": "C NEWS・報道",
       "name": "ニュース視点",
       "description": "主体別の事件認識と報道を許容",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-news.mjs",
+          "blob": "2dec8a64e3b52567cc842a3e14a47bfbf70324a2",
+          "function": "describeNewsView"
+        }
+      ],
       "complete": false
     },
     {
@@ -346,8 +358,14 @@
       "group": "C NEWS・報道",
       "name": "固定ヘッドライン",
       "description": "固定高さ84pxと画面上下動の防止",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-news.mjs",
+          "blob": "2dec8a64e3b52567cc842a3e14a47bfbf70324a2",
+          "function": "headlineContract"
+        }
+      ],
       "complete": false
     },
     {
@@ -355,8 +373,14 @@
       "group": "C NEWS・報道",
       "name": "ニュース履歴",
       "description": "過去ニュース・検索・分類・未読管理",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-news.mjs",
+          "blob": "2dec8a64e3b52567cc842a3e14a47bfbf70324a2",
+          "function": "queryNewsHistory"
+        }
+      ],
       "complete": false
     },
     {
@@ -364,8 +388,14 @@
       "group": "C NEWS・報道",
       "name": "ニュース停止",
       "description": "重大事件による任意の自動停止・初期OFF",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-news.mjs",
+          "blob": "2dec8a64e3b52567cc842a3e14a47bfbf70324a2",
+          "function": "proposeNewsPause"
+        }
+      ],
       "complete": false
     },
     {
