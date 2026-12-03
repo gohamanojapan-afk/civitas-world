@@ -189,3 +189,6 @@ Physical edge run 47059994260 and Pages 47059992476 passed. Reuse sphericalGrid(
 
 ## GEO-07 multimodal geometric route audit
 Water run 47060482181 and Pages 47060480365 passed: 70866 water candidates, 208198 water edges, 8791 transitions, 19 components. Combine 83011 land edges with water and transitions, assert 300000 unique edges and 100002 nodes (icosphere Euler topology). Dijkstra distance-only diagnostic: within-component land route, cross-component land failure, multimodal success and reverse distance symmetry. No gameplay travel cost, port access or navigability assumption. Local CI only; no engine/Sandbox changes.
+
+## GEO-08 existing region partition audit
+GEO-07 run 47065544110 and Pages 47065542034 passed. Audit existing region partition before replacing it: exact tile ownership, connected membership, approved size 1–12, area conservation, aggregated region adjacency with underlying tile-edge counts. Preserve existing region IDs and permanent tile graph. Local candidate only; compactness, terrain/watershed/climate-aware grouping, sovereignty and adaptive split/merge stock conservation pending. No model coefficients or state migration.
