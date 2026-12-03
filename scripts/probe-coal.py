@@ -22,6 +22,7 @@ counts=Counter()
 statuses=Counter()
 linked=set()
 hashes=[]
+evidence=[]
 for j in range(0,len(keys),200):
     batch=keys[j:j+200]
     data,h=read("/query",{"f":"geojson","objectIds":",".join(map(str,batch)),"outFields":"*","outSR":4326,"returnGeometry":"true"})
@@ -41,8 +42,11 @@ for j in range(0,len(keys),200):
         if len(hits)==1:
             counts["linked"]+=1
             linked.add(tiles[hits[0]]["id"])
+            evidence.append({"id":"coal:"+str(f["properties"]["FID"]),"tileId":tiles[hits[0]]["id"]})
         else: counts["unmatched" if not hits else "ambiguous"]+=1
 assert sum(counts.values())==len(keys) and linked
 out={"sourceCandidate":base,"metadataSha256":sha,"batchSha256":hashes,"earthSha256":hashlib.sha256(earth).hexdigest(),"records":len(keys),"counts":dict(counts),"linkedTiles":len(linked),"statuses":dict(statuses),"fields":[f["name"] for f in meta["fields"]],"status":"third-party 2023 archive candidate; provenance and redistribution pending; no reserves inferred"}
 Path("coal-source-summary.json").write_text(json.dumps(out,indent=2))
 print(json.dumps(out))
+
+Path("coal-links-local.json").write_text(json.dumps({"earthSha256":out["earthSha256"],"records":evidence}))

@@ -12,4 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: pip install numpy scipy shapely pillow
+      - run: curl --fail --location --retry 2 --max-time 600 https://mrdata.usgs.gov/mrds/mrds-csv.zip -o /tmp/mrds.zip
+      - run: python scripts/link-mrds.py
+      - run: python scripts/probe-coal.py
+      - run: python scripts/probe-energy.py
       - run: python scripts/build-resource-integration.py

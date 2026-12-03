@@ -17,6 +17,7 @@ mapping={k:k.lower() for k in ("Iron","Copper","Tin","Gold","Silver","Lead","Zin
 mapping.update({"Halite":"salt","Phosphorus-Phosphates":"phosphate"})
 counts=Counter(); linked=Counter(); reasons=Counter(); country=Counter(); perTile=defaultdict(set)
 perTileCounts=defaultdict(Counter)
+evidence=[]
 with zipfile.ZipFile(p) as z,z.open("mrds.csv") as f:
     for row in csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig",errors="replace",newline="")):
         # Only exact observed primary commodity tokens; secondary/tertiary not yet interpreted.
@@ -33,6 +34,7 @@ with zipfile.ZipFile(p) as z,z.open("mrds.csv") as f:
         if len(hits)!=1:
             reasons["unmatched" if not len(hits) else "ambiguous"]+=1; continue
         tid=tiles[int(hits[0])]["id"]
+        evidence.append({"id":"mrds:"+row["dep_id"],"tileId":tid,"commodities":sorted(codes)})
         linked.update(codes);country[row["country"]]+=1;perTile[tid].update(codes);perTileCounts[tid].update(codes)
 assert linked and all(linked[k]<=counts[k] for k in linked)
 assert len(perTile)>1000, "implausibly few linked tiles"
@@ -53,3 +55,5 @@ for code in sorted(set(mapping.values())):
         if code in perTile[t["id"]]: draw.ellipse((x-1,y-1,x+1,y+1),fill=(255,200,70))
     im.save("mrds-"+code+"-diagnostic.png")
 assert sum(sum(v.values()) for v in perTileCounts.values())==sum(linked.values())
+
+Path("mineral-links-local.json").write_text(json.dumps({"earthSha256":out["earthSha256"],"records":evidence}))

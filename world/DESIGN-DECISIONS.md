@@ -174,3 +174,6 @@ Petroleum run 47054399450 passed; Pages 47054397741 passed. GEM Global Coal Mine
 
 ## GEO-06 integrated evidence contract
 Coal run 47054804129 passed 4300 records, 4278 linked, 22 unmatched, 818 tiles, zero ambiguous. Pages 47054801706 and latest engine HEAD Pages 47055611109 passed. Keep mineral occurrence, modern coal mine and petroleum assessment province evidence separate. Empty arrays mean not loaded, not absence. Contract-only CI generation, no derived publication. Source-specific IDs, provenance, license, coverage and antimeridian audit required before population; oil/gas distinction unresolved. No engine or Sandbox edits.
+
+## GEO-06 local integration
+Contract run 47055817814 and Pages 47055815450 passed. Export source-specific record links locally, rerun all three adapters in one CI job, verify Earth SHA, unique point IDs and province/tile pairs, exact link conservation. Coverage remains unknown. No upload of integrated data, no stock estimates, no engine or Sandbox changes. License and geographic audit pending.

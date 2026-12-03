@@ -73,3 +73,5 @@ assert 0<out["linkedTiles"]<len(tiles)
 assert all(len(v)==len(set(v)) for v in links.values())
 Path("energy-source-summary.json").write_text(json.dumps(out,indent=2))
 print(json.dumps(layers))
+
+Path("petroleum-links-local.json").write_text(json.dumps({"earthSha256":out["earthSha256"],"records":[{"id":"petroleum:"+k,"tileId":tid} for tid,ks in links.items() for k in ks]}))

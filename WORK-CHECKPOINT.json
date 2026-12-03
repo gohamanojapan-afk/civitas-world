@@ -67,7 +67,8 @@
     "GEO-06 run 47048240327 failed: ScienceBase files list only thumbnail despite web shapefile extension. Pages 47048238600 succeeded. Probe official USGS assessment FeatureServer layers 1 and 2, paginated actual polygon retrieval, summary only.",
     "GEO-06 run 47053910125 succeeded: 80 continuous and 282 conventional USGS assessment province polygons; Pages 47053907401 succeeded. Added candidate center-point association, geometry repair counts and ID checks; antimeridian audit pending.",
     "GEO-06 petroleum run 47054399450 succeeded: 4518 continuous and 10050 conventional linked tiles, 317 matched features, zero repairs; Pages 47054397741 succeeded. Added coal point candidate probe using shared spherical index.",
-    "Coal run 47054804129 succeeded: 4300 records, 4278 linked, 22 unmatched, 818 tiles, zero ambiguous; Pages 47054801706 succeeded. Latest engine HEAD Pages 47055611109 succeeded. Added integrated resource evidence contract; no data populated yet."
+    "Coal run 47054804129 succeeded: 4300 records, 4278 linked, 22 unmatched, 818 tiles, zero ambiguous; Pages 47054801706 succeeded. Latest engine HEAD Pages 47055611109 succeeded. Added integrated resource evidence contract; no data populated yet.",
+    "GEO-06 contract run 47055817814 and Pages 47055815450 succeeded. Added local-only source-specific link exports and integrated ID/earth hash/count validation; no publication of candidate data."
   ],
   "unverified": [
     "browser runtime",
