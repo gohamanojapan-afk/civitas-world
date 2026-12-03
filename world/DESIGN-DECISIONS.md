@@ -249,3 +249,5 @@ Sequential equivalence run 47104184144 and Pages 47104182807 passed. Both loadin
 
 ## GEO-01 browser smoke verification
 Shared identity run 47143933882 and Pages 47143931784 passed. Add independent Chromium smoke test for desktop and mobile viewport, startup, permanent tile selection, zoom/pan, map layer controls and seed regeneration. Local HTTP server in CI; external CDN dependencies retained. Not physical smartphone or deployed URL testing. No observer changes.
+
+Browser run 47144561598 failed during Chromium installation on Ubuntu 26.04, before application testing; Pages 47144558649 passed. Pin Ubuntu 24.04 and update Playwright to 1.56.1 (previous install reported a high-severity advisory). Retest pending; no application changes.
