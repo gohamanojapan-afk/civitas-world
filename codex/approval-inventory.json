@@ -8175,7 +8175,13 @@
       "ordinal": 88,
       "text": "停戦=停戦条件・期間・監視・履行・違反を管理",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-13-CEASEFIRE",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-13",
@@ -8995,7 +9001,13 @@
       "ordinal": 87,
       "text": "恒久自治=長期的な自治地域の存続を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-14-FRONTIER-AUTONOMY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-14",
@@ -11189,21 +11201,39 @@
       "ordinal": 9,
       "text": "文化創造力=人口・教育・資源・多様性・自由・歴史による創造力",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-CREATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
       "ordinal": 10,
       "text": "文化創造確率=創造環境による確率的文化創造",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-CREATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
       "ordinal": 11,
       "text": "小国創造性=小国・地方都市・辺境の世界的文化創造を許容",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-CREATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
@@ -11294,7 +11324,13 @@
       "ordinal": 24,
       "text": "文化融合=異文化接触による新文化形成",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-FUSION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
@@ -11308,7 +11344,13 @@
       "ordinal": 26,
       "text": "文化分化=地理・言語・宗教・階級による文化分化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-BRANCH",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
@@ -11462,14 +11504,26 @@
       "ordinal": 48,
       "text": "文化再発見=考古学・古文書・翻訳による文化再発見",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-REDISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
       "ordinal": 49,
       "text": "文化復興=休眠文化の復興と新文化への発展",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-REDISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
@@ -11483,7 +11537,13 @@
       "ordinal": 51,
       "text": "文化ルネサンス=旧文明文化再発見による文化復興",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-17-CULTURE-RENAISSANCE",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-17",
