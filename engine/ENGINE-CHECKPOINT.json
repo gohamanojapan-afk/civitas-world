@@ -1,16 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23C",
+  "phase": "ME-23D",
   "previousVerifiedCommit": "42c2c4d3b9e76b43dcbd21405ea0625a6c5ea9b4",
-  "addedFunctions": 426,
-  "addedTests": 459,
+  "addedFunctions": 430,
+  "addedTests": 464,
   "previousVerifiedAddedTests": 459,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23D remaining SM02 resource and land contracts",
+  "next": "ME-23E SM02 remaining numerical evidence and boundary tests",
   "limitations": [
-    "SM02 26 partial, 12 pending; no complete certification",
-    "Route shares candidate; shared capacity allocation and alternative enumeration pending",
+    "SM02 30 partial, 8 pending; no complete certification",
+    "Terrain layer totals do not prove spatial nonoverlap",
+    "Single holder per right; no shared rights or settlement",
     "Actual geography untouched"
   ],
   "checklistIdentityMatched": 1767
