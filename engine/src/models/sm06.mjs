@@ -62,3 +62,15 @@ export function externalNetAssetsAfter(opening,financial,valuation,other){for(co
 export function fiscalBalances(revenue,primarySpending,interest){for(const v of [revenue,primarySpending,interest])nonnegative(v,'amount');const primary=finite(revenue-primarySpending,'primary balance');return {primary,overall:finite(primary-interest,'overall balance')}}
  // §§75–77: price index expressed as a ratio, not base-100.
 export function realDisposableIncome(incomes,taxes,priceIndex){if(incomes.length!==6)throw new RangeError('six income categories required');nonnegative(taxes,'taxes');nonnegative(priceIndex,'price index');if(priceIndex===0)throw new RangeError('positive price index required');return finite((incomes.reduce((s,v)=>s+finite(v,'income'),0)-taxes)/priceIndex,'real income')}
+
+// §49: approved log-price candidate, signals per update interval.
+export function assetPriceAfter(price,fairValue,order,momentum,coefficients){for(const v of [price,fairValue])nonnegative(v,'price');if(price===0||fairValue===0||coefficients.length!==3)throw new RangeError('invalid valuation');coefficients.forEach(v=>nonnegative(v,'coefficient'));const change=finite(coefficients[0]*finite(order,'order')+coefficients[1]*(Math.log(fairValue)-Math.log(price))+coefficients[2]*finite(momentum,'momentum'),'log change');const result=finite(Math.exp(Math.log(price)+change),'price');if(result===0)throw new RangeError('price underflow');return result}
+// §§52–53: candidate collateral and margin diagnostics; no liquidation execution.
+export function collateralHeadroom(value,debt,ltv){nonnegative(value,'value');nonnegative(debt,'debt');fraction(ltv,'ltv');return Math.max(0,value*ltv-debt)}
+export function marginRestoration(value,debt,minimum){nonnegative(value,'value');nonnegative(debt,'debt');fraction(minimum,'minimum');const gap=Math.max(0,debt-(1-minimum)*value);return {cashRepayment:gap,saleForRepayment:minimum===0?(gap===0?0:null):Math.min(value,gap/minimum),uncoveredDebt:Math.max(0,debt-value)}}
+// §80: nominal debt deflated by a positive price ratio.
+export function realDebtBurden(debt,priceIndex){nonnegative(debt,'debt');nonnegative(priceIndex,'price index');if(priceIndex===0)throw new RangeError('positive price index required');return finite(debt/priceIndex,'real debt')}
+// §§38,68: funding gap, not a crisis declaration.
+export function refinancingGap(maturing,interest,cash,newFunding){for(const v of [maturing,interest,cash,newFunding])nonnegative(v,'funding');return Math.max(0,finite(maturing+interest-cash-newFunding,'gap'))}
+// §§69–71: eight independently supplied normalized scores and weights.
+export function internationalCurrencyScore(values,weights){if(values.length!==8||weights.length!==8)throw new RangeError('eight dimensions required');values.forEach(v=>fraction(v,'score'));weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-12)throw new RangeError('weights must sum to one');return values.reduce((s,v,i)=>s+v*weights[i],0)}
