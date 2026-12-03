@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-22B",
-  "previousVerifiedCommit": "bbece79164fe39087cf41b932e35c9fd370e00ec",
-  "addedFunctions": 404,
-  "addedTests": 423,
-  "previousVerifiedAddedTests": 418,
+  "phase": "ME-22C",
+  "previousVerifiedCommit": "435e6a95677f49b43184dd64c52d24b39282901d",
+  "addedFunctions": 408,
+  "addedTests": 428,
+  "previousVerifiedAddedTests": 428,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-22C asymmetric change and feedback",
+  "next": "ME-22D numerical integration and stability",
   "limitations": [
-    "Zero-order hold candidate; history storage external",
-    "Bounded nonnegative memory activation candidate; signed memory model-specific",
+    "Cubic bistability and scale curves are candidate equations",
+    "Feedback coupling and time integration pending",
     "No semantic completion certification"
   ],
   "checklistIdentityMatched": 1767
