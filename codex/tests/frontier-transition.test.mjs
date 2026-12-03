@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/frontier-transition.mjs';
+test('support loss permits autonomy',()=>assert.equal(m.proposeSupportLoss({actorId:'a',response:'autonomy',supportStopped:true,accepted:true}).effects.length,1));
+test('state formation delegated',()=>{const x={actorId:'a',from:'local-government',to:'independent-state',accepted:true};assert.deepEqual(m.proposeAutonomyTransition(x).effects,['refer-to-SM07']);assert.deepEqual(m.proposeAutonomyTransition({...x,to:'community'}).effects,['propose-autonomy-transition'])});
+test('central response not guaranteed',()=>assert.equal(m.proposeCentralResponse({regionId:'r',kind:'autonomy',accepted:true}).guaranteedSuccess,false));
+test('incident responsibility independent',()=>{const x=m.assessDiplomaticIncident({incidentId:'i',legalOwner:'a',controller:'b',responsibleActor:'c'});assert.equal(x.responsibleActor,'c');assert.equal(x.automaticWar,false)});
+test('foreign administration distinct rights',()=>assert.equal(m.assessForeignAdministration({regionId:'r',ownerConsent:false,treatyBasis:false,effectiveAuthority:true,residentSupport:true}).automaticSovereigntyTransfer,false));
+test('development does not transfer sovereignty',()=>assert.equal(m.assessResourceRights({resourceId:'r',development:'a',enterpriseOwnership:'a',landOwnership:'b',taxation:'b',sovereignty:'c'}).rights.sovereignty,'c'));
+test('six lineages conserved',()=>{const x={regionId:'r',originalLineages:['a','b','c','d','e','f'],accepted:true};assert.equal(m.proposeCivilizationCenter(x).createOriginalLineage,false);assert.throws(()=>m.proposeCivilizationCenter({...x,originalLineages:[...x.originalLineages,'g']}))});

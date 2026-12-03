@@ -1,0 +1,121 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0582-assistant.txt",
+  "blob": "8d4fde92b386cbea58d4a8709e976add950d8736",
+  "rows": [
+    {
+      "model": "SM-14",
+      "ordinal": 65,
+      "section": 31,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 66,
+      "section": 31,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 68,
+      "section": 32,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 69,
+      "section": 33,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 70,
+      "section": 32,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 71,
+      "section": 32,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 73,
+      "section": 34,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 80,
+      "section": 38,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 81,
+      "section": 38,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 82,
+      "section": 38,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 85,
+      "section": 38,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 90,
+      "section": 42,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 91,
+      "section": 43,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 93,
+      "section": 42,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 94,
+      "section": 45,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 98,
+      "section": 47,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 99,
+      "section": 47,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 108,
+      "section": 53,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-14",
+      "ordinal": 109,
+      "section": 53,
+      "mode": "partial-contract"
+    }
+  ]
+}
