@@ -1,15 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-07D",
-  "previousVerifiedCommit": "e5d8d6d2e1a9a9d2dd96c1e1fd16a6325f5d361e",
-  "addedFunctions": 106,
-  "addedTests": 107,
-  "previousVerifiedAddedTests": 102,
+  "phase": "ME-07E",
+  "previousVerifiedCommit": "b61552204dd1032626fe2d35205540fa3b021453",
+  "addedFunctions": 112,
+  "addedTests": 114,
+  "previousVerifiedAddedTests": 108,
   "completeModels": 0,
-  "next": "SM06 coverage audit and remaining monetary kernels; SM07 source review",
+  "next": "SM06 full source coverage audit and SM07 source review",
   "limitations": [
     "New tests pending CI",
-    "Gini candidate for nonnegative holdings only",
-    "No policy execution or world-state integration"
+    "Trust weighting and fixed basket index are candidates",
+    "No world-state integration"
   ]
 }
