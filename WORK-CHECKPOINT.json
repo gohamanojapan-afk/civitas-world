@@ -83,7 +83,8 @@
     "GEO-09 projection run 47093748467 and Pages 47093747245 passed 233085 coordinates. Added soil map interior pixel audit.",
     "GEO-09 soil pixel run 47094493432 passed; successor Pages 47094703868 passed and audit script unchanged. Added modern landcover pixel audit.",
     "GEO-09 landcover run 47095271982 passed; successor Pages 47095789596 passed with identical audit script. Added climate raster interior pixel checks.",
-    "GEO-09 climate pixel run 47095946765 and Pages 47095944254 passed: five maps, 1491665 interior pixels, zero mismatches. Added full RGBA hydrography overlay reconstruction audit."
+    "GEO-09 climate pixel run 47095946765 and Pages 47095944254 passed: five maps, 1491665 interior pixels, zero mismatches. Added full RGBA hydrography overlay reconstruction audit.",
+    "GEO-09 hydrography raster run 47096505616 and Pages 47096503965 passed 518400 pixels, zero mismatches. Added cross-reference and annual climate aggregation regression audit."
   ],
   "unverified": [
     "browser runtime",

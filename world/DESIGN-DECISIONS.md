@@ -222,3 +222,6 @@ Verify existing annual temperature and precipitation raster interior colors agai
 
 ## GEO-09 hydrography raster audit
 Climate pixel run 47095946765 and Pages 47095944254 passed. Reconstruct retained 477 rivers and 406 lakes using documented projection, line colors and polygon hole masks; compare all RGBA pixels. Reproducibility check only, not geographic ground truth or browser overlay alignment. No source data or runtime changes.
+
+## GEO-09 semantic reference regression
+Hydrography raster run 47096505616 and Pages 47096503965 passed. Check tile hydrography references against feature IDs and kinds, duplicates and coverage; check annual climate aggregation and missing value propagation. This does not establish geographic accuracy or license clearance. No runtime changes.

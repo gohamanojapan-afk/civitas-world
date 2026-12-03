@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/audit-geography-integration.py'
       - 'scripts/audit-geography-pixels.py'
+      - 'scripts/audit-geography-semantics.py'
       - '.github/workflows/geo-09.yml'
       - 'world/data/**'
       - 'world/maps/**'
@@ -18,3 +19,4 @@ jobs:
       - run: python scripts/audit-geography-integration.py
       - run: python -m pip install Pillow
       - run: python scripts/audit-geography-pixels.py
+      - run: python scripts/audit-geography-semantics.py
