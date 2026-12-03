@@ -8195,7 +8195,11 @@
       "text": "三度の失敗=同一解放運動の三度の終結戦争失敗による方針転換",
       "source": "transcript/0574-assistant.txt",
       "review": "law-linked",
-      "lawId": "WL-SM10-LIBERATION-THREE-FAILURES"
+      "lawId": "WL-SM10-LIBERATION-THREE-FAILURES",
+      "roles": [
+        "WL",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -12393,7 +12397,11 @@
       "text": "三度の失敗=同一解放運動の三度の終結戦争失敗による方針転換",
       "source": "transcript/0580-assistant.txt",
       "review": "law-linked",
-      "lawId": "WL-SM10-LIBERATION-THREE-FAILURES"
+      "lawId": "WL-SM10-LIBERATION-THREE-FAILURES",
+      "roles": [
+        "WL",
+        "EE"
+      ]
     },
     {
       "model": "SM-13",
