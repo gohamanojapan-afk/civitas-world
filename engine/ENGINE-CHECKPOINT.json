@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-17A",
-  "previousVerifiedCommit": "b05dc51b5a75a05785e8959f44b6f31f88574a31",
-  "addedFunctions": 318,
-  "addedTests": 331,
-  "previousVerifiedAddedTests": 324,
+  "phase": "ME-17B",
+  "previousVerifiedCommit": "a5e3a2bbd0b8713d8b4d76ea0d0c2766d0216f60",
+  "addedFunctions": 325,
+  "addedTests": 338,
+  "previousVerifiedAddedTests": 331,
   "completeModels": 0,
-  "next": "SM16 forest, resource and pollution stocks",
+  "next": "SM16 disaster and recovery kernels",
   "limitations": [
     "New tests pending CI",
-    "Constant forcing and rates",
-    "Normalized crop factors",
+    "Forest derivative only",
+    "Candidate ecosystem weights",
     "No world-state integration"
   ]
 }
