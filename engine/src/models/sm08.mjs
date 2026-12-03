@@ -42,3 +42,15 @@ export function votingUtility(values,weights){if(values.length!==5||weights.leng
 export function coalitionMajority(seats,members){seats.forEach(v=>{if(!Number.isSafeInteger(v)||v<0)throw new RangeError('invalid seats')});const total=seats.reduce((a,b)=>a+b,0);if(!Number.isSafeInteger(total)||new Set(members).size!==members.length||members.some(i=>!Number.isInteger(i)||i<0||i>=seats.length))throw new RangeError('invalid coalition');const held=members.reduce((s,i)=>s+seats[i],0);return {held,total,majority:held>total/2}}
 // §31: hazard only, no automatic revolution threshold.
 export function revolutionHazard(base,k,revolution,statusQuo){nonnegative(base,'base');nonnegative(k,'sensitivity');finite(revolution,'utility');finite(statusQuo,'utility');return k===0?base/2:base/(1+Math.exp(-k*(revolution-statusQuo)))}
+
+import {competingHazardProbabilities} from './sm01.mjs'
+// §30: illustrative unresolved pressure, not an event probability.
+export function unresolvedPoliticalPressure(mobilization,reform){return fraction(mobilization,'mobilization')*(1-fraction(reform,'reform'))}
+// §31: mutually exclusive political outcomes, including no event.
+export function politicalOutcomeProbabilities(rates,years){return competingHazardProbabilities(rates,years)}
+// §24: candidate faction integration with externally supplied half-life.
+export function factionIntegrationAfter(current,target,halfLife,years){fraction(current,'current');fraction(target,'target');nonnegative(years,'years');if(nonnegative(halfLife,'half life')===0)throw new RangeError('positive half life required');return current+(target-current)*(-Math.expm1(-Math.LN2*years/halfLife))}
+// §25: independent diagnostics, no automatic loss of sovereignty.
+export function foreignPartySupportProfile(organizationGain,policyInfluence){return {organizationGain:fraction(organizationGain,'gain'),policyInfluence:fraction(policyInfluence,'influence')}}
+// §24: preserve faction identity and exact membership during partition.
+export function partitionFactionMembership(total,parts){if(!Number.isSafeInteger(total)||total<0||parts.some(v=>!Number.isSafeInteger(v)||v<0))throw new RangeError('invalid membership');if(parts.reduce((a,b)=>a+BigInt(b),0n)!==BigInt(total))throw new RangeError('membership not conserved');return [...parts]}
