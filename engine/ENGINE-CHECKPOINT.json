@@ -1,14 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-11E",
+  "phase": "ME-12A",
   "previousVerifiedCommit": "bfca833be31019d110b0e95dff45fd4e8864b4b4",
-  "addedFunctions": 204,
-  "addedTests": 210,
+  "addedFunctions": 210,
+  "addedTests": 216,
   "previousVerifiedAddedTests": 210,
   "completeModels": 0,
-  "next": "SM11 state integration, division and empire formation",
+  "next": "SM11 fiscal transfers, empire and fragmentation",
   "limitations": [
-    "Preliminary coverage only",
+    "New tests pending CI",
+    "Undefined weighted voting axis rejected",
     "No world-state integration"
   ]
 }
