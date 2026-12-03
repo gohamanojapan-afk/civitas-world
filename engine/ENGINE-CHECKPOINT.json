@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-17E",
+  "phase": "ME-18A",
   "previousVerifiedCommit": "9afae3c9f93dacb16a229c39908884faad75d073",
-  "addedFunctions": 337,
-  "addedTests": 350,
+  "addedFunctions": 343,
+  "addedTests": 356,
   "previousVerifiedAddedTests": 350,
   "completeModels": 0,
-  "next": "SM17 culture arts tourism",
+  "next": "SM17 cultural economy and tourism",
   "limitations": [
-    "Preliminary coverage only",
-    "No world-state integration",
-    "SM16 geographic and resource interfaces pending"
+    "New tests pending CI",
+    "Normalized evaluation axes",
+    "Constant adoption and preservation rates",
+    "No world-state integration"
   ]
 }
