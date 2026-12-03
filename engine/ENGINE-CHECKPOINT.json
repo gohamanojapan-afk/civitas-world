@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-20D",
+  "phase": "ME-20E",
   "previousVerifiedCommit": "5df1a7b982c7e9163000f44480b59f9c9ab2e080",
   "addedFunctions": 397,
   "addedTests": 413,
   "previousVerifiedAddedTests": 413,
   "completeModels": 0,
-  "next": "SM02 full approved coverage audit",
+  "expandedModels": 18,
+  "next": "Consolidate approved requirement evidence and prioritize missing numerical kernels",
   "limitations": [
-    "Sequential river reaches only; no tributaries or storage",
-    "Independent geographical axes require caller-defined semantics",
-    "Zero population contributes zero even at gamma zero",
+    "SM02 preliminary coverage 23 partial 15 pending",
+    "No model certified complete",
     "No world-state integration"
   ]
 }
