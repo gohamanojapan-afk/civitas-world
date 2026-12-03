@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/disease-continuity-contracts.mjs';
+test('classification',()=>assert.equal(m.describeDiseaseClassification({diseaseId:'d',kind:'noninfectious'}).permanent,true));
+test('living population excludes cumulative deaths',()=>{const x={diseaseId:'d',regionId:'r',population:10,states:{S:4,E:1,I:2,R:3},cumulativeDeaths:5};assert.equal(m.validateInfectionSnapshot(x).population,10);assert.throws(()=>m.validateInfectionSnapshot({...x,population:15}))});
+test('asymptomatic infectious allowed',()=>assert.equal(m.describeInfectionPresentation({diseaseId:'d',personId:'p',infected:true,symptomatic:false,infectious:true,severe:false}).infectious,true));
+test('risk external',()=>assert.equal(m.describeDiseaseRisk({diseaseId:'d',groupId:'g',ageGroup:'a',health:.5,nutrition:.5,calculationRef:'c'}).computed,false));
+test('lineage retains parent',()=>{assert.equal(m.describeDiseaseLineage({parentId:'a',childId:'b',changeRef:'c'}).retainParent,true);assert.throws(()=>m.describeDiseaseLineage({parentId:'a',childId:'a'}))});
+test('environment external',()=>assert.equal(m.describeEnvironmentalTransmission({diseaseId:'d',regionId:'r',climateRef:'c',sanitationRef:'s',environmentRef:'e',calculationRef:'a'}).computed,false));
+test('adaptive step',()=>{assert.equal(m.describeInfectionStep({diseaseId:'d',days:.25,calculationRef:'c'}).executed,false);assert.throws(()=>m.describeInfectionStep({days:2}))});
+test('regional elimination not global',()=>{const x={diseaseId:'d',scopeId:'r',scopeKind:'region',status:'regional-elimination',evidenceRef:'e'};assert.equal(m.describeDiseaseStatus(x).deleteHistory,false);assert.throws(()=>m.describeDiseaseStatus({...x,status:'global-eradication'}))});
+test('recurrence not forced',()=>assert.equal(m.proposeDiseaseRecurrence({diseaseId:'d',regionId:'r',cause:'waning-immunity',evidenceRef:'e'}).automaticOutbreak,false));
