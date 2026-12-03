@@ -42,3 +42,14 @@ export function culturalRediscovery(saved,accessible,recovered){[saved,accessibl
 export function culturalVitality(values,weights){if(values.length!==5||weights.length!==5)throw new RangeError('five axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'vitality')*weights[i],0)}
 // §49 independent trajectories.
 export function civilizationCultureProfile(governance,economy,culture){return {governance:fraction(governance,'governance'),economy:fraction(economy,'economy'),culture:fraction(culture,'culture')}}
+
+// §8 ten distinct channel contributions; caller resolves overlap.
+export function culturalTransmissionChannels(values){if(values.length!==10)throw new RangeError('ten channels');return values.map(v=>nonnegative(v,'channel rate'))}
+// §6 budget constraint in common monetary units, not a ledger posting.
+export function feasibleCulturalFunding(request,budget){return Math.min(nonnegative(request,'request'),nonnegative(budget,'budget'))}
+// §42 incremental physical loads, per visitor-day.
+export function tourismEnvironmentalLoads(visitorDays,perDay){return perDay.map(v=>finite(nonnegative(visitorDays,'visitor days')*nonnegative(v,'load per day'),'load'))}
+// §45 independent cultural affinity and political support.
+export function culturalPoliticalProfile(affinity,support){return {affinity:fraction(affinity,'affinity'),support:fraction(support,'support')}}
+// §26 independent historical claim, legal title, resident will, legitimacy.
+export function historicalClaimProfile(claim,title,consent,legitimacy){return [claim,title,consent,legitimacy].map(v=>fraction(v,'assessment'))}
