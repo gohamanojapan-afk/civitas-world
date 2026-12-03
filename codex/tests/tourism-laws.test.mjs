@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/tourism-laws.mjs';
+test('travel preserves residence',()=>{assert.equal(m.travelPurposes.length,10);assert.equal(m.describeTravel({travelerId:'p',residenceId:'a',currentRegionId:'b',purpose:'medical'}).residenceChanged,false)});
+test('capacity bottleneck',()=>{const limits={demand:10,transport:9,accommodation:8,facility:7,affordableTravelers:6};assert.equal(m.validateTravelCapacity({limits,proposed:6}).proposed,6);assert.throws(()=>m.validateTravelCapacity({limits,proposed:7}))});
+test('budget constrained',()=>assert.throws(()=>m.validateTravelBudget({travelerId:'p',budget:3,costs:{transport:1,border:1,accommodation:1,other:1},travelTime:2})));
+test('destination external decision',()=>assert.equal(m.assessTourismDestination({regionId:'r',factors:{heritage:1,nature:1,history:1,transport:1,accommodation:1,safety:1,recognition:1},accepted:false}).effects.length,0));
+test('no fixed mass tourism era',()=>assert.equal(m.assessMassTourism({regionId:'r',factors:{transportTechnology:1,income:1,leisure:1,accommodationIndustry:1},accepted:true}).fixedEra,false));
+test('settled payments only and dedup',()=>{const p={paymentId:'p',amount:10,settled:true};assert.equal(m.validateTourismRevenue({payments:[p,{paymentId:'q',amount:20,settled:false}]}).revenue,10);assert.throws(()=>m.validateTourismRevenue({payments:[p,p]}))});
+test('dependence independent and zero denominator unknown',()=>{const a={tourism:1,total:2};assert.equal(m.assessTourismDependence({stateId:'s',axes:{gdp:a,employment:a,foreignExchange:{tourism:0,total:0},taxRevenue:a}}).ratios.foreignExchange,null)});
+test('government and citizen relations independent',()=>assert.equal(m.describeTourismDiplomacy({from:'a',to:'b',kind:'affinity',accepted:true}).governmentRelationIndependent,true));
