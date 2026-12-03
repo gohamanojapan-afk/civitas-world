@@ -1,16 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-10D",
-  "previousVerifiedCommit": "50a7b36479cb9166d3b6b034f2f615f237827f8f",
+  "phase": "ME-10E",
+  "previousVerifiedCommit": "641bb3af71be2af70ebf96a6b0fc164915b1f8e1",
   "addedFunctions": 182,
   "addedTests": 187,
-  "previousVerifiedAddedTests": 181,
+  "previousVerifiedAddedTests": 187,
   "completeModels": 0,
-  "next": "SM09 approved checklist audit and SM10 source review",
+  "next": "SM10 persons, dynasties, succession and authority",
   "limitations": [
-    "New tests pending CI",
-    "Distance, reconciliation and revival are candidate formulas",
-    "Two-state propagation illustrative only",
+    "Preliminary coverage only",
     "No world-state integration"
   ]
 }
