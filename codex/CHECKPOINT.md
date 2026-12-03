@@ -104,3 +104,5 @@ Batch 102: batch 101 CI 47160245117 passed. SM13 C-D rows 19-38 reviewed. Six po
 Batch 103: batch 102 CI 47160803349 passed. SM13 E-F rows 39-64 reviewed; seven civilian/social continuity evidence contracts and seven tests registered, original provisional fatigue weights registered but not applied. Historical count 518. Deduplication is local referral only, not global death ledger enforcement. No new coefficients. CI/Pages pending. Next G-H review.
 
 Batch 104: batch 103 CI 47161202971 passed. SM13 G-H rows 65-86 reviewed; seven political continuity and historical classification evidence contracts and seven tests registered. Historical count 525. Scope deduplication only participant IDs, not overlapping population/economy records. No new coefficients. CI/Pages pending. Next I-J review.
+
+Batch 105: batch 104 CI 47229953694 passed. SM13 I-J rows 87-112 reviewed; six peace/social/history evidence contracts and six tests registered. Historical count 531. Liberation failure count and authority transfer remain unmapped pending source/owner review; no new coefficients. CI/Pages pending. Next K and candidate audit.
