@@ -1,0 +1,7 @@
+const id=x=>{if(typeof x!=='string'||!x.trim())throw new TypeError('id');return x};
+const amount=x=>{if(!Number.isFinite(x)||x<0)throw new RangeError('amount');return x};
+const share=x=>{if(amount(x)>1)throw new RangeError('share');return x};
+const result=(name,data)=>({lawId:'WL-SM17-'+name,hazard:null,...data,effects:[]});
+export function assessCreativeResources(x){const deficits=[];for(const k of ['labor','time','equipment','materials']){const required=amount(x.required[k]),available=amount(x.available[k]);if(required>available)deficits.push(k)}return result('CREATIVE-RESOURCES',{projectId:id(x.projectId),deficits,feasible:!deficits.length,consumeResources:false})}
+export function describeCreationEvidence(x){return result('CREATION-EVIDENCE',{regionId:id(x.regionId),artistId:id(x.artistId),historicalEventIds:[...new Set(x.historicalEventIds.map(id))],expressionFreedom:share(x.expressionFreedom),censorship:share(x.censorship),persecution:share(x.persecution),minimumStatePopulationRequired:false,automaticHardshipBonus:false})}
+export function describeTransmissionEvidence(x){return result('TRANSMISSION-EVIDENCE',{cultureId:id(x.cultureId),from:id(x.from),to:id(x.to),contact:share(x.contact),attractiveness:share(x.attractiveness),transport:share(x.transport),acceptance:share(x.acceptance),currentPrevalence:share(x.currentPrevalence),targetPrevalence:share(x.targetPrevalence),elapsedYears:amount(x.elapsedYears),instantAssimilation:false})}
