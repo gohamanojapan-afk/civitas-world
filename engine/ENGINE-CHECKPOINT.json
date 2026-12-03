@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-13A",
-  "previousVerifiedCommit": "9e9c9606a18a9b3a0ba21f5de3a382ea582d13ad",
-  "addedFunctions": 237,
-  "addedTests": 244,
-  "previousVerifiedAddedTests": 237,
+  "phase": "ME-13B",
+  "previousVerifiedCommit": "f96ec78ba28227ceb40ad4564f36f359928991aa",
+  "addedFunctions": 244,
+  "addedTests": 251,
+  "previousVerifiedAddedTests": 244,
   "completeModels": 0,
-  "next": "SM12 cooperation, treaty compliance and economic diplomacy",
+  "next": "SM12 reconciliation, sanctions and foreign support",
   "limitations": [
     "New tests pending CI",
-    "Memory uses constant input and capped score",
-    "Threat weights provisional",
+    "Cooperation and mediation coefficients provisional",
+    "Constant event rate approximation",
     "No world-state integration"
   ]
 }

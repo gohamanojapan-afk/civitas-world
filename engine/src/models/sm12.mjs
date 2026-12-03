@@ -31,3 +31,18 @@ export function commonThreat(a,b){if(a.length!==b.length)throw new RangeError('a
 export function treatyUtility(benefit,cost,risk){return finite(nonnegative(benefit,'benefit')-nonnegative(cost,'cost')-nonnegative(risk,'risk'),'utility')}
 // §33: concentration of positive import volumes.
 export function importConcentration(volumes){const total=finite(volumes.reduce((s,v)=>s+nonnegative(v,'volume'),0),'total');return total===0?null:volumes.reduce((s,v)=>s+(v/total)**2,0)}
+
+// G: illustrative cooperation index, not a treaty probability.
+export function cooperationIndex(values,weights,offset,scale){if(values.length!==6||weights.length!==6)throw new RangeError('six axes');finite(offset,'offset');if(nonnegative(scale,'scale')===0)throw new RangeError('scale');const z=finite(values.reduce((s,v,i)=>{if(i===0){finite(v,'ideology');if(Math.abs(v)>1)throw new RangeError('ideology')}else fraction(v,'axis');return s+(i===1?-1:1)*v*nonnegative(weights[i],'weight')},0)-offset,'signal');return 1/(1+Math.exp(-z/scale))}
+// §27: separate intent and capability, no automatic breach decision.
+export function treatyComplianceProfile(intent,capacity){return {intent:fraction(intent,'intent'),capacity:fraction(capacity,'capacity')}}
+// §39: mutually acceptable options, no forced choice.
+export function acceptableNegotiationOptions(options,reservations){if(!reservations.length)throw new RangeError('parties');reservations.forEach(v=>finite(v,'reservation'));return options.filter(o=>{sameLength(o.utilities,reservations);o.utilities.forEach(v=>finite(v,'utility'));return o.utilities.every((v,i)=>v>=reservations[i])})}
+// §42: candidate mediation score.
+export function mediationCapacity(values,weights){if(values.length!==4||weights.length!==4)throw new RangeError('four axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
+// §46: six separate concentration measures.
+export function worldInfluenceConcentration(domains){if(domains.length!==6)throw new RangeError('six domains');return domains.map(importConcentration)}
+// §56: domestic resource burden.
+export function externalCapacity(base,burden){return nonnegative(base,'capacity')*(1-fraction(burden,'burden'))}
+// §61: constant structural target and event-rate forcing, bounded at end.
+export function diplomaticRelationAfter(current,target,alpha,eventRate,years,min,max){[current,target,eventRate,min,max].forEach(v=>finite(v,'axis'));if(min>=max||current<min||current>max||target<min||target>max)throw new RangeError('bounds');nonnegative(alpha,'alpha');nonnegative(years,'years');const step=alpha===0?years:-Math.expm1(-alpha*years)/alpha;return Math.max(min,Math.min(max,finite(current*Math.exp(-alpha*years)+alpha*target*step+eventRate*step,'relation')))}
