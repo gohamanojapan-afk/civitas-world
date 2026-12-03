@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/science-development.mjs';
+test('knowledge balance',()=>{const x={field:'medicine',before:10,research:2,transfer:3,spillover:1,loss:2,after:14};assert.equal(m.validateKnowledgeBalance(x).after,14);assert.throws(()=>m.validateKnowledgeBalance({...x,after:15}))});
+test('research return external',()=>assert.equal(m.describeResearchReturn({investment:2,complexity:1,output:1,calculationRef:'c'}).computed,false));
+test('discovery not implementation',()=>assert.equal(m.proposeScientificDiscovery({field:'medicine',researcherId:'p',calculationRef:'c',probability:1,draw:0}).automaticImplementation,false));
+test('record cannot parent itself',()=>assert.throws(()=>m.describeKnowledgeRecord({recordId:'r',kind:'theory',parentIds:['r']})));
+test('name provenance',()=>assert.equal(m.describeScienceName({recordId:'r',basis:'origin',name:'example'}).generated,false));
+test('production shortage',()=>{const inputs=Object.fromEntries(['equipment','labor','materials','energy','skills'].map(k=>[k,{required:1,available:0}]));assert.throws(()=>m.validateTechnologyProduction({technologyId:'t',inputs,output:1}));assert.equal(m.validateTechnologyProduction({technologyId:'t',inputs,output:0}).committed,false)});
+test('technology decline',()=>assert.equal(m.describeTechnologyContinuity({technologyId:'t',before:.8,after:.2,maintenance:0,parts:0,skills:0,price:1,supply:0,demand:1,socialInfluence:.5}).decline,true));
+test('competition coexistence',()=>assert.equal(m.describeTechnologyCompetition({technologyIds:['a','b'],assessmentRef:'e'}).coexistenceAllowed,true));
+test('revolution multiple sectors',()=>assert.throws(()=>m.proposeIndustrialRevolutionReview({sectorIds:['a','a']})));
+test('impact referral',()=>assert.equal(m.describeTechnologyImpact({technologyId:'t',assessmentRef:'a'}).committed,false));
