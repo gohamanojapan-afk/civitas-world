@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/history-governance.mjs';
+test('eleven provisional candidates not automatically applied',()=>{const r=m.describeHistoryParameters();assert.equal(Object.keys(r.parameters).length,11);assert.equal(r.applyAutomatically,false);assert.deepEqual(r.memoryCoefficientOwners,['SM-12','SM-17'])});
+test('missing references and duplicate ids detected',()=>{const r=m.verifyHistoryReferences({eventIds:['a','a'],references:['a','b','b']});assert.equal(r.duplicateEventIds,true);assert.deepEqual(r.missingReferences,['b']);assert.equal(r.longRunVerified,false)});
+test('all model references not connected',()=>{const r=m.describeHistoryIntegration();assert.equal(r.modelIds.length,17);assert.equal(r.connected,false);assert.equal(r.writeAuthorityGranted,false)});
