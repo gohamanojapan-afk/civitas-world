@@ -168,3 +168,6 @@ Run 47048240327 failed because ScienceBase files array contains only thumbnail; 
 
 ## GEO-06 assessment province center links
 Run 47053910125 passed 80 continuous and 282 conventional polygon records; Pages 47053907401 succeeded. Official service describes assessment geography, not deposits. Candidate EPSG:4326 point intersection uses permanent tile centers, records repairs, unique feature IDs and coverage counts. Geographic planar interpretation and antimeridian crossing require separate audit before acceptance. No offshore snapping, stock assignment or derived publication.
+
+## GEO-06 coal candidate
+Petroleum run 47054399450 passed; Pages 47054397741 passed. GEM Global Coal Mine Tracker https://globalenergymonitor.org/projects/global-coal-mine-tracker is modern mine evidence, not geological coalfield coverage. Probe third-party ArcGIS April 2023 upload, provenance/license unverified; summary only. Use spherical index, retain unmatched/ambiguous, status counts and hashes; no stock or historical mine assumptions. Official current GEM download preferred for final acceptance.

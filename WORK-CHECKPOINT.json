@@ -65,7 +65,8 @@
     "Energy metadata run 47047260802 failed HTTP 403 at USGS XML endpoint; Pages 47047256585 succeeded. Official catalog confirms public-domain license for petroleum system dataset. Try ScienceBase JSON item endpoint; validate identity and file list.",
     "GEO-06 ScienceBase run 47047547706 and Pages 47047545702 succeeded; TPS item contains only JPG/XML. Added DOI resolution and shapefile inventory probe for separate world geologic provinces release P9RMSU2R.",
     "GEO-06 run 47048240327 failed: ScienceBase files list only thumbnail despite web shapefile extension. Pages 47048238600 succeeded. Probe official USGS assessment FeatureServer layers 1 and 2, paginated actual polygon retrieval, summary only.",
-    "GEO-06 run 47053910125 succeeded: 80 continuous and 282 conventional USGS assessment province polygons; Pages 47053907401 succeeded. Added candidate center-point association, geometry repair counts and ID checks; antimeridian audit pending."
+    "GEO-06 run 47053910125 succeeded: 80 continuous and 282 conventional USGS assessment province polygons; Pages 47053907401 succeeded. Added candidate center-point association, geometry repair counts and ID checks; antimeridian audit pending.",
+    "GEO-06 petroleum run 47054399450 succeeded: 4518 continuous and 10050 conventional linked tiles, 317 matched features, zero repairs; Pages 47054397741 succeeded. Added coal point candidate probe using shared spherical index."
   ],
   "unverified": [
     "browser runtime",
