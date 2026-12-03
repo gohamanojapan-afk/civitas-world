@@ -1,14 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-13E",
+  "phase": "ME-14A",
   "previousVerifiedCommit": "220cb3fe344ebe6b9bdc3772211b2f99104fc7d6",
-  "addedFunctions": 255,
-  "addedTests": 262,
+  "addedFunctions": 261,
+  "addedTests": 268,
   "previousVerifiedAddedTests": 262,
   "completeModels": 0,
-  "next": "SM13 war, military and occupation numerical kernels",
+  "next": "SM13 civilian economic effects and recovery",
   "limitations": [
-    "Preliminary coverage only",
-    "No world-state integration"
+    "New tests pending CI",
+    "Constant fatigue rates",
+    "No ledger or world-state integration"
   ]
 }
