@@ -1,17 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-13D",
-  "previousVerifiedCommit": "958b29c27174cbfacac15f0ef65628dbfc9c9346",
+  "phase": "ME-13E",
+  "previousVerifiedCommit": "220cb3fe344ebe6b9bdc3772211b2f99104fc7d6",
   "addedFunctions": 255,
   "addedTests": 262,
-  "previousVerifiedAddedTests": 257,
+  "previousVerifiedAddedTests": 262,
   "completeModels": 0,
-  "next": "SM12 approved requirement coverage audit",
+  "next": "SM13 war, military and occupation numerical kernels",
   "limitations": [
-    "New tests pending CI",
-    "Domestic groups must be disjoint",
-    "Crisis exposure is not event propagation",
-    "Policy inertia provisional",
+    "Preliminary coverage only",
     "No world-state integration"
   ]
 }
