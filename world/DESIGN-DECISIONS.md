@@ -231,3 +231,6 @@ Semantic run 47097065105 and Pages 47097062940 passed. Candidate adapter indexes
 
 ## GEO-09 reference snapshot isolation
 Adapter run 47097629404 and Pages 47097626642 passed 174816 reads. Clone reference rows at construction as well as on retrieval to isolate caller input mutations; test nested arrays, null preservation and duplicate rejection. Additional memory cost not benchmarked. No engine or UI wiring.
+
+## GEO-09 reference performance diagnostic
+Snapshot isolation run 47098555748 and Pages 47098553657 passed. Measure adapter construction, full reference traversal, heap and RSS before/after construction in Node CI with explicit GC. No arbitrary performance threshold; not a browser or smartphone benchmark. No runtime changes.

@@ -8,6 +8,7 @@ on:
       - '.github/workflows/geo-09.yml'
       - 'world/geography-reference.mjs'
       - 'scripts/test-geography-reference.mjs'
+      - 'scripts/benchmark-geography-reference.mjs'
       - 'world/data/**'
       - 'world/maps/**'
   workflow_dispatch:
@@ -27,3 +28,5 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-geography-reference.mjs
+
+      - run: node --expose-gc scripts/benchmark-geography-reference.mjs
