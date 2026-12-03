@@ -9333,7 +9333,13 @@
       "ordinal": 19,
       "text": "学術機関=八種類の学術機関の自然成立",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-15-ACADEMIC-INSTITUTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
@@ -9417,7 +9423,13 @@
       "ordinal": 31,
       "text": "科学的発見=研究者・知識・設備・需要による確率的発見",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-15-DISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
@@ -9438,7 +9450,13 @@
       "ordinal": 34,
       "text": "独立発見=複数文明における同一原理の独立発見",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-15-DISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
@@ -9690,7 +9708,13 @@
       "ordinal": 70,
       "text": "知識再発見=旧文書・翻訳・研究による休眠知識再発見",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-15-KNOWLEDGE-REDISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-15",
@@ -10656,7 +10680,13 @@
       "ordinal": 67,
       "text": "災害分類=正式仕様18の八種類の自然災害",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-16-DISASTER",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-16",
@@ -10670,14 +10700,26 @@
       "ordinal": 69,
       "text": "災害確率=地質・気象・環境による確率的災害発生",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-16-DISASTER",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-16",
       "ordinal": 70,
       "text": "災害非強制性=固定年代の自然災害発生を禁止",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-16-DISASTER",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-16",
@@ -12441,7 +12483,13 @@
       "ordinal": 81,
       "text": "歴史再発見=失われた歴史資料の再発見",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-18-HISTORICAL-REDISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-18",

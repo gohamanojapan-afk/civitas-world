@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {laws,evaluateKnowledgeDisaster,disasterTypes,institutionTypes} from '../src/knowledge-disaster.mjs';
+const fixture=id=>({factors:Object.fromEntries(laws[id].factors.map(k=>[k,.5])),conditions:[{id:'fixture',met:true}],hazardPerYear:.3,kind:id==='DISASTER'?'flood':'university',regionId:'r1'});
+for(const id of Object.keys(laws))test(id+' pure proposal',()=>{const x=fixture(id),before=JSON.stringify(x);assert.equal(evaluateKnowledgeDisaster(id,x).hazard,['DISCOVERY','DISASTER'].includes(id)?.3:null);assert.equal(JSON.stringify(x),before);x.conditions[0].met=false;assert.deepEqual(evaluateKnowledgeDisaster(id,x).effects,[])});
+test('eight disaster categories',()=>{for(const kind of disasterTypes){const x=fixture('DISASTER');x.kind=kind;assert.equal(evaluateKnowledgeDisaster('DISASTER',x).kind,kind)}});
+test('eight institution categories',()=>{for(const kind of institutionTypes){const x=fixture('ACADEMIC-INSTITUTION');x.kind=kind;assert.equal(evaluateKnowledgeDisaster('ACADEMIC-INSTITUTION',x).kind,kind)}});
+test('historical evidence does not certify claim',()=>assert.deepEqual(evaluateKnowledgeDisaster('HISTORICAL-REDISCOVERY',fixture('HISTORICAL-REDISCOVERY')).effects,['propose-historical-evidence-discovery']));
