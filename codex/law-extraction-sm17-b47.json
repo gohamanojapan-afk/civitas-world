@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0588-assistant.txt",
+  "blob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+  "rows": [
+    {
+      "model": "SM-17",
+      "ordinal": 1,
+      "section": 1,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 2,
+      "section": 2,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 4,
+      "section": 2,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 7,
+      "section": 4,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 9,
+      "section": 4,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 12,
+      "section": 6,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 13,
+      "section": 6,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 16,
+      "section": 4,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 18,
+      "section": 7,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 19,
+      "section": 8,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 21,
+      "section": 9,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 22,
+      "section": 9,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 28,
+      "section": 12,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 29,
+      "section": 12,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 30,
+      "section": 13,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 31,
+      "section": 13,
+      "mode": "partial-contract"
+    }
+  ]
+}
