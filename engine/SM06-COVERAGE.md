@@ -4,7 +4,7 @@ Pinned source: 0566-assistant.txt, old tree 3c90c6ae67ea91a4aba3077b63ddeb5ab1c7
 
 | ID | Approved item | Status | Evidence / gap |
 |---|---|---|---|
-| 1 | 貨幣成立 | pending | 物々交換・商品貨幣・信用取引からの貨幣の自然成立 |
+| 1 | 貨幣成立 | partial | moneyFormationHazard |
 | 2 | 貨幣機能 | pending | 交換手段・価値尺度・価値保存・債務決済の独立評価 |
 | 3 | 通貨発行 | pending | 国家・銀行・商家・宗教組織・地方共同体による通貨発行 |
 | 4 | 通貨信用 | partial | currencyTrustTarget |
@@ -27,7 +27,7 @@ Pinned source: 0566-assistant.txt, old tree 3c90c6ae67ea91a4aba3077b63ddeb5ab1c7
 | 21 | 銀行収益 | partial | bankIncome |
 | 22 | 信用拡張 | partial | collateralHeadroom |
 | 23 | 信用収縮 | partial | lendingHeadroom |
-| 24 | 銀行危機 | pending | 流動性不足・債務超過・取り付け・連鎖破綻の分離 |
+| 24 | 銀行危機 | partial | bankStress |
 | 25 | 中央銀行成立 | pending | 決済安定・通貨統一・金融危機対応による中央銀行の自然成立 |
 | 26 | 中央銀行制度 | pending | 政策目的・独立性・発行権・政府との関係を管理 |
 | 27 | 金融政策 | partial | taylorRate |
@@ -66,7 +66,7 @@ Pinned source: 0566-assistant.txt, old tree 3c90c6ae67ea91a4aba3077b63ddeb5ab1c7
 | 60 | 為替形成 | partial | exchangeRateAfter |
 | 61 | 為替制度 | pending | 変動・固定・管理変動・通貨バスケット・共通通貨を許容 |
 | 62 | 購買力平価 | partial | purchasingPowerParity |
-| 63 | 為替波及 | pending | 輸出入価格・購買力・企業収益・外貨債務への影響 |
+| 63 | 為替波及 | partial | foreignCurrencyValue |
 | 64 | 国際収支 | partial | internationalBalanceResidual |
 | 65 | 対外資産 | partial | externalNetAssetsAfter |
 | 66 | 国際資本移動 | pending | 期待収益・信用・制度・政治リスクによる資本移動 |

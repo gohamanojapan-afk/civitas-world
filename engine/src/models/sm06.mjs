@@ -95,3 +95,10 @@ export function observedMoneyVelocity(nominalOutput,moneyStock){nonnegative(nomi
 // Candidate fixed-basket index; no causal money-to-price assignment.
 export function fixedBasketPriceIndex(basket){let base=0,current=0;for(const g of basket){const q=nonnegative(g.quantity,'quantity');base+=q*nonnegative(g.basePrice,'base price');current+=q*nonnegative(g.currentPrice,'current price')}finite(base,'base');finite(current,'current');return base===0?null:finite(current/base,'index')}
 export function periodInflation(previous,current){nonnegative(previous,'previous');nonnegative(current,'current');if(previous===0)return null;return finite(current/previous-1,'inflation')}
+
+// §§1–3: formation hazard only; no event execution.
+export function moneyFormationHazard(base,utility,sensitivity,threshold){nonnegative(base,'base hazard');nonnegative(sensitivity,'sensitivity');finite(utility,'utility');finite(threshold,'threshold');if(sensitivity===0)return base/2;const z=sensitivity*(utility-threshold);return base/(1+Math.exp(-z))}
+// §24: separate liquidity and solvency diagnostics.
+export function bankStress(assets,liabilities,liquidAssets,due){for(const v of [assets,liabilities,liquidAssets,due])if(typeof v!=='bigint'||v<0n)throw new RangeError('integer amounts required');if(liquidAssets>assets)throw new RangeError('liquid assets exceed assets');return {equity:assets-liabilities,liquidityGap:due>liquidAssets?due-liquidAssets:0n,insolvent:assets<liabilities}}
+// §63: domestic currency per foreign unit.
+export function foreignCurrencyValue(amount,rate){nonnegative(rate,'exchange rate');if(rate===0)throw new RangeError('positive exchange rate required');return finite(finite(amount,'foreign amount')*rate,'domestic value')}
