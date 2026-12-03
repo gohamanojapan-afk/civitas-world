@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/audit-regions.py'
+      - 'scripts/audit-region-compactness.py'
       - '.github/workflows/geo-08.yml'
   workflow_dispatch:
 permissions:
@@ -13,3 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/audit-regions.py
+      - run: python scripts/audit-region-compactness.py

@@ -192,3 +192,6 @@ Water run 47060482181 and Pages 47060480365 passed: 70866 water candidates, 2081
 
 ## GEO-08 existing region partition audit
 GEO-07 run 47065544110 and Pages 47065542034 passed. Audit existing region partition before replacing it: exact tile ownership, connected membership, approved size 1–12, area conservation, aggregated region adjacency with underlying tile-edge counts. Preserve existing region IDs and permanent tile graph. Local candidate only; compactness, terrain/watershed/climate-aware grouping, sovereignty and adaptive split/merge stock conservation pending. No model coefficients or state migration.
+
+## GEO-08 compactness and split geometry audit
+Run 47067639428 and Pages 47067637786 passed: 3405 regions, 3162 nominal nine-tile regions, 8862 region edges, 35499 cross-region tile edges. Measure internal/boundary mesh edges and maximum center distance; test connected singleton removal and recombination for every non-singleton region with area conservation. Diagnostic only, no live partition mutation or dynamic stock allocation. No compactness threshold invented. Climate/watershed-aware grouping and sovereignty/stock contracts pending.
