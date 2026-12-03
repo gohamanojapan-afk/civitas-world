@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/cultural-heritage.mjs';
+test('twelve heritage kinds',()=>{assert.equal(m.heritageKinds.length,12);assert.equal(m.describeHeritage({heritageId:'h',kind:'law',creatorId:'c',year:1,originId:'r'}).kind,'law')});
+test('eight independent value axes',()=>assert.equal(Object.keys(m.assessHeritageValue({heritageId:'h',axes:{artistic:1,historical:0,sacred:1,ethnicSymbolism:0,politicalInfluence:1,internationalRecognition:0,historicalAccuracy:1,preservation:0}}).axes).length,8));
+test('physical and legal ownership differ',()=>assert.equal(m.describeHeritageOwnership({heritageId:'h',physicalOwner:'a',legalOwner:'b'}).axes.legalOwner,'b'));
+test('return referred to diplomacy',()=>assert.deepEqual(m.proposeHeritageReturn({heritageId:'h',claimant:'a',holder:'b',evidenceId:'e',accepted:true}).effects,['refer-to-SM12']));
+test('copy needs distinct identity and resources',()=>{const a={available:1,required:1};const x={originalId:'o',copyId:'c',kind:'copy',resources:{materials:a,labor:a,equipment:a},accepted:true};assert.equal(m.proposeHeritageCopy(x).originalInformationLoss,false);assert.throws(()=>m.proposeHeritageCopy({...x,copyId:'o'}));assert.throws(()=>m.proposeHeritageCopy({...x,resources:{...x.resources,labor:{available:0,required:1}}}))});
+test('preservation factors independent',()=>assert.equal(m.assessCulturePreservation({cultureId:'c',factors:{library:0,museum:0,school:0,religiousFacility:0,publication:0,oralTradition:1}}).factors.oralTradition,1));
+test('lost culture retains system history',()=>assert.equal(m.describeCultureStatus({cultureId:'c',status:'lost',knownToActors:false}).systemHistoryRetained,true));
