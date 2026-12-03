@@ -21,3 +21,14 @@ export function uniqueCausalContribution(entries){const scores=new Map();for(con
 export function civilizationProsperity(values,weights){sameLength(values,weights);if(values.length!==8)throw new RangeError('eight axes');values.forEach(v=>fraction(v,'capacity'));weights.forEach(w=>fraction(w,'weight'));if(Math.abs(weights.reduce((s,w)=>s+w,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>weights[i]===0?s:s*Math.pow(v,weights[i]),1)}
 // §10 duration of continuously satisfied conditions; no event emission.
 export function continuousConditionDuration(previous,satisfied,years){nonnegative(previous,'duration');nonnegative(years,'years');if(typeof satisfied!=='boolean')throw new TypeError('condition');return satisfied?finite(previous+years,'duration'):0}
+
+// §17 exact solution for constant reactivation rate; no fixed stock cap.
+export function historicalMemoryAfter(memory,decay,reactivation,years){[memory,decay,reactivation,years].forEach(v=>nonnegative(v,'memory input'));return finite(decay===0?memory+reactivation*years:memory*Math.exp(-decay*years)+reactivation*(-Math.expm1(-decay*years))/decay,'memory')}
+// §11 candidate state transition; permanent records belong to chronicle.
+export function legacyConditionAfter(active,duration,score,enter,exit,required,years){if(typeof active!=='boolean')throw new TypeError('active');[score,enter,exit].forEach(v=>fraction(v,'score'));[duration,required,years].forEach(v=>nonnegative(v,'duration'));if(exit>=enter)throw new RangeError('threshold order');if(active)return {active:score>exit,duration:0,eligible:false};const next=continuousConditionDuration(duration,score>=enter,years);const eligible=score>=enter&&next>=required;return {active:eligible,duration:eligible?0:next,eligible}}
+// §14 candidate count of impaired capacities; thresholds external.
+export function impairedCivilizationAxes(values,thresholds){sameLength(values,thresholds);if(values.length!==8)throw new RangeError('eight axes');return values.map((v,i)=>fraction(v,'capacity')<fraction(thresholds[i],'threshold')).filter(Boolean).length}
+// §21 magnitude and moral assessment remain separate.
+export function personHistoricalProfile(impacts,assessment){if(impacts.length!==8)throw new RangeError('eight axes');finite(assessment,'assessment');if(Math.abs(assessment)>1)throw new RangeError('assessment range');return {impacts:impacts.map(v=>fraction(v,'impact')),assessment}}
+// §18 reconciliation changes memory intensity, not event facts.
+export function reconciledHistoricalMemory(gratitude,grievance,reconciliation){return {gratitude:nonnegative(gratitude,'gratitude'),grievance:nonnegative(grievance,'grievance')*(1-fraction(reconciliation,'reconciliation'))}}
