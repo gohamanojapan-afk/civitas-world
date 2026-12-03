@@ -1,14 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-08D",
+  "phase": "ME-09A",
   "previousVerifiedCommit": "e9afe86576681407f45bd723c518e64b06bba53e",
-  "addedFunctions": 133,
-  "addedTests": 136,
+  "addedFunctions": 139,
+  "addedTests": 142,
   "previousVerifiedAddedTests": 136,
   "completeModels": 0,
-  "next": "SM08 source review and remaining SM07 kernels",
+  "next": "SM08 class transitions and party organization",
   "limitations": [
-    "Checklist preliminary; no full implementation claims",
+    "New tests pending CI",
+    "Accessible ideology set and unaffiliated option supplied by caller",
     "No world-state integration"
   ]
 }
