@@ -1,0 +1,13 @@
+import {describeStochasticLaw} from './contract.mjs';
+const sources={'SM-03':['0560','d8466f376e9bc40516fbbbcb1233149f618acb42'],'SM-05':['0564','e721bf2b9d95ab2b34f5732a8fdae3fbade26942'],'SM-06':['0566','3cef5cb319e435d2f88e9cde6d141be45aec6272']};
+const rows=[["SM-03","RETURN-MIGRATION",23,[23],["attachment","safety","recovery","propertyReturn","family","support","settlement"],[],"propose-return-migration"],["SM-03","ETHNIC-FORMATION",33,[33,36],["identity","history","culture","inheritance","recognition"],[],"propose-new-ethnic-identity"],["SM-03","ETHNIC-BRANCH",34,[34],["isolation","languageChange","history","institutions","religion","identity"],[],"propose-ethnic-branch"],["SM-03","ETHNIC-REVIVAL",35,[35],["memory","literature","religiousSites","historicalRecords","diaspora","languageEducation","homelandAttachment"],[],"propose-ethnic-revival"],["SM-05","CITY-FORMATION",1,[1],["food","population","transport","employment","waterHabitability","administration","religionCulture","knowledge"],["residentPopulation","survivalBase"],"propose-city-formation"],["SM-05","METROPOLITAN-FORMATION",8,[8],["migration","commuting","trade","travelTime","sharedLivingArea"],["sustainedConnectivity"],"propose-metropolitan-area"],["SM-05","INDUSTRIAL-REVOLUTION",24,[24],["productivity","manufacturing","energy","technologyDiffusion","structuralChange"],["sustainedChange"],"propose-industrial-revolution"],["SM-06","CURRENCY-CRISIS",68,[68],["reserveShortage","capitalOutflow","foreignDebtRepayment","pegDoubt"],[],"propose-currency-crisis"]];
+export const laws=Object.freeze(Object.fromEntries(rows.map(([model,id,section,ordinals,factors,required,effect])=>[id,Object.freeze({id:'WL-'+model+'-'+id,source:Object.freeze({commit:'c33b627c09d8c448132af504b7f183193d99a16f',path:'docs/approved_sources/transcript/'+sources[model][0]+'-assistant.txt',blob:sources[model][1],section}),ordinals:Object.freeze(ordinals),factors:Object.freeze(factors),required:Object.freeze(required),effect})])));
+export const ethnicFormationReference=Object.freeze({score:70,years:20,status:'provisional-validation-candidate'});
+export function evaluatePopulationEconomy(id,input){
+ const law=Object.hasOwn(laws,id)?laws[id]:null;
+ if(!law||!input||!input.factors||!Array.isArray(input.conditions))throw new TypeError('invalid input');
+ for(const k of law.factors)if(!Number.isFinite(input.factors[k]))throw new TypeError('invalid factor '+k);
+ const conditions=[...input.conditions];
+ for(const k of law.required){if(typeof input.required?.[k]!=='boolean')throw new TypeError('missing prerequisite '+k);conditions.push({id:k,met:input.required[k]});}
+ return {lawId:law.id,...describeStochasticLaw({conditions,hazardPerYear:input.hazardPerYear,effects:[law.effect]})};
+}

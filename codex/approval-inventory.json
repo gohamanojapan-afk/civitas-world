@@ -760,7 +760,13 @@
       "ordinal": 23,
       "text": "帰還移住=安全回復・故郷への帰属・資産・政策による帰還",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-03-RETURN-MIGRATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
@@ -830,28 +836,52 @@
       "ordinal": 33,
       "text": "民族形成=持続的な共同体意識・文化的特徴・自己認識による新民族形成",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-03-ETHNIC-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 34,
       "text": "民族分岐=地域分離・言語変化・歴史経験による民族分岐",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-03-ETHNIC-BRANCH",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 35,
       "text": "民族復興=休眠した民族・言語・帰属意識の再活性化",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-03-ETHNIC-REVIVAL",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 36,
       "text": "民族系譜=新民族の複数起源と旧民族の永久ID保存",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-03-ETHNIC-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
@@ -1355,7 +1385,13 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-05：都市形成=人口・食糧余剰・交易・行政・宗教・産業による都市の自然形成",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-05-CITY-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
@@ -1404,7 +1440,13 @@
       "ordinal": 8,
       "text": "都市圏形成=通勤・交易・物流・生活圏による行政境界を越えた都市圏形成",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-05-METROPOLITAN-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
@@ -1516,7 +1558,13 @@
       "ordinal": 24,
       "text": "産業革命=持続的な複合技術革新と産業構造変化による産業革命",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-05-INDUSTRIAL-REVOLUTION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
@@ -2314,7 +2362,13 @@
       "ordinal": 68,
       "text": "通貨危機=外貨不足・資本流出・固定相場維持困難による通貨危機",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-06-CURRENCY-CRISIS",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",

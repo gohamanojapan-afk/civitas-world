@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {laws,evaluatePopulationEconomy,ethnicFormationReference} from '../src/population-economy.mjs';
+const fixture=id=>({factors:Object.fromEntries(laws[id].factors.map(k=>[k,.5])),required:Object.fromEntries(laws[id].required.map(k=>[k,true])),conditions:[{id:'fixture',met:true}],hazardPerYear:.3});
+for(const id of Object.keys(laws))test(id+' pure proposal',()=>{const x=fixture(id),before=JSON.stringify(x);assert.equal(evaluatePopulationEconomy(id,x).hazard,.3);assert.equal(JSON.stringify(x),before);x.conditions[0].met=false;assert.deepEqual(evaluatePopulationEconomy(id,x).effects,[])});
+test('city requires survival base even at high hazard',()=>{const x=fixture('CITY-FORMATION');x.required.survivalBase=false;x.hazardPerYear=100;assert.equal(evaluatePopulationEconomy('CITY-FORMATION',x).hazard,0)});
+test('industrial revolution requires sustained change',()=>{const x=fixture('INDUSTRIAL-REVOLUTION');x.required.sustainedChange=false;assert.equal(evaluatePopulationEconomy('INDUSTRIAL-REVOLUTION',x).eligible,false)});
+test('ethnic reference remains provisional',()=>assert.equal(ethnicFormationReference.status,'provisional-validation-candidate'));
