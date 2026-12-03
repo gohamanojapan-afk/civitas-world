@@ -18,3 +18,16 @@ export function socialBurden(values,weights){if(values.length!==7||weights.lengt
 export function warSocialProfile(fatigue,support){return {fatigue:fraction(fatigue,'fatigue'),support:fraction(support,'support')}}
 // §25: physical and economic losses are separate.
 export function capitalLossProfile(physical,value){return {physical:nonnegative(physical,'physical loss'),value:nonnegative(value,'value loss')}}
+
+// §31: exact fiscal accounting, not a ledger mutation.
+export function occupationFiscalBalance(revenue,costs){if(costs.length!==4)throw new RangeError('four cost categories');for(const v of [revenue,...costs])if(typeof v!=='bigint'||v<0n)throw new RangeError('nonnegative bigint');const cost=costs.reduce((s,v)=>s+v,0n);return {cost,balance:revenue-cost}}
+// §49: six independent outcome axes, no single winner flag.
+export function warOutcomeProfile(values){if(values.length!==6)throw new RangeError('six axes');return values.map(v=>fraction(v,'outcome'))}
+// §51: candidate recovery index; coefficients external.
+export function recoveryCapacity(values,weights){if(values.length!==10||weights.length!==10)throw new RangeError('ten axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'resource')*weights[i],0)}
+// §15: outstanding debt persists until an explicit repayment.
+export function outstandingWarDebt(previous,issued,repaid){for(const v of [previous,issued,repaid])if(typeof v!=='bigint'||v<0n)throw new RangeError('nonnegative bigint');if(repaid>previous+issued)throw new RangeError('excess repayment');return previous+issued-repaid}
+// §54: independent civilian civilization functions.
+export function civilizationRecoveryProfile(values){if(values.length!==5)throw new RangeError('five axes');return values.map(v=>fraction(v,'function'))}
+// §28: independent territorial state axes.
+export function territorialStateProfile(values){if(values.length!==5)throw new RangeError('five axes');return values.map(v=>fraction(v,'state'))}

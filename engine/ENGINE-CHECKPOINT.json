@@ -1,15 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-14A",
-  "previousVerifiedCommit": "220cb3fe344ebe6b9bdc3772211b2f99104fc7d6",
-  "addedFunctions": 261,
-  "addedTests": 268,
-  "previousVerifiedAddedTests": 262,
+  "phase": "ME-14B",
+  "previousVerifiedCommit": "6cf7fabf9f1245995eec76a1aaaae4ad8eee20f4",
+  "addedFunctions": 267,
+  "addedTests": 274,
+  "previousVerifiedAddedTests": 268,
   "completeModels": 0,
-  "next": "SM13 civilian economic effects and recovery",
+  "next": "SM13 remaining social and historical kernels",
   "limitations": [
     "New tests pending CI",
-    "Constant fatigue rates",
+    "Recovery weights candidate",
     "No ledger or world-state integration"
   ]
 }
