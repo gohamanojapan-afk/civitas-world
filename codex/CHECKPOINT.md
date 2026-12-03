@@ -2,3 +2,5 @@
 Batch 50 CI and Pages passed. Batch 51: eight SM17 adapters, sixteen extraction rows; 286 cumulative started, 366 extraction rows. External assessment and dedup, heritage recognizer IDs not verified as civilizations, minimum two is literal multiple interpretation; no automatic era transitions, no new coefficients or state writes. Referrals not wired. CI pending. Next SM18; SM17 remains partial. No other line modified.
 
 Batch 52: three SM18 foundation adapters, ten partial extraction rows; 289 cumulative started, 376 extraction rows. CI 47148024145 passed before ledger update. Pages unverified. Permanent storage, evidence authenticity and engine wiring unresolved. Next SM18 NEWS and historical importance.
+
+Batch 53: four SM18 evaluation adapters, eleven partial extraction rows; 293 cumulative started, 387 extraction rows. Six tests added. Scores supplied externally; weighting, exceptional correction, causal dedup and persistence unresolved. No new coefficients or state writes. CI and Pages pending. Next SM18 LEGACY.
