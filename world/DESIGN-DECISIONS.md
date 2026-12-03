@@ -246,3 +246,6 @@ Retained memory run 47103878814 and Pages 47103877177 passed. Add sequential asy
 
 ## GEO-09 shared identity index
 Sequential equivalence run 47104184144 and Pages 47104182807 passed. Both loading paths now use one permanent ID set per adapter and common index construction and lookup code. Removes redundant per-dataset identity sets, preserves snapshot isolation. Memory benefit not measured; no runtime wiring.
+
+## GEO-01 browser smoke verification
+Shared identity run 47143933882 and Pages 47143931784 passed. Add independent Chromium smoke test for desktop and mobile viewport, startup, permanent tile selection, zoom/pan, map layer controls and seed regeneration. Local HTTP server in CI; external CDN dependencies retained. Not physical smartphone or deployed URL testing. No observer changes.

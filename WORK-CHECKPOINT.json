@@ -91,7 +91,8 @@
     "GEO-09 benchmark run 47102407553 and Pages 47102406852 passed: build 411ms, 174816 reads 459ms, heap delta 55088352 bytes. Added scalar-only reference lookup and benchmark.",
     "GEO-09 scalar run 47102775746 and Pages 47102774562 passed: 174816 scalar ID reads 52.03ms versus row copies 377.83ms. Added isolated retained memory benchmark after releasing caller input.",
     "GEO-09 retained memory run 47103878814 and Pages 47103877177 passed: released 70714704 bytes, retained 60363624 bytes, all 174816 reads. Added sequential loader candidate with full equivalence regression.",
-    "GEO-09 sequential equivalence run 47104184144 and Pages 47104182807 passed 174816 comparisons. Refactored both loaders to share one permanent ID set and common indexing/lookup implementation."
+    "GEO-09 sequential equivalence run 47104184144 and Pages 47104182807 passed 174816 comparisons. Refactored both loaders to share one permanent ID set and common indexing/lookup implementation.",
+    "GEO-09 shared identity test 47143933882 and Pages 47143931784 passed. Added independent GEO-01 desktop/mobile viewport browser smoke workflow."
   ],
   "unverified": [
     "browser runtime",

@@ -1,0 +1,26 @@
+name: GEO-01 browser geography smoke test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'world/data/**'
+      - 'world/maps/**'
+      - 'scripts/test-geography-browser.mjs'
+      - '.github/workflows/geo-browser.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 > /tmp/civitas-http.log 2>&1 &
+          node scripts/test-geography-browser.mjs
