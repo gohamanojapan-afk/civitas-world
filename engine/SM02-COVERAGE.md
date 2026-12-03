@@ -2,28 +2,28 @@
 
 Source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc3, docs/approved_sources/transcript/0558-assistant.txt; approval 0559-user.txt.
 
-38 approved items; 26 partial numerical evidence; 12 pending evidence; zero certified complete. Other layers not inspected.
+38 approved items; 30 partial numerical evidence; 8 pending evidence; zero certified complete. Other layers not inspected.
 
 | # | Approved item | Requirement | Related function | Status |
 |---|---|---|---|---|
 | 1 | 球面構造 | 北極中心の正距方位図法と球面地球モデルを採用 | — | Pending |
 | 2 | 球面距離 | ハーバーサイン公式による実距離計算 | greatCircleDistance | Partial |
 | 3 | 実面積 | 球面上のタイル実面積による人口・土地・資源計算 | sphericalTileArea | Partial |
-| 4 | 地形構成 | 複数地形と地表被覆・標高・傾斜の独立管理 | — | Pending |
+| 4 | 地形構成 | 複数地形と地表被覆・標高・傾斜の独立管理 | terrainLayerProfile (independent categorical area layers) | Partial |
 | 5 | 技術的克服 | 技術発展による地形制約と追加費用の軽減 | terrainCostMultiplier | Partial |
 | 6 | 面積保存 | 八種類の土地利用と陸地面積の保存則 | landAreaResidual | Partial |
 | 7 | 土地転換 | 需要・利益・建設能力・資金・制度による土地利用転換 | landConversionProposal | Partial |
 | 8 | 集約利用 | 土地面積・収容能力・稼働率・生産効率の分離 | intensiveLandOutput | Partial |
 | 9 | 土地価格 | 収益性・立地・交通・期待による土地価格形成 | capitalizedLandValue | Partial |
-| 10 | 地域状態 | 未開発・荒廃・辺境化・自治の独立管理 | — | Pending |
+| 10 | 地域状態 | 未開発・荒廃・辺境化・自治の独立管理 | regionalConditionProfile (independent states) | Partial |
 | 11 | 設備劣化 | 建設・維持・自然劣化・破壊・復興の独立計算 | infrastructureConditionAfter | Partial |
-| 12 | 資源分類 | 有限鉱物・有限エネルギー・再生可能資源・自然エネルギー流の分類 | — | Pending |
+| 12 | 資源分類 | 有限鉱物・有限エネルギー・再生可能資源・自然エネルギー流の分類 | validateResourceClass | Partial |
 | 13 | 有限資源 | 採掘による有限資源の保存則と枯渇 | resourceReserveAfter | Partial |
 | 14 | 資源発見 | 探査技術・投資・地質・アクセスによる確率的資源発見 | resourceDiscoveryProbability | Partial |
 | 15 | 自然回復 | 再生可能資源の自然回復と過剰利用による枯渇 | renewableStockStep | Partial |
 | 16 | 採掘費用 | 品質・深度・残存量・技術・設備・労働・物流による採掘費用 | extractionCost | Partial |
 | 17 | 戦略資源 | 六種類の評価軸による動的な資源重要性 | resourceStrategicImportance | Partial |
-| 18 | 資源権益 | 資源所在地・所有・採掘・収益・輸出権の分離 | — | Pending |
+| 18 | 資源権益 | 資源所在地・所有・採掘・収益・輸出権の分離 | resourceRightsProfile (single holder per right; shared rights pending) | Partial |
 | 19 | 水収支 | 降水・流入・流出・蒸発・純消費による水資源収支 | netWaterConsumption | Partial |
 | 20 | 国際河川 | 上流・下流地域の水資源依存と外交的相互作用 | riverSupplyChain | Partial |
 | 21 | 河川価値 | 農業・都市・交通・発電・漁業・文化・防衛の複合的価値 | geographicalValueProfile | Partial |
