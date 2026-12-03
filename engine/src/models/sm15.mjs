@@ -65,3 +65,17 @@ export function rediscoveredKnowledge(saved,accessible,recovered){
  if(accessible>saved||recovered>saved-accessible)throw new RangeError('knowledge exceeds saved stock');
  return {saved,accessible:accessible+recovered,dormant:saved-accessible-recovered};
 }
+
+// §§1–4 independent, uncapped disciplinary knowledge stocks.
+export const SCIENCE_FIELDS=Object.freeze(['mathematics','physics','chemistry','biology','medicine','agriculture','earthScience','astronomy','mechanicalEngineering','materialsEngineering','civilEngineeringArchitecture','transportNavigation','informationScience','economicsManagement','lawPolitics','humanitiesSocialScience'])
+export function disciplinaryKnowledge(values){if(values.length!==16)throw new RangeError('sixteen fields');return Object.fromEntries(SCIENCE_FIELDS.map((k,i)=>[k,nonnegative(values[i],k)]))}
+// §7 expected researcher emergence rate, not a sampled event.
+export function researcherEmergenceRate(base,population,education,environment,attraction){return finite(nonnegative(base,'base')*nonnegative(population,'population')*fraction(education,'education')*fraction(environment,'environment')*fraction(attraction,'attraction'),'rate')}
+// §8 independent normalized ability axes.
+export function researcherAbilities(values){if(values.length!==6)throw new RangeError('six abilities');return values.map(v=>fraction(v,'ability'))}
+// §11 independent academic environment dimensions.
+export function academicEnvironment(values){if(values.length!==8)throw new RangeError('eight dimensions');return values.map(v=>fraction(v,'environment'))}
+// §19 candidate bottleneck assessment; no invention decision.
+export function applicationReadiness(values){if(values.length!==6)throw new RangeError('six prerequisites');return Math.min(...values.map(v=>fraction(v,'readiness')))}
+// §§27–28 researcher migration conserves persons, unlike knowledge transfer.
+export function researcherMigration(origin,destination,moved){for(const v of [origin,destination,moved])if(!Number.isSafeInteger(v)||v<0)throw new RangeError('integer population');if(moved>origin||!Number.isSafeInteger(origin+destination))throw new RangeError('population bounds');return {origin:origin-moved,destination:destination+moved}}

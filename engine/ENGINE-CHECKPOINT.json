@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-16C",
-  "previousVerifiedCommit": "0f84225addcae2e40824f3df65ff92fbe826125e",
-  "addedFunctions": 305,
-  "addedTests": 318,
-  "previousVerifiedAddedTests": 314,
+  "phase": "ME-16D",
+  "previousVerifiedCommit": "714718fe783068df9d5a50711c2d652c7f64b5a9",
+  "addedFunctions": 311,
+  "addedTests": 324,
+  "previousVerifiedAddedTests": 318,
   "completeModels": 0,
-  "next": "SM15 research and knowledge interfaces",
+  "next": "SM15 coverage audit and remaining interfaces",
   "limitations": [
     "New tests pending CI",
-    "Compartment bookkeeping only; transition rates external",
-    "No integer controller integration or multi-disease reconciliation"
+    "Application bottleneck candidate",
+    "Normalized researcher abilities",
+    "No world-state integration"
   ]
 }
