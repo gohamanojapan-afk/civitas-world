@@ -1,16 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-09B",
-  "previousVerifiedCommit": "b8186d4dd5e7e2821ced9940f58c50ce5248944d",
-  "addedFunctions": 146,
-  "addedTests": 149,
-  "previousVerifiedAddedTests": 142,
+  "phase": "ME-09C",
+  "previousVerifiedCommit": "77c81a1eb759b62584be3ea419a49130d58cd29d",
+  "addedFunctions": 152,
+  "addedTests": 155,
+  "previousVerifiedAddedTests": 149,
   "completeModels": 0,
-  "next": "SM08 remaining political organization and integer class transitions",
+  "next": "SM08 coverage audit and remaining faction dynamics",
   "limitations": [
     "New tests pending CI",
-    "Class transition returns expected counts, not integer allocation",
-    "Party deficit is diagnostic, not ledger mutation",
+    "Largest remainder candidate; stable index ties may bias repeated transitions",
     "No world-state integration"
   ]
 }
