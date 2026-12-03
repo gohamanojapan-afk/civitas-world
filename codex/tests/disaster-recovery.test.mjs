@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/disaster-recovery.mjs';
+test('exposure independent of intensity',()=>assert.equal(m.assessDisasterExposure({disasterId:'d',intensity:10,exposure:{population:0,assets:0,industry:0},adaptation:{construction:0,prevention:0,medical:0,administration:0}}).exposure.population,0));
+test('compound duplicate damage rejected',()=>assert.throws(()=>m.validateCompoundDamage({claims:[{disasterId:'a',damageId:'x'},{disasterId:'b',damageId:'x'}]})));
+test('indirect damage persists after end',()=>assert.equal(m.describeIndirectDamage({disasterId:'d',ended:true,domains:{supplyChain:1,unemployment:0,fiscalStress:0,infection:0,outmigration:0}}).domains.supplyChain,1));
+test('recovery factors independent',()=>assert.equal(m.assessRecoveryCapacity({regionId:'r',factors:{finance:1,labor:0,materials:1,technology:1,administration:1,socialCooperation:1}}).factors.labor,0));
+test('recovery competes for resources',()=>{const a={available:5,allocation:{recovery:1,military:1,medical:1,education:1,publicInvestment:1}};assert.equal(m.validateRecoveryBudget({resources:{finance:a,labor:a,materials:a}}).resources.finance.remaining,0);assert.throws(()=>m.validateRecoveryBudget({resources:{finance:{...a,available:4},labor:a,materials:a}}))});
+test('aid cannot exceed available stock',()=>assert.throws(()=>m.proposeRecoveryAid({from:'a',to:'b',resourceId:'r',available:1,quantity:2,accepted:true})));
+test('abandonment allowed',()=>assert.equal(m.proposeUrbanRecovery({cityId:'c',kind:'abandon',accepted:true}).effects.length,1));
+test('technology ownership not deployment',()=>assert.equal(m.assessAdaptationDeployment({regionId:'r',technologyId:'t',technologyOwned:true,coverage:0,maintenance:0}).ownershipAloneSufficient,false));
