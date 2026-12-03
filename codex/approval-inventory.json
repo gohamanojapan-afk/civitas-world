@@ -5247,7 +5247,13 @@
       "ordinal": 53,
       "text": "継承戦争=継承危機と軍事的対立の発生を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-SUCCESSION-CRISIS",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -5513,7 +5519,13 @@
       "ordinal": 91,
       "text": "王朝亡命=国家滅亡・革命・継承戦争による王朝亡命",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-DYNASTY-EXILE",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -5640,14 +5652,26 @@
       "ordinal": 109,
       "text": "王朝復古=歴史的正統性・支持・制度・資源による王朝復古",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-DYNASTY-RESTORATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
       "ordinal": 110,
       "text": "復古制度=王朝復古と旧政治制度復元を分離",
       "source": "transcript/0574-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-10-DYNASTY-RESTORATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-10",
@@ -5780,7 +5804,13 @@
       "ordinal": 3,
       "text": "統合経路=正式仕様12の十種類の国家統合経路",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-INTEGRATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
@@ -5801,7 +5831,13 @@
       "ordinal": 6,
       "text": "統合成立=統合利益と必須制度条件による確率的統合",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-INTEGRATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
@@ -6151,7 +6187,13 @@
       "ordinal": 56,
       "text": "帝国形成経路=征服・連合覇権化・王朝・宗教・金融による帝国形成",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-EMPIRE",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
@@ -6235,14 +6277,26 @@
       "ordinal": 68,
       "text": "独立運動=不満・帰属意識・組織・機会による独立運動",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-INDEPENDENCE-MOVEMENT",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
       "ordinal": 69,
       "text": "独立成立=独立運動発生と独立成功を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-INDEPENDENCE-MOVEMENT",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
@@ -6473,7 +6527,13 @@
       "ordinal": 102,
       "text": "再統一経路=八種類の国家再統一経路",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-REUNIFICATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
@@ -6515,21 +6575,39 @@
       "ordinal": 108,
       "text": "再統一国家ID=旧国家復活・吸収・新国家共同創設を分離",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-REUNIFICATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
       "ordinal": 109,
       "text": "再統一制度=旧制度復元と新政治制度成立の双方を許容",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-REUNIFICATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
       "ordinal": 110,
       "text": "再統一系譜=旧国家・分割国家・再統一国家の永久系譜",
       "source": "transcript/0576-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-11-REUNIFICATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-11",
