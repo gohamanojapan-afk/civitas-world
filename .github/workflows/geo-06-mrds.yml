@@ -21,7 +21,7 @@ jobs:
       - run: curl --fail --location --retry 2 --connect-timeout 30 --max-time 600 https://mrdata.usgs.gov/mrds/mrds-csv.zip -o /tmp/mrds.zip
       - run: python scripts/probe-mrds.py
       - run: python scripts/profile-mrds.py
-      - run: pip install shapely
+      - run: pip install shapely numpy scipy
       - run: python scripts/link-mrds.py
       - uses: actions/upload-artifact@v4
         with:

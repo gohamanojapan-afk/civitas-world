@@ -147,3 +147,6 @@ Profile run 47027792040 succeeded. US 266599/304632 records; 19 invalid coordina
 
 ## GEO-06 projected polygon repair
 Run 47028061158 failed at hex:44068 validity/area assertion. Pages 47028059722 succeeded. Repair invalid projected polygons locally with make_valid, retain polygonal parts only, require valid positive area, record repaired IDs and reasons. Do not change permanent tile geometry or IDs. Geographic accuracy and repair impact require review; no nearest-land fallback.
+
+## GEO-06 reject projected result; spherical containment candidate
+Run 47028702385 technically succeeded but geographically failed (34 repairs, 130373 ambiguous, one linked tile). Do not use outputs. Replace projected polygons with spherical convex ring halfspaces, candidate search using 12 nearest land centers, require actual containment (no snapping), validate every center uniquely belongs to its own ring, convexity, record accounting and minimum plausible spread. Candidate count and thresholds provisional diagnostic guards, not model parameters. If ring schema fails, inspect geometry generation before changing Earth. Earlier projected map and hydro links require separate review; no change to permanent IDs.

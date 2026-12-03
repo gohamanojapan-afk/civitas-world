@@ -58,7 +58,8 @@
     "GEO-03 independent graph audit 47027189468 and Pages 47027187521 succeeded; 11358 basins with tile centers, synthetic tracer conserved. GEO-06 MRDS exploratory download/schema probe added; endpoint and license unverified.",
     "GEO-06 MRDS schema probe 47027512206 success: 304632 rows, zero malformed, 25791223 bytes; Pages 47027510749 success. Added pinned archive commodity vocabulary, coordinate, ID and country coverage profile.",
     "GEO-06 profile run 47027792040 and Pages 47027790996 succeeded; 19 invalid coordinates, no missing/duplicate IDs, US 266599 of 304632. Added provisional primary commodity exact-token mapping and projected tile intersection summary.",
-    "GEO-06 run 47028061158 failed projected polygon validity at hex:44068; Pages 47028059722 succeeded. Added local make_valid polygon-only repair and audit; permanent Earth unchanged."
+    "GEO-06 run 47028061158 failed projected polygon validity at hex:44068; Pages 47028059722 succeeded. Added local make_valid polygon-only repair and audit; permanent Earth unchanged.",
+    "GEO-06 run 47028702385 technically succeeded but rejected: 34 repairs, 130373 ambiguous records, one linked tile. Replace projected containment with spherical halfspaces and all-center membership checks; Pages 47028699575 succeeded."
   ],
   "unverified": [
     "browser runtime",

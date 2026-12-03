@@ -11,28 +11,30 @@ assert hashlib.sha256(p.read_bytes()).hexdigest()=="31be4baaa86b082787bc74989146
 earth=Path("world/data/earth-v1.json")
 tiles=json.loads(earth.read_text())["tiles"]
 assert len(tiles)==29136 and len({t["id"] for t in tiles})==len(tiles)
-def project(lon,lat):
-    a=math.radians(lon); r=348*(90-lat)/180
-    return (360+r*math.sin(a),360+r*math.cos(a))
-# Earth rings use longitude, latitude pairs; fail closed on schema mismatch.
-polys=[]
-repairs=[]
-def polygon_parts(g):
-    if g.geom_type=='Polygon': return [g]
-    if hasattr(g,'geoms'): return [p for child in g.geoms for p in polygon_parts(child)]
-    return []
-for t in tiles:
-    poly=Polygon([project(*v) for v in t["ring"]])
-    if not poly.is_valid:
-        reason=explain_validity(poly)
-        fixed=make_valid(poly)
-        parts=polygon_parts(fixed)
-        assert parts, (t["id"],reason)
-        poly=unary_union(parts)
-        repairs.append({"id":t["id"],"reason":reason,"area":poly.area})
-    assert poly.is_valid and poly.area>0,t["id"]
-    polys.append(poly)
-tree=STRtree(polys)
+import numpy as np
+from scipy.spatial import cKDTree
+def unit(lon,lat):
+    a,b=map(math.radians,(lon,lat))
+    return np.array([math.cos(b)*math.cos(a),math.cos(b)*math.sin(a),math.sin(b)])
+centers=np.array([unit(t["lon"],t["lat"]) for t in tiles])
+tree=cKDTree(centers)
+normals=[]
+for t,center in zip(tiles,centers):
+    ring=np.array([unit(*v) for v in t["ring"]])
+    if np.linalg.norm(ring[0]-ring[-1])<1e-10: ring=ring[:-1]
+    n=np.cross(ring,np.roll(ring,-1,axis=0))
+    lengths=np.linalg.norm(n,axis=1)
+    assert len(n)>=3 and np.all(lengths>1e-12),t["id"]
+    n=n/lengths[:,None]
+    n*=np.where(n@center>=0,1,-1)[:,None]
+    assert np.all(n@center>1e-10),t["id"]
+    assert np.min(n@ring.T)>-1e-7,("nonconvex ring",t["id"])
+    normals.append(n)
+def hits_for(point):
+    _,indices=tree.query(point,k=12)
+    return [int(i) for i in indices if np.all(normals[int(i)]@point>=-1e-10)]
+for i,center in enumerate(centers):
+    assert hits_for(center)==[i],("center membership",tiles[i]["id"])
 mapping={k:k.lower() for k in ("Iron","Copper","Tin","Gold","Silver","Lead","Zinc","Salt")}
 mapping.update({"Halite":"salt","Phosphorus-Phosphates":"phosphate"})
 counts=Counter(); linked=Counter(); reasons=Counter(); country=Counter(); perTile=defaultdict(set)
@@ -48,12 +50,15 @@ with zipfile.ZipFile(p) as z,z.open("mrds.csv") as f:
         except (ValueError,TypeError,AssertionError):
             reasons["invalidCoordinate"]+=1; continue
         counts.update(codes)
-        hits=tree.query(Point(project(lon,lat)),predicate="intersects")
+        hits=hits_for(unit(lon,lat))
         if len(hits)!=1:
             reasons["unmatched" if not len(hits) else "ambiguous"]+=1; continue
         tid=tiles[int(hits[0])]["id"]
         linked.update(codes);country[row["country"]]+=1;perTile[tid].update(codes)
 assert linked and all(linked[k]<=counts[k] for k in linked)
-out={"geometryRepairs":repairs,"primaryCommodityCounts":dict(counts),"linkedCommodityCounts":dict(linked),"exclusions":dict(reasons),"linkedTiles":len(perTile),"linkedRecordsByCountry":dict(country),"earthSha256":hashlib.sha256(earth.read_bytes()).hexdigest(),"method":"projected tile polygon intersection; primary commodity exact token mapping; no nearest-land snapping; occurrence evidence only"}
+assert len(perTile)>1000, "implausibly few linked tiles"
+assert reasons["ambiguous"]<sum(country.values())*0.01, "excessive ambiguous membership"
+assert sum(country.values())+sum(reasons.values())==304632
+out={"centerMembershipChecks":len(centers),"primaryCommodityCounts":dict(counts),"linkedCommodityCounts":dict(linked),"exclusions":dict(reasons),"linkedTiles":len(perTile),"linkedRecordsByCountry":dict(country),"earthSha256":hashlib.sha256(earth.read_bytes()).hexdigest(),"method":"spherical convex ring halfspace containment, 12 nearest center candidates; primary commodity exact token mapping; no nearest-land snapping; occurrence evidence only"}
 Path("mrds-tile-summary.json").write_text(json.dumps(out,indent=2))
 print(json.dumps(out))
