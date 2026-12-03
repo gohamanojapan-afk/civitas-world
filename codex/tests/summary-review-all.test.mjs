@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';const rows=JSON.parse(readFileSync(new URL('../approval-inventory.json',import.meta.url),'utf8')).rows;
+test('all 1767 approvals have provisional roles',()=>{assert.equal(rows.length,1767);assert.ok(rows.every(x=>x.review!=='pending'&&x.roles?.length));assert.equal(new Set(rows.map(x=>x.model+':'+x.ordinal)).size,1767)});

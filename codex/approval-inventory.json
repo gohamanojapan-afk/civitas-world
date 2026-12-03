@@ -12555,602 +12555,1022 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-14：辺境分類=正式仕様17の四種類の重複可能な辺境分類",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 2,
       "text": "辺境独立性=辺境率・未開発率・荒廃率・経済活動率を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 3,
       "text": "政治的辺境=高度都市における政治的辺境化を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 4,
       "text": "辺境形成=実効統治低下による動的辺境形成",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 5,
       "text": "辺境回復=統治能力回復による時間差を伴う辺境縮小",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 6,
       "text": "辺境可逆性=辺境化・自治・再統合・独立の可逆的変化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 7,
       "text": "辺境人口=辺境化と人口消滅を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 8,
       "text": "辺境経済独立性=政治的辺境化と経済活動の停止を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 9,
       "text": "統治主体並存=同一タイル内の中央政府・地方政府・非国家主体の並存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 10,
       "text": "領土独立性=法的領有と実効統治主体を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 11,
       "text": "統治能力=六種類の地域別統治能力",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 12,
       "text": "統治分野=行政・徴税・治安・司法・公共サービス・住民支持を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 13,
       "text": "統治重複=異なる主体による分野別統治を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 14,
       "text": "支配面積保存=排他的実効支配面積の二重計上防止",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 15,
       "text": "統治空白=国家統治が及ばない地域の独立管理",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 16,
       "text": "無政府状態=国家不在と社会秩序崩壊を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 17,
       "text": "自治秩序=国家不在での安定した自治社会を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 18,
       "text": "主体分類=正式仕様17の十二種類の重複可能な非国家主体属性",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 19,
       "text": "主体独立性=非国家主体の永久IDと独立した組織管理",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 20,
       "text": "主体成立=社会的需要・組織・人材・経済による確率的成立",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 21,
       "text": "成立非強制性=辺境化や不満による抵抗勢力の自動成立を禁止",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 22,
       "text": "主体指導者=人物モデルに接続した非国家主体指導者",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 23,
       "text": "主体思想=思想・宗教・政治目的の独立管理",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 24,
       "text": "主体組織力=人材・資金・経験・信頼による組織能力",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 25,
       "text": "主体発展=資源蓄積による組織能力発展",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 26,
       "text": "主体衰退=資源不足・内部対立による組織衰退",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 27,
       "text": "主体分裂=目的・利益・指導者対立による組織分裂",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 28,
       "text": "主体統合=共通利益・思想・組織による主体統合",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 29,
       "text": "主体休眠=活動停止後の組織・思想・歴史保存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 30,
       "text": "主体復興=旧組織の復興と新組織形成を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 31,
       "text": "辺境経済=国家不在でも農業・工業・商業・金融を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 32,
       "text": "放棄資産=国家・企業撤退後の物理的資産残存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 33,
       "text": "資産権利=法的所有・管理・利用権・稼働状態を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 34,
       "text": "資産劣化=維持管理不足による設備劣化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 35,
       "text": "資産再利用=放棄農地・工場・住宅・公共施設の再利用",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 36,
       "text": "資産復旧=労働・資金・資材を消費する資産復旧",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 37,
       "text": "生産再開=設備・労働・原料・エネルギー・技能による生産制約",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 38,
       "text": "資産保存=放棄資産再利用による資産二重計上防止",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 39,
       "text": "辺境企業=地方企業・協同組合・商業共同体の成立",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 40,
       "text": "辺境労働=地域住民の職業・雇用・技能との接続",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 41,
       "text": "辺境財政=非国家主体独自の収入・支出・資産・負債",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 42,
       "text": "辺境金融=非国家主体の金融活動と金融台帳接続",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 43,
       "text": "辺境通貨=地域通貨・外国通貨・商品貨幣・信用取引を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 44,
       "text": "辺境交易=国家国境と独立した地域間交易",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 45,
       "text": "辺境公共サービス=実際の資源を消費する教育・医療・行政",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 46,
       "text": "辺境相互扶助=共同体による社会保障・生活支援",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 47,
       "text": "辺境経済圏=複数非国家主体による経済圏形成",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 48,
       "text": "政治的態度=政府支持・自治支持・抵抗支持・中立・無関心を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 49,
       "text": "支持人口保存=主要支持先人口の保存と副次的共感の分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 50,
       "text": "支持形成=経済・安全・サービス・正統性・権利による支持形成",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 51,
       "text": "支持慣性=住民支持の時間差を伴う変化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 52,
       "text": "統治正統性=統治実績による非国家主体の正統性蓄積",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 53,
       "text": "競合正統性=旧国家と地方主体の競合正統性",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 54,
       "text": "住民服従=自発的支持と強制的服従を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 55,
       "text": "社会的共存=複数共同体・統治主体の平和的共存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 56,
       "text": "対立非強制性=民族・宗教・政治的多様性による自動的紛争を禁止",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 57,
       "text": "住民権利=辺境住民の法的権利と実際の権利を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 58,
       "text": "主体間外交=非国家主体間の独立した外交関係",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 59,
       "text": "主体間協力=共同経済・公共サービス・制度的協力",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 60,
       "text": "主体間競争=資源・支持・正統性を巡る競争",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 61,
       "text": "外国支援=国家・文明・宗教・企業・離散共同体からの支援",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 62,
       "text": "支援台帳=外国支援の資源・金融台帳接続",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 63,
       "text": "支援依存=外部資源への依存度の独立評価",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 64,
       "text": "政治自律性=支援依存と政治的服従を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 65,
       "text": "支援国崩壊=外国支援停止による非国家主体の変化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 66,
       "text": "支援転換=支援先変更・自立・組織統合を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 67,
       "text": "亡命組織=亡命政府・王朝・宗教組織との接続",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 68,
       "text": "自治発展=共同体から地方政府への自然発展",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 69,
       "text": "国家形成接続=SM-07の国家成立条件を再利用",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 70,
       "text": "国家成立非強制性=自治共同体の国家化を強制しない",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 71,
       "text": "発展可逆性=地方政府・事実上の国家・自治共同体間の可逆的変化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 72,
       "text": "国家承認=実効統治・法的独立・国際承認を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 73,
       "text": "母体組織存続=国家成立後の母体組織存続を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 74,
       "text": "国家形成系譜=非国家主体と新国家の永久系譜",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 75,
       "text": "国家復興=旧国家復興と新国家成立を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 76,
       "text": "国内統治負担=人口・行政需要・地域重要性による国内統治負担",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 77,
       "text": "行政資源競合=国内統治と対外活動の行政資源競合",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 78,
       "text": "財政資源競合=国内復興と外国援助・軍事支出の財政競合",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 79,
       "text": "対外活動縮小=国内危機による外交・援助・対外活動縮小",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 80,
       "text": "経済復興政策=中央政府による辺境経済復興投資",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 81,
       "text": "自治保障=地方自治保障による統治関係改善",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 82,
       "text": "政治的包摂=政治参加・制度改革による再統合",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 83,
       "text": "中央地方交渉=財政・権限・正統性に関する中央地方交渉",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 84,
       "text": "強制統治=強制的服従と長期的社会費用の分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 85,
       "text": "独立承認=中央政府による自発的独立承認",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 86,
       "text": "再統合成立=住民支持・制度・経済利益による再統合",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
@@ -13170,161 +13590,269 @@
       "ordinal": 88,
       "text": "外国人滞在=辺境における旅行者・商人・巡礼者・研究者の存在",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 89,
       "text": "外国人安全=地域安全性と外国人の権利・被害の評価",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 90,
       "text": "外交事件=外国人被害・財産損失・通商紛争による外交事件",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 91,
       "text": "責任主体=法的領有国・実効統治主体・事件責任主体を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 92,
       "text": "外交解決=抗議・調査・補償・仲裁・司法協力を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 93,
       "text": "介入非強制性=外交事件からの自動的戦争発生を禁止",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 94,
       "text": "外国駐留=駐留の法的根拠・同意・実効権限を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 95,
       "text": "国際管理=国際管理・共同行政・中立地域を許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 96,
       "text": "保護関係=一時的保護と恒久的保護関係の可逆的変化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 97,
       "text": "資源権益=資源の経済的・戦略的重要性と外国関心",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 98,
       "text": "資源所有=資源開発権・企業所有・土地所有・徴税権を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 99,
       "text": "主権独立性=外国資源開発と政治的主権移転を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 100,
       "text": "共同資源開発=複数国家・企業・共同体による共同開発",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 101,
       "text": "住民反応=外国関与への住民支持・反対・経済依存を分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 102,
       "text": "文明維持能力=正式仕様05の八種類の文明維持能力",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 103,
       "text": "文明非同期性=国家統治と経済・知識・文化の非同期的変化",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 104,
       "text": "地方知識保存=宗教施設・学校・商業共同体による知識保存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 105,
       "text": "旧制度保存=旧国家の法律・貨幣・官位・行政制度の残存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 106,
       "text": "旧王朝保存=辺境における旧王朝・歴史的正統性の保存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 107,
       "text": "辺境文化=辺境社会独自の文化・思想・宗教形成",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 108,
       "text": "文明中心形成=辺境都市の学術・宗教・経済的権威獲得",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 109,
       "text": "六文明系譜=新文明中心成立後も原初六文明系譜数を維持",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 110,
       "text": "文明逆転=旧辺境が旧文明中心地を上回ることを許容",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
@@ -13344,175 +13872,277 @@
       "ordinal": 112,
       "text": "辺境LEGACY=大辺境化・自治・文明継承・再統合・復興の歴史評価",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 113,
       "text": "時間刻み=辺境・統治・経済・組織・文明の個別更新間隔",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 114,
       "text": "更新責任=人口・国家・辺境・金融・産業・軍事の更新責任分離",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 115,
       "text": "係数管理=辺境化・復興・組織成立・自治関連係数の独立管理",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 116,
       "text": "モデル接続=人口・産業・金融・政治・宗教・外交・戦争・学術との接続",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 117,
       "text": "歴史保存=辺境・非国家主体・自治・国家形成・文明復興の永久保存",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-14",
       "ordinal": 118,
       "text": "検証条件=人口資産保存・複数統治・辺境経済・国家形成・長期創発性の検証。全118項目を採用し",
       "source": "transcript/0582-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-15：学術分類=正式仕様18の十六種類の学術分野",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 2,
       "text": "学術独立性=学術分野ごとの独立した発展",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 3,
       "text": "科学知識=科学知識の独立した蓄積量管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 4,
       "text": "知識上限=科学知識量の固定上限を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 5,
       "text": "技術ツリー=固定的技術ツリーと固定年代発明を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 6,
       "text": "技術前提条件=物理的・理論的・産業的前提条件の管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 7,
       "text": "学術非均衡=文明間・学術分野間の非均衡発展を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 8,
       "text": "技術四層=理論知識・実用技術・生産能力・社会的普及を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 9,
       "text": "理論知識=科学的原理の理解と保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 10,
       "text": "実用技術=理論知識と実用化能力を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 11,
       "text": "生産能力=技術保有と実際の製造能力を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 12,
       "text": "社会的普及=技術保有と実際の社会利用を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 13,
       "text": "輸入技術=国内製造能力を持たない輸入技術普及を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 14,
       "text": "技術依存=外国製品・部品・技能・設備への依存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 15,
       "text": "技術非同期性=知識・実用技術・生産・普及の非同期的変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 16,
       "text": "研究者出現=人口・教育・社会環境による研究者の自然出現",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 17,
       "text": "研究者能力=六種類の研究者専門能力",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 18,
       "text": "研究者独立性=研究者と国家・学術機関・宗教を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
@@ -13532,77 +14162,121 @@
       "ordinal": 20,
       "text": "学術機関独立性=学術機関の永久ID・財政・人材・設備管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 21,
       "text": "研究能力=人材・資金・設備・学術環境による研究能力",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 22,
       "text": "研究資金=実際の金融財政台帳に接続した研究支出",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 23,
       "text": "研究資源=研究人材・設備・資材の実際の投入",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 24,
       "text": "学術環境=研究自由・教育・出版・交流・資金・知識保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 25,
       "text": "研究者地位=研究職の所得・社会的地位・魅力",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 26,
       "text": "原初文明=原初六文明の学術形成上の初期優位性",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 27,
       "text": "学術優位可逆性=学術優位の永久固定を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 28,
       "text": "地方学術=地方都市・辺境・宗教共同体の学術機関成立",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 29,
       "text": "知識蓄積=研究・知識移転・分野間波及による知識蓄積",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 30,
       "text": "研究限界収益=研究投入量に対する限界収益逓減",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
@@ -13622,14 +14296,24 @@
       "ordinal": 32,
       "text": "発見独立性=科学的発見と技術実用化を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 33,
       "text": "技術融合=複数学術分野の知識融合による新技術成立",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
@@ -13649,245 +14333,411 @@
       "ordinal": 35,
       "text": "知識系譜=発見・理論・派生技術・融合技術の永久系譜",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 36,
       "text": "研究成果=論文・書物・設計図・実験記録の独立管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 37,
       "text": "科学仮説=実際の世界法則と文明の科学的認識を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 38,
       "text": "科学検証=観測・再現性・反証による理論修正",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 39,
       "text": "科学的誤認=誤った理論・仮説の一時的普及を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 40,
       "text": "科学名称=発見者・発祥地・原理による科学技術名称生成",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 41,
       "text": "技術実用化=理論・試作・技能・資金・需要による実用化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 42,
       "text": "実用化非強制性=科学的発見からの自動的実用化を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 43,
       "text": "技術生産=実際の設備・労働・原料・エネルギーによる生産",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 44,
       "text": "生産制約=必須投入財不足による技術生産制約",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 45,
       "text": "技術普及=価格・供給・需要・社会的影響による技術普及",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 46,
       "text": "普及制約=製品供給量・設備・インフラによる普及制約",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 47,
       "text": "技術維持=設備維持・部品・技能による技術利用維持",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 48,
       "text": "技術喪失=技術利用の衰退・消滅を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 49,
       "text": "技術代替=旧技術と新技術の競争・共存・代替",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 50,
       "text": "産業革命=複数産業の生産性・動力・設備・労働構造変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 51,
       "text": "革命非強制性=産業革命の固定年代・強制発生を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 52,
       "text": "技術雇用=技術発展による職業・雇用・階級変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 53,
       "text": "技術格差=技術発展による地域・階級間格差変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 54,
       "text": "技術波及=農業・交通・金融・行政・軍事への技術波及",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 55,
       "text": "知識伝播=教育・出版・交易・移住・企業・国際研究による伝播",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 56,
       "text": "知識吸収=受入側教育・基礎知識による知識吸収能力",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 57,
       "text": "知識非競合性=知識伝達による提供側知識の自動減少を禁止",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 58,
       "text": "知識移転制約=言語・制度・交通・技術制限による移転制約",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 59,
       "text": "人的知識移転=研究者・技術者の移住による技能移転",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 60,
       "text": "頭脳流出=研究者移住による送り出し側研究能力低下",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 61,
       "text": "頭脳流入=研究者受入による研究能力向上",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 62,
       "text": "学術亡命=政治的・宗教的迫害による研究者亡命",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 63,
       "text": "学術交流=国際共同研究・学会・教育交流",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 64,
       "text": "技術移転政策=技術輸入・共同開発・知的財産制度を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 65,
       "text": "知識保存=人的・文書・制度・物的知識の四層保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 66,
       "text": "知識利用=保存知識量と利用可能知識量を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 67,
       "text": "知識劣化=文書劣化・技能喪失・教育制度衰退",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 68,
       "text": "知識破壊=戦争・災害・迫害による知識基盤喪失",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 69,
       "text": "知識休眠=理解者不在でも保存資料が残存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
@@ -13907,21 +14757,35 @@
       "ordinal": 71,
       "text": "知識復興=保存知識を利用した学術・技術復興",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 72,
       "text": "産業復興制約=知識復興と実際の生産設備復興を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 73,
       "text": "地方知識保存=辺境・宗教施設・地方学校による知識保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
@@ -13941,343 +14805,551 @@
       "ordinal": 75,
       "text": "ルネサンス=休眠知識再発見による歴史的文明復興",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 76,
       "text": "医療能力=八種類の独立した医療能力評価",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 77,
       "text": "医学独立性=医学知識・治療技術・医療提供能力を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 78,
       "text": "医療人材=教育・職業・人口モデルに接続した医療人材",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 79,
       "text": "医療施設=病院・診療施設の設備・人員・維持管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 80,
       "text": "医薬品供給=実際の医薬品・医療資材生産と物流",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 81,
       "text": "医療需要=疾病・年齢・人口構成による医療需要",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 82,
       "text": "医療供給=人材・施設・医療資材による医療供給制約",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 83,
       "text": "医療逼迫=医療需要超過による治療能力低下",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 84,
       "text": "医療資源競合=複数疾病・通常医療・戦争医療の資源共有",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 85,
       "text": "医療財政=医療支出の金融財政台帳接続",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 86,
       "text": "医療アクセス=地域・階級・所得・法的身分別の医療アクセス",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 87,
       "text": "医療格差=医療技術水準と住民間医療格差を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 88,
       "text": "公衆衛生=水・下水・衛生・住宅・栄養による健康改善",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 89,
       "text": "健康状態=疾病・栄養・医療・生活環境による健康状態",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 90,
       "text": "寿命接続=医療と人口モデルの死亡率・寿命への接続",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 91,
       "text": "疾病独立性=疾病の永久IDと独立した疾病属性管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 92,
       "text": "疾病分類=感染性疾病と非感染性疾病を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 93,
       "text": "感染症属性=正式仕様18の十二種類の感染症属性",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 94,
       "text": "感染状態=感受性・潜伏・感染性・回復免疫・死亡の管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 95,
       "text": "感染モデル=SEIRSを基本とする疾病別感染動態",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 96,
       "text": "発症独立性=感染・発症・感染性・重症化を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 97,
       "text": "無症候感染=無症候感染・発症前感染を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 98,
       "text": "疾病年齢差=年齢・健康・栄養による疾病リスク差",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 99,
       "text": "複数疾病=複数疾病の同時流行と重複罹患",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 100,
       "text": "人口保存=感染状態と総人口の整合管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 101,
       "text": "死亡整合=SM-03による死亡処理一元化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 102,
       "text": "自然免疫=感染後免疫と免疫持続期間",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 103,
       "text": "予防免疫=予防接種による疾病別免疫形成",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 104,
       "text": "免疫減衰=時間経過による免疫低下",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 105,
       "text": "疾病変化=疾病属性変化と疾病系譜の保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 106,
       "text": "環境感染=気候・衛生・環境による感染伝播変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 107,
       "text": "地域間伝播=交易・旅行・移住・巡礼による疾病伝播",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 108,
       "text": "感染症時間刻み=日単位または適応的短時間刻み",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 109,
       "text": "疾病休眠=流行終息後の疾病ID・記録保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 110,
       "text": "疾病再流行=疾病再流入・免疫低下による再流行",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 111,
       "text": "疾病根絶=地域的排除と世界的根絶を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 112,
       "text": "疾病死亡率=年齢・栄養・医療・医療逼迫による死亡率変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 113,
       "text": "疾病監視=疾病認識・診断能力と実際の流行状態を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 114,
       "text": "感染症対策=衛生・予防・隔離・医療供給・移動制限",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 115,
       "text": "対策費用=感染症対策の財政・経済・社会的費用",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 116,
       "text": "対策受容=住民信頼・制度・社会環境による対策受容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 117,
       "text": "感染症労働=疾病による労働力・賃金・雇用変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 118,
       "text": "感染症資産=人口減少による土地・住宅・設備需給変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 119,
       "text": "感染症財政=医療支出・税収・社会保障への影響",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 120,
       "text": "感染症交易=感染症による交易・観光・物流変化",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 121,
       "text": "感染症政治=疾病流行による政治的不満・制度改革",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 122,
       "text": "感染症宗教=疾病流行による信仰強化・離反の双方を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 123,
       "text": "感染症継承=疾病死亡による人物・王朝・官位継承",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
@@ -14310,406 +15382,652 @@
       "ordinal": 126,
       "text": "学術権威=研究・教育・信頼・歴史による学術的権威形成",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 127,
       "text": "学術権威独立性=知識量・研究能力・国際承認を分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 128,
       "text": "学術覇権=実際の学術的影響力による覇権形成",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 129,
       "text": "学術覇権交代=後発国家による原初文明の超越を許容",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 130,
       "text": "科学宗教関係=科学と宗教の協力・対立・相互改革",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 131,
       "text": "自動世俗化=自動世俗化係数0を維持",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 132,
       "text": "学術黄金時代=長期的学術・教育繁栄の歴史評価",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 133,
       "text": "科学史=科学者・学派・発見・技術・研究機関の永久保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 134,
       "text": "医療史=疾病・流行・医療技術・公衆衛生の永久保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 135,
       "text": "科学LEGACY=科学革命・産業革命・医療革命・大疫病・知識復興・学術覇権交代の歴史評価",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 136,
       "text": "時間刻み=研究・技術・医療・感染症・権威の個別更新間隔",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 137,
       "text": "更新責任=科学・人口・産業・金融・国家・権威の更新責任分離",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 138,
       "text": "係数管理=研究・普及・知識保存・医療・感染症関連係数の独立管理",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 139,
       "text": "モデル接続=人口・食糧・産業・金融・政治・宗教・外交・戦争・環境との接続",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 140,
       "text": "歴史保存=発見・発明・学術機関・疾病・文明復興の永久保存",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-15",
       "ordinal": 141,
       "text": "検証条件=知識四層・研究資源・人口保存・感染症・学術覇権・長期創発性の検証。全141項目を採用し",
       "source": "transcript/0584-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-16：環境独立性=地理情報と動的環境情報を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 2,
       "text": "環境階層=タイル・流域・気候地域・大陸海洋・地球の五階層",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 3,
       "text": "自然境界=政治的国境と自然環境境界を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 4,
       "text": "環境状態=気温・降水・土壌・水・森林・生態系・汚染・資源の独立管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 5,
       "text": "地形変化=侵食・堆積・火山・海面変動による地形変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 6,
       "text": "地理接続=SM-02の球面地理・地形・資源情報との接続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 7,
       "text": "地域気温=基礎気温・季節・地球気候・地域変動・都市化による気温",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 8,
       "text": "季節変動=緯度と南北半球に対応した季節変動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 9,
       "text": "降水変動=地形・季節・海洋・気候による降水変動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 10,
       "text": "自然気候=文明活動と独立した自然気候変動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 11,
       "text": "気候時間尺度=短期・中期・長期の自然気候変動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 12,
       "text": "気候非強制性=固定年代の寒冷期・温暖期発生を禁止",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 13,
       "text": "文明気候影響=文明活動による排出・土地利用変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 14,
       "text": "温室効果=排出・吸収・蓄積による温室効果状態管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 15,
       "text": "気候応答=時間差を伴う地球規模の気候応答",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 16,
       "text": "都市気候=都市化・土地利用による局所気候変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 17,
       "text": "気候双方向性=文明と気候の双方向フィードバック",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 18,
       "text": "土壌肥沃度=自然回復・改良・農業・侵食による土壌変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 19,
       "text": "作物適合性=作物別の気温・水・土壌・成長期間評価",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 20,
       "text": "農業接続=気候適合性とSM-04農業生産モデルの接続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 21,
       "text": "農業地帯移動=気候変動による農業適地の移動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 22,
       "text": "森林独立性=森林面積と森林資源量を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 23,
       "text": "森林再生=自然成長・伐採・災害・植林による森林変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 24,
       "text": "土地保存=森林と他の土地利用の面積二重計上防止",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 25,
       "text": "森林価値=木材・保水・土壌・炭素・文化・観光価値",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 26,
       "text": "土壌侵食=土地利用・降水・植生による土壌侵食",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 27,
       "text": "砂漠化=乾燥・過剰利用による砂漠化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 28,
       "text": "土地再生=植林・灌漑・土地改良による土地回復",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 29,
       "text": "水資源収支=降水・流入・流出・蒸発・消費の水収支",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 30,
       "text": "流域管理=政治的国境から独立した河川流域管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 31,
       "text": "水需要=生活・農業・工業・発電・生態系維持用水",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 32,
       "text": "水利用独立性=取水・純消費・排水・再利用を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 33,
       "text": "水不足=利用可能水量と需要による水不足評価",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 34,
       "text": "水不足波及=水不足による農業・産業・医療・人口への影響",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 35,
       "text": "水質=水量と水質を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 36,
       "text": "地下水=地下水利用・涵養・過剰取水",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 37,
       "text": "水利設備=ダム・灌漑・上下水道の実際の設備管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 38,
       "text": "上流下流関係=上流地域の水利用による下流地域への影響",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 39,
       "text": "国際河川外交=水資源協定・補償・仲裁・共同開発",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 40,
       "text": "水紛争非強制性=水不足による自動的戦争発生を禁止",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 41,
       "text": "資源分類=枯渇性・再生可能・フロー型資源を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 42,
       "text": "資源埋蔵量=実際の埋蔵量と確認埋蔵量を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
@@ -14729,70 +16047,118 @@
       "ordinal": 44,
       "text": "資源保存=採掘による資源量減少と物理的保存",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 45,
       "text": "資源再生=再生可能資源の自然再生と利用制約",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 46,
       "text": "資源採算性=残存量・品位・深度・技術による採掘費用",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 47,
       "text": "資源撤退=物理的枯渇前の経済的採掘停止を許容",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 48,
       "text": "資源再利用=回収資源・リサイクル資源の独立管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 49,
       "text": "資源国家=資源収益による経済発展と依存",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 50,
       "text": "資源収益投資=資源収益の消費・貯蓄・他産業投資",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 51,
       "text": "資源枯渇影響=資源枯渇による産業・財政・人口変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 52,
       "text": "資源国家適応=資源枯渇後の産業転換・繁栄を許容",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 53,
       "text": "エネルギー構成=エネルギー源別供給・費用・設備・環境負荷",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
@@ -14812,84 +16178,132 @@
       "ordinal": 55,
       "text": "転換費用=旧設備の評価損失・労働移動・資本投資",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 56,
       "text": "環境負荷分類=八種類の環境負荷を独立管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 57,
       "text": "汚染蓄積=排出・自然浄化・人工浄化による汚染変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 58,
       "text": "浄化費用=実際の資金・設備・労働を消費する環境浄化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 59,
       "text": "汚染移動=大気・河川・海洋による汚染移動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 60,
       "text": "越境汚染=汚染発生主体と被害主体を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 61,
       "text": "汚染健康=環境汚染とSM-15医療・健康モデルの接続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 62,
       "text": "汚染経済=汚染による農業・産業・土地価値への影響",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 63,
       "text": "生態系=地域別生態系と生物群の管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 64,
       "text": "生物多様性=土地利用・生息地・気候による生物多様性変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 65,
       "text": "環境履歴=環境劣化と回復の履歴依存性",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 66,
       "text": "環境回復時間=森林・土壌・水質・生態系の異なる回復速度",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
@@ -14909,7 +16323,11 @@
       "ordinal": 68,
       "text": "災害独立性=災害の永久ID・発生地域・強度・期間管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
@@ -14942,427 +16360,711 @@
       "ordinal": 71,
       "text": "災害強度=災害の物理的強度と実際の被害を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 72,
       "text": "災害曝露=人口・資産・産業の災害曝露評価",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 73,
       "text": "災害脆弱性=建築・医療・行政・防災による被害率変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 74,
       "text": "災害認識=実際の災害リスクと文明の認識を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 75,
       "text": "複合災害=複数災害間の因果関係",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 76,
       "text": "被害整合=複合災害による被害の二重計上防止",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 77,
       "text": "人口被害=人口モデルに接続した死亡・負傷・移住",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 78,
       "text": "資産被害=住宅・工場・農地・インフラの物理的被害",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 79,
       "text": "文化財被害=文化財・歴史資料・知識基盤の損失",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 80,
       "text": "間接被害=物流・物価・雇用・財政・疾病への波及",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 81,
       "text": "長期災害影響=災害終息後の経済社会的影響の持続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 82,
       "text": "復興能力=財政・労働・資材・技術・行政・社会協力による復興",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 83,
       "text": "復興資源競合=復興と通常経済・公共支出の資源競合",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 84,
       "text": "復興援助=実際の資源・金融移転を伴う外国援助",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 85,
       "text": "復興財政=復興支出・債務・税収を金融台帳に接続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 86,
       "text": "復興停滞=資源不足・人口流出による復興停滞",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 87,
       "text": "都市再編=災害後の都市復興・放棄・移転・再建",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 88,
       "text": "首都移転=環境・災害による首都移転",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 89,
       "text": "適応技術=灌漑・防災・耐震・淡水化などの技術接続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 90,
       "text": "適応普及=技術保有と実際の防災設備普及を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 91,
       "text": "適応格差=地域・階級・所得別の環境適応能力",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 92,
       "text": "復興非決定性=災害後の繁栄・衰退・移転を許容",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 93,
       "text": "海面変動=気温・氷床・海洋熱膨張による長期海面変動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 94,
       "text": "標高分布=タイル内部の標高分布管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 95,
       "text": "陸地面積=海面変動による段階的陸地面積変化",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 96,
       "text": "沿岸浸水=沿岸都市・農地・産業・交通への浸水影響",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 97,
       "text": "沿岸防災=堤防・排水・移転による浸水適応",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 98,
       "text": "領土独立性=陸地面積減少と国家ID・民族・文化を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 99,
       "text": "領土喪失国家=居住可能領土喪失後の国家・亡命政府存続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 100,
       "text": "新規陸地=海面低下・堆積・火山による陸地形成",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 101,
       "text": "新規領有=新規陸地の領有・開拓・資源利用",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 102,
       "text": "地図更新=陸地・海洋・交通網・領土情報の整合更新",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 103,
       "text": "環境難民=環境悪化による人口移動と難民形成",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 104,
       "text": "移住複合性=環境・経済・政治的移住理由の重複を許容",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 105,
       "text": "環境産業移転=気候・資源・災害による産業中心地移転",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 106,
       "text": "文明中心移動=環境変化による文明中心地の移動",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 107,
       "text": "環境思想=環境問題を起源とする新思想・宗教の形成",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 108,
       "text": "環境政策=規制・課税・保護・公共投資・技術補助",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 109,
       "text": "環境政策実態=環境政策の法的存在と履行能力を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 110,
       "text": "環境政策費用=環境保護政策の短期的経済費用",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 111,
       "text": "環境政策利益=健康・資源維持・災害軽減・新産業による長期利益",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 112,
       "text": "環境外交=越境環境問題に関する外交・国際協定",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 113,
       "text": "環境共同体=環境問題を起源とする国際共同体形成",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 114,
       "text": "環境非決定性=環境悪化による固定的文明崩壊を禁止",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 115,
       "text": "文明適応=技術・交易・制度・移住による文明適応",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 116,
       "text": "環境LEGACY=気候変動・大災害・環境移民・資源革命・環境復興の歴史評価",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 117,
       "text": "災害歴史評価=災害規模と後世の歴史的重要性を分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 118,
       "text": "時間刻み=気候・水・資源・汚染・災害・復興の個別更新間隔",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 119,
       "text": "更新責任=環境・人口・産業・金融・国家・外交の更新責任分離",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 120,
       "text": "係数管理=気候・資源・汚染・災害・復興関連係数の独立管理",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 121,
       "text": "モデル接続=地理・人口・食糧・産業・金融・政治・外交・科学との接続",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 122,
       "text": "歴史保存=気候・災害・資源・環境政策・文明移転の永久保存",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-16",
       "ordinal": 123,
       "text": "検証条件=水資源保存・土地保存・資源保存・災害復興・長期創発性の検証。全123項目を採用し",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-17：文化分類=正式仕様12-Cの十種類の文化分野",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 2,
       "text": "文化独立性=文化と国家・民族・宗教・思想・言語を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 3,
       "text": "文化永久ID=文化様式の永久IDと歴史系譜",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 4,
       "text": "文化帰属=発祥地・継承地・文化的帰属・法的所有を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 5,
       "text": "文化状態=創造力・蓄積量・普及度・多様性・保存能力・国際影響力",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 6,
       "text": "文化上限=文化蓄積量の固定上限を禁止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 7,
       "text": "芸術家出現=人口・教育・社会環境による芸術家の自然出現",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 8,
       "text": "芸術家独立性=芸術家と国家・民族・宗教・支援者を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
@@ -15408,84 +17110,134 @@
       "ordinal": 12,
       "text": "芸術家支援=王室・宗教・企業・市民などの文化支援",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 13,
       "text": "文化資金=文化支援と金融財政台帳の接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 14,
       "text": "創作資源=実際の労働・時間・設備・資材による創作",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 15,
       "text": "歴史的題材=歴史的経験を題材とする創作",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 16,
       "text": "苦難非報酬性=苦難そのものへの自動的文化発展ボーナスを禁止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 17,
       "text": "表現環境=表現の自由・検閲・迫害による文化活動変化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 18,
       "text": "芸術家亡命=芸術家の亡命と文化移転",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 19,
       "text": "文化伝播経路=十種類の文化伝播経路",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 20,
       "text": "文化伝播=接触・魅力・交通・受容性による文化伝播",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 21,
       "text": "文化非競合性=文化伝播による提供側文化の自動消失を禁止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 22,
       "text": "複数文化=複数文化の同時受容を許容",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 23,
       "text": "文化慣性=文化的嗜好の時間差を伴う変化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
@@ -15505,7 +17257,11 @@
       "ordinal": 25,
       "text": "親文化存続=融合後の親文化存続を許容",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
@@ -15525,147 +17281,247 @@
       "ordinal": 27,
       "text": "文化系譜=融合・分化・派生文化の永久系譜",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 28,
       "text": "離散文化=離散共同体独自の文化形成",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 29,
       "text": "文化逆輸入=離散共同体文化の発祥地への逆伝播",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 30,
       "text": "多文化共存=文化的同化・共存・融合を独立管理",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 31,
       "text": "同化非強制性=国家統合や移民による自動的文化同化を禁止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 32,
       "text": "文化財分類=正式仕様14-Bの十二種類の文化財",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 33,
       "text": "文化財永久ID=創作者・制作年・制作地・関連事件の永久管理",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 34,
       "text": "文化財系譜=原本・複製・翻訳・派生作品の系譜",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 35,
       "text": "文化財評価=正式仕様14-Bの八種類の文化財評価軸",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 36,
       "text": "文化財所有=物理的所有・法的所有・文化的帰属を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 37,
       "text": "文化財移転=交易・贈与・移住・征服による文化財移転",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 38,
       "text": "文化財返還=文化財返還要求と外交交渉",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 39,
       "text": "文化財複製=資材・労働を消費する文化財複製",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 40,
       "text": "文化財保存=原本・複製・情報の二重計上防止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 41,
       "text": "文化財価値=文化的価値と市場価格を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 42,
       "text": "文化財市場=芸術作品・文化財の取引と金融台帳接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 43,
       "text": "文化保存=教育・記録・施設・口承による文化保存",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 44,
       "text": "保存状態=活動中・保存中・休眠・喪失の分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 45,
       "text": "文化劣化=記録劣化・継承者減少による文化喪失",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 46,
       "text": "文化破壊=戦争・災害・迫害による文化基盤破壊",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 47,
       "text": "文化休眠=実践者不在でも文化資料が残存",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
@@ -15698,7 +17554,11 @@
       "ordinal": 50,
       "text": "地方文化保存=辺境・宗教施設・離散共同体による文化保存",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
@@ -15718,1029 +17578,1687 @@
       "ordinal": 52,
       "text": "歴史情報独立性=システム歴史記録と文明の認識を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 53,
       "text": "歴史情報分類=事実・資料・伝承・解釈・政治的主張を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 54,
       "text": "人物英雄化=実績・記憶・教育・政治需要による英雄形成",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 55,
       "text": "人物神話化=文学・宗教・伝承による人物神話化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 56,
       "text": "死後影響=人物の生前と死後の影響力を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 57,
       "text": "文化政治接続=文化財・文学・芸術による政治運動形成",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 58,
       "text": "文化民族接続=文化復興による民族意識変化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 59,
       "text": "歴史主張=文学・神話・宗教・王朝遺物による歴史的主張",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 60,
       "text": "主張独立性=歴史的主張と法的領有・住民意思を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 61,
       "text": "文化解釈=創作者の意図と後世の解釈を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 62,
       "text": "解釈多様性=同一文化財に対する複数の歴史的解釈",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 63,
       "text": "文化因果循環=歴史事件・文化財・後世の事件の因果接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 64,
       "text": "文化産業=出版・芸術・工芸・娯楽・文化教育などの産業成立",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 65,
       "text": "文化需要=所得・余暇・魅力・価格による文化需要",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 66,
       "text": "文化生産=実際の設備・労働・資材による文化生産",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 67,
       "text": "文化雇用=文化産業と職業・階級モデルの接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 68,
       "text": "文化輸出=文化商品・サービス・知的財産収入",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 69,
       "text": "文化国際収支=文化輸出入と国際収支の接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 70,
       "text": "文化経済独立性=文化産業による小国の経済繁栄を許容",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 71,
       "text": "文化経済競合=文化活動と他産業の資源競合",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 72,
       "text": "旅行独立性=一時的旅行と恒久的移住を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 73,
       "text": "旅行人口=居住人口・現在滞在人口・移住人口を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 74,
       "text": "旅行目的=十種類の旅行目的",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 75,
       "text": "旅行需要=所得・余暇・魅力・費用・安全・入国条件による需要",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 76,
       "text": "旅行費用=金銭費用・移動時間・国境費用",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 77,
       "text": "旅行予算=旅行者の実際の所得・資産による予算制約",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 78,
       "text": "旅行容量=交通・宿泊・施設容量による旅行制約",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 79,
       "text": "観光地形成=文化・自然・歴史・交通による観光地成立",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 80,
       "text": "観光地変化=観光地の発展・衰退・復興",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 81,
       "text": "大衆観光=所得・余暇・交通発展による大衆観光",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 82,
       "text": "観光非強制性=固定年代の観光革命発生を禁止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 83,
       "text": "巡礼接続=宗教的聖地と巡礼需要モデルの接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 84,
       "text": "旅行帰還=旅行者の帰還・滞在延長・移住転換",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 85,
       "text": "観光産業=宿泊・飲食・交通・案内・文化施設の産業接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 86,
       "text": "観光収入=実際の旅行者支出による観光収入",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 87,
       "text": "観光依存=GDP・雇用・外貨・税収別の観光依存度",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 88,
       "text": "観光危機=戦争・疾病・災害・外交危機による観光需要変化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 89,
       "text": "観光復興=安全・交通・経済回復による観光復興",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 90,
       "text": "観光外交=旅行による住民間の親近性・信頼変化",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 91,
       "text": "官民分離=政府間関係と民間文化交流を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 92,
       "text": "観光摩擦=差別・文化摩擦・外国人被害による外交事件",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 93,
       "text": "観光感染症=旅行者による疾病伝播と帰還先感染",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 94,
       "text": "観光環境=観光による水・廃棄物・自然環境への負荷",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 95,
       "text": "観光混雑=混雑・住宅価格・生活費への観光影響",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 96,
       "text": "観光文化財=観光利用による文化財収入・損傷・保存",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 97,
       "text": "観光政策=観光投資・入国政策・受入制限・文化財保護",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 98,
       "text": "文化影響力=六種類の文化的影響力評価軸",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 99,
       "text": "文化覇権独立性=文化的覇権と軍事・経済・領土を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 100,
       "text": "文化覇権交代=世界文化中心地の自然な交代",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 101,
       "text": "文化残存=国家滅亡後の文化的影響力存続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 102,
       "text": "文化服従分離=外国文化への憧れと政治的服従を分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 103,
       "text": "文化権威接続=文化的影響力と既存の文明的権威を接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 104,
       "text": "六文明系譜=文化中心地の新規成立後も原初六文明系譜数を維持",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 105,
       "text": "文化影響方向性=地域・民族間の方向性を持つ文化影響力",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 106,
       "text": "文化黄金時代=長期的な文化創造・多様性・国際影響力の繁栄",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 107,
       "text": "文化暗黒時代=文化基盤・創作能力の長期的衰退",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 108,
       "text": "文化非同期性=国家・経済・学術・文化の非同期的発展",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 109,
       "text": "文化非決定性=固定的文化発展・衰退循環を禁止",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 110,
       "text": "世界文化遺産=国際的文化財認定制度の自然成立",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 111,
       "text": "文化LEGACY=黄金時代・傑作・英雄・文化復興・観光革命・覇権交代の歴史評価",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 112,
       "text": "文化百科=文化様式・芸術家・文化財の永久百科事典",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 113,
       "text": "時間刻み=文化・芸術・観光・保存・権威の個別更新間隔",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 114,
       "text": "更新責任=文化・人口・産業・金融・外交・環境の更新責任分離",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 115,
       "text": "係数管理=文化創造・伝播・保存・観光関連係数の独立管理",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 116,
       "text": "モデル接続=人口・産業・金融・政治・宗教・外交・科学・環境との接続",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 117,
       "text": "歴史保存=文化・作品・芸術家・観光地・文化復興の永久保存",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-17",
       "ordinal": 118,
       "text": "検証条件=文化独立性・文化財保存・観光人口経済整合・長期創発性の検証。全118項目を採用し",
       "source": "transcript/0588-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-18：歴史五階層=EVENT・NEWS・LEGACY・CHRONICLE・HISTORIAの独立管理",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 2,
       "text": "歴史階層非強制性=歴史情報の固定的昇格順序を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 3,
       "text": "歴史独立性=歴史記録と現在の世界状態を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 4,
       "text": "歴史永久性=消滅主体の歴史を永久保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 5,
       "text": "歴史分類=十六種類の重複可能な歴史分野",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 6,
       "text": "歴史主体=国家・文明・人物・民族・宗教・思想などの独立した歴史",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 7,
       "text": "イベントID=歴史イベントの永久ID",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 8,
       "text": "イベント時刻=発生日時・終了日時・継続期間の管理",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 9,
       "text": "イベント地域=事件発生地域と影響地域の分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 10,
       "text": "イベント主体=複数の事件関係主体と役割",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 11,
       "text": "イベント状態=事件前後の世界状態変化",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 12,
       "text": "イベント因果=原因・結果・後続イベントの参照",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 13,
       "text": "因果分類=直接原因・促進要因・背景条件・抑制要因",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 14,
       "text": "因果非強制性=時間的先行のみで因果関係を認定しない",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 15,
       "text": "因果整合性=因果グラフの時間的循環を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 16,
       "text": "因果フィードバック=異なる時点を経由する歴史的フィードバック",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 17,
       "text": "因果寄与=複数原因の寄与度と不確実性の管理",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 18,
       "text": "因果重複防止=同一結果への複数経路による過大評価を防止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 19,
       "text": "重大性評価=六種類のニュース重大性評価軸",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 20,
       "text": "重大性補正=単一分野の重大事件が平均評価で埋没することを防止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 21,
       "text": "ニュース階層=世界的号外・号外・主要・通常・歴史ログ",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 22,
       "text": "地域重大性=世界・国家・地域・文明別の重大性評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 23,
       "text": "ニュース視点=主体別の事件認識と報道を許容",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 24,
       "text": "固定ヘッドライン=固定高さ84pxと画面上下動の防止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 25,
       "text": "ニュース履歴=過去ニュース・検索・分類・未読管理",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 26,
       "text": "ニュース停止=重大事件による任意の自動停止・初期OFF",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 27,
       "text": "ニュース保存=非表示ニュースも歴史記録に保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 28,
       "text": "評価独立性=当時の重大性と後世の歴史的重要性を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 29,
       "text": "歴史再評価=後続事件による歴史的重要性の再評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 30,
       "text": "歴史因果評価=後続事件への因果的寄与による歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 31,
       "text": "影響持続性=影響の持続期間による歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 32,
       "text": "歴史独自性=歴史的転換点・独自性による評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 33,
       "text": "評価主体=住民・国家・宗教・歴史家による評価を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 34,
       "text": "評価多様性=同一事件に対する複数の歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 35,
       "text": "評価履歴=過去の歴史評価と評価変更を永久保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 36,
       "text": "LEGACY独立性=LEGACYとニュース・単純なゲーム実績を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 37,
       "text": "LEGACY分類=二十四種類の主要LEGACY群",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 38,
       "text": "LEGACY拡張性=個別LEGACY種類数の固定上限を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 39,
       "text": "LEGACY成立=規模・持続期間・歴史的意義による成立",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 40,
       "text": "思想統一=大陸思想統一の歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 41,
       "text": "宗教統一=大陸宗教系譜統一の歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 42,
       "text": "政治統一=大陸政治統一の歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 43,
       "text": "世界帝国=世界人口に対する実効統治による帝国評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 44,
       "text": "世界統一=世界統一後も歴史を継続",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 45,
       "text": "長期平和=百年平和などの歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 46,
       "text": "大移民=人口移動規模と持続期間による歴史評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 47,
       "text": "移民重複防止=同一人物の反復移住による過大評価を防止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 48,
       "text": "LEGACY悲劇=大戦・疫病・災害・迫害などの歴史的悲劇",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 49,
       "text": "LEGACY永久性=成立済みLEGACYの永久保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 50,
       "text": "LEGACY状態=過去の成立と現在の成立状態を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 51,
       "text": "LEGACY再成立=解除条件と持続期間による再成立",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 52,
       "text": "LEGACY非強制性=固定年代・固定順序のLEGACY発生を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 53,
       "text": "文明能力=正式仕様05の八種類の文明維持能力",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 54,
       "text": "文明非同期性=国家・経済・学術・文化の非同期的変化",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 55,
       "text": "黄金時代=複数文明能力の長期的繁栄",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 56,
       "text": "黄金時代基準=過去水準・同時代水準・生活水準・持続性の評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 57,
       "text": "分野別黄金時代=経済・文化・科学などの独立した黄金時代",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 58,
       "text": "暗黒時代=複数文明能力の長期的衰退",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 59,
       "text": "国家文明分離=国家滅亡と文明衰退を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 60,
       "text": "文明継承=地方・宗教・離散共同体による文明継承",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 61,
       "text": "文明復興=保存知識・文化・制度による文明復興",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 62,
       "text": "文明中心交代=文明中心地と権威の自然な交代",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 63,
       "text": "文明非決定性=固定的な文明興隆衰退循環を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 64,
       "text": "時代自然生成=世界状態の構造変化による時代区分",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 65,
       "text": "時代名称=国家・王朝・宗教・人物・事件による時代名称",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 66,
       "text": "時代非固定性=古代・中世・近代などの固定進行を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 67,
       "text": "時代階層=世界・文明・国家・地域別の時代区分",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 68,
       "text": "時代並存=異なる地域の異なる時代の並存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 69,
       "text": "時代転換=持続的構造変化による時代転換",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 70,
       "text": "時代再評価=後世による時代区分の修正",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 71,
       "text": "時代認識=当時の時代認識と後世の時代名称を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 72,
       "text": "集団記憶=国家・民族・王朝・宗教・政党・地域別の記憶",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 73,
       "text": "記憶減衰=世代交代による歴史記憶の減衰",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 74,
       "text": "記憶保存=教育・祭典・宗教・文化財による記憶保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 75,
       "text": "記憶再活性化=歴史資料・文化復興による記憶再活性化",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 76,
       "text": "記憶係数共有=SM-12・SM-17の記憶処理を再利用",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 77,
       "text": "歴史恩義=歴史的恩義と外交関係の接続",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 78,
       "text": "歴史怨恨=歴史的怨恨と外交関係の接続",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 79,
       "text": "歴史和解=歴史的事実を消去しない和解",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 80,
       "text": "歴史資料=事実・資料・伝承・解釈・主張の分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
@@ -16760,399 +19278,633 @@
       "ordinal": 82,
       "text": "歴史政治利用=政治・宗教・民族運動による歴史利用",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 83,
       "text": "歴史主張独立性=歴史的主張と現在の権利・法的領有を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 84,
       "text": "人物永久性=死亡人物の永久歴史記録",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 85,
       "text": "人物歴史評価=八種類の人物歴史影響評価軸",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 86,
       "text": "人物影響独立性=歴史的影響の大きさと道徳的評価を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 87,
       "text": "生前死後分離=生前の影響力と死後の影響力を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 88,
       "text": "人物継承=著作・弟子・王朝・学派による影響継承",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 89,
       "text": "人物再評価=後世による人物の歴史的再評価",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 90,
       "text": "人物英雄化=文化・宗教・民族記憶による英雄化",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 91,
       "text": "人物評価多様性=異なる主体による人物評価の共存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 92,
       "text": "年代記=永久イベントに基づく年代記生成",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 93,
       "text": "年代記分類=世界・国家・文明・人物・分野別年代記",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 94,
       "text": "年代記共有=複数年代記による同一イベントID参照",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 95,
       "text": "歴史地図=過去の世界地図の復元",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 96,
       "text": "歴史地図分類=領土・民族・宗教・思想・経済・人口などの歴史地図",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 97,
       "text": "歴史比較=異なる時代の国家・文明・世界状態比較",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 98,
       "text": "歴史統計=世界・国家・地域別の時系列統計",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 99,
       "text": "歴史検索=時代・地域・主体・分類・重大性による検索",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 100,
       "text": "歴史書生成=実際の世界記録による歴史書生成",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 101,
       "text": "歴史書分類=世界史・文明史・国家史・王朝史・人物史など",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 102,
       "text": "歴史書視点=神視点・同時代史・公式史・民族史・宗教史・研究史",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 103,
       "text": "歴史書根拠=イベントID・統計・文化財などの参照",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 104,
       "text": "歴史書非捏造性=存在しなかった人物・事件の追加を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 105,
       "text": "歴史書構成=時代区分・因果関係による章構成",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 106,
       "text": "歴史書再生成=歴史評価更新後の歴史書再生成",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 107,
       "text": "歴史書独立性=外部AIを必要としない規則ベース生成",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 108,
       "text": "歴史書外部連携=歴史データを外部AIで分析可能にする",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 109,
       "text": "歴史書出力=歴史書・年代記の外部ファイル出力",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 110,
       "text": "世界記録=分野別の歴代世界記録",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 111,
       "text": "記録更新=世界記録保持者と更新履歴の保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 112,
       "text": "記録比較=時代・地域・文明別の世界記録比較",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 113,
       "text": "歴史百科=全主要主体の永久百科事典",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 114,
       "text": "百科相互参照=人物・国家・宗教・思想・事件の相互リンク",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 115,
       "text": "消滅主体検索=滅亡国家・死亡人物・消滅組織の検索",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 116,
       "text": "歴史系譜=国家・王朝・民族・宗教・思想・文化の永久系譜",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 117,
       "text": "四層保存=HOT・WARM・COLD・CACHEによるデータ管理",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 118,
       "text": "歴史圧縮=永久歴史記録の可逆圧縮",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 119,
       "text": "歴史差分=チェックポイントと差分による世界保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 120,
       "text": "記録間隔=世界・国家・地域・事件別の記録間隔",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 121,
       "text": "保存容量=保存容量と復元性能による記録間隔調整",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 122,
       "text": "歴史削除禁止=容量不足による永久歴史の無断削除を禁止",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 123,
       "text": "キャッシュ再生成=再生成可能データと永久記録を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 124,
       "text": "決定論復元=シード・バージョン・係数・介入による歴史復元",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 125,
       "text": "一括実行整合=逐次実行と一括実行の結果一致",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 126,
       "text": "歴史分岐=過去の世界状態からの分岐世界生成",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 127,
       "text": "分岐独立性=元世界の歴史を上書きしない",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 128,
       "text": "介入履歴=神視点介入の永久記録",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 129,
       "text": "介入識別=創発的歴史と介入による歴史の識別",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 130,
       "text": "世界保存=完全世界保存と歴史専用保存を分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 131,
       "text": "時間刻み=事件・ニュース・歴史評価・LEGACY・時代区分の個別更新間隔",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 132,
       "text": "更新責任=SM-18と各シミュレーションモデルの更新責任分離",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 133,
       "text": "係数管理=歴史評価・LEGACY・時代区分関連係数の独立管理",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 134,
       "text": "モデル接続=SM-01〜SM-17の全モデルとの接続",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 135,
       "text": "歴史保存=全歴史イベント・因果・評価・時代区分の永久保存",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 136,
       "text": "歴史検証=イベント・年代記・歴史書の整合性検証",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 137,
       "text": "長期検証=数千年規模の歴史保存・復元・創発性検証",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ],
+      "reviewBasis": "heading-only-provisional"
     },
     {
       "model": "SM-18",
       "ordinal": 138,
       "text": "歴史無終端性=世界統一・国家滅亡・文明崩壊後も歴史を継続。全138項目を採用し",
       "source": "transcript/0590-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ],
+      "reviewBasis": "heading-only-provisional"
     }
   ]
 }
