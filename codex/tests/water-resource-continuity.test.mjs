@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/water-resource-continuity.mjs';
+test('water balance',()=>{const x={watershedId:'w',before:10,precipitation:3,inflow:2,outflow:4,evaporation:1,consumption:2,after:8};assert.equal(m.validateWaterBudget(x).after,8);assert.throws(()=>m.validateWaterBudget({...x,after:9}))});
+test('withdrawal not consumption',()=>{const x={regionId:'r',withdrawal:10,consumption:3,returnFlow:7,reuse:2,qualityRef:'q',demand:12,delivered:10};assert.equal(m.describeWaterUse(x).shortage,2);assert.throws(()=>m.describeWaterUse({...x,returnFlow:8}))});
+test('groundwater depletion',()=>assert.equal(m.validateGroundwater({aquiferId:'a',before:10,recharge:1,extraction:3,naturalDischarge:1,after:7}).netDepletion,3));
+test('discovery does not create reserves',()=>{const x={resourceId:'r',actual:100,known:20,discovered:10,extracted:5};assert.equal(m.validateReserveChange(x).actualAfter,95);assert.equal(m.validateReserveChange(x).knownAfter,25);assert.throws(()=>m.validateReserveChange({...x,discovered:90}))});
+test('extraction evidence not cost computation',()=>assert.equal(m.describeExtractionEvidence({resourceId:'r',remaining:1,grade:1,depth:1,technologyRef:'t',recoveredMaterial:0}).costComputed,false));
+test('energy capacity',()=>{const s={sourceId:'s',supply:2,capacity:1,cost:1,environmentalLoad:1};assert.throws(()=>m.describeEnergySupply({regionId:'r',sources:[s]}))});
