@@ -171,3 +171,6 @@ Run 47053910125 passed 80 continuous and 282 conventional polygon records; Pages
 
 ## GEO-06 coal candidate
 Petroleum run 47054399450 passed; Pages 47054397741 passed. GEM Global Coal Mine Tracker https://globalenergymonitor.org/projects/global-coal-mine-tracker is modern mine evidence, not geological coalfield coverage. Probe third-party ArcGIS April 2023 upload, provenance/license unverified; summary only. Use spherical index, retain unmatched/ambiguous, status counts and hashes; no stock or historical mine assumptions. Official current GEM download preferred for final acceptance.
+
+## GEO-06 integrated evidence contract
+Coal run 47054804129 passed 4300 records, 4278 linked, 22 unmatched, 818 tiles, zero ambiguous. Pages 47054801706 and latest engine HEAD Pages 47055611109 passed. Keep mineral occurrence, modern coal mine and petroleum assessment province evidence separate. Empty arrays mean not loaded, not absence. Contract-only CI generation, no derived publication. Source-specific IDs, provenance, license, coverage and antimeridian audit required before population; oil/gas distinction unresolved. No engine or Sandbox edits.
