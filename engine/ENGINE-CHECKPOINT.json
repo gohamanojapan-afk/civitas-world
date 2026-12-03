@@ -1,16 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-18D",
-  "previousVerifiedCommit": "a316d7c4fdc3e044c060970bb0977464efef6803",
+  "phase": "ME-18E",
+  "previousVerifiedCommit": "094ff22d8899a15182d1acd963e172ef9b9f3e68",
   "addedFunctions": 361,
   "addedTests": 374,
-  "previousVerifiedAddedTests": 369,
+  "previousVerifiedAddedTests": 374,
   "completeModels": 0,
-  "next": "SM17 coverage audit",
+  "next": "SM18 history LEGACY civilization",
   "limitations": [
-    "New tests pending CI",
-    "Channel overlap externally resolved",
-    "Funding constraint only",
+    "Preliminary coverage only",
+    "83 SM17 items pending evidence",
     "No world-state integration"
   ]
 }
