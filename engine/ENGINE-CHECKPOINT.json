@@ -1,17 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-18B",
-  "previousVerifiedCommit": "c258f8cfe6679b334719528a41ccb351eced57f0",
-  "addedFunctions": 350,
-  "addedTests": 363,
-  "previousVerifiedAddedTests": 356,
+  "phase": "ME-18C",
+  "previousVerifiedCommit": "c5798c507e66feaa6642efcd18aba9924ebd09e1",
+  "addedFunctions": 356,
+  "addedTests": 369,
+  "previousVerifiedAddedTests": 363,
   "completeModels": 0,
-  "next": "SM17 cultural influence preservation and heritage",
+  "next": "SM17 remaining numerical interfaces and coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Capacity inputs use trips per period",
-    "No shared route allocation",
-    "Heroic Euler step rejects negative stock",
+    "Candidate vitality weights",
+    "Copy capacity only, no physical inventory mutation",
     "No world-state integration"
   ]
 }
