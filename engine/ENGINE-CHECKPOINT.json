@@ -1,14 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-12E",
+  "phase": "ME-13A",
   "previousVerifiedCommit": "9e9c9606a18a9b3a0ba21f5de3a382ea582d13ad",
-  "addedFunctions": 230,
-  "addedTests": 237,
+  "addedFunctions": 237,
+  "addedTests": 244,
   "previousVerifiedAddedTests": 237,
   "completeModels": 0,
-  "next": "SM12 diplomacy and international relations",
+  "next": "SM12 cooperation, treaty compliance and economic diplomacy",
   "limitations": [
-    "Preliminary coverage only",
+    "New tests pending CI",
+    "Memory uses constant input and capped score",
+    "Threat weights provisional",
     "No world-state integration"
   ]
 }
