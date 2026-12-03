@@ -41,3 +41,11 @@ assert.equal(isolated.scalar("a","sample","missing"),null);
 assert.throws(()=>isolated.scalar("a","sample","nested"));
 assert.throws(()=>isolated.scalar("unknown","sample","id"));
 console.log(JSON.stringify({scalarReads:earth.tiles.length,scalarObjectRejected:true}));
+
+const {loadGeographyReference}=await import("../world/geography-reference.mjs");
+const sequential=await loadGeographyReference(earth,names,async n=>load(n));
+let sequentialReads=0;
+for(const t of earth.tiles)for(const n of names){assert.deepEqual(sequential.get(t.id,n),ref.get(t.id,n));sequentialReads++;}
+await assert.rejects(()=>loadGeographyReference(earth,["x","x"],async()=>[]));
+await assert.rejects(()=>loadGeographyReference(earth,["x"],async()=>[]));
+console.log(JSON.stringify({sequentialReads,sequentialEquivalence:true}));

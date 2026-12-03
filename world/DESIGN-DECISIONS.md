@@ -240,3 +240,6 @@ Benchmark run 47102407553 and Pages 47102406852 passed: Node build 411ms, full r
 
 ## GEO-09 retained reference memory diagnostic
 Scalar run 47102775746 and Pages 47102774562 passed. Measure retained heap after releasing caller-owned source objects in an isolated Node process, then verify all reference IDs remain readable. No browser integration or memory reduction claim before results.
+
+## GEO-09 sequential reference loader candidate
+Retained memory run 47103878814 and Pages 47103877177 passed. Add sequential asynchronous dataset loader, preserve snapshot isolation, exact IDs, scalar and detached copy APIs. Full equivalence test; per-dataset identity sets add overhead, peak memory benefit not measured. No browser wiring.
