@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-22F",
-  "previousVerifiedCommit": "d328d8f20a428bb4848f32635feea9d7616103fc",
-  "addedFunctions": 417,
-  "addedTests": 443,
-  "previousVerifiedAddedTests": 438,
+  "phase": "ME-22G",
+  "previousVerifiedCommit": "9947134f7ad64a4364bf80571eb3375d5e752626",
+  "addedFunctions": 419,
+  "addedTests": 446,
+  "previousVerifiedAddedTests": 443,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-22G common numerical coverage audit",
+  "next": "ME-23 remaining mathematical kernels and parameter registry",
   "limitations": [
-    "Scalar secant sensitivity only; cross-model effects pending",
-    "Boundary harness not full world scenarios",
-    "No semantic completion certification"
+    "SM01 24 partial, 8 pending; none certified complete",
+    "Parameter contract not populated or enforced globally",
+    "Cross-model integration pending"
   ],
   "checklistIdentityMatched": 1767
 }
