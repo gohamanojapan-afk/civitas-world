@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-22E",
-  "previousVerifiedCommit": "e6cd6aec5c00d7d803b7e432f13f7efa7b3fad59",
-  "addedFunctions": 414,
-  "addedTests": 438,
-  "previousVerifiedAddedTests": 433,
+  "phase": "ME-22F",
+  "previousVerifiedCommit": "d328d8f20a428bb4848f32635feea9d7616103fc",
+  "addedFunctions": 417,
+  "addedTests": 443,
+  "previousVerifiedAddedTests": 438,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-22F sensitivity and extreme conditions",
+  "next": "ME-22G common numerical coverage audit",
   "limitations": [
-    "Caller-supplied multiplicative unit metadata; canonical registry pending",
-    "Stock residual checks not connected to world controller",
-    "Floating tolerance supplied externally"
+    "Scalar secant sensitivity only; cross-model effects pending",
+    "Boundary harness not full world scenarios",
+    "No semantic completion certification"
   ],
   "checklistIdentityMatched": 1767
 }
