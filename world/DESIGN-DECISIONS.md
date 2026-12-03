@@ -219,3 +219,6 @@ Soil pixel run 47094493432 passed; successor Pages 47094703868 succeeded with un
 
 ## GEO-09 climate pixel audit
 Verify existing annual temperature and precipitation raster interior colors against tile references and documented palettes. No new climate data publication, license clearance or browser alignment implied.
+
+## GEO-09 hydrography raster audit
+Climate pixel run 47095946765 and Pages 47095944254 passed. Reconstruct retained 477 rivers and 406 lakes using documented projection, line colors and polygon hole masks; compare all RGBA pixels. Reproducibility check only, not geographic ground truth or browser overlay alignment. No source data or runtime changes.

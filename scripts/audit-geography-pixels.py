@@ -75,3 +75,34 @@ for mode,key,stops in [("temp","annualTemperatureC",[(45,70,160),(245,245,220),(
             bad+=im.getpixel((x,y))!=colors[i]
     print(json.dumps({"map":"climate-"+mode,"interiorPixels":checked,"mismatches":bad}))
     assert checked>1000 and bad==0
+
+
+# Reconstruct the transparent hydrography overlay from retained geometries.
+from PIL import ImageChops
+features=json.loads((root/"hydrography-v1.json").read_bytes())["features"]
+assert len(features)==len({f["id"] for f in features})==883
+overlay=Image.new("RGBA",(720,720))
+counts={"river":0,"lake":0}
+for f in features:
+    g=f["geometry"];typ=g["type"];coords=g["coordinates"]
+    kind=f["properties"]["kind"];counts[kind]+=1
+    if kind=="river":
+        assert typ in ("LineString","MultiLineString")
+        for line in ([coords] if typ=="LineString" else coords):
+            ImageDraw.Draw(overlay).line([project(*p[:2]) for p in line],fill=(73,150,211,220),width=1)
+    else:
+        assert kind=="lake" and typ in ("Polygon","MultiPolygon")
+        for poly in ([coords] if typ=="Polygon" else coords):
+            mask=Image.new("L",overlay.size)
+            md=ImageDraw.Draw(mask)
+            md.polygon([project(*p[:2]) for p in poly[0]],fill=255)
+            for hole in poly[1:]:
+                md.polygon([project(*p[:2]) for p in hole],fill=0)
+            overlay.paste((50,117,180,230),(0,0,720,720),mask)
+assert counts=={"river":477,"lake":406}
+actual=Image.open("world/maps/hydrography-v1.png").convert("RGBA")
+assert actual.size==overlay.size
+bad=sum(a!=b for a,b in zip(actual.getdata(),overlay.getdata()))
+visible=sum(p[3]>0 for p in overlay.getdata())
+print(json.dumps({"map":"hydrography","pixels":720*720,"visiblePixels":visible,"mismatches":bad,"features":counts}))
+assert visible>0 and bad==0
