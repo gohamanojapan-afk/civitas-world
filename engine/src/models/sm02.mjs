@@ -69,3 +69,12 @@ export function extractionCost(costs){if(costs.length!==5)throw new RangeError('
 export function resourceStrategicImportance(values,weights){if(values.length!==6||weights.length!==6)throw new RangeError('six axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return 100*values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
 // §23 null denotes unavailable legal route.
 export function generalizedTransportCost(cost,time,risk,timeValue,riskValue,border,allowed){if(typeof allowed!=='boolean')throw new TypeError('allowed');[cost,time,risk,timeValue,riskValue,border].forEach(v=>nonnegative(v,'transport input'));return allowed?finite(cost+time*timeValue+risk*riskValue+border,'cost'):null}
+
+// §15 candidate split step: exact natural logistic growth then bounded harvest.
+export function renewableStockStep(stock,capacity,growth,request,years){[stock,capacity,growth,request,years].forEach(v=>nonnegative(v,'input'));if(capacity===0)throw new RangeError('capacity');const natural=stock===0?0:capacity/(1+(capacity/stock-1)*Math.exp(-growth*years));const harvested=Math.min(natural,request);return {stock:finite(natural-harvested,'stock'),harvested,naturalChange:natural-stock,unmet:request-harvested}}
+// §26 capacity units are shared across modes and purposes.
+export function transportCapacityBalance(capacity,quantities,conversion){nonnegative(capacity,'capacity');if(quantities.length!==conversion.length)throw new RangeError('length');const used=finite(quantities.reduce((s,v,i)=>s+nonnegative(v,'quantity')*nonnegative(conversion[i],'conversion'),0),'used');return {used,remaining:Math.max(0,capacity-used),excess:Math.max(0,used-capacity)}}
+// §27 net benefits at period ends; policy benefits excluded.
+export function transportInvestmentNPV(initial,benefits,costs,rate){nonnegative(initial,'initial');nonnegative(rate,'rate');if(benefits.length!==costs.length)throw new RangeError('length');return finite(benefits.reduce((s,v,i)=>s+(nonnegative(v,'benefit')-nonnegative(costs[i],'cost'))/(1+rate)**(i+1),-initial),'NPV')}
+// §28 normalized hub demand.
+export function hubDemand(values,weights){if(values.length!==4||weights.length!==4)throw new RangeError('four axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
