@@ -1,16 +1,18 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-20E",
+  "phase": "ME-21A",
   "previousVerifiedCommit": "5df1a7b982c7e9163000f44480b59f9c9ab2e080",
   "addedFunctions": 397,
   "addedTests": 413,
   "previousVerifiedAddedTests": 413,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Consolidate approved requirement evidence and prioritize missing numerical kernels",
+  "next": "Reconcile SM01 and SM03–05 against canonical approved checklist identities",
   "limitations": [
-    "SM02 preliminary coverage 23 partial 15 pending",
-    "No model certified complete",
+    "17 coverage tables inventoried",
+    "SM01 coverage table missing",
+    "SM03–05 section IDs require reconciliation",
+    "Canonical 1767-item completion rate not established",
     "No world-state integration"
   ]
 }
