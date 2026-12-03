@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/probe-mrds.py'
       - 'scripts/profile-mrds.py'
+      - 'scripts/link-mrds.py'
       - '.github/workflows/geo-06-mrds.yml'
   workflow_dispatch:
 permissions:
@@ -20,9 +21,12 @@ jobs:
       - run: curl --fail --location --retry 2 --connect-timeout 30 --max-time 600 https://mrdata.usgs.gov/mrds/mrds-csv.zip -o /tmp/mrds.zip
       - run: python scripts/probe-mrds.py
       - run: python scripts/profile-mrds.py
+      - run: pip install shapely
+      - run: python scripts/link-mrds.py
       - uses: actions/upload-artifact@v4
         with:
           name: mrds-schema-summary
           path: |
             mrds-schema-summary.json
             mrds-profile-summary.json
+            mrds-tile-summary.json

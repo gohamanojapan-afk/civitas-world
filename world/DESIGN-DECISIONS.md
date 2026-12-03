@@ -141,3 +141,6 @@ Run 47027189468 succeeded; 11358 basins contain tile centers, 2681 unmatched til
 
 ## GEO-06 MRDS source profile
 Run 47027512206 succeeded; 304632 rows, zero malformed, archive SHA256 31be4baaa86b082787bc74989146183db21badf7157db39b3f0a6fe0b38a5477. USGS official service https://energy.usgs.gov/arcgis/rest/services/Hosted/Mineral_Resource_Data_System/FeatureServer/0 confirms worldwide occurrence data but incomplete non-US coverage and potentially outdated operational information. Profile actual commodity strings, coordinates, duplicate IDs and country counts before mapping; no guessed token delimiters or reserve estimates. Exact archive redistribution terms still pending. Summary only.
+
+## GEO-06 primary occurrence linking candidate
+Profile run 47027792040 succeeded. US 266599/304632 records; 19 invalid coordinates, no duplicate/missing IDs. USGS service explicitly describes incomplete non-US coverage. Use primary commodity exact tokens for nine provisional mineral categories, exclude processing plants, retain unmatched/ambiguous counts, no nearest-land snapping. Secondary/tertiary interpretation and energy sources deferred. No count-to-stock conversion; no published occurrence dataset. Projected ring intersection is a candidate requiring geometry and geographic validation.
