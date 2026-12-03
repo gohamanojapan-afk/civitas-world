@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as f from '../src/firm-food.mjs';
+test('firm no fixed cap',()=>assert.equal(f.evaluateFirmFormation({demand:1,capital:1,skills:1,expectedProfit:2,institutionPermits:true,hazardPerYear:1}).fixedCountLimit,null));
+test('cash shortage not liquidation',()=>{const a=f.assessFirmDistress({cashShortage:true,insolvent:false,productionStopped:false,liquidationApproved:false});assert.deepEqual(a.effects,[]);assert.equal(a.automaticAssetDeletion,false)});
+test('merger distinct firms',()=>{assert.throws(()=>f.proposeFirmReorganization({accepted:true,kind:'merger',firmIds:['a','a']}));assert.equal(f.proposeFirmReorganization({accepted:true,kind:'merger',firmIds:['a','b']}).preserveAssets,true)});
+test('asset succession preserves identifiers',()=>assert.deepEqual(f.proposeAssetSuccession({accepted:true,assetIds:['a']}).assetIds,['a']));
+test('food shortage no instant deaths',()=>assert.equal(f.assessFoodDisruption({demand:100,domesticSupply:30,remainingImports:10,aid:0,reserves:0}).automaticPopulationLoss,false));
+test('relief bottleneck',()=>{const x={offered:10,transportCapacity:3,distributionCapacity:5,reachableNeed:9,computedDelivery:3,securityPermits:true};assert.equal(f.proposeFoodRelief(x).quantity,3);assert.throws(()=>f.proposeFoodRelief({...x,computedDelivery:4}))});
+test('farm collapse identifies lost components',()=>assert.deepEqual(f.assessFarmCollapse({seeds:false,tools:true,irrigation:true,livestock:true,skills:true,transport:true,credit:true,landAdministration:true}).lost,['seeds']));
+test('recovery requires calendar and resources',()=>{const x={seeds:1,labor:1,equipment:1,waterLand:1,knowledge:1,support:1,computedIndex:1,calendarPermits:false,resourcesVerified:true};assert.equal(f.assessFarmRecovery(x).eligible,false);assert.equal(f.assessFarmRecovery({...x,calendarPermits:true}).eligible,true)});
+test('supply response preserves lead time',()=>assert.equal(f.proposeSupplyResponse({disrupted:true,accepted:true,kind:'alternative-sourcing',cost:2,leadTime:3}).leadTime,3));

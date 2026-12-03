@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "rows": [
+    {
+      "model": "SM-04",
+      "ordinal": 30,
+      "section": "30",
+      "mode": "response",
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4"
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 42,
+      "section": "42",
+      "mode": "delivery-contract",
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4"
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 45,
+      "section": "45",
+      "mode": "assessment",
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4"
+    },
+    {
+      "model": "SM-04",
+      "ordinal": 46,
+      "section": "46",
+      "mode": "recovery-contract",
+      "path": "docs/approved_sources/transcript/0562-assistant.txt",
+      "blob": "172c0564ffd21100d81d57f4fb000864ffdb2ed4"
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 26,
+      "section": "26～27",
+      "mode": "stochastic",
+      "path": "docs/approved_sources/transcript/0564-assistant.txt",
+      "blob": "e721bf2b9d95ab2b34f5732a8fdae3fbade26942"
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 31,
+      "section": "31～33",
+      "mode": "decision",
+      "path": "docs/approved_sources/transcript/0564-assistant.txt",
+      "blob": "e721bf2b9d95ab2b34f5732a8fdae3fbade26942"
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 32,
+      "section": "31～33",
+      "mode": "assessment",
+      "path": "docs/approved_sources/transcript/0564-assistant.txt",
+      "blob": "e721bf2b9d95ab2b34f5732a8fdae3fbade26942"
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 33,
+      "section": "31～33",
+      "mode": "preservation-contract",
+      "path": "docs/approved_sources/transcript/0564-assistant.txt",
+      "blob": "e721bf2b9d95ab2b34f5732a8fdae3fbade26942"
+    },
+    {
+      "model": "SM-05",
+      "ordinal": 51,
+      "section": "50～51",
+      "mode": "response",
+      "path": "docs/approved_sources/transcript/0564-assistant.txt",
+      "blob": "e721bf2b9d95ab2b34f5732a8fdae3fbade26942"
+    }
+  ],
+  "pending": [
+    {
+      "model": "SM-05",
+      "ordinal": 44,
+      "reason": "market formation trigger not specified in section 43–46"
+    }
+  ]
+}
