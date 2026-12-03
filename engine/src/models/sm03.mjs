@@ -62,3 +62,16 @@ export function culturalDistance(current,alpha,contact,trust,beta,separation,yea
 export function socialIntegration(axes,years){if(axes.length!==6)throw new RangeError('six axes required');return axes.map(({current,alpha,contact,trust,beta,exclusion})=>{fraction(contact,'contact');fraction(trust,'trust');fraction(exclusion,'exclusion');return diasporaConnection(current,nn(beta)*exclusion,nn(alpha)*contact,trust,years)})}
 // §33: score only; persistence and formation decisions belong to world laws.
 export function ethnicFormationScore(values,weights){if(values.length!==5||weights.length!==5||values.some(v=>!Number.isFinite(v)||v<0||v>100))throw new RangeError('invalid formation inputs');return weightedMean(values,weights)}
+
+// §3: annual single-year cohorts, final bin is open-ended; survivors supplied externally.
+export function ageOneYear(survivors,births){if(survivors.length<76)throw new RangeError('single-year cohorts through at least age 75 required');count(births,'births');survivors.forEach(v=>count(v,'survivors'));const next=[births,...survivors.slice(0,-1)];const last=next.length-1;next[last]=count(Number(BigInt(next[last])+BigInt(survivors[last])),'oldest cohort');return next}
+export function ageBandTotals(cohorts){if(cohorts.length<76)throw new RangeError('insufficient age resolution');const sums=Array(6).fill(0n);cohorts.forEach((v,i)=>{sums[Math.min(5,Math.floor(i/15))]+=BigInt(count(v,'cohort'))});return sums.map(v=>count(Number(v),'age band'))}
+// §5: baseline hazard multiplied by health modifier plus additional hazards.
+export function mortalityHazards(baseline,healthModifier,additional){return [nn(nn(baseline)*nn(healthModifier)),...additional.map(nn)]}
+// §16: normalized weights; eight push dimensions.
+export function migrationPush(values,weights){if(values.length!==8||weights.length!==8)throw new RangeError('eight dimensions required');return weightedMean(values,weights)}
+// §43: raw signed weighted utility; no event selection.
+export function politicalMovementUtility(values,weights){if(values.length!==5||weights.length!==5)throw new RangeError('five dimensions required');const result=values.reduce((s,v,i)=>s+(i===4?-1:1)*nn(v)*nn(weights[i]),0);if(!Number.isFinite(result))throw new RangeError('nonfinite utility');return result}
+// §46: systematic randomized allocation; one external uniform draw, exact total.
+export function allocatePopulation(total,probabilities,uniform){count(total,'total');if(!probabilities.length||!Number.isFinite(uniform)||uniform<0||uniform>=1)throw new RangeError('invalid allocation');const sum=probabilities.reduce((s,p)=>s+fraction(p,'probability'),0);if(Math.abs(sum-1)>1e-12)throw new RangeError('probabilities must sum to one');let cumulative=0,previous=0;return probabilities.map((p,i)=>{cumulative+=p;const boundary=i===probabilities.length-1?total:Math.min(total,Math.max(previous,Math.floor(total*(cumulative/sum)+uniform)));const n=boundary-previous;previous=boundary;return n})}
+export function integerMortality(population,rates,years,uniform){const p=competingHazardProbabilities(rates,years);const [survivors,...deaths]=allocatePopulation(population,[p.none,...p.events],uniform);return {survivors,deaths}}
