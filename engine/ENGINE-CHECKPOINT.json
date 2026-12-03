@@ -1,14 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-09E",
-  "previousVerifiedCommit": "68bc5c9ddc49aaebafdcde03c5afc3d25867e42c",
-  "addedFunctions": 157,
-  "addedTests": 160,
+  "phase": "ME-10A",
+  "previousVerifiedCommit": "512734b6d1a7a8bd976cc08a20baa8834d52e6f0",
+  "addedFunctions": 163,
+  "addedTests": 167,
   "previousVerifiedAddedTests": 160,
   "completeModels": 0,
-  "next": "SM09 religion and religious organizations (SM10 persons, verify source)",
+  "next": "SM09 formation and affiliation dynamics",
   "limitations": [
-    "Preliminary checklist only",
+    "New tests pending CI",
+    "Pilgrimage capacity inputs must share period and units",
     "No world-state integration"
   ]
 }
