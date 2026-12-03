@@ -1,0 +1,1093 @@
+{
+  "sourceBlob": "093fcbebef2a87f81f8b300cb04563f2c3f303c7",
+  "rows": [
+    {
+      "ordinal": 1,
+      "group": "A 地球環境の基本構造",
+      "name": "環境独立性",
+      "description": "地理情報と動的環境情報を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 2,
+      "group": "A 地球環境の基本構造",
+      "name": "環境階層",
+      "description": "タイル・流域・気候地域・大陸海洋・地球の五階層",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 3,
+      "group": "A 地球環境の基本構造",
+      "name": "自然境界",
+      "description": "政治的国境と自然環境境界を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 4,
+      "group": "A 地球環境の基本構造",
+      "name": "環境状態",
+      "description": "気温・降水・土壌・水・森林・生態系・汚染・資源の独立管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 5,
+      "group": "A 地球環境の基本構造",
+      "name": "地形変化",
+      "description": "侵食・堆積・火山・海面変動による地形変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 6,
+      "group": "A 地球環境の基本構造",
+      "name": "地理接続",
+      "description": "SM-02の球面地理・地形・資源情報との接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 7,
+      "group": "B 気候モデル",
+      "name": "地域気温",
+      "description": "基礎気温・季節・地球気候・地域変動・都市化による気温",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 8,
+      "group": "B 気候モデル",
+      "name": "季節変動",
+      "description": "緯度と南北半球に対応した季節変動",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 9,
+      "group": "B 気候モデル",
+      "name": "降水変動",
+      "description": "地形・季節・海洋・気候による降水変動",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 10,
+      "group": "B 気候モデル",
+      "name": "自然気候",
+      "description": "文明活動と独立した自然気候変動",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 11,
+      "group": "B 気候モデル",
+      "name": "気候時間尺度",
+      "description": "短期・中期・長期の自然気候変動",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 12,
+      "group": "B 気候モデル",
+      "name": "気候非強制性",
+      "description": "固定年代の寒冷期・温暖期発生を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 13,
+      "group": "B 気候モデル",
+      "name": "文明気候影響",
+      "description": "文明活動による排出・土地利用変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 14,
+      "group": "B 気候モデル",
+      "name": "温室効果",
+      "description": "排出・吸収・蓄積による温室効果状態管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 15,
+      "group": "B 気候モデル",
+      "name": "気候応答",
+      "description": "時間差を伴う地球規模の気候応答",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 16,
+      "group": "B 気候モデル",
+      "name": "都市気候",
+      "description": "都市化・土地利用による局所気候変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 17,
+      "group": "B 気候モデル",
+      "name": "気候双方向性",
+      "description": "文明と気候の双方向フィードバック",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 18,
+      "group": "C 農業・土壌・森林",
+      "name": "土壌肥沃度",
+      "description": "自然回復・改良・農業・侵食による土壌変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 19,
+      "group": "C 農業・土壌・森林",
+      "name": "作物適合性",
+      "description": "作物別の気温・水・土壌・成長期間評価",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 20,
+      "group": "C 農業・土壌・森林",
+      "name": "農業接続",
+      "description": "気候適合性とSM-04農業生産モデルの接続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 21,
+      "group": "C 農業・土壌・森林",
+      "name": "農業地帯移動",
+      "description": "気候変動による農業適地の移動",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 22,
+      "group": "C 農業・土壌・森林",
+      "name": "森林独立性",
+      "description": "森林面積と森林資源量を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 23,
+      "group": "C 農業・土壌・森林",
+      "name": "森林再生",
+      "description": "自然成長・伐採・災害・植林による森林変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 24,
+      "group": "C 農業・土壌・森林",
+      "name": "土地保存",
+      "description": "森林と他の土地利用の面積二重計上防止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 25,
+      "group": "C 農業・土壌・森林",
+      "name": "森林価値",
+      "description": "木材・保水・土壌・炭素・文化・観光価値",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 26,
+      "group": "C 農業・土壌・森林",
+      "name": "土壌侵食",
+      "description": "土地利用・降水・植生による土壌侵食",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 27,
+      "group": "C 農業・土壌・森林",
+      "name": "砂漠化",
+      "description": "乾燥・過剰利用による砂漠化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 28,
+      "group": "C 農業・土壌・森林",
+      "name": "土地再生",
+      "description": "植林・灌漑・土地改良による土地回復",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 29,
+      "group": "D 水資源と河川",
+      "name": "水資源収支",
+      "description": "降水・流入・流出・蒸発・消費の水収支",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 30,
+      "group": "D 水資源と河川",
+      "name": "流域管理",
+      "description": "政治的国境から独立した河川流域管理",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 31,
+      "group": "D 水資源と河川",
+      "name": "水需要",
+      "description": "生活・農業・工業・発電・生態系維持用水",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 32,
+      "group": "D 水資源と河川",
+      "name": "水利用独立性",
+      "description": "取水・純消費・排水・再利用を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 33,
+      "group": "D 水資源と河川",
+      "name": "水不足",
+      "description": "利用可能水量と需要による水不足評価",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 34,
+      "group": "D 水資源と河川",
+      "name": "水不足波及",
+      "description": "水不足による農業・産業・医療・人口への影響",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 35,
+      "group": "D 水資源と河川",
+      "name": "水質",
+      "description": "水量と水質を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 36,
+      "group": "D 水資源と河川",
+      "name": "地下水",
+      "description": "地下水利用・涵養・過剰取水",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 37,
+      "group": "D 水資源と河川",
+      "name": "水利設備",
+      "description": "ダム・灌漑・上下水道の実際の設備管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 38,
+      "group": "D 水資源と河川",
+      "name": "上流下流関係",
+      "description": "上流地域の水利用による下流地域への影響",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 39,
+      "group": "D 水資源と河川",
+      "name": "国際河川外交",
+      "description": "水資源協定・補償・仲裁・共同開発",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 40,
+      "group": "D 水資源と河川",
+      "name": "水紛争非強制性",
+      "description": "水不足による自動的戦争発生を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b43.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 41,
+      "group": "E 資源とエネルギー",
+      "name": "資源分類",
+      "description": "枯渇性・再生可能・フロー型資源を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 42,
+      "group": "E 資源とエネルギー",
+      "name": "資源埋蔵量",
+      "description": "実際の埋蔵量と確認埋蔵量を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 43,
+      "group": "E 資源とエネルギー",
+      "name": "資源発見",
+      "description": "地質知識・探査技術による資源発見",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 44,
+      "group": "E 資源とエネルギー",
+      "name": "資源保存",
+      "description": "採掘による資源量減少と物理的保存",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 45,
+      "group": "E 資源とエネルギー",
+      "name": "資源再生",
+      "description": "再生可能資源の自然再生と利用制約",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 46,
+      "group": "E 資源とエネルギー",
+      "name": "資源採算性",
+      "description": "残存量・品位・深度・技術による採掘費用",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 47,
+      "group": "E 資源とエネルギー",
+      "name": "資源撤退",
+      "description": "物理的枯渇前の経済的採掘停止を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 48,
+      "group": "E 資源とエネルギー",
+      "name": "資源再利用",
+      "description": "回収資源・リサイクル資源の独立管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 49,
+      "group": "E 資源とエネルギー",
+      "name": "資源国家",
+      "description": "資源収益による経済発展と依存",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 50,
+      "group": "E 資源とエネルギー",
+      "name": "資源収益投資",
+      "description": "資源収益の消費・貯蓄・他産業投資",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 51,
+      "group": "E 資源とエネルギー",
+      "name": "資源枯渇影響",
+      "description": "資源枯渇による産業・財政・人口変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 52,
+      "group": "E 資源とエネルギー",
+      "name": "資源国家適応",
+      "description": "資源枯渇後の産業転換・繁栄を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 53,
+      "group": "E 資源とエネルギー",
+      "name": "エネルギー構成",
+      "description": "エネルギー源別供給・費用・設備・環境負荷",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 54,
+      "group": "E 資源とエネルギー",
+      "name": "エネルギー転換",
+      "description": "技術・設備投資・価格によるエネルギー転換",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 55,
+      "group": "E 資源とエネルギー",
+      "name": "転換費用",
+      "description": "旧設備の評価損失・労働移動・資本投資",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 56,
+      "group": "F 汚染と生態系",
+      "name": "環境負荷分類",
+      "description": "八種類の環境負荷を独立管理",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 57,
+      "group": "F 汚染と生態系",
+      "name": "汚染蓄積",
+      "description": "排出・自然浄化・人工浄化による汚染変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 58,
+      "group": "F 汚染と生態系",
+      "name": "浄化費用",
+      "description": "実際の資金・設備・労働を消費する環境浄化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 59,
+      "group": "F 汚染と生態系",
+      "name": "汚染移動",
+      "description": "大気・河川・海洋による汚染移動",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 60,
+      "group": "F 汚染と生態系",
+      "name": "越境汚染",
+      "description": "汚染発生主体と被害主体を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 61,
+      "group": "F 汚染と生態系",
+      "name": "汚染健康",
+      "description": "環境汚染とSM-15医療・健康モデルの接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 62,
+      "group": "F 汚染と生態系",
+      "name": "汚染経済",
+      "description": "汚染による農業・産業・土地価値への影響",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 63,
+      "group": "F 汚染と生態系",
+      "name": "生態系",
+      "description": "地域別生態系と生物群の管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 64,
+      "group": "F 汚染と生態系",
+      "name": "生物多様性",
+      "description": "土地利用・生息地・気候による生物多様性変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 65,
+      "group": "F 汚染と生態系",
+      "name": "環境履歴",
+      "description": "環境劣化と回復の履歴依存性",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 66,
+      "group": "F 汚染と生態系",
+      "name": "環境回復時間",
+      "description": "森林・土壌・水質・生態系の異なる回復速度",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b44.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 67,
+      "group": "G 自然災害",
+      "name": "災害分類",
+      "description": "正式仕様18の八種類の自然災害",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 68,
+      "group": "G 自然災害",
+      "name": "災害独立性",
+      "description": "災害の永久ID・発生地域・強度・期間管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 69,
+      "group": "G 自然災害",
+      "name": "災害確率",
+      "description": "地質・気象・環境による確率的災害発生",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 70,
+      "group": "G 自然災害",
+      "name": "災害非強制性",
+      "description": "固定年代の自然災害発生を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 71,
+      "group": "G 自然災害",
+      "name": "災害強度",
+      "description": "災害の物理的強度と実際の被害を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 72,
+      "group": "G 自然災害",
+      "name": "災害曝露",
+      "description": "人口・資産・産業の災害曝露評価",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 73,
+      "group": "G 自然災害",
+      "name": "災害脆弱性",
+      "description": "建築・医療・行政・防災による被害率変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 74,
+      "group": "G 自然災害",
+      "name": "災害認識",
+      "description": "実際の災害リスクと文明の認識を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 75,
+      "group": "G 自然災害",
+      "name": "複合災害",
+      "description": "複数災害間の因果関係",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 76,
+      "group": "G 自然災害",
+      "name": "被害整合",
+      "description": "複合災害による被害の二重計上防止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 77,
+      "group": "G 自然災害",
+      "name": "人口被害",
+      "description": "人口モデルに接続した死亡・負傷・移住",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 78,
+      "group": "G 自然災害",
+      "name": "資産被害",
+      "description": "住宅・工場・農地・インフラの物理的被害",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 79,
+      "group": "G 自然災害",
+      "name": "文化財被害",
+      "description": "文化財・歴史資料・知識基盤の損失",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 80,
+      "group": "G 自然災害",
+      "name": "間接被害",
+      "description": "物流・物価・雇用・財政・疾病への波及",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 81,
+      "group": "G 自然災害",
+      "name": "長期災害影響",
+      "description": "災害終息後の経済社会的影響の持続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 82,
+      "group": "H 復興と適応",
+      "name": "復興能力",
+      "description": "財政・労働・資材・技術・行政・社会協力による復興",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 83,
+      "group": "H 復興と適応",
+      "name": "復興資源競合",
+      "description": "復興と通常経済・公共支出の資源競合",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 84,
+      "group": "H 復興と適応",
+      "name": "復興援助",
+      "description": "実際の資源・金融移転を伴う外国援助",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 85,
+      "group": "H 復興と適応",
+      "name": "復興財政",
+      "description": "復興支出・債務・税収を金融台帳に接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 86,
+      "group": "H 復興と適応",
+      "name": "復興停滞",
+      "description": "資源不足・人口流出による復興停滞",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 87,
+      "group": "H 復興と適応",
+      "name": "都市再編",
+      "description": "災害後の都市復興・放棄・移転・再建",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 88,
+      "group": "H 復興と適応",
+      "name": "首都移転",
+      "description": "環境・災害による首都移転",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 89,
+      "group": "H 復興と適応",
+      "name": "適応技術",
+      "description": "灌漑・防災・耐震・淡水化などの技術接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 90,
+      "group": "H 復興と適応",
+      "name": "適応普及",
+      "description": "技術保有と実際の防災設備普及を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 91,
+      "group": "H 復興と適応",
+      "name": "適応格差",
+      "description": "地域・階級・所得別の環境適応能力",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 92,
+      "group": "H 復興と適応",
+      "name": "復興非決定性",
+      "description": "災害後の繁栄・衰退・移転を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b45.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 93,
+      "group": "I 海面と領土",
+      "name": "海面変動",
+      "description": "気温・氷床・海洋熱膨張による長期海面変動",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 94,
+      "group": "I 海面と領土",
+      "name": "標高分布",
+      "description": "タイル内部の標高分布管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 95,
+      "group": "I 海面と領土",
+      "name": "陸地面積",
+      "description": "海面変動による段階的陸地面積変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 96,
+      "group": "I 海面と領土",
+      "name": "沿岸浸水",
+      "description": "沿岸都市・農地・産業・交通への浸水影響",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 97,
+      "group": "I 海面と領土",
+      "name": "沿岸防災",
+      "description": "堤防・排水・移転による浸水適応",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 98,
+      "group": "I 海面と領土",
+      "name": "領土独立性",
+      "description": "陸地面積減少と国家ID・民族・文化を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 99,
+      "group": "I 海面と領土",
+      "name": "領土喪失国家",
+      "description": "居住可能領土喪失後の国家・亡命政府存続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 100,
+      "group": "I 海面と領土",
+      "name": "新規陸地",
+      "description": "海面低下・堆積・火山による陸地形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 101,
+      "group": "I 海面と領土",
+      "name": "新規領有",
+      "description": "新規陸地の領有・開拓・資源利用",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 102,
+      "group": "I 海面と領土",
+      "name": "地図更新",
+      "description": "陸地・海洋・交通網・領土情報の整合更新",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 103,
+      "group": "J 環境と文明",
+      "name": "環境難民",
+      "description": "環境悪化による人口移動と難民形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 104,
+      "group": "J 環境と文明",
+      "name": "移住複合性",
+      "description": "環境・経済・政治的移住理由の重複を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 105,
+      "group": "J 環境と文明",
+      "name": "環境産業移転",
+      "description": "気候・資源・災害による産業中心地移転",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 106,
+      "group": "J 環境と文明",
+      "name": "文明中心移動",
+      "description": "環境変化による文明中心地の移動",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 107,
+      "group": "J 環境と文明",
+      "name": "環境思想",
+      "description": "環境問題を起源とする新思想・宗教の形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 108,
+      "group": "J 環境と文明",
+      "name": "環境政策",
+      "description": "規制・課税・保護・公共投資・技術補助",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 109,
+      "group": "J 環境と文明",
+      "name": "環境政策実態",
+      "description": "環境政策の法的存在と履行能力を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 110,
+      "group": "J 環境と文明",
+      "name": "環境政策費用",
+      "description": "環境保護政策の短期的経済費用",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 111,
+      "group": "J 環境と文明",
+      "name": "環境政策利益",
+      "description": "健康・資源維持・災害軽減・新産業による長期利益",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 112,
+      "group": "J 環境と文明",
+      "name": "環境外交",
+      "description": "越境環境問題に関する外交・国際協定",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 113,
+      "group": "J 環境と文明",
+      "name": "環境共同体",
+      "description": "環境問題を起源とする国際共同体形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 114,
+      "group": "J 環境と文明",
+      "name": "環境非決定性",
+      "description": "環境悪化による固定的文明崩壊を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 115,
+      "group": "J 環境と文明",
+      "name": "文明適応",
+      "description": "技術・交易・制度・移住による文明適応",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 116,
+      "group": "K 歴史・計算・検証",
+      "name": "環境LEGACY",
+      "description": "気候変動・大災害・環境移民・資源革命・環境復興の歴史評価",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 117,
+      "group": "K 歴史・計算・検証",
+      "name": "災害歴史評価",
+      "description": "災害規模と後世の歴史的重要性を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm16-b46.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 118,
+      "group": "K 歴史・計算・検証",
+      "name": "時間刻み",
+      "description": "気候・水・資源・汚染・災害・復興の個別更新間隔",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 119,
+      "group": "K 歴史・計算・検証",
+      "name": "更新責任",
+      "description": "環境・人口・産業・金融・国家・外交の更新責任分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 120,
+      "group": "K 歴史・計算・検証",
+      "name": "係数管理",
+      "description": "気候・資源・汚染・災害・復興関連係数の独立管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 121,
+      "group": "K 歴史・計算・検証",
+      "name": "モデル接続",
+      "description": "地理・人口・食糧・産業・金融・政治・外交・科学との接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 122,
+      "group": "K 歴史・計算・検証",
+      "name": "歴史保存",
+      "description": "気候・災害・資源・環境政策・文明移転の永久保存",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 123,
+      "group": "K 歴史・計算・検証",
+      "name": "検証条件",
+      "description": "水資源保存・土地保存・資源保存・災害復興・長期創発性の検証",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    }
+  ]
+}
