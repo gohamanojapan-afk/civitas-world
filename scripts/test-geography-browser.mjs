@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 const browser=await chromium.launch({headless:true});
 try{
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
@@ -23,6 +24,23 @@ try{
   await page.locator("#seed").fill("43");
   await page.locator("#generate").click();
   assert.match(await page.locator("#status").innerText(),/seed 43/);
+  const downloadPromise=page.waitForEvent("download");
+  await page.locator("#save").click();
+  const download=await downloadPromise;
+  const saved=JSON.parse(await readFile(await download.path(),"utf8"));
+  const fixed=await page.evaluate(async()=>await fetch("./world/data/earth-v1.json").then(r=>r.json()));
+  const identity=t=>({id:t.id,lon:t.lon,lat:t.lat,ring:t.ring,neighbors:t.neighbors,areaKm2:t.areaKm2});
+  assert.deepEqual(saved.tiles.map(identity),fixed.tiles.map(identity));
+  assert.deepEqual(saved.regions,fixed.regions);
+  await page.locator("#seed").fill("44");
+  await page.locator("#generate").click();
+  await page.locator("#load").setInputFiles({name:"world-43.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(saved))});
+  await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("seed 43"));
+  const restoredPromise=page.waitForEvent("download");
+  await page.locator("#save").click();
+  const restored=JSON.parse(await readFile(await (await restoredPromise).path(),"utf8"));
+  assert.deepEqual(restored,saved);
+  console.log(JSON.stringify({viewport,saveRestore:true,permanentIdentityCount:saved.tiles.length}));
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({viewport,startupMs,selection:true,zoomPan:true,layerSwitch:true,regenerate:true}));
   await page.close();
