@@ -1,0 +1,7 @@
+const id=x=>{if(typeof x!=='string'||!x.trim())throw new TypeError('id');return x};
+const num=x=>{if(!Number.isFinite(x))throw new TypeError('number');return x};
+const result=(name,data)=>({lawId:'WL-SM18-'+name,hazard:null,...data,effects:[]});
+export function proposeEvaluationRevision(x){if(!['event','person','era'].includes(x.kind))throw new TypeError('kind');const priorId=id(x.priorId),revisionId=id(x.revisionId);if(priorId===revisionId||num(x.at)<=num(x.priorAt))throw new RangeError('revision order');return result('REVISION',{kind:x.kind,subjectId:id(x.subjectId),priorId,revisionId,at:x.at,evidenceId:id(x.evidenceId),retainPrior:true})}
+export function describeMemoryEvidence(x){if(!['generation','education','festival','religion','heritage','rediscovery','revival'].includes(x.kind))throw new TypeError('kind');return result('MEMORY-EVIDENCE',{groupId:id(x.groupId),eventId:id(x.eventId),kind:x.kind,evidenceId:id(x.evidenceId),coefficientOwners:['SM-12','SM-17'],applyLocalDecay:false})}
+export function describeHistoricalUse(x){if(!['political','religious','ethnic'].includes(x.kind))throw new TypeError('kind');return result('HISTORICAL-USE',{actorId:id(x.actorId),sourceId:id(x.sourceId),kind:x.kind,claimId:id(x.claimId),changeFact:false})}
+export function describeConcurrentEras(x){if(!Array.isArray(x.eras))throw new TypeError('eras');return result('CONCURRENT-ERAS',{at:num(x.at),eras:x.eras.map(e=>({scopeId:id(e.scopeId),eraId:id(e.eraId)})),forceCommonEra:false})}
