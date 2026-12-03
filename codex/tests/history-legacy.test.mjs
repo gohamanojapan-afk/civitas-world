@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/history-legacy.mjs';
+const x={group:'empire',subjectId:'s',kindId:'k',evidenceId:'e',active:false,entryMet:true,exitMet:false,durationMet:true};
+test('24 groups',()=>assert.equal(m.legacyGroups.length,24));
+test('entry and duration',()=>{assert.equal(m.proposeLegacyTransition(x).transition,'establish');assert.equal(m.proposeLegacyTransition({...x,durationMet:false}).transition,'retain')});
+test('no repeated establishment',()=>assert.equal(m.proposeLegacyTransition({...x,active:true}).effects.length,0));
+test('exit preserves prior records',()=>{const r=m.proposeLegacyTransition({...x,active:true,entryMet:false,exitMet:true});assert.equal(r.transition,'deactivate');assert.equal(r.retainPriorRecords,true)});
+test('conflicting conditions rejected',()=>assert.throws(()=>m.proposeLegacyTransition({...x,exitMet:true})));
+test('migration dedup',()=>assert.equal(m.describeMigrationEvidence({personIds:['a','b','a']}).uniqueCount,2));
+test('history never terminates',()=>assert.equal(m.describeHistoricalContinuity({worldUnified:true,stateExtinct:true,civilizationCollapsed:true}).terminateHistory,false));
+test('state extinction not automatic dark age',()=>assert.equal(m.describeCivilizationEra({civilizationId:'c',kind:'dark',axes:Object.fromEntries(m.civilizationAxes.map(k=>[k,1])),stateExists:false,assessmentMet:false}).effects.length,0));
