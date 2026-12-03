@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/international-order.mjs';
+test('alternative strategies',()=>{for(const strategy of ['balance','bandwagon','neutrality','self-defense','arbitration','cooperation'])assert.equal(m.proposeDiplomaticStrategy({actorId:'a',strategy,accepted:true}).effects.length,1)});
+test('defensive escalation not automatic war',()=>{const x=m.assessSecurityDilemma({defensivePurpose:true,armamentIncreased:true,perceivedThreatBefore:20,perceivedThreatAfter:40});assert.equal(x.automaticWar,false);assert.equal(x.effects.length,1)});
+test('neutrality declaration independent of respect',()=>assert.equal(m.assessNeutrality({kind:'armed',declared:true,respected:false}).respected,false));
+test('memory survives state loss',()=>assert.equal(m.proposeMemoryInheritance({eventId:'e',recipientId:'d',recipientType:'dynasty',accepted:true}).preserveEvent,true));
+test('international organization distinct members',()=>{assert.equal(m.proposeInternationalOrganization({issue:'disease',members:['a','b'],accepted:true}).effects.length,1);assert.throws(()=>m.proposeInternationalOrganization({issue:'disease',members:['a','a'],accepted:true}))});
+test('recipient can refuse',()=>assert.equal(m.assessForeignSupport({donorId:'a',recipientId:'b',capacity:80,dependence:90,autonomy:20,requestAccepted:false}).requestAccepted,false));
+test('alliance obligation does not force war',()=>{const x=m.assessCrisisPropagation({crisisId:'c',thirdPartyId:'a',channels:['alliance'],treatyObligation:true,canPerform:false});assert.equal(x.automaticWar,false);assert.equal(x.effects.length,1)});
