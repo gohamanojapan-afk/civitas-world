@@ -1,16 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-11D",
-  "previousVerifiedCommit": "ed8d0ef2b32baa13c49b6887347afee3d476a896",
+  "phase": "ME-11E",
+  "previousVerifiedCommit": "bfca833be31019d110b0e95dff45fd4e8864b4b4",
   "addedFunctions": 204,
   "addedTests": 210,
-  "previousVerifiedAddedTests": 205,
+  "previousVerifiedAddedTests": 210,
   "completeModels": 0,
-  "next": "SM10 coverage audit",
+  "next": "SM11 state integration, division and empire formation",
   "limitations": [
-    "New tests pending CI",
-    "Weighted exile and restoration scores provisional",
-    "Retained resources continuous quantities only",
+    "Preliminary coverage only",
     "No world-state integration"
   ]
 }
