@@ -207,3 +207,6 @@ GEO-08 transport run 47092324374 and Pages 47092325558 passed. Audit existing si
 
 ## GEO-09 reproducible identity and transfer size diagnostic
 Run 47092662339 and Pages 47092663800 passed. Record local manifest of observed file hashes and exact tile identity checks; do not retroactively assert source provenance. Measure deterministic gzip sizes as diagnostic, not actual HTTP transfer or browser timings. No new public data or runtime changes.
+
+## GEO-09 projection coordinate diagnostic
+Gzip run 47093322085 and Pages 47093320509 passed. Check all tile centers and ring vertices against common north-polar azimuthal equidistant projection bounds, poles and antimeridian continuity. This is not a raster pixel alignment or browser rendering test. No UI changes.

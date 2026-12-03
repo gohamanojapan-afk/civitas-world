@@ -35,3 +35,24 @@ for name in ("elevation","terrain","hydro-links","climate","soil-vegetation","la
     b=(root/"data"/(name+"-v1.json")).read_bytes()
     sizes[name]={"raw":len(b),"gzip":len(gzip.compress(b,mtime=0))}
 print(json.dumps({"transferSizeDiagnostic":sizes,"rawTotal":sum(v["raw"] for v in sizes.values()),"gzipTotal":sum(v["gzip"] for v in sizes.values())}))
+
+
+# Check the common polar projection against tile centers and polygon vertices.
+def project(lon,lat):
+    import math
+    r=348*(90-lat)/180
+    a=math.radians(lon)
+    return 360+r*math.sin(a),360+r*math.cos(a)
+import math
+assert project(0,90)==(360,360)
+assert project(0,-90)==(360,708)
+assert math.dist(project(180,0),project(-180,0))<1e-9
+vertices=0
+for t in earth["tiles"]:
+    for lon,lat in [(t["lon"],t["lat"]),*t["ring"]]:
+        assert -90<=lat<=90
+        x,y=project(lon,lat)
+        assert math.isfinite(x) and math.isfinite(y)
+        assert math.hypot(x-360,y-360)<=348+1e-8
+        vertices+=1
+print(json.dumps({"projectionCoordinatesChecked":vertices,"polarProjectionBounds":True,"pixelAlignmentVerified":False}))
