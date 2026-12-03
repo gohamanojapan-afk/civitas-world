@@ -9,8 +9,11 @@ export function evaluateIntegrationDynasty(id,input){
  if(!law||!input||!Array.isArray(input.conditions)||!input.factors)throw new TypeError('invalid input');
  for(const k of law.factors)if(!Number.isFinite(input.factors[k]))throw new TypeError('invalid factor '+k);
  const conditions=[...input.conditions];
- for(const k of law.required){if(typeof input.required?.[k]!=='boolean')throw new TypeError('missing prerequisite '+k);conditions.push({id:k,met:input.required[k]});}
+ const mechanism=id==='INTEGRATION'?(input.mechanism??'accession'):null;
+ if(id==='INTEGRATION'&&!['accession','conquest'].includes(mechanism))throw new TypeError('mechanism');
+ if(mechanism==='conquest'){if(!input.routes?.includes('conquest'))throw new TypeError('conquest route required');if(typeof input.required?.occupationVerified!=='boolean')throw new TypeError('occupation verification required');conditions.push({id:'occupationVerified',met:input.required.occupationVerified});}
+ for(const k of mechanism==='conquest'?[]:law.required){if(typeof input.required?.[k]!=='boolean')throw new TypeError('missing prerequisite '+k);conditions.push({id:k,met:input.required[k]});}
  if(id==='INTEGRATION'||id==='REUNIFICATION'){const allowed=id==='INTEGRATION'?integrationRoutes:reunificationRoutes;if(!Array.isArray(input.routes)||!input.routes.length||input.routes.some(x=>!allowed.includes(x))||new Set(input.routes).size!==input.routes.length)throw new TypeError('invalid routes');}
- return {lawId:law.id,...describeStochasticLaw({conditions,hazardPerYear:input.hazardPerYear,effects:law.effects}),...(['INTEGRATION','REUNIFICATION'].includes(id)?{routes:[...input.routes]}:{})};
+ return {lawId:law.id,...(mechanism?{mechanism}:{}),...describeStochasticLaw({conditions,hazardPerYear:input.hazardPerYear,effects:law.effects}),...(['INTEGRATION','REUNIFICATION'].includes(id)?{routes:[...input.routes]}:{})};
 }
 export function exileResourceMovable(kind){if(['land','palace','religious-site','holy-site'].includes(kind))return false;if(['people','financial-assets','portable-treasures','documents'].includes(kind))return null;throw new TypeError('unknown resource kind');}

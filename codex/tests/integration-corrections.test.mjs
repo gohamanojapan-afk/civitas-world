@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {evaluateIntegrationDynasty as e} from '../src/integration-dynasty.mjs';import {aggregateUniqueMembershipRecords as a,assessMembershipConflicts as c} from '../src/sovereignty.mjs';
+const x={conditions:[{id:'fixture',met:true}],factors:{integrationUtility:1},hazardPerYear:.2,routes:['conquest'],mechanism:'conquest',required:{occupationVerified:true}};
+test('conquest independent of accession ratification',()=>assert.equal(e('INTEGRATION',x).eligible,true));
+test('unverified occupation blocks conquest',()=>assert.equal(e('INTEGRATION',{...x,required:{occupationVerified:false}}).hazard,0));
+test('conquest route required',()=>assert.throws(()=>e('INTEGRATION',{...x,routes:['economic']})));
+test('mixed exclusivity conflict',()=>assert.equal(c([{communityId:'a',axis:'currency',exclusive:true},{communityId:'b',axis:'currency',exclusive:false}]).conflicts.length,1));
+const edges=[{memberId:'a',communityId:'b'},{memberId:'a',communityId:'c'},{memberId:'b',communityId:'u'},{memberId:'c',communityId:'u'}];
+const records=[{memberId:'a',recordId:'p',kind:'population',amount:100},{memberId:'b',recordId:'p',kind:'population',amount:100}];
+test('nested duplicate counted once',()=>assert.equal(a(edges,'u',records).totals.population,100));
+test('inconsistent duplicate rejected',()=>assert.throws(()=>a(edges,'u',[records[0],{...records[1],amount:99}])));
+test('outside membership excluded',()=>assert.equal(a(edges,'u',[...records,{memberId:'z',recordId:'q',kind:'population',amount:50}]).totals.population,100));
