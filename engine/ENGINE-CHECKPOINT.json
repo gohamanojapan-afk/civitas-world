@@ -1,18 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-21A",
+  "phase": "ME-21E",
   "previousVerifiedCommit": "5df1a7b982c7e9163000f44480b59f9c9ab2e080",
   "addedFunctions": 397,
   "addedTests": 413,
   "previousVerifiedAddedTests": 413,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Reconcile SM01 and SM03–05 against canonical approved checklist identities",
+  "next": "ME-22 common numerical kernels and evidence validation",
   "limitations": [
-    "17 coverage tables inventoried",
-    "SM01 coverage table missing",
-    "SM03–05 section IDs require reconciliation",
-    "Canonical 1767-item completion rate not established",
+    "Checklist identity verified, semantic coverage pending",
+    "No model certified complete",
     "No world-state integration"
-  ]
+  ],
+  "checklistIdentityMatched": 1767
 }
