@@ -28,7 +28,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 20 | 難民発生 | 戦争・迫害・災害・経済崩壊による非自発的移動 | partial kernel | refugeeHazard, evacuationBalance |
 | 21 | 難民連鎖 | 受入地域の負担と二次移住を許容し紛争を必然化しない | pending | No verified dedicated kernel in this audit |
 | 22 | 離散共同体 | 故郷との送金・文化・宗教・政治・人的交流の維持 | partial kernel | diasporaConnection |
-| 23 | 帰還移住 | 安全回復・故郷への帰属・資産・政策による帰還 | pending | No verified dedicated kernel in this audit |
+| 23 | 帰還移住 | 安全回復・故郷への帰属・資産・政策による帰還 | partial kernel | returnMigrationUtility (candidate weights; actual flows pending) |
 | 24 | 移民資産 | 移住者の資産・技能・知識・文化・思想の移転 | partial kernel | splitAdditiveStocks; asset types pending |
 | 25 | 旅行との分離 | 一時滞在・移住・居住地変更を分離 | cross-layer pending | state and residence events |
 | 26 | 民族の独立性 | 民族を国家・宗教・言語から独立管理 | cross-layer pending | state schema |
@@ -44,8 +44,8 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 36 | 民族系譜 | 新民族の複数起源と旧民族の永久ID保存 | cross-layer pending | genealogy storage |
 | 37 | 社会統合 | 経済・言語・法的・政治的・文化的・帰属意識の六分野を分離 | partial kernel | socialIntegration |
 | 38 | 法的身分 | 法的身分・実際の権利・民族・階級を独立管理 | cross-layer pending | legal status schema |
-| 39 | 民族間関係 | 信頼・親和性・差別・怨恨・協力の独立管理 | pending | No verified dedicated kernel in this audit |
-| 40 | 社会的接触 | 教育・職場・婚姻・市場・居住による接触機会 | pending | No verified dedicated kernel in this audit |
+| 39 | 民族間関係 | 信頼・親和性・差別・怨恨・協力の独立管理 | partial kernel | ethnicRelationProfile; trustAfterContact (directional storage pending) |
+| 40 | 社会的接触 | 教育・職場・婚姻・市場・居住による接触機会 | partial kernel | socialContactProfile; trustAfterContact (candidate rates) |
 | 41 | 統合と多様性 | 民族融合を必須としない多文化共存を許容 | cross-layer pending | cross-layer invariant |
 | 42 | 社会的分離 | 居住分離・制度的排除・迫害による社会統合の後退 | partial kernel | socialIntegration |
 | 43 | 政治的動員 | 民族意識・不満・組織・機会による自治独立運動 | partial kernel | politicalMovementUtility |
