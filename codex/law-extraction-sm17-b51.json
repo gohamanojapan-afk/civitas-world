@@ -1,0 +1,105 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0588-assistant.txt",
+  "blob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+  "rows": [
+    {
+      "model": "SM-17",
+      "ordinal": 93,
+      "section": 41,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 94,
+      "section": 42,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 95,
+      "section": 42,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 96,
+      "section": 42,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 98,
+      "section": 43,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 99,
+      "section": 43,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 101,
+      "section": 44,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 102,
+      "section": 45,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 103,
+      "section": 46,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 104,
+      "section": 46,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 106,
+      "section": 47,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 107,
+      "section": 48,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 108,
+      "section": 49,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 109,
+      "section": 49,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 110,
+      "section": null,
+      "mode": "partial-contract",
+      "sourceBasis": "SM-17-L"
+    },
+    {
+      "model": "SM-17",
+      "ordinal": 111,
+      "section": null,
+      "mode": "partial-contract",
+      "sourceBasis": "SM-17-L"
+    }
+  ]
+}
