@@ -53,3 +53,25 @@ for y in range(1,719):
         bad+=im.getpixel((x,y))!=colors[i]
 print(json.dumps({"map":"landcover","interiorPixels":checked,"mismatches":bad}))
 assert checked>1000 and bad==0
+
+
+climate={t["id"]:t for t in json.loads((root/"climate-v1.json").read_bytes())["tiles"]}
+for mode,key,stops in [("temp","annualTemperatureC",[(45,70,160),(245,245,220),(185,45,35)]),("rain","annualPrecipitationMm",[(200,150,70),(110,185,150),(20,65,150)])]:
+    colors=[(23,62,88)]
+    for t in tiles:
+        v=climate[t["id"]][key]
+        if v is None:
+            colors.append((115,115,115));continue
+        f=max(0,min(1,(v+40)/80 if mode=="temp" else v/3000))*2
+        j=min(1,int(f));w=f-j
+        colors.append(tuple(round(a+(b-a)*w) for a,b in zip(stops[j],stops[j+1])))
+    im=Image.open("world/maps/climate-"+mode+"-v1.png").convert("RGB")
+    checked=bad=0
+    for y in range(1,719):
+        for x in range(1,719):
+            i=owner.getpixel((x,y))
+            if not i or any(owner.getpixel((x+dx,y+dy))!=i for dx,dy in ((1,0),(-1,0),(0,1),(0,-1))):continue
+            checked+=1
+            bad+=im.getpixel((x,y))!=colors[i]
+    print(json.dumps({"map":"climate-"+mode,"interiorPixels":checked,"mismatches":bad}))
+    assert checked>1000 and bad==0

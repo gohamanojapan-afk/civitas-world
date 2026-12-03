@@ -216,3 +216,6 @@ Projection run 47093748467 and Pages 47093747245 passed 233085 coordinates. Inde
 
 ## GEO-09 landcover pixel audit
 Soil pixel run 47094493432 passed; successor Pages 47094703868 succeeded with unchanged audit script. Verify eleven-class weighted palette and missing-data color against existing raster interior pixels. Modern reference only; no historical vegetation or browser alignment claim.
+
+## GEO-09 climate pixel audit
+Verify existing annual temperature and precipitation raster interior colors against tile references and documented palettes. No new climate data publication, license clearance or browser alignment implied.
