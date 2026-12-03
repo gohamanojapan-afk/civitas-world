@@ -1,16 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-16D",
-  "previousVerifiedCommit": "714718fe783068df9d5a50711c2d652c7f64b5a9",
+  "phase": "ME-16E",
+  "previousVerifiedCommit": "74482bdfd8575877a1141d2b3b1566eaf34b748c",
   "addedFunctions": 311,
   "addedTests": 324,
-  "previousVerifiedAddedTests": 318,
+  "previousVerifiedAddedTests": 324,
   "completeModels": 0,
-  "next": "SM15 coverage audit and remaining interfaces",
+  "next": "SM16 climate and environmental kernels",
   "limitations": [
-    "New tests pending CI",
-    "Application bottleneck candidate",
-    "Normalized researcher abilities",
-    "No world-state integration"
+    "Preliminary coverage only",
+    "No world-state integration",
+    "SM15 SEIRS integration pending"
   ]
 }
