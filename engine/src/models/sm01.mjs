@@ -122,3 +122,22 @@ export function relaxToward(current, target, elapsed, tau) {
   const exposure=elapsed/tau, w=-Math.expm1(-exposure)
   return current*Math.exp(-exposure)+target*w
 }
+
+// SM-01 §§3–5,26. Pure calculations; no state mutation or default coefficients.
+export function stockAfterFlows(stock, inflow, outflow) {
+  for (const [v,n] of [[stock,'stock'],[inflow,'inflow'],[outflow,'outflow']]) requireNonnegativeFinite(v,n)
+  const result=stock>=outflow ? (stock-outflow)+inflow : inflow-(outflow-stock)
+  requireNonnegativeFinite(result,'resulting stock'); return result
+}
+export function logisticRate(population, rate, capacity) {
+  requireNonnegativeFinite(population,'population'); requireNonnegativeFinite(rate,'rate'); requireNonnegativeFinite(capacity,'capacity')
+  if(capacity===0) throw new RangeError('capacity must be positive')
+  if(population===0 || rate===0 || population===capacity) return 0
+  const result=rate*population*(1-population/capacity)
+  if(!Number.isFinite(result)) throw new RangeError('nonfinite logistic rate'); return result
+}
+export function relativeScale(value, reference) {
+  if(!Number.isFinite(value)||!Number.isFinite(reference)||reference<=0) throw new RangeError('invalid reference scale')
+  const result=value/reference
+  if(!Number.isFinite(result)) throw new RangeError('nonfinite ratio'); return result
+}
