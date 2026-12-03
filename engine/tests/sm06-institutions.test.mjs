@@ -6,3 +6,5 @@ test('half life and time subdivision',()=>{assert.equal(monetaryAdjustment(0,1,5
 test('policy delay',()=>{assert.equal(delayedPolicySignal([1,2,3],2),1);assert.equal(delayedPolicySignal([1],2),null)})
 test('weighted inequality',()=>{assert.equal(nonnegativeWeightedGini([{value:10,population:2},{value:10,population:3}]),0);assert.equal(nonnegativeWeightedGini([{value:0,population:1},{value:10,population:1}]),.5)})
 test('reserve coverage',()=>{assert.equal(foreignReserveCoverage(50,100),.5);assert.equal(foreignReserveCoverage(50,0),null)})
+
+test('equal positive-population holdings ignore empty groups',()=>assert.equal(nonnegativeWeightedGini([{value:0,population:0},{value:10,population:2},{value:10,population:3}]),0))
