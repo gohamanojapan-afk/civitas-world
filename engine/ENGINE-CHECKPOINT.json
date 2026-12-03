@@ -1,15 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-08C",
-  "previousVerifiedCommit": "dbf5e998c0ad3eff7e3ebbd2cc030a6b820fe3a3",
+  "phase": "ME-08D",
+  "previousVerifiedCommit": "e9afe86576681407f45bd723c518e64b06bba53e",
   "addedFunctions": 133,
   "addedTests": 136,
-  "previousVerifiedAddedTests": 130,
+  "previousVerifiedAddedTests": 136,
   "completeModels": 0,
-  "next": "SM07 approved checklist audit",
+  "next": "SM08 source review and remaining SM07 kernels",
   "limitations": [
-    "New tests pending CI",
-    "Cooperative reach illustrative; policy bottleneck and independent relaxation candidate",
+    "Checklist preliminary; no full implementation claims",
     "No world-state integration"
   ]
 }
