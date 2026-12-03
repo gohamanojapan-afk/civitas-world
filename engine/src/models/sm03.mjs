@@ -28,3 +28,20 @@ export function destinationProbabilities(utilities,temperature){
 }
 // §18: all limits are people per interval.
 export function constrainedMigration(desired,transport,finance,admission){return Math.min(...[desired,transport,finance,admission].map(v=>count(v,'migration limit')))}
+
+// SM-03 §11: all food flows annual-equivalent; consumption per person per year.
+export function foodSupportedPopulation(domestic,imports,exports,reserve,loss,consumption){
+ for(const v of [domestic,imports,exports,reserve,loss,consumption])nn(v);if(consumption===0)throw new RangeError('positive consumption required');const net=domestic+imports+reserve-exports-loss;if(!Number.isFinite(net))throw new RangeError('nonfinite food balance');return nn(Math.max(0,net)/consumption)
+}
+// §12: explicit zero-capacity cases, no arbitrary epsilon.
+export function populationPressure(population,capacity){nn(population);nn(capacity);return capacity===0?(population===0?0:Infinity):population/capacity}
+// §22: exact solution with constant exchange and rates; no state mutation.
+export function diasporaConnection(current,decay,reinforcement,exchange,years){
+ for(const v of [current,decay,reinforcement,exchange,years])nn(v);if(current>1)throw new RangeError('connection outside [0,1]');const gain=nn(reinforcement*exchange),rate=nn(decay+gain);if(rate===0||years===0)return current;const w=-Math.expm1(-rate*years);return current*(1-w)+(gain/rate)*w
+}
+// §46: caller supplies a reproducible uniform draw; expectation preserved.
+export function stochasticPopulationRound(expected,uniform){nn(expected);if(!Number.isFinite(uniform)||uniform<0||uniform>=1)throw new RangeError('uniform outside [0,1)');const floor=Math.floor(expected);return count(floor+(uniform<expected-floor?1:0),'rounded population')}
+// §19: atomic transfer proposal, preserving residents plus travelers.
+export function migrationTransitBalance(origin,transit,destination,departures,arrivals){
+ for(const v of [origin,transit,destination,departures,arrivals])count(v,'population');if(departures>origin)throw new RangeError('departures exceed origin');const pending=BigInt(transit)+BigInt(departures)-BigInt(arrivals);if(pending<0n)throw new RangeError('arrivals exceed transit');return {origin:origin-departures,transit:count(Number(pending),'transit'),destination:count(Number(BigInt(destination)+BigInt(arrivals)),'destination')}
+}
