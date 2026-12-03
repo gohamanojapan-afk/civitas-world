@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/history-retention.mjs';
+test('recording intervals',()=>{assert.equal(m.recordingDue({kind:'state',elapsedYears:9}).due,false);assert.equal(m.recordingDue({kind:'state',elapsedYears:10}).due,true);assert.throws(()=>m.recordingDue({kind:'region',elapsedYears:1,intervalYears:51}));assert.equal(m.recordingDue({kind:'intervention',elapsedYears:0}).due,true)});
+test('capacity never deletes permanent records',()=>assert.equal(m.describeArchiveCapacity({usedBytes:11,limitBytes:10}).deletePermanent,false));
+test('save manifest is not verification',()=>assert.equal(m.describeWorldSave({worldId:'w',checkpointId:'c',historyManifestId:'h',modelVersion:'m',coefficientVersion:'v'}).saveVerified,false));
+test('execution contract does not force legacy',()=>{const r=m.describeHistoryExecution({years:1000});assert.equal(r.annualSteps,1000);assert.equal(r.forceLegacy,false);assert.equal(r.executionVerified,false)});
+test('long history evidence not certified',()=>assert.equal(m.assessLongHistoryEvidence({years:10000,referencesIntact:true,replayEqual:true,fixedCycleDetected:false}).requiresIndependentVerification,true));
