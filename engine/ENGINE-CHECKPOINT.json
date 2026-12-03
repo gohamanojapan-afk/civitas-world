@@ -1,17 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-19C",
-  "previousVerifiedCommit": "dc0180a70b0bb185e28931d511007df2b510bbf3",
+  "phase": "ME-19D",
+  "previousVerifiedCommit": "574b5d31646dd2f55a4f2cabd96820cb0052ad5d",
   "addedFunctions": 376,
   "addedTests": 390,
-  "previousVerifiedAddedTests": 385,
+  "previousVerifiedAddedTests": 390,
   "completeModels": 0,
-  "next": "SM18 coverage audit and remaining numerical interfaces",
+  "next": "SM02 pure geographical resource and transport mathematics",
   "limitations": [
-    "New tests pending CI",
-    "Explicit causal edges only",
-    "Migration IDs must be supplied for selected window",
-    "Era naming and permanent record storage not implemented",
+    "Preliminary coverage only",
+    "103 SM18 items pending evidence",
     "No world-state integration"
   ]
 }
