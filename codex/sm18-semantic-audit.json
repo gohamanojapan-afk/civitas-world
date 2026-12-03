@@ -778,8 +778,14 @@
       "group": "E LEGACY",
       "name": "LEGACY非強制性",
       "description": "固定年代・固定順序のLEGACY発生を禁止",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "describeHistoryExecution"
+        }
+      ],
       "complete": false
     },
     {
@@ -1802,8 +1808,14 @@
       "group": "M 保存・復元・分岐",
       "name": "記録間隔",
       "description": "世界・国家・地域・事件別の記録間隔",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "recordingDue"
+        }
+      ],
       "complete": false
     },
     {
@@ -1811,8 +1823,14 @@
       "group": "M 保存・復元・分岐",
       "name": "保存容量",
       "description": "保存容量と復元性能による記録間隔調整",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "describeArchiveCapacity"
+        }
+      ],
       "complete": false
     },
     {
@@ -1940,8 +1958,14 @@
       "group": "M 保存・復元・分岐",
       "name": "世界保存",
       "description": "完全世界保存と歴史専用保存を分離",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "describeWorldSave"
+        }
+      ],
       "complete": false
     },
     {
@@ -1949,8 +1973,14 @@
       "group": "N 更新・係数・検証",
       "name": "時間刻み",
       "description": "事件・ニュース・歴史評価・LEGACY・時代区分の個別更新間隔",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "describeHistoryExecution"
+        }
+      ],
       "complete": false
     },
     {
@@ -1958,8 +1988,14 @@
       "group": "N 更新・係数・検証",
       "name": "更新責任",
       "description": "SM-18と各シミュレーションモデルの更新責任分離",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "describeHistoryExecution"
+        }
+      ],
       "complete": false
     },
     {
@@ -1997,8 +2033,14 @@
       "group": "N 更新・係数・検証",
       "name": "歴史保存",
       "description": "全歴史イベント・因果・評価・時代区分の永久保存",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "describeWorldSave"
+        }
+      ],
       "complete": false
     },
     {
@@ -2021,8 +2063,14 @@
       "group": "N 更新・係数・検証",
       "name": "長期検証",
       "description": "数千年規模の歴史保存・復元・創発性検証",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-retention.mjs",
+          "blob": "ccf7bd91dab705abeedeb9c45ee0c33f3066d0ad",
+          "function": "assessLongHistoryEvidence"
+        }
+      ],
       "complete": false
     },
     {
