@@ -59,3 +59,14 @@ export function recoveryResourceBalance(available,allocations){nonnegative(avail
 export function infrastructureRecovery(current,domestic,aid,years){fraction(current,'current');[domestic,aid,years].forEach(v=>nonnegative(v,'rate or time'));return 1-(1-current)*Math.exp(-finite(domestic+aid,'rate')*years)}
 // §38 candidate effective adaptation: adoption and maintenance both necessary.
 export function effectiveAdaptation(technology,adoption,maintenance){return fraction(technology,'technology')*fraction(adoption,'adoption')*fraction(maintenance,'maintenance')}
+
+// §39 candidate sea-level component sum, metres.
+export function seaLevelChange(thermal,ice,other){return finite(finite(thermal,'thermal')+finite(ice,'ice')+finite(other,'other'),'sea level')}
+// §40 area-weighted elevation samples; no change to tile identity.
+export function emergentLandFraction(elevations,areas,seaLevel){finite(seaLevel,'sea level');if(elevations.length!==areas.length||!areas.length)throw new RangeError('aligned samples');let total=0,land=0;for(let i=0;i<areas.length;i++){const a=nonnegative(areas[i],'area');total+=a;if(finite(elevations[i],'elevation')>seaLevel)land+=a}finite(total,'total area');return total===0?null:land/total}
+// §40–42 land area accounting, independent of sovereignty.
+export function landAreaTransition(area,before,after){nonnegative(area,'area');fraction(before,'before');fraction(after,'after');return {remaining:area*after,lost:area*Math.max(0,before-after),gained:area*Math.max(0,after-before)}}
+// §43 independent environmental migration pressure candidate.
+export function environmentalMigrationPressure(values,weights){if(values.length!==weights.length||!values.length)throw new RangeError('aligned drivers');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'pressure')*weights[i],0)}
+// §46 policy existence and implementation capacity remain distinct.
+export function environmentalPolicyProfile(legal,actual){if(legal.length!==7||actual.length!==7)throw new RangeError('seven policy axes');return {legal:legal.map(v=>fraction(v,'legal')),actual:actual.map(v=>fraction(v,'actual'))}}

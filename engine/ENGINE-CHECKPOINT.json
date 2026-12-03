@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-17C",
-  "previousVerifiedCommit": "471c55aab3d0971e4c2447fe6239b949a9ac6144",
-  "addedFunctions": 332,
-  "addedTests": 345,
-  "previousVerifiedAddedTests": 338,
+  "phase": "ME-17D",
+  "previousVerifiedCommit": "371b83be2b5e3d21a280c559621a734031a366f5",
+  "addedFunctions": 337,
+  "addedTests": 350,
+  "previousVerifiedAddedTests": 345,
   "completeModels": 0,
-  "next": "SM16 sea level and environmental migration interfaces",
+  "next": "SM16 coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Marginal hazards only",
-    "Sequential losses assume remaining stock",
-    "Candidate recovery and adaptation formulas",
+    "Sea-level components externally supplied",
+    "Elevation samples not connected to geography",
+    "Migration weights candidate",
     "No world-state integration"
   ]
 }
