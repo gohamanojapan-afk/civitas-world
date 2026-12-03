@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-11A",
-  "previousVerifiedCommit": "641bb3af71be2af70ebf96a6b0fc164915b1f8e1",
-  "addedFunctions": 187,
-  "addedTests": 193,
-  "previousVerifiedAddedTests": 187,
+  "phase": "ME-11B",
+  "previousVerifiedCommit": "c21d3e5b2a679dd52a45f228ffab173463174eba",
+  "addedFunctions": 193,
+  "addedTests": 199,
+  "previousVerifiedAddedTests": 193,
   "completeModels": 0,
-  "next": "SM10 effective power and succession",
+  "next": "SM10 remaining dynasty and authority kernels",
   "limitations": [
     "New tests pending CI",
-    "Constant drivers within step",
+    "Normalized succession weights",
+    "Undefined zero-total dependency returns null",
     "No world-state integration"
   ]
 }

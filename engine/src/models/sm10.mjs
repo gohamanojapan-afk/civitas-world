@@ -19,3 +19,16 @@ export function personDeathProbability(hazard,years){return hazardProbability(ha
 export function personPolicyUtility(benefits,weights,cost,risk){if(!benefits.length||benefits.length!==weights.length)throw new RangeError('axis count');return finite(benefits.reduce((s,v,i)=>s+finite(v,'benefit')*nonnegative(weights[i],'weight'),0)-nonnegative(cost,'cost')-nonnegative(risk,'risk'),'utility')}
 // §16: exact solution of dynasty memory equation.
 export function dynastyMemoryAfter(current,reactivation,alpha,delta,years){fraction(reactivation,'reactivation');return approach(current,nonnegative(alpha,'alpha')*reactivation,nonnegative(delta,'delta'),years)}
+
+// §18: resources and mobilizable fractions are separate.
+export function effectivePower(resources,mobilization,weights){if(!resources.length||resources.length!==mobilization.length||resources.length!==weights.length)throw new RangeError('axis count');return finite(resources.reduce((s,v,i)=>s+nonnegative(v,'resource')*fraction(mobilization[i],'mobilization')*nonnegative(weights[i],'weight'),0),'power')}
+// §24: eight axes, normalized weights supplied by succession institution.
+export function successionScore(values,weights){if(values.length!==8||weights.length!==8)throw new RangeError('eight axes');values.forEach(v=>fraction(v,'score'));weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+v*weights[i],0)}
+// §27: crisis hazard, not war probability.
+export function successionCrisisHazard(base,drivers,coefficients){if(drivers.length!==5||coefficients.length!==5)throw new RangeError('five axes');drivers.forEach(v=>fraction(v,'driver'));coefficients.forEach(v=>nonnegative(v,'coefficient'));const z=finite(drivers.reduce((s,v,i)=>s+(i<3?1:-1)*v*coefficients[i],0),'signal');return nonnegative(base,'base')/(1+Math.exp(-z))}
+// §33: constant-driver exact solution.
+export function localAutonomyAfter(current,local,central,reintegration,alpha,beta,years){[local,central,reintegration].forEach(v=>fraction(v,'driver'));return approach(current,nonnegative(alpha,'alpha')*local*(1-central),nonnegative(beta,'beta')*reintegration,years)}
+// §39
+export function authorityAfter(current,achievement,loss,alpha,beta,years){[achievement,loss].forEach(v=>fraction(v,'driver'));return approach(current,nonnegative(alpha,'alpha')*achievement,nonnegative(beta,'beta')*loss,years)}
+// §41: undefined dependency when no total activity.
+export function authorityDependency(dependent,total){nonnegative(dependent,'dependent');nonnegative(total,'total');if(dependent>total)throw new RangeError('dependent exceeds total');return total===0?null:dependent/total}
