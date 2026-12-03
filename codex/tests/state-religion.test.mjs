@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {laws,stateRoutes,evaluateStateReligion} from '../src/state-religion.mjs';
+const fixture=id=>({factors:Object.fromEntries(laws[id].factors.map(k=>[k,.5])),required:Object.fromEntries(laws[id].required.map(k=>[k,true])),conditions:[{id:'fixture',met:true}],hazardPerYear:.3,route:'indigenous-unification'});
+for(const id of Object.keys(laws))test(id+' proposal is pure',()=>{const x=fixture(id),before=JSON.stringify(x);assert.equal(evaluateStateReligion(id,x).hazard,.3);assert.equal(JSON.stringify(x),before);x.conditions[0].met=false;assert.equal(evaluateStateReligion(id,x).hazard,0)});
+test('all eight state routes and required resources',()=>{for(const route of stateRoutes){const x=fixture('STATE-FORMATION');x.route=route;assert.equal(evaluateStateReligion('STATE-FORMATION',x).eligible,true);x.required.resources=false;assert.equal(evaluateStateReligion('STATE-FORMATION',x).eligible,false)}});
+test('fusion is not merely contact',()=>{const x=fixture('FUSED-RELIGION');x.required.distinctDoctrine=false;assert.equal(evaluateStateReligion('FUSED-RELIGION',x).eligible,false)});
+test('no three-sect cap',()=>{const x=fixture('SCHISM');x.sectCount=99;assert.equal(evaluateStateReligion('SCHISM',x).eligible,true)});

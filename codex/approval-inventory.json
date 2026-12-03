@@ -2496,21 +2496,39 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-07：国家形成=人口・経済・行政・安全保障・社会的結束・正統性による国家の自然形成",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-07-STATE-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 2,
       "text": "国家形成経路=正式仕様03の八種類の国家形成経路を採用",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-07-STATE-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
       "ordinal": 3,
       "text": "形成条件=国家形成の必須条件と確率的成立条件を分離",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-07-STATE-FORMATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
@@ -2937,7 +2955,13 @@
       "ordinal": 64,
       "text": "地方自立=地方財政・軍事・行政・正統性の独立発展",
       "source": "transcript/0568-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-07-LOCAL-SEPARATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-07",
@@ -4036,7 +4060,13 @@
       "ordinal": 3,
       "text": "宗教成立=精神的需要・歴史的経験・知識・指導者による宗教成立",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-RELIGION-BIRTH",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -4232,7 +4262,13 @@
       "ordinal": 31,
       "text": "組織成立=信仰人口・指導者・財政・共同体による宗教組織成立",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-RELIGIOUS-ORGANIZATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -4330,21 +4366,39 @@
       "ordinal": 45,
       "text": "宗教改革=教義解釈・社会変化・組織不信による宗教改革",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-REFORM",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 46,
       "text": "内部改革=宗派分裂を伴わない宗教内部改革",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-REFORM",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 47,
       "text": "宗派分裂=改革圧力・受容能力・信頼による確率的宗派分裂",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-SCHISM",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -4386,14 +4440,26 @@
       "ordinal": 53,
       "text": "宗教融合=宗教接触・婚姻・交易・移住による混合信仰",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-FUSED-RELIGION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 54,
       "text": "融合宗教成立=独自教義・信仰人口・自己認識による新宗教成立",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-FUSED-RELIGION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -4407,7 +4473,13 @@
       "ordinal": 56,
       "text": "宗派再統合=教義・組織・権威の段階的再統合",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-REUNIFICATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
@@ -4722,14 +4794,26 @@
       "ordinal": 101,
       "text": "宗教復興=聖典・離散共同体・社会需要による宗教復興",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-REVIVAL",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
       "ordinal": 102,
       "text": "宗教再形成=旧宗教復興と旧宗教を基盤とする新宗教成立を分離",
       "source": "transcript/0572-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM-09-REVIVAL",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-09",
