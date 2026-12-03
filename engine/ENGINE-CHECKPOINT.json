@@ -1,16 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-18A",
-  "previousVerifiedCommit": "9afae3c9f93dacb16a229c39908884faad75d073",
-  "addedFunctions": 343,
-  "addedTests": 356,
-  "previousVerifiedAddedTests": 350,
+  "phase": "ME-18B",
+  "previousVerifiedCommit": "c258f8cfe6679b334719528a41ccb351eced57f0",
+  "addedFunctions": 350,
+  "addedTests": 363,
+  "previousVerifiedAddedTests": 356,
   "completeModels": 0,
-  "next": "SM17 cultural economy and tourism",
+  "next": "SM17 cultural influence preservation and heritage",
   "limitations": [
     "New tests pending CI",
-    "Normalized evaluation axes",
-    "Constant adoption and preservation rates",
+    "Capacity inputs use trips per period",
+    "No shared route allocation",
+    "Heroic Euler step rejects negative stock",
     "No world-state integration"
   ]
 }
