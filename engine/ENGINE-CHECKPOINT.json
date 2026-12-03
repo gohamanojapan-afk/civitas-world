@@ -1,16 +1,14 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-15C",
-  "previousVerifiedCommit": "deae25ee04d2a220dede7e9648da058517f5cda5",
+  "phase": "ME-15D",
+  "previousVerifiedCommit": "8fe9b4b3ceecd1e39778e3999b81dd622b6522a1",
   "addedFunctions": 289,
   "addedTests": 300,
-  "previousVerifiedAddedTests": 295,
+  "previousVerifiedAddedTests": 300,
   "completeModels": 0,
-  "next": "SM14 coverage and knowledge preservation interface",
+  "next": "SM15 knowledge and civilian technology kernels; revisit SM14 knowledge interface",
   "limitations": [
-    "New tests pending CI",
-    "Candidate reintegration weights",
-    "Single holder per rights field",
+    "Preliminary coverage only",
     "No world-state integration"
   ]
 }
