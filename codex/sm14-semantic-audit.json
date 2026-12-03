@@ -586,8 +586,13 @@
       "name": "辺境企業",
       "description": "地方企業・協同組合・商業共同体の成立",
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "commit": "c17a1404ce491e7e83cb33d1410792c2f7745c9d",
+          "symbol": "describeLocalEnterprise"
+        }
+      ],
+      "status": "candidate-partial",
       "complete": false
     },
     {
@@ -596,8 +601,13 @@
       "name": "辺境労働",
       "description": "地域住民の職業・雇用・技能との接続",
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "commit": "c17a1404ce491e7e83cb33d1410792c2f7745c9d",
+          "symbol": "describeLocalLabor"
+        }
+      ],
+      "status": "candidate-partial",
       "complete": false
     },
     {
@@ -1608,8 +1618,13 @@
       "name": "辺境文化",
       "description": "辺境社会独自の文化・思想・宗教形成",
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "commit": "c17a1404ce491e7e83cb33d1410792c2f7745c9d",
+          "symbol": "describeLocalCulture"
+        }
+      ],
+      "status": "candidate-partial",
       "complete": false
     },
     {
