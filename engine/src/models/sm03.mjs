@@ -75,3 +75,16 @@ export function politicalMovementUtility(values,weights){if(values.length!==5||w
 // §46: systematic randomized allocation; one external uniform draw, exact total.
 export function allocatePopulation(total,probabilities,uniform){count(total,'total');if(!probabilities.length||!Number.isFinite(uniform)||uniform<0||uniform>=1)throw new RangeError('invalid allocation');const sum=probabilities.reduce((s,p)=>s+fraction(p,'probability'),0);if(Math.abs(sum-1)>1e-12)throw new RangeError('probabilities must sum to one');let cumulative=0,previous=0;return probabilities.map((p,i)=>{cumulative+=p;const boundary=i===probabilities.length-1?total:Math.min(total,Math.max(previous,Math.floor(total*(cumulative/sum)+uniform)));const n=boundary-previous;previous=boundary;return n})}
 export function integerMortality(population,rates,years,uniform){const p=competingHazardProbabilities(rates,years);const [survivors,...deaths]=allocatePopulation(population,[p.none,...p.events],uniform);return {survivors,deaths}}
+
+// §20: response functions evaluated externally; no assumed response coefficients.
+export function refugeeHazard(base,severityResponse,vulnerabilityResponse,accessResponse){return nn(nn(base)*nn(severityResponse)*nn(vulnerabilityResponse)*nn(accessResponse))}
+// §20: evacuation demand and actual movement are distinct; blocked people remain.
+export function evacuationBalance(population,desired,capacity){for(const v of [population,desired,capacity])count(v,'evacuation count');if(desired>population)throw new RangeError('demand exceeds population');const evacuated=Math.min(desired,capacity);return {evacuated,blocked:desired-evacuated,remaining:population-evacuated}}
+// §§24,47: split additive integer quantities using explicitly supplied transfers.
+// Monetary amounts must use integer minor units; nonportable assets are not passed as transfers.
+export function splitAdditiveStocks(stocks,transfers){if(stocks.length!==transfers.length)throw new RangeError('stock vectors differ');const remaining=stocks.map((v,i)=>{count(v,'stock');count(transfers[i],'transfer');if(transfers[i]>v)throw new RangeError('transfer exceeds stock');return v-transfers[i]});return {remaining,transferred:[...transfers]}}
+export function mergeAdditiveStocks(a,b){if(a.length!==b.length)throw new RangeError('stock vectors differ');return a.map((v,i)=>count(Number(BigInt(count(v,'stock'))+BigInt(count(b[i],'stock'))),'merged stock'))}
+// §47: intensive attributes can be combined only for already compatible groups.
+export function mergeIntensiveAttribute(a,b,popA,popB){count(popA,'population');count(popB,'population');if(!Number.isFinite(a)||!Number.isFinite(b)||popA+popB===0)throw new RangeError('invalid intensive attribute');const t=popA+popB;return a*(popA/t)+b*(popB/t)}
+// §17: raw weighted destination benefits minus explicit travel cost.
+export function migrationDestinationUtility(values,weights,cost){if(values.length!==weights.length||!values.length)throw new RangeError('invalid dimensions');const u=values.reduce((s,v,i)=>s+nn(v)*nn(weights[i]),0)-nn(cost);if(!Number.isFinite(u))throw new RangeError('nonfinite utility');return u}
