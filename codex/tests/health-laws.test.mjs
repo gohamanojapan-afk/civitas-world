@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/health-laws.mjs';
+test('shared supply cannot be exceeded',()=>{const x={supply:10,requests:[{id:'a',demand:8,allocated:6},{id:'b',demand:8,allocated:4}]};assert.equal(m.validateMedicalAllocation(x).unused,0);assert.throws(()=>m.validateMedicalAllocation({...x,supply:9}))});
+test('group access independent',()=>assert.equal(m.assessHealthAccess({groupId:'g',regionId:'r',access:0}).access,0));
+test('sanitation independent axes',()=>assert.equal(m.assessSanitation({regionId:'r',factors:{safeWater:1,sewage:0,housingDensity:1,nutrition:1,wasteDisposal:0,hygieneEducation:1}}).factors.sewage,0));
+test('two diseases share population not sum',()=>{const d={S:5,E:1,I:2,R:2};assert.equal(m.validateDiseasePopulation({population:10,diseases:[{id:'a',...d},{id:'b',...d}]}).population,10)});
+test('death claims grouped by person',()=>{const x=m.proposeDiseaseDeathReview({claims:[{personId:'p',diseaseId:'a'},{personId:'p',diseaseId:'b'}]});assert.equal(x.persons.length,1);assert.equal(x.persons[0].diseaseIds.length,2);assert.deepEqual(x.effects,['refer-to-SM03'])});
+test('intervention requires acceptance decision',()=>assert.equal(m.proposeHealthIntervention({regionId:'r',kind:'vaccination',fiscalCost:10,economicConstraint:.2,acceptance:.8,accepted:false}).effects.length,0));
+test('economic direction not predetermined',()=>assert.equal(m.assessEpidemicEconomy({regionId:'r',changes:Object.fromEntries(['labor','wages','assetDemand','consumption','medicalDemand','fiscalBurden','trade','tourism','migration','laborSavingInvestment'].map(k=>[k,0]))}).automaticPerCapitaIncomeDecline,false));
