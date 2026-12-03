@@ -156,3 +156,6 @@ Run 47029266115 passed 29136 center checks, 4706 linked tiles, zero ambiguous, 2
 
 ## GEO-06 energy source candidate
 MRDS diagnostic maps and shared index run 47030284295 passed; Pages 47030282518 succeeded. USGS World Total Petroleum System Summary Result Data (DOI 10.5066/P9CV5L0E) public catalog describes geological petroleum systems, not confirmed field points or tile reserves. Probe official XML metadata and hash; inspect distribution links and units before ingestion. Coal source remains unresolved. No offshore snapping, no reserve allocation, no Sandbox changes.
+
+## GEO-06 petroleum metadata fallback
+Run 47047260802 failed HTTP 403; Pages 47047256585 succeeded. Official USGS catalog https://data.usgs.gov/datacatalog/data/USGS%3A60c3b391d34e86b93897ee35 confirms DOI and public-domain label for this specific dataset. Try ScienceBase JSON item endpoint using catalog identifier as candidate, require matching ID/title and distribution files. Endpoint identity and accessibility remain unverified until CI succeeds. No resource values inferred.

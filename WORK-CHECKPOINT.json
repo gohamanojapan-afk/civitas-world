@@ -61,7 +61,8 @@
     "GEO-06 run 47028061158 failed projected polygon validity at hex:44068; Pages 47028059722 succeeded. Added local make_valid polygon-only repair and audit; permanent Earth unchanged.",
     "GEO-06 run 47028702385 technically succeeded but rejected: 34 repairs, 130373 ambiguous records, one linked tile. Replace projected containment with spherical halfspaces and all-center membership checks; Pages 47028699575 succeeded.",
     "GEO-06 spherical containment run 47029266115 succeeded: all 29136 centers, 4706 linked tiles, zero ambiguous, 2791 unmatched. Pages 47029264554 and latest independent Sandbox HEAD Pages 47029361929 succeeded. Extracted reusable spherical index and local diagnostic map generation, no Sandbox changes.",
-    "GEO-06 run 47030284295 and Pages 47030282518 succeeded; nine local diagnostic maps and count conservation passed. Added USGS petroleum system metadata probe, no resource estimates assigned."
+    "GEO-06 run 47030284295 and Pages 47030282518 succeeded; nine local diagnostic maps and count conservation passed. Added USGS petroleum system metadata probe, no resource estimates assigned.",
+    "Energy metadata run 47047260802 failed HTTP 403 at USGS XML endpoint; Pages 47047256585 succeeded. Official catalog confirms public-domain license for petroleum system dataset. Try ScienceBase JSON item endpoint; validate identity and file list."
   ],
   "unverified": [
     "browser runtime",
