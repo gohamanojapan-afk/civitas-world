@@ -177,3 +177,6 @@ Coal run 47054804129 passed 4300 records, 4278 linked, 22 unmatched, 818 tiles, 
 
 ## GEO-06 local integration
 Contract run 47055817814 and Pages 47055815450 passed. Export source-specific record links locally, rerun all three adapters in one CI job, verify Earth SHA, unique point IDs and province/tile pairs, exact link conservation. Coverage remains unknown. No upload of integrated data, no stock estimates, no engine or Sandbox changes. License and geographic audit pending.
+
+## GEO-07 land topology candidate
+GEO-06 integrated run 47056996462 and Pages 47056994816 passed; mineral 130373 links, coal 4278, petroleum 14568. GEO-06 acceptance still pending licensing, geographic audit, evidence semantics and observer. Reuse original Earth mesh neighbor IDs from scripts/build-earth.mjs and world/hex-grid.mjs; filter to existing land centers, require reciprocal adjacency, unique edges, great-circle distances (6371 km radius), connected components and exact node/edge accounting. Missing land neighbors identify coastal candidates only, not verified ports. 200 km upper bound diagnostic guard, not travel coefficient. No maritime routes or movement cost inferred. Local CI output only pending audit.
