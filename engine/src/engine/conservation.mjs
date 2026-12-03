@@ -1,0 +1,190 @@
+import { populationAfterFlows } from '../models/sm03.mjs'
+import { foodAfterFlows } from '../models/sm04.mjs'
+import { balanceSheetEquity } from '../models/sm06.mjs'
+import { count } from '../models/numeric.mjs'
+import { reserveAfterExtraction } from '../models/sm16.mjs'
+
+function amounts(values, name) {
+  if (!(values instanceof Map)) throw new TypeError(`${name} must be a Map`)
+  return new Map([...values].map(([id, value]) => [identifier(id), count(value, name)]))
+}
+
+function identifier(value) {
+  if (typeof value !== 'string' || value.length === 0) throw new TypeError('nonempty identifier required')
+  return value
+}
+
+function recorded(map, id) {
+  if (!map.has(id)) throw new RangeError(`unknown ledger entry: ${id}`)
+  return map.get(id)
+}
+
+function foodChange(stock, imported, exported) {
+  return foodAfterFlows({ stock, produced: 0, imported, exported, consumed: 0, discarded: 0 })
+}
+
+function populationChange(population, arrivals, departures) {
+  return populationAfterFlows({ population, births: 0, deaths: 0, arrivals, departures })
+}
+
+function balancedSheet(assets, liabilities, equity) {
+  if (balanceSheetEquity(assets, liabilities) !== equity) {
+    throw new RangeError('unbalanced financial statement')
+  }
+  return { assets, liabilities, equity }
+}
+
+function normalize(operation) {
+  const { kind } = operation
+  switch (kind) {
+    case 'movePopulation':
+    case 'dispatchFood':
+    case 'deliverFood':
+      return [kind, identifier(operation.from), identifier(operation.to), count(operation.amount, 'amount')]
+    case 'recordHarvest':
+    case 'loseFoodInTransit':
+    case 'extractResource':
+      return [kind, identifier(operation.source), count(operation.amount, 'amount')]
+    case 'postBalanceSheet':
+      if (![operation.assets, operation.liabilities, operation.equity].every(x => typeof x === 'bigint')) {
+        throw new TypeError('financial amounts must be bigint')
+      }
+      return [kind, identifier(operation.account), operation.assets.toString(),
+        operation.liabilities.toString(), operation.equity.toString()]
+    default:
+      throw new RangeError(`unknown conservation operation: ${kind}`)
+  }
+}
+
+function storedOperation(operation) {
+  if (!Array.isArray(operation)) throw new TypeError('invalid journal operation')
+  const [kind, from, to, amount, equity] = operation
+  switch (kind) {
+    case 'movePopulation':
+    case 'dispatchFood':
+    case 'deliverFood':
+      return normalize({ kind, from, to, amount })
+    case 'recordHarvest':
+    case 'loseFoodInTransit':
+    case 'extractResource':
+      return normalize({ kind, source: from, amount: to })
+    case 'postBalanceSheet':
+      if (![to, amount, equity].every(value => typeof value === 'string')) {
+        throw new TypeError('invalid journal financial amount')
+      }
+      return normalize({ kind, account: from, assets: BigInt(to), liabilities: BigInt(amount), equity: BigInt(equity) })
+    default:
+      throw new RangeError('unknown journal operation')
+  }
+}
+
+function transfer(donor, receiver, from, to, amount, change) {
+  const before = recorded(donor, from)
+  recorded(receiver, to)
+  if (donor === receiver && from === to) {
+    change(before, 0, amount)
+    return
+  }
+  donor.set(from, change(before, 0, amount))
+  receiver.set(to, change(recorded(receiver, to), amount, 0))
+}
+
+function apply(draft, [kind, from, to, amount, equity]) {
+  switch (kind) {
+    case 'movePopulation':
+      transfer(draft.population, draft.population, from, to, amount, populationChange)
+      break
+    case 'dispatchFood':
+      transfer(draft.food, draft.inTransit, from, to, amount, foodChange)
+      break
+    case 'deliverFood':
+      transfer(draft.inTransit, draft.food, from, to, amount, foodChange)
+      break
+    case 'recordHarvest':
+      draft.food.set(from, foodAfterFlows({
+        stock: recorded(draft.food, from), produced: to,
+        imported: 0, exported: 0, consumed: 0, discarded: 0,
+      }))
+      break
+    case 'loseFoodInTransit':
+      draft.inTransit.set(from, foodChange(recorded(draft.inTransit, from), 0, to))
+      break
+    case 'extractResource':
+      draft.reserves.set(from, reserveAfterExtraction(recorded(draft.reserves, from), to))
+      break
+    case 'postBalanceSheet':
+      recorded(draft.accounts, from)
+      draft.accounts.set(from, balancedSheet(BigInt(to), BigInt(amount), BigInt(equity)))
+      break
+  }
+}
+
+// A scoped, in-memory transaction path. Callers supply typed ledger IDs;
+// commodity classification, authorization and persistence are separate concerns.
+export class ConservationLedger {
+  #state
+  #journal = new Map()
+
+  constructor({ population, food, inTransit, reserves, accounts }) {
+    if (!(accounts instanceof Map)) throw new TypeError('accounts must be a Map')
+    this.#state = {
+      population: amounts(population, 'population'),
+      food: amounts(food, 'food'),
+      inTransit: amounts(inTransit, 'in-transit food'),
+      reserves: amounts(reserves, 'reserves'),
+      accounts: new Map([...accounts].map(([id, { assets, liabilities, equity }]) =>
+        [identifier(id), balancedSheet(assets, liabilities, equity)])),
+    }
+  }
+
+  snapshot() {
+    return structuredClone(this.#state)
+  }
+
+  checkpoint() {
+    return { version: 1, state: this.snapshot(), journal: [...this.#journal] }
+  }
+
+  static restore(checkpoint) {
+    if (checkpoint?.version !== 1 || !Array.isArray(checkpoint.journal)) {
+      throw new RangeError('unsupported conservation checkpoint')
+    }
+    const ledger = new ConservationLedger(checkpoint.state)
+    for (const entry of checkpoint.journal) {
+      if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[1] !== 'string') {
+        throw new TypeError('invalid journal entry')
+      }
+      const [id, fingerprint] = entry
+      identifier(id)
+      if (ledger.#journal.has(id)) throw new RangeError('duplicate request ID in checkpoint')
+      const operations = JSON.parse(fingerprint)
+      if (!Array.isArray(operations) || operations.length === 0 ||
+          JSON.stringify(operations.map(storedOperation)) !== fingerprint) {
+        throw new RangeError('invalid journal fingerprint')
+      }
+      ledger.#journal.set(id, fingerprint)
+    }
+    return ledger
+  }
+
+  commit(requestId, operations) {
+    identifier(requestId)
+    if (!Array.isArray(operations) || operations.length === 0) {
+      throw new TypeError('a transaction requires at least one operation')
+    }
+    const normalized = operations.map(normalize)
+    const fingerprint = JSON.stringify(normalized)
+    if (this.#journal.has(requestId)) {
+      if (this.#journal.get(requestId) !== fingerprint) {
+        throw new RangeError('request ID was already used with different operations')
+      }
+      return { duplicate: true }
+    }
+
+    const draft = this.snapshot()
+    for (const operation of normalized) apply(draft, operation)
+    this.#state = draft
+    this.#journal.set(requestId, fingerprint)
+    return { duplicate: false }
+  }
+}
