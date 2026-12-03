@@ -1,0 +1,12 @@
+const id=x=>{if(typeof x!=='string'||!x)throw new TypeError('id');return x};
+const flag=x=>{if(typeof x!=='boolean')throw new TypeError('flag');return x};
+const amount=x=>{if(!Number.isFinite(x)||x<0)throw new RangeError('amount');return x};
+const share=x=>{if(amount(x)>1)throw new RangeError('share');return x};
+const result=(name,data,effects=[])=>({lawId:'WL-SM15-'+name,hazard:null,...data,effects});
+export function assessKnowledgeAbsorption(x){return result('KNOWLEDGE-ABSORPTION',{recipientId:id(x.recipientId),exchangeOpportunity:share(x.exchangeOpportunity),absorptionCapacity:share(x.absorptionCapacity)})}
+export function proposeKnowledgeCopy(x){const from=id(x.from),to=id(x.to);if(from===to)throw new RangeError('distinct actors');return result('KNOWLEDGE-COPY',{from,to,knowledgeId:id(x.knowledgeId),amount:amount(x.amount),providerKnowledgeDelta:0},flag(x.accepted)?['propose-knowledge-copy']:[])}
+export function proposeResearcherMigration(x){const from=id(x.from),to=id(x.to);if(from===to)throw new RangeError('distinct regions');const factors={};for(const k of ['income','funding','academicFreedom','safety','status','family','culturalAffinity'])factors[k]=share(x.factors[k]);return result('RESEARCHER-MIGRATION',{from,to,personId:id(x.personId),factors,persecution:flag(x.persecution)},flag(x.accepted)?['refer-to-SM03','refer-to-SM10']:[])}
+export function assessKnowledgePreservation(x){const layers={};for(const k of ['human','document','institutional','material'])layers[k]=amount(x.layers[k]);return result('KNOWLEDGE-PRESERVATION',{knowledgeId:id(x.knowledgeId),layers})}
+export function assessDormantKnowledge(x){const stored=amount(x.stored),usable=amount(x.usable);if(usable>stored)throw new RangeError('usable exceeds stored');return result('DORMANT-KNOWLEDGE',{knowledgeId:id(x.knowledgeId),stored,usable,dormant:stored>0&&usable===0})}
+export function assessKnowledgeLoss(x){if(!['war','disaster','researcher-death','education-collapse','document-decay'].includes(x.cause))throw new TypeError('cause');return result('KNOWLEDGE-LOSS',{knowledgeId:id(x.knowledgeId),cause:x.cause,preservation:share(x.preservation)},['evaluate-knowledge-loss'])}
+export function assessMedicalCapacity(x){const capacities={};for(const k of ['medicalKnowledge','diagnosis','treatment','personnel','facilities','supplies','publicHealth','access'])capacities[k]=share(x.capacities[k]);return result('MEDICAL-CAPACITY',{regionId:id(x.regionId),capacities})}
