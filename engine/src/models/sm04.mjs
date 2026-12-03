@@ -62,3 +62,16 @@ export function foodTradeMargin({ destinationPrice, originPrice, transportCost, 
     nonnegative(originPrice, 'origin price') - nonnegative(transportCost, 'transport cost') -
     nonnegative(riskCost, 'risk cost'), 'trade margin')
 }
+
+// §8: constant drivers over interval; bounded fertility index.
+export function soilFertility(current,recovery,improvement,cultivation,erosion,years){fraction(current,'fertility');for(const v of [recovery,improvement,cultivation,erosion,years])nonnegative(v,'driver');const net=finite(improvement-cultivation-erosion,'net driver');const w=-Math.expm1(-recovery*years);const next=recovery===0?current+net*years:current+(1-current)*w+net*(w/recovery);return Math.max(0,Math.min(1,finite(next,'fertility')))}
+// §12: rates per person per year, independently for each nutrient.
+export function nutrientDemand(populations,rates,years){nonnegative(years,'years');if(populations.length!==rates.length||!rates.length)throw new RangeError('invalid groups');const n=rates[0].length;if(!n||rates.some(r=>r.length!==n))throw new RangeError('invalid nutrients');return Array.from({length:n},(_,j)=>finite(years*populations.reduce((s,p,i)=>s+nonnegative(p,'population')*nonnegative(rates[i][j],'rate'),0),'demand'))}
+// §15: zero requirement has no deficit; ratio is not defined.
+export function nutrientAdequacy(intake,demand){nonnegative(intake,'intake');nonnegative(demand,'demand');return demand===0?null:finite(intake/demand,'adequacy')}
+// §16: exact solution with constant adequacy and rates.
+export function nutritionState(current,adequacy,recovery,decline,years){fraction(current,'nutrition');nonnegative(adequacy,'adequacy');nonnegative(recovery,'recovery');nonnegative(decline,'decline');nonnegative(years,'years');const r=Math.min(1,adequacy),a=recovery*r,b=decline*(1-r),k=finite(a+b,'rate');if(k===0)return current;const w=-Math.expm1(-k*years);return current*(1-w)+a/k*w}
+// §18: response multipliers supplied by owning models.
+export function effectiveLabor(groups){return finite(groups.reduce((s,g)=>s+nonnegative(g.labor,'labor')*nonnegative(g.nutrition,'nutrition')*nonnegative(g.health,'health')*nonnegative(g.skill,'skill'),0),'effective labor')}
+// §28: concentration of actual nonnegative supply volumes.
+export function supplyConcentration(volumes){const total=finite(volumes.reduce((s,v)=>s+nonnegative(v,'volume'),0),'total');return total===0?null:volumes.reduce((s,v)=>s+(v/total)**2,0)}
