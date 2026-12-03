@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as r from '../src/religious-institutions.mjs';
+test('official and ruler religion independent',()=>assert.equal(r.assessStateReligion({officialReligion:'a',rulerReligion:'b'}).populationMajorityRequired,false));
+test('authority axes preserved',()=>assert.equal(Object.keys(r.assessReligiousAuthority({history:1,recognition:1,clergy:1,doctrine:1,organization:1,holySite:1,trust:1,international:1,computedAuthority:2}).axes).length,8));
+test('competing authority not schism',()=>assert.equal(r.assessCompetingAuthorities({religionId:'r',authorityIds:['a','b']}).automaticSchism,false));
+test('shared holy site survives state collapse',()=>assert.equal(r.assessHolySite({siteId:'s',religionIds:['a','b'],ownerId:null,controllerId:'c',managerIds:['m'],accessPermitted:true}).automaticDeletionOnStateCollapse,false));
+test('pilgrimage bottleneck',()=>{const x={siteId:'s',demand:10,transport:5,lodging:3,fundedCapacity:7,admissionCapacity:9,computedVisitors:3};assert.equal(r.proposePilgrimage(x).capacity,3);assert.throws(()=>r.proposePilgrimage({...x,computedVisitors:4}))});
+test('occupation preserves meaning',()=>assert.equal(r.assessHolySiteOccupation({siteId:'s',accessPermitted:false,facilitiesProtected:false}).religiousMeaningPreserved,true));
+test('joint management proposal',()=>assert.equal(r.proposeHolySiteManagement({siteId:'s',kind:'joint',accepted:true}).effects.length,1));
+test('persecution multiple outcomes',()=>assert.equal(r.assessPersecution({outcomes:['hidden-faith','solidarity']}).effects.length,2));
+test('organization independent of state',()=>assert.equal(r.assessReligiousContinuity({stateCollapsed:true,organizationSurvives:true}).effects.length,1));
+test('overlapping religious statuses',()=>assert.deepEqual(r.assessReligiousStatus({statuses:['underground','diaspora']}).statuses,['underground','diaspora']));

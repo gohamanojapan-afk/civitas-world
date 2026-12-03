@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0572-assistant.txt",
+  "blob": "1ce2ae6ead07a51016d74ce6d52407cc782090bb",
+  "rows": [
+    {
+      "model": "SM-09",
+      "ordinal": 59,
+      "section": 26,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 72,
+      "section": 30,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 73,
+      "section": 30,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 75,
+      "section": 31,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 78,
+      "section": 32,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 79,
+      "section": 32,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 80,
+      "section": 32,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 81,
+      "section": 33,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 82,
+      "section": 33,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 84,
+      "section": 35,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-09",
+      "ordinal": 85,
+      "section": 35,
+      "mode": "partial-contract"
+    }
+  ],
+  "additionalSections": [
+    19,
+    27,
+    41
+  ],
+  "pending": [
+    "official religion change decision",
+    "independent recognition choices",
+    "reform-schism competition",
+    "status consistency rules"
+  ]
+}
