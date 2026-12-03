@@ -191,3 +191,30 @@ export function memoryActivation(current,maximum,exposure){
  if(current>maximum)throw new RangeError('memory bound');
  return current+(maximum-current)*(-Math.expm1(-exposure))
 }
+
+// §23 independent timescales, selected by direction.
+export function asymmetricRelaxation(current,target,elapsed,riseTau,fallTau){
+ for(const t of [riseTau,fallTau]){requireNonnegativeFinite(t,'tau');if(t===0)throw new RangeError('tau')}
+ return relaxToward(current,target,elapsed,target>=current?riseTau:fallTau)
+}
+// §§21–23 independent gross flows; no forced outcome.
+export function independentChangeRates(build,destruction,decay,recovery){
+ for(const v of [build,destruction,decay,recovery])requireNonnegativeFinite(v,'rate');
+ const net=(build-destruction)+(recovery-decay);
+ if(!Number.isFinite(net))throw new RangeError('net rate');
+ return {build,destruction,decay,recovery,net}
+}
+// §24 candidate cubic rate on a normalized state; coefficients external.
+export function bistableRate(state,threshold,speed){
+ for(const v of [state,threshold,speed])requireNonnegativeFinite(v,'input');
+ if(state>1||threshold<=0||threshold>=1)throw new RangeError('normalized state or threshold');
+ return speed*state*(1-state)*(state-threshold)
+}
+// §25 illustrative scale benefit and burden, not a fixed model.
+export function scaleBalance(scale,maximumBenefit,benefitScale,burdenAtReference,reference){
+ for(const v of [scale,maximumBenefit,benefitScale,burdenAtReference,reference])requireNonnegativeFinite(v,'input');
+ if(benefitScale===0||reference===0)throw new RangeError('scale');
+ const benefit=maximumBenefit*(-Math.expm1(-scale/benefitScale));
+ const burden=burdenAtReference===0?0:burdenAtReference*(scale/reference)**2;
+ requireNonnegativeFinite(burden,'burden');return {benefit,burden,net:benefit-burden}
+}
