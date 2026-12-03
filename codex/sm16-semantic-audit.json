@@ -168,8 +168,14 @@
         "codex/law-extraction-sm16-b43.json"
       ],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeNaturalClimate"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -179,8 +185,14 @@
       "description": "短期・中期・長期の自然気候変動",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeNaturalClimate"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -245,8 +257,14 @@
       "description": "時間差を伴う地球規模の気候応答",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeClimateResponse"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -273,8 +291,14 @@
       "description": "文明と気候の双方向フィードバック",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeClimateFeedback"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -339,8 +363,14 @@
       "description": "気候変動による農業適地の移動",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeCropRegionShift"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -564,8 +594,14 @@
       "description": "水不足による農業・産業・医療・人口への影響",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeWaterShortageImpact"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -609,8 +645,14 @@
       "description": "ダム・灌漑・上下水道の実際の設備管理",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeWaterFacility"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -620,8 +662,14 @@
       "description": "上流地域の水利用による下流地域への影響",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeRiverLink"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -811,8 +859,14 @@
       "description": "資源収益による経済発展と依存",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeResourceDependence"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -841,8 +895,14 @@
       "description": "資源枯渇による産業・財政・人口変化",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeResourceDependence"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -888,8 +948,14 @@
       "description": "技術・設備投資・価格によるエネルギー転換",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describeEnergyTransition"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -1011,8 +1077,14 @@
       "description": "環境汚染とSM-15医療・健康モデルの接続",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describePollutionImpact"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
@@ -1022,8 +1094,14 @@
       "description": "汚染による農業・産業・土地価値への影響",
       "ledgerRefs": [],
       "semanticVerified": false,
-      "references": [],
-      "status": "unmapped",
+      "references": [
+        {
+          "file": "codex/src/environment-feedback.mjs",
+          "blob": "8bb01df6a6798a76f6e6a46cdaed6cef173a6fbe",
+          "symbol": "describePollutionImpact"
+        }
+      ],
+      "status": "partial-contract",
       "complete": false
     },
     {
