@@ -159,3 +159,6 @@ MRDS diagnostic maps and shared index run 47030284295 passed; Pages 47030282518 
 
 ## GEO-06 petroleum metadata fallback
 Run 47047260802 failed HTTP 403; Pages 47047256585 succeeded. Official USGS catalog https://data.usgs.gov/datacatalog/data/USGS%3A60c3b391d34e86b93897ee35 confirms DOI and public-domain label for this specific dataset. Try ScienceBase JSON item endpoint using catalog identifier as candidate, require matching ID/title and distribution files. Endpoint identity and accessibility remain unverified until CI succeeds. No resource values inferred.
+
+## GEO-06 province GIS candidate
+Run 47047547706 succeeded, Pages 47047545702 succeeded; TPS item only JPG/XML. Separate USGS DOI https://doi.org/10.5066/P9RMSU2R lists WEP_PRVG.SHP and DBF/SHX/PRJ, EPSG:4326 multipolygon. Resolve DOI and inspect ScienceBase inventory in CI. Province boundaries are not oil/gas deposits; no resource allocation. PRIO PETRODATA v1.2 is a separate deposit polygon candidate, license and acquisition pending.
