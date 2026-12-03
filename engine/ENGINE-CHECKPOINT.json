@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-18E",
-  "previousVerifiedCommit": "094ff22d8899a15182d1acd963e172ef9b9f3e68",
-  "addedFunctions": 361,
-  "addedTests": 374,
+  "phase": "ME-19A",
+  "previousVerifiedCommit": "4ed5b9e0419ae0b05d818e70f0b05bdf278ba040",
+  "addedFunctions": 367,
+  "addedTests": 380,
   "previousVerifiedAddedTests": 374,
   "completeModels": 0,
-  "next": "SM18 history LEGACY civilization",
+  "next": "SM18 historical memory and civilization transitions",
   "limitations": [
-    "Preliminary coverage only",
-    "83 SM17 items pending evidence",
+    "New tests pending CI",
+    "Causal deduplication candidate maximum per ID",
+    "Continuous duration assumes condition throughout interval",
     "No world-state integration"
   ]
 }
