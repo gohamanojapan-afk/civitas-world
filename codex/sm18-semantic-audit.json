@@ -526,8 +526,14 @@
       "group": "E LEGACY",
       "name": "LEGACY独立性",
       "description": "LEGACYとニュース・単純なゲーム実績を分離",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "describeLegacyDefinition"
+        }
+      ],
       "complete": false
     },
     {
@@ -550,8 +556,14 @@
       "group": "E LEGACY",
       "name": "LEGACY拡張性",
       "description": "個別LEGACY種類数の固定上限を禁止",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "describeLegacyDefinition"
+        }
+      ],
       "complete": false
     },
     {
@@ -574,8 +586,14 @@
       "group": "E LEGACY",
       "name": "思想統一",
       "description": "大陸思想統一の歴史評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "evaluateLegacyCandidate"
+        }
+      ],
       "complete": false
     },
     {
@@ -583,8 +601,14 @@
       "group": "E LEGACY",
       "name": "宗教統一",
       "description": "大陸宗教系譜統一の歴史評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "evaluateLegacyCandidate"
+        }
+      ],
       "complete": false
     },
     {
@@ -592,8 +616,14 @@
       "group": "E LEGACY",
       "name": "政治統一",
       "description": "大陸政治統一の歴史評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "evaluateLegacyCandidate"
+        }
+      ],
       "complete": false
     },
     {
@@ -601,8 +631,14 @@
       "group": "E LEGACY",
       "name": "世界帝国",
       "description": "世界人口に対する実効統治による帝国評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "evaluateLegacyCandidate"
+        }
+      ],
       "complete": false
     },
     {
@@ -625,8 +661,14 @@
       "group": "E LEGACY",
       "name": "長期平和",
       "description": "百年平和などの歴史評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "evaluateLegacyCandidate"
+        }
+      ],
       "complete": false
     },
     {
@@ -634,8 +676,14 @@
       "group": "E LEGACY",
       "name": "大移民",
       "description": "人口移動規模と持続期間による歴史評価",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "evaluateLegacyCandidate"
+        }
+      ],
       "complete": false
     },
     {
@@ -658,8 +706,14 @@
       "group": "E LEGACY",
       "name": "LEGACY悲劇",
       "description": "大戦・疫病・災害・迫害などの歴史的悲劇",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy-conditions.mjs",
+          "blob": "d72776582a8ba258b806dd04313e77fdadaebf94",
+          "function": "describeLegacyTragedy"
+        }
+      ],
       "complete": false
     },
     {
