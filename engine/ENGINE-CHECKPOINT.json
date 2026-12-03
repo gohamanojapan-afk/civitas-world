@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-15B",
-  "previousVerifiedCommit": "e9ef8023169d37770f44185b51d0b3c90fde8e24",
-  "addedFunctions": 284,
-  "addedTests": 295,
-  "previousVerifiedAddedTests": 289,
+  "phase": "ME-15C",
+  "previousVerifiedCommit": "deae25ee04d2a220dede7e9648da058517f5cda5",
+  "addedFunctions": 289,
+  "addedTests": 300,
+  "previousVerifiedAddedTests": 295,
   "completeModels": 0,
-  "next": "SM14 asset rights and civilian governance integration",
+  "next": "SM14 coverage and knowledge preservation interface",
   "limitations": [
     "New tests pending CI",
-    "Constant organization rates",
-    "Support target supplied externally",
+    "Candidate reintegration weights",
+    "Single holder per rights field",
     "No world-state integration"
   ]
 }

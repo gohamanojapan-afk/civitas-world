@@ -39,3 +39,15 @@ export function communityAidDependency(external,total,autonomy){nonnegative(exte
 export function communityStateCapacity(values,weights){return stateFormationCapacity(values,weights)}
 // §36 administrative demand and remaining resources in matching units.
 export function domesticAdministrationBalance(demands,available){nonnegative(available,'available');const demand=finite(demands.reduce((s,v)=>s+nonnegative(v,'demand'),0),'total demand');return {demand,burden:available===0?null:demand/available,unmet:Math.max(0,demand-available),remaining:Math.max(0,available-demand)}}
+
+import {proportionalIntegerAllocation} from './sm08.mjs'
+// §5–7 exclusive area shares, independent from overlapping service capacity.
+export function exclusiveAreaBalance(shares){shares.forEach(v=>fraction(v,'area share'));const total=shares.reduce((s,v)=>s+v,0);if(total>1+1e-12)throw new RangeError('area overallocated');return {allocated:Math.min(1,total),vacant:Math.max(0,1-total)}}
+// §16 independent asset rights and operation, no automatic transfer.
+export function assetRightsProfile(owner,manager,user,operation){for(const id of [owner,manager,user])if(id!==null&&(typeof id!=='string'||!id.trim()))throw new RangeError('invalid identity');return {owner,manager,user,operation:fraction(operation,'operation')}}
+// §23–25 primary population allocation; secondary sympathies excluded.
+export function primarySupportPopulation(total,shares){primarySupportAfter(shares,shares,0);return proportionalIntegerAllocation(total,shares)}
+// §39 candidate reintegration assessment, not a decision.
+export function reintegrationEvaluation(values,weights){if(values.length!==6||weights.length!==6)throw new RangeError('six axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'evaluation')*weights[i],0)}
+// §47 independent rights, no implication of sovereignty.
+export function resourceRightsProfile(values){if(values.length!==5)throw new RangeError('five rights');for(const id of values)if(id!==null&&(typeof id!=='string'||!id.trim()))throw new RangeError('invalid identity');return [...values]}
