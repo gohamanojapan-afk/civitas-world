@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/build-land-connectivity.py'
       - '.github/workflows/geo-07.yml'
+      - 'scripts/enrich-land-connectivity.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,3 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python scripts/build-land-connectivity.py
+      - run: python scripts/enrich-land-connectivity.py
