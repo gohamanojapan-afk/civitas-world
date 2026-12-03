@@ -1,0 +1,274 @@
+{
+  "status": "ordinal inventory only; not semantic certification",
+  "ledgers": [
+    {
+      "path": "codex/law-extraction-sm17-b47.json",
+      "blob": "7854dfedf236b04469634e18665e6b43a540836a",
+      "source": "docs/approved_sources/transcript/0588-assistant.txt",
+      "sourceBlob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+      "rows": [
+        1,
+        2,
+        4,
+        7,
+        9,
+        12,
+        13,
+        16,
+        18,
+        19,
+        21,
+        22,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm17-b48.json",
+      "blob": "f41c723a9748a9b5aac23838fb8aad267665b79a",
+      "source": "docs/approved_sources/transcript/0588-assistant.txt",
+      "sourceBlob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+      "rows": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        38,
+        39,
+        40,
+        43,
+        44
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm17-b49.json",
+      "blob": "189ca7162058078b0be0f0500401c1981908157b",
+      "source": "docs/approved_sources/transcript/0588-assistant.txt",
+      "sourceBlob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+      "rows": [
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        60,
+        64,
+        65,
+        67,
+        68,
+        69
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm17-b50.json",
+      "blob": "c6aac4502d7f871abe2fa7328fc287d7e1992082",
+      "source": "docs/approved_sources/transcript/0588-assistant.txt",
+      "sourceBlob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+      "rows": [
+        72,
+        73,
+        74,
+        76,
+        77,
+        78,
+        79,
+        81,
+        82,
+        86,
+        87,
+        90,
+        91,
+        92
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm17-b51.json",
+      "blob": "353388e8119846f7a18ae211c59109e94d16aed1",
+      "source": "docs/approved_sources/transcript/0588-assistant.txt",
+      "sourceBlob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+      "rows": [
+        93,
+        94,
+        95,
+        96,
+        98,
+        99,
+        101,
+        102,
+        103,
+        104,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm16-b43.json",
+      "blob": "f355b4d78301dacc3e633aa1a26c8d1c5deb19e9",
+      "source": "docs/approved_sources/transcript/0586-assistant.txt",
+      "sourceBlob": "093fcbebef2a87f81f8b300cb04563f2c3f303c7",
+      "rows": [
+        2,
+        3,
+        10,
+        12,
+        13,
+        19,
+        20,
+        22,
+        24,
+        28,
+        30,
+        31,
+        39,
+        40
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm16-b44.json",
+      "blob": "d2099ea9d7adad9fa7e6793ec3f0621feadb32ef",
+      "source": "docs/approved_sources/transcript/0586-assistant.txt",
+      "sourceBlob": "093fcbebef2a87f81f8b300cb04563f2c3f303c7",
+      "rows": [
+        41,
+        45,
+        47,
+        50,
+        52,
+        55,
+        56,
+        58,
+        59,
+        60,
+        65,
+        66
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm16-b45.json",
+      "blob": "e6cda43b41ad1b78c3cce8cd121bc6e90d3cc2db",
+      "source": "docs/approved_sources/transcript/0586-assistant.txt",
+      "sourceBlob": "093fcbebef2a87f81f8b300cb04563f2c3f303c7",
+      "rows": [
+        71,
+        72,
+        73,
+        76,
+        80,
+        81,
+        82,
+        83,
+        84,
+        87,
+        88,
+        90,
+        92
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm16-b46.json",
+      "blob": "a2b09c840941a875d0bd6d104d8c407c72f28ff9",
+      "source": "docs/approved_sources/transcript/0586-assistant.txt",
+      "sourceBlob": "093fcbebef2a87f81f8b300cb04563f2c3f303c7",
+      "rows": [
+        98,
+        99,
+        100,
+        101,
+        103,
+        104,
+        107,
+        108,
+        109,
+        112,
+        113,
+        116,
+        117
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm15-b38.json",
+      "blob": "d6bbf0e3a35b4e776c51650fffeaa68499565633",
+      "source": "docs/approved_sources/transcript/0584-assistant.txt",
+      "sourceBlob": "669f3280c882f4728d94f2bb10a98a31bcb8374a",
+      "rows": [
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        41,
+        42,
+        46,
+        55
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm15-b40.json",
+      "blob": "2cc60b77639a16a5d63d2eefa524d98fa1533fc6",
+      "source": "docs/approved_sources/transcript/0584-assistant.txt",
+      "sourceBlob": "669f3280c882f4728d94f2bb10a98a31bcb8374a",
+      "rows": [
+        84,
+        86,
+        87,
+        88,
+        99,
+        100,
+        101,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm15-b41.json",
+      "blob": "306f7bfd88156e12f2f882645b07772dc44736ee",
+      "source": "docs/approved_sources/transcript/0584-assistant.txt",
+      "sourceBlob": "669f3280c882f4728d94f2bb10a98a31bcb8374a",
+      "rows": [
+        91,
+        93,
+        102,
+        103,
+        104,
+        107,
+        121,
+        122,
+        123,
+        126,
+        127,
+        128,
+        129
+      ]
+    },
+    {
+      "path": "codex/law-extraction-sm15-b42.json",
+      "blob": "43943bb6365ea940d88cf2cd42aa3c73758d5cc2",
+      "source": "docs/approved_sources/transcript/0584-assistant.txt",
+      "sourceBlob": "669f3280c882f4728d94f2bb10a98a31bcb8374a",
+      "rows": [
+        130,
+        131,
+        132,
+        135,
+        133,
+        134,
+        140
+      ]
+    }
+  ]
+}
