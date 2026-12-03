@@ -29,3 +29,16 @@ export function tourismExpenditure(trips,sectorSpend){nonnegative(trips,'trips')
 export function tourismDependency(parts,totals){if(parts.length!==4||totals.length!==4)throw new RangeError('four axes');return parts.map((v,i)=>{nonnegative(v,'part');const t=nonnegative(totals[i],'total');if(v>t)throw new RangeError('part exceeds total');return t===0?null:v/t})}
 // §24 explicit approved Euler expression; reject steps that produce negative stock.
 export function heroicInfluenceAfter(current,achievement,memory,education,decay,years){[current,achievement,memory,education,decay,years].forEach(v=>nonnegative(v,'input'));return nonnegative(finite(current+years*(achievement+memory+education-decay*current),'influence'),'influence')}
+
+// §43 independent axes, no military or GDP input.
+export function culturalInfluenceProfile(values){if(values.length!==6)throw new RangeError('six axes');return values.map(v=>fraction(v,'influence'))}
+// §44 relative shares of externally evaluated cultural influence.
+export function culturalInfluenceShares(values){const total=finite(values.reduce((s,v)=>s+nonnegative(v,'influence'),0),'total');return values.map(v=>total===0?0:v/total)}
+// §18 physical copy capacity, all inputs in copies per period.
+export function feasibleArtifactCopies(demand,materials,labor,equipment){return Math.floor(Math.min(...[demand,materials,labor,equipment].map(v=>nonnegative(v,'copy capacity'))))}
+// §20–21 rediscovery changes accessibility, not total preserved information.
+export function culturalRediscovery(saved,accessible,recovered){[saved,accessible,recovered].forEach(v=>nonnegative(v,'information'));if(accessible>saved||recovered>saved-accessible)throw new RangeError('rediscovery exceeds preserved information');return {saved,accessible:accessible+recovered,dormant:saved-accessible-recovered}}
+// §47 candidate weighted index, no golden-age event decision.
+export function culturalVitality(values,weights){if(values.length!==5||weights.length!==5)throw new RangeError('five axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'vitality')*weights[i],0)}
+// §49 independent trajectories.
+export function civilizationCultureProfile(governance,economy,culture){return {governance:fraction(governance,'governance'),economy:fraction(economy,'economy'),culture:fraction(culture,'culture')}}
