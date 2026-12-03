@@ -78,3 +78,12 @@ export function transportCapacityBalance(capacity,quantities,conversion){nonnega
 export function transportInvestmentNPV(initial,benefits,costs,rate){nonnegative(initial,'initial');nonnegative(rate,'rate');if(benefits.length!==costs.length)throw new RangeError('length');return finite(benefits.reduce((s,v,i)=>s+(nonnegative(v,'benefit')-nonnegative(costs[i],'cost'))/(1+rate)**(i+1),-initial),'NPV')}
 // §28 normalized hub demand.
 export function hubDemand(values,weights){if(values.length!==4||weights.length!==4)throw new RangeError('four axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
+
+// §19 integrated withdrawal and return volumes.
+export function netWaterConsumption(withdrawal,returned){nonnegative(withdrawal,'withdrawal');nonnegative(returned,'return');if(returned>withdrawal)throw new RangeError('return exceeds withdrawal');return withdrawal-returned}
+// §20 simplified sequential river reaches, no storage or tributaries.
+export function riverSupplyChain(supply,demands){let remaining=nonnegative(supply,'supply');return {reaches:demands.map(d=>{nonnegative(d,'demand');const inflow=remaining;const consumed=Math.min(inflow,d);remaining-=consumed;return {inflow,consumed,outflow:remaining,unmet:d-consumed}}),outflow:remaining}}
+// §§21,30 independent normalized values, no automatic tradeoffs.
+export function geographicalValueProfile(values){if(values.length!==8)throw new RangeError('eight axes');return values.map(v=>fraction(v,'value'))}
+// §31 population, effective distance and local burden.
+export function administrativeDistanceBurden(regions,gamma,k,d0){nonnegative(gamma,'gamma');nonnegative(k,'distance coefficient');if(nonnegative(d0,'reference distance')===0)throw new RangeError('reference distance');return finite(regions.reduce((s,r)=>{const p=nonnegative(r.population,'population');const d=nonnegative(r.distance,'distance');const f=nonnegative(r.factor,'factor');return s+(p===0?0:p**gamma*(1+k*d/d0)*f)},0),'burden')}
