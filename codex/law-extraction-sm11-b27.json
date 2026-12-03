@@ -1,0 +1,68 @@
+{
+  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "path": "docs/approved_sources/transcript/0576-assistant.txt",
+  "blob": "c26d88ebe99e175e6f3e7ecaa2a9646573f5a550",
+  "rows": [
+    {
+      "model": "SM-11",
+      "ordinal": 10,
+      "section": 6,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 11,
+      "section": 6,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 12,
+      "section": 8,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 17,
+      "section": 10,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 18,
+      "section": 11,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 24,
+      "section": 14,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 58,
+      "section": 36,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 108,
+      "section": 67,
+      "mode": "partial-contract"
+    },
+    {
+      "model": "SM-11",
+      "ordinal": 110,
+      "section": 67,
+      "mode": "partial-contract"
+    }
+  ],
+  "pending": [
+    "population and asset deduplication",
+    "exclusive vs nonexclusive mixed claims",
+    "accession vs conquest gate correction",
+    "empire reform",
+    "independence stages"
+  ]
+}
