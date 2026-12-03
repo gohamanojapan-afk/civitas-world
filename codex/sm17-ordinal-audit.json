@@ -1,0 +1,1087 @@
+{
+  "sourceBlob": "9303abe2153ebad3c61be97c2782ca88630981e7",
+  "rows": [
+    {
+      "ordinal": 1,
+      "group": "A 文化の基本構造",
+      "name": "文化分類",
+      "description": "正式仕様12-Cの十種類の文化分野",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 2,
+      "group": "A 文化の基本構造",
+      "name": "文化独立性",
+      "description": "文化と国家・民族・宗教・思想・言語を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 3,
+      "group": "A 文化の基本構造",
+      "name": "文化永久ID",
+      "description": "文化様式の永久IDと歴史系譜",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 4,
+      "group": "A 文化の基本構造",
+      "name": "文化帰属",
+      "description": "発祥地・継承地・文化的帰属・法的所有を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 5,
+      "group": "A 文化の基本構造",
+      "name": "文化状態",
+      "description": "創造力・蓄積量・普及度・多様性・保存能力・国際影響力",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 6,
+      "group": "A 文化の基本構造",
+      "name": "文化上限",
+      "description": "文化蓄積量の固定上限を禁止",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 7,
+      "group": "B 文化創造",
+      "name": "芸術家出現",
+      "description": "人口・教育・社会環境による芸術家の自然出現",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 8,
+      "group": "B 文化創造",
+      "name": "芸術家独立性",
+      "description": "芸術家と国家・民族・宗教・支援者を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 9,
+      "group": "B 文化創造",
+      "name": "文化創造力",
+      "description": "人口・教育・資源・多様性・自由・歴史による創造力",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 10,
+      "group": "B 文化創造",
+      "name": "文化創造確率",
+      "description": "創造環境による確率的文化創造",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 11,
+      "group": "B 文化創造",
+      "name": "小国創造性",
+      "description": "小国・地方都市・辺境の世界的文化創造を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 12,
+      "group": "B 文化創造",
+      "name": "芸術家支援",
+      "description": "王室・宗教・企業・市民などの文化支援",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 13,
+      "group": "B 文化創造",
+      "name": "文化資金",
+      "description": "文化支援と金融財政台帳の接続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 14,
+      "group": "B 文化創造",
+      "name": "創作資源",
+      "description": "実際の労働・時間・設備・資材による創作",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 15,
+      "group": "B 文化創造",
+      "name": "歴史的題材",
+      "description": "歴史的経験を題材とする創作",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 16,
+      "group": "B 文化創造",
+      "name": "苦難非報酬性",
+      "description": "苦難そのものへの自動的文化発展ボーナスを禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 17,
+      "group": "B 文化創造",
+      "name": "表現環境",
+      "description": "表現の自由・検閲・迫害による文化活動変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 18,
+      "group": "B 文化創造",
+      "name": "芸術家亡命",
+      "description": "芸術家の亡命と文化移転",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 19,
+      "group": "C 文化伝播・融合",
+      "name": "文化伝播経路",
+      "description": "十種類の文化伝播経路",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 20,
+      "group": "C 文化伝播・融合",
+      "name": "文化伝播",
+      "description": "接触・魅力・交通・受容性による文化伝播",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 21,
+      "group": "C 文化伝播・融合",
+      "name": "文化非競合性",
+      "description": "文化伝播による提供側文化の自動消失を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 22,
+      "group": "C 文化伝播・融合",
+      "name": "複数文化",
+      "description": "複数文化の同時受容を許容",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 23,
+      "group": "C 文化伝播・融合",
+      "name": "文化慣性",
+      "description": "文化的嗜好の時間差を伴う変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 24,
+      "group": "C 文化伝播・融合",
+      "name": "文化融合",
+      "description": "異文化接触による新文化形成",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 25,
+      "group": "C 文化伝播・融合",
+      "name": "親文化存続",
+      "description": "融合後の親文化存続を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 26,
+      "group": "C 文化伝播・融合",
+      "name": "文化分化",
+      "description": "地理・言語・宗教・階級による文化分化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 27,
+      "group": "C 文化伝播・融合",
+      "name": "文化系譜",
+      "description": "融合・分化・派生文化の永久系譜",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 28,
+      "group": "C 文化伝播・融合",
+      "name": "離散文化",
+      "description": "離散共同体独自の文化形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 29,
+      "group": "C 文化伝播・融合",
+      "name": "文化逆輸入",
+      "description": "離散共同体文化の発祥地への逆伝播",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 30,
+      "group": "C 文化伝播・融合",
+      "name": "多文化共存",
+      "description": "文化的同化・共存・融合を独立管理",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 31,
+      "group": "C 文化伝播・融合",
+      "name": "同化非強制性",
+      "description": "国家統合や移民による自動的文化同化を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b47.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 32,
+      "group": "D 文化財",
+      "name": "文化財分類",
+      "description": "正式仕様14-Bの十二種類の文化財",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 33,
+      "group": "D 文化財",
+      "name": "文化財永久ID",
+      "description": "創作者・制作年・制作地・関連事件の永久管理",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 34,
+      "group": "D 文化財",
+      "name": "文化財系譜",
+      "description": "原本・複製・翻訳・派生作品の系譜",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 35,
+      "group": "D 文化財",
+      "name": "文化財評価",
+      "description": "正式仕様14-Bの八種類の文化財評価軸",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 36,
+      "group": "D 文化財",
+      "name": "文化財所有",
+      "description": "物理的所有・法的所有・文化的帰属を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 37,
+      "group": "D 文化財",
+      "name": "文化財移転",
+      "description": "交易・贈与・移住・征服による文化財移転",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 38,
+      "group": "D 文化財",
+      "name": "文化財返還",
+      "description": "文化財返還要求と外交交渉",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 39,
+      "group": "D 文化財",
+      "name": "文化財複製",
+      "description": "資材・労働を消費する文化財複製",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 40,
+      "group": "D 文化財",
+      "name": "文化財保存",
+      "description": "原本・複製・情報の二重計上防止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 41,
+      "group": "D 文化財",
+      "name": "文化財価値",
+      "description": "文化的価値と市場価格を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 42,
+      "group": "D 文化財",
+      "name": "文化財市場",
+      "description": "芸術作品・文化財の取引と金融台帳接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 43,
+      "group": "E 保存・喪失・復興",
+      "name": "文化保存",
+      "description": "教育・記録・施設・口承による文化保存",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 44,
+      "group": "E 保存・喪失・復興",
+      "name": "保存状態",
+      "description": "活動中・保存中・休眠・喪失の分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b48.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 45,
+      "group": "E 保存・喪失・復興",
+      "name": "文化劣化",
+      "description": "記録劣化・継承者減少による文化喪失",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 46,
+      "group": "E 保存・喪失・復興",
+      "name": "文化破壊",
+      "description": "戦争・災害・迫害による文化基盤破壊",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 47,
+      "group": "E 保存・喪失・復興",
+      "name": "文化休眠",
+      "description": "実践者不在でも文化資料が残存",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 48,
+      "group": "E 保存・喪失・復興",
+      "name": "文化再発見",
+      "description": "考古学・古文書・翻訳による文化再発見",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 49,
+      "group": "E 保存・喪失・復興",
+      "name": "文化復興",
+      "description": "休眠文化の復興と新文化への発展",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 50,
+      "group": "E 保存・喪失・復興",
+      "name": "地方文化保存",
+      "description": "辺境・宗教施設・離散共同体による文化保存",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 51,
+      "group": "E 保存・喪失・復興",
+      "name": "文化ルネサンス",
+      "description": "旧文明文化再発見による文化復興",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 52,
+      "group": "E 保存・喪失・復興",
+      "name": "歴史情報独立性",
+      "description": "システム歴史記録と文明の認識を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 53,
+      "group": "F 神話・英雄・民族意識",
+      "name": "歴史情報分類",
+      "description": "事実・資料・伝承・解釈・政治的主張を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 54,
+      "group": "F 神話・英雄・民族意識",
+      "name": "人物英雄化",
+      "description": "実績・記憶・教育・政治需要による英雄形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 55,
+      "group": "F 神話・英雄・民族意識",
+      "name": "人物神話化",
+      "description": "文学・宗教・伝承による人物神話化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 56,
+      "group": "F 神話・英雄・民族意識",
+      "name": "死後影響",
+      "description": "人物の生前と死後の影響力を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 57,
+      "group": "F 神話・英雄・民族意識",
+      "name": "文化政治接続",
+      "description": "文化財・文学・芸術による政治運動形成",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 58,
+      "group": "F 神話・英雄・民族意識",
+      "name": "文化民族接続",
+      "description": "文化復興による民族意識変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 59,
+      "group": "F 神話・英雄・民族意識",
+      "name": "歴史主張",
+      "description": "文学・神話・宗教・王朝遺物による歴史的主張",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 60,
+      "group": "F 神話・英雄・民族意識",
+      "name": "主張独立性",
+      "description": "歴史的主張と法的領有・住民意思を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 61,
+      "group": "F 神話・英雄・民族意識",
+      "name": "文化解釈",
+      "description": "創作者の意図と後世の解釈を分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 62,
+      "group": "F 神話・英雄・民族意識",
+      "name": "解釈多様性",
+      "description": "同一文化財に対する複数の歴史的解釈",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 63,
+      "group": "F 神話・英雄・民族意識",
+      "name": "文化因果循環",
+      "description": "歴史事件・文化財・後世の事件の因果接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 64,
+      "group": "G 文化産業",
+      "name": "文化産業",
+      "description": "出版・芸術・工芸・娯楽・文化教育などの産業成立",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 65,
+      "group": "G 文化産業",
+      "name": "文化需要",
+      "description": "所得・余暇・魅力・価格による文化需要",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 66,
+      "group": "G 文化産業",
+      "name": "文化生産",
+      "description": "実際の設備・労働・資材による文化生産",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 67,
+      "group": "G 文化産業",
+      "name": "文化雇用",
+      "description": "文化産業と職業・階級モデルの接続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 68,
+      "group": "G 文化産業",
+      "name": "文化輸出",
+      "description": "文化商品・サービス・知的財産収入",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 69,
+      "group": "G 文化産業",
+      "name": "文化国際収支",
+      "description": "文化輸出入と国際収支の接続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b49.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 70,
+      "group": "G 文化産業",
+      "name": "文化経済独立性",
+      "description": "文化産業による小国の経済繁栄を許容",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 71,
+      "group": "G 文化産業",
+      "name": "文化経済競合",
+      "description": "文化活動と他産業の資源競合",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 72,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行独立性",
+      "description": "一時的旅行と恒久的移住を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 73,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行人口",
+      "description": "居住人口・現在滞在人口・移住人口を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 74,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行目的",
+      "description": "十種類の旅行目的",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 75,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行需要",
+      "description": "所得・余暇・魅力・費用・安全・入国条件による需要",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 76,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行費用",
+      "description": "金銭費用・移動時間・国境費用",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 77,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行予算",
+      "description": "旅行者の実際の所得・資産による予算制約",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 78,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行容量",
+      "description": "交通・宿泊・施設容量による旅行制約",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 79,
+      "group": "H 観光・旅行・巡礼",
+      "name": "観光地形成",
+      "description": "文化・自然・歴史・交通による観光地成立",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 80,
+      "group": "H 観光・旅行・巡礼",
+      "name": "観光地変化",
+      "description": "観光地の発展・衰退・復興",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 81,
+      "group": "H 観光・旅行・巡礼",
+      "name": "大衆観光",
+      "description": "所得・余暇・交通発展による大衆観光",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 82,
+      "group": "H 観光・旅行・巡礼",
+      "name": "観光非強制性",
+      "description": "固定年代の観光革命発生を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 83,
+      "group": "H 観光・旅行・巡礼",
+      "name": "巡礼接続",
+      "description": "宗教的聖地と巡礼需要モデルの接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 84,
+      "group": "H 観光・旅行・巡礼",
+      "name": "旅行帰還",
+      "description": "旅行者の帰還・滞在延長・移住転換",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 85,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光産業",
+      "description": "宿泊・飲食・交通・案内・文化施設の産業接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 86,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光収入",
+      "description": "実際の旅行者支出による観光収入",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 87,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光依存",
+      "description": "GDP・雇用・外貨・税収別の観光依存度",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 88,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光危機",
+      "description": "戦争・疾病・災害・外交危機による観光需要変化",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 89,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光復興",
+      "description": "安全・交通・経済回復による観光復興",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 90,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光外交",
+      "description": "旅行による住民間の親近性・信頼変化",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 91,
+      "group": "I 観光経済・外交・環境",
+      "name": "官民分離",
+      "description": "政府間関係と民間文化交流を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 92,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光摩擦",
+      "description": "差別・文化摩擦・外国人被害による外交事件",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b50.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 93,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光感染症",
+      "description": "旅行者による疾病伝播と帰還先感染",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 94,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光環境",
+      "description": "観光による水・廃棄物・自然環境への負荷",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 95,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光混雑",
+      "description": "混雑・住宅価格・生活費への観光影響",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 96,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光文化財",
+      "description": "観光利用による文化財収入・損傷・保存",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 97,
+      "group": "I 観光経済・外交・環境",
+      "name": "観光政策",
+      "description": "観光投資・入国政策・受入制限・文化財保護",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 98,
+      "group": "J 文化的覇権",
+      "name": "文化影響力",
+      "description": "六種類の文化的影響力評価軸",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 99,
+      "group": "J 文化的覇権",
+      "name": "文化覇権独立性",
+      "description": "文化的覇権と軍事・経済・領土を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 100,
+      "group": "J 文化的覇権",
+      "name": "文化覇権交代",
+      "description": "世界文化中心地の自然な交代",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 101,
+      "group": "J 文化的覇権",
+      "name": "文化残存",
+      "description": "国家滅亡後の文化的影響力存続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 102,
+      "group": "J 文化的覇権",
+      "name": "文化服従分離",
+      "description": "外国文化への憧れと政治的服従を分離",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 103,
+      "group": "J 文化的覇権",
+      "name": "文化権威接続",
+      "description": "文化的影響力と既存の文明的権威を接続",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 104,
+      "group": "J 文化的覇権",
+      "name": "六文明系譜",
+      "description": "文化中心地の新規成立後も原初六文明系譜数を維持",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 105,
+      "group": "J 文化的覇権",
+      "name": "文化影響方向性",
+      "description": "地域・民族間の方向性を持つ文化影響力",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 106,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "文化黄金時代",
+      "description": "長期的な文化創造・多様性・国際影響力の繁栄",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 107,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "文化暗黒時代",
+      "description": "文化基盤・創作能力の長期的衰退",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 108,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "文化非同期性",
+      "description": "国家・経済・学術・文化の非同期的発展",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 109,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "文化非決定性",
+      "description": "固定的文化発展・衰退循環を禁止",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 110,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "世界文化遺産",
+      "description": "国際的文化財認定制度の自然成立",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 111,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "文化LEGACY",
+      "description": "黄金時代・傑作・英雄・文化復興・観光革命・覇権交代の歴史評価",
+      "ledgerRefs": [
+        "codex/law-extraction-sm17-b51.json"
+      ],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 112,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "文化百科",
+      "description": "文化様式・芸術家・文化財の永久百科事典",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 113,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "時間刻み",
+      "description": "文化・芸術・観光・保存・権威の個別更新間隔",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 114,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "更新責任",
+      "description": "文化・人口・産業・金融・外交・環境の更新責任分離",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 115,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "係数管理",
+      "description": "文化創造・伝播・保存・観光関連係数の独立管理",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 116,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "モデル接続",
+      "description": "人口・産業・金融・政治・宗教・外交・科学・環境との接続",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 117,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "歴史保存",
+      "description": "文化・作品・芸術家・観光地・文化復興の永久保存",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    },
+    {
+      "ordinal": 118,
+      "group": "K 黄金時代・歴史・検証",
+      "name": "検証条件",
+      "description": "文化独立性・文化財保存・観光人口経済整合・長期創発性の検証",
+      "ledgerRefs": [],
+      "semanticVerified": false
+    }
+  ]
+}
