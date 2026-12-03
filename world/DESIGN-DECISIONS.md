@@ -129,3 +129,6 @@ User uploaded nine standard continental v1c ZIP archives (af ar as au eu gr na s
 
 ## GEO-03 Level 3 result and Level 6 comparison
 Run 47025669423 succeeded; 292 basins, 26455 matched permanent tiles, 2681 unmatched, zero ambiguous, all 292 terminal. Level 3 does not provide usable downstream edges at this resolution. Parameterize extraction and test Level 6 using the same nine archives; require nonzero downstream edges, preserve missing/ambiguous links, validate cycles and references. Summary artifact only; no derived data publication pending redistribution review. Level 6 is an exploratory resolution, not final model selection.
+
+## GEO-03 user decision 2026-12-03
+Level 06 approved subject to validation. Current purpose personal experimental Web testing; future commercial/distribution review recorded in world/GEODATA-LICENSE-MEMO.md. Public access and personal purpose are distinct; no permission assumed.
