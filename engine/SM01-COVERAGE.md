@@ -18,13 +18,13 @@ Pinned source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc
 | 12 | シグモイド関数 | 事件発生傾向の非線形評価 | eventTendency | Partial |
 | 13 | 時間補正 | ハザード率による時間刻み別発生確率の補正 | hazardProbability | Partial |
 | 14 | 競合事件 | 排他的事件の競合ハザードと同時発生可能な事件の分離 | competingHazardProbabilities | Partial |
-| 15 | 前提条件 | 確率判定と事件成立の必須条件を分離 | — | Pending |
+| 15 | 前提条件 | 確率判定と事件成立の必須条件を分離 | eligibleHazard (law predicates external) | Partial |
 | 16 | 時間遅延 | 原因と結果の時間差を分野別に管理 | delayedSignal; delayedRelaxation (external history) | Partial |
 | 17 | 社会的慣性 | 制度・思想・宗教・文化の段階的変化 | relaxToward | Partial |
 | 18 | 記憶減衰 | 歴史的記憶の減衰と教育・作品・政治による再活性化 | decayMemory; memoryActivation (candidate) | Partial |
 | 19 | ヒステリシス | 成立条件と崩壊条件の非対称性 | hysteresis | Partial |
 | 20 | 経路依存性 | 過去の歴史・制度・資産・文化による将来条件の変化 | — | Pending |
-| 21 | 正のフィードバック | 発展と衰退を自己増幅する循環構造 | — | Pending |
+| 21 | 正のフィードバック | 発展と衰退を自己増幅する循環構造 | feedbackLoopGain (local diagnostic; coupling pending) | Partial |
 | 22 | 負のフィードバック | 過剰成長を抑制する自然な制約 | logisticRate; scaleBalance (coupling pending) | Partial |
 | 23 | 非対称性 | 建設・破壊・減衰・復興速度を独立管理 | asymmetricRelaxation; independentChangeRates | Partial |
 | 24 | 複数安定状態 | 異なる社会的均衡と均衡間の移行を許容 | bistableRate (candidate) | Partial |
@@ -35,4 +35,4 @@ Pinned source: gohamanojapan-afk/civitas@3c90c6ae67ea91a4aba3077b63ddeb5ab1c78bc
 | 29 | 感度分析 | 係数変更による直接効果と他分野への波及を検証 | parameterSensitivity; outputRange (cross-model pending) | Partial |
 | 30 | 極端条件 | 文明崩壊・世界統一などの極端条件での検証 | evaluateBoundaryCases; stepConvergence (world scenarios pending) | Partial |
 | 31 | 結果の非強制性 | 特定の思想・宗教・国家形態を恣意的に優遇しない | — | Pending |
-| 32 | 共通記述形式 | 十二種類の記述項目による数理モデルの統一管理 | — | Pending |
+| 32 | 共通記述形式 | 十二種類の記述項目による数理モデルの統一管理 | validateModelDescription (18 descriptions pending) | Partial |
