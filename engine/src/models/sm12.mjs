@@ -46,3 +46,15 @@ export function worldInfluenceConcentration(domains){if(domains.length!==6)throw
 export function externalCapacity(base,burden){return nonnegative(base,'capacity')*(1-fraction(burden,'burden'))}
 // §61: constant structural target and event-rate forcing, bounded at end.
 export function diplomaticRelationAfter(current,target,alpha,eventRate,years,min,max){[current,target,eventRate,min,max].forEach(v=>finite(v,'axis'));if(min>=max||current<min||current>max||target<min||target>max)throw new RangeError('bounds');nonnegative(alpha,'alpha');nonnegative(years,'years');const step=alpha===0?years:-Math.expm1(-alpha*years)/alpha;return Math.max(min,Math.min(max,finite(current*Math.exp(-alpha*years)+alpha*target*step+eventRate*step,'relation')))}
+
+// §§9–10: candidate bounded memory reactivation and current influence, not history deletion.
+export function reactivateDiplomaticMemory(current,activation){fraction(current/100,'memory');return current+(100-current)*fraction(activation,'activation')}
+export function reconciledMemoryInfluence(memory,reconciliation){fraction(memory/100,'memory');return memory*(1-fraction(reconciliation,'reconciliation'))}
+// §§35–36: candidate physical supply accounting, common quantity and period.
+export function sanctionSupplyBalance(imports,restriction,replacement){nonnegative(imports,'imports');nonnegative(replacement,'replacement');const blocked=imports*fraction(restriction,'restriction');const substituted=Math.min(blocked,replacement);return {blocked,substituted,unmet:blocked-substituted,exporterLostVolume:blocked}}
+ // §49: independent support effects.
+export function foreignSupportProfile(capability,dependency,autonomy){return {capability:fraction(capability,'capability'),dependency:fraction(dependency,'dependency'),autonomy:fraction(autonomy,'autonomy')}}
+// §44: independent norm dimensions.
+export function internationalNormProfile(existence,binding,compliance){return {existence:fraction(existence,'existence'),binding:fraction(binding,'binding'),compliance:fraction(compliance,'compliance')}}
+// §40: candidate negotiation power with explicit weights.
+export function negotiationPower(values,weights){if(values.length!==7||weights.length!==7)throw new RangeError('seven axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
