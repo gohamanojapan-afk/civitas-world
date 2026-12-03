@@ -23,3 +23,15 @@ for name in ("hydrography","climate-temp","climate-rain","soil-ph","soil-carbon"
     assert struct.unpack(">II",b[16:24])==(720,720),name
     report[name+"-map"]={"width":720,"height":720,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest()}
 print(json.dumps({"earthSha256":digest,"tiles":len(ids),"references":report,"status":"structural audit only"}))
+
+
+# Record reproducible current-file identity without claiming historical provenance.
+manifest={"version":1,"earthSha256":digest,"references":report,
+          "status":"structural-audit-not-license-clearance"}
+Path("geography-audit-local.json").write_text(json.dumps(manifest,indent=2))
+import gzip
+sizes={}
+for name in ("elevation","terrain","hydro-links","climate","soil-vegetation","landcover"):
+    b=(root/"data"/(name+"-v1.json")).read_bytes()
+    sizes[name]={"raw":len(b),"gzip":len(gzip.compress(b,mtime=0))}
+print(json.dumps({"transferSizeDiagnostic":sizes,"rawTotal":sum(v["raw"] for v in sizes.values()),"gzipTotal":sum(v["gzip"] for v in sizes.values())}))

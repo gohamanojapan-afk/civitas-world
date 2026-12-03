@@ -77,7 +77,8 @@
     "GEO-08 run 47067639428 and Pages 47067637786 passed: 3405 regions, 3162 nine-tile regions, 8862 region edges, 35499 cross-region tile edges. Added compactness metrics and connected split/merge geometry tests.",
     "GEO-08 compactness run 47088665567 and Pages 47088662519 passed: 3303 split geometry tests. Added synthetic tile-owned stock conservation and incompatible sovereignty rejection audit.",
     "GEO-08 stock fixture run 47091469897 passed 9909 tests; successor Pages 47091610588 passed. Added simultaneous region split and restored transport adjacency audit.",
-    "GEO-08 transport run 47092324374 and Pages 47092325558 passed: 83011 permanent edges, 3303 splits, exact restoration. GEO-09 integrated reference ID/hash and PNG dimension audit added."
+    "GEO-08 transport run 47092324374 and Pages 47092325558 passed: 83011 permanent edges, 3303 splits, exact restoration. GEO-09 integrated reference ID/hash and PNG dimension audit added.",
+    "GEO-09 run 47092662339 and Pages 47092663800 passed six exact tile ID sets and six PNG dimensions. Added local audit manifest and reproducible gzip size diagnostic; no historical provenance inferred."
   ],
   "unverified": [
     "browser runtime",

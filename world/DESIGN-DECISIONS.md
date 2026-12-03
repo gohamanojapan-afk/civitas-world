@@ -204,3 +204,6 @@ Stock fixture run 47091469897 passed; successor Pages 47091610588 passed. Rebuil
 
 ## GEO-09 integrated reference audit
 GEO-08 transport run 47092324374 and Pages 47092325558 passed. Audit existing six tile reference datasets against exact permanent Earth IDs and declared Earth hash when present; record file hashes and sizes, check six precomputed PNG headers and dimensions. Structural only, no license clearance, pixel alignment, browser performance, live model integration or new publication of restricted datasets implied. GEO-08 geography-aware grouping and authoritative stock migration remain pending.
+
+## GEO-09 reproducible identity and transfer size diagnostic
+Run 47092662339 and Pages 47092663800 passed. Record local manifest of observed file hashes and exact tile identity checks; do not retroactively assert source provenance. Measure deterministic gzip sizes as diagnostic, not actual HTTP transfer or browser timings. No new public data or runtime changes.
