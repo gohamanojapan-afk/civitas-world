@@ -1,0 +1,1776 @@
+{
+  "sourceBlob": "c85b7a5b7e05aba1338530e1f7f0871dbd683059",
+  "supersedesOrdinalCoverageForSM18": true,
+  "note": "Conservative partial correspondence only; flags and proposals do not establish persistence or integration. No item marked complete.",
+  "rows": [
+    {
+      "ordinal": 1,
+      "group": "A 歴史基本構造",
+      "name": "歴史五階層",
+      "description": "EVENT・NEWS・LEGACY・CHRONICLE・HISTORIAの独立管理",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoryLayer"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 2,
+      "group": "A 歴史基本構造",
+      "name": "歴史階層非強制性",
+      "description": "歴史情報の固定的昇格順序を禁止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoryLayer"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 3,
+      "group": "A 歴史基本構造",
+      "name": "歴史独立性",
+      "description": "歴史記録と現在の世界状態を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 4,
+      "group": "A 歴史基本構造",
+      "name": "歴史永久性",
+      "description": "消滅主体の歴史を永久保存",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 5,
+      "group": "A 歴史基本構造",
+      "name": "歴史分類",
+      "description": "十六種類の重複可能な歴史分野",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 6,
+      "group": "A 歴史基本構造",
+      "name": "歴史主体",
+      "description": "国家・文明・人物・民族・宗教・思想などの独立した歴史",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 7,
+      "group": "B EVENT・因果関係",
+      "name": "イベントID",
+      "description": "歴史イベントの永久ID",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 8,
+      "group": "B EVENT・因果関係",
+      "name": "イベント時刻",
+      "description": "発生日時・終了日時・継続期間の管理",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 9,
+      "group": "B EVENT・因果関係",
+      "name": "イベント地域",
+      "description": "事件発生地域と影響地域の分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 10,
+      "group": "B EVENT・因果関係",
+      "name": "イベント主体",
+      "description": "複数の事件関係主体と役割",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "describeHistoricalEvent"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 11,
+      "group": "B EVENT・因果関係",
+      "name": "イベント状態",
+      "description": "事件前後の世界状態変化",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 12,
+      "group": "B EVENT・因果関係",
+      "name": "イベント因果",
+      "description": "原因・結果・後続イベントの参照",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "proposeHistoricalCause"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 13,
+      "group": "B EVENT・因果関係",
+      "name": "因果分類",
+      "description": "直接原因・促進要因・背景条件・抑制要因",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "proposeHistoricalCause"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 14,
+      "group": "B EVENT・因果関係",
+      "name": "因果非強制性",
+      "description": "時間的先行のみで因果関係を認定しない",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "proposeHistoricalCause"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 15,
+      "group": "B EVENT・因果関係",
+      "name": "因果整合性",
+      "description": "因果グラフの時間的循環を禁止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-foundation.mjs",
+          "blob": "9305d09f91e58bc366f37ca06dc7ada721f6e8a3",
+          "function": "proposeHistoricalCause"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 16,
+      "group": "B EVENT・因果関係",
+      "name": "因果フィードバック",
+      "description": "異なる時点を経由する歴史的フィードバック",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 17,
+      "group": "B EVENT・因果関係",
+      "name": "因果寄与",
+      "description": "複数原因の寄与度と不確実性の管理",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 18,
+      "group": "B EVENT・因果関係",
+      "name": "因果重複防止",
+      "description": "同一結果への複数経路による過大評価を防止",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 19,
+      "group": "C NEWS・報道",
+      "name": "重大性評価",
+      "description": "六種類のニュース重大性評価軸",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeNewsAssessment"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 20,
+      "group": "C NEWS・報道",
+      "name": "重大性補正",
+      "description": "単一分野の重大事件が平均評価で埋没することを防止",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 21,
+      "group": "C NEWS・報道",
+      "name": "ニュース階層",
+      "description": "世界的号外・号外・主要・通常・歴史ログ",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "classifyNews"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 22,
+      "group": "C NEWS・報道",
+      "name": "地域重大性",
+      "description": "世界・国家・地域・文明別の重大性評価",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeNewsAssessment"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 23,
+      "group": "C NEWS・報道",
+      "name": "ニュース視点",
+      "description": "主体別の事件認識と報道を許容",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 24,
+      "group": "C NEWS・報道",
+      "name": "固定ヘッドライン",
+      "description": "固定高さ84pxと画面上下動の防止",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 25,
+      "group": "C NEWS・報道",
+      "name": "ニュース履歴",
+      "description": "過去ニュース・検索・分類・未読管理",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 26,
+      "group": "C NEWS・報道",
+      "name": "ニュース停止",
+      "description": "重大事件による任意の自動停止・初期OFF",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 27,
+      "group": "C NEWS・報道",
+      "name": "ニュース保存",
+      "description": "非表示ニュースも歴史記録に保存",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "classifyNews"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 28,
+      "group": "D 歴史的重要性",
+      "name": "評価独立性",
+      "description": "当時の重大性と後世の歴史的重要性を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeHistoricalImportance"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 29,
+      "group": "D 歴史的重要性",
+      "name": "歴史再評価",
+      "description": "後続事件による歴史的重要性の再評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 30,
+      "group": "D 歴史的重要性",
+      "name": "歴史因果評価",
+      "description": "後続事件への因果的寄与による歴史評価",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeHistoricalImportance"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 31,
+      "group": "D 歴史的重要性",
+      "name": "影響持続性",
+      "description": "影響の持続期間による歴史評価",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeHistoricalImportance"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 32,
+      "group": "D 歴史的重要性",
+      "name": "歴史独自性",
+      "description": "歴史的転換点・独自性による評価",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeHistoricalImportance"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 33,
+      "group": "D 歴史的重要性",
+      "name": "評価主体",
+      "description": "住民・国家・宗教・歴史家による評価を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeHistoricalPerspective"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 34,
+      "group": "D 歴史的重要性",
+      "name": "評価多様性",
+      "description": "同一事件に対する複数の歴史評価",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-evaluation.mjs",
+          "blob": "05ebe112a7fff0c17ac61afa7c1aae82aafa152f",
+          "function": "describeHistoricalPerspective"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 35,
+      "group": "D 歴史的重要性",
+      "name": "評価履歴",
+      "description": "過去の歴史評価と評価変更を永久保存",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 36,
+      "group": "E LEGACY",
+      "name": "LEGACY独立性",
+      "description": "LEGACYとニュース・単純なゲーム実績を分離",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 37,
+      "group": "E LEGACY",
+      "name": "LEGACY分類",
+      "description": "二十四種類の主要LEGACY群",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "proposeLegacyTransition"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 38,
+      "group": "E LEGACY",
+      "name": "LEGACY拡張性",
+      "description": "個別LEGACY種類数の固定上限を禁止",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 39,
+      "group": "E LEGACY",
+      "name": "LEGACY成立",
+      "description": "規模・持続期間・歴史的意義による成立",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "proposeLegacyTransition"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 40,
+      "group": "E LEGACY",
+      "name": "思想統一",
+      "description": "大陸思想統一の歴史評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 41,
+      "group": "E LEGACY",
+      "name": "宗教統一",
+      "description": "大陸宗教系譜統一の歴史評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 42,
+      "group": "E LEGACY",
+      "name": "政治統一",
+      "description": "大陸政治統一の歴史評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 43,
+      "group": "E LEGACY",
+      "name": "世界帝国",
+      "description": "世界人口に対する実効統治による帝国評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 44,
+      "group": "E LEGACY",
+      "name": "世界統一",
+      "description": "世界統一後も歴史を継続",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeHistoricalContinuity"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 45,
+      "group": "E LEGACY",
+      "name": "長期平和",
+      "description": "百年平和などの歴史評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 46,
+      "group": "E LEGACY",
+      "name": "大移民",
+      "description": "人口移動規模と持続期間による歴史評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 47,
+      "group": "E LEGACY",
+      "name": "移民重複防止",
+      "description": "同一人物の反復移住による過大評価を防止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeMigrationEvidence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 48,
+      "group": "E LEGACY",
+      "name": "LEGACY悲劇",
+      "description": "大戦・疫病・災害・迫害などの歴史的悲劇",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 49,
+      "group": "E LEGACY",
+      "name": "LEGACY永久性",
+      "description": "成立済みLEGACYの永久保存",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "proposeLegacyTransition"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 50,
+      "group": "E LEGACY",
+      "name": "LEGACY状態",
+      "description": "過去の成立と現在の成立状態を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "proposeLegacyTransition"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 51,
+      "group": "E LEGACY",
+      "name": "LEGACY再成立",
+      "description": "解除条件と持続期間による再成立",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "proposeLegacyTransition"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 52,
+      "group": "E LEGACY",
+      "name": "LEGACY非強制性",
+      "description": "固定年代・固定順序のLEGACY発生を禁止",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 53,
+      "group": "F 文明興隆・衰退",
+      "name": "文明能力",
+      "description": "正式仕様05の八種類の文明維持能力",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeCivilizationEra"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 54,
+      "group": "F 文明興隆・衰退",
+      "name": "文明非同期性",
+      "description": "国家・経済・学術・文化の非同期的変化",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 55,
+      "group": "F 文明興隆・衰退",
+      "name": "黄金時代",
+      "description": "複数文明能力の長期的繁栄",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeCivilizationEra"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 56,
+      "group": "F 文明興隆・衰退",
+      "name": "黄金時代基準",
+      "description": "過去水準・同時代水準・生活水準・持続性の評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 57,
+      "group": "F 文明興隆・衰退",
+      "name": "分野別黄金時代",
+      "description": "経済・文化・科学などの独立した黄金時代",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 58,
+      "group": "F 文明興隆・衰退",
+      "name": "暗黒時代",
+      "description": "複数文明能力の長期的衰退",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeCivilizationEra"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 59,
+      "group": "F 文明興隆・衰退",
+      "name": "国家文明分離",
+      "description": "国家滅亡と文明衰退を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeCivilizationEra"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 60,
+      "group": "F 文明興隆・衰退",
+      "name": "文明継承",
+      "description": "地方・宗教・離散共同体による文明継承",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 61,
+      "group": "F 文明興隆・衰退",
+      "name": "文明復興",
+      "description": "保存知識・文化・制度による文明復興",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 62,
+      "group": "F 文明興隆・衰退",
+      "name": "文明中心交代",
+      "description": "文明中心地と権威の自然な交代",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 63,
+      "group": "F 文明興隆・衰退",
+      "name": "文明非決定性",
+      "description": "固定的な文明興隆衰退循環を禁止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeCivilizationEra"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 64,
+      "group": "G 時代区分",
+      "name": "時代自然生成",
+      "description": "世界状態の構造変化による時代区分",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeEraReview"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 65,
+      "group": "G 時代区分",
+      "name": "時代名称",
+      "description": "国家・王朝・宗教・人物・事件による時代名称",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeEraReview"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 66,
+      "group": "G 時代区分",
+      "name": "時代非固定性",
+      "description": "古代・中世・近代などの固定進行を禁止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeEraReview"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 67,
+      "group": "G 時代区分",
+      "name": "時代階層",
+      "description": "世界・文明・国家・地域別の時代区分",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeEraReview"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 68,
+      "group": "G 時代区分",
+      "name": "時代並存",
+      "description": "異なる地域の異なる時代の並存",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 69,
+      "group": "G 時代区分",
+      "name": "時代転換",
+      "description": "持続的構造変化による時代転換",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeEraReview"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 70,
+      "group": "G 時代区分",
+      "name": "時代再評価",
+      "description": "後世による時代区分の修正",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 71,
+      "group": "G 時代区分",
+      "name": "時代認識",
+      "description": "当時の時代認識と後世の時代名称を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "describeEraInterpretation"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 72,
+      "group": "H 集団記憶",
+      "name": "集団記憶",
+      "description": "国家・民族・王朝・宗教・政党・地域別の記憶",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "describeCollectiveMemory"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 73,
+      "group": "H 集団記憶",
+      "name": "記憶減衰",
+      "description": "世代交代による歴史記憶の減衰",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 74,
+      "group": "H 集団記憶",
+      "name": "記憶保存",
+      "description": "教育・祭典・宗教・文化財による記憶保存",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 75,
+      "group": "H 集団記憶",
+      "name": "記憶再活性化",
+      "description": "歴史資料・文化復興による記憶再活性化",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 76,
+      "group": "H 集団記憶",
+      "name": "記憶係数共有",
+      "description": "SM-12・SM-17の記憶処理を再利用",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "describeCollectiveMemory"
+        },
+        {
+          "file": "codex/src/history-governance.mjs",
+          "blob": "f13f0bd87c14d7686bad54f4d3c1616166d68e75",
+          "function": "describeHistoryParameters"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 77,
+      "group": "H 集団記憶",
+      "name": "歴史恩義",
+      "description": "歴史的恩義と外交関係の接続",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeMemoryDiplomacy"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 78,
+      "group": "H 集団記憶",
+      "name": "歴史怨恨",
+      "description": "歴史的怨恨と外交関係の接続",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeMemoryDiplomacy"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 79,
+      "group": "H 集団記憶",
+      "name": "歴史和解",
+      "description": "歴史的事実を消去しない和解",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "proposeMemoryDiplomacy"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 80,
+      "group": "H 集団記憶",
+      "name": "歴史資料",
+      "description": "事実・資料・伝承・解釈・主張の分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "describeHistoricalClaim"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 81,
+      "group": "H 集団記憶",
+      "name": "歴史再発見",
+      "description": "失われた歴史資料の再発見",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 82,
+      "group": "H 集団記憶",
+      "name": "歴史政治利用",
+      "description": "政治・宗教・民族運動による歴史利用",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 83,
+      "group": "H 集団記憶",
+      "name": "歴史主張独立性",
+      "description": "歴史的主張と現在の権利・法的領有を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-memory.mjs",
+          "blob": "f6a8338b6b60e6de12d83ce61065275ae9300fca",
+          "function": "describeHistoricalClaim"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 84,
+      "group": "I 人物史",
+      "name": "人物永久性",
+      "description": "死亡人物の永久歴史記録",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 85,
+      "group": "I 人物史",
+      "name": "人物歴史評価",
+      "description": "八種類の人物歴史影響評価軸",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 86,
+      "group": "I 人物史",
+      "name": "人物影響独立性",
+      "description": "歴史的影響の大きさと道徳的評価を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 87,
+      "group": "I 人物史",
+      "name": "生前死後分離",
+      "description": "生前の影響力と死後の影響力を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 88,
+      "group": "I 人物史",
+      "name": "人物継承",
+      "description": "著作・弟子・王朝・学派による影響継承",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 89,
+      "group": "I 人物史",
+      "name": "人物再評価",
+      "description": "後世による人物の歴史的再評価",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 90,
+      "group": "I 人物史",
+      "name": "人物英雄化",
+      "description": "文化・宗教・民族記憶による英雄化",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 91,
+      "group": "I 人物史",
+      "name": "人物評価多様性",
+      "description": "異なる主体による人物評価の共存",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describePersonInfluence"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 92,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "年代記",
+      "description": "永久イベントに基づく年代記生成",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "buildChronicleReferences"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 93,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "年代記分類",
+      "description": "世界・国家・文明・人物・分野別年代記",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "buildChronicleReferences"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 94,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "年代記共有",
+      "description": "複数年代記による同一イベントID参照",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "buildChronicleReferences"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 95,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "歴史地図",
+      "description": "過去の世界地図の復元",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describeHistoricalMapRequest"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 96,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "歴史地図分類",
+      "description": "領土・民族・宗教・思想・経済・人口などの歴史地図",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describeHistoricalMapRequest"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 97,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "歴史比較",
+      "description": "異なる時代の国家・文明・世界状態比較",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "compareHistoricalSnapshots"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 98,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "歴史統計",
+      "description": "世界・国家・地域別の時系列統計",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 99,
+      "group": "J CHRONICLE・歴史地図",
+      "name": "歴史検索",
+      "description": "時代・地域・主体・分類・重大性による検索",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 100,
+      "group": "K HISTORIA",
+      "name": "歴史書生成",
+      "description": "実際の世界記録による歴史書生成",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "buildHistoria"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 101,
+      "group": "K HISTORIA",
+      "name": "歴史書分類",
+      "description": "世界史・文明史・国家史・王朝史・人物史など",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 102,
+      "group": "K HISTORIA",
+      "name": "歴史書視点",
+      "description": "神視点・同時代史・公式史・民族史・宗教史・研究史",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "buildHistoria"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 103,
+      "group": "K HISTORIA",
+      "name": "歴史書根拠",
+      "description": "イベントID・統計・文化財などの参照",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "buildHistoria"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 104,
+      "group": "K HISTORIA",
+      "name": "歴史書非捏造性",
+      "description": "存在しなかった人物・事件の追加を禁止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "buildHistoria"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 105,
+      "group": "K HISTORIA",
+      "name": "歴史書構成",
+      "description": "時代区分・因果関係による章構成",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "buildHistoria"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 106,
+      "group": "K HISTORIA",
+      "name": "歴史書再生成",
+      "description": "歴史評価更新後の歴史書再生成",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 107,
+      "group": "K HISTORIA",
+      "name": "歴史書独立性",
+      "description": "外部AIを必要としない規則ベース生成",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "buildHistoria"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 108,
+      "group": "K HISTORIA",
+      "name": "歴史書外部連携",
+      "description": "歴史データを外部AIで分析可能にする",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 109,
+      "group": "K HISTORIA",
+      "name": "歴史書出力",
+      "description": "歴史書・年代記の外部ファイル出力",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 110,
+      "group": "L 世界記録・百科事典",
+      "name": "世界記録",
+      "description": "分野別の歴代世界記録",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "proposeWorldRecord"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 111,
+      "group": "L 世界記録・百科事典",
+      "name": "記録更新",
+      "description": "世界記録保持者と更新履歴の保存",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "proposeWorldRecord"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 112,
+      "group": "L 世界記録・百科事典",
+      "name": "記録比較",
+      "description": "時代・地域・文明別の世界記録比較",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 113,
+      "group": "L 世界記録・百科事典",
+      "name": "歴史百科",
+      "description": "全主要主体の永久百科事典",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "searchHistoricalEncyclopedia"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 114,
+      "group": "L 世界記録・百科事典",
+      "name": "百科相互参照",
+      "description": "人物・国家・宗教・思想・事件の相互リンク",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "searchHistoricalEncyclopedia"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 115,
+      "group": "L 世界記録・百科事典",
+      "name": "消滅主体検索",
+      "description": "滅亡国家・死亡人物・消滅組織の検索",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-publication.mjs",
+          "blob": "3709400c7123c0012686ce151637d4b946597ff8",
+          "function": "searchHistoricalEncyclopedia"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 116,
+      "group": "L 世界記録・百科事典",
+      "name": "歴史系譜",
+      "description": "国家・王朝・民族・宗教・思想・文化の永久系譜",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 117,
+      "group": "M 保存・復元・分岐",
+      "name": "四層保存",
+      "description": "HOT・WARM・COLD・CACHEによるデータ管理",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "proposeStorageRelief"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 118,
+      "group": "M 保存・復元・分岐",
+      "name": "歴史圧縮",
+      "description": "永久歴史記録の可逆圧縮",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "proposeStorageRelief"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 119,
+      "group": "M 保存・復元・分岐",
+      "name": "歴史差分",
+      "description": "チェックポイントと差分による世界保存",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-chronicle.mjs",
+          "blob": "4750d8f1a10f4ff0b54e306c9d35391e5304cdd6",
+          "function": "describeHistoricalMapRequest"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 120,
+      "group": "M 保存・復元・分岐",
+      "name": "記録間隔",
+      "description": "世界・国家・地域・事件別の記録間隔",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 121,
+      "group": "M 保存・復元・分岐",
+      "name": "保存容量",
+      "description": "保存容量と復元性能による記録間隔調整",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 122,
+      "group": "M 保存・復元・分岐",
+      "name": "歴史削除禁止",
+      "description": "容量不足による永久歴史の無断削除を禁止",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "proposeStorageRelief"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 123,
+      "group": "M 保存・復元・分岐",
+      "name": "キャッシュ再生成",
+      "description": "再生成可能データと永久記録を分離",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "proposeStorageRelief"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 124,
+      "group": "M 保存・復元・分岐",
+      "name": "決定論復元",
+      "description": "シード・バージョン・係数・介入による歴史復元",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "describeReplayManifest"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 125,
+      "group": "M 保存・復元・分岐",
+      "name": "一括実行整合",
+      "description": "逐次実行と一括実行の結果一致",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "compareReplayDigests"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 126,
+      "group": "M 保存・復元・分岐",
+      "name": "歴史分岐",
+      "description": "過去の世界状態からの分岐世界生成",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "proposeHistoryBranch"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 127,
+      "group": "M 保存・復元・分岐",
+      "name": "分岐独立性",
+      "description": "元世界の歴史を上書きしない",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "proposeHistoryBranch"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 128,
+      "group": "M 保存・復元・分岐",
+      "name": "介入履歴",
+      "description": "神視点介入の永久記録",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "describeIntervention"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 129,
+      "group": "M 保存・復元・分岐",
+      "name": "介入識別",
+      "description": "創発的歴史と介入による歴史の識別",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-storage.mjs",
+          "blob": "ae72554a3e67f268a9492fc59e1b683ecb8c377d",
+          "function": "describeIntervention"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 130,
+      "group": "M 保存・復元・分岐",
+      "name": "世界保存",
+      "description": "完全世界保存と歴史専用保存を分離",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 131,
+      "group": "N 更新・係数・検証",
+      "name": "時間刻み",
+      "description": "事件・ニュース・歴史評価・LEGACY・時代区分の個別更新間隔",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 132,
+      "group": "N 更新・係数・検証",
+      "name": "更新責任",
+      "description": "SM-18と各シミュレーションモデルの更新責任分離",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 133,
+      "group": "N 更新・係数・検証",
+      "name": "係数管理",
+      "description": "歴史評価・LEGACY・時代区分関連係数の独立管理",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-governance.mjs",
+          "blob": "f13f0bd87c14d7686bad54f4d3c1616166d68e75",
+          "function": "describeHistoryParameters"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 134,
+      "group": "N 更新・係数・検証",
+      "name": "モデル接続",
+      "description": "SM-01〜SM-17の全モデルとの接続",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-governance.mjs",
+          "blob": "f13f0bd87c14d7686bad54f4d3c1616166d68e75",
+          "function": "describeHistoryIntegration"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 135,
+      "group": "N 更新・係数・検証",
+      "name": "歴史保存",
+      "description": "全歴史イベント・因果・評価・時代区分の永久保存",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 136,
+      "group": "N 更新・係数・検証",
+      "name": "歴史検証",
+      "description": "イベント・年代記・歴史書の整合性検証",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-governance.mjs",
+          "blob": "f13f0bd87c14d7686bad54f4d3c1616166d68e75",
+          "function": "verifyHistoryReferences"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "ordinal": 137,
+      "group": "N 更新・係数・検証",
+      "name": "長期検証",
+      "description": "数千年規模の歴史保存・復元・創発性検証",
+      "status": "unmapped",
+      "references": [],
+      "complete": false
+    },
+    {
+      "ordinal": 138,
+      "group": "N 更新・係数・検証",
+      "name": "歴史無終端性",
+      "description": "世界統一・国家滅亡・文明崩壊後も歴史を継続",
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-legacy.mjs",
+          "blob": "b68f4260f290e11de125712e363036fb733a1183",
+          "function": "describeHistoricalContinuity"
+        }
+      ],
+      "complete": false
+    }
+  ]
+}
