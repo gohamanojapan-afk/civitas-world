@@ -74,3 +74,14 @@ export function realDebtBurden(debt,priceIndex){nonnegative(debt,'debt');nonnega
 export function refinancingGap(maturing,interest,cash,newFunding){for(const v of [maturing,interest,cash,newFunding])nonnegative(v,'funding');return Math.max(0,finite(maturing+interest-cash-newFunding,'gap'))}
 // §§69–71: eight independently supplied normalized scores and weights.
 export function internationalCurrencyScore(values,weights){if(values.length!==8||weights.length!==8)throw new RangeError('eight dimensions required');values.forEach(v=>fraction(v,'score'));weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-12)throw new RangeError('weights must sum to one');return values.reduce((s,v,i)=>s+v*weights[i],0)}
+
+// §78: independent institutional axes, 0–100 as in source profile.
+export function economicInstitutionProfile(values){if(values.length!==8)throw new RangeError('eight axes required');values.forEach(v=>{nonnegative(v,'axis');if(v>100)throw new RangeError('axis exceeds 100')});return Object.fromEntries(['privateProperty','marketFreedom','stateIntervention','redistribution','financialFreedom','tradeOpenness','laborProtection','capitalMobility'].map((k,i)=>[k,values[i]]))}
+// §90: exact half-life adjustment; half-life is external.
+export function monetaryAdjustment(current,target,years,halfLife){fraction(current,'current');fraction(target,'target');nonnegative(years,'years');nonnegative(halfLife,'half life');if(halfLife===0)throw new RangeError('positive half life required');return current+(target-current)*(-Math.expm1(-Math.LN2*years/halfLife))}
+// §§25–28,90: delayed policy signal, no policy decision.
+export function delayedPolicySignal(history,delay){if(!Number.isSafeInteger(delay)||delay<0)throw new RangeError('invalid delay');history.forEach(v=>finite(v,'signal'));return history.length<=delay?null:history[history.length-1-delay]}
+// §§75–77: candidate weighted Gini for nonnegative holdings only.
+export function nonnegativeWeightedGini(groups){const sorted=groups.map(({value,population})=>({value:nonnegative(value,'value'),population:nonnegative(population,'population')})).sort((a,b)=>a.value-b.value);const n=finite(sorted.reduce((s,g)=>s+g.population,0),'population'),total=finite(sorted.reduce((s,g)=>s+g.value*g.population,0),'holdings');if(n===0||total===0)return null;let cumulative=0,area=0;for(const g of sorted){const next=cumulative+g.value*g.population/total;area+=(cumulative+next)*g.population/n;cumulative=next}return Math.max(0,Math.min(1,1-area))}
+ // §68: reserve adequacy diagnostic, no crisis trigger.
+export function foreignReserveCoverage(reserves,obligations){nonnegative(reserves,'reserves');nonnegative(obligations,'obligations');return obligations===0?null:finite(reserves/obligations,'coverage')}

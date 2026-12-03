@@ -1,0 +1,15 @@
+{
+  "scope": "numerical engine only",
+  "phase": "ME-07D",
+  "previousVerifiedCommit": "e5d8d6d2e1a9a9d2dd96c1e1fd16a6325f5d361e",
+  "addedFunctions": 106,
+  "addedTests": 107,
+  "previousVerifiedAddedTests": 102,
+  "completeModels": 0,
+  "next": "SM06 coverage audit and remaining monetary kernels; SM07 source review",
+  "limitations": [
+    "New tests pending CI",
+    "Gini candidate for nonnegative holdings only",
+    "No policy execution or world-state integration"
+  ]
+}
