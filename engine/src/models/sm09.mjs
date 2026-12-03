@@ -44,3 +44,19 @@ export function religiousOrganizationCapacity(values,exponents){if(values.length
 export function religiousReformPressure(values,weights){return weightedAxes(values,weights,5)}
 // §21
 export function schismHazard(base,k,R,A,T,theta){nonnegative(base,'base');nonnegative(k,'sensitivity');[R,A,T,theta].forEach(v=>fraction(v,'driver'));return base/(1+Math.exp(-k*(R-A-T-theta)))}
+
+import {proportionalIntegerAllocation,hiddenSupportTransfer} from './sm08.mjs'
+// §§7,10: include unaffiliated state; secondary beliefs excluded.
+export function integerAffiliations(population,rows){expectedAffiliations(population,rows);if(!population.every(Number.isSafeInteger)||!Number.isSafeInteger(population.reduce((a,b)=>a+b,0)))throw new RangeError('integer population required');const out=population.map(()=>0);population.forEach((n,i)=>proportionalIntegerAllocation(n,rows[i]).forEach((v,j)=>out[j]+=v));return out}
+// §9: preserve independent channels, no unapproved aggregation.
+export function propagationChannels(values){if(values.length!==9)throw new RangeError('nine channels');values.forEach(v=>fraction(v,'channel'));return [...values]}
+// §11: candidate conditional inheritance distribution, no new births.
+export function inheritedFaithDistribution(weights){if(!weights.length)throw new RangeError('empty distribution');weights.forEach(v=>nonnegative(v,'weight'));const total=finite(weights.reduce((a,b)=>a+b,0),'total');if(total===0)throw new RangeError('zero weights');return weights.map(v=>v/total)}
+// §15: exact minor-unit budget diagnostic, not a ledger posting.
+export function religiousBudgetChange(revenues,cost){if(revenues.length!==4||[...revenues,cost].some(v=>typeof v!=='bigint'||v<0n))throw new RangeError('four revenues and nonnegative minor units');return revenues.reduce((a,b)=>a+b,0n)-cost}
+// §17: candidate training bottleneck, inputs in persons per period.
+export function feasibleClergyTraining(applicants,education,funding,placements){return Math.min(...[applicants,education,funding,placements].map(v=>nonnegative(v,'capacity')))}
+// §7: public/private expression does not change primary affiliation.
+export function religiousExpressionTransfer(publicCount,privateCount,toPrivate,toPublic){return hiddenSupportTransfer(publicCount,privateCount,toPrivate,toPublic)}
+// §18: candidate resource-constrained aid, no automatic conversion.
+export function feasibleReligiousAid(demand,resources,delivery){return Math.min(...[demand,resources,delivery].map(v=>nonnegative(v,'capacity')))}

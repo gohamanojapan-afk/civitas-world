@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-10B",
-  "previousVerifiedCommit": "8f6ba01cc9db72b0c17bc6c963b5db8380370fe6",
-  "addedFunctions": 170,
-  "addedTests": 174,
-  "previousVerifiedAddedTests": 167,
+  "phase": "ME-10C",
+  "previousVerifiedCommit": "922108359c6bc6a2f252ab01e62b2a296925604e",
+  "addedFunctions": 177,
+  "addedTests": 181,
+  "previousVerifiedAddedTests": 174,
   "completeModels": 0,
-  "next": "SM09 integer affiliation, organization finance and propagation",
+  "next": "SM09 remaining religion dynamics and coverage",
   "limitations": [
     "New tests pending CI",
-    "No event selection or world-state integration",
-    "Reform weights normalized; coefficients externally supplied"
+    "Candidate inheritance, training and aid kernels",
+    "Largest remainder fixed tie bias",
+    "No world-state integration"
   ]
 }
