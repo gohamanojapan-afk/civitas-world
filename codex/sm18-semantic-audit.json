@@ -1472,8 +1472,14 @@
       "group": "J CHRONICLE・歴史地図",
       "name": "歴史統計",
       "description": "世界・国家・地域別の時系列統計",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "queryHistoricalSeries"
+        }
+      ],
       "complete": false
     },
     {
@@ -1481,8 +1487,14 @@
       "group": "J CHRONICLE・歴史地図",
       "name": "歴史検索",
       "description": "時代・地域・主体・分類・重大性による検索",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "searchHistory"
+        }
+      ],
       "complete": false
     },
     {
@@ -1505,8 +1517,14 @@
       "group": "K HISTORIA",
       "name": "歴史書分類",
       "description": "世界史・文明史・国家史・王朝史・人物史など",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "exportHistoria"
+        }
+      ],
       "complete": false
     },
     {
@@ -1574,8 +1592,14 @@
       "group": "K HISTORIA",
       "name": "歴史書再生成",
       "description": "歴史評価更新後の歴史書再生成",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "exportHistoria"
+        }
+      ],
       "complete": false
     },
     {
@@ -1598,8 +1622,14 @@
       "group": "K HISTORIA",
       "name": "歴史書外部連携",
       "description": "歴史データを外部AIで分析可能にする",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "exportHistoria"
+        }
+      ],
       "complete": false
     },
     {
@@ -1607,8 +1637,14 @@
       "group": "K HISTORIA",
       "name": "歴史書出力",
       "description": "歴史書・年代記の外部ファイル出力",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "exportHistoria"
+        }
+      ],
       "complete": false
     },
     {
@@ -1646,8 +1682,14 @@
       "group": "L 世界記録・百科事典",
       "name": "記録比較",
       "description": "時代・地域・文明別の世界記録比較",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "compareRecordValues"
+        }
+      ],
       "complete": false
     },
     {
@@ -1700,8 +1742,14 @@
       "group": "L 世界記録・百科事典",
       "name": "歴史系譜",
       "description": "国家・王朝・民族・宗教・思想・文化の永久系譜",
-      "status": "unmapped",
-      "references": [],
+      "status": "partial-contract",
+      "references": [
+        {
+          "file": "codex/src/history-query.mjs",
+          "blob": "dfb7a0c6b5e1da3cf16de79ed66f4c30ce0e9e43",
+          "function": "describeHistoricalLineage"
+        }
+      ],
       "complete": false
     },
     {
