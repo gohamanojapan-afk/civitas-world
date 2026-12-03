@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-19A",
-  "previousVerifiedCommit": "4ed5b9e0419ae0b05d818e70f0b05bdf278ba040",
-  "addedFunctions": 367,
-  "addedTests": 380,
-  "previousVerifiedAddedTests": 374,
+  "phase": "ME-19B",
+  "previousVerifiedCommit": "778e7126956d036edb7a9982b3491e1594f4e70a",
+  "addedFunctions": 372,
+  "addedTests": 385,
+  "previousVerifiedAddedTests": 380,
   "completeModels": 0,
-  "next": "SM18 historical memory and civilization transitions",
+  "next": "SM18 historical causal graph and records",
   "limitations": [
     "New tests pending CI",
-    "Causal deduplication candidate maximum per ID",
-    "Continuous duration assumes condition throughout interval",
-    "No world-state integration"
+    "Constant reactivation rates",
+    "Candidate threshold state transition",
+    "No chronicle or world-state integration"
   ]
 }
