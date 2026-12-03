@@ -24,3 +24,5 @@ Batch 61: four evidence adapters, four tests, five newly mapped SM18 items (92/1
 Batch 61 CI 47150111164 passed. Batch 62: four news adapters and headline contract, five tests, five newly mapped items (97/138 partial, 41 unmapped), 326 cumulative started including headline contract, aggregate candidate 463/539. Actual correction, UI layout, unread persistence and pause integration unresolved. CI and Pages pending. Next LEGACY conditions.
 
 Batch 62 CI 47150299763 passed. Batch 63: three adapters and provisional source condition registry, six tests, nine newly mapped items (106/138 partial, 32 unmapped), 330 cumulative started including registry, aggregate candidate 472/539. Evidence provenance and duration validation, establishment integration unresolved. CI and Pages pending. Next civilization continuity.
+
+Batch 63 CI 47150494791 passed. Batch 64: four adapters, four tests, 6 newly mapped items (112/138 partial, 26 unmapped), 334 cumulative started, aggregate candidate 478/539. Golden era scoring, actual transmission/revival and center transfer unresolved. CI and Pages pending. Next remaining evaluation and memory.
