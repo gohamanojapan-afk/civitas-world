@@ -75,3 +75,15 @@ export function industrialPriceAfter(price,demand,supply,epsilon,inventorySignal
 export function opportunityCost(forgone,alternative){nonnegative(forgone,'forgone');nonnegative(alternative,'alternative');return alternative===0?null:finite(forgone/alternative,'opportunity cost')}
 // §§52–53,59: exchange rate is domestic currency per foreign currency.
 export function landedImportPrice(foreignPrice,exchangeRate,tariff,domesticTransport){for(const v of [foreignPrice,exchangeRate,tariff,domesticTransport])nonnegative(v,'input');if(exchangeRate===0)throw new RangeError('positive exchange rate required');return finite(foreignPrice*exchangeRate*(1+tariff)+domesticTransport,'landed price')}
+
+// §§34–39: candidate bounded skill dynamics; rates externally calibrated.
+export function skillAfter(current,education,experience,attrition,years){fraction(current,'skill');for(const v of [education,experience,attrition,years])nonnegative(v,'driver');const gain=finite(education+experience,'gain'),rate=finite(gain+attrition,'rate');if(rate===0)return current;const w=-Math.expm1(-rate*years);return current*(1-w)+gain/rate*w}
+// §35: candidate wage adjustment; signals are signed, dimensionless, rates per year.
+export function wageAfter(wage,signals,coefficients,minimum,years){for(const v of [wage,minimum,years])nonnegative(v,'input');if(wage===0||signals.length!==4||coefficients.length!==4)throw new RangeError('invalid wage inputs');const rate=finite(signals.reduce((s,v,i)=>s+finite(v,'signal')*nonnegative(coefficients[i],'coefficient'),0),'rate');return Math.max(minimum,finite(Math.exp(Math.log(wage)+rate*years),'wage'))}
+// §49: six distinct dependency dimensions; no implicit composite.
+export function industrialDependencies(values){if(values.length!==6)throw new RangeError('six dimensions required');values.forEach(v=>fraction(v,'dependency'));return {imports:values[0],supplier:values[1],technology:values[2],logistics:values[3],demand:values[4],finance:values[5]}}
+// §§54–55: constant-price output and intermediate consumption.
+export function realValueAdded(sectors){return aggregateValueAdded(sectors.map(s=>({output:finite(nonnegative(s.outputQuantity,'quantity')*nonnegative(s.baseOutputPrice,'base price'),'output'),intermediate:finite(s.inputs.reduce((t,v)=>t+nonnegative(v.quantity,'quantity')*nonnegative(v.basePrice,'base price'),0),'inputs')})))}
+export function perCapitaOutput(value,population){finite(value,'value');nonnegative(population,'population');return population===0?null:finite(value/population,'per capita')}
+// §§40–42: integer physical commodity units, explicit receipts and losses.
+export function industrialInventoryAfter(stock,production,receipts,inputs,sales,losses){const v=[stock,production,receipts,inputs,sales,losses];if(v.some(n=>!Number.isSafeInteger(n)||n<0))throw new RangeError('invalid inventory');const [a,b,c,d,e,f]=v.map(BigInt);const n=a+b+c-d-e-f;if(n<0n||n>BigInt(Number.MAX_SAFE_INTEGER))throw new RangeError('inventory out of range');return Number(n)}
