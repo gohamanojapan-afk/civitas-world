@@ -51,3 +51,15 @@ export function urbanAttractiveness(values,weights){if(values.length!==6||weight
 export function industrialProductivity(output,labor,capital){for(const v of [output,labor,capital])nonnegative(v,'input');return {labor:labor===0?null:finite(output/labor,'labor productivity'),capital:capital===0?null:finite(output/capital,'capital productivity')}}
 // §25: non-storable service capacity for the same interval.
 export function serviceOutput(staffCapacity,facilityCapacity,timeCapacity,demand){return Math.min(...[staffCapacity,facilityCapacity,timeCapacity,demand].map(v=>nonnegative(v,'capacity')))}
+
+// §§28–30: accounting period and currency must match; completed investment only.
+export function operatingProfit(revenue,materials,wages,other,depreciation){for(const v of [revenue,materials,wages,other,depreciation])nonnegative(v,'accounting amount');return finite(revenue-materials-wages-other-depreciation,'profit')}
+export function productiveCapitalAfter(capital,completedInvestment,depreciation){for(const v of [capital,completedInvestment,depreciation])nonnegative(v,'capital amount');if(depreciation>capital)throw new RangeError('depreciation exceeds opening capital');return finite(capital-depreciation+completedInvestment,'capital')}
+// §34: allocation proposal validation, no mutation or automatic reassignment.
+export function laborBalance(available,allocations){nonnegative(available,'labor');const assigned=finite(allocations.reduce((s,v)=>s+nonnegative(v,'allocation'),0),'assigned labor');if(assigned>available)throw new RangeError('labor double allocation');return {assigned,unassigned:available-assigned}}
+// §38: vacancies and unemployment can coexist; matches supplied externally.
+export function laborMarketBalance(supply,demand,matches){for(const v of [supply,demand,matches])nonnegative(v,'labor');if(matches>Math.min(supply,demand))throw new RangeError('infeasible matches');return {employed:matches,unemployed:supply-matches,vacancies:demand-matches}}
+// §32: independent liquidity and solvency diagnostics, not bankruptcy decisions.
+export function firmFinancialDiagnostics(cash,due,assets,liabilities){for(const v of [cash,due,assets,liabilities])nonnegative(v,'money');return {liquidityGap:Math.max(0,due-cash),equity:assets-liabilities}}
+// §§54–55: signed value added; no intermediate double counting.
+export function aggregateValueAdded(sectors){return finite(sectors.reduce((s,{output,intermediate})=>s+nonnegative(output,'output')-nonnegative(intermediate,'intermediate'),0),'value added')}
