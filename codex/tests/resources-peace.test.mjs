@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {evaluateResourceDiscovery,evaluateEnergyTransition,evaluateCentralBank,evaluatePeaceTerms,peaceDomains} from '../src/resources-peace.mjs';
+const conditions=[{id:'fixture',met:true}];
+const resource=()=>({factors:{technology:1,investment:1,geology:1,access:1},physicalRemaining:100,knownRemaining:40,conditions,hazardPerYear:.2});
+test('discovery only proposes knowledge increase',()=>{const x=resource(),before=JSON.stringify(x),r=evaluateResourceDiscovery(x);assert.equal(r.maxNewKnown,60);assert.deepEqual(r.effects,['propose-resource-knowledge-increase']);assert.equal(JSON.stringify(x),before)});
+test('no undiscovered stock blocks discovery',()=>{const x=resource();x.knownRemaining=100;assert.equal(evaluateResourceDiscovery(x).hazard,0)});
+test('invalid resource stocks rejected',()=>{const x=resource();x.knownRemaining=101;assert.throws(()=>evaluateResourceDiscovery(x))});
+test('energy transition is assessment only',()=>assert.equal(evaluateEnergyTransition({conditions,factors:{capacity:1,cost:1,equipment:1,technology:1,environmentalImpact:1}}).hazard,null));
+test('central bank not automatically established',()=>assert.deepEqual(evaluateCentralBank({conditions:[{id:'fixture',met:false}],factors:{settlementStability:1,currencyUnification:1,crisisResponse:1}}).effects,[]));
+test('all nine peace domains allowed without ending war',()=>{const x={warId:'w1',conditions,terms:peaceDomains.map(domain=>({id:domain,domain}))};assert.deepEqual(evaluatePeaceTerms(x).effects,['propose-peace-terms']);assert.equal(evaluatePeaceTerms(x).terms.length,9)});
+test('unknown peace domain rejected',()=>assert.throws(()=>evaluatePeaceTerms({warId:'w1',conditions,terms:[{id:'x',domain:'unknown'}]})));

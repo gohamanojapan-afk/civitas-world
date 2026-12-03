@@ -431,7 +431,13 @@
       "ordinal": 14,
       "text": "資源発見=探査技術・投資・地質・アクセスによる確率的資源発見",
       "source": "transcript/0558-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-RESOURCE-DISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-02",
@@ -2073,7 +2079,13 @@
       "ordinal": 25,
       "text": "中央銀行成立=決済安定・通貨統一・金融危機対応による中央銀行の自然成立",
       "source": "transcript/0566-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-CENTRAL-BANK",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-06",
@@ -8195,7 +8207,13 @@
       "ordinal": 90,
       "text": "講和条件=領土・主権・財政・政治・王朝・権威・軍事・経済・社会条件",
       "source": "transcript/0580-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-PEACE-TERMS",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-13",
@@ -10560,7 +10578,13 @@
       "ordinal": 43,
       "text": "資源発見=地質知識・探査技術による資源発見",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-RESOURCE-DISCOVERY",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-16",
@@ -10637,7 +10661,13 @@
       "ordinal": 54,
       "text": "エネルギー転換=技術・設備投資・価格によるエネルギー転換",
       "source": "transcript/0586-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-ENERGY-TRANSITION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-16",
