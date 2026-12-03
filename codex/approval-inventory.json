@@ -731,154 +731,224 @@
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-03：人口保存=出生・死亡・移住・移動中人口を含む人口収支",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 2,
       "text": "人口集団=年齢・性別・民族・宗教・階級・法的身分による人口集団管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 3,
       "text": "年齢構造=六種類の年齢階層と内部年齢分布による世代交代",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 4,
       "text": "出生率=年齢・婚姻・栄養・所得・教育・文化による出生率変化",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 5,
       "text": "死亡率=年齢・栄養・医療・衛生・戦争・災害による死亡率変化",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 6,
       "text": "死亡競合=複数死亡原因の競合ハザードと死亡者の二重計上防止",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 7,
       "text": "人口転換=社会経済発展による人口転換と逆行",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 8,
       "text": "世代構成=年齢構成による労働力・扶養負担・社会変化",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 9,
       "text": "収容能力=食糧・住宅・水資源・医療・雇用・物流による動的人口収容能力",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 10,
       "text": "収容能力の階層=物理的生存能力と経済的・社会的収容能力の分離",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 11,
       "text": "輸入依存=食糧・資源輸入による人口収容能力の拡張",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 12,
       "text": "人口圧力=人口と収容能力の比率による生活条件の変化",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 13,
       "text": "過剰人口=収容能力超過時の出生・死亡・移住・価格による段階的調整",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 14,
       "text": "人口回復=戦争・疫病・災害後の人口回復と人口構造の長期的影響",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 15,
       "text": "移住分類=正式仕様15の十種類の移住分類と複数動機",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 16,
       "text": "移住動機=経済・安全・自由・家族・宗教・環境などによる移住傾向",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 17,
       "text": "移住先選択=目的地の魅力・交通費用・社会的接続による確率的選択",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 18,
       "text": "移住制約=資金・交通容量・入国制度・受入能力による移住制約",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 19,
       "text": "移住収支=出発地・移動中・目的地の人口保存",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 20,
       "text": "難民発生=戦争・迫害・災害・経済崩壊による非自発的移動",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 21,
       "text": "難民連鎖=受入地域の負担と二次移住を許容し紛争を必然化しない",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 22,
       "text": "離散共同体=故郷との送金・文化・宗教・政治・人的交流の維持",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
@@ -898,63 +968,92 @@
       "ordinal": 24,
       "text": "移民資産=移住者の資産・技能・知識・文化・思想の移転",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 25,
       "text": "旅行との分離=一時滞在・移住・居住地変更を分離",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 26,
       "text": "民族の独立性=民族を国家・宗教・言語から独立管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 27,
       "text": "民族構成=人口集団別の民族構成と複数起源の管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 28,
       "text": "帰属意識=正式仕様12-Bの十一種類の独立した帰属意識",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 29,
       "text": "世代継承=家庭・教育・共同体・社会環境による世代間継承",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 30,
       "text": "言語変化=母語・共通語・多言語能力・言語交代の独立管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 31,
       "text": "婚姻交流=婚姻・家族形成による人口集団間の交流",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 32,
       "text": "文化的融合=接触・世代交代・相互受容による文化的融合",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
@@ -1013,378 +1112,558 @@
       "ordinal": 37,
       "text": "社会統合=経済・言語・法的・政治的・文化的・帰属意識の六分野を分離",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 38,
       "text": "法的身分=法的身分・実際の権利・民族・階級を独立管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 39,
       "text": "民族間関係=信頼・親和性・差別・怨恨・協力の独立管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 40,
       "text": "社会的接触=教育・職場・婚姻・市場・居住による接触機会",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 41,
       "text": "統合と多様性=民族融合を必須としない多文化共存を許容",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 42,
       "text": "社会的分離=居住分離・制度的排除・迫害による社会統合の後退",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 43,
       "text": "政治的動員=民族意識・不満・組織・機会による自治独立運動",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 44,
       "text": "歴史的故郷=歴史的帰属・法的領有・現在の住民意思を分離",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 45,
       "text": "人口と国家=人口構成変化による国家形成・統合・分裂への間接的影響",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 46,
       "text": "人口整数処理=整数人口と確率的端数処理による人口保存",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 47,
       "text": "集団分割合併=人口・資産・属性・少数集団・系譜を保存した集団処理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 48,
       "text": "時間刻み=人口動態・移住・世代交代・民族形成の個別更新間隔",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 49,
       "text": "係数管理=出生率・死亡率・移住率・統合速度などの暫定係数管理",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 50,
       "text": "モデル接続=食糧・産業・金融・政治・宗教・医療・文化との接続",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 51,
       "text": "歴史保存=人口変動・移民・民族形成・離散・復興の永久保存",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-03",
       "ordinal": 52,
       "text": "検証条件=人口保存・人口転換・難民・民族融合・少数民族維持の検証。全52項目を採用し",
       "source": "transcript/0560-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 1,
       "text": "CIVITAS数理シミュレーションモデルSM-04：食糧分類=食糧を栄養・保存性・生産条件の異なる品目として管理",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 2,
       "text": "農業生産=農地・労働力・設備・技術・環境による農業生産",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 3,
       "text": "作物適性=気温・降水・土壌・標高・水資源による作物別適性",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 4,
       "text": "農業技術=品種改良・農具・機械化・肥料・灌漑による生産性向上",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 5,
       "text": "農業投入財=種子・肥料・水・エネルギー・設備による生産制約",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 6,
       "text": "収穫逓減=土地・労働・資本投入における収穫逓減",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 7,
       "text": "農業暦=地域・作物別の播種・生育・収穫周期",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 8,
       "text": "土壌肥沃度=農業利用による地力低下と自然回復・土壌改良",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 9,
       "text": "農業転換=価格・需要・気候・技術による作物転換",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 10,
       "text": "食糧多様性=農耕・牧畜・漁業・採集による複数食糧供給源",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 11,
       "text": "農業革命=複数技術の相互作用による持続的農業生産性向上",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 12,
       "text": "栄養需要=年齢・活動量・健康状態による栄養需要",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 13,
       "text": "栄養分類=エネルギー・蛋白質・脂質・微量栄養素の独立管理",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 14,
       "text": "食糧消費=人口集団別の食糧消費と食文化",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 15,
       "text": "栄養充足=栄養素別充足率と栄養不足の評価",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 16,
       "text": "栄養蓄積=短期的食糧不足と慢性的栄養障害の分離",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 17,
       "text": "栄養と人口=栄養状態による出生・死亡・健康・成長への影響",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 18,
       "text": "栄養と労働=栄養状態による労働能力・学習能力への影響",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 19,
       "text": "食糧格差=階級・地域・所得・法的身分による食糧アクセス格差",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 20,
       "text": "食生活変化=所得・文化・価格・交易による食生活変化",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 21,
       "text": "食糧保存則=生産・消費・備蓄・輸送・廃棄による食糧収支",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 22,
       "text": "食糧備蓄=家庭・企業・共同体・政府による独立備蓄",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 23,
       "text": "備蓄目標=二年分の戦略備蓄を暫定政策目標とし実際の備蓄量と分離",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 24,
       "text": "保存技術=食糧品目・保存設備・技術による劣化率変化",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 25,
       "text": "輸送中食糧=輸送中在庫・到着時間・輸送損失の管理",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 26,
       "text": "物流制約=食糧輸送と旅客・軍事・その他貨物の容量競合",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 27,
       "text": "食糧交易=地域間の需給・価格差・輸送費による食糧交易",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 28,
       "text": "輸入依存=食糧自給率と輸入依存・供給元集中度の分離",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 29,
       "text": "供給強靱性=備蓄・代替供給・代替食糧・輸送経路による供給強靱性",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 30,
       "text": "交易途絶=戦争・災害・制裁による供給途絶と代替調達",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 31,
       "text": "食糧価格=需給・在庫・生産費・期待・物流による食糧価格形成",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 32,
       "text": "需要弾力性=必需品としての食糧需要と品目別代替需要",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 33,
       "text": "農業収益=農業売上・投入費・地代・賃金・税・債務による農業収益",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 34,
       "text": "農業投資=農業収益・資金・信用・期待による農業投資",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 35,
       "text": "土地所有=土地所有・耕作・収益・地代・徴税権の分離",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 36,
       "text": "農村階級=地主・農民・労働者などの所得・資産・政治力変化",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 37,
       "text": "農業労働移動=農業生産性向上による他産業への労働移動",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 38,
       "text": "食糧政策=補助金・備蓄放出・配給・関税・輸出制限を許容",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
@@ -1417,105 +1696,160 @@
       "ordinal": 41,
       "text": "飢饉連鎖=栄養不足・労働力低下・生産減少の自己増幅",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 42,
       "text": "救援活動=国内外の食糧援助・輸送・配給・資金支援",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 43,
       "text": "食糧と政治=食糧価格・栄養格差・政策対応による政治的影響",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 44,
       "text": "食糧と移住=食糧不足による移住圧力と移動可能性の分離",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 45,
       "text": "農業崩壊=戦争・災害・労働力喪失・設備破壊による農業崩壊",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 46,
       "text": "農業復興=種子・技能・設備・資金・土地回復による農業復興",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 47,
       "text": "都市化=農業余剰と非農業人口の持続的増加",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 48,
       "text": "文明発展=食糧余剰による産業・学術・宗教・文化の発展",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 49,
       "text": "文明衰退=食糧基盤崩壊による都市縮小・辺境化・文明衰退",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 50,
       "text": "時間刻み=農業暦・食糧消費・物流・栄養・危機の個別更新間隔",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 51,
       "text": "更新責任=農業・物流・金融・人口・医療の更新責任分離",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 52,
       "text": "係数管理=農業・栄養・保存・価格関連の暫定係数管理",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 53,
       "text": "モデル接続=地理・人口・産業・金融・政治・外交・環境との接続",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 54,
       "text": "歴史保存=農業革命・飢饉・食糧危機・農業復興の永久保存",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-04",
       "ordinal": 55,
       "text": "検証条件=食糧保存・栄養格差・交易途絶・飢饉・文明復興の検証。全55項目を採用し",
       "source": "transcript/0562-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
@@ -1535,42 +1869,62 @@
       "ordinal": 2,
       "text": "都市階層=集落・村・町・街・小都市・中都市・大都市・都市圏の可逆的発展",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 3,
       "text": "都市機能=人口規模と行政・商業・工業・学術・宗教などの都市機能を分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 4,
       "text": "都市収容能力=住宅・食糧・水・雇用・公共サービス・交通による動的収容能力",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 5,
       "text": "都市成長=出生・死亡・移住・雇用・住宅開発による都市成長",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 6,
       "text": "都市集積=企業・労働者・市場・知識の集積による生産性向上",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 7,
       "text": "都市過密=地価・住宅費・混雑・環境負荷による集積の不経済",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
@@ -1590,105 +1944,156 @@
       "ordinal": 9,
       "text": "都市間競争=雇用・賃金・教育・文化・交通・生活費による都市間競争",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 10,
       "text": "首都機能=首都・最大都市・経済中心・宗教中心・学術中心の分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 11,
       "text": "都市縮小=人口流出・産業衰退・財政悪化による都市階層の降格",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 12,
       "text": "都市再生=既存設備・文化遺産・新産業・交通再建による都市復興",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 13,
       "text": "産業分類=十二種類の基本産業と新産業の自然成立",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 14,
       "text": "生産階層=一次資源・基礎素材・加工製品・高度製品の四層生産構造",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 15,
       "text": "生産関数=労働・資本・土地・技術・中間投入財による生産",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 16,
       "text": "生産制約=必須投入財・設備・技能・資金による生産制約",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 17,
       "text": "生産設備=設備容量・稼働率・劣化・技術適合性の分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 18,
       "text": "技術導入=理論知識・実用技術・生産能力・社会普及の四層構造との接続",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 19,
       "text": "生産方式=複数生産方式・代替原材料・代替技術を許容",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 20,
       "text": "生産性=労働生産性・資本生産性・資源効率・全要素生産性を分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 21,
       "text": "規模の経済=固定費・専門化・設備共有による規模の経済",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 22,
       "text": "規模の不経済=管理負担・混雑・供給制約による規模の不経済",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 23,
       "text": "産業集積=関連産業・技能・物流・知識の地域集積",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
@@ -1708,322 +2113,480 @@
       "ordinal": 25,
       "text": "サービス産業=時間・設備・人員・利用者によるサービス供給能力",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 26,
       "text": "企業形成=需要・期待収益・技能・資金による企業の自然成立",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 27,
       "text": "企業形態=商家・家族企業・共同体・株式会社・国営企業などを許容",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 28,
       "text": "企業収益=売上・投入費・賃金・物流費・税・減価償却による収益計算",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 29,
       "text": "企業投資=期待収益・資金調達・需要予測・設備状態による投資",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 30,
       "text": "企業成長=内部留保・再投資・信用・市場拡大による企業成長",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 31,
       "text": "企業再編=企業合併・買収・分割・国有化・民営化を許容",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 32,
       "text": "企業破綻=資金不足・債務超過・生産停止・清算を分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 33,
       "text": "資産承継=企業破綻後の設備・技能・資産・知識の承継",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 34,
       "text": "労働市場=産業別・地域別の労働需要と供給の調整",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 35,
       "text": "賃金形成=生産性・労働需給・技能・交渉力・制度による賃金形成",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 36,
       "text": "技能形成=教育・実務経験・技能継承・技能喪失による労働能力変化",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 37,
       "text": "産業間移動=賃金・雇用・技能適合性・移動費用による産業間労働移動",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 38,
       "text": "失業=摩擦的・構造的・循環的失業と労働力不足を許容",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 39,
       "text": "階級変化=産業構造・所得・資産所有による社会階級構成の変化",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 40,
       "text": "物質収支=原材料・製品・副産物・廃棄物・輸送中在庫の収支管理",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 41,
       "text": "供給網=多段階の産業間投入産出ネットワーク",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 42,
       "text": "在庫管理=原材料・仕掛品・製品・戦略備蓄の独立管理",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 43,
       "text": "需要分類=家庭・企業・政府・軍事・投資・外国需要を分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 44,
       "text": "市場形成=地域市場・広域市場・国際市場の自然形成",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 45,
       "text": "価格形成=需給・在庫・生産費・競争・期待による価格形成",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 46,
       "text": "需要代替=相対価格・所得・品質・技術による製品代替",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 47,
       "text": "比較優位=機会費用・資源・技能・技術による地域間分業",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 48,
       "text": "国際分業=地域間の産業特化と相互依存の自然形成",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 49,
       "text": "産業依存=品目・供給元・企業・輸送経路別の依存度",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 50,
       "text": "供給途絶=必須中間投入財の不足による産業間連鎖",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 51,
       "text": "供給網再編=代替供給・在庫放出・生産方式変更・国内生産による適応",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 52,
       "text": "経済制裁=制裁対象国・制裁実施国・第三国への経済的波及",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 53,
       "text": "経済統合=関税・市場統合・制度・物流費の変化による経済統合効果",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 54,
       "text": "実質生産=名目生産額・実質生産額・物理的生産量を分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 55,
       "text": "付加価値=中間投入の二重計上を防止した付加価値集計",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 56,
       "text": "生活水準=所得・物価・住宅・公共サービス・栄養・余暇による生活水準",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 57,
       "text": "経済成長=労働・資本・技術・産業構造による経済成長",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 58,
       "text": "景気循環=需要・在庫・投資・雇用・信用の相互作用による内生的景気循環",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "ME"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 59,
       "text": "国家分裂=国内供給網の国際化と関税・通貨・制度変更による経済変化",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 60,
       "text": "経済的自立=政治的独立と経済的自立性を分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 61,
       "text": "産業衰退=需要減少・技術陳腐化・資本流出・供給途絶による産業衰退",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 62,
       "text": "辺境経済=地方共同体・非国家主体・抵抗勢力の独立経済を許容",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WS"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 63,
       "text": "産業復興=残存設備・技能・資金・需要・供給網による産業復興",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 64,
       "text": "文明中心移動=都市・産業・金融・学術中心地の移動と後発地域の逆転",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 65,
       "text": "時間刻み=生産・市場・投資・雇用・都市形成の個別更新間隔",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 66,
       "text": "更新責任=実体経済・人口・土地・金融・物流の更新責任分離",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 67,
       "text": "係数管理=生産・価格・集積・投資・労働関連の暫定係数管理",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 68,
       "text": "モデル接続=食糧・人口・金融・政治・外交・技術・環境との接続",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 69,
       "text": "歴史保存=都市・企業・産業・経済危機・産業革命の永久保存",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-05",
       "ordinal": 70,
       "text": "検証条件=物質収支・労働収支・産業発展・供給途絶・経済復興の検証。全70項目を採用し",
       "source": "transcript/0564-assistant.txt",
-      "review": "pending"
+      "review": "role-reviewed-summary",
+      "roles": [
+        "cross"
+      ]
     },
     {
       "model": "SM-06",
