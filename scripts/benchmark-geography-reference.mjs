@@ -20,3 +20,11 @@ for(const tile of earth.tiles)for(const name of names){
 }
 const readMs=performance.now()-t;
 console.log(JSON.stringify({runtime:process.version,reads,buildMs,readMs,heapBefore:before.heapUsed,heapAfter:after.heapUsed,heapDelta:after.heapUsed-before.heapUsed,rssBefore:before.rss,rssAfter:after.rss,scope:"Node CI diagnostic; not browser or mobile"}));
+
+const scalarStart=performance.now();
+let scalarReads=0;
+for(const tile of earth.tiles)for(const name of names){
+ if(ref.scalar(tile.id,name,"id")!==tile.id)throw Error("Scalar ID mismatch");
+ scalarReads++;
+}
+console.log(JSON.stringify({scalarReads,scalarMs:performance.now()-scalarStart,scope:"ID lookup microbenchmark; not model tick"}));

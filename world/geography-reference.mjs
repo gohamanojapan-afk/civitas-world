@@ -11,6 +11,16 @@ export function createGeographyReference(earth, datasets) {
   }
   return Object.freeze({
     hasTile:id=>ids.has(id),
+    // Scalar-only fast path avoids cloning a full row for numerical consumers.
+    scalar(id,name,field){
+      if(!ids.has(id)) throw Error("Unknown permanent tile");
+      if(!indexes.has(name)) return null;
+      const row=indexes.get(name).get(id);
+      if(!Object.hasOwn(row,field)) return null;
+      const value=row[field];
+      if(value===null||["number","string","boolean"].includes(typeof value)) return value;
+      throw Error("Non-scalar reference field");
+    },
     get(id,name){
       if(!ids.has(id)) throw Error("Unknown permanent tile");
       if(!indexes.has(name)) return null;

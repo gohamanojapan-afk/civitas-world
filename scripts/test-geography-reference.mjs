@@ -35,3 +35,9 @@ assert.equal(isolated.hasTile("b"),false);
 assert.throws(()=>createGeographyReference({tiles:[{id:"a"},{id:"a"}]},{}));
 assert.throws(()=>createGeographyReference({tiles:[{id:"a"},{id:"b"}]},{bad:[{id:"a"},{id:"a"}]}));
 console.log(JSON.stringify({inputSnapshotIsolation:true,nestedCopyIsolation:true,duplicateIdsRejected:true}));
+
+for(const tile of earth.tiles)assert.equal(ref.scalar(tile.id,"elevation","elevationM"),ref.get(tile.id,"elevation").elevationM);
+assert.equal(isolated.scalar("a","sample","missing"),null);
+assert.throws(()=>isolated.scalar("a","sample","nested"));
+assert.throws(()=>isolated.scalar("unknown","sample","id"));
+console.log(JSON.stringify({scalarReads:earth.tiles.length,scalarObjectRejected:true}));

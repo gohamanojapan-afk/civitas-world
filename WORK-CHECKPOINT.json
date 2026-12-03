@@ -87,7 +87,8 @@
     "GEO-09 hydrography raster run 47096505616 and Pages 47096503965 passed 518400 pixels, zero mismatches. Added cross-reference and annual climate aggregation regression audit.",
     "GEO-09 semantic run 47097065105 and Pages 47097062940 passed. Added candidate read-only geography reference adapter and full tile lookup tests.",
     "GEO-09 adapter run 47097629404 and Pages 47097626642 passed 174816 reads. Added input snapshot isolation and nested mutation/duplicate ID regression tests.",
-    "GEO-09 snapshot isolation run 47098555748 and Pages 47098553657 passed. Added Node CI construction/read timing and heap/RSS diagnostic."
+    "GEO-09 snapshot isolation run 47098555748 and Pages 47098553657 passed. Added Node CI construction/read timing and heap/RSS diagnostic.",
+    "GEO-09 benchmark run 47102407553 and Pages 47102406852 passed: build 411ms, 174816 reads 459ms, heap delta 55088352 bytes. Added scalar-only reference lookup and benchmark."
   ],
   "unverified": [
     "browser runtime",
