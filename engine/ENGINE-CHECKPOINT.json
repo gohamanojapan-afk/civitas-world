@@ -1,16 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-14C",
-  "previousVerifiedCommit": "0a62fe38ffc4067fb13fb1be84260016d3a8d8b3",
+  "phase": "ME-14D",
+  "previousVerifiedCommit": "c88f86d13346f7ddeffce5b63cd59e0779a5438d",
   "addedFunctions": 272,
-  "addedTests": 279,
-  "previousVerifiedAddedTests": 274,
+  "addedTests": 283,
+  "previousVerifiedAddedTests": 279,
   "completeModels": 0,
-  "next": "SM13 coverage audit and civilian recovery integration checks",
+  "next": "SM14 numerical kernels",
   "limitations": [
-    "New tests pending CI",
-    "Peace weights candidate",
-    "World scale requires deduplicated inputs",
+    "Preliminary coverage only",
+    "New scenario tests pending CI",
     "No world-state integration"
   ]
 }
