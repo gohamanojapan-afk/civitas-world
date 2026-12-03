@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23A",
+  "phase": "ME-23B",
   "previousVerifiedCommit": "a55720a485adfb6c1b3ebd0f05496f0bd86cfcdc",
-  "addedFunctions": 421,
-  "addedTests": 450,
+  "addedFunctions": 424,
+  "addedTests": 454,
   "previousVerifiedAddedTests": 450,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23B remaining SM01 contracts and cross-model boundaries",
+  "next": "ME-23C remaining SM02 kernels and coverage",
   "limitations": [
-    "SM01 26 partial, 6 pending; no complete certification",
-    "Numeric classes not bound to all fields; flow sign model-specific",
-    "Hierarchy aggregation supplied externally"
+    "SM01 29 partial, 3 pending; none certified complete",
+    "Feedback gain is local diagnostic, not coupled dynamics",
+    "Description validation only checks section presence; world law eligibility external"
   ],
   "checklistIdentityMatched": 1767
 }
