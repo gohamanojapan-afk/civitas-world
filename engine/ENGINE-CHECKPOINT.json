@@ -1,16 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-20B",
-  "previousVerifiedCommit": "95a21db3719a48f5e01cf9fa26f27ccdfc91d27b",
-  "addedFunctions": 389,
-  "addedTests": 403,
-  "previousVerifiedAddedTests": 396,
+  "phase": "ME-20C",
+  "previousVerifiedCommit": "f742b26366f9ea2c29fd38498347ed48df02e24c",
+  "addedFunctions": 393,
+  "addedTests": 408,
+  "previousVerifiedAddedTests": 408,
   "completeModels": 0,
-  "next": "SM02 transport capacity and renewable stock integration",
+  "next": "SM02 water and geographical dependence",
   "limitations": [
-    "New tests pending CI",
-    "Renewable rate only",
-    "Discovery factors and strategic weights external",
-    "No route allocation or world-state integration"
+    "Candidate growth then harvest split step; timestep convergence pending",
+    "Capacity residual only; allocation external",
+    "No world-state integration"
   ]
 }
