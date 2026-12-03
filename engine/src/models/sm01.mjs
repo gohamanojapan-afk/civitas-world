@@ -141,3 +141,30 @@ export function relativeScale(value, reference) {
   const result=value/reference
   if(!Number.isFinite(result)) throw new RangeError('nonfinite ratio'); return result
 }
+
+// SM-01 §4: candidate constant-rate growth kernels, no default coefficients.
+export function linearGrowthAfter(stock,rate,elapsed){
+ requireNonnegativeFinite(stock,'stock');requireNonnegativeFinite(elapsed,'elapsed');
+ if(!Number.isFinite(rate))throw new RangeError('rate');
+ const result=stock+rate*elapsed;requireNonnegativeFinite(result,'result');return result
+}
+export function exponentialGrowthAfter(stock,rate,elapsed){
+ requireNonnegativeFinite(stock,'stock');requireNonnegativeFinite(elapsed,'elapsed');
+ if(!Number.isFinite(rate))throw new RangeError('rate');
+ if(stock===0||elapsed===0||rate===0)return stock;
+ const result=Math.exp(Math.log(stock)+rate*elapsed);requireNonnegativeFinite(result,'result');return result
+}
+// §5: exact logistic solution for constant capacity and nonnegative growth.
+export function logisticGrowthAfter(stock,rate,capacity,elapsed){
+ for(const [v,n] of [[stock,'stock'],[rate,'rate'],[capacity,'capacity'],[elapsed,'elapsed']])requireNonnegativeFinite(v,n);
+ if(capacity===0)throw new RangeError('capacity');
+ if(stock===0||rate===0||elapsed===0||stock===capacity)return stock;
+ const exposure=rate*elapsed,w=-Math.expm1(-exposure),e=Math.exp(-exposure);
+ const result=stock<=capacity?Math.exp(Math.log(stock)-Math.log(e+(stock/capacity)*w)):capacity/(w+(capacity/stock)*e);
+ requireNonnegativeFinite(result,'result');return Math.min(Math.max(stock,capacity),Math.max(Math.min(stock,capacity),result))
+}
+// §4: explicit threshold predicate; no event or state mutation.
+export function thresholdReached(value,threshold){
+ if(![value,threshold].every(Number.isFinite))throw new RangeError('threshold inputs');
+ return value>=threshold
+}
