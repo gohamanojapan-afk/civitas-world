@@ -20,3 +20,16 @@ export function votingShares(population,economy,privilege,weights){sameLength(po
 export function transactionCost(transport,tariff,border,fx,institution){return finite([transport,tariff,border,fx,institution].reduce((s,v)=>s+nonnegative(v,'cost'),0),'total cost')}
 // §26: exact constant-driver solution.
 export function nationalIdentityAfter(current,contact,trust,discrimination,alpha,beta,years){[current,contact,trust,discrimination].forEach(v=>fraction(v,'axis'));nonnegative(years,'years');const g=nonnegative(alpha,'alpha')*contact*trust,l=nonnegative(beta,'beta')*discrimination,k=finite(g+l,'rate');return k===0?current:current+(g/k-current)*(-Math.expm1(-k*years))}
+
+// §21: integer minor-unit allocation; largest remainder, stable index tie.
+export function fiscalTransfers(budget,population,gaps){sameLength(population,gaps);if(typeof budget!=='bigint'||budget<0n)throw new RangeError('budget');const w=population.map((p,i)=>{if(typeof p!=='bigint'||p<0n||typeof gaps[i]!=='bigint'||gaps[i]<0n)throw new RangeError('integer population and gap units');return p*gaps[i]});const t=w.reduce((a,b)=>a+b,0n);if(t===0n)return {allocations:w,unallocated:budget};const a=w.map(v=>budget*v/t);let left=budget-a.reduce((s,v)=>s+v,0n);const order=w.map((v,i)=>({i,r:budget*v%t})).sort((a,b)=>a.r>b.r?-1:a.r<b.r?1:a.i-b.i);for(const p of order){if(left===0n)break;a[p.i]++;left--}return {allocations:a,unallocated:left}}
+// §32: weighted empire score, not a classification decision.
+export function empireScore(values,weights){sameLength(values,weights);weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
+// §33: overlapping attributes.
+export function empireAttributes(values){if(values.length!==8)throw new RangeError('eight attributes');values.forEach(v=>fraction(v,'attribute'));return [...values]}
+// §37: undefined ratio at zero capacity; retain absolute demand.
+export function imperialAdministrativeLoad(population,complexity,distance,capacity){sameLength(population,complexity);sameLength(population,distance);nonnegative(capacity,'capacity');const demand=finite(population.reduce((s,v,i)=>s+nonnegative(v,'population')*nonnegative(complexity[i],'complexity')*nonnegative(distance[i],'distance'),0),'demand');return {demand,ratio:capacity===0?null:finite(demand/capacity,'load')}}
+// §42: movement emergence only.
+export function separationMovementHazard(base,drivers,weights){if(drivers.length!==6||weights.length!==6)throw new RangeError('six axes');const z=finite(drivers.reduce((s,v,i)=>s+(i<4?1:-1)*fraction(v,'driver')*nonnegative(weights[i],'weight'),0),'signal');return nonnegative(base,'base')/(1+Math.exp(-z))}
+// §50: illustrative supply coverage, not GDP.
+export function postSplitSupply(domestic,trade,aid){if(!domestic.length)throw new RangeError('supply axes');fraction(trade,'trade');fraction(aid,'aid');const coverage=domestic.map(v=>fraction(v,'domestic')+(1-v)*(trade+(1-trade)*aid));return {coverage,bottleneck:Math.min(...coverage)}}

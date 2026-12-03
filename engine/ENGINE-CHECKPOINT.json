@@ -1,15 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-12A",
-  "previousVerifiedCommit": "bfca833be31019d110b0e95dff45fd4e8864b4b4",
-  "addedFunctions": 210,
-  "addedTests": 216,
-  "previousVerifiedAddedTests": 210,
+  "phase": "ME-12B",
+  "previousVerifiedCommit": "7747f00675d628f47c2afee92b484cc4d57834d7",
+  "addedFunctions": 216,
+  "addedTests": 222,
+  "previousVerifiedAddedTests": 216,
   "completeModels": 0,
-  "next": "SM11 fiscal transfers, empire and fragmentation",
+  "next": "SM11 fragmentation, dependency and succession of assets",
   "limitations": [
     "New tests pending CI",
-    "Undefined weighted voting axis rejected",
+    "Fiscal gap integer scaling and rounding candidate",
+    "Supply coverage illustrative",
     "No world-state integration"
   ]
 }
