@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/war-transition.mjs';
+test('civil war faction independent of revolution',()=>assert.equal(m.assessCivilWarFaction({factionId:'f',populationSupport:1,administration:2,finance:3,military:4,legitimacy:5}).revolutionRequired,false));
+test('persistent dysfunction permitted',()=>assert.equal(m.proposePostCivilWarOrder({warId:'w',kind:'persistent-dysfunction',accepted:true}).effects.length,1));
+test('eight intervention forms',()=>{for(const kind of ['recognition','economic-aid','humanitarian-aid','military-aid','volunteer-participation','direct-participation','monitoring','arbitration'])assert.equal(m.proposeIntervention({actorId:'a',recipientId:'b',kind,accepted:true}).effects.length,1)});
+test('domestic crisis can reduce support',()=>assert.equal(m.assessInterventionBurden({financial:1,diplomatic:2,military:3,domesticPolitical:4,domesticCrisis:true}).effects.length,1));
+test('coalition changes',()=>{const x={warId:'w',actorId:'a',kind:'switch',from:'b',to:'c',accepted:true};assert.equal(m.proposeCoalitionChange(x).effects.length,1);assert.throws(()=>m.proposeCoalitionChange({...x,to:'b'}))});
+test('recovery not automatic',()=>assert.equal(m.assessRecoveryResources(Object.fromEntries(['population','skills','equipment','financialAssets','institutions','trust','foreignAid','supplyNetwork','knowledge','culturalCohesion'].map(k=>[k,1]))).automaticRecovery,false));
+test('long term reversal possible',()=>assert.equal(m.assessPostwarReversal({winner:'a',loser:'b',winnerBefore:100,loserBefore:50,winnerAfter:80,loserAfter:120}).reversed,true));
