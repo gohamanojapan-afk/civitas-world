@@ -1,16 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-13C",
-  "previousVerifiedCommit": "eac4d4a74ce16d7d4230b9dcd3b30e75884d8f14",
-  "addedFunctions": 250,
-  "addedTests": 257,
-  "previousVerifiedAddedTests": 251,
+  "phase": "ME-13D",
+  "previousVerifiedCommit": "958b29c27174cbfacac15f0ef65628dbfc9c9346",
+  "addedFunctions": 255,
+  "addedTests": 262,
+  "previousVerifiedAddedTests": 257,
   "completeModels": 0,
-  "next": "SM12 remaining kernels and coverage audit",
+  "next": "SM12 approved requirement coverage audit",
   "limitations": [
     "New tests pending CI",
-    "Reactivation, reconciliation and negotiation weights candidate",
-    "Sanction volume not financial loss",
+    "Domestic groups must be disjoint",
+    "Crisis exposure is not event propagation",
+    "Policy inertia provisional",
     "No world-state integration"
   ]
 }

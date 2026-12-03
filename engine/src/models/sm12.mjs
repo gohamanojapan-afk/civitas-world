@@ -58,3 +58,14 @@ export function foreignSupportProfile(capability,dependency,autonomy){return {ca
 export function internationalNormProfile(existence,binding,compliance){return {existence:fraction(existence,'existence'),binding:fraction(binding,'binding'),compliance:fraction(compliance,'compliance')}}
 // §40: candidate negotiation power with explicit weights.
 export function negotiationPower(values,weights){if(values.length!==7||weights.length!==7)throw new RangeError('seven axes');weights.forEach(v=>fraction(v,'weight'));if(Math.abs(weights.reduce((s,v)=>s+v,0)-1)>1e-12)throw new RangeError('weight sum');return values.reduce((s,v,i)=>s+fraction(v,'axis')*weights[i],0)}
+
+// Candidate domestic support aggregation: mutually exclusive population groups.
+export function domesticDiplomaticSupport(populations,support){sameLength(populations,support);const total=finite(populations.reduce((s,v)=>s+nonnegative(v,'population'),0),'population');support.forEach(v=>fraction(v,'support'));return total===0?null:populations.reduce((s,v,i)=>s+v/total*support[i],0)}
+// Candidate crisis exposure, independent channels; not an intervention decision.
+export function crisisExposure(intensity,links){fraction(intensity,'intensity');if(links.length!==4)throw new RangeError('four channels');return links.map(v=>intensity*fraction(v,'link'))}
+// Government and civilian relations are independently supplied signed scores.
+export function civilianDiplomaticProfile(government,channels){finite(government,'government');if(Math.abs(government)>100||channels.length!==6)throw new RangeError('profile');return {government,channels:channels.map(v=>{finite(v,'channel');if(Math.abs(v)>100)throw new RangeError('channel');return v})}}
+// Candidate policy inertia, no mutation of treaty or debt records.
+export function diplomaticPolicyAfter(current,target,halfLife,years){fraction(current,'current');fraction(target,'target');if(nonnegative(halfLife,'half-life')===0)throw new RangeError('half-life');nonnegative(years,'years');return current+(target-current)*(-Math.expm1(-Math.LN2*years/halfLife))}
+// Actual and estimated threat remain independent.
+export function threatInformation(actual,estimated){return {actual:fraction(actual,'actual'),estimated:fraction(estimated,'estimated'),error:estimated-actual}}
