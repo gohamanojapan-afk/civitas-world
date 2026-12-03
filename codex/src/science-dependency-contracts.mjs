@@ -1,0 +1,8 @@
+const id=x=>{if(typeof x!=='string'||!x.trim())throw new TypeError('id');return x};
+const a=x=>{if(!Number.isFinite(x)||x<0)throw new RangeError('amount');return x};
+const share=x=>{if(a(x)>1)throw new RangeError('share');return x};
+const result=(name,data)=>({lawId:'WL-SM15-'+name,hazard:null,...data,effects:[]});
+export function describeTechnologyDependency(x){const inputs={};for(const k of ['products','parts','skills','equipment']){const v=x.inputs[k],required=a(v.required),domestic=a(v.domestic),foreign=a(v.foreign);const available=domestic+foreign;if(!Number.isFinite(available))throw new RangeError('overflow');inputs[k]={required,domestic,foreign,foreignShare:available===0?null:foreign/available,shortfall:Math.max(0,required-available)}}return result('TECHNOLOGY-DEPENDENCY',{technologyId:id(x.technologyId),regionId:id(x.regionId),inputs,supplyRef:id(x.supplyRef),automaticKnowledgeLoss:false,committed:false})}
+export function describeInterventionCosts(x){return result('INTERVENTION-COSTS',{regionId:id(x.regionId),policyId:id(x.policyId),fiscal:a(x.fiscal),economic:a(x.economic),socialAssessmentRef:id(x.socialAssessmentRef),ledgerRef:id(x.ledgerRef),committed:false})}
+export function describeInterventionAcceptance(x){return result('INTERVENTION-ACCEPTANCE',{regionId:id(x.regionId),policyId:id(x.policyId),trust:share(x.trust),institutionRef:id(x.institutionRef),socialEnvironmentRef:id(x.socialEnvironmentRef),acceptance:share(x.acceptance),calculationRef:id(x.calculationRef),computed:false})}
+export function describeEpidemicLogistics(x){return result('EPIDEMIC-LOGISTICS',{regionId:id(x.regionId),tradeRef:id(x.tradeRef),tourismRef:id(x.tourismRef),logisticsRef:id(x.logisticsRef),assessmentRef:id(x.assessmentRef),committed:false})}
