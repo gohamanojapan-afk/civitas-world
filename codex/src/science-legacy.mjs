@@ -1,0 +1,7 @@
+const id=x=>{if(typeof x!=='string'||!x)throw new TypeError('id');return x};
+const flag=x=>{if(typeof x!=='boolean')throw new TypeError('flag');return x};
+const result=(name,data,effects=[])=>({lawId:'WL-SM15-'+name,hazard:null,...data,effects});
+export function assessScienceReligion(x){if(!['cooperation','conflict','mutual-reform'].includes(x.relation))throw new TypeError('relation');return result('SCIENCE-RELIGION',{scienceActorId:id(x.scienceActorId),religiousActorId:id(x.religiousActorId),relation:x.relation,automaticSecularizationCoefficient:0})}
+export const scienceLegacyKinds=Object.freeze(['scientific-revolution','industrial-revolution','medical-revolution','academic-golden-age','major-epidemic','disease-control','major-knowledge-loss','renaissance','academic-hegemony-change']);
+export function proposeScienceLegacy(x){if(!scienceLegacyKinds.includes(x.kind))throw new TypeError('kind');const met=flag(x.assessmentMet),recorded=flag(x.alreadyRecorded);return result('SCIENCE-LEGACY',{kind:x.kind,subjectId:id(x.subjectId),evidenceId:id(x.evidenceId),thresholdSource:'external-unresolved',alreadyRecorded:recorded},met&&!recorded?['propose-science-legacy']:[])}
+export function proposeScienceHistory(x){if(!['scientist','school','discovery','technology','research-institution','disease','epidemic','medical-technology','public-health','civilization-recovery'].includes(x.kind))throw new TypeError('kind');return result('SCIENCE-HISTORY',{kind:x.kind,subjectId:id(x.subjectId),recordId:id(x.recordId),permanent:true},flag(x.accepted)?['refer-to-SM18']:[])}
