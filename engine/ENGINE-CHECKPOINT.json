@@ -1,14 +1,15 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-10E",
+  "phase": "ME-11A",
   "previousVerifiedCommit": "641bb3af71be2af70ebf96a6b0fc164915b1f8e1",
-  "addedFunctions": 182,
-  "addedTests": 187,
+  "addedFunctions": 187,
+  "addedTests": 193,
   "previousVerifiedAddedTests": 187,
   "completeModels": 0,
-  "next": "SM10 persons, dynasties, succession and authority",
+  "next": "SM10 effective power and succession",
   "limitations": [
-    "Preliminary coverage only",
+    "New tests pending CI",
+    "Constant drivers within step",
     "No world-state integration"
   ]
 }
