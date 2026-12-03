@@ -94,3 +94,5 @@ Batch 97 CI 47158802187 passed. Batch 98 SM14 I-K rows 88-118 reviewed, full 118
 Batch 99a: batch 98 CI 47159056304 passed; support affinity/memory and exile sponsor corrected in 69755f30e04d67d38707e49600f27b5ede31fe46; regression tests f648b17a4103bdfdcf1b8deb0754692edf211f82. Historical count 495. Candidate audit pending.
 
 Batch 99b: SM14 candidate audit registered, 118/118 related references, zero certified complete. Three new local enterprise/labor/culture referral contracts and tests, historical count 498. Candidate commit/symbol references not current blob certification; weak mappings and runtime remain pending. CI and Pages pending. Next SM13 source inventory.
+
+Batch 100: SM14 regression CI 47159709621 passed. SM13 exact source inventory 118 rows, source blob d93faf1693cce3c53dce1f05fa56f63c1263aa52. No new runtime implementation; historical count 498. Next review A-B and existing war contracts. Pages unverified.
