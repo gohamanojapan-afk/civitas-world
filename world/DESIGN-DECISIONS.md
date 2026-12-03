@@ -183,3 +183,6 @@ GEO-06 integrated run 47056996462 and Pages 47056994816 passed; mineral 130373 l
 
 ## GEO-07 physical edge enrichment
 Run 47058877469 and Pages 47058875588 passed: 29136 nodes, 83011 edges, 93 components, 3943 coastal candidates, 30 isolated. Attach signed endpoint elevation difference, dimensionless mean gradient, endpoint relief/class, negative sample flag and provisional shared river IDs. Reverse direction negates gradient; shared river does not prove crossing or navigability. Terrain samples may include seabed; hydro links geographic audit pending. No travel cost coefficients assigned. Exact IDs and source hashes required; local CI only.
+
+## GEO-07 water-center topology candidate
+Physical edge run 47059994260 and Pages 47059992476 passed. Reuse sphericalGrid(100), verify all existing land IDs, coordinates and neighbor sets before deriving complement water-center nodes. Reciprocal water edges, shore transitions, components, distance and node accounting; verify 3943 coastal candidates. Complement includes potentially omitted small land and inland water; not verified ocean or navigability. No new permanent land IDs, no travel coefficients, no engine/Sandbox changes. Local CI only.

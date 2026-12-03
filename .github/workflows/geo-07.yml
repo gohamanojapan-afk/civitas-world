@@ -5,6 +5,7 @@ on:
       - 'scripts/build-land-connectivity.py'
       - '.github/workflows/geo-07.yml'
       - 'scripts/enrich-land-connectivity.py'
+      - 'scripts/build-water-connectivity.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,3 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python scripts/build-land-connectivity.py
       - run: python scripts/enrich-land-connectivity.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-water-connectivity.mjs

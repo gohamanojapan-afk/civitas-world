@@ -70,7 +70,8 @@
     "Coal run 47054804129 succeeded: 4300 records, 4278 linked, 22 unmatched, 818 tiles, zero ambiguous; Pages 47054801706 succeeded. Latest engine HEAD Pages 47055611109 succeeded. Added integrated resource evidence contract; no data populated yet.",
     "GEO-06 contract run 47055817814 and Pages 47055815450 succeeded. Added local-only source-specific link exports and integrated ID/earth hash/count validation; no publication of candidate data.",
     "GEO-06 integrated run 47056996462 and Pages 47056994816 succeeded: mineral 130373 links/4706 tiles, coal 4278/818, petroleum 14568/10436. GEO-07 land graph candidate from existing mesh adjacency added.",
-    "GEO-07 run 47058877469 and Pages 47058875588 succeeded: 29136 nodes, 83011 edges, 93 components, 3943 coastal candidates, 30 isolated, distance 57.299162–84.297257 km. Added physical edge enrichment with terrain and provisional shared river references."
+    "GEO-07 run 47058877469 and Pages 47058875588 succeeded: 29136 nodes, 83011 edges, 93 components, 3943 coastal candidates, 30 isolated, distance 57.299162–84.297257 km. Added physical edge enrichment with terrain and provisional shared river references.",
+    "GEO-07 physical edge run 47059994260 and Pages 47059992476 passed: 83011 edges, 5740 shared river edges, 7240 negative sample edges. Added water-center complement topology candidate, exact land ID and adjacency checks."
   ],
   "unverified": [
     "browser runtime",
