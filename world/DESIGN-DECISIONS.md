@@ -162,3 +162,6 @@ Run 47047260802 failed HTTP 403; Pages 47047256585 succeeded. Official USGS cata
 
 ## GEO-06 province GIS candidate
 Run 47047547706 succeeded, Pages 47047545702 succeeded; TPS item only JPG/XML. Separate USGS DOI https://doi.org/10.5066/P9RMSU2R lists WEP_PRVG.SHP and DBF/SHX/PRJ, EPSG:4326 multipolygon. Resolve DOI and inspect ScienceBase inventory in CI. Province boundaries are not oil/gas deposits; no resource allocation. PRIO PETRODATA v1.2 is a separate deposit polygon candidate, license and acquisition pending.
+
+## GEO-06 assessment service fallback
+Run 47048240327 failed because ScienceBase files array contains only thumbnail; shapefile extension is separate. Pages 47048238600 succeeded. Use distinct USGS operational assessment service https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/World_Petroleum_Assessments/FeatureServer layers 1 continuous and 2 conventional; fetch IDs and batches of 50 polygon features in EPSG:4326, validate counts and geometry type, retain summary only. Not the 2000 archive, not proven reserves. License and spatial validity pending.
