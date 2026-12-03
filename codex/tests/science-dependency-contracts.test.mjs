@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/science-dependency-contracts.mjs';
+test('foreign supply interruption leaves knowledge intact',()=>{const inputs=Object.fromEntries(['products','parts','skills','equipment'].map(k=>[k,{required:10,domestic:2,foreign:8}]));const x={technologyId:'t',regionId:'r',supplyRef:'s',inputs};assert.equal(m.describeTechnologyDependency(x).inputs.parts.foreignShare,.8);inputs.parts.foreign=0;const y=m.describeTechnologyDependency(x);assert.equal(y.inputs.parts.shortfall,8);assert.equal(y.automaticKnowledgeLoss,false)});
+test('costs separate',()=>assert.equal(m.describeInterventionCosts({regionId:'r',policyId:'p',fiscal:1,economic:2,socialAssessmentRef:'s',ledgerRef:'l'}).committed,false));
+test('acceptance bounded',()=>assert.throws(()=>m.describeInterventionAcceptance({regionId:'r',policyId:'p',trust:2})));
+test('logistics evidence',()=>assert.equal(m.describeEpidemicLogistics({regionId:'r',tradeRef:'t',tourismRef:'u',logisticsRef:'l',assessmentRef:'a'}).committed,false));
