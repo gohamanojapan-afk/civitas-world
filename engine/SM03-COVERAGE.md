@@ -12,14 +12,14 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 4 | 出生率 | 年齢・婚姻・栄養・所得・教育・文化による出生率変化 | partial kernel | expectedBirths; modifiers pending |
 | 5 | 死亡率 | 年齢・栄養・医療・衛生・戦争・災害による死亡率変化 | partial kernel | mortalityHazards; response functions pending |
 | 6 | 死亡競合 | 複数死亡原因の競合ハザードと死亡者の二重計上防止 | partial kernel | integerMortality; variance calibration pending |
-| 7 | 人口転換 | 社会経済発展による人口転換と逆行 | pending | No verified dedicated kernel in this audit |
+| 7 | 人口転換 | 社会経済発展による人口転換と逆行 | partial kernel | demographicRatesAfter (externally supplied targets and time constants) |
 | 8 | 世代構成 | 年齢構成による労働力・扶養負担・社会変化 | partial kernel | dependencyRatio |
-| 9 | 収容能力 | 食糧・住宅・水資源・医療・雇用・物流による動的人口収容能力 | pending | No verified dedicated kernel in this audit |
+| 9 | 収容能力 | 食糧・住宅・水資源・医療・雇用・物流による動的人口収容能力 | partial kernel | capacityProfile (six externally calculated capacities) |
 | 10 | 収容能力の階層 | 物理的生存能力と経済的・社会的収容能力の分離 | partial kernel | populationCapacities |
 | 11 | 輸入依存 | 食糧・資源輸入による人口収容能力の拡張 | partial kernel | foodSupportedPopulation |
 | 12 | 人口圧力 | 人口と収容能力の比率による生活条件の変化 | partial kernel | populationPressure |
-| 13 | 過剰人口 | 収容能力超過時の出生・死亡・移住・価格による段階的調整 | pending | No verified dedicated kernel in this audit |
-| 14 | 人口回復 | 戦争・疫病・災害後の人口回復と人口構造の長期的影響 | pending | No verified dedicated kernel in this audit |
+| 13 | 過剰人口 | 収容能力超過時の出生・死亡・移住・価格による段階的調整 | partial kernel | capacityShortfalls (response coupling pending) |
+| 14 | 人口回復 | 戦争・疫病・災害後の人口回復と人口構造の長期的影響 | partial kernel | retainedCapacity (domain retention; age structure and recovery dynamics pending) |
 | 15 | 移住分類 | 正式仕様15の十種類の移住分類と複数動機 | cross-layer pending | migration classification schema |
 | 16 | 移住動機 | 経済・安全・自由・家族・宗教・環境などによる移住傾向 | partial kernel | migrationPush |
 | 17 | 移住先選択 | 目的地の魅力・交通費用・社会的接続による確率的選択 | partial kernel | migrationDestinationUtility, destinationProbabilities |
