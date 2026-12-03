@@ -3140,21 +3140,39 @@
       "ordinal": 4,
       "text": "思想の自然成立=社会問題・知識蓄積・思想家・既存思想からの新思想成立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-BIRTH",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 5,
       "text": "思想家=思想家の創造性・知識・社会経験・求心力による思想形成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-BIRTH",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 6,
       "text": "思想形成環境=教育・学術・言論環境・社会変動による思想形成",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-BIRTH",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
@@ -3168,28 +3186,52 @@
       "ordinal": 8,
       "text": "思想革新=既存思想の修正・批判・発展による新思想成立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-DERIVATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 9,
       "text": "思想融合=複数思想・宗教・哲学の融合による新思想成立",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-FUSION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 10,
       "text": "思想分岐=解釈・政策・社会環境の相違による思想分岐",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-DERIVATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 11,
       "text": "思想系譜=原思想・派生思想・融合思想の永久的系譜管理",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-IDEA-DERIVATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
@@ -3566,21 +3608,39 @@
       "ordinal": 64,
       "text": "政党合併=思想親和性・共通利益・政治的必要性による政党合併",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-PARTY-MERGER",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 65,
       "text": "合併後派閥=合併前の政党組織・思想・系譜を派閥として保存",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-PARTY-MERGER",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
       "ordinal": 66,
       "text": "政党分裂=思想対立・人事対立・利益競合による政党分裂",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-PARTY-SPLIT",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
@@ -3844,7 +3904,13 @@
       "ordinal": 102,
       "text": "王政復古=王朝的正統性・政治支持・制度交渉による王政復古",
       "source": "transcript/0570-assistant.txt",
-      "review": "pending"
+      "review": "law-linked",
+      "lawId": "WL-SM08-MONARCHY-RESTORATION",
+      "roles": [
+        "WL",
+        "ME",
+        "EE"
+      ]
     },
     {
       "model": "SM-08",
