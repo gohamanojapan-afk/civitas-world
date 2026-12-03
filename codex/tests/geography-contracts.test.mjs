@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {proposeLandConversion,proposeTransportInvestment} from '../src/geography-contracts.mjs';
+const land={availableArea:10,constructionArea:8,legalArea:3,fundedArea:5,computedFlow:3,from:'farm',to:'urban'};
+test('land flow respects every constraint without mutation',()=>{const before=JSON.stringify(land);assert.equal(proposeLandConversion(land).proposedArea,3);assert.equal(JSON.stringify(land),before);assert.throws(()=>proposeLandConversion({...land,computedFlow:4}))});
+test('zero flow does not propose transfer',()=>assert.deepEqual(proposeLandConversion({...land,computedFlow:0}).effects,[]));
+test('transport policy can justify negative NPV but acceptance external',()=>{const x={actualDemand:1,futureDemand:2,npv:-3,policyValue:4,projectId:'p',decisionAccepted:true};assert.equal(proposeTransportInvestment(x).hazard,null);assert.equal(proposeTransportInvestment(x).effects.length,1);assert.equal(proposeTransportInvestment({...x,decisionAccepted:false}).effects.length,0)});

@@ -1,0 +1,43 @@
+{
+  "source": {
+    "commit": "c33b627c09d8c448132af504b7f183193d99a16f",
+    "path": "docs/approved_sources/transcript/0558-assistant.txt",
+    "blob": "e06910b08a6259a3b406bd082425b502aec8c897"
+  },
+  "scope": "five previously flagged WL rows only; other rows not source-reviewed",
+  "rows": [
+    {
+      "model": "SM-02",
+      "ordinal": 7,
+      "section": 7,
+      "disposition": "continuous-flow-contract",
+      "id": "WL-SM02-LAND-CONVERSION"
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 14,
+      "section": 14,
+      "disposition": "existing-stochastic-adapter",
+      "id": "WL-RESOURCE-DISCOVERY"
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 27,
+      "section": 27,
+      "disposition": "investment-decision-contract",
+      "id": "WL-SM02-TRANSPORT-INVESTMENT"
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 29,
+      "section": 29,
+      "disposition": "routing-response-not-independent-event"
+    },
+    {
+      "model": "SM-02",
+      "ordinal": 32,
+      "section": 32,
+      "disposition": "state-update-contract-not-independent-event"
+    }
+  ]
+}
