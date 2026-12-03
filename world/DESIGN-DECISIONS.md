@@ -153,3 +153,6 @@ Run 47028702385 technically succeeded but geographically failed (34 repairs, 130
 
 ## GEO-06 spherical result and reusable index
 Run 47029266115 passed 29136 center checks, 4706 linked tiles, zero ambiguous, 2791 unmatched. Extract reusable spherical_tiles module; generate nine diagnostic center-dot maps locally in CI, no publication or map artifact pending license review. Verify per-tile commodity count conservation. Center dots show occurrence evidence only, not reserves or absence. Sandbox is independent; preserve its files and continue geography work. Candidate search completeness and geographic spot checks remain pending.
+
+## GEO-06 energy source candidate
+MRDS diagnostic maps and shared index run 47030284295 passed; Pages 47030282518 succeeded. USGS World Total Petroleum System Summary Result Data (DOI 10.5066/P9CV5L0E) public catalog describes geological petroleum systems, not confirmed field points or tile reserves. Probe official XML metadata and hash; inspect distribution links and units before ingestion. Coal source remains unresolved. No offshore snapping, no reserve allocation, no Sandbox changes.
