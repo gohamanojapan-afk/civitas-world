@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/frontier-economic-continuity.mjs';
+test('identity independent',()=>assert.equal(m.describeOrganizationIdentity({actorId:'a',leaderId:null,ideologyRef:'i',religionRef:null,purposeRef:'p'}).permanent,true));
+test('capacity can decline',()=>assert.equal(m.describeOrganizationCapacity({actorId:'a',staff:1,funds:0,experience:1,trust:.5,conflict:.8,before:.9,after:.2,calculationRef:'c'}).after,.2));
+test('split preserves history',()=>{assert.equal(m.describeOrganizationLineage({kind:'split',parents:['a'],children:['b','c'],evidenceRef:'e'}).retainHistory,true);assert.throws(()=>m.describeOrganizationLineage({kind:'split',parents:['a'],children:['a','b'],evidenceRef:'e'}))});
+test('abandoned asset retained',()=>assert.equal(m.describeAbandonedAsset({assetId:'a',owner:null,manager:null,user:null,condition:.5,operation:0,maintenance:0}).automaticDeletion,false));
+test('recovery resource shortage',()=>assert.equal(m.assessAssetRecovery({assetId:'a',resources:{labor:{required:2,available:1},funds:{required:1,available:1},materials:{required:1,available:1}}}).feasible,false));
+test('production bottleneck',()=>assert.equal(m.describeFrontierProduction({actorId:'a',assetId:'b',capacities:{equipment:5,labor:4,materials:3,energy:2,skills:1}}).maximum,1));
+test('finance not posted',()=>assert.equal(m.describeFrontierFinance({actorId:'a',revenue:1,expenditure:2,assets:3,liabilities:4,ledgerRef:'l'}).committed,false));
+test('service needs resource reference',()=>assert.throws(()=>m.describeFrontierService({actorId:'a',kind:'health',beneficiaryRef:'b'})));
+test('economic area not state',()=>assert.equal(m.describeFrontierEconomicArea({areaId:'a',actorIds:['b','c'],exchangeRef:'e'}).automaticStateFormation,false));
