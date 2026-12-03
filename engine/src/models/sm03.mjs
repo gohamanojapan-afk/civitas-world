@@ -45,3 +45,20 @@ export function stochasticPopulationRound(expected,uniform){nn(expected);if(!Num
 export function migrationTransitBalance(origin,transit,destination,departures,arrivals){
  for(const v of [origin,transit,destination,departures,arrivals])count(v,'population');if(departures>origin)throw new RangeError('departures exceed origin');const pending=BigInt(transit)+BigInt(departures)-BigInt(arrivals);if(pending<0n)throw new RangeError('arrivals exceed transit');return {origin:origin-departures,transit:count(Number(pending),'transit'),destination:count(Number(BigInt(destination)+BigInt(arrivals)),'destination')}
 }
+
+import {weightedMean} from './sm01.mjs'
+import {fraction} from './numeric.mjs'
+// SM-03 §8: demographic dependency, not economic dependency.
+export function dependencyRatio(children,workingAge,elderly){for(const v of [children,workingAge,elderly])count(v,'age count');return workingAge===0?(children+elderly===0?0:Infinity):(children+elderly)/workingAge}
+// §27: primary ethnic membership counts are mutually exclusive.
+export function ethnicShares(counts){const total=counts.reduce((s,v)=>s+BigInt(count(v,'ethnic count')),0n);return counts.map(v=>total===0n?0:v/Number(total))}
+// §29: one independent identity axis per call; four source weights supplied externally.
+export function inheritedIdentity(values,weights){if(values.length!==4||weights.length!==4||values.some(v=>!Number.isFinite(v)||v<0||v>100))throw new RangeError('invalid identity inputs');return weightedMean(values,weights)}
+// §30: language acquisition and attrition; no change to ethnicity or mother tongue.
+export function languageProficiency(current,acquisition,contact,attrition,years){fraction(contact,'contact');return diasporaConnection(current,attrition,acquisition,contact,years)}
+// §32: cultural distance; gain from separation, loss from contact and trust.
+export function culturalDistance(current,alpha,contact,trust,beta,separation,years){fraction(contact,'contact');fraction(trust,'trust');fraction(separation,'separation');return diasporaConnection(current,nn(alpha)*contact*trust,beta,separation,years)}
+// §§37,42: six independent integration axes, each with its own drivers.
+export function socialIntegration(axes,years){if(axes.length!==6)throw new RangeError('six axes required');return axes.map(({current,alpha,contact,trust,beta,exclusion})=>{fraction(contact,'contact');fraction(trust,'trust');fraction(exclusion,'exclusion');return diasporaConnection(current,nn(beta)*exclusion,nn(alpha)*contact,trust,years)})}
+// §33: score only; persistence and formation decisions belong to world laws.
+export function ethnicFormationScore(values,weights){if(values.length!==5||weights.length!==5||values.some(v=>!Number.isFinite(v)||v<0||v>100))throw new RangeError('invalid formation inputs');return weightedMean(values,weights)}
