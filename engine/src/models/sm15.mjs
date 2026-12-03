@@ -43,3 +43,25 @@ export function healthcareCoverage(supply,demand){nonnegative(supply,'supply');n
 export function sharedHealthcare(supply,demands){const total=finite(demands.reduce((s,v)=>s+nonnegative(v,'demand'),0),'total');const c=healthcareCoverage(supply,total);return demands.map(v=>v*c)}
 // §40 independent public health axes.
 export function sanitationProfile(values){if(values.length!==6)throw new RangeError('six axes');return values.map(v=>fraction(v,'public health'))}
+
+// §43 generic compartment bookkeeping: externally supplied transition quantities.
+// Expected continuous counts; controller owns integer population changes.
+export function diseaseCompartmentBalance(state,flows){
+ const {S,E,I,R}=state;
+ const {exposed,progressed,recovered,waned,deaths}=flows;
+ [S,E,I,R,exposed,progressed,recovered,waned,deaths].forEach(v=>nonnegative(v,'population or flow'));
+ if(exposed>S||progressed>E||recovered+deaths>I||waned>R)throw new RangeError('flow exceeds source compartment');
+ return {S:S-exposed+waned,E:E-progressed+exposed,I:I-recovered-deaths+progressed,R:R-waned+recovered,deaths};
+}
+// §43 reconcile one disease's living population with its reported deaths.
+export function diseasePopulationResidual(before,after,deaths){
+ if(before.length!==4||after.length!==4)throw new RangeError('four living compartments');
+ const sum=a=>finite(a.reduce((s,v)=>s+nonnegative(v,'population'),0),'population');
+ return finite(sum(before)-sum(after)-nonnegative(deaths,'deaths'),'residual');
+}
+// §33 rediscovery changes accessibility, not total saved knowledge.
+export function rediscoveredKnowledge(saved,accessible,recovered){
+ [saved,accessible,recovered].forEach(v=>nonnegative(v,'knowledge'));
+ if(accessible>saved||recovered>saved-accessible)throw new RangeError('knowledge exceeds saved stock');
+ return {saved,accessible:accessible+recovered,dormant:saved-accessible-recovered};
+}
