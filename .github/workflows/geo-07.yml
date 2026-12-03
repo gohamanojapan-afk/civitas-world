@@ -6,6 +6,7 @@ on:
       - '.github/workflows/geo-07.yml'
       - 'scripts/enrich-land-connectivity.py'
       - 'scripts/build-water-connectivity.mjs'
+      - 'scripts/validate-multimodal-connectivity.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +21,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/build-water-connectivity.mjs
+      - run: python scripts/validate-multimodal-connectivity.py

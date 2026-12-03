@@ -186,3 +186,6 @@ Run 47058877469 and Pages 47058875588 passed: 29136 nodes, 83011 edges, 93 compo
 
 ## GEO-07 water-center topology candidate
 Physical edge run 47059994260 and Pages 47059992476 passed. Reuse sphericalGrid(100), verify all existing land IDs, coordinates and neighbor sets before deriving complement water-center nodes. Reciprocal water edges, shore transitions, components, distance and node accounting; verify 3943 coastal candidates. Complement includes potentially omitted small land and inland water; not verified ocean or navigability. No new permanent land IDs, no travel coefficients, no engine/Sandbox changes. Local CI only.
+
+## GEO-07 multimodal geometric route audit
+Water run 47060482181 and Pages 47060480365 passed: 70866 water candidates, 208198 water edges, 8791 transitions, 19 components. Combine 83011 land edges with water and transitions, assert 300000 unique edges and 100002 nodes (icosphere Euler topology). Dijkstra distance-only diagnostic: within-component land route, cross-component land failure, multimodal success and reverse distance symmetry. No gameplay travel cost, port access or navigability assumption. Local CI only; no engine/Sandbox changes.
