@@ -1,0 +1,34 @@
+name: Independent GitHub health check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: civitas-health-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read and isolated write probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/contents/health/probe.json?ref=main" --jq .content | base64 -d | grep -q CIVITAS_HEALTH_PROBE_V1
+          branch=health-probe
+          if ! gh api "repos/$REPO/git/ref/heads/$branch" >/dev/null 2>&1; then
+            sha=$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)
+            gh api -X POST "repos/$REPO/git/refs" -f ref="refs/heads/$branch" -f sha="$sha" >/dev/null
+          fi
+          path=health/heartbeat.json
+          payload=$(jq -nc --arg time "$(date -u +%FT%TZ)" --arg run "$GITHUB_RUN_ID" '{time:$time,run:$run}' | base64 -w0)
+          args=(-f message="Health probe $GITHUB_RUN_ID" -f branch="$branch" -f content="$payload")
+          if old=$(gh api "repos/$REPO/contents/$path?ref=$branch" --jq .sha 2>/dev/null); then args+=(-f sha="$old"); fi
+          gh api -X PUT "repos/$REPO/contents/$path" "${args[@]}" >/dev/null
+          gh api "repos/$REPO/contents/$path?ref=$branch" --jq .content | base64 -d | jq -e --arg run "$GITHUB_RUN_ID" '.run == $run'
