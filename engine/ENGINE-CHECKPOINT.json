@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24P",
-  "previousVerifiedCommit": "f92b5a2eb5638a4bd085e00f34b0e3f2dd3d7550",
-  "addedFunctions": 513,
-  "addedTests": 630,
-  "previousVerifiedAddedTests": 626,
+  "phase": "ME-24Q",
+  "previousVerifiedCommit": "3a362e535b18a92d951a3b30e359276b539dd50d",
+  "addedFunctions": 518,
+  "addedTests": 635,
+  "previousVerifiedAddedTests": 630,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24Q verify long runs and wire remaining coefficients",
+  "next": "ME-24R remaining parameter wiring and cross-model economic integration",
   "limitations": [
-    "Long-run tests are scripted two-region scenarios, not autonomous full-world simulation; remaining embedded coefficient review pending"
+    "Five configured kernels; institution eligibility supplied externally; no autonomous policy or credit decisions; full coefficient audit and world integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "3a362e535b18a92d951a3b30e359276b539dd50d"
+  "pendingVerificationCommit": "9f7385ff88fa221e2b792c3eabd76be607602627"
 }
