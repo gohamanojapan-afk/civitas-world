@@ -19,13 +19,13 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 11 | 農業革命 | 複数技術の相互作用による持続的農業生産性向上 | cross-layer pending | Further specification mapping and verification required |
 | 12 | 栄養需要 | 年齢・活動量・健康状態による栄養需要 | partial kernel | nutrientDemand |
 | 13 | 栄養分類 | エネルギー・蛋白質・脂質・微量栄養素の独立管理 | cross-layer pending | Further specification mapping and verification required |
-| 14 | 食糧消費 | 人口集団別の食糧消費と食文化 | pending | Further specification mapping and verification required |
+| 14 | 食糧消費 | 人口集団別の食糧消費と食文化 | partial kernel | foodPreferenceShares (candidate utilities; affordability and supply constraints pending) |
 | 15 | 栄養充足 | 栄養素別充足率と栄養不足の評価 | partial kernel | nutrientAdequacy |
 | 16 | 栄養蓄積 | 短期的食糧不足と慢性的栄養障害の分離 | partial kernel | nutritionState |
 | 17 | 栄養と人口 | 栄養状態による出生・死亡・健康・成長への影響 | cross-layer pending | Further specification mapping and verification required |
 | 18 | 栄養と労働 | 栄養状態による労働能力・学習能力への影響 | partial kernel | effectiveLabor |
 | 19 | 食糧格差 | 階級・地域・所得・法的身分による食糧アクセス格差 | partial kernel | affordableFood |
-| 20 | 食生活変化 | 所得・文化・価格・交易による食生活変化 | pending | Further specification mapping and verification required |
+| 20 | 食生活変化 | 所得・文化・価格・交易による食生活変化 | partial kernel | dietSharesAfter (candidate relaxation; sector coupling pending) |
 | 21 | 食糧保存則 | 生産・消費・備蓄・輸送・廃棄による食糧収支 | partial kernel | foodAfterFlows |
 | 22 | 食糧備蓄 | 家庭・企業・共同体・政府による独立備蓄 | cross-layer pending | Further specification mapping and verification required |
 | 23 | 備蓄目標 | 二年分の戦略備蓄を暫定政策目標とし実際の備蓄量と分離 | partial kernel | reserveTarget |
@@ -41,14 +41,14 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 33 | 農業収益 | 農業売上・投入費・地代・賃金・税・債務による農業収益 | partial kernel | farmProfit |
 | 34 | 農業投資 | 農業収益・資金・信用・期待による農業投資 | partial kernel | feasibleFarmInvestment |
 | 35 | 土地所有 | 土地所有・耕作・収益・地代・徴税権の分離 | cross-layer pending | Further specification mapping and verification required |
-| 36 | 農村階級 | 地主・農民・労働者などの所得・資産・政治力変化 | pending | Further specification mapping and verification required |
+| 36 | 農村階級 | 地主・農民・労働者などの所得・資産・政治力変化 | partial kernel | distributeFarmSurplus (exact minor units; class wealth and political influence pending) |
 | 37 | 農業労働移動 | 農業生産性向上による他産業への労働移動 | partial kernel | requiredFarmLabor |
 | 38 | 食糧政策 | 補助金・備蓄放出・配給・関税・輸出制限を許容 | cross-layer pending | Further specification mapping and verification required |
 | 39 | 飢饉分類 | 生産不足・物流途絶・購買力喪失・制度的排除による飢饉 | cross-layer pending | Further specification mapping and verification required |
 | 40 | 飢饉判定 | 栄養不足の深刻度・対象人口・持続期間による飢饉判定 | partial kernel | famineSeverity |
 | 41 | 飢饉連鎖 | 栄養不足・労働力低下・生産減少の自己増幅 | partial kernel | illustrative feedback integration test |
 | 42 | 救援活動 | 国内外の食糧援助・輸送・配給・資金支援 | partial kernel | effectiveFoodAid |
-| 43 | 食糧と政治 | 食糧価格・栄養格差・政策対応による政治的影響 | pending | Further specification mapping and verification required |
+| 43 | 食糧と政治 | 食糧価格・栄養格差・政策対応による政治的影響 | partial kernel | foodGrievance (candidate index; no political outcome selection) |
 | 44 | 食糧と移住 | 食糧不足による移住圧力と移動可能性の分離 | cross-layer pending | Further specification mapping and verification required |
 | 45 | 農業崩壊 | 戦争・災害・労働力喪失・設備破壊による農業崩壊 | partial kernel | farmInfrastructureProfile (independent axes; damage dynamics pending) |
 | 46 | 農業復興 | 種子・技能・設備・資金・土地回復による農業復興 | partial kernel | farmRecoveryCapacity |
