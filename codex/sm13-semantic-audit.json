@@ -313,7 +313,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeSharedResourceLedger"
         }
       ],
@@ -485,7 +485,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeSharedResourceLedger"
         }
       ],
@@ -498,9 +498,15 @@
       "name": "軍事物資保存",
       "description": "軍事物資の生産・消費・損失の整合管理",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
+          "symbol": "validateResourceBalance"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 34,
@@ -544,9 +550,15 @@
       "name": "軍事技術",
       "description": "軍事知識・実用技術・生産能力・普及を分離",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
+          "symbol": "describeKnowledgeContinuity"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 38,
@@ -1129,7 +1141,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeInstitutionSplit"
         }
       ],
@@ -1305,7 +1317,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeDiplomaticChange"
         }
       ],
@@ -1359,7 +1371,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeCoalitionRegistry"
         }
       ],
@@ -1407,7 +1419,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeContinuationDecision"
         }
       ],
@@ -1439,7 +1451,7 @@
       "references": [
         {
           "file": "codex/src/war-state-continuity.mjs",
-          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "blob": "e8f671da673bd59437e5c0147f22fac57cb97019",
           "symbol": "describeCeasefireReview"
         }
       ],
