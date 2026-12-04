@@ -24,8 +24,8 @@ def build(earth, elevation):
                 raise ValueError("Invalid land sample count "+i)
             if n:
                 m,a,b,d=values
-                if not all(isinstance(x,(int,float)) and math.isfinite(x) for x in values) or not -12000<=a<=m<=b<=9000 or not math.isclose(b-a,d,abs_tol=.01):
-                    raise ValueError("Invalid land sample "+i)
+                if not all(isinstance(x,(int,float)) and math.isfinite(x) for x in values) or not -12000<=a<=b<=9000 or not a-.005001<=m<=b+.005001 or not math.isclose(b-a,d,abs_tol=.01):
+                    raise ValueError(f"Invalid land sample {i}: {values}")
                 row["landTerrainEstimate"]=classify(m,d)
             else:
                 if any(x is not None for x in values): raise ValueError("Unexpected land sample "+i)
