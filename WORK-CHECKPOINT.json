@@ -94,7 +94,8 @@
     "GEO-09 sequential equivalence run 47104184144 and Pages 47104182807 passed 174816 comparisons. Refactored both loaders to share one permanent ID set and common indexing/lookup implementation.",
     "GEO-09 shared identity test 47143933882 and Pages 47143931784 passed. Added independent GEO-01 desktop/mobile viewport browser smoke workflow.",
     "GEO-01 browser run 47144561598 failed before browser startup: Playwright 1.51.1 unsupported on Ubuntu 26.04; Pages 47144558649 passed. Pin Ubuntu 24.04 and update Playwright to 1.56.1; retest pending.",
-    "GEO-01 browser run 47145023496 and Pages 47145021649 passed; startup 653ms desktop, 565ms mobile viewport in CI. Added full permanent identity and save/restore roundtrip browser checks."
+    "GEO-01 browser run 47145023496 and Pages 47145021649 passed; startup 653ms desktop, 565ms mobile viewport in CI. Added full permanent identity and save/restore roundtrip browser checks.",
+    "GEO-01 save/restore run 47147626595 and Pages 47147622566 passed, all 29136 permanent identities and complete saved state in both viewports. GEO-02 browser terrain detail reference assertions added; execution pending."
   ],
   "unverified": [
     "browser runtime",

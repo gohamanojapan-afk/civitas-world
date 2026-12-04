@@ -254,3 +254,6 @@ Browser run 47144561598 failed during Chromium installation on Ubuntu 26.04, bef
 
 ## GEO-01 save/restore acceptance
 Browser run 47145023496 and Pages 47145021649 passed. CI startup 653ms desktop and 565ms mobile viewport, not device measurements. Extend browser test to compare all permanent tile identities and regions with fixed Earth after seed regeneration, download save, regenerate another seed, restore and compare full saved state. No observer changes. Retest pending.
+
+## GEO-02 terrain reference browser acceptance
+GEO-01 save/restore run 47147626595 and Pages 47147622566 passed in both viewports, all 29136 permanent identities and complete saved state. Startup 787/736ms in CI. Extend browser acceptance to compare selected tile ETOPO sample elevation, relief, estimated class and seabed warning against terrain sidecar. No model state or observer changes; land-only sampling and full geographic acceptance remain pending.

@@ -17,6 +17,18 @@ try{
   const box=await canvas.boundingBox(),r=348*(90-earth.lat)/180,lon=earth.lon*Math.PI/180;
   await canvas.click({position:{x:(360+r*Math.sin(lon))*box.width/720,y:(360+r*Math.cos(lon))*box.height/720}});
   assert.notEqual(await page.locator("#detail").innerText(),"地図を選択してください");
+  const selectedId=await page.locator("#detail dt").filter({hasText:/^タイルID$/}).locator("xpath=following-sibling::dd[1]").innerText();
+  const reference=await page.evaluate(async id=>{
+    const data=await fetch("./world/data/terrain-v1.json").then(r=>r.json());
+    return data.tiles.find(t=>t.id===id);
+  },selectedId);
+  assert(reference,"Selected tile must have a terrain reference");
+  const detail=label=>page.locator("#detail dt").filter({hasText:label}).locator("xpath=following-sibling::dd[1]").innerText();
+  assert.equal(await detail(/^標高（標本平均）$/),reference.elevationM+" m（ETOPO）");
+  assert.equal(await detail(/^標本起伏$/),reference.reliefM+" m");
+  assert.equal(await detail(/^地形推定$/),({plain:"平野",hills:"丘陵",mountain:"山岳"})[reference.terrainEstimate]);
+  assert.match(await page.locator("#detail").innerText(),/標本には海底が含まれる可能性/);
+  console.log(JSON.stringify({viewport,terrainReference:true,selectedId}));
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
