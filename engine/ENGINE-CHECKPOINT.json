@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23N",
-  "previousVerifiedCommit": "a8782fbabdce330dcd94e899beee6b266008fd00",
-  "addedFunctions": 469,
-  "addedTests": 523,
-  "previousVerifiedAddedTests": 512,
+  "phase": "ME-23O",
+  "previousVerifiedCommit": "71c04688e75ac6c7a5885cf1ebb91c67cb0efbb1",
+  "addedFunctions": 474,
+  "addedTests": 529,
+  "previousVerifiedAddedTests": 523,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23O SM05 remaining urban and economic dynamics",
+  "next": "ME-23P SM05 recovery and economic feedback",
   "limitations": [
-    "SM05 47 partial, 23 pending",
-    "Candidate utilities; actual flows, shared allocation and state updates pending"
+    "SM05 53 partial, 17 pending",
+    "Profiles use externally normalized inputs; growth diagnostic not endogenous dynamics"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "71c04688e75ac6c7a5885cf1ebb91c67cb0efbb1"
+  "pendingVerificationCommit": "0152aaa60abcbfd9cd5296b94111ca46fe984562"
 }
