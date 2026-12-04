@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23G",
-  "previousVerifiedCommit": "e8a665a0c751bb94cc323fbec14f927e58abb6db",
-  "addedFunctions": 440,
-  "addedTests": 484,
-  "previousVerifiedAddedTests": 479,
+  "phase": "ME-23H",
+  "previousVerifiedCommit": "715304ddc1116b05f06a4176f6f5ae2cc24f40a5",
+  "addedFunctions": 444,
+  "addedTests": 490,
+  "previousVerifiedAddedTests": 484,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23H remaining SM03 migration and ethnicity kernels",
+  "next": "ME-23I SM04 remaining food kernels",
   "limitations": [
-    "SM03 33 partial, 14 cross-layer pending, 5 pending",
-    "Externally supplied targets, capacities and retention; actual demographic feedback and recovery pending"
+    "SM03 37 partial, 14 cross-layer pending, 1 pending (45 emergent history)",
+    "Candidate scores; actual migration, genealogy and state formation coupling pending"
   ],
   "checklistIdentityMatched": 1767
 }
