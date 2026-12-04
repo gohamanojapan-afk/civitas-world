@@ -26,7 +26,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 18 | 移住制約 | 資金・交通容量・入国制度・受入能力による移住制約 | partial kernel | constrainedMigration |
 | 19 | 移住収支 | 出発地・移動中・目的地の人口保存 | partial kernel | migrationTransitBalance |
 | 20 | 難民発生 | 戦争・迫害・災害・経済崩壊による非自発的移動 | partial kernel | refugeeHazard, evacuationBalance |
-| 21 | 難民連鎖 | 受入地域の負担と二次移住を許容し紛争を必然化しない | pending | No verified dedicated kernel in this audit |
+| 21 | 難民連鎖 | 受入地域の負担と二次移住を許容し紛争を必然化しない | partial kernel | refugeeReceptionProfile (shortfalls only; secondary migration and benefits pending) |
 | 22 | 離散共同体 | 故郷との送金・文化・宗教・政治・人的交流の維持 | partial kernel | diasporaConnection |
 | 23 | 帰還移住 | 安全回復・故郷への帰属・資産・政策による帰還 | partial kernel | returnMigrationUtility (candidate weights; actual flows pending) |
 | 24 | 移民資産 | 移住者の資産・技能・知識・文化・思想の移転 | partial kernel | splitAdditiveStocks; asset types pending |
@@ -36,11 +36,11 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 28 | 帰属意識 | 正式仕様12-Bの十一種類の独立した帰属意識 | cross-layer pending | identity schema |
 | 29 | 世代継承 | 家庭・教育・共同体・社会環境による世代間継承 | partial kernel | inheritedIdentity |
 | 30 | 言語変化 | 母語・共通語・多言語能力・言語交代の独立管理 | partial kernel | languageProficiency; mother tongue tracking pending |
-| 31 | 婚姻交流 | 婚姻・家族形成による人口集団間の交流 | pending | No verified dedicated kernel in this audit |
+| 31 | 婚姻交流 | 婚姻・家族形成による人口集団間の交流 | partial kernel | marriageContactPotential (candidate; genealogy pending) |
 | 32 | 文化的融合 | 接触・世代交代・相互受容による文化的融合 | partial kernel | culturalDistance |
 | 33 | 民族形成 | 持続的な共同体意識・文化的特徴・自己認識による新民族形成 | partial kernel | ethnicFormationScore; persistence delegated |
-| 34 | 民族分岐 | 地域分離・言語変化・歴史経験による民族分岐 | pending | No verified dedicated kernel in this audit |
-| 35 | 民族復興 | 休眠した民族・言語・帰属意識の再活性化 | pending | No verified dedicated kernel in this audit |
+| 34 | 民族分岐 | 地域分離・言語変化・歴史経験による民族分岐 | partial kernel | ethnicDivergenceScore (candidate; no forced split) |
+| 35 | 民族復興 | 休眠した民族・言語・帰属意識の再活性化 | partial kernel | ethnicRevivalScore (candidate; historical storage pending) |
 | 36 | 民族系譜 | 新民族の複数起源と旧民族の永久ID保存 | cross-layer pending | genealogy storage |
 | 37 | 社会統合 | 経済・言語・法的・政治的・文化的・帰属意識の六分野を分離 | partial kernel | socialIntegration |
 | 38 | 法的身分 | 法的身分・実際の権利・民族・階級を独立管理 | cross-layer pending | legal status schema |
