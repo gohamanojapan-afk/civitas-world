@@ -41,3 +41,11 @@ assert.deepEqual(landRef.landTerrain("a"),{sampleCount:2,elevationM:-10,reliefM:
 assert.equal(landRef.landTerrain("b").elevationM,null);
 assert.equal(landRef.landTerrain("c"),null);
 assert.throws(()=>absent.basinTile("invalid"));
+
+const resourceRows=earth.tiles.map(t=>({id:t.id,coverage:"unknown",mineralOccurrenceIds:t.id==="a"?["mrds:1"]:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}));
+const resourceRef=createIntegratedGeographyReference(earth,{resources:{tiles:resourceRows}});
+assert.deepEqual(resourceRef.resourceEvidence("a").mineralOccurrenceIds,["mrds:1"]);
+assert.equal(resourceRef.resourceEvidence("b").coverage,"unknown");
+assert.equal(absent.resourceEvidence("a"),null);
+assert.throws(()=>resourceRef.resourceEvidence("invalid"));
+assert.throws(()=>resourceRef.resourceEvidence("a").mineralOccurrenceIds.push("mrds:2"));
