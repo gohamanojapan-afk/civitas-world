@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24M",
-  "previousVerifiedCommit": "58700d2d5d23f68c24d6607740046551bc70164f",
-  "addedFunctions": 510,
-  "addedTests": 619,
-  "previousVerifiedAddedTests": 615,
+  "phase": "ME-24N",
+  "previousVerifiedCommit": "87993535e87e35516af4b916a699b03960d7ba84",
+  "addedFunctions": 511,
+  "addedTests": 623,
+  "previousVerifiedAddedTests": 619,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24N connect projection to atomic ledger and remaining coefficient review",
+  "next": "ME-24O multi-region transfer integration and coefficient review",
   "limitations": [
-    "Existing scoped ledger extended; world controller authorization, unit conversion and global integration pending"
+    "Local annual proposal uses conservative integer rounding (fractional harvest disclosed, not carried forward); external transfers excluded; controller must authorize and commit fresh proposals; global integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "87993535e87e35516af4b916a699b03960d7ba84"
+  "pendingVerificationCommit": "22d3bbaa8ce5a753a2d599ba2d14854db3813339"
 }
