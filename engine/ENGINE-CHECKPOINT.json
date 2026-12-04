@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24Q",
-  "previousVerifiedCommit": "3a362e535b18a92d951a3b30e359276b539dd50d",
-  "addedFunctions": 518,
-  "addedTests": 635,
-  "previousVerifiedAddedTests": 630,
+  "phase": "ME-24R",
+  "previousVerifiedCommit": "9f7385ff88fa221e2b792c3eabd76be607602627",
+  "addedFunctions": 519,
+  "addedTests": 638,
+  "previousVerifiedAddedTests": 635,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24R remaining parameter wiring and cross-model economic integration",
+  "next": "ME-24S integrate economic stock and financial conservation",
   "limitations": [
-    "Five configured kernels; institution eligibility supplied externally; no autonomous policy or credit decisions; full coefficient audit and world integration pending"
+    "Technology productivity gain supplied externally; candidate multiplicative coupling; no state writes; remaining coefficient audit and global integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "9f7385ff88fa221e2b792c3eabd76be607602627"
+  "pendingVerificationCommit": "776297ff132da67a32ed53555247e767d3477fc3"
 }
