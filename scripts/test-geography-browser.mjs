@@ -47,7 +47,7 @@ try{
   assert(soil);
   for(const [key,label,unit] of [["pH","pH",""],["organicCarbonGKg","有機炭素"," g/kg"],["sandPercent","砂","%"],["clayPercent","粘土","%"]]){
     const expected=label+"："+(soil[key]==null?"未取得":soil[key]+unit);
-    await page.locator("#detail div").filter({hasText:new RegExp("^"+expected.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\  await page.locator("#zoomIn").click();")+"$")}).waitFor({timeout:30000});
+    await page.locator("#detail div").filter({hasText:new RegExp("^"+expected.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")+"$")}).waitFor({timeout:30000});
   }
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
