@@ -40,6 +40,15 @@ try{
     const actual=await field.innerText();
     for(const id of water.link[key])if(water.names[id])assert(actual.includes(water.names[id]),actual);
   }
+  const soil=await page.evaluate(async id=>{
+    const d=await fetch("./world/data/soil-vegetation-v1.json").then(r=>r.json());
+    return d.tiles.find(t=>t.id===id).soil;
+  },selectedId);
+  assert(soil);
+  for(const [key,label,unit] of [["pH","pH",""],["organicCarbonGKg","有機炭素"," g/kg"],["sandPercent","砂","%"],["clayPercent","粘土","%"]]){
+    const expected=label+"："+(soil[key]==null?"未取得":soil[key]+unit);
+    await page.locator("#detail div").filter({hasText:new RegExp("^"+expected.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\  await page.locator("#zoomIn").click();")+"$")}).waitFor({timeout:30000});
+  }
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
