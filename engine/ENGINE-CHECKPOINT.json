@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23K",
-  "previousVerifiedCommit": "00c5e6839255e021a9e2670457456bac933f4f13",
-  "addedFunctions": 457,
-  "addedTests": 507,
-  "previousVerifiedAddedTests": 502,
+  "phase": "ME-23L",
+  "previousVerifiedCommit": "5639cf42fd63b93b5e17f844de834598078f3871",
+  "addedFunctions": 461,
+  "addedTests": 512,
+  "previousVerifiedAddedTests": 507,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23L SM05 industrial scale and production alternatives",
+  "next": "ME-23M SM05 firm formation, labor mobility and asset succession",
   "limitations": [
-    "SM05 35 partial, 35 pending",
-    "External thresholds, weights, eligibility and persistence; no city state mutation or metropolitan designation"
+    "SM05 39 partial, 31 pending",
+    "Recipe outputs are alternatives not additive; joint inventory allocation pending; candidate scale and cluster weights"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "5639cf42fd63b93b5e17f844de834598078f3871"
+  "pendingVerificationCommit": "a8782fbabdce330dcd94e899beee6b266008fd00"
 }
