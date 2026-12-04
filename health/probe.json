@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "repository": "gohamanojapan-afk/civitas-world",
+  "marker": "CIVITAS_HEALTH_PROBE_V1",
+  "purpose": "Read-only connector and public web comparison; not a live status result"
+}
