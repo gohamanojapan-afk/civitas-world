@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/build-basins.py'
       - 'scripts/validate-basin-network.py'
+      - 'scripts/test-basin-reference.mjs'
+      - 'world/basin-reference.mjs'
       - '.github/workflows/geo-03-basins.yml'
   workflow_dispatch:
 permissions:
@@ -38,7 +40,8 @@ jobs:
         run: BASIN_LEVEL=6 python scripts/build-basins.py /tmp/basins/*.zip
       - name: Validate upstream order and synthetic tracer conservation
         run: python scripts/validate-basin-network.py
-          node scripts/test-basin-reference.mjs
+      - name: Validate read-only basin reference
+        run: node scripts/test-basin-reference.mjs
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'
