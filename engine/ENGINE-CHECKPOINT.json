@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24G",
-  "previousVerifiedCommit": "f3a79d58ff323ea1fd4b395a71ee532961e8aef8",
-  "addedFunctions": 497,
-  "addedTests": 582,
-  "previousVerifiedAddedTests": 573,
+  "phase": "ME-24H",
+  "previousVerifiedCommit": "062f6a0e2322483e07a5806f012a88034b04cdbd",
+  "addedFunctions": 500,
+  "addedTests": 591,
+  "previousVerifiedAddedTests": 582,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24H SM13–15 source parameters",
+  "next": "ME-24I SM16–18 source parameters",
   "limitations": [
-    "SM10–12 numerical source candidates externalized; no artificial entity caps added; runtime wiring pending"
+    "SM13–15 source coefficients externalized; historical frontier multiplier stored separately; disease-specific rates not invented; runtime wiring pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "062f6a0e2322483e07a5806f012a88034b04cdbd"
+  "pendingVerificationCommit": "356206e7db0afb572cb9011cde5c0a77fe286b93"
 }
