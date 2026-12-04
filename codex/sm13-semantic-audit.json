@@ -618,9 +618,15 @@
       "name": "人口損失",
       "description": "軍事的損失・民間人被害・疾病・飢饉の分離",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "describeLossCategories"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 43,
@@ -758,9 +764,15 @@
       "name": "戦争政治",
       "description": "戦争疲労による政府不信・政権交代・政治運動",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "describePoliticalConsequences"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 51,
@@ -872,9 +884,15 @@
       "name": "占領行政",
       "description": "占領地の徴税・司法・公共サービス能力",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "describeCivilAdministration"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 57,
@@ -899,9 +917,15 @@
       "name": "占領抵抗",
       "description": "自治・独立・旧国家復興運動との接続",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "describeAutonomyMovements"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 59,
@@ -1494,9 +1518,15 @@
       "name": "戦後国際秩序",
       "description": "講和後の外交・国際共同体・覇権関係の再編",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "describePostwarOrder"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 97,
@@ -1629,9 +1659,15 @@
       "name": "文明解放戦争",
       "description": "原初文明の解放運動と戦争を接続",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "reviewHistoricalMovement"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 105,
@@ -1639,9 +1675,15 @@
       "name": "三度の失敗",
       "description": "同一解放運動の三度の終結戦争失敗による方針転換",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "reviewHistoricalMovement"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 106,
@@ -1649,9 +1691,15 @@
       "name": "失敗判定",
       "description": "個別戦闘・一時停戦を解放戦争失敗回数に含めない",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "reviewHistoricalMovement"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 107,
@@ -1659,9 +1707,15 @@
       "name": "権威移転",
       "description": "解放失敗後の権威機関移転・再建との接続",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-civilian-governance.mjs",
+          "blob": "34ecb7e137f96a97efabe66e2fb67def22a8d2c2",
+          "symbol": "describeAuthorityReview"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 108,
