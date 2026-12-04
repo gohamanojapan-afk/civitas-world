@@ -5,3 +5,6 @@ test('coalition registry rejects conflicting membership',()=>{const x={warId:'w'
 test('continuation requires decision',()=>assert.equal(m.describeContinuationDecision({warId:'w',assessmentRef:'a',decisionRef:'d'}).automaticContinuation,false));
 test('ceasefire review not automatic',()=>assert.equal(m.describeCeasefireReview({warId:'w',ceasefireRef:'c',decisionRef:'d'}).automaticResumption,false));
 test('ledger not falsely verified',()=>assert.equal(m.describeSharedResourceLedger({regionId:'r',civilianRef:'c',otherDemandRef:'o',ledgerRef:'l'}).balanceVerified,false));
+
+test('exact resource conservation',()=>{const x={opening:10n,received:2n,used:3n,lost:1n,closing:8n,ledgerRef:'l',resourceId:'r'};assert.equal(m.validateResourceBalance(x).balanceVerified,true);assert.throws(()=>m.validateResourceBalance({...x,closing:9n}));assert.throws(()=>m.validateResourceBalance({...x,lost:-1n}))});
+test('knowledge and application remain independent',()=>{const x=m.describeKnowledgeContinuity({knowledgeRef:'k',applicationRef:'a',productionRef:'p',diffusionRef:'d'});assert.equal(x.owner,'SM-15');assert.equal(x.committed,false)});
