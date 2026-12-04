@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23R",
-  "previousVerifiedCommit": "a5a3030c00bbc780f5ac7c05bedaec6b3a3bd97b",
-  "addedFunctions": 485,
-  "addedTests": 546,
-  "previousVerifiedAddedTests": 541,
+  "phase": "ME-23S",
+  "previousVerifiedCommit": "a6928346e1c9c012876b0261f6db6f008fc6d1b9",
+  "addedFunctions": 486,
+  "addedTests": 549,
+  "previousVerifiedAddedTests": 546,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23S SM05 remaining enterprise forms and integration",
+  "next": "ME-24 coefficient review and model integration",
   "limitations": [
-    "SM05 64 partial, 6 pending",
-    "Candidate technology multiplier; legal reorganization and actual local economic flows pending"
+    "SM05 65 partial, 5 pending",
+    "Enterprise forms use external eligibility and candidate weights; remaining cross-layer items pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "a6928346e1c9c012876b0261f6db6f008fc6d1b9"
+  "pendingVerificationCommit": "19af0a601f4bcdfca43d633b0991ac1523c62114"
 }
