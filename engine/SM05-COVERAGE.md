@@ -10,16 +10,16 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 2 | 都市階層 | 集落・村・町・街・小都市・中都市・大都市・都市圏の可逆的発展 | partial | urbanPopulationTier; urbanTierAfter (external persistence tracking) |
 | 3 | 都市機能 | 人口規模と行政・商業・工業・学術・宗教などの都市機能を分離 | partial | urbanFunctionProfile (ten independent axes) |
 | 4 | 都市収容能力 | 住宅・食糧・水・雇用・公共サービス・交通による動的収容能力 | partial | physicalUrbanCapacity |
-| 5 | 都市成長 | 出生・死亡・移住・雇用・住宅開発による都市成長 | pending | Further mapping and verification required |
+| 5 | 都市成長 | 出生・死亡・移住・雇用・住宅開発による都市成長 | partial | urbanMigrationSignals (normalized inputs; SM03 owns population) |
 | 6 | 都市集積 | 企業・労働者・市場・知識の集積による生産性向上 | partial | urbanAgglomeration |
 | 7 | 都市過密 | 地価・住宅費・混雑・環境負荷による集積の不経済 | partial | urbanCongestion |
 | 8 | 都市圏形成 | 通勤・交易・物流・生活圏による行政境界を越えた都市圏形成 | partial | urbanLinkage |
 | 9 | 都市間競争 | 雇用・賃金・教育・文化・交通・生活費による都市間競争 | partial | urbanAttractiveness |
-| 10 | 首都機能 | 首都・最大都市・経済中心・宗教中心・学術中心の分離 | pending | Further mapping and verification required |
+| 10 | 首都機能 | 首都・最大都市・経済中心・宗教中心・学術中心の分離 | partial | urbanCenterProfile (independent IDs; designation external) |
 | 11 | 都市縮小 | 人口流出・産業衰退・財政悪化による都市階層の降格 | partial | urbanTierAfter (demographic and fiscal coupling pending) |
 | 12 | 都市再生 | 既存設備・文化遺産・新産業・交通再建による都市復興 | pending | Further mapping and verification required |
-| 13 | 産業分類 | 十二種類の基本産業と新産業の自然成立 | pending | Further mapping and verification required |
-| 14 | 生産階層 | 一次資源・基礎素材・加工製品・高度製品の四層生産構造 | pending | Further mapping and verification required |
+| 13 | 産業分類 | 十二種類の基本産業と新産業の自然成立 | partial | INDUSTRY_CLASSES; industryClassification (new IDs permitted) |
+| 14 | 生産階層 | 一次資源・基礎素材・加工製品・高度製品の四層生産構造 | partial | industryClassification (four material layers; network coupling pending) |
 | 15 | 生産関数 | 労働・資本・土地・技術・中間投入財による生産 | partial | potentialIndustrialOutput |
 | 16 | 生産制約 | 必須投入財・設備・技能・資金による生産制約 | partial | constrainedIndustrialOutput, industrialInputRequirements |
 | 17 | 生産設備 | 設備容量・稼働率・劣化・技術適合性の分離 | partial | effectiveFacilityCapacity |
@@ -61,8 +61,8 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 53 | 経済統合 | 関税・市場統合・制度・物流費の変化による経済統合効果 | partial | landedImportPrice |
 | 54 | 実質生産 | 名目生産額・実質生産額・物理的生産量を分離 | partial | realValueAdded |
 | 55 | 付加価値 | 中間投入の二重計上を防止した付加価値集計 | partial | aggregateValueAdded, perCapitaOutput |
-| 56 | 生活水準 | 所得・物価・住宅・公共サービス・栄養・余暇による生活水準 | pending | Further mapping and verification required |
-| 57 | 経済成長 | 労働・資本・技術・産業構造による経済成長 | pending | Further mapping and verification required |
+| 56 | 生活水準 | 所得・物価・住宅・公共サービス・栄養・余暇による生活水準 | partial | livingStandardProfile (normalized axes; group aggregation pending) |
+| 57 | 経済成長 | 労働・資本・技術・産業構造による経済成長 | partial | realOutputGrowth (diagnostic only; endogenous drivers pending) |
 | 58 | 景気循環 | 需要・在庫・投資・雇用・信用の相互作用による内生的景気循環 | pending | Further mapping and verification required |
 | 59 | 国家分裂 | 国内供給網の国際化と関税・通貨・制度変更による経済変化 | partial | landedImportPrice (partial) |
 | 60 | 経済的自立 | 政治的独立と経済的自立性を分離 | partial | economicAutonomyProfile (independent axes) |
