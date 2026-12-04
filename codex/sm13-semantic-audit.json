@@ -1,6 +1,6 @@
 {
   "sourceBlob": "d93faf1693cce3c53dce1f05fa56f63c1263aa52",
-  "note": "Candidate references only, not semantic certification. Unmapped means no reference in eight reviewed modules, not absence across repository.",
+  "note": "Candidate references only, not semantic certification. Unmapped means no reference in eight reviewed modules, not absence across repository. Batch 108 adds numerical evidence only; no runtime wiring. Finance uses bigint minor units, normalized profiles use 0–1; world-law adapters may use 0–100 or number, conversion unresolved.",
   "rows": [
     {
       "ordinal": 1,
@@ -277,6 +277,12 @@
           "file": "codex/src/war-economic-continuity.mjs",
           "blob": "c447b99df3f9d907631cb73853a2b066d6ed1f00",
           "symbol": "validatePopulationPartition"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "populationTransfer",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -324,9 +330,16 @@
       "name": "軍事財政",
       "description": "軍事支出を金融財政台帳に接続",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "warFiscalBalance",
+          "layer": "ME"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 24,
@@ -334,9 +347,16 @@
       "name": "戦争資金",
       "description": "徴税・国債・外国援助による戦争資金調達",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "warFiscalBalance",
+          "layer": "ME"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 25,
@@ -349,6 +369,12 @@
           "file": "codex/src/war-economic-continuity.mjs",
           "blob": "c447b99df3f9d907631cb73853a2b066d6ed1f00",
           "symbol": "describeWarDebtContinuity"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "outstandingWarDebt",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -381,6 +407,12 @@
           "file": "codex/src/war-society.mjs",
           "blob": "3fddd2b66665b3c379b5cbf54c36c8a38d242f39",
           "symbol": "proposeDemobilization"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "populationTransfer",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -525,6 +557,18 @@
           "file": "codex/src/war-social-continuity.mjs",
           "blob": "c25ba51da330818e0358dee48455372586137877",
           "symbol": "describeFatigueEvidence"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "warFatigueAfter",
+          "layer": "ME"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "socialBurden",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -557,6 +601,12 @@
           "file": "codex/src/war-social-continuity.mjs",
           "blob": "c25ba51da330818e0358dee48455372586137877",
           "symbol": "describeFatigueEvidence"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "warFatigueAfter",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -631,6 +681,12 @@
           "file": "codex/src/war-social-continuity.mjs",
           "blob": "c25ba51da330818e0358dee48455372586137877",
           "symbol": "describeCivilianAssetLoss"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "capitalLossProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -663,6 +719,12 @@
           "file": "codex/src/war-social-continuity.mjs",
           "blob": "c25ba51da330818e0358dee48455372586137877",
           "symbol": "describeCivilianAssetLoss"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "capitalLossProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -679,6 +741,12 @@
           "file": "codex/src/war-society.mjs",
           "blob": "3fddd2b66665b3c379b5cbf54c36c8a38d242f39",
           "symbol": "assessWarSupport"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "warSocialProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -705,6 +773,12 @@
           "file": "codex/src/war-social-continuity.mjs",
           "blob": "c25ba51da330818e0358dee48455372586137877",
           "symbol": "describeTerritorialLayers"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "territorialStateProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -721,6 +795,12 @@
           "file": "codex/src/war-society.mjs",
           "blob": "3fddd2b66665b3c379b5cbf54c36c8a38d242f39",
           "symbol": "assessOccupationPolicy"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "occupationPolicyProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -737,6 +817,12 @@
           "file": "codex/src/war-society.mjs",
           "blob": "3fddd2b66665b3c379b5cbf54c36c8a38d242f39",
           "symbol": "assessOccupationPolicy"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "occupationPolicyProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -769,6 +855,12 @@
           "file": "codex/src/war-society.mjs",
           "blob": "3fddd2b66665b3c379b5cbf54c36c8a38d242f39",
           "symbol": "assessOccupationFinance"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "occupationFiscalBalance",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -790,9 +882,16 @@
       "name": "占領住民支持",
       "description": "住民支持・服従・無関心・反対を分離",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "residentResponseProfile",
+          "layer": "ME"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 58,
@@ -1176,6 +1275,12 @@
           "file": "codex/src/war-political-continuity.mjs",
           "blob": "0ea1d8815cbd34c28080fc72eb9cec06ed3f7dd4",
           "symbol": "describeHistoricalConflictScope"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "worldWarScale",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -1318,6 +1423,12 @@
           "file": "codex/src/war-peace-continuity.mjs",
           "blob": "a371576072f37f7a77cc41a2c02f095768df0fdc",
           "symbol": "describeVictoryDimensions"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "warOutcomeProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -1366,6 +1477,12 @@
           "file": "codex/src/war-peace-continuity.mjs",
           "blob": "a371576072f37f7a77cc41a2c02f095768df0fdc",
           "symbol": "describePeaceCompliance"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "peaceDurability",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -1392,6 +1509,12 @@
           "file": "codex/src/war-transition.mjs",
           "blob": "991c64876725a9567884dc1bd3cb57bccabd3dd1",
           "symbol": "assessRecoveryResources"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "recoveryCapacity",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -1472,6 +1595,12 @@
           "file": "codex/src/war-peace-continuity.mjs",
           "blob": "a371576072f37f7a77cc41a2c02f095768df0fdc",
           "symbol": "describePostwarSociety"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "civilizationRecoveryProfile",
+          "layer": "ME"
         }
       ],
       "complete": false,
@@ -1483,9 +1612,16 @@
       "name": "文明復興",
       "description": "宗教・学術・文化・経済の独立した復興",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "civilizationRecoveryProfile",
+          "layer": "ME"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 104,
@@ -1586,6 +1722,12 @@
           "file": "codex/src/war-peace-continuity.mjs",
           "blob": "a371576072f37f7a77cc41a2c02f095768df0fdc",
           "symbol": "describeWarMemory"
+        },
+        {
+          "file": "engine/src/models/sm13.mjs",
+          "blob": "57eddd796b4c1802ef060a695c72d7cd609b8463",
+          "symbol": "historicalWarEvaluation",
+          "layer": "ME"
         }
       ],
       "complete": false,
