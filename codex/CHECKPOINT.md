@@ -108,3 +108,5 @@ Batch 104: batch 103 CI 47161202971 passed. SM13 G-H rows 65-86 reviewed; seven 
 Batch 105: batch 104 CI 47229953694 passed. SM13 I-J rows 87-112 reviewed; six peace/social/history evidence contracts and six tests registered. Historical count 531. Liberation failure count and authority transfer remain unmapped pending source/owner review; no new coefficients. CI/Pages pending. Next K and candidate audit.
 
 Batch 106: batch 105 CI 47230143754 passed. SM13 K rows 113-118 reviewed, all 118 ordinal descriptions reviewed. Governance and archive contracts, three tests registered. Historical count 533. Registry only; no scheduler, persistence, or end-to-end verification. Candidate mapping audit remains next. No new coefficients. CI/Pages pending.
+
+Batch 107: batch 106 CI 47230527685 passed. Eight SM13 modules reviewed, candidate audit registered: 86/118 mapped, 32 unmapped, zero certified complete. Unmapped ordinals 9,10,11,12,21,22,23,24,30,31,32,33,35,36,37,38,42,50,56,57,58,70,81,84,87,89,96,103,104,105,106,107. No new code or coefficients. Next inspect missing contracts and other existing modules. Pages unverified.
