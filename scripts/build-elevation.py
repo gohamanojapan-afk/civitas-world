@@ -4,9 +4,15 @@ import numpy as np
 import rasterio
 from pyproj import Geod, CRS
 from PIL import Image
+import geopandas as gpd
+from shapely import points
+from shapely.strtree import STRtree
 g=Geod(ellps="WGS84")
 src=Path(sys.argv[1])
 w=json.loads(Path("world/data/earth-v1.json").read_text())
+land_src=Path(sys.argv[2])
+land_shapes=gpd.read_file(land_src).to_crs(4326).geometry.to_numpy()
+land_tree=STRtree(land_shapes)
 rows=[]
 with rasterio.open(src) as ds:
     print("Raster metadata", ds.crs, ds.bounds, ds.transform, ds.width, ds.height, flush=True)
@@ -35,22 +41,28 @@ with rasterio.open(src) as ds:
     rr,cc=rasterio.transform.rowcol(ds.transform,[p[0] for p in flat],[p[1] for p in flat])
     rr=np.clip(rr,0,ds.height-1);cc=np.clip(cc,0,ds.width-1)
     vals=a[rr,cc]
+    hits=land_tree.query(points(np.asarray(flat)),predicate='intersects')
+    on_land=np.zeros(len(flat),dtype=bool)
+    on_land[hits[0]]=True
     out=[];offset=0
     for t,pts in zip(w["tiles"],rows):
-        v=vals[offset:offset+len(pts)];offset+=len(pts)
+        v=vals[offset:offset+len(pts)]
+        mask=on_land[offset:offset+len(pts)]
+        offset+=len(pts)
         z=np.asarray(v.compressed(),dtype=float)
         z=z[np.isfinite(z)]
-        land=z[z>=0]
-        # Negative elevation can be dry land: retain all samples, do not infer coastline.
+        land=np.asarray(v[mask].compressed(),dtype=float)
+        land=land[np.isfinite(land)]
+        # Preserve below-sea-level dry land; never substitute ocean samples.
         if not len(z): raise ValueError("Missing elevation "+t["id"])
         if np.min(z)<-12000 or np.max(z)>9000: raise ValueError("Invalid elevation")
-        out.append(dict(id=t["id"],elevationM=round(float(z.mean()),2),sampleMinM=float(z.min()),sampleMaxM=float(z.max()),sampleCount=len(z),reliefM=float(z.max()-z.min())))
+        out.append(dict(id=t["id"],elevationM=round(float(z.mean()),2),sampleMinM=float(z.min()),sampleMaxM=float(z.max()),sampleCount=len(z),reliefM=float(z.max()-z.min()),landSampleCount=len(land),landElevationM=round(float(land.mean()),2) if len(land) else None,landSampleMinM=float(land.min()) if len(land) else None,landSampleMaxM=float(land.max()) if len(land) else None,landReliefM=float(land.max()-land.min()) if len(land) else None))
     assert len(out)==len(w["tiles"]) and len({x["id"] for x in out})==len(out)
     for name,lon,lat,lo,hi in [("Everest vicinity",86.925,27.988,3500,9000),("Pacific", -140,0,-8000,-1000)]:
         v=float(next(ds.sample([(lon,lat)]))[0]);assert lo<=v<=hi,(name,v)
     print("GEO-02 samples validated",len(out))
 sha=hashlib.file_digest(src.open("rb"),"sha256").hexdigest()
-Path("world/data/elevation-v1.json").write_text(json.dumps(dict(source="NOAA ETOPO 2022 v1 60 arc-second surface",sha256=sha,method="center and two geodesic radial samples per corner; sampled extrema not true cell extrema; coastal samples may include seabed",tiles=out),separators=(",",":")))
+Path("world/data/elevation-v1.json").write_text(json.dumps(dict(source="NOAA ETOPO 2022 v1 60 arc-second surface",sha256=sha,landMaskSource='Natural Earth 1:10m land polygons',landMaskSha256=hashlib.file_digest(land_src.open('rb'),'sha256').hexdigest(),method="center and two geodesic radial samples per corner; sampled extrema not true cell extrema; legacy fields may include seabed; land-prefixed fields use polygon-filtered samples, null when absent",tiles=out),separators=(",",":")))
 # GEO-01 asset integrity and projection cardinal direction checks.
 im=Image.open("world/maps/natural-earth-v1.png").convert("RGB")
 assert im.size==(720,720) and im.getpixel((0,0))==(23,62,88)
