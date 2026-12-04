@@ -53,7 +53,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 45 | 価格形成 | 需給・在庫・生産費・競争・期待による価格形成 | partial | industrialPriceAfter |
 | 46 | 需要代替 | 相対価格・所得・品質・技術による製品代替 | partial | substituteDemand (candidate utility; capacity allocation pending) |
 | 47 | 比較優位 | 機会費用・資源・技能・技術による地域間分業 | partial | opportunityCost |
-| 48 | 国際分業 | 地域間の産業特化と相互依存の自然形成 | pending | Further mapping and verification required |
+| 48 | 国際分業 | 地域間の産業特化と相互依存の自然形成 | partial | regionalSpecialization (location quotient diagnostic; trade coupling pending) |
 | 49 | 産業依存 | 品目・供給元・企業・輸送経路別の依存度 | partial | industrialDependencies (input validation only) |
 | 50 | 供給途絶 | 必須中間投入財の不足による産業間連鎖 | partial | sequential shortage test |
 | 51 | 供給網再編 | 代替供給・在庫放出・生産方式変更・国内生産による適応 | partial | supplyRecovery (nonoverlapping supply quantities; network allocation pending) |
@@ -66,11 +66,11 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 58 | 景気循環 | 需要・在庫・投資・雇用・信用の相互作用による内生的景気循環 | partial | economicFeedbackSignals (diagnostics only; endogenous feedback pending) |
 | 59 | 国家分裂 | 国内供給網の国際化と関税・通貨・制度変更による経済変化 | partial | landedImportPrice (partial) |
 | 60 | 経済的自立 | 政治的独立と経済的自立性を分離 | partial | economicAutonomyProfile (independent axes) |
-| 61 | 産業衰退 | 需要減少・技術陳腐化・資本流出・供給途絶による産業衰退 | pending | Further mapping and verification required |
+| 61 | 産業衰退 | 需要減少・技術陳腐化・資本流出・供給途絶による産業衰退 | partial | industryDeclineProfile (independent pressures; stock dynamics pending) |
 | 62 | 辺境経済 | 地方共同体・非国家主体・抵抗勢力の独立経済を許容 | pending | Further mapping and verification required |
 | 63 | 産業復興 | 残存設備・技能・資金・需要・供給網による産業復興 | partial | recoveryCapacityProfile (inputs in common output units; allocation pending) |
 | 64 | 文明中心移動 | 都市・産業・金融・学術中心地の移動と後発地域の逆転 | partial | economicCenterShares (real output shares; other centers pending) |
-| 65 | 時間刻み | 生産・市場・投資・雇用・都市形成の個別更新間隔 | pending | Further mapping and verification required |
+| 65 | 時間刻み | 生産・市場・投資・雇用・都市形成の個別更新間隔 | partial | economicUpdateCadence (fixed calendar boundaries; adaptive updates pending) |
 | 66 | 更新責任 | 実体経済・人口・土地・金融・物流の更新責任分離 | pending | Further mapping and verification required |
 | 67 | 係数管理 | 生産・価格・集積・投資・労働関連の暫定係数管理 | pending | Further mapping and verification required |
 | 68 | モデル接続 | 食糧・人口・金融・政治・外交・技術・環境との接続 | pending | Further mapping and verification required |
