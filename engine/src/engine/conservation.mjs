@@ -41,6 +41,10 @@ function normalize(operation) {
     case 'dispatchFood':
     case 'deliverFood':
       return [kind, identifier(operation.from), identifier(operation.to), count(operation.amount, 'amount')]
+    case 'recordBirths':
+    case 'recordDeaths':
+    case 'consumeFood':
+    case 'discardFood':
     case 'recordHarvest':
     case 'loseFoodInTransit':
     case 'extractResource':
@@ -64,6 +68,10 @@ function storedOperation(operation) {
     case 'dispatchFood':
     case 'deliverFood':
       return normalize({ kind, from, to, amount })
+    case 'recordBirths':
+    case 'recordDeaths':
+    case 'consumeFood':
+    case 'discardFood':
     case 'recordHarvest':
     case 'loseFoodInTransit':
     case 'extractResource':
@@ -99,6 +107,14 @@ function apply(draft, [kind, from, to, amount, equity]) {
       break
     case 'deliverFood':
       transfer(draft.inTransit, draft.food, from, to, amount, foodChange)
+      break
+    case 'recordBirths':
+    case 'recordDeaths':
+      draft.population.set(from, populationAfterFlows({population:recorded(draft.population,from),births:kind==='recordBirths'?to:0,deaths:kind==='recordDeaths'?to:0,arrivals:0,departures:0}))
+      break
+    case 'consumeFood':
+    case 'discardFood':
+      draft.food.set(from, foodAfterFlows({stock:recorded(draft.food,from),produced:0,imported:0,exported:0,consumed:kind==='consumeFood'?to:0,discarded:kind==='discardFood'?to:0}))
       break
     case 'recordHarvest':
       draft.food.set(from, foodAfterFlows({
