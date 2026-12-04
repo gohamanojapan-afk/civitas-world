@@ -35,3 +35,9 @@ for(const id of ["a","b","c"]){
 }
 assert.equal((await loadIntegratedGeographyReference(earth,["climate"],async()=>datasets.climate)).basinTile("a"),null);
 console.log("Integrated geography and optional Level 6 basin reference tests passed");
+
+const landRef=createIntegratedGeographyReference(earth,{terrain:{tiles:[{id:"a",landSampleCount:2,landElevationM:-10,landReliefM:20,landTerrainEstimate:"plain"},{id:"b",landSampleCount:0,landElevationM:null,landReliefM:null,landTerrainEstimate:null},{id:"c",terrainEstimate:"mountain"}]}});
+assert.deepEqual(landRef.landTerrain("a"),{sampleCount:2,elevationM:-10,reliefM:20,terrainEstimate:"plain"});
+assert.equal(landRef.landTerrain("b").elevationM,null);
+assert.equal(landRef.landTerrain("c"),null);
+assert.throws(()=>absent.basinTile("invalid"));
