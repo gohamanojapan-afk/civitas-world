@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23J",
+  "phase": "ME-23K",
   "previousVerifiedCommit": "00c5e6839255e021a9e2670457456bac933f4f13",
-  "addedFunctions": 453,
-  "addedTests": 502,
+  "addedFunctions": 457,
+  "addedTests": 507,
   "previousVerifiedAddedTests": 502,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23K SM05 audit and remaining urban economy kernels",
+  "next": "ME-23L SM05 industrial scale and production alternatives",
   "limitations": [
-    "SM04 36 partial, 19 cross-layer pending",
-    "Candidate preferences, diet relaxation and grievance weights; no actual consumption or political decisions; surplus allocation uses integer minor units"
+    "SM05 35 partial, 35 pending",
+    "External thresholds, weights, eligibility and persistence; no city state mutation or metropolitan designation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null
+  "pendingVerificationCommit": "5639cf42fd63b93b5e17f844de834598078f3871"
 }
