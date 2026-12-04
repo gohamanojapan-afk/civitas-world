@@ -23,7 +23,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 15 | 生産関数 | 労働・資本・土地・技術・中間投入財による生産 | partial | potentialIndustrialOutput |
 | 16 | 生産制約 | 必須投入財・設備・技能・資金による生産制約 | partial | constrainedIndustrialOutput, industrialInputRequirements |
 | 17 | 生産設備 | 設備容量・稼働率・劣化・技術適合性の分離 | partial | effectiveFacilityCapacity |
-| 18 | 技術導入 | 理論知識・実用技術・生産能力・社会普及の四層構造との接続 | pending | Further mapping and verification required |
+| 18 | 技術導入 | 理論知識・実用技術・生産能力・社会普及の四層構造との接続 | partial | industrialTechnologyCapacity (SM15 layers; candidate production multiplier) |
 | 19 | 生産方式 | 複数生産方式・代替原材料・代替技術を許容 | partial | productionAlternatives (independent recipe feasibility; joint allocation pending) |
 | 20 | 生産性 | 労働生産性・資本生産性・資源効率・全要素生産性を分離 | partial | industrialProductivity |
 | 21 | 規模の経済 | 固定費・専門化・設備共有による規模の経済 | partial | averageProductionCost (fixed cost dilution; specialization pending) |
@@ -36,7 +36,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 28 | 企業収益 | 売上・投入費・賃金・物流費・税・減価償却による収益計算 | partial | operatingProfit |
 | 29 | 企業投資 | 期待収益・資金調達・需要予測・設備状態による投資 | partial | productiveCapitalAfter |
 | 30 | 企業成長 | 内部留保・再投資・信用・市場拡大による企業成長 | partial | productiveCapitalAfter |
-| 31 | 企業再編 | 企業合併・買収・分割・国有化・民営化を許容 | pending | Further mapping and verification required |
+| 31 | 企業再編 | 企業合併・買収・分割・国有化・民営化を許容 | partial | enterpriseReorganization (additive stock conservation; legal changes pending) |
 | 32 | 企業破綻 | 資金不足・債務超過・生産停止・清算を分離 | partial | firmFinancialDiagnostics |
 | 33 | 資産承継 | 企業破綻後の設備・技能・資産・知識の承継 | partial | assetSuccession (exact additive stock partition; knowledge and skill transfer pending) |
 | 34 | 労働市場 | 産業別・地域別の労働需要と供給の調整 | partial | laborBalance |
@@ -67,7 +67,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 59 | 国家分裂 | 国内供給網の国際化と関税・通貨・制度変更による経済変化 | partial | landedImportPrice (partial) |
 | 60 | 経済的自立 | 政治的独立と経済的自立性を分離 | partial | economicAutonomyProfile (independent axes) |
 | 61 | 産業衰退 | 需要減少・技術陳腐化・資本流出・供給途絶による産業衰退 | partial | industryDeclineProfile (independent pressures; stock dynamics pending) |
-| 62 | 辺境経済 | 地方共同体・非国家主体・抵抗勢力の独立経済を許容 | pending | Further mapping and verification required |
+| 62 | 辺境経済 | 地方共同体・非国家主体・抵抗勢力の独立経済を許容 | partial | localEconomicBalance (flow diagnostic independent of state status) |
 | 63 | 産業復興 | 残存設備・技能・資金・需要・供給網による産業復興 | partial | recoveryCapacityProfile (inputs in common output units; allocation pending) |
 | 64 | 文明中心移動 | 都市・産業・金融・学術中心地の移動と後発地域の逆転 | partial | economicCenterShares (real output shares; other centers pending) |
 | 65 | 時間刻み | 生産・市場・投資・雇用・都市形成の個別更新間隔 | partial | economicUpdateCadence (fixed calendar boundaries; adaptive updates pending) |
