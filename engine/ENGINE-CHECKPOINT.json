@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24J",
-  "previousVerifiedCommit": "eec8eaf90d993b2b9767c6e75b319405c4e8ae37",
-  "addedFunctions": 507,
-  "addedTests": 605,
-  "previousVerifiedAddedTests": 600,
+  "phase": "ME-24K",
+  "previousVerifiedCommit": "dca5ca067a981654a075f5e76825133288d8e6e1",
+  "addedFunctions": 508,
+  "addedTests": 610,
+  "previousVerifiedAddedTests": 605,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24K connect climate agriculture population and remaining parameters",
+  "next": "ME-24L connect food stock and population flows with conservation",
   "limitations": [
-    "SM12/17/18 parameter-to-kernel adapters; caller must apply memory update only once; world controller integration and remaining embedded coefficients pending"
+    "Annual kcal projection uses adult energy candidate unless caller supplies population-specific mean; no state mutation or automatic mortality; controller integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "dca5ca067a981654a075f5e76825133288d8e6e1"
+  "pendingVerificationCommit": "cc2846687889d6ec2eed10a74b5522b2906cbdc0"
 }
