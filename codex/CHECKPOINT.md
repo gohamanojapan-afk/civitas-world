@@ -118,3 +118,5 @@ Batch 109: batch 108 CI 47284547502 passed. Seven civilian governance/history co
 Batch 110: batch 109 CI 47284712997 passed. Six abstract state contracts and six tests registered, seven candidate rows added, 106/118 mapped, 12 unmapped. Historical count 546. Coalition membership exclusive within snapshot (implementation choice); shared ledger references only, conservation not verified. No new coefficients. CI/Pages pending.
 
 Batch 111: batch 110 CI 47285269881 passed. Exact abstract resource ledger balance validation and knowledge separation added, two regression tests registered. 108/118 candidate rows. Integer units required by validator (implementation choice); no live ledger mutation or integration. CI/Pages pending.
+
+Batch 112 partial: liberation history now scopes ended failures to movement and civilization identity; missing civilization ID rejected for matching movement. Regression fixture updated and missing-ID test added. Existing callers must provide civilizationId on records. No new coefficients or state writes. Remaining ten candidate gaps unchanged; runtime integration, CI and Pages pending.
