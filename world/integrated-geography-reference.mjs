@@ -11,6 +11,13 @@ function combine(geography,basins){
   return Object.freeze({
     hasTile:id=>geography.hasTile(id),
     landTerrain:terrain,
+    resourceEvidence(id){
+      const row=geography.get(id,"resources");
+      if(!row)return null;
+      const fields=["mineralOccurrenceIds","coalMineIds","petroleumAssessmentProvinceIds"];
+      if(row.coverage!=="unknown" || fields.some(k=>!Array.isArray(row[k]) || row[k].some(v=>typeof v!=="string") || new Set(row[k]).size!==row[k].length))throw Error("Invalid resource evidence");
+      return Object.freeze({coverage:row.coverage,...Object.fromEntries(fields.map(k=>[k,Object.freeze(row[k])]))});
+    },
     scalar:(id,name,field)=>geography.scalar(id,name,field),
     get:(id,name)=>geography.get(id,name),
     basinTile(id){if(!geography.hasTile(id))throw Error('Unknown permanent tile');return basins?basins.tile(id):null;},
