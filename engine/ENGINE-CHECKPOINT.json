@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24K",
-  "previousVerifiedCommit": "dca5ca067a981654a075f5e76825133288d8e6e1",
-  "addedFunctions": 508,
-  "addedTests": 610,
-  "previousVerifiedAddedTests": 605,
+  "phase": "ME-24L",
+  "previousVerifiedCommit": "cc2846687889d6ec2eed10a74b5522b2906cbdc0",
+  "addedFunctions": 510,
+  "addedTests": 615,
+  "previousVerifiedAddedTests": 610,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24L connect food stock and population flows with conservation",
+  "next": "ME-24M integrate conserved proposals with controller boundary and remaining coefficient review",
   "limitations": [
-    "Annual kcal projection uses adult energy candidate unless caller supplies population-specific mean; no state mutation or automatic mortality; controller integration pending"
+    "Pure coupled balance of realized integer flows; controller commit and fractional production conversion remain pending; no forced mortality"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "cc2846687889d6ec2eed10a74b5522b2906cbdc0"
+  "pendingVerificationCommit": "58700d2d5d23f68c24d6607740046551bc70164f"
 }
