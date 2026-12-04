@@ -1,17 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24A",
-  "previousVerifiedCommit": "19af0a601f4bcdfca43d633b0991ac1523c62114",
-  "addedFunctions": 487,
-  "addedTests": 552,
-  "previousVerifiedAddedTests": 549,
+  "phase": "ME-24C",
+  "previousVerifiedCommit": "48c063254a0df444168e27ddebb4b4b6697a27f6",
+  "addedFunctions": 489,
+  "addedTests": 558,
+  "previousVerifiedAddedTests": 555,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24B remaining source provisional parameters and embedded coefficients",
+  "next": "ME-24D remaining source parameters",
   "limitations": [
-    "SM05 66 partial, 4 pending",
-    "Ten source values externalized; bounds provisional; embedded coefficient review and model integration pending"
+    "SM03 and SM04 source parameter candidates externalized; runtime wiring and embedded coefficient review pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "7dc9838ca9f2a48f035d82f93da62f002c56ca40"
+  "pendingVerificationCommit": "938dd67eb847e549081e17112a5197a7cda2f023"
 }
