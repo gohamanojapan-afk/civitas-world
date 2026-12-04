@@ -32,7 +32,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 24 | 産業革命 | 持続的な複合技術革新と産業構造変化による産業革命 | partial | industrialChangeSustained (candidate conjunction; external duration tracking) |
 | 25 | サービス産業 | 時間・設備・人員・利用者によるサービス供給能力 | partial | serviceOutput |
 | 26 | 企業形成 | 需要・期待収益・技能・資金による企業の自然成立 | partial | firmFormationHazard (candidate utility; external eligibility) |
-| 27 | 企業形態 | 商家・家族企業・共同体・株式会社・国営企業などを許容 | pending | Further mapping and verification required |
+| 27 | 企業形態 | 商家・家族企業・共同体・株式会社・国営企業などを許容 | partial | enterpriseFormHazards (six approved example forms; external institutional eligibility) |
 | 28 | 企業収益 | 売上・投入費・賃金・物流費・税・減価償却による収益計算 | partial | operatingProfit |
 | 29 | 企業投資 | 期待収益・資金調達・需要予測・設備状態による投資 | partial | productiveCapitalAfter |
 | 30 | 企業成長 | 内部留保・再投資・信用・市場拡大による企業成長 | partial | productiveCapitalAfter |
