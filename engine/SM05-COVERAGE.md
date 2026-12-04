@@ -17,7 +17,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 9 | 都市間競争 | 雇用・賃金・教育・文化・交通・生活費による都市間競争 | partial | urbanAttractiveness |
 | 10 | 首都機能 | 首都・最大都市・経済中心・宗教中心・学術中心の分離 | partial | urbanCenterProfile (independent IDs; designation external) |
 | 11 | 都市縮小 | 人口流出・産業衰退・財政悪化による都市階層の降格 | partial | urbanTierAfter (demographic and fiscal coupling pending) |
-| 12 | 都市再生 | 既存設備・文化遺産・新産業・交通再建による都市復興 | pending | Further mapping and verification required |
+| 12 | 都市再生 | 既存設備・文化遺産・新産業・交通再建による都市復興 | partial | urbanRecoveryScore (candidate weights) |
 | 13 | 産業分類 | 十二種類の基本産業と新産業の自然成立 | partial | INDUSTRY_CLASSES; industryClassification (new IDs permitted) |
 | 14 | 生産階層 | 一次資源・基礎素材・加工製品・高度製品の四層生産構造 | partial | industryClassification (four material layers; network coupling pending) |
 | 15 | 生産関数 | 労働・資本・土地・技術・中間投入財による生産 | partial | potentialIndustrialOutput |
@@ -29,7 +29,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 21 | 規模の経済 | 固定費・専門化・設備共有による規模の経済 | partial | averageProductionCost (fixed cost dilution; specialization pending) |
 | 22 | 規模の不経済 | 管理負担・混雑・供給制約による規模の不経済 | partial | industrialScalePenalty (candidate normalized pressures) |
 | 23 | 産業集積 | 関連産業・技能・物流・知識の地域集積 | partial | industrialClusterProfile (candidate aggregation; productivity coupling pending) |
-| 24 | 産業革命 | 持続的な複合技術革新と産業構造変化による産業革命 | pending | Further mapping and verification required |
+| 24 | 産業革命 | 持続的な複合技術革新と産業構造変化による産業革命 | partial | industrialChangeSustained (candidate conjunction; external duration tracking) |
 | 25 | サービス産業 | 時間・設備・人員・利用者によるサービス供給能力 | partial | serviceOutput |
 | 26 | 企業形成 | 需要・期待収益・技能・資金による企業の自然成立 | partial | firmFormationHazard (candidate utility; external eligibility) |
 | 27 | 企業形態 | 商家・家族企業・共同体・株式会社・国営企業などを許容 | pending | Further mapping and verification required |
@@ -63,13 +63,13 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 55 | 付加価値 | 中間投入の二重計上を防止した付加価値集計 | partial | aggregateValueAdded, perCapitaOutput |
 | 56 | 生活水準 | 所得・物価・住宅・公共サービス・栄養・余暇による生活水準 | partial | livingStandardProfile (normalized axes; group aggregation pending) |
 | 57 | 経済成長 | 労働・資本・技術・産業構造による経済成長 | partial | realOutputGrowth (diagnostic only; endogenous drivers pending) |
-| 58 | 景気循環 | 需要・在庫・投資・雇用・信用の相互作用による内生的景気循環 | pending | Further mapping and verification required |
+| 58 | 景気循環 | 需要・在庫・投資・雇用・信用の相互作用による内生的景気循環 | partial | economicFeedbackSignals (diagnostics only; endogenous feedback pending) |
 | 59 | 国家分裂 | 国内供給網の国際化と関税・通貨・制度変更による経済変化 | partial | landedImportPrice (partial) |
 | 60 | 経済的自立 | 政治的独立と経済的自立性を分離 | partial | economicAutonomyProfile (independent axes) |
 | 61 | 産業衰退 | 需要減少・技術陳腐化・資本流出・供給途絶による産業衰退 | pending | Further mapping and verification required |
 | 62 | 辺境経済 | 地方共同体・非国家主体・抵抗勢力の独立経済を許容 | pending | Further mapping and verification required |
-| 63 | 産業復興 | 残存設備・技能・資金・需要・供給網による産業復興 | pending | Further mapping and verification required |
-| 64 | 文明中心移動 | 都市・産業・金融・学術中心地の移動と後発地域の逆転 | pending | Further mapping and verification required |
+| 63 | 産業復興 | 残存設備・技能・資金・需要・供給網による産業復興 | partial | recoveryCapacityProfile (inputs in common output units; allocation pending) |
+| 64 | 文明中心移動 | 都市・産業・金融・学術中心地の移動と後発地域の逆転 | partial | economicCenterShares (real output shares; other centers pending) |
 | 65 | 時間刻み | 生産・市場・投資・雇用・都市形成の個別更新間隔 | pending | Further mapping and verification required |
 | 66 | 更新責任 | 実体経済・人口・土地・金融・物流の更新責任分離 | pending | Further mapping and verification required |
 | 67 | 係数管理 | 生産・価格・集積・投資・労働関連の暫定係数管理 | pending | Further mapping and verification required |
