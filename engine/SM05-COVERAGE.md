@@ -31,32 +31,32 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 23 | 産業集積 | 関連産業・技能・物流・知識の地域集積 | partial | industrialClusterProfile (candidate aggregation; productivity coupling pending) |
 | 24 | 産業革命 | 持続的な複合技術革新と産業構造変化による産業革命 | pending | Further mapping and verification required |
 | 25 | サービス産業 | 時間・設備・人員・利用者によるサービス供給能力 | partial | serviceOutput |
-| 26 | 企業形成 | 需要・期待収益・技能・資金による企業の自然成立 | pending | Further mapping and verification required |
+| 26 | 企業形成 | 需要・期待収益・技能・資金による企業の自然成立 | partial | firmFormationHazard (candidate utility; external eligibility) |
 | 27 | 企業形態 | 商家・家族企業・共同体・株式会社・国営企業などを許容 | pending | Further mapping and verification required |
 | 28 | 企業収益 | 売上・投入費・賃金・物流費・税・減価償却による収益計算 | partial | operatingProfit |
 | 29 | 企業投資 | 期待収益・資金調達・需要予測・設備状態による投資 | partial | productiveCapitalAfter |
 | 30 | 企業成長 | 内部留保・再投資・信用・市場拡大による企業成長 | partial | productiveCapitalAfter |
 | 31 | 企業再編 | 企業合併・買収・分割・国有化・民営化を許容 | pending | Further mapping and verification required |
 | 32 | 企業破綻 | 資金不足・債務超過・生産停止・清算を分離 | partial | firmFinancialDiagnostics |
-| 33 | 資産承継 | 企業破綻後の設備・技能・資産・知識の承継 | pending | Further mapping and verification required |
+| 33 | 資産承継 | 企業破綻後の設備・技能・資産・知識の承継 | partial | assetSuccession (exact additive stock partition; knowledge and skill transfer pending) |
 | 34 | 労働市場 | 産業別・地域別の労働需要と供給の調整 | partial | laborBalance |
 | 35 | 賃金形成 | 生産性・労働需給・技能・交渉力・制度による賃金形成 | partial | wageAfter (candidate) |
 | 36 | 技能形成 | 教育・実務経験・技能継承・技能喪失による労働能力変化 | partial | skillAfter (candidate) |
-| 37 | 産業間移動 | 賃金・雇用・技能適合性・移動費用による産業間労働移動 | pending | Further mapping and verification required |
+| 37 | 産業間移動 | 賃金・雇用・技能適合性・移動費用による産業間労働移動 | partial | laborMobilityUtility (candidate; actual flows pending) |
 | 38 | 失業 | 摩擦的・構造的・循環的失業と労働力不足を許容 | partial | laborMarketBalance |
-| 39 | 階級変化 | 産業構造・所得・資産所有による社会階級構成の変化 | pending | Further mapping and verification required |
+| 39 | 階級変化 | 産業構造・所得・資産所有による社会階級構成の変化 | partial | classEconomicProfile (axes only; transitions pending) |
 | 40 | 物質収支 | 原材料・製品・副産物・廃棄物・輸送中在庫の収支管理 | partial | industrialInventoryAfter |
 | 41 | 供給網 | 多段階の産業間投入産出ネットワーク | partial | inputOutputEquilibrium |
 | 42 | 在庫管理 | 原材料・仕掛品・製品・戦略備蓄の独立管理 | partial | industrialInventoryAfter |
 | 43 | 需要分類 | 家庭・企業・政府・軍事・投資・外国需要を分離 | partial | totalIndustrialDemand |
-| 44 | 市場形成 | 地域市場・広域市場・国際市場の自然形成 | pending | Further mapping and verification required |
+| 44 | 市場形成 | 地域市場・広域市場・国際市場の自然形成 | partial | marketFormationScore (candidate; formation decision pending) |
 | 45 | 価格形成 | 需給・在庫・生産費・競争・期待による価格形成 | partial | industrialPriceAfter |
-| 46 | 需要代替 | 相対価格・所得・品質・技術による製品代替 | pending | Further mapping and verification required |
+| 46 | 需要代替 | 相対価格・所得・品質・技術による製品代替 | partial | substituteDemand (candidate utility; capacity allocation pending) |
 | 47 | 比較優位 | 機会費用・資源・技能・技術による地域間分業 | partial | opportunityCost |
 | 48 | 国際分業 | 地域間の産業特化と相互依存の自然形成 | pending | Further mapping and verification required |
 | 49 | 産業依存 | 品目・供給元・企業・輸送経路別の依存度 | partial | industrialDependencies (input validation only) |
 | 50 | 供給途絶 | 必須中間投入財の不足による産業間連鎖 | partial | sequential shortage test |
-| 51 | 供給網再編 | 代替供給・在庫放出・生産方式変更・国内生産による適応 | pending | Further mapping and verification required |
+| 51 | 供給網再編 | 代替供給・在庫放出・生産方式変更・国内生産による適応 | partial | supplyRecovery (nonoverlapping supply quantities; network allocation pending) |
 | 52 | 経済制裁 | 制裁対象国・制裁実施国・第三国への経済的波及 | partial | landedImportPrice (tariff only) |
 | 53 | 経済統合 | 関税・市場統合・制度・物流費の変化による経済統合効果 | partial | landedImportPrice |
 | 54 | 実質生産 | 名目生産額・実質生産額・物理的生産量を分離 | partial | realValueAdded |
@@ -65,7 +65,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 57 | 経済成長 | 労働・資本・技術・産業構造による経済成長 | pending | Further mapping and verification required |
 | 58 | 景気循環 | 需要・在庫・投資・雇用・信用の相互作用による内生的景気循環 | pending | Further mapping and verification required |
 | 59 | 国家分裂 | 国内供給網の国際化と関税・通貨・制度変更による経済変化 | partial | landedImportPrice (partial) |
-| 60 | 経済的自立 | 政治的独立と経済的自立性を分離 | pending | Further mapping and verification required |
+| 60 | 経済的自立 | 政治的独立と経済的自立性を分離 | partial | economicAutonomyProfile (independent axes) |
 | 61 | 産業衰退 | 需要減少・技術陳腐化・資本流出・供給途絶による産業衰退 | pending | Further mapping and verification required |
 | 62 | 辺境経済 | 地方共同体・非国家主体・抵抗勢力の独立経済を許容 | pending | Further mapping and verification required |
 | 63 | 産業復興 | 残存設備・技能・資金・需要・供給網による産業復興 | pending | Further mapping and verification required |
