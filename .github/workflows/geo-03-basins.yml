@@ -38,6 +38,7 @@ jobs:
         run: BASIN_LEVEL=6 python scripts/build-basins.py /tmp/basins/*.zip
       - name: Validate upstream order and synthetic tracer conservation
         run: python scripts/validate-basin-network.py
+          node scripts/test-basin-reference.mjs
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'

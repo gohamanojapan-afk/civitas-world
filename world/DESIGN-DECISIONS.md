@@ -257,3 +257,6 @@ Browser run 47145023496 and Pages 47145021649 passed. CI startup 653ms desktop a
 
 ## GEO-02 terrain reference browser acceptance
 GEO-01 save/restore run 47147626595 and Pages 47147622566 passed in both viewports, all 29136 permanent identities and complete saved state. Startup 787/736ms in CI. Extend browser acceptance to compare selected tile ETOPO sample elevation, relief, estimated class and seabed warning against terrain sidecar. No model state or observer changes; land-only sampling and full geographic acceptance remain pending.
+
+## GEO-03 local basin reference integration
+GEO-02 browser 47285181665 passed; successor Pages 47291165205 passed with identical relevant blobs. Add read-only local Level 6 basin lookup, explicit unmatched/ambiguous status, downstream terminal lookup, exact permanent tile coverage and full dataset regression. No basin data publication or model wiring. CI pending.
