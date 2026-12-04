@@ -10,3 +10,28 @@ for(const t of data.tiles){const a=ref.tile(t.id);assert.deepEqual(a.basinIds,t.
 for(const b of data.basins){assert.deepEqual(ref.basin(b.id),b);assert.equal(ref.basin(ref.terminal(b.id)).nextDown,0);if(b.nextDown)assert.equal(ref.terminal(b.id),ref.terminal(b.nextDown));}
 assert.equal(matched,data.stats.matchedTiles);assert.equal(ambiguous,data.stats.ambiguousTiles);assert.throws(()=>ref.tile("unknown"));assert.equal(ref.basin(-1),null);
 console.log(JSON.stringify({tiles:data.tiles.length,basins:data.basins.length,matched,ambiguous,readOnlyReference:true}));
+
+ // Exercise malformed topology and explicit coverage states independently of source data.
+const fixtureEarth={tiles:[{id:"a"},{id:"b"},{id:"c"}]};
+const fixture={source:"HydroBASINS v1c standard level 6",basins:[
+{id:1,nextDown:2,areaKm2:1,upstreamAreaKm2:1},
+{id:2,nextDown:0,areaKm2:1,upstreamAreaKm2:2}
+],tiles:[{id:"a",basinIds:[1]},{id:"b",basinIds:[]},{id:"c",basinIds:[1,2]}]};
+const f=createBasinReference(fixtureEarth,fixture);
+assert.equal(f.tile("a").status,"matched");
+assert.equal(f.tile("b").status,"unmatched");
+assert.equal(f.tile("c").status,"ambiguous");
+assert.equal(f.terminal(1),2);
+assert.equal(f.terminal(99),null);
+fixture.basins[0].nextDown=99;
+assert.equal(f.basin(1).nextDown,2);
+assert.throws(()=>createBasinReference(fixtureEarth,fixture));
+fixture.basins[0].nextDown=2;
+fixture.basins[1].nextDown=1;
+assert.throws(()=>createBasinReference(fixtureEarth,fixture));
+fixture.basins[1].nextDown=0;
+fixture.tiles[2].basinIds=[1,1];
+assert.throws(()=>createBasinReference(fixtureEarth,fixture));
+fixture.tiles.pop();
+assert.throws(()=>createBasinReference(fixtureEarth,fixture));
+console.log("Basin coverage and topology rejection fixtures passed");
