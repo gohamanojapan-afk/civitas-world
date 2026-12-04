@@ -116,3 +116,5 @@ Batch 108: inspected current engine/src/models/sm13.mjs blob 57eddd796b4c1802ef0
 Batch 109: batch 108 CI 47284547502 passed. Seven civilian governance/history contracts and seven tests registered; nine additional candidate rows, 99/118 mapped, 19 unmapped. Historical count 540. Historical review uses supplied final records, rejects conflicting duplicates, does not persist or transfer authority. No new coefficients. CI/Pages pending.
 
 Batch 110: batch 109 CI 47284712997 passed. Six abstract state contracts and six tests registered, seven candidate rows added, 106/118 mapped, 12 unmapped. Historical count 546. Coalition membership exclusive within snapshot (implementation choice); shared ledger references only, conservation not verified. No new coefficients. CI/Pages pending.
+
+Batch 111: batch 110 CI 47285269881 passed. Exact abstract resource ledger balance validation and knowledge separation added, two regression tests registered. 108/118 candidate rows. Integer units required by validator (implementation choice); no live ledger mutation or integration. CI/Pages pending.
