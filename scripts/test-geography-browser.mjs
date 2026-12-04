@@ -29,6 +29,17 @@ try{
   assert.equal(await detail(/^地形推定$/),({plain:"平野",hills:"丘陵",mountain:"山岳"})[reference.terrainEstimate]);
   assert.match(await page.locator("#detail").innerText(),/標本には海底が含まれる可能性/);
   console.log(JSON.stringify({viewport,terrainReference:true,selectedId}));
+  const water=await page.evaluate(async id=>{
+    const [links,geo]=await Promise.all(["hydro-links-v1","hydrography-v1"].map(n=>fetch("./world/data/"+n+".json").then(r=>r.json())));
+    return {link:links.tiles.find(t=>t.id===id),names:Object.fromEntries(geo.features.map(f=>[f.id,f.properties.name]))};
+  },selectedId);
+  assert(water.link);
+  for(const [label,key] of [[/^河川（現代参考）$/,"riverIds"],[/^湖沼（現代参考）$/,"lakeIds"]]){
+    const field=page.locator("#detail dt").filter({hasText:label}).locator("xpath=following-sibling::dd[1]");
+    await page.waitForFunction(({label})=>{const dt=[...document.querySelectorAll("#detail dt")].find(e=>e.textContent===label);return dt&&dt.nextElementSibling&&!dt.nextElementSibling.textContent.includes("未取得");},{label:key==="riverIds"?"河川（現代参考）":"湖沼（現代参考）"},{timeout:30000});
+    const actual=await field.innerText();
+    for(const id of water.link[key])if(water.names[id])assert(actual.includes(water.names[id]),actual);
+  }
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
