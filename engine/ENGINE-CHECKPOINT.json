@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23S",
-  "previousVerifiedCommit": "a6928346e1c9c012876b0261f6db6f008fc6d1b9",
-  "addedFunctions": 486,
-  "addedTests": 549,
-  "previousVerifiedAddedTests": 546,
+  "phase": "ME-24A",
+  "previousVerifiedCommit": "19af0a601f4bcdfca43d633b0991ac1523c62114",
+  "addedFunctions": 487,
+  "addedTests": 552,
+  "previousVerifiedAddedTests": 549,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24 coefficient review and model integration",
+  "next": "ME-24B remaining source provisional parameters and embedded coefficients",
   "limitations": [
-    "SM05 65 partial, 5 pending",
-    "Enterprise forms use external eligibility and candidate weights; remaining cross-layer items pending"
+    "SM05 66 partial, 4 pending",
+    "Ten source values externalized; bounds provisional; embedded coefficient review and model integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "19af0a601f4bcdfca43d633b0991ac1523c62114"
+  "pendingVerificationCommit": "7dc9838ca9f2a48f035d82f93da62f002c56ca40"
 }
