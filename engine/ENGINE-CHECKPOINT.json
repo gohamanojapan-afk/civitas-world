@@ -10,7 +10,9 @@
   "next": "ME-23I SM04 remaining food kernels",
   "limitations": [
     "SM03 37 partial, 14 cross-layer pending, 1 pending (45 emergent history)",
-    "Candidate scores; actual migration, genealogy and state formation coupling pending"
+    "Candidate scores; actual migration, genealogy and state formation coupling pending",
+    "Initial CI failed on floating point equality; tolerance fix registered, retest pending"
   ],
-  "checklistIdentityMatched": 1767
+  "checklistIdentityMatched": 1767,
+  "pendingVerificationCommit": "25ed8ea0cf3dbaa7ff08418ad2b97b595e6d0a5f"
 }
