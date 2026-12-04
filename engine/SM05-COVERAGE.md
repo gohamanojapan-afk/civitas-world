@@ -24,11 +24,11 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 16 | 生産制約 | 必須投入財・設備・技能・資金による生産制約 | partial | constrainedIndustrialOutput, industrialInputRequirements |
 | 17 | 生産設備 | 設備容量・稼働率・劣化・技術適合性の分離 | partial | effectiveFacilityCapacity |
 | 18 | 技術導入 | 理論知識・実用技術・生産能力・社会普及の四層構造との接続 | pending | Further mapping and verification required |
-| 19 | 生産方式 | 複数生産方式・代替原材料・代替技術を許容 | pending | Further mapping and verification required |
+| 19 | 生産方式 | 複数生産方式・代替原材料・代替技術を許容 | partial | productionAlternatives (independent recipe feasibility; joint allocation pending) |
 | 20 | 生産性 | 労働生産性・資本生産性・資源効率・全要素生産性を分離 | partial | industrialProductivity |
-| 21 | 規模の経済 | 固定費・専門化・設備共有による規模の経済 | pending | Further mapping and verification required |
-| 22 | 規模の不経済 | 管理負担・混雑・供給制約による規模の不経済 | pending | Further mapping and verification required |
-| 23 | 産業集積 | 関連産業・技能・物流・知識の地域集積 | pending | Further mapping and verification required |
+| 21 | 規模の経済 | 固定費・専門化・設備共有による規模の経済 | partial | averageProductionCost (fixed cost dilution; specialization pending) |
+| 22 | 規模の不経済 | 管理負担・混雑・供給制約による規模の不経済 | partial | industrialScalePenalty (candidate normalized pressures) |
+| 23 | 産業集積 | 関連産業・技能・物流・知識の地域集積 | partial | industrialClusterProfile (candidate aggregation; productivity coupling pending) |
 | 24 | 産業革命 | 持続的な複合技術革新と産業構造変化による産業革命 | pending | Further mapping and verification required |
 | 25 | サービス産業 | 時間・設備・人員・利用者によるサービス供給能力 | partial | serviceOutput |
 | 26 | 企業形成 | 需要・期待収益・技能・資金による企業の自然成立 | pending | Further mapping and verification required |
