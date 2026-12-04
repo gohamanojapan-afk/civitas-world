@@ -72,7 +72,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 64 | 文明中心移動 | 都市・産業・金融・学術中心地の移動と後発地域の逆転 | partial | economicCenterShares (real output shares; other centers pending) |
 | 65 | 時間刻み | 生産・市場・投資・雇用・都市形成の個別更新間隔 | partial | economicUpdateCadence (fixed calendar boundaries; adaptive updates pending) |
 | 66 | 更新責任 | 実体経済・人口・土地・金融・物流の更新責任分離 | pending | Further mapping and verification required |
-| 67 | 係数管理 | 生産・価格・集積・投資・労働関連の暫定係数管理 | pending | Further mapping and verification required |
+| 67 | 係数管理 | 生産・価格・集積・投資・労働関連の暫定係数管理 | partial | SM05_PARAMETERS; sm05ParameterValues (ten source candidates; engineering bounds provisional; other coefficients pending) |
 | 68 | モデル接続 | 食糧・人口・金融・政治・外交・技術・環境との接続 | pending | Further mapping and verification required |
 | 69 | 歴史保存 | 都市・企業・産業・経済危機・産業革命の永久保存 | pending | Further mapping and verification required |
 | 70 | 検証条件 | 物質収支・労働収支・産業発展・供給途絶・経済復興の検証 | pending | Further mapping and verification required |
