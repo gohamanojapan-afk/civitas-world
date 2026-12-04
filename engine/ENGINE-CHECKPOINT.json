@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24N",
-  "previousVerifiedCommit": "87993535e87e35516af4b916a699b03960d7ba84",
-  "addedFunctions": 511,
-  "addedTests": 623,
-  "previousVerifiedAddedTests": 619,
+  "phase": "ME-24O",
+  "previousVerifiedCommit": "22d3bbaa8ce5a753a2d599ba2d14854db3813339",
+  "addedFunctions": 512,
+  "addedTests": 626,
+  "previousVerifiedAddedTests": 623,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24O multi-region transfer integration and coefficient review",
+  "next": "ME-24P coefficient review and multi-year integration",
   "limitations": [
-    "Local annual proposal uses conservative integer rounding (fractional harvest disclosed, not carried forward); external transfers excluded; controller must authorize and commit fresh proposals; global integration pending"
+    "Transfers supplied and ordered by caller before local annual flows; no autonomous trade or migration selection; global controller and coefficient review pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "22d3bbaa8ce5a753a2d599ba2d14854db3813339"
+  "pendingVerificationCommit": "f92b5a2eb5638a4bd085e00f34b0e3f2dd3d7550"
 }
