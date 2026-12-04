@@ -9,3 +9,6 @@ If no tool is exposed: TOOL_UNAVAILABLE; public web success does not restore con
 401: authentication likely; 403: inspect permissions and rate-limit headers if available; 429: respect Retry-After; 404: verify path/ref and permissions; 409/422: inspect conflict or invalid arguments, refresh SHA and retry only if appropriate; 5xx/timeouts: bounded retry.
 Never infer connector quota from public API quota. Never infer write permission from read success. Never claim CI passed unless completed with success. If no exact error is available, cause UNKNOWN.
 The scheduled workflow tests its own GITHUB_TOKEN on a dedicated branch, not ChatGPT credentials. Stale or unavailable results are UNKNOWN. Do not expose tokens or private error details.
+
+Fallback independent raw URL: https://raw.githubusercontent.com/gohamanojapan-afk/civitas-world/main/health/recovery.txt
+Human-readable static HTML: https://gohamanojapan-afk.github.io/civitas-world/health/
