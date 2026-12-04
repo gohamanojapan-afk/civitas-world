@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23I",
-  "previousVerifiedCommit": "28946352510c420b9a86af525e0a7e39430bb300",
-  "addedFunctions": 449,
-  "addedTests": 496,
-  "previousVerifiedAddedTests": 496,
+  "phase": "ME-23J",
+  "previousVerifiedCommit": "00c5e6839255e021a9e2670457456bac933f4f13",
+  "addedFunctions": 453,
+  "addedTests": 502,
+  "previousVerifiedAddedTests": 502,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23J SM04 consumption and socioeconomic kernels",
+  "next": "ME-23K SM05 audit and remaining urban economy kernels",
   "limitations": [
-    "SM04 32 partial, 19 cross-layer pending, 4 pending",
-    "Candidate suitability aggregation; food equivalents must be nonoverlapping; production and route constraints pending"
+    "SM04 36 partial, 19 cross-layer pending",
+    "Candidate preferences, diet relaxation and grievance weights; no actual consumption or political decisions; surplus allocation uses integer minor units"
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null
