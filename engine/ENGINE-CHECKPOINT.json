@@ -1,17 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23Q",
-  "previousVerifiedCommit": "9aa93cf4aa311f6517d0b95b0a59583fb4ab2dd4",
-  "addedFunctions": 482,
-  "addedTests": 541,
-  "previousVerifiedAddedTests": 536,
+  "phase": "ME-23R",
+  "previousVerifiedCommit": "a5a3030c00bbc780f5ac7c05bedaec6b3a3bd97b",
+  "addedFunctions": 485,
+  "addedTests": 546,
+  "previousVerifiedAddedTests": 541,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23R SM05 technology and enterprise connections",
+  "next": "ME-23S SM05 remaining enterprise forms and integration",
   "limitations": [
-    "SM05 61 partial, 9 pending",
-    "Specialization diagnostic only; adaptive cadence and actual decline dynamics pending"
+    "SM05 64 partial, 6 pending",
+    "Candidate technology multiplier; legal reorganization and actual local economic flows pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "a5a3030c00bbc780f5ac7c05bedaec6b3a3bd97b"
+  "pendingVerificationCommit": "a6928346e1c9c012876b0261f6db6f008fc6d1b9"
 }
