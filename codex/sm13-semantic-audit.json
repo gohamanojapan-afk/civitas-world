@@ -310,9 +310,15 @@
       "name": "戦時経済",
       "description": "民間需要と軍事需要の競合",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeSharedResourceLedger"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 22,
@@ -476,9 +482,15 @@
       "name": "物流共有",
       "description": "民間物流と軍事物流の輸送容量共有",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeSharedResourceLedger"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 33,
@@ -1114,9 +1126,15 @@
       "name": "軍事組織分裂",
       "description": "中央軍の地方・王朝・政治勢力への分裂",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeInstitutionSplit"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 71,
@@ -1284,9 +1302,15 @@
       "name": "戦争拡大",
       "description": "外交・同盟・国際共同体による戦争波及",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeDiplomaticChange"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 82,
@@ -1332,9 +1356,15 @@
       "name": "戦争陣営",
       "description": "複数陣営と中立主体の独立管理",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeCoalitionRegistry"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 85,
@@ -1374,9 +1404,15 @@
       "name": "戦争継続意思",
       "description": "軍事能力・財政・国内支持による戦争継続判断",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeContinuationDecision"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 88,
@@ -1400,9 +1436,15 @@
       "name": "再交戦",
       "description": "停戦後の再交戦を許容",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-state-continuity.mjs",
+          "blob": "247a7724ecd22306049785c221f5d41ef58ec8bd",
+          "symbol": "describeCeasefireReview"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 90,
