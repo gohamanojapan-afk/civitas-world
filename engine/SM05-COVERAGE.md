@@ -6,9 +6,9 @@ Canonical checklist wording from pinned user approval; section evidence retained
 
 | # | Approved item | Requirement | Status | Evidence / remaining |
 |---|---|---|---|---|
-| 1 | 都市形成 | 人口・食糧余剰・交易・行政・宗教・産業による都市の自然形成 | pending | Further mapping and verification required |
-| 2 | 都市階層 | 集落・村・町・街・小都市・中都市・大都市・都市圏の可逆的発展 | pending | Further mapping and verification required |
-| 3 | 都市機能 | 人口規模と行政・商業・工業・学術・宗教などの都市機能を分離 | pending | Further mapping and verification required |
+| 1 | 都市形成 | 人口・食糧余剰・交易・行政・宗教・産業による都市の自然形成 | partial | urbanFormationHazard (external eligibility; no event selection) |
+| 2 | 都市階層 | 集落・村・町・街・小都市・中都市・大都市・都市圏の可逆的発展 | partial | urbanPopulationTier; urbanTierAfter (external persistence tracking) |
+| 3 | 都市機能 | 人口規模と行政・商業・工業・学術・宗教などの都市機能を分離 | partial | urbanFunctionProfile (ten independent axes) |
 | 4 | 都市収容能力 | 住宅・食糧・水・雇用・公共サービス・交通による動的収容能力 | partial | physicalUrbanCapacity |
 | 5 | 都市成長 | 出生・死亡・移住・雇用・住宅開発による都市成長 | pending | Further mapping and verification required |
 | 6 | 都市集積 | 企業・労働者・市場・知識の集積による生産性向上 | partial | urbanAgglomeration |
@@ -16,7 +16,7 @@ Canonical checklist wording from pinned user approval; section evidence retained
 | 8 | 都市圏形成 | 通勤・交易・物流・生活圏による行政境界を越えた都市圏形成 | partial | urbanLinkage |
 | 9 | 都市間競争 | 雇用・賃金・教育・文化・交通・生活費による都市間競争 | partial | urbanAttractiveness |
 | 10 | 首都機能 | 首都・最大都市・経済中心・宗教中心・学術中心の分離 | pending | Further mapping and verification required |
-| 11 | 都市縮小 | 人口流出・産業衰退・財政悪化による都市階層の降格 | pending | Further mapping and verification required |
+| 11 | 都市縮小 | 人口流出・産業衰退・財政悪化による都市階層の降格 | partial | urbanTierAfter (demographic and fiscal coupling pending) |
 | 12 | 都市再生 | 既存設備・文化遺産・新産業・交通再建による都市復興 | pending | Further mapping and verification required |
 | 13 | 産業分類 | 十二種類の基本産業と新産業の自然成立 | pending | Further mapping and verification required |
 | 14 | 生産階層 | 一次資源・基礎素材・加工製品・高度製品の四層生産構造 | pending | Further mapping and verification required |
