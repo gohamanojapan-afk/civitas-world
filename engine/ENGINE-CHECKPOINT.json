@@ -1,18 +1,17 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-23H",
-  "previousVerifiedCommit": "715304ddc1116b05f06a4176f6f5ae2cc24f40a5",
-  "addedFunctions": 444,
-  "addedTests": 490,
-  "previousVerifiedAddedTests": 484,
+  "phase": "ME-23I",
+  "previousVerifiedCommit": "28946352510c420b9a86af525e0a7e39430bb300",
+  "addedFunctions": 449,
+  "addedTests": 496,
+  "previousVerifiedAddedTests": 496,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-23I SM04 remaining food kernels",
+  "next": "ME-23J SM04 consumption and socioeconomic kernels",
   "limitations": [
-    "SM03 37 partial, 14 cross-layer pending, 1 pending (45 emergent history)",
-    "Candidate scores; actual migration, genealogy and state formation coupling pending",
-    "Initial CI failed on floating point equality; tolerance fix registered, retest pending"
+    "SM04 32 partial, 19 cross-layer pending, 4 pending",
+    "Candidate suitability aggregation; food equivalents must be nonoverlapping; production and route constraints pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "25ed8ea0cf3dbaa7ff08418ad2b97b595e6d0a5f"
+  "pendingVerificationCommit": null
 }
