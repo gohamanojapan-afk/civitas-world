@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26E",
+  "phase": "ME-26F",
   "previousVerifiedCommit": "0d9190e02faf52d3ff7f4b1911827a6f2d91e433",
-  "addedFunctions": 630,
-  "addedTests": 816,
+  "addedFunctions": 633,
+  "addedTests": 820,
   "previousVerifiedAddedTests": 816,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26F shortest practical closure: connect verified original civilization origins and historical initialization, improve global active scenario and cross-state resource/war effects; connect main observer, validate publication; retain provisional settings and no unnecessary precision.",
+  "next": "ME-26G verify genesis/global sample/war CI and main observer entry; scale further and complete remaining core interfaces",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -41,10 +41,11 @@
     "Prototype controller applies selected single-tile nation/government, religion and party formation; no forced affiliation or government overthrow. Up to 128 active tiles selectable. Candidate evidence and rate mappings provisional; 12-tile 100-year integration verified.",
     "Browser prototype shares pure annual core with CLI, IndexedDB atomic batches, state/faith/party entities and local chronicle display. Desktop/mobile 110-year browser workflow verified; no general full-world sovereign or event system, no approved historical initialization.",
     "Revolution attempt selected separately from success, provisional opposition and success mappings; government identity replacement preserves state/territory and predecessor. 128-tile 20-year test verified; original 150-year normal scenario had no successful government change, so explicit high-opposition fixture verifies both unchanged-hazard outcomes and persisted succession.",
-    "Optional international prototype, default browser enabled: real active partition repair, six named permanent authority lineages with location unset, bilateral treaties and exact barter, peaceful accession, independence movement/establishment, abstract war and mutual ceasefire. Provisional decision mappings; no combat logistics, casualties, forced conversion, geographic placement or full historical initialization. 100-year integrated scenario and all four tests verified; browser success."
+    "Optional international prototype, default browser enabled: real active partition repair, six named permanent authority lineages with location unset, bilateral treaties and exact barter, peaceful accession, independence movement/establishment, abstract war and mutual ceasefire. Provisional decision mappings; no combat logistics, casualties, forced conversion, geographic placement or full historical initialization. 100-year integrated scenario and all four tests verified; browser success.",
+    "Approved DS02 0458 and DS03 0460 weighted original six city placement, independent city/state/authority/lineage IDs, no initial satellites; suitability proxies and eight attribute draws provisional. Globe-spread mode max 512 active tiles, not all 29136 active. Optional war labor and mortality effects, negotiated connected border adjustment; no combat/occupation system. Root observer link to shared runtime. CI/browser pending."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "fa6295c9c1f8ebcbe287254f335c14887714af48",
   "lastConfirmedCI": {
     "runId": 47779575804,
     "tests": 854,
