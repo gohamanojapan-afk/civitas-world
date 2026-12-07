@@ -122,7 +122,10 @@
     "GEO-04 local-only climate JSON reader validates permanent IDs, monthly values, annual aggregation and nulls; observer local annual/monthly temperature and precipitation maps and details implemented without additional climate data publication or historical state changes. Browser CI pending.",
     "GEO-04 local climate import and monthly display, surface fraction detail, and desktop/mobile browser smoke CI 47756855638 success (1280x900 and 390x844; CI startup 683/573ms, not physical-device timings).",
     "GEO-03 basin downstream path, upstream neighbors and reverse permanent tile membership implemented and connected to integrated geography; browser local basin import with Earth SHA256 check and topology details added. Actual dataset CI and browser CI pending.",
-    "GEO-06 local resource observer with Earth SHA256 verification, occurrence IDs and unknown coverage; preserve commodity evidence per linked mineral record and display per-commodity counts. Local full-data CI pending; no new source data redistribution, reserve inference or historical discovery."
+    "GEO-06 local resource observer with Earth SHA256 verification, occurrence IDs and unknown coverage; preserve commodity evidence per linked mineral record and display per-commodity counts. Local full-data CI pending; no new source data redistribution, reserve inference or historical discovery.",
+    "GEO-03 basin topology CI 47757434478 success: 11248 downstream edges, 26455 tile memberships, all paths verified. GEO-06 commodity integration CI 47757534393 success: 130373 linked mineral records retain commodity evidence. GEO-01 browser fixture imports for basins and resources CI 47757528693 success in both viewports. Prior Pages 47757834904 success.",
+    "GEO-03/09 upstream-first basin water balance with explicit local inflows and demands, existing SM-02 riverSupplyChain connection and network conservation validation implemented; no historical runoff inference, storage or real discharge estimated. Full basin CI pending.",
+    "GEO-08 connected region split upon change of legal owner/controller implemented, no sovereignty mutation or invented merge threshold; tile-owned stock conservation fixture registered, CI pending."
   ],
   "unverified": [
     "browser runtime",
