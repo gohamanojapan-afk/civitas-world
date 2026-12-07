@@ -20,3 +20,19 @@ test('revival preserves old ID while reformation uses new identity',()=>{
  assert.equal(m.evaluateReligionRevival(x).capacity,.5);assert.equal(m.evaluateReligionRevival({...x,mode:'new-formation',candidateReligionId:'n'}).automaticConversion,false);
  assert.throws(()=>m.evaluateReligionRevival({...x,mode:'new-formation'}));assert.equal(m.evaluateReligionRevival({...x,approved:false}).hazard,0);
 });
+
+test('religious diplomacy reuses existing cooperation and rivalry laws',()=>{
+ const x={...b,religiousAffinityRef:'a',religiousAuthorityRef:'r',historicalMemoryRef:'m',relationshipRef:'r1',affinityAssessmentRef:'a1',commonInterestRef:'i',legitimacyAssessmentRef:'l',competitionAssessmentRef:'c'};
+ assert.equal(m.evaluateReligiousDiplomacy({...x,mode:'cooperation'}).lawId,'WL-SM-12-CROSS-IDEOLOGY-COOPERATION');
+ assert.equal(m.evaluateReligiousDiplomacy({...x,mode:'competition'}).lawId,'WL-SM-12-LEGITIMACY-COMPETITION');
+});
+test('exile excludes immovable resources',()=>{
+ const x={...b,organizationId:'o',religionId:'r',originId:'a',destinationId:'b',ledgerRef:'l',decisionRef:'d',approved:true,resources:[{resourceId:'s',kind:'scripture',stock:10,retention:.5,movable:true},{resourceId:'h',kind:'holy-site',stock:1,retention:1,movable:false}]};
+ const r=m.evaluateReligiousExile(x);assert.deepEqual(r.resources.map(a=>a.retained),[5,0]);assert.equal(r.preserveReligionId,true);
+ assert.throws(()=>m.evaluateReligiousExile({...x,resources:[{...x.resources[1],movable:true}]}));
+});
+test('civilization revival preserves lineage without automatic state creation',()=>{
+ const x={...b,civilizationId:'c',organizationRef:'o',sacredSiteRef:'s',knowledgeRef:'k',lineageRef:'l',values:Array(6).fill(.5),weights:[1,0,0,0,0,0],revivalConditionsMet:true};
+ const r=m.evaluateReligiousCivilizationRevival(x);assert.equal(r.capacity,.5);assert.equal(r.automaticStateFormation,false);assert.equal(r.preserveLineage,true);
+ assert.equal(m.evaluateReligiousCivilizationRevival({...x,revivalConditionsMet:false}).hazard,0);
+});
