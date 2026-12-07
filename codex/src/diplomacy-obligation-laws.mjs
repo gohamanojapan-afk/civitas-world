@@ -1,6 +1,6 @@
 // SM-12 ordinals 42, 44, 45, 75, 81.
 // Reference-based law proposals only. No treaty or ledger mutation.
-import {describeStochasticLaw} from './contract.mjs';
+import {describeStochasticLaw,evaluateConditions} from './contract.mjs';
 const id=(v,k)=>{if(typeof v!=='string'||!v.trim())throw new TypeError(k);return v};
 const refs=(x,keys)=>Object.fromEntries(keys.map(k=>[k,id(x[k],k)]));
 function propose(name,x,keys,effect,extra={}){
@@ -10,6 +10,7 @@ function propose(name,x,keys,effect,extra={}){
 export function evaluateTreatyBreachConsequences(x){
  if(!['intentional','force-majeure','unresolved'].includes(x.classification))throw new TypeError('classification');
  // An unresolved assessment cannot be treated as an established breach.
+ evaluateConditions(x.conditions);
  const conditions=[...x.conditions,{id:'breach-classified',met:x.classification!=='unresolved'}];
  return propose('TREATY-BREACH-REVIEW',{...x,conditions},['treatyId','complianceAssessmentRef','trustRef','memoryRef','reputationRef'],'propose-treaty-consequence-review',{classification:x.classification,automaticPenalty:false});
 }
