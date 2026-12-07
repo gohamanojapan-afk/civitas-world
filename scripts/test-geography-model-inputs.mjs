@@ -38,5 +38,37 @@ if(physical&&water){
  const result=leastCostRoute(network.nodes,network.edges,first.from,first.to);
  assert(result&&result.capacity===1&&result.cost<=first.cost);
  transportChecks=network.edges.length;
+ const a=first.permanentFrom,b=first.permanentTo;
+ const metric=e=>({capacity:7,cost:e.distanceKm,time:e.distanceKm/20});
+ const exact=adapter.permanentRoute(a,b,metric);
+ assert(exact&&exact.steps.length>0&&exact.capacity===7);
+ assert(Math.abs(exact.time-exact.distanceKm/20)<1e-8);
+ assert.equal(adapter.permanentRoute(a,b,()=>({capacity:0,cost:1,time:1})),null);
+ assert.equal(adapter.permanentRoute(a,a,metric).capacity,null);
+ assert.throws(()=>adapter.permanentRoute(a,b,()=>({capacity:1,cost:1,time:-1})),/metric/);
+ for(let i=0;i<exact.steps.length;i++){
+   const s=exact.steps[i];
+   assert.equal(s.from,i===0?a:exact.steps[i-1].to);
+   assert.equal(s.fromRegion,runtime.partition.regionOf(s.from));
+ }
+ assert.equal(exact.steps.at(-1).to,b);
+ console.log(JSON.stringify({permanentRouteSteps:exact.steps.length,zeroCapacityBlocked:true,routeCapacity:exact.capacity}));
 }else assert.throws(()=>adapter.regionalRouteInput(()=>null),/unavailable/);
 console.log(JSON.stringify({surfaceChecks,historyFixtureChecks:historyChecks,transportChecks,actualSurfaceData:!!source}));
+
+// Regional boundary paths can connect even when the intermediate region has
+// disconnected allowed links. Exact route must reject that false shortcut.
+const tiles=[
+ {id:"a",neighbors:["b"],areaKm2:1},{id:"b",neighbors:["a","c"],areaKm2:1},
+ {id:"c",neighbors:["b","d"],areaKm2:1},{id:"d",neighbors:["c"],areaKm2:1}
+];
+const fixture={tiles,regions:[{id:"r1",tileIds:["a"]},{id:"r2",tileIds:["b","c"]},{id:"r3",tileIds:["d"]}]};
+const physicalFixture={earthSha256:"fixture",edges:[{a:"a",b:"b",distanceKm:1},{a:"b",b:"c",distanceKm:1},{a:"c",b:"d",distanceKm:1}]};
+const waterFixture={earthSha256:"fixture",nodes:[],edges:[],shore:[],permanentLandSurfaceReference:tiles.map(t=>({id:t.id,surfaceReference:"land"}))};
+const fixtureRuntime=createGeographyRuntime(fixture,{physical:physicalFixture,water:waterFixture});
+const fixtureAdapter=createGeographyModelInputs(fixture,fixtureRuntime);
+const policy=(e,a,b)=>({capacity:([a,b].sort().join("")==="bc")?0:5,cost:1,time:1});
+const boundary=fixtureAdapter.regionalRouteInput(policy);
+assert(leastCostRoute(boundary.nodes,boundary.edges,"r1","r3"));
+assert.equal(fixtureAdapter.permanentRoute("a","d",policy),null);
+console.log("Exact permanent route rejects false regional shortcut");
