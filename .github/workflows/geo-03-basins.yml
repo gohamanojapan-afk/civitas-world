@@ -4,6 +4,8 @@ on:
     paths:
       - 'scripts/build-basins.py'
       - 'scripts/build-geography-regions.py'
+      - 'world/geography-runtime.mjs'
+      - 'world/region-partition.mjs'
       - 'scripts/validate-basin-network.py'
       - 'scripts/test-basin-reference.mjs'
       - 'world/basin-reference.mjs'
@@ -45,6 +47,30 @@ jobs:
         run: node scripts/test-basin-reference.mjs
       - name: Build local geography-aware computational regions
         run: python scripts/build-geography-regions.py
+      - name: Apply geographic region candidate to isolated tile-owned world
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {createGeographyRuntime} from './world/geography-runtime.mjs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const earth=read('world/data/earth-v1.json'), basins=read('world/data/basins-v1.json'), regionCandidate=read('geography-regions-local.json');
+          assert.equal(regionCandidate.earthSha256,createHash('sha256').update(readFileSync('world/data/earth-v1.json')).digest('hex'));
+          const datasets=Object.fromEntries(['terrain','climate','soil-vegetation','landcover','hydro-links'].map(n=>[n,read('world/data/'+n+'-v1.json')]));
+          const runtime=createGeographyRuntime(earth,{datasets,basins,regionCandidate});
+          const next=runtime.applyPartition(runtime.candidate,{regionOwnedStateAbsent:true});
+          const updated=createGeographyRuntime(next,{datasets,basins});
+          let changes=0;
+          for(const t of earth.tiles){
+            const a=runtime.tile(t.id),b=updated.tile(t.id);
+            if(a.regionId!==b.regionId)changes++;
+            const {regionId:old,...ar}=a,{regionId:newId,...br}=b;
+            assert.deepEqual(ar,br);
+          }
+          assert.equal(next.regions.length,earth.regions.length);
+          console.log(JSON.stringify({runtimeAppliedRegions:next.regions.length,changedTiles:changes,unchangedReferenceTiles:earth.tiles.length,localOnly:true}));
+          JS
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'
