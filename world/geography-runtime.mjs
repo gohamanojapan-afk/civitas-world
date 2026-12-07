@@ -9,8 +9,9 @@ import {createRegionPartition,applyTileOwnedPartition} from "./region-partition.
 export function createGeographyRuntime(world,{datasets={},basins=null,physical=null,water=null,regionCandidate=null,infrastructure=[],modernLabels=null}={}){
  if(infrastructure.length&&physical===null)throw Error("Transport reference required for infrastructure");
  if((physical===null)!==(water===null))throw Error("Both transport datasets required");
+ const infrastructureSnapshot=structuredClone(infrastructure);
  const reference=createIntegratedGeographyReference(world,datasets,basins);
- const transport=physical===null?null:createTransportReference(world,physical,water,infrastructure);
+ const transport=physical===null?null:createTransportReference(world,physical,water,infrastructureSnapshot);
  const labels=modernLabels===null?null:createGeographyLabels(world,modernLabels);
  const partition=createRegionPartition(world.tiles,world.regions);
  const candidate=regionCandidate===null?null:createRegionPartition(world.tiles,regionCandidate.regions);
@@ -40,7 +41,7 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
      if(!edge)throw Error("Missing permanent transport edge");
      add(edge,a,b);add(edge,b,a);
    }
-   for(const link of infrastructure){
+   for(const link of infrastructureSnapshot){
      if(partition.regionOf(link.a)===null||partition.regionOf(link.b)===null)continue;
      if(partition.regionOf(link.a)===partition.regionOf(link.b))continue;
      const edge=transport.infrastructure(link.id);
