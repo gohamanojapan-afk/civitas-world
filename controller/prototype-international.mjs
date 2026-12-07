@@ -63,13 +63,17 @@ function neighbors(w){
 // No price, loan, or currency is invented; both legs use the existing ledger.
 export function planPrototypeBarter(world,ledger,dailyEnergy){
  const food=new Map(ledger.food),goods=new Map(ledger.industrialInventory),operations=[],exchanges=[]
+ const physical=world.prototypeTransportLinks===undefined?null:new Map(world.prototypeTransportLinks.map(x=>[x.id,x.capacity]))
+ const relations=new Map((world.internationalRelations??[]).map(r=>[r.id,r])),warPairs=new Set((world.entities.wars??[]).filter(w=>w.status==='active').map(w=>w.pairId))
  for(const [k,[a,b]] of neighbors(world)){
-  if(wartime(world,a.legalOwnerId,b.legalOwnerId))continue
-  const relation=(world.internationalRelations??[]).find(r=>r.id===k)
+  if(warPairs.has(k))continue
+  const capacity=physical===null?1000000:physical.get(pair(a.id,b.id))??0
+  if(!capacity)continue
+  const relation=relations.get(k)
   if(!relation?.treatyId)continue
   for(const [donor,recipient] of [[a,b],[b,a]]){
    const reserve=Math.ceil(ledger.population.get(donor.id)*dailyEnergy*360),need=Math.ceil(ledger.population.get(recipient.id)*dailyEnergy*360)
-   const amount=Math.min(Math.max(0,food.get(donor.id)-reserve),Math.max(0,need-food.get(recipient.id)),1000000)
+   const amount=Math.min(Math.max(0,food.get(donor.id)-reserve),Math.max(0,need-food.get(recipient.id)),capacity)
    const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
    if(!amount||!(goods.get(from)>0)||!goods.has(to)||!ledger.inTransit.has(transit))continue
    operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
