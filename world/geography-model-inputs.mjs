@@ -92,5 +92,17 @@ export function createGeographyModelInputs(world,runtime){
    if(![localTotal,consumedTotal,terminalTotal].every(Number.isFinite)||Math.abs(localTotal-consumedTotal-terminalTotal)>1e-9*Math.max(1,localTotal))throw Error("Basin network conservation failure");
    return {rows,localTotal,consumedTotal,terminalTotal,status:"explicit-input-basin-water-balance-no-storage"};
  }
- return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance});
+ // Historical cultivated land and fertility must be supplied by the owning
+ // simulation. Modern soil/climate references are available to an explicit
+ // policy, never automatically substituted for these historical values.
+ function agriculturalInput(id,state,policy){
+   const total=fullArea(id);
+   if(state?.id!==id||state.total!==total||!Number.isFinite(state.land)||state.land<0||state.land>total||!Number.isFinite(state.cultivatedKm2)||state.cultivatedKm2<0||state.cultivatedKm2>state.land||!Number.isFinite(state.fertility)||state.fertility<0||state.fertility>1)throw Error("Explicit historical agricultural state required");
+   if(typeof policy!=="function")throw Error("Explicit agricultural policy required");
+   const historical=structuredClone(state),geography=runtime.tile(id);
+   const selected=policy(historical,geography);
+   if(!selected||!Number.isFinite(selected.potentialYieldPerKm2)||selected.potentialYieldPerKm2<0||!Number.isFinite(selected.temperatureSuitability)||selected.temperatureSuitability<0||selected.temperatureSuitability>1)throw Error("Invalid agricultural model inputs");
+   return {...structuredClone(selected),area:state.cultivatedKm2,potentialYield:selected.potentialYieldPerKm2,fertility:state.fertility,temperatureSuitability:selected.temperatureSuitability};
+ }
+ return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance,agriculturalInput});
 }
