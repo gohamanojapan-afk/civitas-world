@@ -28,6 +28,11 @@ try{
   assert.equal(await detail(/^標本起伏$/),reference.reliefM+" m");
   assert.equal(await detail(/^地形推定$/),({plain:"平野",hills:"丘陵",mountain:"山岳"})[reference.terrainEstimate]);
   assert.match(await page.locator("#detail").innerText(),/標本には海底が含まれる可能性/);
+  if(Object.hasOwn(reference,"landSampleCount")){
+    assert.equal(await detail(/^陸域標本数$/),String(reference.landSampleCount));
+    assert.equal(await detail(/^陸域平均標高$/),reference.landElevationM==null?"未取得":reference.landElevationM+" m");
+    assert.equal(await detail(/^陸域標本起伏$/),reference.landReliefM==null?"未取得":reference.landReliefM+" m");
+  }
   console.log(JSON.stringify({viewport,terrainReference:true,selectedId}));
   const water=await page.evaluate(async id=>{
     const [links,geo]=await Promise.all(["hydro-links-v1","hydrography-v1"].map(n=>fetch("./world/data/"+n+".json").then(r=>r.json())));
@@ -48,6 +53,19 @@ try{
   for(const [key,label,unit] of [["pH","pH",""],["organicCarbonGKg","有機炭素"," g/kg"],["sandPercent","砂","%"],["clayPercent","粘土","%"]]){
     const expected=label+"："+(soil[key]==null?"未取得":soil[key]+unit);
     await page.locator("#detail div").filter({hasText:new RegExp("^"+expected.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")+"$")}).waitFor({timeout:30000});
+  }
+  const labelsExist=await page.evaluate(async()=> (await fetch("./world/data/modern-labels-v1.json",{method:"HEAD"})).ok);
+  if(labelsExist){
+    await page.locator("#kind").selectOption("geography");
+    await page.locator("#search").fill("日本");
+    await page.locator("#entries button").first().waitFor({timeout:30000});
+    await page.locator("#entries button").first().click();
+    const found=JSON.parse(await page.locator("#definition").innerText());
+    assert.equal(await detail(/^タイルID$/),found.id);
+    assert(found.modernAdminCandidates.some(a=>a.nameJa==="日本"||a.name==="Japan"));
+    assert.match(await page.locator("#mapTitle").innerText(),/地域地図/);
+    assert.match(await page.locator("#detail").innerText(),/現代地理参照/);
+    console.log(JSON.stringify({viewport,modernGeographySearch:true,selectedId:found.id}));
   }
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
