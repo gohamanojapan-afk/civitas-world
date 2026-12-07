@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26F",
-  "previousVerifiedCommit": "0d9190e02faf52d3ff7f4b1911827a6f2d91e433",
-  "addedFunctions": 633,
-  "addedTests": 820,
-  "previousVerifiedAddedTests": 816,
+  "phase": "ME-26G",
+  "previousVerifiedCommit": "8fb6be68dc53b8fa1763827c02689fe3ec3210a2",
+  "addedFunctions": 635,
+  "addedTests": 821,
+  "previousVerifiedAddedTests": 820,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26G verify genesis/global sample/war CI and main observer entry; scale further and complete remaining core interfaces",
+  "next": "ME-26H verify observer bridge; prioritize full eligible-land activation/performance, actual data integration and practical completion. Do not expand unrelated models.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -42,18 +42,19 @@
     "Browser prototype shares pure annual core with CLI, IndexedDB atomic batches, state/faith/party entities and local chronicle display. Desktop/mobile 110-year browser workflow verified; no general full-world sovereign or event system, no approved historical initialization.",
     "Revolution attempt selected separately from success, provisional opposition and success mappings; government identity replacement preserves state/territory and predecessor. 128-tile 20-year test verified; original 150-year normal scenario had no successful government change, so explicit high-opposition fixture verifies both unchanged-hazard outcomes and persisted succession.",
     "Optional international prototype, default browser enabled: real active partition repair, six named permanent authority lineages with location unset, bilateral treaties and exact barter, peaceful accession, independence movement/establishment, abstract war and mutual ceasefire. Provisional decision mappings; no combat logistics, casualties, forced conversion, geographic placement or full historical initialization. 100-year integrated scenario and all four tests verified; browser success.",
-    "Approved DS02 0458 and DS03 0460 weighted original six city placement, independent city/state/authority/lineage IDs, no initial satellites; suitability proxies and eight attribute draws provisional. Globe-spread mode max 512 active tiles, not all 29136 active. Optional war labor and mortality effects, negotiated connected border adjustment; no combat/occupation system. Root observer link to shared runtime. CI/browser pending.",
-    "Initial ME-26F CI 856/858: longitude sampling quota biased and boundary test lacked a connected third tile. Sampling and fixture repaired; rerun pending. Browser CI 47781245228 passed."
+    "Approved DS02 0458 and DS03 0460 weighted original six city placement, independent city/state/authority/lineage IDs, no initial satellites; suitability proxies and eight attribute draws provisional. Globe-spread mode max 512 active tiles, not all 29136 active. Optional war labor and mortality effects, negotiated connected border adjustment; no combat/occupation system. Root observer link to shared runtime. CI/browser verified.",
+    "Initial ME-26F CI 856/858: longitude sampling quota biased and boundary test lacked a connected third tile. Sampling and fixture repaired; 858/858 CI success. Browser CI 47781245228 passed.",
+    "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. New root bridge CI/browser pending."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "8fb6be68dc53b8fa1763827c02689fe3ec3210a2",
+  "pendingVerificationCommit": "3b343810bf95659efcf43c9c09ad67ecb796794b",
   "lastConfirmedCI": {
-    "runId": 47779575804,
-    "tests": 854,
-    "passed": 854
+    "runId": 47781489421,
+    "tests": 858,
+    "passed": 858
   },
   "lastBrowserCI": {
-    "runId": 47779575656,
+    "runId": 47781489401,
     "status": "success",
     "years": 110,
     "activeTiles": 12,
