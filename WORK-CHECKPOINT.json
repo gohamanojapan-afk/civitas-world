@@ -125,7 +125,10 @@
     "GEO-06 local resource observer with Earth SHA256 verification, occurrence IDs and unknown coverage; preserve commodity evidence per linked mineral record and display per-commodity counts. Local full-data CI pending; no new source data redistribution, reserve inference or historical discovery.",
     "GEO-03 basin topology CI 47757434478 success: 11248 downstream edges, 26455 tile memberships, all paths verified. GEO-06 commodity integration CI 47757534393 success: 130373 linked mineral records retain commodity evidence. GEO-01 browser fixture imports for basins and resources CI 47757528693 success in both viewports. Prior Pages 47757834904 success.",
     "GEO-03/09 upstream-first basin water balance with explicit local inflows and demands, existing SM-02 riverSupplyChain connection and network conservation validation implemented; no historical runoff inference, storage or real discharge estimated. Full basin CI pending.",
-    "GEO-08 connected region split upon change of legal owner/controller implemented, no sovereignty mutation or invented merge threshold; tile-owned stock conservation fixture registered, CI pending."
+    "GEO-08 connected region split upon change of legal owner/controller implemented, no sovereignty mutation or invented merge threshold; tile-owned stock conservation fixture registered, CI pending.",
+    "GEO-03/09 full basin network water balance CI 47759060465 success, all 16397 basins and explicit synthetic inflows/demands conserved. GEO-08 sovereignty split CI 47759096341 success, 3405 to 3406 regions and synthetic stock conservation. GEO-07 CI 47759060401 success. Successor Pages 47762443635 success.",
+    "GEO-05/09 explicit historical cultivated area, fertility and caller-supplied agricultural policy adapter to existing SM-04, no modern-to-historical inference. Full tile fixture CI pending.",
+    "GEO-08 exact region-owned stock migration proposal via explicitly supplied tile allocations, integer/BigInt conservation per source region, no implicit allocation or controller mutation. Fixture CI pending."
   ],
   "unverified": [
     "browser runtime",
