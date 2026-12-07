@@ -109,7 +109,9 @@
     "GEO-01/07 area-weighted land/lake/ocean/unresolved fractions from Natural Earth 10m polygon raster and spherical triangle sampling; preserve full cell area and ID. Coarse/fine delta recorded; estimated fractions not exact coastal clipping. Full CI pending.",
     "GEO-01/07/09 full surface fractions and integrated transport runtime CI 47753671730 success: 29136 tiles, 5026 mixed-surface tiles, mean unweighted tile fractions land .9638713, lake .0088902, ocean .0272385, max coarse/fine delta .1871557; geometric route 5144.860329 km, 71 steps. GEO-08/09 isolated actual geography region candidate application CI 47753665412 success: 3405 regions, 56 changed tiles, all 29136 tile references unchanged. Pages 47753701559 success.",
     "GEO-07 independent explicit infrastructure links with directional access and stable IDs added to transport and integrated runtime; tests committed, CI pending.",
-    "GEO-01 modern Natural Earth administrative and populated-place dictionary generation, English/Japanese tile search and observer map navigation implemented; generated data and browser verification pending. Modern labels not political ownership or historical settlements."
+    "GEO-01 modern Natural Earth administrative and populated-place dictionary generation, English/Japanese tile search and observer map navigation implemented; generated data and browser verification pending. Modern labels not political ownership or historical settlements.",
+    "GEO-01 modern geographic dictionary CI 47754242030 success: 29136 permanent tiles, 28682 matched administrative labels, zero ambiguous, 7342 mapped cities; English/Japanese lookup verified. Generated revision Pages 47754308505 success.",
+    "GEO-09 modern label runtime lookup, GEO-02 land-only terrain observer detail and GEO-01 estimated surface fraction observer detail implemented; browser verification pending. Publish Natural Earth-only fraction sidecar via GEO-07 workflow; no restricted basin/resource data publication."
   ],
   "unverified": [
     "browser runtime",
