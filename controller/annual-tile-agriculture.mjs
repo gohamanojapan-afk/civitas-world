@@ -3,12 +3,13 @@ import {regionalAnnualProposal} from '../engine/src/engine/regional-annual-propo
 import {configuredSoilFertility} from '../engine/src/models/configured-environment.mjs'
 import {industrialProductionProposal} from '../engine/src/engine/industrial-production-proposal.mjs'
 import {commodityTradeProposal} from '../engine/src/engine/commodity-trade-proposal.mjs'
+import {applyAnnualTileDynamics} from './annual-tile-dynamics.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={}){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={}){
  const {world,ledgerCheckpoint}=state
  if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil'].includes(k)))throw new RangeError('invalid environment request')
  const {inactiveSoil=[]}=environment
@@ -55,5 +56,6 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const nextWorld=structuredClone(world)
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
+ applyAnnualTileDynamics(world,nextWorld,dynamics)
  return {state:{...structuredClone(state),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
 }
