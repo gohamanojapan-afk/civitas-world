@@ -79,3 +79,25 @@ test('persisted religious references and doctrine are validated on restart',()=>
  const badOrg=structuredClone(saved);badOrg.entities.institutions[0].religionId='missing';assert.throws(()=>validatePrototypePoliticalState(badOrg),/organization/);
  const badDoctrine=structuredClone(saved);badDoctrine.entities.religions[0].doctrine[0]=101;assert.throws(()=>validatePrototypePoliticalState(badDoctrine));
 });
+
+test('diaspora can establish local institutions without relocating the parent faith',()=>{
+ const w=world();w.tiles.push({id:'u',regionId:'s',annualSocial:createAnnualSocialProfile()});
+ w.entities.populationGroups.push({id:'g2',tileId:'u',population:100,religiousAffiliations:[{religionId:'faith',population:100}]});
+ w.entities.institutions.push({id:'community:u',kind:'prototype-community',tileId:'u'});
+ const planned=planPrototypeReligiousTransitions(w).find(p=>p.tileId==='u');
+ assert.ok(planned);assert.equal(planned.kind,'organization');
+ const abroad={...planned,input:{...planned.input,hazardPerYear:1000}};
+ applyPrototypeReligiousTransitions(w,[organization,abroad]);
+ assert.equal(w.entities.institutions.filter(i=>i.kind==='religious-organization').length,2);
+ assert.equal(w.entities.religions[0].originTileId,'t');
+ assert.equal(w.entities.religions.length,1);
+ assert.equal(new Set(w.annualChronicle.map(e=>e.eventId)).size,2);
+ w.year++;assert.equal(planPrototypeReligiousTransitions(w).some(p=>p.tileId==='u'),false);
+ assert.throws(()=>applyPrototypeReligiousTransitions(w,[{...abroad,kind:'reform',input:{...reform.input,organizationId:abroad.input.organizationId}}]),/local religious community/);
+ validatePrototypePoliticalState(w);
+});
+test('diaspora institutions require actual local believers',()=>{
+ const w=world();w.tiles.push({id:'u',regionId:'s'});
+ w.entities.institutions.push({id:'community:u',kind:'prototype-community',tileId:'u'});
+ assert.throws(()=>applyPrototypeReligiousTransitions(w,[{...organization,tileId:'u'}]),/local religious community/);
+});
