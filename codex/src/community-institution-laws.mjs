@@ -41,3 +41,40 @@ export function evaluateCurrencyIntegration(x){
  const dimensions={commonCurrency:flag(x.commonCurrency,'commonCurrency'),centralBank:flag(x.centralBank,'centralBank'),fiscalIntegration:flag(x.fiscalIntegration,'fiscalIntegration')};
  return propose('CURRENCY-INTEGRATION',x,{...r,dimensions,automaticPoliticalIntegration:false},'propose-currency-integration');
 }
+
+// SM11 22: evaluate explicit ballots under supplied institution-specific rules.
+// Thresholds are inputs, not newly introduced default model coefficients.
+export function evaluateInstitutionBallots(x){
+ const members=unique(x.members);
+ const expected=x.procedure==='bicameral'?2:1;
+ if(!Array.isArray(x.chambers)||x.chambers.length!==expected)throw new RangeError('chamber count');
+ const chamberIds=unique(x.chambers.map(c=>c.chamberId));
+ const chambers=x.chambers.map((c,i)=>{
+  const electorate=unique(c.members);
+  if(electorate.some(v=>!members.includes(v)))throw new RangeError('unknown electorate member');
+  if(!Array.isArray(c.ballots)||c.ballots.length!==electorate.length)throw new RangeError('complete ballots required');
+  const ballotIds=unique(c.ballots.map(b=>b.memberId));
+  if(ballotIds.some(v=>!electorate.includes(v)))throw new RangeError('unknown ballot member');
+  const ballots=new Map(c.ballots.map(b=>[b.memberId,flag(b.approve,'ballot')]));
+  const weights=votingShares(c.population,c.economy,c.privilege,c.voteWeights);
+  if(weights.length!==electorate.length)throw new RangeError('aligned electorate weights');
+  const support=electorate.reduce((s,v,j)=>s+(ballots.get(v)?weights[j]:0),0);
+  const rule=x.procedure==='bicameral'?c.rule:x.procedure;
+  if(!['majority','unanimity','veto'].includes(rule))throw new TypeError('chamber rule');
+  let passed;
+  if(rule==='unanimity')passed=electorate.every(v=>ballots.get(v));
+  else {
+   if(!Number.isFinite(c.threshold)||c.threshold<0||c.threshold>1)throw new RangeError('explicit threshold');
+   const inclusive=flag(c.inclusive,'threshold inclusion');
+   passed=inclusive?support>=c.threshold:support>c.threshold;
+   if(rule==='veto'){
+    const vetoIds=unique(c.vetoIds);
+    if(vetoIds.some(v=>!electorate.includes(v)))throw new RangeError('unknown veto holder');
+    passed=passed&&vetoIds.every(v=>ballots.get(v));
+   }
+  }
+  return {chamberId:chamberIds[i],rule,support,passed};
+ });
+ const procedurePassed=chambers.every(c=>c.passed);
+ return {...evaluateInstitutionDecision({...x,procedurePassed}),procedurePassed,chambers};
+}
