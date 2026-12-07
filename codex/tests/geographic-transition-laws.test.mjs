@@ -19,3 +19,10 @@ test('geographic change preserves permanent tile',()=>{
  const r=m.evaluateGeographicalChange({...b,tileId:'t',assessmentRef:'a',geographyLedgerRef:'l',decisionRef:'d',mode:'sea-level',confirmed:true});
  assert.equal(r.preserveTileId,true);assert.equal(r.automaticPopulationLoss,false);
 });
+
+test('discovery increases known reserves without creating physical resources',()=>{
+ const x={...b,tileId:'t',resourceId:'r',reserveLedgerRef:'l',coefficientRef:'c',base:.2,factors:[1,1,1,1],years:1,actual:100,known:20,discovered:10};
+ const r=m.evaluateResourceDiscovery(x);assert.deepEqual(r.proposedReserves,{actual:100,known:30});assert.ok(Math.abs(r.probability-(1-Math.exp(-.2)))<1e-12);
+ assert.equal(m.evaluateResourceDiscovery({...x,discovered:0}).probability,0);
+ assert.throws(()=>m.evaluateResourceDiscovery({...x,discovered:81}));
+});
