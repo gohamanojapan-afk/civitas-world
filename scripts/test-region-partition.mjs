@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {createRegionPartition,applyTileOwnedPartition,reconcileRegionSovereignty} from "../world/region-partition.mjs";
+import {createRegionPartition,applyTileOwnedPartition,reconcileRegionSovereignty,proposeRegionStockMigration} from "../world/region-partition.mjs";
 const earth=JSON.parse(readFileSync("world/data/earth-v1.json","utf8"));
 const p=createRegionPartition(earth.tiles,earth.regions);
 const by=new Map(earth.tiles.map(t=>[t.id,t]));
@@ -69,3 +69,14 @@ const reconciledWorld=applyTileOwnedPartition({...earth,tiles:changedTiles},reco
 assert.equal(reconciledWorld.tiles.find(t=>t.id===changedId).legalOwnerId,"fixture-owner");
 assert.deepEqual(reconciledWorld.entities,earth.entities);
 console.log(JSON.stringify({sovereigntyReconciled:true,originalRegions:earth.regions.length,newRegions:reconciledWorld.regions.length,stocksConserved:true}));
+
+const allocations=new Map(earth.tiles.map(t=>[t.id,{...stocks.get(t.id),financial:BigInt(stocks.get(t.id).assets)*10000000000000000n}]));
+const sourceStocks=new Map(p.aggregateTileStocks(stocks,fields).map(r=>[r.id,{...r.stocks,financial:BigInt(r.stocks.assets)*10000000000000000n}]));
+const migrated=proposeRegionStockMigration(p,split,sourceStocks,allocations);
+assert.equal(migrated.size,split.snapshot().length);
+for(const r of split.aggregateTileStocks(stocks,fields))assert.deepEqual(migrated.get(r.id),{...r.stocks,financial:BigInt(r.stocks.assets)*10000000000000000n});
+assert.deepEqual(proposeRegionStockMigration(split,p,migrated,allocations),sourceStocks);
+const corrupt=new Map(allocations),key=earth.tiles[0].id;
+corrupt.set(key,{...corrupt.get(key),food:corrupt.get(key).food+1});
+assert.throws(()=>proposeRegionStockMigration(p,split,sourceStocks,corrupt),/not conserved/);
+console.log(JSON.stringify({regionOwnedStockMigration:true,sourceRegions:sourceStocks.size,destinationRegions:migrated.size,bigintConserved:true}));
