@@ -134,3 +134,17 @@ assert.throws(()=>readLocalGeographyBundle({...bundle,references:{physical:{eart
 const bundled=await loadGeographyRuntime(async p=>p==="fixture-bundle"?bundle:read(p),{localBundle:"fixture-bundle"});
 assert.deepEqual(bundled.runtime.tile(earth.tiles[0].id),loaded.runtime.tile(earth.tiles[0].id));
 console.log(JSON.stringify({localBundleRead:true,permanentTiles:bundled.world.tiles.length}));
+
+const {loadPrototypeGeography}=await import("../world/load-geography-runtime.mjs");
+const {initializeScenarioState,advanceScenarioState}=await import("../controller/prototype-core.mjs");
+const prototype=await loadPrototypeGeography(async p=>p==="fixture-bundle"?bundle:read(p),{localBundle:"fixture-bundle"});
+const initial=initializeScenarioState(prototype,{activeTiles:4,seed:42});
+const advanced=advanceScenarioState(initial,prototype,3);
+assert.equal(initial.world.year,0);
+assert.equal(advanced.world.year,3);
+assert.equal(advanced.world.tiles.length,4);
+assert.equal(advanced.ledgerCheckpoint.journal.length,3);
+assert.equal(prototype.earth.tiles.length,29136);
+for(const t of advanced.world.tiles)assert(prototype.runtime.tile(t.id).climate);
+await assert.rejects(()=>loadGeographyRuntime(async p=>p==="bad-candidate"?{earthSha256:"0".repeat(64)}:read(p),{local:{regionCandidate:"bad-candidate"}}),/SHA256/);
+console.log(JSON.stringify({prototypeGeographyBridge:true,activeTiles:4,years:3,permanentTiles:29136}));
