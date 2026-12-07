@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25U",
-  "previousVerifiedCommit": "9ba2c7edfb4dec16455e70a0d7c9f758bc53155c",
-  "addedFunctions": 607,
-  "addedTests": 791,
-  "previousVerifiedAddedTests": 787,
+  "phase": "ME-25V",
+  "previousVerifiedCommit": "b0f222edc61448c91d817542d654b3f990a817a9",
+  "addedFunctions": 609,
+  "addedTests": 795,
+  "previousVerifiedAddedTests": 791,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25V population groups and actual geography runtime trial",
+  "next": "ME-25W actual fixed geography multi-year trial",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -31,13 +31,14 @@
     "SM17 and SM18 residual registered numeric coefficients connected; fusion and cultural condition external; history scoring and thresholds external; no event writes; SM16 three scalar source parameters already connected, category-specific rates remain explicit inputs",
     "Opt-in historical tile politicalFrontier and technologyAdoption fields are provisional controller contract; no automatic initialization, resource/eligibility and governance drivers external; no ownership or technology creation",
     "Five synthetic scenarios exercise all 18 models' interfaces; explicit mappings are scenario assumptions, not approved automatic dependencies; not a full simulation or completion certification",
-    "SM16 historical connected-basin water, forest stock and mineral discovery/extraction atomic; forest annual growth/removal/planting split provisional, mineral matching unit/ownership authorization external; water/forest realized flows still externally authorized and farm water not yet linked"
+    "SM16 historical connected-basin water, forest stock and mineral discovery/extraction atomic; forest annual growth/removal/planting split provisional, mineral matching unit/ownership authorization external; water/forest realized flows still externally authorized and farm water not yet linked",
+    "SM03 existing tile-linked group registry and optional single-year cohorts reconcile explicit migration/birth/death allocation with tile ledger; provisional representation, no new groups or automatic identity transitions"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "b0f222edc61448c91d817542d654b3f990a817a9",
+  "pendingVerificationCommit": "ca075bee62a4b428b40efdc6b7098dd82125a52c",
   "lastConfirmedCI": {
-    "runId": 47762357785,
-    "tests": 825,
-    "passed": 825
+    "runId": 47762783660,
+    "tests": 829,
+    "passed": 829
   }
 }
