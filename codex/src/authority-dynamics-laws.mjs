@@ -40,3 +40,20 @@ export function evaluateTitleDilution(x){
  const before=value(x.before),after=value(x.after);
  return propose('TITLE-DILUTION',x,{...r,before,after,change:after-before,automaticTitleRevocation:false},'propose-title-value-review');
 }
+
+// SM10 83,87–88: distinguish short-term appointment benefit from subsequent authority loss.
+export function evaluateAppointmentAbuse(x){
+ const r=refs(x,['issuerId','appointmentRef','benefitAssessmentRef','lossAssessmentRef','coefficientRef']);
+ if(!Number.isFinite(x.immediateBenefit))throw new RangeError('immediate benefit');
+ const next=authorityAfter(x.current,x.achievement,x.loss,x.alpha,x.beta,x.years);
+ const base=propose('APPOINTMENT-ABUSE',x,r,'propose-appointment-abuse-review');
+ return {...base,immediateBenefit:x.immediateBenefit,currentAuthority:x.current,proposedAuthority:base.eligible?next:null,automaticRevocation:false};
+}
+export function evaluateCounterAuthority(x){
+ const r=refs(x,['incumbentAuthorityId','challengerAuthorityId','competitionAssessmentRef','recognitionRef','decisionRef']);
+ if(r.incumbentAuthorityId===r.challengerAuthorityId)throw new RangeError('distinct authorities');
+ if(!['sanction','appointment-competition'].includes(x.cause))throw new TypeError('cause');
+ const incumbent=authorityLayers(x.incumbent.capacity,x.incumbent.recognition,x.incumbent.influence);
+ const challenger=authorityLayers(x.challenger.capacity,x.challenger.recognition,x.challenger.influence);
+ return propose('COUNTER-AUTHORITY',x,{...r,cause:x.cause,incumbent,challenger,automaticReplacement:false},'propose-counter-authority-review',[{id:'counter-authority-conditions',met:flag(x.conditionsConfirmed,'conditionsConfirmed')}]);
+}
