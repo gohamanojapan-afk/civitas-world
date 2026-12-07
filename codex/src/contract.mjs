@@ -26,6 +26,7 @@ export function selectCompetingProposal({candidates,years,uniform}){
  const keys=new Set();
  const rows=candidates.map(c=>{
   if(!c||typeof c.lawId!=='string'||!c.lawId.trim()||typeof c.subjectId!=='string'||!c.subjectId.trim()||typeof c.eligible!=='boolean'||!Number.isFinite(c.hazard)||c.hazard<0||!Array.isArray(c.effects)||c.effects.some(e=>typeof e!=='string'||!e))throw new TypeError('candidate');
+  if(c.expectedEffect!==undefined&&(typeof c.expectedEffect!=='string'||!c.expectedEffect||c.eligible&&!c.effects.includes(c.expectedEffect)))throw new RangeError('effect mismatch');
   const key=JSON.stringify([c.lawId,c.subjectId]);
   if(keys.has(key))throw new RangeError('duplicate law and subject');
   keys.add(key);
