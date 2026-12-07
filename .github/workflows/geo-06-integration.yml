@@ -32,14 +32,18 @@ jobs:
           const earth=read('world/data/earth-v1.json'), resources=read('resource-integrated-local.json');
           const ref=createIntegratedGeographyReference(earth,{resources});
           const totals={mineralOccurrenceIds:0,coalMineIds:0,petroleumAssessmentProvinceIds:0};
+          let commodityRecords=0;
           for(const t of earth.tiles){
             const row=ref.resourceEvidence(t.id);
             assert.equal(row.coverage,'unknown');
+            assert.equal(row.mineralCommodityEvidence.length,row.mineralOccurrenceIds.length);
+            commodityRecords+=row.mineralCommodityEvidence.length;
             for(const k of Object.keys(totals))totals[k]+=row[k].length;
           }
           for(const [k,s] of Object.entries({mineralOccurrenceIds:'mineral',coalMineIds:'coal',petroleumAssessmentProvinceIds:'petroleum'})){
             assert.equal(totals[k],resources.sources.find(x=>x.type===s).summary.links);
             assert(totals[k]>0);
           }
-          console.log('Full local resource reference integration',totals);
+          assert.equal(commodityRecords,totals.mineralOccurrenceIds);
+          console.log('Full local resource reference integration',totals,{commodityRecords});
           JS
