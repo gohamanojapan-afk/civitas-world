@@ -8,6 +8,8 @@ on:
       - '.github/workflows/geo-09.yml'
       - 'world/geography-reference.mjs'
       - 'world/geography-model-inputs.mjs'
+      - 'world/load-geography-runtime.mjs'
+      - 'world/geography-runtime.mjs'
       - 'scripts/test-geography-model-inputs.mjs'
       - 'world/integrated-geography-reference.mjs'
       - 'world/basin-reference.mjs'
