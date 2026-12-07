@@ -54,6 +54,12 @@ try{
     const expected=label+"："+(soil[key]==null?"未取得":soil[key]+unit);
     await page.locator("#detail div").filter({hasText:new RegExp("^"+expected.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,"\\$&")+"$")}).waitFor({timeout:30000});
   }
+  const fractions=await page.evaluate(async id=>{const r=await fetch("./world/data/surface-fractions-v1.json");return r.ok?(await r.json()).tiles.find(t=>t.id===id):null;},selectedId);
+  if(fractions){
+    await page.locator("#detail h3").filter({hasText:"陸水面積比（地理参考・推定）"}).waitFor({timeout:30000});
+    for(const [key,label] of [["landFraction","陸地"],["lakeFraction","湖沼"],["oceanFraction","海洋"],["unresolvedFraction","未分類"]])assert.equal(await detail(new RegExp("^"+label+"$")),(fractions[key]*100).toFixed(1)+"%");
+    console.log(JSON.stringify({viewport,surfaceFractions:true}));
+  }
   const labelsExist=await page.evaluate(async()=> (await fetch("./world/data/modern-labels-v1.json",{method:"HEAD"})).ok);
   if(labelsExist){
     await page.locator("#kind").selectOption("geography");
