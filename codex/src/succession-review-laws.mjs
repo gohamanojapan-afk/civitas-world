@@ -23,3 +23,18 @@ export function evaluateSuccessionNegotiation(x){
  evaluateConditions(x.conditions);
  return {lawId:'WL-SM10-SUCCESSION-NEGOTIATION',...describeStochasticLaw({conditions:[...x.conditions,{id:'accepted-agreement',met:x.accepted}],hazardPerYear:x.hazardPerYear,effects:['propose-succession-agreement']}),crisisId,decisionRef,route:x.route,automaticSuccession:false,committed:false};
 }
+
+// SM10 53–54: succession crisis is not itself war or damage.
+import {evaluateDiplomacy} from './diplomacy.mjs';
+export function evaluateSuccessionWar(x){
+ const crisisId=id(x.crisisId,'crisis'),decisionRef=id(x.decisionRef,'decision');
+ if(typeof x.crisisExists!=='boolean')throw new TypeError('crisisExists');
+ evaluateConditions(x.conditions);
+ return {...evaluateDiplomacy('WAR',{...x,conditions:[...x.conditions,{id:'succession-crisis-exists',met:x.crisisExists}]}),crisisId,decisionRef,automaticConflict:false,committed:false};
+}
+export function evaluateCapitalDamageReferral(x){
+ const warId=id(x.warId,'war'),capitalId=id(x.capitalId,'capital'),damageAssessmentRef=id(x.damageAssessmentRef,'damage'),administrativeAssessmentRef=id(x.administrativeAssessmentRef,'administration'),economicAssessmentRef=id(x.economicAssessmentRef,'economy');
+ if(typeof x.damageConfirmed!=='boolean')throw new TypeError('damageConfirmed');
+ evaluateConditions(x.conditions);
+ return {lawId:'WL-SM10-CAPITAL-DAMAGE-REFERRAL',...describeStochasticLaw({conditions:[...x.conditions,{id:'damage-confirmed',met:x.damageConfirmed}],hazardPerYear:x.hazardPerYear,effects:['propose-capital-damage-review']}),warId,capitalId,damageAssessmentRef,administrativeAssessmentRef,economicAssessmentRef,automaticAssetDestruction:false,committed:false};
+}
