@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26G",
-  "previousVerifiedCommit": "3b343810bf95659efcf43c9c09ad67ecb796794b",
-  "addedFunctions": 635,
-  "addedTests": 821,
-  "previousVerifiedAddedTests": 821,
+  "phase": "ME-26I",
+  "previousVerifiedCommit": "bf8e34c232d6edebf3e7bb8a71b72aea562104e3",
+  "addedFunctions": 638,
+  "addedTests": 823,
+  "previousVerifiedAddedTests": 822,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26H verify observer bridge; prioritize full eligible-land activation/performance, actual data integration and practical completion. Do not expand unrelated models.",
+  "next": "ME-26J verify local geography integration and browser; remove remaining full-world quadratic scans and make large-scale browser progression practical; focus on playable closure.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -44,17 +44,19 @@
     "Optional international prototype, default browser enabled: real active partition repair, six named permanent authority lineages with location unset, bilateral treaties and exact barter, peaceful accession, independence movement/establishment, abstract war and mutual ceasefire. Provisional decision mappings; no combat logistics, casualties, forced conversion, geographic placement or full historical initialization. 100-year integrated scenario and all four tests verified; browser success.",
     "Approved DS02 0458 and DS03 0460 weighted original six city placement, independent city/state/authority/lineage IDs, no initial satellites; suitability proxies and eight attribute draws provisional. Globe-spread mode max 512 active tiles, not all 29136 active. Optional war labor and mortality effects, negotiated connected border adjustment; no combat/occupation system. Root observer link to shared runtime. CI/browser verified.",
     "Initial ME-26F CI 856/858: longitude sampling quota biased and boundary test lacked a connected third tile. Sampling and fixture repaired; 858/858 CI success. Browser CI 47781245228 passed.",
-    "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. Root bridge CI success; browser success."
+    "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. Root bridge CI success; browser success.",
+    "ME-26H all eligible land mode: 28566 / 29136 active reference tiles, 2 autonomous years, initialization 4035 ms, mean annual tick 22807 ms in CI; resident and political indexes. Browser small scenario verified, full mobile performance not verified. Eligibility provisional >50% land and finite reference climate, not actual historical habitability.",
+    "ME-26I optional local reference economy: basin stocks/allocations use existing annual basin/controller adapter; one pilot evidence-linked mineral location with provisional quantities, direct land transport capacity limits barter, no inferred infrastructure or actual reserves. Browser local bundle and Node CIVITAS_GEOGRAPHY_BUNDLE loader connected; restricted source datasets absent from repository, controlled fixtures pending CI. Avoid redundant clone of full prior world."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "0d38f8c8d3cea57314c2c12cf78fe59e6a47e6f1",
   "lastConfirmedCI": {
-    "runId": 47782048932,
-    "tests": 859,
-    "passed": 859
+    "runId": 47782948772,
+    "tests": 860,
+    "passed": 860
   },
   "lastBrowserCI": {
-    "runId": 47782048936,
+    "runId": 47782948755,
     "status": "success",
     "years": 110,
     "activeTiles": 12,
