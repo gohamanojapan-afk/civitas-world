@@ -1,28 +1,28 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25E",
-  "previousVerifiedCommit": "5fb8061569b92ba0a983ec961c6effb0cdf4b899",
+  "phase": "ME-25F",
+  "previousVerifiedCommit": "720e08feccb09c732a39fd17de65d83cfd418a53",
   "addedFunctions": 539,
-  "addedTests": 699,
-  "previousVerifiedAddedTests": 693,
+  "addedTests": 703,
+  "previousVerifiedAddedTests": 699,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25F verify ME-25E CI; extend atomic annual controller to industrial production and trade",
+  "next": "ME-25G verify integrated economy CI and connect residual source coefficients",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
-    "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
-    "SM04 source 0.02 soil recovery preserved as historical only, excluded from active config by C-008; grain elasticity connected; remaining agricultural horizon and revolution criteria not connected",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
     "SM04 profit forecast equal weighting and rolling baseline are provisional numerical conventions; productivity index and other-axis/multi-technology evidence supplied externally; no LEGACY mutation",
     "Scoped controller for tile-keyed population/food and historical fertility; all active tiles must participate; authorization, durable combined checkpoint persistence, general tick, and unoccupied tile evolution remain separate",
-    "SM05 configured urban productivity factors, depreciation, tier persistence and investment horizon are pure calculations; metropolitan and industrial change persistence not connected",
-    "SM05 urban thresholds registered, metropolitan pair persistence and industrial eligibility calculated; linkage weights/minimum and industrial changes supplied explicitly; all-five sustained improvement is provisional; no group formation or history mutation"
+    "SM05 urban thresholds registered, metropolitan pair persistence and industrial eligibility calculated; linkage weights/minimum and industrial changes supplied explicitly; all-five sustained improvement is provisional; no group formation or history mutation",
+    "C-008 SM04 0.02 superseded; SM16 fertility 0.01 applied once to active tiles in scoped controller; forest and infrastructure stock integration pending",
+    "SM05 configured urban productivity factors, depreciation, tier persistence, investment horizon and metropolitan/industrial eligibility remain pure calculations",
+    "Annual controller now previews food, population, soil, industrial recipes and bank-settled trades then commits one journal transaction; production-before-trade order provisional, funding and identity externally authorized"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "aafcbb77ad5e8c9b9efd4a914f646c02bae9ae84",
+  "pendingVerificationCommit": "5527d816c6ed08759567de58cdfe85090a03974f",
   "lastConfirmedCI": {
-    "runId": 47757067535,
-    "tests": 731,
-    "passed": 731
+    "runId": 47757466279,
+    "tests": 737,
+    "passed": 737
   }
 }
