@@ -11,7 +11,7 @@ export function commodityTradeProposal(snapshot,trades){
  ids.add(trade.id)
  const quantity=count(trade.quantity,'quantity')
  if(quantity===0||trade.sellerStock===trade.buyerStock||typeof trade.unitPrice!=='bigint'||trade.unitPrice<0n)throw new RangeError('invalid trade')
- if(trade.payment.kind!=='sameBankDepositPayment')throw new RangeError('unsupported settlement')
+ if(!['sameBankDepositPayment','interbankDepositPayment'].includes(trade.payment.kind))throw new RangeError('unsupported settlement')
  const cost=BigInt(quantity)*trade.unitPrice
  const ops=[{kind:'moveIndustrialStock',from:trade.sellerStock,to:trade.buyerStock,amount:quantity},{...trade.payment,amount:cost}]
  preview.commit('trade:'+trade.id,ops);operations.push(...ops);results.push({id:trade.id,quantity,cost})
