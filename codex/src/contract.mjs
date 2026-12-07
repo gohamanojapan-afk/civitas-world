@@ -43,3 +43,25 @@ export function selectCompetingProposal({candidates,years,uniform}){
  }
  return {noneProbability:p.none,candidates:rows.map((c,i)=>({lawId:c.lawId,subjectId:c.subjectId,probability:p.events[i]})),selected,committed:false};
 }
+
+// Runtime adapter: keep the historical prototype draw order (events first, none last)
+// while sharing the ME probability kernel and enforcing effect correspondence.
+export function selectRuntimeProposal({candidates,years,uniform}){
+ if(!Array.isArray(candidates)||!candidates.length)throw new TypeError('candidates');
+ if(!Number.isFinite(uniform)||uniform<0||uniform>=1)throw new RangeError('uniform');
+ const seen=new Set();
+ const rates=candidates.map(c=>{
+  if(!c||typeof c.kind!=='string'||!c.kind||typeof c.effect!=='string'||!c.effect||!c.law||typeof c.law.lawId!=='string'||!c.law.lawId||typeof c.law.eligible!=='boolean'||!Number.isFinite(c.law.hazard)||c.law.hazard<0||!Array.isArray(c.law.effects))throw new TypeError('runtime candidate');
+  if(seen.has(c.law.lawId))throw new RangeError('duplicate runtime law');
+  seen.add(c.law.lawId);
+  if(c.law.eligible&&!c.law.effects.includes(c.effect))throw new RangeError('effect mismatch');
+  return c.law.eligible?c.law.hazard:0;
+ });
+ const probabilities=competingHazardProbabilities(rates,years);
+ let draw=uniform,selected=null;
+ for(let i=0;i<candidates.length;i++){
+  if(draw<probabilities.events[i]){selected=candidates[i];break;}
+  draw-=probabilities.events[i];
+ }
+ return {selected,probabilities,committed:false};
+}
