@@ -4,7 +4,7 @@ import {industrialProductionProposal} from '../../engine/src/engine/industrial-p
 const w=()=>({year:1,tiles:[{id:'a',regionId:'x'},{id:'b',regionId:'y'}],entities:{},mineralDeposits:[{id:'ore',tileId:'a'}],annualChronicle:[]});
 const recipe={id:'goods',potential:4,facility:4,laborLimit:4,transportLimit:4,fundingLimit:4,inputs:[{id:'ore-stock',perBatch:1}],outputs:[{id:'goods',perBatch:1}]};
 test('actual constrained production creates industry; dormancy and recovery preserve identity',()=>{
- const world=w(),snapshot={population:new Map(),food:new Map(),industrialInventory:new Map([['ore-stock',3],['goods',0]])};
+ const world=w(),snapshot={population:new Map(),food:new Map(),accounts:new Map(),industrialInventory:new Map([['ore-stock',3],['goods',0]])};
  const production=industrialProductionProposal(snapshot,[recipe]);
  applyPrototypeEconomicTransitions(world,[recipe],production.results,[]);
  const r=world.entities.industries[0],id=r.id;assert.equal(r.annualBatches,3);assert.equal(r.totalBatches,3);assert.equal(production.next.industrialInventory.get('goods'),3);
@@ -17,7 +17,7 @@ test('actual constrained production creates industry; dormancy and recovery pres
 });
 test('market records actual bilateral exchange, not a treaty alone; no money or stock created',()=>{
  const world=w();applyPrototypeEconomicTransitions(world,[],[],[]);
- assert.equal(world.entities.markets,undefined);
+ assert.equal((world.entities.markets??[]).length,0);
  const trade={donor:'a',recipient:'b',food:20,goods:1};
  applyPrototypeEconomicTransitions(world,[],[],[trade,{...trade,donor:'b',recipient:'a'}]);
  const m=world.entities.markets[0];assert.equal(m.annualFood,40);assert.equal(m.goodsVolume,2);
@@ -29,5 +29,5 @@ test('market records actual bilateral exchange, not a treaty alone; no money or 
 });
 test('zero output and unsupported recipes do not generate industry',()=>{
  const world=w();applyPrototypeEconomicTransitions(world,[recipe],[{id:'goods',batches:0}],[]);
- assert.equal(world.entities.industries,undefined);
+ assert.equal((world.entities.industries??[]).length,0);
 });
