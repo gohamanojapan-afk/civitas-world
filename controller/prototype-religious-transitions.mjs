@@ -15,14 +15,14 @@ export function applyPrototypeReligiousTransitions(world,proposals){
  if(!proposals.length)return
  const religions=world.entities.religions??[],institutions=world.entities.institutions??[],groups=new Map()
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
- const existingIds=new Set(Object.values(world.entities).filter(Array.isArray).flatMap(a=>a.map(e=>e.id)))
+ const existingIds=new Set(Object.values(world.entities).filter(Array.isArray).flatMap(a=>a.map(e=>e.id))),religionById=new Map(religions.map(r=>[r.id,r])),institutionById=new Map(institutions.map(i=>[i.id,i])),eventIds=new Set((world.annualChronicle??[]).map(e=>e.eventId))
  for(const p of proposals){
   if(!p||!Object.hasOwn(specs,p.kind)||!p.input)throw TypeError('religious proposal')
   const x=p.input,kind=p.kind,parentId=kind==='schism'?x.parentReligionId:x.religionId
-  const parent=religions.find(r=>r.id===parentId&&r.status==='active'&&r.formedYear<world.year)
+  const p0=religionById.get(parentId),parent=p0?.status==='active'&&p0.formedYear<world.year?p0:null
   const tile=tiles.get(p.tileId)
   if(!tile||!parent||parent.originTileId!==tile.id)throw RangeError('religion must predate transition in its origin tile')
-  const org=institutions.find(r=>r.id===x.organizationId&&r.kind==='religious-organization'&&r.religionId===parentId&&r.status==='active'&&r.formedYear<world.year)
+  const o=institutionById.get(x.organizationId),org=o?.kind==='religious-organization'&&o.religionId===parentId&&o.status==='active'&&o.formedYear<world.year?o:null
   if(kind!=='organization'&&!org)throw RangeError('existing religious organization required')
   const newId=kind==='organization'?x.organizationId:kind==='schism'?x.candidateReligionId:null
   if(newId!==null&&existingIds.has(newId))throw RangeError('religious identity already exists')
@@ -40,11 +40,11 @@ export function applyPrototypeReligiousTransitions(world,proposals){
   if(!result)continue
   if(result.newId!==null){if(existingIds.has(result.newId))throw RangeError('duplicate selected religious identity');existingIds.add(result.newId)}
   const eventId=JSON.stringify(['religious-'+result.kind,id,world.year])
-  if((world.annualChronicle??[]).some(e=>e.eventId===eventId))throw RangeError('duplicate religious event')
-  selected.push({...result,eventId})
+  if(eventIds.has(eventId))throw RangeError('duplicate religious event')
+  eventIds.add(eventId);selected.push({...result,eventId})
  }
  for(const c of selected){
-  const parent=religions.find(r=>r.id===c.subjectId),tile=tiles.get(c.tileId)
+  const parent=religionById.get(c.subjectId),tile=tiles.get(c.tileId)
   const subjects=[parent.id],extra={automaticConversion:false}
   if(c.kind==='organization'){
    (world.entities.institutions??=[]).push({id:c.newId,kind:'religious-organization',religionId:parent.id,tileId:tile.id,formedYear:world.year,status:'active'})
@@ -70,17 +70,18 @@ import {sm09ParameterValues} from '../engine/src/models/sm09-parameters.mjs'
 const unit=v=>Math.max(0,Math.min(1,v))
 export function planPrototypeReligiousTransitions(world){
  const religions=(world.entities.religions??[]).filter(r=>r.status==='active'&&r.formedYear<world.year)
- const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map()
+ const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map(),community=new Set(),orgsByReligion=new Map()
+ for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){if(!orgsByReligion.has(i.religionId))orgsByReligion.set(i.religionId,[]);orgsByReligion.get(i.religionId).push(i)}}
  for(const r of religions){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
  for(const g of world.entities.populationGroups??[])population.set(g.tileId,(population.get(g.tileId)??0)+g.population)
  const proposals=[],params=sm09ParameterValues()
  for(const tile of world.tiles){
   const p=tile.annualSocial,local=byTile.get(tile.id)??[]
-  if(!p||!(population.get(tile.id)>0)||!local.length||!institutions.some(i=>i.tileId===tile.id&&i.kind==='prototype-community'))continue
+  if(!p||!(population.get(tile.id)>0)||!local.length||!community.has(tile.id))continue
   const base=.03/local.length
   for(const r of local){
    const common={religionId:r.id,coefficientRef:'prototype-religious-proxy-v1',conditions:[{id:'resident-community',met:true}]}
-   const orgs=institutions.filter(i=>i.kind==='religious-organization'&&i.religionId===r.id&&i.status==='active')
+   const orgs=orgsByReligion.get(r.id)??[]
    const org=orgs.find(i=>i.formedYear<world.year)
    if(!orgs.length){
     const values=[p.faith,p.authority,unit(p.capital/100),p.social[0]],exponents=[1,1,1,1]
