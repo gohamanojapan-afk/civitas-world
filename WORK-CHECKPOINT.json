@@ -150,7 +150,9 @@
     "GEO-07/09 route preview browser CI 47783395681 passed both viewports with synthetic edge fixture; successor Pages 47783607623 success. ME-26I/J provides geographic-economy prototype and standard local bundle input; latest earlier numerical CI 47783609145 failed invalid basin fixture, current fixture source is corrected. No duplicate controller logic.",
     "GEO-09 prepare-local-geography.py orchestrates existing basin/region, transport and resource builders in isolated temporary workspace, supports caller-owned archives and output-only local bundle, no Git upload or overwrite. MRDS path explicit; resource source requests remain existing scripts. Climate-only preparation CI 47784333100 pending; combined archive invocation not yet executed.",
     "GEO-09 climate-only local preparation command and integrated loader verified in CI 47784559466; subsequent controller test stopped at cross-line ReferenceError members. Latest numerical CI 47785061864 logged 28566 eligible active tiles, two years, 8228ms/year; three unrelated social/political tests failed. Browser CI 47785061785 success including 28566 tiles, year advance and reload; Pages 47785060006 success.",
-    "GEO-03/09 reuse existing real archive acquisition and GEO builders in one isolated complete bundle preparation in existing geo-03 workflow, then load all references and activate initial partition; no restricted bundle publication. Full archive CI pending (c7d39e968c36a562f6bf6216355dade4dde897dc)."
+    "GEO-03/09 reuse existing real archive acquisition and GEO builders in one isolated complete bundle preparation in existing geo-03 workflow, then load all references and activate initial partition; no restricted bundle publication. Full archive CI pending (c7d39e968c36a562f6bf6216355dade4dde897dc).",
+    "GEO-01–09 complete real-source local bundle preparation and load verified CI 47800113263: 29136 tiles, 3405 regions, 16397 basins, 100002 nodes, 300000 edges, 130373 mineral associations, no restricted publication. Two-year basin controller and 56-tile initial partition changes verified. Numerical CI 47801791764 success with 28566 active tiles, ten years, year-five restart, mobility and 5155 settlements; browser 47801791644 and Pages 47801787367 success. Prior cross-line errors resolved.",
+    "GEO-09 final combined actual-reference autonomous year added to existing GEO-03 workflow (0a8759ea531c30d478a48a4a9f211aa19db70693), using already implemented geographic economy/settlement/mobility, no new model policies. Pending result."
   ],
   "unverified": [
     "semantic classification",
@@ -171,7 +173,7 @@
     "full concept definitions",
     "full save validation",
     "settlement growth visualization",
-    "GEO: full real-source local bundle CI and final Pages confirmation. Cross-line historical resource policy and urban transitions remain owning controller/model work; redistribution clearance remains outstanding."
+    "GEO: final complete-reference autonomous-year CI and corresponding Pages confirmation; distribution clearance remains separate from individual local use. Historical quantities and policy coefficients are provisional, not geography defects."
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
