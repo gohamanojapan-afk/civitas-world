@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {createRegionPartition,applyTileOwnedPartition} from "../world/region-partition.mjs";
+import {createRegionPartition,applyTileOwnedPartition,reconcileRegionSovereignty} from "../world/region-partition.mjs";
 const earth=JSON.parse(readFileSync("world/data/earth-v1.json","utf8"));
 const p=createRegionPartition(earth.tiles,earth.regions);
 const by=new Map(earth.tiles.map(t=>[t.id,t]));
@@ -58,3 +58,14 @@ assert.deepEqual(weighted.aggregateIntensive(id=>({value:id==="a"?10:null,weight
 assert.equal(weighted.aggregateIntensive(()=>({value:10,weight:null}))[0].coverage,null);
 assert.equal(weighted.aggregateIntensive(()=>({value:null,weight:1}))[0].value,null);
 assert.throws(()=>weighted.aggregateIntensive(()=>({value:10,weight:-1})),/weight/);
+
+assert.deepEqual(canonical(reconcileRegionSovereignty(earth.tiles,earth.regions)),canonical(p));
+const changedId=sample.tileIds[0],changedTiles=earth.tiles.map(t=>t.id===changedId?{...t,legalOwnerId:"fixture-owner",effectiveControllerId:"fixture-controller"}:t);
+assert.throws(()=>createRegionPartition(changedTiles,earth.regions),/sovereignty/);
+const reconciled=reconcileRegionSovereignty(changedTiles,earth.regions);
+assert.deepEqual(totals(reconciled),originalTotals);
+assert.equal(reconciled.snapshot().find(r=>r.id===reconciled.regionOf(changedId)).tileIds.length,1);
+const reconciledWorld=applyTileOwnedPartition({...earth,tiles:changedTiles},reconciled,{regionOwnedStateAbsent:true});
+assert.equal(reconciledWorld.tiles.find(t=>t.id===changedId).legalOwnerId,"fixture-owner");
+assert.deepEqual(reconciledWorld.entities,earth.entities);
+console.log(JSON.stringify({sovereigntyReconciled:true,originalRegions:earth.regions.length,newRegions:reconciledWorld.regions.length,stocksConserved:true}));
