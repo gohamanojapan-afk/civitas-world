@@ -59,13 +59,14 @@ export function applyPrototypeAffiliation(world){
   const p=tiles.get(g.tileId)?.annualSocial,rows=byTile.get(g.tileId)??[]
   if(!p||!rows.length||!g.population)continue
   const target=rows[Math.floor(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-target')*rows.length)]
-  const m=affiliationStocks(g),n=m.get(UNAFFILIATED)??0
+  const m=affiliationStocks(g),source=(m.get(UNAFFILIATED)??0)>0?UNAFFILIATED:target.parentReligionId
+  const n=source&&source!==target.id?(m.get(source)??0):0
   if(!n)continue
   // Existing faith-propagation model; local social indices and neutral scale
   // are provisional. Stochastic rounding avoids permanent small-group lockout.
   const probability=configuredFaithPropagation({current:0,mission:p.faith,trust:p.religiousTrust,contact:p.social[0],compatibility:.5,years:1,compatibilityScale:1,trustScale:1})
   const expected=n*probability,whole=Math.floor(expected),amount=whole+Number(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-rounding')<expected-whole)
-  if(amount)convertPrimaryAffiliation(g,UNAFFILIATED,target.id,amount/n,JSON.stringify(['affiliation',g.id,world.year]))
+  if(amount)convertPrimaryAffiliation(g,source,target.id,amount/n,JSON.stringify(['affiliation',g.id,world.year]))
  }
  validateReligiousPopulation(world)
 }
