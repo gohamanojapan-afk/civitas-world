@@ -1,7 +1,7 @@
 // SM10 98–110: civilizational continuity and non-compulsory restoration.
 import {describeStochasticLaw,evaluateConditions} from './contract.mjs';
 import {evaluateLiberationAuthorityReview} from './war-civilian-governance.mjs';
-import {rivalAuthorityRecognition,dynastyRestorationScore} from '../../engine/src/models/sm10.mjs';
+import {rivalAuthorityRecognition,dynastyRestorationScore,authorityAfter} from '../../engine/src/models/sm10.mjs';
 const id=(v,k)=>{if(typeof v!=='string'||!v.trim())throw new TypeError(k);return v};
 const refs=(x,keys)=>Object.fromEntries(keys.map(k=>[k,id(x[k],k)]));
 const flag=(v,k)=>{if(typeof v!=='boolean')throw new TypeError(k);return v};
@@ -35,4 +35,18 @@ export function evaluateDynastyRestoration(x){
  const r=refs(x,['dynastyId','stateId','legitimacyRef','institutionRef','decisionRef','coefficientRef']);
  const score=dynastyRestorationScore(x.values,x.weights);
  return propose('WL-SM-10-DYNASTY-RESTORATION',x,{...r,score,automaticOldRegimeRestoration:false,preserveDynastyId:true},'propose-dynasty-restoration',[{id:'restoration-approved',met:flag(x.approved,'approved')}]);
+}
+
+// SM10 106,108: reconstruction and return are independent of restoration of a dynasty.
+export function evaluateAuthorityReconstruction(x){
+ const r=refs(x,['institutionId','cityId','authorityTypeRef','resourceAssessmentRef','achievementRef','coefficientRef']);
+ const next=authorityAfter(x.current,x.achievement,x.loss,x.alpha,x.beta,x.years);
+ const base=propose('WL-SM10-AUTHORITY-RECONSTRUCTION',x,r,'propose-authority-reconstruction');
+ return {...base,current:x.current,proposedAuthority:base.eligible?next:null,automaticSovereigntyChange:false,preserveOriginalLineage:true};
+}
+export function evaluateAuthorityReturn(x){
+ const r=refs(x,['institutionId','currentCityId','originalCityId','agreementRef','resourceAssessmentRef','decisionRef']);
+ if(r.currentCityId===r.originalCityId)throw new RangeError('distinct cities');
+ if(!['peaceful','post-liberation'].includes(x.route))throw new TypeError('route');
+ return propose('WL-SM10-AUTHORITY-RETURN',x,{...r,route:x.route,preserveBothHistories:true,automaticExclusiveRecognition:false},'propose-authority-return',[{id:'return-conditions',met:flag(x.returnConditionsMet,'returnConditionsMet')},{id:'return-approved',met:flag(x.approved,'approved')}]);
 }
