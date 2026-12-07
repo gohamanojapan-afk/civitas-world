@@ -22,7 +22,7 @@ function append(world,registry,entity,index){
 export function createPrototypeEventIndex(world){
  const byRegistry=new Map(),origins=new Map()
  for(const registry of ['nations','governments','religions','parties']){const rows=world.entities?.[registry]??[];byRegistry.set(registry,new Map(rows.map(r=>[r.id,r])));origins.set(registry,new Set(rows.map(r=>r.originTileId).filter(x=>x!==undefined)))}
- const religionCounts=new Map();for(const r of world.entities.religions??[])religionCounts.set(r.originTileId,(religionCounts.get(r.originTileId)??0)+1)
+ const religionCounts=new Map();for(const r of world.entities?.religions??[])religionCounts.set(r.originTileId,(religionCounts.get(r.originTileId)??0)+1)
  return {byRegistry,origins,religionCounts,community:new Set((world.entities?.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId)),pending:new Map((world.stateFormationReviews??[]).filter(r=>r.status==='pending').map(r=>[r.tileId,r])),eventIds:new Set((world.annualChronicle??[]).map(e=>e.eventId))}
 }
 // Only the detached closing world is mutated. The annual controller persists
