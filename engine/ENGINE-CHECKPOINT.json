@@ -1,10 +1,10 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-26G",
-  "previousVerifiedCommit": "8fb6be68dc53b8fa1763827c02689fe3ec3210a2",
+  "previousVerifiedCommit": "3b343810bf95659efcf43c9c09ad67ecb796794b",
   "addedFunctions": 635,
   "addedTests": 821,
-  "previousVerifiedAddedTests": 820,
+  "previousVerifiedAddedTests": 821,
   "completeModels": 0,
   "expandedModels": 18,
   "next": "ME-26H verify observer bridge; prioritize full eligible-land activation/performance, actual data integration and practical completion. Do not expand unrelated models.",
@@ -44,23 +44,24 @@
     "Optional international prototype, default browser enabled: real active partition repair, six named permanent authority lineages with location unset, bilateral treaties and exact barter, peaceful accession, independence movement/establishment, abstract war and mutual ceasefire. Provisional decision mappings; no combat logistics, casualties, forced conversion, geographic placement or full historical initialization. 100-year integrated scenario and all four tests verified; browser success.",
     "Approved DS02 0458 and DS03 0460 weighted original six city placement, independent city/state/authority/lineage IDs, no initial satellites; suitability proxies and eight attribute draws provisional. Globe-spread mode max 512 active tiles, not all 29136 active. Optional war labor and mortality effects, negotiated connected border adjustment; no combat/occupation system. Root observer link to shared runtime. CI/browser verified.",
     "Initial ME-26F CI 856/858: longitude sampling quota biased and boundary test lacked a connected third tile. Sampling and fixture repaired; 858/858 CI success. Browser CI 47781245228 passed.",
-    "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. New root bridge CI/browser pending."
+    "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. Root bridge CI success; browser success."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "3b343810bf95659efcf43c9c09ad67ecb796794b",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47781489421,
-    "tests": 858,
-    "passed": 858
+    "runId": 47782048932,
+    "tests": 859,
+    "passed": 859
   },
   "lastBrowserCI": {
-    "runId": 47781489401,
+    "runId": 47782048936,
     "status": "success",
     "years": 110,
     "activeTiles": 12,
     "viewports": [
       "desktop",
       "mobile"
-    ]
+    ],
+    "rootObserver": true
   }
 }
