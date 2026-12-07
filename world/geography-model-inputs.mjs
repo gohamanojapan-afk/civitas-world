@@ -104,5 +104,22 @@ export function createGeographyModelInputs(world,runtime){
    if(!selected||!Number.isFinite(selected.potentialYieldPerKm2)||selected.potentialYieldPerKm2<0||!Number.isFinite(selected.temperatureSuitability)||selected.temperatureSuitability<0||selected.temperatureSuitability>1)throw Error("Invalid agricultural model inputs");
    return {...structuredClone(selected),area:state.cultivatedKm2,potentialYield:selected.potentialYieldPerKm2,fertility:state.fertility,temperatureSuitability:selected.temperatureSuitability};
  }
- return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance,agriculturalInput});
+ // Prepare requests for the existing annual controller, which alone owns
+ // opening fertility, population, annual duration and atomic state updates.
+ function annualAgricultureRequests(openingWorld,activeIds,read){
+   if(typeof read!=="function"||new Set(activeIds).size!==activeIds.length)throw Error("Explicit annual tile inputs required");
+   const tiles=new Map(openingWorld.tiles.map(t=>[t.id,t]));
+   return activeIds.map(id=>{
+     const t=tiles.get(id);
+     if(!t||t.areaKm2!==fullArea(id))throw Error("Annual tile geometry mismatch");
+     const request=read(id,structuredClone(t),runtime.tile(id));
+     if(!request||!request.input||!request.soil||!request.realized)throw Error("Missing annual tile request");
+     const {input,soil,realized,overrides={}}=request;
+     if(["fertility","population","area","potentialYield","temperatureSuitability","days"].some(k=>Object.hasOwn(input,k)))throw Error("Duplicate owned agricultural input");
+     const geo=agriculturalInput(id,{id,total:t.areaKm2,land:t.historicalLandKm2,cultivatedKm2:request.cultivatedKm2,fertility:t.environment?.fertility},()=>({potentialYieldPerKm2:request.potentialYieldPerKm2,temperatureSuitability:request.temperatureSuitability}));
+     if(geo.area+(t.environment?.forest?.area??0)>t.historicalLandKm2)throw Error("Historical land use overallocated");
+     return {id,input:{...structuredClone(input),area:geo.area,potentialYield:geo.potentialYield,temperatureSuitability:geo.temperatureSuitability,days:360},soil:structuredClone(soil),realized:structuredClone(realized),overrides:structuredClone(overrides)};
+   });
+ }
+ return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance,agriculturalInput,annualAgricultureRequests});
 }
