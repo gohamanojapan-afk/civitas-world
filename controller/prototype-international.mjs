@@ -79,7 +79,11 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  }
  return {operations,exchanges,food}
 }
-const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>({...l,subjectId:id})),years:1,uniform:draw(w.seed,w.year,id,'international')}).selected
+const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
+const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{
+ if(!Object.hasOwn(expectedEffects,l.lawId))throw Error('unregistered international execution effect')
+ return {...l,subjectId:id,expectedEffect:expectedEffects[l.lawId]}
+}),years:1,uniform:draw(w.seed,w.year,id,'international')}).selected
 function connected(tiles,ids){const by=new Map(tiles.map(t=>[t.id,t])),s=new Set(ids),q=[ids[0]],seen=new Set(q);for(let i=0;i<q.length;i++)for(const n of by.get(q[i]).neighbors)if(s.has(n)&&!seen.has(n)&&by.get(n).neighbors.includes(q[i])){seen.add(n);q.push(n)}return seen.size===ids.length}
 function merge(w,a,b,law){
  const ids=[...a.tileIds,...b.tileIds].sort()
@@ -114,7 +118,7 @@ export function applyPrototypeInternational(world,exchanges=[]){
    const fatigue=avg([...aa,...bb],t=>t.annualSocial.fatigue)
    const accepted=draw(w.seed,w.year,key,'peace-a')<fatigue&&draw(w.seed,w.year,key,'peace-b')<fatigue
    const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'}],conditions:gate('mutual-acceptance',accepted)})
-   if(law.eligible){war.status='ended';war.endedYear=w.year;record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:false})}
+   if(law.eligible&&law.effects.includes('propose-peace-terms')){war.status='ended';war.endedYear=w.year;record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:false})}
    continue
   }
   const benefit=1-Math.abs(pa-pb),cost=.2,risk=bounded(-r.value)
