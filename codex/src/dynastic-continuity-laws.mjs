@@ -49,3 +49,13 @@ export function evaluateDynastyReplacement(x){
  if(r.priorDynastyId===r.nextDynastyId)throw new RangeError('distinct dynasties');
  return propose('DYNASTY-REPLACEMENT',x,{...r,preserveStateId:true,automaticDebtCancellation:false,preserveHistoricalRecords:true},'propose-dynasty-replacement',[{id:'replacement-approved',met:flag(x.approved,'approved')}]);
 }
+
+// SM10 60–61: local reunification uses the existing SM11 law rather than a second hazard.
+import {evaluateReunification} from './empire-transition-laws.mjs';
+export function evaluateLocalReunification(x){
+ const r=refs(x,['localCoalitionRef','centralInstitutionRef','formerDynastyRef','reorganizationRef']);
+ evaluateConditions(x.conditions);
+ const conditions=[...x.conditions,{id:'local-reunification-conditions',met:flag(x.localConditionsMet,'localConditionsMet')}];
+ const result=evaluateReunification({...x,conditions});
+ return {...result,...r,symbolicFormerDynastyPossible:true,automaticFormerDynastyRestoration:false,sourceModel:'SM-10',sourceOrdinals:[60,61]};
+}
