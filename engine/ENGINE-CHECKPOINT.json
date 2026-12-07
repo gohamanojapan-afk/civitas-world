@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25T",
-  "previousVerifiedCommit": "62ad92f696310f29bef3920da322265bb20e107e",
+  "previousVerifiedCommit": "9ba2c7edfb4dec16455e70a0d7c9f758bc53155c",
   "addedFunctions": 604,
   "addedTests": 787,
-  "previousVerifiedAddedTests": 782,
+  "previousVerifiedAddedTests": 787,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25U verify all-model interface scenarios; extend controller integration and source coverage",
+  "next": "ME-25U reconcile remaining source equations and owner contracts; expand persistent atomic state integration (water, forests, resource stocks, population subgroups); validate actual geography-backed multi-year all-model runtime",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -33,10 +33,10 @@
     "Five synthetic scenarios exercise all 18 models' interfaces; explicit mappings are scenario assumptions, not approved automatic dependencies; not a full simulation or completion certification"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "9ba2c7edfb4dec16455e70a0d7c9f758bc53155c",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47762193755,
-    "tests": 820,
-    "passed": 820
+    "runId": 47762357785,
+    "tests": 825,
+    "passed": 825
   }
 }
