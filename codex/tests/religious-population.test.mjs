@@ -90,3 +90,10 @@ test('invalid or empty trade cannot imply exposure',()=>{
  applyPrototypeAffiliation(w,[]);
  assert.equal(affiliationStocks(w.entities.populationGroups[1]).get('r'),undefined);
 });
+
+test('independent existing religions can gain converts without a remaining unaffiliated pool',()=>{
+ const g=group('g','x',1000,[{religionId:'r',population:1000}]);
+ const w={year:2,seed:42,tiles:[{id:'x',annualSocial:{...createAnnualSocialProfile(),faith:1,social:Array(6).fill(1)}}],entities:{religions:['r','s'].map(id=>({id,originTileId:'x',formedYear:1,status:'active',doctrine:Array(12).fill(id==='r'?30:40)})),populationGroups:[g]}};
+ for(let y=2;y<40;y++){w.year=y;applyPrototypeAffiliation(w)}
+ const stocks=affiliationStocks(g);assert.ok(stocks.get('r')>0);assert.ok(stocks.get('s')>0);assert.equal(stocks.get('unaffiliated'),undefined);assert.equal([...stocks.values()].reduce((a,b)=>a+b,0),1000);
+});
