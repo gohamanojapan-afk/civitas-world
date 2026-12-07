@@ -1,5 +1,6 @@
 // SM11 68–75: movement emergence and state establishment are separate.
 import {describeStochasticLaw,evaluateConditions} from './contract.mjs';
+import {evaluateIntegrationDynasty,laws} from './integration-dynasty.mjs';
 import {separationMovementHazard} from '../../engine/src/models/sm11.mjs';
 const id=(v,k)=>{if(typeof v!=='string'||!v.trim())throw new TypeError(k);return v};
 const refs=(x,keys)=>Object.fromEntries(keys.map(k=>[k,id(x[k],k)]));
@@ -10,7 +11,8 @@ function proposal(name,x,r,effect,gates=[]){
 export function evaluateIndependenceMovement(x){
  const r=refs(x,['parentStateId','regionId','movementAssessmentRef','coefficientRef']);
  const hazardPerYear=separationMovementHazard(x.baseHazardPerYear,x.drivers,x.weights);
- return proposal('MOVEMENT-EMERGENCE',{...x,hazardPerYear},{...r,automaticIndependence:false},'propose-independence-movement');
+ const factors=Object.fromEntries(laws['INDEPENDENCE-MOVEMENT'].factors.map((k,i)=>[k,x.drivers[i]]));
+ return {...evaluateIntegrationDynasty('INDEPENDENCE-MOVEMENT',{conditions:x.conditions,factors,hazardPerYear}),...r,automaticIndependence:false,committed:false};
 }
 export function evaluateIndependenceEstablishment(x){
  const r=refs(x,['parentStateId','candidateStateId','movementId','supportAssessmentRef','viabilityAssessmentRef','decisionRef']);
