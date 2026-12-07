@@ -1,0 +1,81 @@
+// Explicitly authorized financial actions, using the existing annual transaction.
+// No automatic capital creation, arbitrary balance-sheet replacement or fiat issuance.
+import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
+import {bankFormation} from '../codex/src/finance-laws.mjs'
+import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
+const id=v=>{if(typeof v!=='string'||!v.trim())throw TypeError('financial identity');return v}
+const amount=v=>{if(typeof v!=='bigint'||v<0n)throw RangeError('nonnegative financial amount');return v}
+export function planPrototypeFinance(w,snapshot,requests=[],eligible=false){
+ if(!Array.isArray(requests))throw TypeError('financial requests')
+ if(!requests.length)return {operations:[],next:snapshot,changed:false}
+ if(eligible!==true)throw RangeError('financial eligibility required')
+ const banks=structuredClone(w.entities.banks??[]),pairs=structuredClone(w.entities.creditPairs??[])
+ const byBank=new Map(banks.map(b=>[b.id,b])),byPair=new Map(pairs.map(p=>[p.id,p]))
+ const currencies=new Set((w.entities.currencies??[]).filter(c=>c.status==='active'&&c.formedYear<=w.year).map(c=>c.id))
+ const borrowers=new Set(['nations','firms','populationGroups','industries'].flatMap(k=>(w.entities[k]??[]).filter(r=>r.status===undefined||r.status==='active').map(r=>r.id)))
+ const reserved=new Set([...banks.map(b=>b.capitalAccount),...pairs.flatMap(p=>[p.bankAccount,p.borrowerAccount])])
+ const preview=new ConservationLedger(snapshot),operations=[],events=[]
+ const seen=new Set()
+ for(const x of requests){
+  if(!x||x.approved!==true)throw RangeError('explicit financial approval required')
+  const requestId=id(x.id);if(seen.has(requestId))throw RangeError('duplicate financial request');seen.add(requestId)
+  let ops=[],kind,subjectIds,lawId
+  if(x.kind==='form-bank'){
+   const bankId=id(x.bankId),currencyId=id(x.currencyId),capitalAccount=id(x.capitalAccount)
+   if(byBank.has(bankId)||!currencies.has(currencyId)||reserved.has(capitalAccount)||!snapshot.accounts.has(capitalAccount))throw RangeError('invalid bank or pre-existing capital account')
+   const law=bankFormation({depositActivity:x.depositActivity,transferActivity:x.transferActivity,lendingActivity:x.lendingActivity,assessmentMet:x.assessmentMet})
+   if(!law.eligible||!law.effects.includes('propose-bank-formation')||!x.depositActivity||!x.transferActivity||!x.lendingActivity)throw RangeError('bank formation assessment')
+   const b={id:bankId,currencyId,capitalAccount,formedYear:w.year+1,status:'active'}
+   banks.push(b);byBank.set(bankId,b);reserved.add(capitalAccount)
+   kind='bank-formed';subjectIds=[bankId,currencyId];lawId=law.lawId
+  }else if(x.kind==='open-pair'){
+   const pairId=id(x.pairId),bank=byBank.get(id(x.bankId)),borrowerId=id(x.borrowerId),bankAccount=id(x.bankAccount),borrowerAccount=id(x.borrowerAccount)
+   const accounts=preview.snapshot().accounts
+   if(!bank||bank.status!=='active'||!currencies.has(bank.currencyId)||!borrowers.has(borrowerId)||bank.id===borrowerId||byPair.has(pairId)||pairs.some(p=>p.bankId===bank.id&&p.borrowerId===borrowerId)||bankAccount===borrowerAccount||accounts.has(bankAccount)||accounts.has(borrowerAccount)||reserved.has(bankAccount)||reserved.has(borrowerAccount))throw RangeError('invalid credit account opening')
+   const p={id:pairId,bankId:bank.id,borrowerId,currencyId:bank.currencyId,bankAccount,borrowerAccount,formedYear:w.year+1}
+   pairs.push(p);byPair.set(pairId,p);reserved.add(bankAccount);reserved.add(borrowerAccount)
+   ops=[{kind:'openZeroAccount',account:bankAccount},{kind:'openZeroAccount',account:borrowerAccount}]
+   kind='credit-accounts-opened';subjectIds=[bank.id,borrowerId,pairId];lawId='WL-SM06-BANK-FORMATION'
+  }else if(x.kind==='credit'){
+   const p=byPair.get(id(x.pairId)),bank=p&&byBank.get(p.bankId)
+   if(!p||!bank||bank.status!=='active'||!currencies.has(p.currencyId)||!borrowers.has(p.borrowerId))throw RangeError('unknown credit relationship')
+   const issued=amount(x.issued),repaid=amount(x.repaid),limit=amount(x.approvedIssueLimit)
+   if(issued+repaid===0n||issued>limit)throw RangeError('credit exceeds approval')
+   if(issued>0n){
+    const accounts=preview.snapshot().accounts,capital=accounts.get(bank.capitalAccount)
+    const ratio=x.minimumCapitalRatioBps
+    if(!Number.isSafeInteger(ratio)||ratio<=0||ratio>10000||!capital||capital.equity<=0n)throw RangeError('positive verified bank capital required')
+    const loans=pairs.filter(q=>q.bankId===bank.id).reduce((n,q)=>n+accounts.get(q.bankAccount).assets,0n)
+    // Conservative 100% risk weight for all modeled loans, no credit against
+    // nonexistent reserves. Approved issue limit is external liquidity/borrower authorization.
+    if((loans+issued)*BigInt(ratio)>capital.equity*10000n)throw RangeError('credit exceeds capital headroom')
+   }
+   ops=[{kind:'bilateralCredit',bank:p.bankAccount,borrower:p.borrowerAccount,issued,repaid}]
+   kind='credit-settled';subjectIds=[bank.id,p.borrowerId,p.id];lawId='WL-SM06-BANK-FORMATION'
+  }else throw RangeError('unsupported financial action')
+  if(ops.length){preview.commit('finance:'+requestId,ops);operations.push(...ops)}
+  events.push({requestId,kind,subjectIds,lawId,...(x.kind==='credit'?{issued:x.issued.toString(),repaid:x.repaid.toString()}: {})})
+ }
+ return {operations,next:preview.snapshot(),changed:true,banks,pairs,events}
+}
+export function applyPrototypeFinance(w,plan){
+ if(!plan.changed)return
+ w.entities.banks=plan.banks;w.entities.creditPairs=plan.pairs
+ for(const e of plan.events){
+  const eventId=JSON.stringify(['finance',e.requestId,w.year])
+  w.annualChronicle.push({...describeHistoricalEvent({eventId,start:w.year,end:w.year,fields:['economy'],regionIds:[],affectedRegionIds:[],subjectIds:e.subjectIds}),kind:e.kind,assessmentLawId:e.lawId,...(e.issued===undefined?{}:{issued:e.issued,repaid:e.repaid})})
+ }
+}
+export function validatePrototypeFinance(w,snapshot){
+ const currencies=new Set((w.entities?.currencies??[]).map(c=>c.id)),banks=new Map(),used=new Set(),pairIds=new Set(),relationships=new Set()
+ for(const b of w.entities?.banks??[]){
+  id(b.id);id(b.capitalAccount)
+  if(banks.has(b.id)||used.has(b.capitalAccount)||!currencies.has(b.currencyId)||!snapshot.accounts.has(b.capitalAccount))throw RangeError('invalid bank ledger reference')
+  banks.set(b.id,b);used.add(b.capitalAccount)
+ }
+ for(const p of w.entities?.creditPairs??[]){
+  const b=banks.get(p.bankId),a=snapshot.accounts.get(p.bankAccount),q=snapshot.accounts.get(p.borrowerAccount),relationship=JSON.stringify([p.bankId,p.borrowerId])
+  if(!b||b.currencyId!==p.currencyId||pairIds.has(p.id)||relationships.has(relationship)||p.bankAccount===p.borrowerAccount||used.has(p.bankAccount)||used.has(p.borrowerAccount)||!a||!q||a.assets!==q.liabilities||a.liabilities!==q.assets)throw RangeError('invalid bilateral credit ledger')
+  pairIds.add(p.id);relationships.add(relationship);used.add(p.bankAccount);used.add(p.borrowerAccount)
+ }
+}
