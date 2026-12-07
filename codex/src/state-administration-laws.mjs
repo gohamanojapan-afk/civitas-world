@@ -1,6 +1,7 @@
 // SM07 1–5,10,17,24–26: state formation and administrative capacity.
-// Eight formation routes are supplied from the approved route registry; no invented names.
+// Formation routes and prerequisites use the existing source-referenced law registry.
 import {describeStochasticLaw,evaluateConditions} from './contract.mjs';
+import {evaluateStateReligion,laws,stateRoutes} from './state-religion.mjs';
 import {stateFormationCapacity,stateFormationProbability,administrativeCapacity,administrativeDemand,administrativeReach,stateOperatingBalance} from '../../engine/src/models/sm07.mjs';
 const id=(v,k)=>{if(typeof v!=='string'||!v.trim())throw new TypeError(k);return v};
 const refs=(x,keys)=>Object.fromEntries(keys.map(k=>[k,id(x[k],k)]));
@@ -11,13 +12,13 @@ function propose(name,x,r,effect,gates=[]){
 }
 export function assessStateFormation(x){
  const r=refs(x,['candidateStateId','routeId','routeRegistryRef','assessmentRef','coefficientRef']);
- if(!Array.isArray(x.approvedRouteIds)||x.approvedRouteIds.length!==8)throw new RangeError('eight route IDs');
- const routes=x.approvedRouteIds.map(v=>id(v,'route'));
- if(new Set(routes).size!==8||!routes.includes(r.routeId))throw new RangeError('invalid route');
- const gate=evaluateConditions(x.conditions);
+ if(!stateRoutes.includes(r.routeId))throw new RangeError('invalid route');
+ if(x.approvedRouteIds!==undefined&&(!Array.isArray(x.approvedRouteIds)||x.approvedRouteIds.length!==stateRoutes.length||new Set(x.approvedRouteIds).size!==stateRoutes.length||x.approvedRouteIds.some(v=>!stateRoutes.includes(v))))throw new RangeError('route registry mismatch');
  const score=stateFormationCapacity(x.values,x.weights);
+ const factors=Object.fromEntries(laws['STATE-FORMATION'].factors.map((key,i)=>[key,x.values[i]]));
+ const gate=evaluateStateReligion('STATE-FORMATION',{factors,conditions:x.conditions,required:x.required,route:r.routeId,hazardPerYear:0});
  const probability=stateFormationProbability(score,x.base,x.sensitivity,x.threshold,x.years,gate.eligible);
- return {lawId:'WL-SM-07-STATE-FORMATION',...r,...gate,score,probability,years:x.years,effects:gate.eligible?['propose-state-formation']:[],automaticRecognition:false,committed:false};
+ return {...r,lawId:gate.lawId,eligible:gate.eligible,unmet:gate.unmet,score,probability,years:x.years,effects:gate.effects,automaticRecognition:false,committed:false};
 }
 export function evaluateStateRecognition(x){
  const r=refs(x,['stateId','recognizerId','decisionRef']);
