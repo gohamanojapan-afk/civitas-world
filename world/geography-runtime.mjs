@@ -5,10 +5,11 @@ import {createIntegratedGeographyReference} from "./integrated-geography-referen
 import {createTransportReference} from "./transport-reference.mjs";
 import {createRegionPartition,applyTileOwnedPartition} from "./region-partition.mjs";
 
-export function createGeographyRuntime(world,{datasets={},basins=null,physical=null,water=null,regionCandidate=null}={}){
+export function createGeographyRuntime(world,{datasets={},basins=null,physical=null,water=null,regionCandidate=null,infrastructure=[]}={}){
+ if(infrastructure.length&&physical===null)throw Error("Transport reference required for infrastructure");
  if((physical===null)!==(water===null))throw Error("Both transport datasets required");
  const reference=createIntegratedGeographyReference(world,datasets,basins);
- const transport=physical===null?null:createTransportReference(world,physical,water);
+ const transport=physical===null?null:createTransportReference(world,physical,water,infrastructure);
  const partition=createRegionPartition(world.tiles,world.regions);
  const candidate=regionCandidate===null?null:createRegionPartition(world.tiles,regionCandidate.regions);
  // Region references derive from current membership; permanent routes do not.
