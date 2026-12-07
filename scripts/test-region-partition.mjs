@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {createRegionPartition} from "../world/region-partition.mjs";
+import {createRegionPartition,applyTileOwnedPartition} from "../world/region-partition.mjs";
 const earth=JSON.parse(readFileSync("world/data/earth-v1.json","utf8"));
 const p=createRegionPartition(earth.tiles,earth.regions);
 const by=new Map(earth.tiles.map(t=>[t.id,t]));
@@ -38,3 +38,16 @@ t[1].legalOwnerId=t[1].effectiveControllerId="A";
 assert.throws(()=>s.merge(["r1","r2"],"r1"),/sovereignty/);
 assert.throws(()=>p.repartition([sample.id],[{id:"oops",tileIds:[]}]),/membership/);
 console.log(JSON.stringify({tiles:earth.tiles.length,originalRegions:p.snapshot().length,splitRegions:split.snapshot().length,splitMergeTests:changes.length,integerStocksConserved:true,transportGraphRestored:true}));
+
+assert.throws(()=>applyTileOwnedPartition(earth,split),/reconciled/);
+const applied=applyTileOwnedPartition(earth,split,{regionOwnedStateAbsent:true});
+assert.equal(applied.regions.length,6708);
+assert.equal(applied.entities,earth.entities);
+for(let i=0;i<earth.tiles.length;i++){
+  const {regionId:oldId,...original}=earth.tiles[i];
+  const {regionId:newId,...updated}=applied.tiles[i];
+  assert.equal(newId,split.regionOf(original.id));
+  assert.deepEqual(original,updated);
+}
+assert.throws(()=>applyTileOwnedPartition({...earth,regions:earth.regions.map(r=>({...r,stock:1}))},split,{regionOwnedStateAbsent:true}),/metadata/);
+console.log("Explicit world partition application preserves all non-membership tile fields and entity registries");
