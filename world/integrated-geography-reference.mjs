@@ -16,7 +16,17 @@ function combine(geography,basins){
       if(!row)return null;
       const fields=["mineralOccurrenceIds","coalMineIds","petroleumAssessmentProvinceIds"];
       if(row.coverage!=="unknown" || fields.some(k=>!Array.isArray(row[k]) || row[k].some(v=>typeof v!=="string") || new Set(row[k]).size!==row[k].length))throw Error("Invalid resource evidence");
-      return Object.freeze({coverage:row.coverage,...Object.fromEntries(fields.map(k=>[k,Object.freeze(row[k])]))});
+      const mineralCommodityEvidence=row.mineralCommodityEvidence??null;
+      if(mineralCommodityEvidence!==null){
+        const ids=new Set(row.mineralOccurrenceIds),seen=new Set();
+        if(!Array.isArray(mineralCommodityEvidence)||mineralCommodityEvidence.length!==ids.size)throw Error("Incomplete mineral commodity evidence");
+        for(const rec of mineralCommodityEvidence){
+          if(!ids.has(rec.id)||seen.has(rec.id)||!Array.isArray(rec.commodities)||!rec.commodities.length||new Set(rec.commodities).size!==rec.commodities.length||rec.commodities.some(k=>typeof k!=="string"||!k))throw Error("Invalid mineral commodity evidence");
+          seen.add(rec.id);Object.freeze(rec.commodities);Object.freeze(rec);
+        }
+        Object.freeze(mineralCommodityEvidence);
+      }
+      return Object.freeze({coverage:row.coverage,...Object.fromEntries(fields.map(k=>[k,Object.freeze(row[k])])),mineralCommodityEvidence});
     },
     scalar:(id,name,field)=>geography.scalar(id,name,field),
     get:(id,name)=>geography.get(id,name),
