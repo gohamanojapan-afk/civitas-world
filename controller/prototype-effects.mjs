@@ -3,7 +3,7 @@ import {evaluateStateReligion} from '../codex/src/state-religion.mjs'
 import {evaluatePartyFormation,evaluateRevolution} from '../codex/src/political.mjs'
 import {configuredReligionFormation} from '../engine/src/models/configured-religion.mjs'
 import {configuredIdeologyBirthHazard,configuredRevolutionAssessment} from '../engine/src/models/configured-ideology.mjs'
-import {competingHazardProbabilities} from '../engine/src/models/sm01.mjs'
+import {selectRuntimeProposal} from '../codex/src/contract.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 const uid=(kind,tile,year)=>JSON.stringify([kind,tile,year])
 const record=(world,tile,kind,law,subjects,fields,extra={})=>{
@@ -54,11 +54,9 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  const eligible=!!nation&&!!government&&government.formedYear<year&&organized&&residents>0
  const revolution=evaluateRevolution({conditions:[{id:'organized-opposition-and-existing-government',met:eligible}],factors:{populationSupport:opposition,organization:profile.social[0],effectivePower:power,governmentLegitimacy:legitimacy,reformPossibility:reform,socialCrisis:crisis},hazardPerYear:configuredRevolutionAssessment({eligible,support:opposition,base:.04,sensitivity:5,revolutionUtility:power+crisis*(1-reform),statusQuoUtility:legitimacy}).hazard})
  candidates.push({kind:'revolution',law:revolution})
- const probabilities=competingHazardProbabilities(candidates.map(x=>x.law.hazard),1).events
- let draw=seededScenarioDraw(world.seed,year,id,'major-event')
- for(let i=0;i<candidates.length;i++){
-  if(draw>=probabilities[i]){draw-=probabilities[i];continue}
-  const {kind,law}=candidates[i];if(!law.eligible)break
+ const selection=selectRuntimeProposal({candidates:candidates.map(c=>({...c,effect:{religion:'propose-religion-birth',party:'propose-party-formation',revolution:'propose-revolution'}[c.kind]})),years:1,uniform:seededScenarioDraw(world.seed,year,id,'major-event')})
+ if(selection.selected){
+  const {kind,law}=selection.selected
   const entityId=uid(kind,id,year)
   if(kind==='religion'){
    append(world,'religions',{id:entityId,originTileId:id,formedYear:year,doctrine:Array(12).fill(50),status:'active'})
@@ -79,7 +77,6 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
     record(world,tile,'government-changed',law,[id,nation.id,government.id,successorId],['state','politics'],{predecessorId:government.id,successorId,sovereigntyChanged:false})
    }
   }
-  break
  }
 }
 
