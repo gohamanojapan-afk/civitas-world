@@ -119,7 +119,10 @@
     "GEO-09 full actual SM-02 interface CI 47755294575 success: 29136 modern surface layer checks, 29136 historical fixture checks, 70998 transport input checks. Exact permanent route API with explicit positive available capacity, cost, time and bottleneck capacity committed; rejects false regional shortcuts. Latest CI pending.",
     "GEO-07 sample 17 geographic surface points along all 300000 mesh edges using existing Natural Earth raster; retain counts as evidence, never infer navigability or continuous clearance; narrow crossings may be missed. Code registered, actual CI pending.",
     "GEO-07/09 CI 47755848128 success: all 300000 edges and 5100000 arc samples; 15364 mixed-surface edges; permanent route capacity and zero-capacity blocking verified; false regional shortcut rejected. Successor Pages 47756260764 success.",
-    "GEO-04 local-only climate JSON reader validates permanent IDs, monthly values, annual aggregation and nulls; observer local annual/monthly temperature and precipitation maps and details implemented without additional climate data publication or historical state changes. Browser CI pending."
+    "GEO-04 local-only climate JSON reader validates permanent IDs, monthly values, annual aggregation and nulls; observer local annual/monthly temperature and precipitation maps and details implemented without additional climate data publication or historical state changes. Browser CI pending.",
+    "GEO-04 local climate import and monthly display, surface fraction detail, and desktop/mobile browser smoke CI 47756855638 success (1280x900 and 390x844; CI startup 683/573ms, not physical-device timings).",
+    "GEO-03 basin downstream path, upstream neighbors and reverse permanent tile membership implemented and connected to integrated geography; browser local basin import with Earth SHA256 check and topology details added. Actual dataset CI and browser CI pending.",
+    "GEO-06 local resource observer with Earth SHA256 verification, occurrence IDs and unknown coverage; preserve commodity evidence per linked mineral record and display per-commodity counts. Local full-data CI pending; no new source data redistribution, reserve inference or historical discovery."
   ],
   "unverified": [
     "browser runtime",
