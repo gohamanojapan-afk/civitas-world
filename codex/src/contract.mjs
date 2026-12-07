@@ -20,11 +20,21 @@ export function describeStochasticLaw({conditions,hazardPerYear,effects}) {
 // Rates are supplied by owning laws; no ideological or historical preferences.
 // Scope is an explicit competing group, not all world events.
 import {competingHazardProbabilities} from '../../engine/src/models/sm01.mjs';
+// Convert only explicitly interval-bound proposals, not assessment-only results.
+function rateForInterval(c,years){
+ if(c?.hazard!==undefined)return c.hazard;
+ if(!Number.isFinite(years)||years<0||c?.years!==years||!Number.isFinite(c?.probability)||c.probability<0||c.probability>=1)throw new RangeError('invalid or saturated interval probability');
+ if(years===0){if(c.probability!==0)throw new RangeError('nonzero probability in zero interval');return 0;}
+ const rate=-Math.log1p(-c.probability)/years;
+ if(!Number.isFinite(rate))throw new RangeError('nonfinite equivalent hazard');
+ return rate;
+}
 export function selectCompetingProposal({candidates,years,uniform}){
  if(!Array.isArray(candidates)||!candidates.length)throw new TypeError('candidates');
  if(!Number.isFinite(uniform)||uniform<0||uniform>=1)throw new RangeError('uniform');
  const keys=new Set();
- const rows=candidates.map(c=>{
+ const rows=candidates.map(input=>{
+  const c={...input,hazard:rateForInterval(input,years)};
   if(!c||typeof c.lawId!=='string'||!c.lawId.trim()||typeof c.subjectId!=='string'||!c.subjectId.trim()||typeof c.eligible!=='boolean'||!Number.isFinite(c.hazard)||c.hazard<0||!Array.isArray(c.effects)||c.effects.some(e=>typeof e!=='string'||!e))throw new TypeError('candidate');
   if(c.expectedEffect!==undefined&&(typeof c.expectedEffect!=='string'||!c.expectedEffect||c.eligible&&!c.effects.includes(c.expectedEffect)))throw new RangeError('effect mismatch');
   const key=JSON.stringify([c.lawId,c.subjectId]);
