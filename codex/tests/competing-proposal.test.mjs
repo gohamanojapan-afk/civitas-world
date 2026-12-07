@@ -17,3 +17,10 @@ test('duplicate same subject and law rejected; distinct subjects permitted',()=>
  assert.throws(()=>selectCompetingProposal({candidates:[a,a],years:1,uniform:.5}));
  assert.equal(selectCompetingProposal({candidates:[a,{...a,subjectId:'other'}],years:1,uniform:.5}).candidates.length,2);
 });
+
+test('canonical selector rejects incompatible execution effects before any draw',()=>{
+ const x={candidates:[{...a,expectedEffect:'propose-a'},{...b,expectedEffect:'propose-b'}],years:1,uniform:.9};
+ assert.equal(selectCompetingProposal(x).selected.lawId,'b');
+ assert.throws(()=>selectCompetingProposal({...x,candidates:[{...a,expectedEffect:'propose-b'}]}),/effect mismatch/);
+ assert.equal(selectCompetingProposal({...x,candidates:[{...a,eligible:false,effects:[],expectedEffect:'propose-a'}]}).selected,null);
+});
