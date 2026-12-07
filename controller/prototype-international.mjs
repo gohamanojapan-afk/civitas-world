@@ -1,0 +1,154 @@
+import {createRegionPartition,reconcileRegionSovereignty,mergeCompatibleSmallRegions,applyTileOwnedPartition} from '../world/region-partition.mjs'
+import {configuredOriginalLineageAssessment} from '../engine/src/models/configured-persons.mjs'
+import {configuredDiplomaticProjection} from '../engine/src/models/configured-diplomacy.mjs'
+import {configuredIntegrationProbability,configuredSeparationHazard} from '../engine/src/models/configured-integration.mjs'
+import {configuredWarFatigue} from '../engine/src/models/configured-conflict.mjs'
+import {evaluateDiplomacy} from '../codex/src/diplomacy.mjs'
+import {evaluateIntegrationDynasty} from '../codex/src/integration-dynasty.mjs'
+import {evaluateIndependenceEstablishment} from '../codex/src/independence-laws.mjs'
+import {evaluatePeaceTerms} from '../codex/src/resources-peace.mjs'
+import {selectCompetingProposal} from '../codex/src/contract.mjs'
+import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
+import {seededScenarioDraw as draw} from './seeded-draw.mjs'
+import {treatyUtility} from '../engine/src/models/sm12.mjs'
+const uid=(...x)=>JSON.stringify(x)
+const pair=(a,b)=>uid(...[a,b].sort())
+const gate=(id,met)=>[{id,met}]
+const avg=(a,f)=>a.reduce((s,x)=>s+f(x),0)/a.length
+const rate=p=>-Math.log1p(-p)
+const bounded=x=>Math.max(0,Math.min(1,x))
+const lineageRows=[['サクラ',[65,95,45,40,90,98]],['リベルタ',[95,30,70,65,45,80]],['アカデミア',[80,40,98,50,35,85]],['ポルト',[40,25,55,98,60,75]],['フォルム',[75,50,65,70,95,90]],['コンコルディア',[70,75,80,60,65,88]]]
+// SM10 §42: permanent lineages and authority profiles. Locations are NOT
+// inferred from modern geography or assigned as historical sovereign states.
+export function initializePrototypeLineages(world){
+ const rows=lineageRows.map(([name,authority],i)=>({id:'original-civilization:'+i,name,authority:[...authority],originTileId:null,permanent:true}))
+ configuredOriginalLineageAssessment({lineageIds:rows.map(r=>r.id),matrix:rows.map(r=>r.authority),failedLiberations:0})
+ world.entities.civilizations=rows
+}
+// Existing GEO-08 partition operates on the active subset; tile stocks stay
+// in place. Compatibility is conservatively restricted to original regions.
+export function initializePrototypeRegions(world){
+ const groups=new Map()
+ for(const t of world.tiles){t.referenceRegionId=t.regionId;const id=t.regionId;if(!groups.has(id))groups.set(id,[]);groups.get(id).push(t.id)}
+ world.regions=[...groups].map(([id,tileIds])=>({id,tileIds}))
+ reconcilePrototypeRegions(world)
+}
+export function reconcilePrototypeRegions(world){
+ if(!world.regions)return
+ const by=new Map(world.tiles.map(t=>[t.id,t]))
+ const split=reconcileRegionSovereignty(world.tiles,world.regions)
+ const {partition}=mergeCompatibleSmallRegions(world.tiles,split,(a,b)=>by.get(a.tileIds[0]).referenceRegionId===by.get(b.tileIds[0]).referenceRegionId)
+ const next=applyTileOwnedPartition(world,partition,{regionOwnedStateAbsent:true})
+ world.regions=next.regions;world.tiles=next.tiles
+}
+export function validatePrototypeRegions(world){
+ if(!world.regions)return
+ const p=createRegionPartition(world.tiles,world.regions)
+ for(const t of world.tiles)if(p.regionOf(t.id)!==t.regionId)throw Error('region identity mismatch')
+}
+function record(w,kind,subjects,law,extra={}){
+ const id=uid(kind,w.year,...subjects)
+ if(w.annualChronicle.some(x=>x.eventId===id))throw Error('duplicate international event')
+ const regionIds=[...new Set(w.tiles.filter(t=>subjects.includes(t.id)||subjects.includes(t.legalOwnerId)).map(t=>t.regionId).filter(Boolean))]
+ w.annualChronicle.push({...describeHistoricalEvent({eventId:id,start:w.year,end:w.year,fields:['politics','economy'],regionIds,affectedRegionIds:regionIds,subjectIds:subjects}),kind,assessmentLawId:law.lawId,...extra})
+}
+const active=w=>(w.entities.nations??[]).filter(n=>n.status==='active')
+const wartime=(w,a,b)=>(w.entities.wars??[]).some(x=>x.status==='active'&&x.pairId===pair(a,b))
+function neighbors(w){
+ const by=new Map(w.tiles.map(t=>[t.id,t])),out=new Map()
+ for(const t of w.tiles)for(const id of t.neighbors){const u=by.get(id);if(!u||!u.neighbors.includes(t.id)||!t.legalOwnerId||!u.legalOwnerId||t.legalOwnerId===u.legalOwnerId)continue;const k=pair(t.legalOwnerId,u.legalOwnerId);if(!out.has(k))out.set(k,[t,u])}
+ return out
+}
+// Explicit barter at opening stocks: one goods unit for a bounded food lot.
+// No price, loan, or currency is invented; both legs use the existing ledger.
+export function planPrototypeBarter(world,ledger,dailyEnergy){
+ const food=new Map(ledger.food),goods=new Map(ledger.industrialInventory),operations=[],exchanges=[]
+ for(const [k,[a,b]] of neighbors(world)){
+  if(wartime(world,a.legalOwnerId,b.legalOwnerId))continue
+  const relation=(world.internationalRelations??[]).find(r=>r.id===k)
+  if(!relation?.treatyId)continue
+  for(const [donor,recipient] of [[a,b],[b,a]]){
+   const reserve=Math.ceil(ledger.population.get(donor.id)*dailyEnergy*360),need=Math.ceil(ledger.population.get(recipient.id)*dailyEnergy*360)
+   const amount=Math.min(Math.max(0,food.get(donor.id)-reserve),Math.max(0,need-food.get(recipient.id)),1000000)
+   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
+   if(!amount||!(goods.get(from)>0)||!goods.has(to)||!ledger.inTransit.has(transit))continue
+   operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
+   food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-1);goods.set(to,goods.get(to)+1)
+   exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:1,treatyId:relation.treatyId})
+  }
+ }
+ return {operations,exchanges,food}
+}
+const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>({...l,subjectId:id})),years:1,uniform:draw(w.seed,w.year,id,'international')}).selected
+function connected(tiles,ids){const by=new Map(tiles.map(t=>[t.id,t])),s=new Set(ids),q=[ids[0]],seen=new Set(q);for(let i=0;i<q.length;i++)for(const n of by.get(q[i]).neighbors)if(s.has(n)&&!seen.has(n)&&by.get(n).neighbors.includes(q[i])){seen.add(n);q.push(n)}return seen.size===ids.length}
+function merge(w,a,b,law){
+ const ids=[...a.tileIds,...b.tileIds].sort()
+ if(!connected(w.tiles,ids))return false
+ const g=w.entities.governments.find(x=>x.id===b.governmentId)
+ if(!g||g.status!=='active')throw Error('missing absorbed government')
+ b.status='absorbed';b.absorbedBy=a.id;b.endedYear=w.year;g.status='ended';g.endedYear=w.year
+ a.tileIds=ids
+ for(const t of w.tiles)if(b.tileIds.includes(t.id)){t.legalOwnerId=a.id;t.effectiveControllerId=a.id}
+ record(w,'state-integrated',[a.id,b.id],law,{preservedPredecessor:true})
+ return true
+}
+// Scope: bilateral neighbors, peaceful accession, secession after a separate
+// movement, abstract conflict and negotiated ceasefire. No combat casualties,
+// annexation by war, or automatic political/religious conversion.
+export function applyPrototypeInternational(world,exchanges=[]){
+ const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
+ for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:'WL-SM-12-TREATY'},x)
+ // Record only neighbors existing at opening of this phase. Each state may
+ // participate in at most one territorial transition per year.
+ const used=new Set(),by=new Map(active(w).map(n=>[n.id,n]))
+ for(const [key,[ta,tb]] of neighbors(w)){
+  const a=by.get(ta.legalOwnerId),b=by.get(tb.legalOwnerId)
+  if(!a||!b||a.status!=='active'||b.status!=='active'||used.has(a.id)||used.has(b.id))continue
+  const aa=w.tiles.filter(t=>a.tileIds.includes(t.id)),bb=w.tiles.filter(t=>b.tileIds.includes(t.id))
+  const pa=avg(aa,t=>t.annualSocial.prosperity),pb=avg(bb,t=>t.annualSocial.prosperity),leg=avg([...aa,...bb],t=>t.annualSocial.government.performanceLegitimacy)
+  let r=relations.find(x=>x.id===key);if(!r){r={id:key,parties:[a.id,b.id].sort(),value:0,treatyId:null};relations.push(r)}
+  const war=wars.find(x=>x.pairId===key&&x.status==='active')
+  r.value=configuredDiplomaticProjection({drivers:{threatsA:[0],threatsB:[0],ideology:1-Math.abs(pa-pb),religion:0,economicDependency:r.treatyId?.5:0,grievance:war?1:0,gratitude:0},weights:{commonThreat:0,ideology:.35,religion:0,economicDependency:.3,grievance:1,gratitude:0},baseline:-.15,min:-1,max:1,current:r.value,eventRate:0,years:1}).value
+  if(war){
+   for(const t of [...aa,...bb]){t.annualSocial.fatigue=configuredWarFatigue({current:t.annualSocial.fatigue,accumulation:.1,recovery:0,years:1});t.annualSocial.peace=0}
+   const fatigue=avg([...aa,...bb],t=>t.annualSocial.fatigue)
+   const accepted=draw(w.seed,w.year,key,'peace-a')<fatigue&&draw(w.seed,w.year,key,'peace-b')<fatigue
+   const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'}],conditions:gate('mutual-acceptance',accepted)})
+   if(law.eligible){war.status='ended';war.endedYear=w.year;record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:false})}
+   continue
+  }
+  const benefit=1-Math.abs(pa-pb),cost=.2,risk=bounded(-r.value)
+  const utility=treatyUtility(benefit,cost,risk)
+  const acceptA=draw(w.seed,w.year,key,'accept-a')<bounded((utility+1)/2),acceptB=draw(w.seed,w.year,key,'accept-b')<bounded((utility+1)/2)
+  const treaty=evaluateDiplomacy('TREATY',{factors:{benefit,cost,risk},conditions:gate('mutual-consent',!r.treatyId&&acceptA&&acceptB&&utility>0),hazardPerYear:.1})
+  const integration=evaluateIntegrationDynasty('INTEGRATION',{factors:{integrationUtility:utility},conditions:gate('peaceful-neighbors',r.value>0&&!!r.treatyId&&!wars.some(x=>x.status==='active'&&(x.parties.includes(a.id)||x.parties.includes(b.id)))),required:{qualification:true,memberApproval:acceptB,domesticRatification:acceptA},routes:['economic'],hazardPerYear:rate(configuredIntegrationProbability({eligible:true,utility,base:.025,years:1}))})
+  const crisis=bounded(1-leg),warLaw=evaluateDiplomacy('WAR',{factors:{diplomaticCrisis:risk,politicalDemand:crisis,negotiationFailure:Number(!acceptA&&!acceptB),warCost:cost,domesticSupport:crisis,leaderJudgment:risk},conditions:gate('unresolved-crisis',r.value<0&&crisis>.5&&!acceptA&&!acceptB),hazardPerYear:.05*crisis})
+  const chosen=select(w,key,[treaty,integration,warLaw]);if(!chosen)continue
+  if(chosen.lawId===treaty.lawId){const id=uid('treaty',key,w.year);treaties.push({id,parties:r.parties,kind:'barter',formedYear:w.year,status:'active'});r.treatyId=id;record(w,'treaty-formed',[a.id,b.id],treaty,{treatyId:id})}
+  else if(chosen.lawId===integration.lawId){if(merge(w,a,b,integration)){used.add(a.id);used.add(b.id);for(const t of treaties)if(t.status==='active'&&t.parties.includes(b.id)){t.status='ended';t.endedYear=w.year}for(const rel of relations)if(rel.parties.includes(b.id))rel.treatyId=null}}
+  else{const id=uid('war',key,w.year);wars.push({id,pairId:key,parties:r.parties,startYear:w.year,status:'active'});if(r.treatyId){const t=treaties.find(t=>t.id===r.treatyId);if(t){t.status='ended';t.endedYear=w.year}r.treatyId=null}for(const t of [...aa,...bb])t.annualSocial.peace=0;record(w,'war-started',[a.id,b.id],warLaw,{warId:id})}
+ }
+ // A movement must predate establishment; only connected residual states.
+ for(const n of active(w)){
+  if(used.has(n.id)||n.tileIds.length<2||wars.some(x=>x.status==='active'&&x.parties.includes(n.id)))continue
+  const t=w.tiles.find(t=>n.tileIds.includes(t.id)&&connected(w.tiles,n.tileIds.filter(id=>id!==t.id)))
+  if(!t)continue
+  const p=t.annualSocial,grievance=1-p.government.performanceLegitimacy
+  let m=movements.find(x=>x.tileId===t.id&&x.parentStateId===n.id&&x.status==='active')
+  if(!m){
+   const law=evaluateIntegrationDynasty('INDEPENDENCE-MOVEMENT',{conditions:gate('local-grievance',grievance>.5),factors:{grievance,identity:p.identity,organization:p.social[0],opportunity:.5,satisfaction:1-grievance,mediation:p.government.institutionTrust},hazardPerYear:configuredSeparationHazard({eligible:true,base:.06,drivers:[grievance,p.identity,p.social[0],.5,1-grievance,p.government.institutionTrust],weights:Array(6).fill(1)})})
+   if(select(w,t.id,[law])){m={id:uid('movement',t.id,w.year),tileId:t.id,parentStateId:n.id,formedYear:w.year,status:'active'};movements.push(m);record(w,'independence-movement',[n.id,t.id],law,{movementId:m.id})}
+   continue
+  }
+  if(m.formedYear>=w.year)continue
+  const id=uid('independent-state',t.id,w.year),governmentId=uid('independent-government',t.id,w.year)
+  const law=evaluateIndependenceEstablishment({parentStateId:n.id,candidateStateId:id,movementId:m.id,supportAssessmentRef:m.id,viabilityAssessmentRef:t.id,decisionRef:uid('decision',t.id,w.year),movementExists:true,establishmentConditionsMet:grievance>.5,decisionAccepted:draw(w.seed,w.year,t.id,'independence-consent')<grievance,conditions:gate('connected-remainder',true),hazardPerYear:.08})
+  if(!select(w,t.id,[law]))continue
+  n.tileIds=n.tileIds.filter(id=>id!==t.id)
+  w.entities.nations.push({id,foundingYear:w.year,tileIds:[t.id],governmentId,structure:'local-state',status:'active',predecessorStateId:n.id})
+  w.entities.governments.push({id:governmentId,stateId:id,formedYear:w.year,regime:'unspecified',status:'active'})
+  t.legalOwnerId=id;t.effectiveControllerId=id;m.status='established';m.successorId=id
+  record(w,'state-separated',[n.id,id,t.id],law,{movementId:m.id})
+ }
+ reconcilePrototypeRegions(w)
+}
