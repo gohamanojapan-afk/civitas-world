@@ -1,0 +1,10 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {configuredUrbanProductivityFactors,configuredAnnualCapital,configuredUrbanTier,configuredEnterpriseProfitExpectation} from '../src/models/configured-industry.mjs'
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10)
+test('SM05 agglomeration and congestion coefficients independently connected',()=>{const input={population:200,referencePopulation:100,infrastructureCapacity:100};const r=configuredUrbanProductivityFactors(input);close(r.agglomeration,1+.15*Math.log(3));close(r.congestion,.5);assert.deepEqual(configuredUrbanProductivityFactors(input,{agglomeration:0,congestion:0}),{agglomeration:1,congestion:1})})
+test('4 percent annual depreciation and completed investment',()=>{assert.deepEqual(configuredAnnualCapital({capital:100,completedInvestment:10}),{depreciation:4,capital:106});assert.deepEqual(configuredAnnualCapital({capital:100,completedInvestment:0},{annualDepreciation:0}),{depreciation:0,capital:100})})
+test('five year tier persistence reversible',()=>{assert.equal(configuredUrbanTier(2,3,4),2);assert.equal(configuredUrbanTier(2,3,5),3);assert.equal(configuredUrbanTier(3,1,5),1);assert.equal(configuredUrbanTier(2,3,2,{urbanTierPersistence:2}),3)})
+const forecasts=Array.from({length:6},(_,i)=>({yearOffset:i+1,revenue:i===5?1000:20,materials:10,wages:5,other:2,openingCapital:100}))
+test('five-year enterprise profit expectation includes depreciation and losses',()=>{assert.deepEqual(configuredEnterpriseProfitExpectation(forecasts),{horizon:5,profits:[-1,-1,-1,-1,-1],total:-5,annualMean:-1});assert.equal(configuredEnterpriseProfitExpectation(forecasts,{annualDepreciation:0}).annualMean,3)})
+test('incomplete or nonconsecutive forecast cannot become a decision',()=>{assert.equal(configuredEnterpriseProfitExpectation(forecasts.slice(0,4)),null);assert.throws(()=>configuredEnterpriseProfitExpectation(forecasts.map((f,i)=>i===1?{...f,yearOffset:3}:f)));assert.throws(()=>configuredEnterpriseProfitExpectation(forecasts,{investmentHorizon:0}))})
