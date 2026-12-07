@@ -72,3 +72,19 @@ const boundary=fixtureAdapter.regionalRouteInput(policy);
 assert(leastCostRoute(boundary.nodes,boundary.edges,"r1","r3"));
 assert.equal(fixtureAdapter.permanentRoute("a","d",policy),null);
 console.log("Exact permanent route rejects false regional shortcut");
+
+const {cropOutput}=await import("../engine/src/models/sm04.mjs");
+let agriculturalChecks=0;
+for(const t of earth.tiles){
+ const historic={id:t.id,total:t.areaKm2,land:t.areaKm2/2,cultivatedKm2:t.areaKm2/4,fertility:.5};
+ const input=adapter.agriculturalInput(t.id,historic,(h,geo)=>{
+   assert.equal(geo.id,h.id);
+   return {potentialYieldPerKm2:100,temperatureSuitability:.5,inputFactor:1};
+ });
+ const result=cropOutput({...input,suitability:input.temperatureSuitability});
+ assert(Math.abs(result-t.areaKm2*6.25)<1e-8*Math.max(1,result));
+ agriculturalChecks++;
+}
+const sampleTile=earth.tiles[0];
+assert.throws(()=>adapter.agriculturalInput(sampleTile.id,{id:sampleTile.id,total:sampleTile.areaKm2,land:0,cultivatedKm2:1,fertility:.5},()=>({potentialYieldPerKm2:1,temperatureSuitability:1})),/historical/);
+console.log(JSON.stringify({agriculturalChecks,historicalFixtureOnly:true}));
