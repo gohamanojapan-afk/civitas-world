@@ -2,10 +2,12 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import * as m from '../src/state-administration-laws.mjs';
 const b={conditions:[{id:'external',met:true}],hazardPerYear:.2};
 test('formation calculates interval probability separately from necessary conditions',()=>{
- const x={...b,candidateStateId:'s',routeId:'r0',routeRegistryRef:'r',assessmentRef:'a',coefficientRef:'c',approvedRouteIds:Array.from({length:8},(_,i)=>'r'+i),values:Array(6).fill(.5),weights:[1,0,0,0,0,0],base:.4,sensitivity:1,threshold:.5,years:1};
+ const x={...b,candidateStateId:'s',routeId:'indigenous-unification',routeRegistryRef:'r',assessmentRef:'a',coefficientRef:'c',required:{organization:true,residents:true,resources:true},values:Array(6).fill(.5),weights:[1,0,0,0,0,0],base:.4,sensitivity:1,threshold:.5,years:1};
  const r=m.assessStateFormation(x);assert.ok(Math.abs(r.probability-(1-Math.exp(-.2)))<1e-12);assert.equal(r.automaticRecognition,false);
  assert.equal(m.assessStateFormation({...x,conditions:[{id:'external',met:false}]}).probability,0);
  assert.throws(()=>m.assessStateFormation({...x,routeId:'unknown'}));
+ assert.throws(()=>m.assessStateFormation({...x,approvedRouteIds:Array.from({length:8},(_,i)=>'r'+i)}));
+ const denied=m.assessStateFormation({...x,required:{...x.required,resources:false}});assert.equal(denied.probability,0);assert.deepEqual(denied.effects,[]);assert.ok(denied.unmet.includes('resources'));
 });
 test('recognition and effective governance independent',()=>{
  const r=m.evaluateStateRecognition({...b,stateId:'s',recognizerId:'r',decisionRef:'d',established:true,effectiveGovernance:true,domesticLegitimacy:true,internationalRecognition:false});
