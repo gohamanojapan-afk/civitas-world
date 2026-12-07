@@ -34,7 +34,7 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
  }
  function tile(id){
    if(!reference.hasTile(id))throw Error("Unknown permanent tile");
-   return {id,regionId:partition.regionOf(id),landTerrain:reference.landTerrain(id),basin:reference.basinTile(id),climate:reference.get(id,"climate"),soil:reference.get(id,"soil-vegetation"),hydrography:reference.get(id,"hydro-links"),landcover:reference.get(id,"landcover"),resources:reference.resourceEvidence(id),surface:transport?.node(id)?.surfaceReference??null};
+   return {id,regionId:partition.regionOf(id),landTerrain:reference.landTerrain(id),basin:reference.basinTile(id),climate:reference.get(id,"climate"),soil:reference.get(id,"soil-vegetation"),hydrography:reference.get(id,"hydro-links"),landcover:reference.get(id,"landcover"),resources:reference.resourceEvidence(id),surface:transport?.node(id)?.surfaceReference??null,surfaceFractions:reference.get(id,"surface-fractions")};
  }
  return Object.freeze({reference,transport,partition,candidate,tile,regionInfrastructure,
    route(start,end,access){if(!transport)throw Error("Transport reference unavailable");if(typeof access!=="function")throw Error("Explicit access policy required");return transport.route(start,end,(edge,from,to)=>access(edge,from,to,{fromSurface:transport.node(from).surfaceReference,toSurface:transport.node(to).surfaceReference,fromRegion:partition.regionOf(from),toRegion:partition.regionOf(to)}));},
