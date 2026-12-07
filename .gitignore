@@ -1,3 +1,6 @@
 node_modules/
 coverage/
 .DS_Store
+
+/local-geography-bundle.json
+/geography-regions-local.json
