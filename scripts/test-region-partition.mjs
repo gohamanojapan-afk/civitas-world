@@ -51,3 +51,10 @@ for(let i=0;i<earth.tiles.length;i++){
 }
 assert.throws(()=>applyTileOwnedPartition({...earth,regions:earth.regions.map(r=>({...r,stock:1}))},split,{regionOwnedStateAbsent:true}),/metadata/);
 console.log("Explicit world partition application preserves all non-membership tile fields and entity registries");
+
+const weighted=createRegionPartition([{id:"a",neighbors:["b"]},{id:"b",neighbors:["a"]}],[{id:"r",tileIds:["a","b"]}]);
+assert.equal(weighted.aggregateIntensive(id=>({value:id==="a"?10:20,weight:id==="a"?1:3}))[0].value,17.5);
+assert.deepEqual(weighted.aggregateIntensive(id=>({value:id==="a"?10:null,weight:1}))[0],{id:"r",value:10,observedWeight:1,totalWeight:2,coverage:.5,missingTiles:1,unknownWeightTiles:0});
+assert.equal(weighted.aggregateIntensive(()=>({value:10,weight:null}))[0].coverage,null);
+assert.equal(weighted.aggregateIntensive(()=>({value:null,weight:1}))[0].value,null);
+assert.throws(()=>weighted.aggregateIntensive(()=>({value:10,weight:-1})),/weight/);
