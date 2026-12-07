@@ -100,3 +100,20 @@ assert.equal(network.reduce((s,g)=>s+g.parallelCapacity,0),2*crossEdges);
 assert.deepEqual(runtime.regionalTransport(()=>null),[]);
 assert.throws(()=>runtime.regionalTransport(()=>({capacity:-1,cost:1,time:1})),/metric/);
 console.log(JSON.stringify({regionalClimate:regional.length,regionalDirectedLinks:network.length,regionalPermanentConnections:2*crossEdges,weightedClimateConserved:true}));
+
+if(physical.arcSurfaceMethod&&water.arcSurfaceMethod){
+ let mixed=0,checked=0;
+ for(const [rows,ends] of [[physical.edges,["a","b"]],[water.edges,["a","b"]],[water.shore,["land","water"]]]){
+  for(const row of rows){
+   const samples=row.arcSurfaceSamples;
+   assert.equal(Object.values(samples).reduce((s,n)=>s+n,0),17);
+   assert(Object.values(samples).every(n=>Number.isInteger(n)&&n>=0));
+   if(Object.values(samples).filter(n=>n>0).length>1)mixed++;
+   assert.deepEqual(ref.edge(row[ends[0]],row[ends[1]]).arcSurfaceSamples,samples);
+   checked++;
+  }
+ }
+ assert.equal(checked,300000);
+ assert(mixed>0);
+ console.log(JSON.stringify({surfaceArcEdges:checked,mixedSurfaceArcEdges:mixed}));
+}
