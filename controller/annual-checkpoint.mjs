@@ -4,6 +4,7 @@ import {dirname,join} from 'node:path'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {encodeConservationCheckpoint,decodeConservationCheckpoint} from '../engine/src/engine/conservation-storage.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
+import {validateAnnualResources} from './annual-resources.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex')
 // The world and additional state fields use a lossless JSON subset.
@@ -31,6 +32,7 @@ function validateState(state){
  for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||ids.has(t.id))throw new RangeError('invalid tile ID');ids.add(t.id);if(t.environment&&Object.hasOwn(t.environment,'fertility'))fraction(t.environment.fertility,'historical fertility');if(Object.hasOwn(t,'politicalFrontier'))fraction(t.politicalFrontier,'historical frontier');if(Object.hasOwn(t,'technologyAdoption')){if(!t.technologyAdoption||Array.isArray(t.technologyAdoption)||typeof t.technologyAdoption!=='object')throw new RangeError('invalid adoption state');for(const value of Object.values(t.technologyAdoption))fraction(value,'historical adoption')}}
  const ledger=ConservationLedger.restore(ledgerCheckpoint)
  const snap=ledger.snapshot(),active=new Set([...snap.population.keys(),...snap.food.keys()])
+ validateAnnualResources(world,snap)
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
  for(const id of active){if(!tiles.has(id)||!snap.population.has(id)||!snap.food.has(id))throw new RangeError('inconsistent tile ledger');fraction(tiles.get(id).environment?.fertility,'historical fertility')}
  let prior=null

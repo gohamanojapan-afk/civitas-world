@@ -4,6 +4,7 @@ import {configuredSoilFertility} from '../engine/src/models/configured-environme
 import {industrialProductionProposal} from '../engine/src/engine/industrial-production-proposal.mjs'
 import {commodityTradeProposal} from '../engine/src/engine/commodity-trade-proposal.mjs'
 import {applyAnnualTileDynamics} from './annual-tile-dynamics.mjs'
+import {annualResourceProposal,applyAnnualResources} from './annual-resources.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
@@ -11,7 +12,7 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // The caller must authorize inputs and transfer operations before this boundary.
 export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={}){
  const {world,ledgerCheckpoint}=state
- if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil'].includes(k)))throw new RangeError('invalid environment request')
+ if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil','resources'].includes(k)))throw new RangeError('invalid environment request')
  const {inactiveSoil=[]}=environment
  if(!Array.isArray(inactiveSoil))throw new RangeError('invalid inactive soil requests')
  if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades'].includes(k)))throw new RangeError('invalid economy request')
@@ -49,13 +50,18 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const proposal=regionalAnnualProposal(before,regions,transfers)
  // Provisional deterministic ordering: transfers/harvest, production, then sales.
  // All subproposals see the preceding preview, and one journal entry commits all.
- const production=recipes.length?industrialProductionProposal(proposal.next,recipes):{operations:[],results:[],next:proposal.next}
+ const resources=annualResourceProposal(world,proposal.next,environment.resources??{})
+ const resourcePreview=new ConservationLedger(proposal.next)
+ if(resources.operations.length)resourcePreview.commit('resource-preview',resources.operations)
+ const resourceNext=resourcePreview.snapshot()
+ const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  const trade=trades.length?commodityTradeProposal(production.next,trades):{operations:[],results:[],next:production.next}
- const result=ledger.commit('tile-agriculture:'+expectedYear,[...proposal.operations,...production.operations,...trade.operations])
+ const result=ledger.commit('tile-agriculture:'+expectedYear,[...proposal.operations,...resources.operations,...production.operations,...trade.operations])
  if(result.duplicate)throw new RangeError('annual transaction already recorded')
  const nextWorld=structuredClone(world)
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
+ applyAnnualResources(nextWorld,resources.updates)
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  return {state:{...structuredClone(state),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
 }
