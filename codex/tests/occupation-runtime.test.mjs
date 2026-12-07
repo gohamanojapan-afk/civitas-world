@@ -1,0 +1,31 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {applyPrototypeOccupation,considerPrototypeOccupation,validatePrototypeOccupation} from '../../controller/prototype-occupation.mjs';
+import {applyPrototypeInternational} from '../../controller/prototype-international.mjs';
+import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs';
+import {createAnnualSocialProfile} from '../../controller/annual-social.mjs';
+const fixture=()=>({year:2,seed:42,tiles:['a','b'].map((id,i)=>({id,neighbors:[i?'a':'b'],regionId:'r'+id,legalOwnerId:id,effectiveControllerId:id,annualSocial:{...createAnnualSocialProfile(),fatigue:1}})),entities:{nations:['a','b'].map(id=>({id,tileIds:[id],governmentId:'g'+id,structure:'local-state',status:'active'})),governments:['a','b'].map(id=>({id:'g'+id,stateId:id,status:'active',formedYear:1})),wars:[{id:'war',pairId:JSON.stringify(['a','b']),parties:['a','b'],status:'active',startYear:1}]},annualChronicle:[]});
+test('temporary control and legal title coexist, with exact state and war references',()=>{
+ const w=fixture(),[a,b]=w.tiles,war=w.entities.wars[0];
+ const o=applyPrototypeOccupation(w,war,a,'b');
+ assert.equal(a.legalOwnerId,'a');assert.equal(a.effectiveControllerId,'b');
+ assert.deepEqual(w.entities.nations[0].tileIds,['a']);
+ assert.equal(validatePrototypeOccupation(w).get('a').id,o.id);
+ validatePrototypePoliticalState(JSON.parse(JSON.stringify(w)));
+ assert.throws(()=>applyPrototypeOccupation(w,war,a,'b'),/active opposing/);
+ const damaged=structuredClone(w);damaged.entities.occupations=[];assert.throws(()=>validatePrototypePoliticalState(damaged),/unrecorded effective control/);
+});
+test('ordinary peace concludes temporary occupation without annexation or population transfer',()=>{
+ const w=fixture();applyPrototypeOccupation(w,w.entities.wars[0],w.tiles[0],'b');w.year++;
+ applyPrototypeInternational(w,[],{warEffects:true});
+ assert.equal(w.entities.wars[0].status,'ended');
+ assert.equal(w.entities.occupations[0].status,'ended');
+ assert.equal(w.tiles[0].effectiveControllerId,'a');assert.equal(w.tiles[0].legalOwnerId,'a');
+ assert.equal(w.annualChronicle.filter(e=>e.kind==='occupation-ended').length,1);
+ validatePrototypePoliticalState(w);
+});
+test('abstract autonomous outcome requires an active war and does not erase the defeated state',()=>{
+ const w=fixture(),[a,b]=w.entities.nations,[ta,tb]=w.tiles,war=w.entities.wars[0];
+ for(let y=2;y<2000;y++){w.year=y;if(considerPrototypeOccupation(w,war,a,b,ta,tb,1,0))break}
+ assert.equal(ta.effectiveControllerId,'b');assert.equal(a.status,'active');assert.equal(ta.legalOwnerId,'a');
+ validatePrototypePoliticalState(w);
+});
