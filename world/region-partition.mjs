@@ -161,3 +161,33 @@ export function proposeRegionStockMigration(before,after,regionalStocks,tileAllo
  }
  return new Map(next.map(r=>[r.id,sum(r.tileIds)]));
 }
+
+// Deterministic compact-region repair after sovereignty splits. The caller
+// decides geographic/transport compatibility; only adjacent compatible
+// groups whose combined size is at most the approved nominal nine can merge.
+export function mergeCompatibleSmallRegions(tiles,partition,compatible){
+ if(typeof compatible!=="function")throw Error("Explicit geographic compatibility required");
+ const by=new Map(tiles.map(t=>[t.id,t]));
+ let current=createRegionPartition(tiles,partition.snapshot());
+ let merges=0;
+ for(;;){
+   const groups=new Map(current.snapshot().map(r=>[r.id,r])),candidates=[];
+   for(const e of current.regionEdges()){
+     const a=groups.get(e.a),b=groups.get(e.b),size=a.tileIds.length+b.tileIds.length;
+     if(size>9)continue;
+     const x=by.get(a.tileIds[0]),y=by.get(b.tileIds[0]);
+     if(x.legalOwnerId!==y.legalOwnerId||x.effectiveControllerId!==y.effectiveControllerId)continue;
+     if(compatible(structuredClone(a),structuredClone(b),structuredClone(e.tileEdges))!==true)continue;
+     candidates.push({a,b,size,shared:e.tileEdges.length});
+   }
+   candidates.sort((x,y)=>y.shared-x.shared||y.size-x.size||x.a.id.localeCompare(y.a.id)||x.b.id.localeCompare(y.b.id));
+   const used=new Set(),replacements=[];
+   for(const {a,b} of candidates){
+     if(used.has(a.id)||used.has(b.id))continue;
+     used.add(a.id);used.add(b.id);replacements.push({id:a.id,tileIds:[...a.tileIds,...b.tileIds]});
+   }
+   if(!replacements.length)return {partition:current,merges};
+   current=current.repartition([...used],replacements);
+   merges+=replacements.length;
+ }
+}
