@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26I",
-  "previousVerifiedCommit": "bf8e34c232d6edebf3e7bb8a71b72aea562104e3",
-  "addedFunctions": 638,
+  "phase": "ME-26J",
+  "previousVerifiedCommit": "82352cea8b66d29258b9ff50f64ba68e10bb7b29",
+  "addedFunctions": 639,
   "addedTests": 823,
-  "previousVerifiedAddedTests": 822,
+  "previousVerifiedAddedTests": 823,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26J verify local geography integration and browser; remove remaining full-world quadratic scans and make large-scale browser progression practical; focus on playable closure.",
+  "next": "ME-26K verify latest CI and full-world browser/Pages; prioritize long-run performance, settlement and trade/resource/transport coverage using existing kernels, avoid unnecessary expansion; close practical remaining scope.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -46,17 +46,18 @@
     "Initial ME-26F CI 856/858: longitude sampling quota biased and boundary test lacked a connected third tile. Sampling and fixture repaired; 858/858 CI success. Browser CI 47781245228 passed.",
     "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. Root bridge CI success; browser success.",
     "ME-26H all eligible land mode: 28566 / 29136 active reference tiles, 2 autonomous years, initialization 4035 ms, mean annual tick 22807 ms in CI; resident and political indexes. Browser small scenario verified, full mobile performance not verified. Eligibility provisional >50% land and finite reference climate, not actual historical habitability.",
-    "ME-26I optional local reference economy: basin stocks/allocations use existing annual basin/controller adapter; one pilot evidence-linked mineral location with provisional quantities, direct land transport capacity limits barter, no inferred infrastructure or actual reserves. Browser local bundle and Node CIVITAS_GEOGRAPHY_BUNDLE loader connected; restricted source datasets absent from repository, controlled fixtures pending CI. Avoid redundant clone of full prior world."
+    "ME-26I optional local reference economy: basin stocks/allocations use existing annual basin/controller adapter; one pilot evidence-linked mineral location with provisional quantities, direct land transport capacity limits barter, no inferred infrastructure or actual reserves. Browser local bundle and Node CIVITAS_GEOGRAPHY_BUNDLE loader connected; restricted source datasets absent from repository, controlled fixture passed in CI 47783953998 after correcting basin source field. Avoid redundant clone of full prior world.",
+    "ME-26J annual event/community/religious and territory indexes; 28566 tile two-year test measured 12850 ms/year at commit 82352cea, vs 22807 at ME-26H, different CI runs. Subsequent religious/territory index and browser annual commit/yield/stop changes await latest verification; full-world browser test 47784295719. Full restricted datasets not loaded; no actual historical reserves inferred; simple direct land barter only."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "0d38f8c8d3cea57314c2c12cf78fe59e6a47e6f1",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47782948772,
-    "tests": 860,
-    "passed": 860
+    "runId": 47783953998,
+    "tests": 861,
+    "passed": 861
   },
   "lastBrowserCI": {
-    "runId": 47782948755,
+    "runId": 47783954060,
     "status": "success",
     "years": 110,
     "activeTiles": 12,
