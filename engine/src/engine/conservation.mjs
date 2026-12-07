@@ -38,6 +38,7 @@ function balancedSheet(assets, liabilities, equity) {
 function normalize(operation) {
   const { kind } = operation
   switch (kind) {
+    case 'moveIndustrialStock':
     case 'movePopulation':
     case 'dispatchFood':
     case 'deliverFood':
@@ -76,6 +77,7 @@ function storedOperation(operation) {
   if (!Array.isArray(operation)) throw new TypeError('invalid journal operation')
   const [kind, from, to, amount, equity] = operation
   switch (kind) {
+    case 'moveIndustrialStock':
     case 'movePopulation':
     case 'dispatchFood':
     case 'deliverFood':
@@ -119,6 +121,10 @@ function transfer(donor, receiver, from, to, amount, change) {
 
 function apply(draft, [kind, from, to, amount, equity, extra]) {
   switch (kind) {
+    case 'moveIndustrialStock':
+      if(!draft.industrialInventory)throw new RangeError('industrial inventory not configured')
+      transfer(draft.industrialInventory,draft.industrialInventory,from,to,amount,(stock,receipts,sales)=>industrialInventoryAfter(stock,0,receipts,0,sales,0))
+      break
     case 'movePopulation':
       transfer(draft.population, draft.population, from, to, amount, populationChange)
       break
