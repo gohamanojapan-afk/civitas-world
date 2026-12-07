@@ -109,7 +109,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
  applyPrototypeFinance(nextWorld,financial)
- if(nextWorld.entities?.banks?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
+ if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
