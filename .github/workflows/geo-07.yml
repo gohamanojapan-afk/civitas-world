@@ -5,6 +5,8 @@ on:
       - 'scripts/build-land-connectivity.py'
       - 'world/transport-reference.mjs'
       - 'world/geography-runtime.mjs'
+      - 'world/geography-model-inputs.mjs'
+      - 'scripts/test-geography-model-inputs.mjs'
       - 'world/region-partition.mjs'
       - 'world/integrated-geography-reference.mjs'
       - 'scripts/test-transport-reference.mjs'
@@ -17,7 +19,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: geo-07-physical-reference
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -42,6 +44,7 @@ jobs:
           python scripts/classify-water-connectivity.py /tmp/ocean.zip /tmp/lakes.zip /tmp/land.zip
       - run: python scripts/build-land-water-fractions.py /tmp/land.zip /tmp/lakes.zip /tmp/ocean.zip
       - run: node scripts/test-transport-reference.mjs
+      - run: node scripts/test-geography-model-inputs.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: geo-07-physical-reference
