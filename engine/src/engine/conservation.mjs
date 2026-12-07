@@ -243,7 +243,7 @@ export class ConservationLedger {
     }
     const ledger = new ConservationLedger(checkpoint.state)
     const verified=verifiedJournals.get(checkpoint)
-    const unchanged=verified?.length===checkpoint.journal.length&&checkpoint.journal.every((entry,i)=>Array.isArray(entry)&&entry.length===2&&entry[0]===verified[i][0]&&entry[1]===verified[i][1])
+    const unchanged=verified?.length===checkpoint.journal.length&&verified.every(([id,fingerprint],i)=>{const entry=checkpoint.journal[i];return Array.isArray(entry)&&entry.length===2&&entry[0]===id&&entry[1]===fingerprint})
     if(unchanged){ledger.#journal=new Map(verified);return ledger}
     for (const entry of checkpoint.journal) {
       if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[1] !== 'string') {
