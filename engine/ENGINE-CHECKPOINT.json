@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25R",
-  "previousVerifiedCommit": "b64410e204d22a3b110c8af4cf9167fdbd6dfbd7",
-  "addedFunctions": 603,
-  "addedTests": 777,
-  "previousVerifiedAddedTests": 769,
+  "phase": "ME-25S",
+  "previousVerifiedCommit": "85a1e63f4934978a9f7d1ed726ba3cd540aacf82",
+  "addedFunctions": 604,
+  "addedTests": 782,
+  "previousVerifiedAddedTests": 777,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25S extend atomic controller with frontier and science state; verify cross-model integration",
+  "next": "ME-25T verify stored frontier and technology CI and test all-model cross-module connections",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -28,13 +28,14 @@
     "Explicit inactive historical soil tiles can join stored annual atomic commit; no default update of all tiles, no new stock IDs, at least one active agricultural tile still required",
     "SM13 aggregate cost, fatigue, recovery and loyalty rate multipliers, abstract intervention rate, four world-war scale weights connected; estimated costs not actual ledger posts; recovery scaling provisional; fixed three-failure criterion inherited from SM10",
     "SM14 frontier rates and candidate multipliers connected, historical 1.3 excluded; recovery potential/autonomy rate interpretation provisional; SM15 research exponents and conditional early multiplier connected, resource allocation external",
-    "SM17 and SM18 residual registered numeric coefficients connected; fusion and cultural condition external; history scoring and thresholds external; no event writes; SM16 three scalar source parameters already connected, category-specific rates remain explicit inputs"
+    "SM17 and SM18 residual registered numeric coefficients connected; fusion and cultural condition external; history scoring and thresholds external; no event writes; SM16 three scalar source parameters already connected, category-specific rates remain explicit inputs",
+    "Opt-in historical tile politicalFrontier and technologyAdoption fields are provisional controller contract; no automatic initialization, resource/eligibility and governance drivers external; no ownership or technology creation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "85a1e63f4934978a9f7d1ed726ba3cd540aacf82",
+  "pendingVerificationCommit": "62ad92f696310f29bef3920da322265bb20e107e",
   "lastConfirmedCI": {
-    "runId": 47761860607,
-    "tests": 807,
-    "passed": 807
+    "runId": 47762016895,
+    "tests": 815,
+    "passed": 815
   }
 }
