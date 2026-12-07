@@ -100,7 +100,10 @@
     "GEO-09 integrated geography/basin API CI 47296884470 success; GEO-02 land-masked elevation and terrain sidecar CI 47304134714 success; GEO-09 land terrain lookup CI 47304488485 success.",
     "GEO-06 full local resource evidence integration CI 47737959588 success and Pages 47737959172 success; GEO-07 land-only edge enrichment CI 47737894770 success.",
     "GEO-07 water surface classification CI 47737936669 failed at complement-only lake count assertion; full mesh classification with explicit polygon hits and independent source spot checks committed 9e261431; CI 47751662540 pending.",
-    "GEO-08 geography-aware adjacent region boundary swaps implemented 0e4ecc7, preserves region sizes/IDs, contiguous membership, sovereignty and area; no weighted coefficients; local only. Full basin workflow 47751736868 pending; no live state migration."
+    "GEO-08 geography-aware adjacent region boundary swaps implemented 0e4ecc7, preserves region sizes/IDs, contiguous membership, sovereignty and area; no weighted coefficients; local only. Full basin workflow 47751736868 pending; no live state migration.",
+    "GEO-07 full surface reference CI 47751662540 success: complement 70556 ocean, 310 land; permanent land mesh 452 ocean, 28433 land, 250 lake, 1 unknown; 207017 ocean endpoint edges, 1181 unresolved. Permanent IDs unchanged; no navigability inference.",
+    "GEO-08 geographic boundary optimization CI 47751736868 success: 3405 regions, 28 swaps, 56 changed tile assignments, 8861 region edges; area and sovereignty retained. Local candidate, not activated.",
+    "GEO-08 immutable explicit region split/merge/repartition API and tile-owned integer stock aggregation CI 47752033379 success: 3303 simultaneous splits and restoration, 6708 split regions, original stock totals and permanent-edge graph restored. No region-owned stock allocation or automatic activation."
   ],
   "unverified": [
     "browser runtime",
