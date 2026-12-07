@@ -10,7 +10,8 @@ function keys(r,allowed){if(Object.keys(r).some(k=>!allowed.includes(k)))throw n
 export function validateAnnualResources(world,ledger){
  if(world.waterBasins!==undefined){const basins=index(world.waterBasins,'basins');for(const b of basins.values()){nonnegative(b.stock,'water stock');if(b.nextDown!==null&&(!basins.has(b.nextDown)||b.nextDown===b.id))throw new RangeError('invalid basin outlet')}const done=new Set();for(const id of basins.keys()){const active=new Set();let k=id;while(k!==null&&!done.has(k)){if(active.has(k))throw new RangeError('basin cycle');active.add(k);k=basins.get(k).nextDown}for(const x of active)done.add(x)}}
  for(const t of world.tiles)if(t.environment?.forest!==undefined){const {biomass,capacity,area}=t.environment.forest;nonnegative(biomass,'biomass');nonnegative(capacity,'capacity');nonnegative(area,'forest area');if(capacity===0||biomass>capacity||!Number.isFinite(t.areaKm2)||area>t.areaKm2||area===0&&biomass>0)throw new RangeError('forest bounds')}
- if(world.mineralDeposits!==undefined)for(const d of index(world.mineralDeposits,'deposits').values()){if(!ledger.reserves.has(d.id))throw new RangeError('unknown reserve');count(d.known,'known');if(d.known>ledger.reserves.get(d.id))throw new RangeError('known exceeds actual');if(!world.tiles.some(t=>t.id===d.tileId))throw new RangeError('unknown deposit tile')}
+ const tileIds=new Set(world.tiles.map(t=>t.id))
+ if(world.mineralDeposits!==undefined)for(const d of index(world.mineralDeposits,'deposits').values()){if(!ledger.reserves.has(d.id))throw new RangeError('unknown reserve');count(d.known,'known');if(d.known>ledger.reserves.get(d.id))throw new RangeError('known exceeds actual');if(!tileIds.has(d.tileId))throw new RangeError('unknown deposit tile')}
 }
 export function annualResourceProposal(world,ledger,requests={}){
  if(!requests||typeof requests!=='object'||Array.isArray(requests))throw new RangeError('invalid resources request')

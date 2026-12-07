@@ -186,11 +186,11 @@ test('local geographic bundle interfaces drive basin allocation, evidence-linked
  const a=initial.world.tiles[0],b=initial.world.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
  assert.ok(b)
  const basins={source:'HydroBASINS v1c standard level 6',earthSha256:hash,basins:[{id:1,nextDown:2,areaKm2:1,upstreamAreaKm2:1},{id:2,nextDown:0,areaKm2:2,upstreamAreaKm2:3}],tiles:earth.tiles.map(t=>({id:t.id,basinIds:t.id===a.id?[1]:t.id===b.id?[2]:[]}))}
- const resources={earthSha256:hash,tiles:earth.tiles.map(t=>({id:t.id,coverage:'unknown',mineralOccurrenceIds:t.id===b.id?['fixture:ore']:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}))}
+ const resources={earthSha256:hash,tiles:earth.tiles.map(t=>({id:t.id,coverage:'unknown',mineralOccurrenceIds:t.id===b.id?['fixture:ore']:t.id===initial.world.tiles[2].id?['fixture:second']:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}))}
  const physical={earthSha256:hash,edges:[{a:a.id,b:b.id,distanceKm:100}]},water={earthSha256:hash,nodes:[],edges:[],shore:[],permanentLandSurfaceReference:earth.tiles.map(t=>({id:t.id,surfaceReference:'land'}))}
  const runtime=createGeographyRuntime(earth,{datasets:{climate,'surface-fractions':surface,resources},basins,physical,water}),local={earth,runtime,adapter:createGeographyModelInputs(earth,runtime)}
  const s=initializeScenarioState(local,{international:true,activeTiles:12,majorEvents:false,geographicEconomy:true}),w=s.world
- assert.equal(w.mineralDeposits[0].tileId,b.id);assert.equal(w.mineralDeposits[0].evidenceId,'fixture:ore')
+ assert.equal(w.mineralDeposits.length,2);assert.ok(w.mineralDeposits.some(d=>d.tileId===b.id&&d.evidenceId==='fixture:ore'));assert.equal(new Set(w.mineralDeposits.map(d=>d.inventoryId)).size,2)
  assert.equal(w.waterBasins.length,2);assert.equal(w.prototypeTransportLinks.length,1);assert.equal(w.prototypeTransportLinks[0].capacity,500000)
  const ta=w.tiles.find(t=>t.id===a.id),tb=w.tiles.find(t=>t.id===b.id)
  w.entities.nations=[ta,tb].map((t,i)=>({id:'n'+i,tileIds:[t.id],governmentId:'g'+i,structure:'local-state',status:'active',foundingYear:0}))
@@ -205,7 +205,7 @@ test('local geographic bundle interfaces drive basin allocation, evidence-linked
  assert.equal(planPrototypeBarter(w,s.ledgerCheckpoint.state,2200).exchanges[0].food,500000)
  assert.throws(()=>planScenarioYear(s,geo),/local/)
  const next=advanceScenarioState(s,local,2)
- assert.equal(next.world.year,2);assert.equal(next.ledgerCheckpoint.state.reserves.get('ore'),96)
+ assert.equal(next.world.year,2);assert.ok(w.mineralDeposits.every(d=>next.ledgerCheckpoint.state.reserves.get(d.id)===96));assert.ok(w.mineralDeposits.every(d=>next.ledgerCheckpoint.state.industrialInventory.has(d.inventoryId)))
  assert.ok(next.world.annualChronicle.some(e=>e.kind==='barter-exchange'&&e.food===500000))
  assert.ok(next.world.waterBasins.every(b=>b.stock>=0))
  assert.equal(s.world.year,0)

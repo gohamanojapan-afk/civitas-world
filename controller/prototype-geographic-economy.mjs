@@ -11,10 +11,14 @@ export function initializeGeographicEconomy(world,geography,settings){
   for(const t of world.tiles)if(memberships.has(t.id))t.waterBasinId=memberships.get(t.id)
  }
  if(mode.resources){
-  // A single pilot generic mineral feedstock, never aggregate incompatible
-  // commodities or use modern occurrence counts as reserve volume.
-  const tile=world.tiles.find(t=>runtime.reference.resourceEvidence(t.id)?.mineralOccurrenceIds.length)
-  world.mineralDeposits=tile?[{id:'ore',tileId:tile.id,known:settings.initialOre,evidenceId:runtime.reference.resourceEvidence(tile.id).mineralOccurrenceIds[0],quantityBasis:'provisional-scenario'}]:[]
+  // One provisional mine per evidence-bearing tile. Each feedstock has a
+  // separate inventory; evidence counts do not determine reserve volumes.
+  const deposits=[]
+  for(const tile of world.tiles){const evidence=runtime.reference.resourceEvidence(tile.id)?.mineralOccurrenceIds[0];if(!evidence)continue
+   const first=deposits.length===0,id=first?'ore':'ore:'+tile.id,inventoryId=first?'ore-stock':'ore-stock:'+tile.id
+   deposits.push({id,tileId:tile.id,known:settings.initialOre,evidenceId:evidence,inventoryId,quantityBasis:'provisional-scenario'})
+  }
+  world.mineralDeposits=deposits
  }
  if(mode.transport){
   const ids=new Set(world.tiles.map(t=>t.id)),links=[]

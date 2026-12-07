@@ -64,7 +64,7 @@ export function initializeScenarioState(geography,settings={}){
  if(p.settlementDevelopment)world.prototypeSettlementDevelopment=true
  if(p.international){if(p.genesis)initializeGenesisCities(world,origins);else initializePrototypeLineages(world);initializePrototypeRegions(world)}
  if(p.geographicEconomy)initializeGeographicEconomy(world,geography,p)
- const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(p.international?ids.map(id=>['barter:'+id,0]):[]),reserves:new Map(world.mineralDeposits.map(d=>[d.id,p.initialOre])),industrialInventory:new Map([['ore-stock',0],['goods',0],...(p.international?ids.map(id=>['goods:'+id,1]):[])]),accounts:new Map()})
+ const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(p.international?ids.map(id=>['barter:'+id,0]):[]),reserves:new Map(world.mineralDeposits.map(d=>[d.id,p.initialOre])),industrialInventory:new Map([['ore-stock',0],['goods',0],...world.mineralDeposits.filter(d=>d.inventoryId&&d.inventoryId!=='ore-stock').map(d=>[d.inventoryId,0]),...(p.international?ids.map(id=>['goods:'+id,1]):[])]),accounts:new Map()})
  return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source}}
 }
 export function planScenarioYear(state,geography){
@@ -102,14 +102,17 @@ export function planScenarioYear(state,geography){
   technologyAdoption.push({id,technologyId:'tool',conditions:food,capacity:1})
   forests.push({id,harvest:0,damage:0,planting:0})
  }
- const deposit=state.world.mineralDeposits[0],tile=deposit?state.world.tiles.find(t=>t.id===deposit.tileId):state.world.tiles[0],adoption=tile.technologyAdoption.tool
- const output=configuredIndustrialOutput({productivity:1+adoption,capital:tile.annualSocial.capital,labor:ledger.population.get(tile.id)*(exposure(tile)?.8:1),facility:100,inputs:[]})
- const travel=configuredRoadTime(1,output,100)
- // Finance ineligible by default: primitive production has no bank loan.
+ const tilesById=new Map(state.world.tiles.map(t=>[t.id,t])),minerals=[],recipes=[]
  const credit=configuredLending({eligible:p.currencyEligible,equity:10,riskWeightedAssets:100,newRiskWeight:1,liquidityLimit:100,borrowerLimit:100})
- const extraction=deposit?Math.min(p.annualExtraction,ledger.reserves.get(deposit.id),deposit.known):0
- const recipes=[{id:'goods',potential:output,facility:100,laborLimit:ledger.population.get(tile.id)*(exposure(tile)?.8:1),transportLimit:100/travel,fundingLimit:credit??100,inputs:[{id:'ore-stock',perBatch:1}],outputs:[{id:p.genesis?'goods:'+tile.id:'goods',perBatch:1}]}]
- return {requests,warImpacts,transfers:barter.operations,economy:{recipes},environment:{farmWater:basin.farmWater,resources:{water:basin.water,forests,minerals:deposit?[{id:deposit.id,discovered:0,extracted:extraction,inventoryId:'ore-stock'}]:[]}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:[]},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international,warEffects:p.warEffects}}
+ const localEconomy=state.world.geographicEconomy?.resources===true
+ for(const deposit of state.world.mineralDeposits){
+  const tile=tilesById.get(deposit.tileId),adoption=tile.technologyAdoption.tool,inventoryId=deposit.inventoryId??'ore-stock',labor=ledger.population.get(tile.id)*(exposure(tile)?.8:1)
+  const output=configuredIndustrialOutput({productivity:1+adoption,capital:tile.annualSocial.capital,labor,facility:100,inputs:[]})
+  const travel=configuredRoadTime(1,output,100),extraction=Math.min(p.annualExtraction,ledger.reserves.get(deposit.id),deposit.known)
+  minerals.push({id:deposit.id,discovered:0,extracted:extraction,inventoryId})
+  if(extraction||ledger.industrialInventory.get(inventoryId)>0||!localEconomy)recipes.push({id:deposit.id==='ore'?'goods':'goods:'+tile.id,potential:output,facility:100,laborLimit:labor,transportLimit:100/travel,fundingLimit:credit??100,inputs:[{id:inventoryId,perBatch:1}],outputs:[{id:p.genesis||localEconomy&&p.international?'goods:'+tile.id:'goods',perBatch:1}]})
+ }
+ return {requests,warImpacts,transfers:barter.operations,economy:{recipes},environment:{farmWater:basin.farmWater,resources:{water:basin.water,forests,minerals}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:[]},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international,warEffects:p.warEffects}}
 }
 
 export function advanceScenarioState(state,geography,years=1){
