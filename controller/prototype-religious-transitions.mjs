@@ -14,7 +14,7 @@ export function applyPrototypeReligiousTransitions(world,proposals){
  if(!Array.isArray(proposals))throw TypeError('religious proposals')
  if(!proposals.length)return
  const religions=world.entities.religions??[],institutions=world.entities.institutions??[],groups=new Map()
- const tiles=new Map(world.tiles.map(t=>[t.id,t])),religionById=new Map(religions.map(r=>[r.id,r])),institutionById=new Map(institutions.map(r=>[r.id,r])),eventIds=new Set((world.annualChronicle??[]).map(e=>e.eventId))
+ const tiles=new Map(world.tiles.map(t=>[t.id,t]))
  const existingIds=new Set(Object.values(world.entities).filter(Array.isArray).flatMap(a=>a.map(e=>e.id))),religionById=new Map(religions.map(r=>[r.id,r])),institutionById=new Map(institutions.map(i=>[i.id,i])),eventIds=new Set((world.annualChronicle??[]).map(e=>e.eventId))
  for(const p of proposals){
   if(!p||!Object.hasOwn(specs,p.kind)||!p.input)throw TypeError('religious proposal')
@@ -72,7 +72,6 @@ const unit=v=>Math.max(0,Math.min(1,v))
 export function planPrototypeReligiousTransitions(world){
  const religions=(world.entities.religions??[]).filter(r=>r.status==='active'&&r.formedYear<world.year)
  const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map(),believers=new Map(),orgsByReligion=new Map(),community=new Set()
- for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){if(!orgsByReligion.has(i.religionId))orgsByReligion.set(i.religionId,[]);orgsByReligion.get(i.religionId).push(i)}},community=new Set(),orgsByReligion=new Map()
  for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){if(!orgsByReligion.has(i.religionId))orgsByReligion.set(i.religionId,[]);orgsByReligion.get(i.religionId).push(i)}}
  for(const r of religions){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
  for(const g of world.entities.populationGroups??[]){population.set(g.tileId,(population.get(g.tileId)??0)+g.population);for(const [id,n] of affiliationStocks(g))if(id!==UNAFFILIATED){const key=JSON.stringify([g.tileId,id]);believers.set(key,(believers.get(key)??0)+n)}}
