@@ -87,7 +87,13 @@ jobs:
             applyAnnualResources(historical,result.updates);
           }
           console.log(JSON.stringify({actualBasinAnnualController:16397,years:2,scenarioMemberships:scenario.memberships.size,syntheticWaterStocks:true}));
-          const next=runtime.applyPartition(runtime.candidate,{regionOwnedStateAbsent:true});
+          const {loadGeographyRuntime}=await import('./world/load-geography-runtime.mjs');
+          const loaded=await loadGeographyRuntime(async p=>read(p),{local:{climate:'world/data/climate-v1.json',basins:'world/data/basins-v1.json',regionCandidate:'geography-regions-local.json'},activateInitialRegions:true});
+          assert.deepEqual(loaded.world.regions,runtime.candidate.snapshot());
+          assert.equal(loaded.world.tiles.length,29136);
+          assert.throws(()=>loaded.runtime.applyPartition(runtime.candidate),/reconciled/);
+          await assert.rejects(()=>loadGeographyRuntime(async p=>read(p),{world:earth,local:{regionCandidate:'geography-regions-local.json'},activateInitialRegions:true}),/new fixed world/);
+          const next=loaded.world;
           const updated=createGeographyRuntime(next,{datasets,basins});
           let changes=0;
           for(const t of earth.tiles){
