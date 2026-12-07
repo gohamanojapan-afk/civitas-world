@@ -40,6 +40,7 @@ test('ended institutions cannot authorize a reform or schism',()=>{
 test('normal major-events annual path generates organization, reform and schism autonomously',()=>{
  const w=world();w.tiles[0].annualSocial={...createAnnualSocialProfile(),faith:1,authority:1,social:Array(6).fill(1),prosperity:.2};
  w.entities.institutions.push({id:'community:t',kind:'prototype-community',tileId:'t'});
+ w.entities.populationGroups[0].religiousAffiliations=[{religionId:'faith',population:100}];
  const original=structuredClone(w.entities.populationGroups);
  assert.deepEqual(planPrototypeReligiousTransitions(w),planPrototypeReligiousTransitions(structuredClone(w)));
  const kinds=new Set();
@@ -61,9 +62,10 @@ test('autonomous planning needs a prior religion, populated community, and respe
  const w=world();w.tiles[0].annualSocial=createAnnualSocialProfile();
  assert.deepEqual(planPrototypeReligiousTransitions(w),[]);
  w.entities.institutions.push({id:'community:t',kind:'prototype-community',tileId:'t'});
+ w.entities.populationGroups[0].religiousAffiliations=[{religionId:'faith',population:100}];
  assert.equal(planPrototypeReligiousTransitions(w).length,1);
  w.entities.religions[0].formedYear=w.year;assert.deepEqual(planPrototypeReligiousTransitions(w),[]);
- w.entities.religions[0].formedYear=1;w.entities.populationGroups[0].population=0;assert.deepEqual(planPrototypeReligiousTransitions(w),[]);
+ w.entities.religions[0].formedYear=1;w.entities.populationGroups[0].population=0;w.entities.populationGroups[0].religiousAffiliations=[];assert.deepEqual(planPrototypeReligiousTransitions(w),[]);
  const closing=structuredClone(w);applyAnnualSocialProfiles(w,closing,[],{enabled:true,peaceVerified:true,currencyEligible:false,majorEvents:true,religiousTransitions:[]});
  assert.deepEqual(closing.annualChronicle,[]);
 });
