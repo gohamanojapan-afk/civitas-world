@@ -69,7 +69,7 @@ test('major events commit actual state and religion and party registries on expa
 
 import {createHash} from 'node:crypto'
 import {seededScenarioDraw} from '../../controller/seeded-draw.mjs'
-import {advanceScenarioState} from '../../controller/prototype-core.mjs'
+import {advanceScenarioState,initializeScenarioState} from '../../controller/prototype-core.mjs'
 test('portable seeded draws exactly match original Node SHA256',()=>{
  for(const parts of [[42,1,'hex:42','birth'],[0,100,'宗教','a'.repeat(200)],[],[4294967295,1000,'group:0:female','death:75']])assert.equal(seededScenarioDraw(...parts),createHash('sha256').update(JSON.stringify(parts)).digest().readUInt32BE(0)/4294967296)
 })
@@ -79,4 +79,23 @@ test('portable browser core and file-backed Node runtime yield identical state',
  const expected=advanceScenarioState(initial,geo,20)
  assert.deepEqual(await runScenarioYears(p,geo,20),expected)
  assert.equal(initial.world.year,0)
+})
+
+import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs'
+test('128 active tiles advance 20 years; registry and population identities remain valid',()=>{
+ const s=initializeScenarioState(geo,{activeTiles:128}),next=advanceScenarioState(s,geo,20)
+ assert.equal(next.world.tiles.length,128);assert.equal(next.world.year,20);assert.equal(next.ledgerCheckpoint.journal.length,20)
+ validatePrototypePoliticalState(next.world)
+ assert.equal(next.world.entities.populationGroups.length,256)
+ assert.equal(s.world.year,0)
+ console.log(JSON.stringify({activeTiles:128,years:20,nations:next.world.entities.nations?.length??0,events:next.world.annualChronicle.length}))
+})
+test('political change retains state identity and old government history',()=>{
+ const s=initializeScenarioState(geo,{activeTiles:12}),next=advanceScenarioState(s,geo,150)
+ const events=next.world.annualChronicle.filter(e=>e.kind==='government-changed')
+ assert.ok(events.length>0)
+ for(const e of events){const old=next.world.entities.governments.find(g=>g.id===e.predecessorId),successor=next.world.entities.governments.find(g=>g.id===e.successorId);assert.equal(old.status,'ended');assert.equal(old.stateId,successor.stateId);assert.equal(e.sovereigntyChanged,false);assert.ok(next.world.annualChronicle.some(a=>a.kind==='revolution-attempt'&&a.start===e.start&&a.succeeded&&a.subjectIds.includes(old.id)))}
+ validatePrototypePoliticalState(next.world)
+ const corrupt=structuredClone(next.world);corrupt.entities.nations[0].governmentId='missing';assert.throws(()=>validatePrototypePoliticalState(corrupt),/local state/)
+ console.log(JSON.stringify({years:150,governmentChanges:events.length,attempts:next.world.annualChronicle.filter(e=>e.kind==='revolution-attempt').length}))
 })
