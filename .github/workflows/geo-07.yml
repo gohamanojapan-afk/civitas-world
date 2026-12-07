@@ -12,6 +12,7 @@ on:
       - 'scripts/enrich-land-connectivity.py'
       - 'scripts/build-water-connectivity.mjs'
       - 'scripts/classify-water-connectivity.py'
+      - 'scripts/build-land-water-fractions.py'
       - 'scripts/validate-multimodal-connectivity.py'
   workflow_dispatch:
 permissions:
@@ -28,12 +29,13 @@ jobs:
           node-version: '22'
       - run: node scripts/build-water-connectivity.mjs
       - run: python scripts/validate-multimodal-connectivity.py
-      - run: pip install geopandas shapely numpy
+      - run: pip install geopandas shapely numpy rasterio
       - run: |
           for layer in ocean lakes land; do
             curl --fail --location --retry 3 "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_${layer}.zip" -o "/tmp/${layer}.zip"
           done
           python scripts/classify-water-connectivity.py /tmp/ocean.zip /tmp/lakes.zip /tmp/land.zip
+      - run: python scripts/build-land-water-fractions.py /tmp/land.zip /tmp/lakes.zip /tmp/ocean.zip
       - run: node scripts/test-transport-reference.mjs
       - uses: actions/upload-artifact@v4
         with:
@@ -41,3 +43,4 @@ jobs:
           path: |
             physical-connectivity-local.json
             water-surface-connectivity-local.json
+            land-water-fractions-local.json
