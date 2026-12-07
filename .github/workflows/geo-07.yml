@@ -6,6 +6,7 @@ on:
       - '.github/workflows/geo-07.yml'
       - 'scripts/enrich-land-connectivity.py'
       - 'scripts/build-water-connectivity.mjs'
+      - 'scripts/classify-water-connectivity.py'
       - 'scripts/validate-multimodal-connectivity.py'
   workflow_dispatch:
 permissions:
@@ -22,3 +23,15 @@ jobs:
           node-version: '22'
       - run: node scripts/build-water-connectivity.mjs
       - run: python scripts/validate-multimodal-connectivity.py
+      - run: pip install geopandas shapely numpy
+      - run: |
+          for layer in ocean lakes land; do
+            curl --fail --location --retry 3 "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_${layer}.zip" -o "/tmp/${layer}.zip"
+          done
+          python scripts/classify-water-connectivity.py /tmp/ocean.zip /tmp/lakes.zip /tmp/land.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-07-physical-reference
+          path: |
+            physical-connectivity-local.json
+            water-surface-connectivity-local.json
