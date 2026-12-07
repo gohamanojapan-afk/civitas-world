@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
+import {readFileSync,existsSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {createTransportReference} from "../world/transport-reference.mjs";
 const read=p=>JSON.parse(readFileSync(p,"utf8"));
@@ -28,7 +28,15 @@ console.log(JSON.stringify({counts:ref.counts(),landOnlyDisconnected:true,geomet
 
 const {createGeographyRuntime}=await import("../world/geography-runtime.mjs");
 const datasets=Object.fromEntries(["terrain","climate","soil-vegetation","landcover","hydro-links"].map(n=>[n,read("world/data/"+n+"-v1.json")]));
+if(existsSync("land-water-fractions-local.json"))datasets["surface-fractions"]=read("land-water-fractions-local.json");
 const runtime=createGeographyRuntime(earth,{datasets,physical,water});
+if(datasets["surface-fractions"]){
+ assert.equal(datasets["surface-fractions"].earthSha256,physical.earthSha256);
+ for(const t of earth.tiles){
+  const f=runtime.tile(t.id).surfaceFractions;
+  assert(Math.abs(f.landFraction+f.lakeFraction+f.oceanFraction+f.unresolvedFraction-1)<1e-10);
+ }
+}
 assert.equal(runtime.tile(a).soil.id,a);
 assert.equal(runtime.tile(a).hydrography.id,a);
 assert.equal(runtime.tile(a).climate.id,a);
@@ -42,7 +50,7 @@ assert.equal(runtime.route(coast.water,oceanEdge.b,(e,from,to,ctx)=>ctx.fromSurf
 const routeRecord={id:"fixture-infrastructure",tileIds:[a,c,b]};
 const before=runtime.regionInfrastructure([routeRecord]);
 assert.equal(before.internal.length+before.links.reduce((s,l)=>s+l.segments.length,0),2);
-const original=runtime.partition.snapshot().find(r=>r.tileIds.length===2&&r.tileIds.includes(r.tileIds[0]));
+const original=runtime.partition.snapshot().find(r=>r.tileIds.length===2);
 if(original){
  const split=runtime.partition.split(original.id,original.tileIds.map((id,i)=>({id:original.id+":part:"+i,tileIds:[id]})));
  const next=runtime.applyPartition(split,{regionOwnedStateAbsent:true});
