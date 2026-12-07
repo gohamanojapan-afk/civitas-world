@@ -530,9 +530,15 @@
       "name": "結果不確実性",
       "description": "軍事能力だけで戦争結果を固定しない",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-uncertainty.mjs",
+          "blob": "ce18fd78d258593ff52300fdc394f9afc1b7d09f",
+          "symbol": "describeOutcomeUncertainty"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 36,
@@ -540,9 +546,15 @@
       "name": "軍事情報",
       "description": "実際の軍事能力と推定能力を分離",
       "semanticVerified": false,
-      "references": [],
+      "references": [
+        {
+          "file": "codex/src/war-uncertainty.mjs",
+          "blob": "ce18fd78d258593ff52300fdc394f9afc1b7d09f",
+          "symbol": "describeInformationSeparation"
+        }
+      ],
       "complete": false,
-      "status": "unmapped"
+      "status": "partial-contract"
     },
     {
       "ordinal": 37,
