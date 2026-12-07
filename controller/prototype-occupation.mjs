@@ -1,5 +1,7 @@
 // SM07/SM13: abstract territorial control is distinct from legal sovereignty.
 // No combat implementation, forced cultural integration, or legal annexation.
+import {evaluateCivilizationOccupation} from '../codex/src/authority-restoration-laws.mjs'
+import {describeCivilAdministration} from '../codex/src/war-civilian-governance.mjs'
 import {assessTerritorialControl} from '../codex/src/governance-laws.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 import {seededScenarioDraw as draw} from './seeded-draw.mjs'
@@ -33,12 +35,13 @@ export function applyPrototypeOccupation(w,war,tile,controllerId){
  const rows=w.entities.occupations??=[]
  if(rows.some(x=>x.id===r.id||x.tileId===tile.id&&x.status==='active'))throw RangeError('duplicate occupation')
  rows.push(r);tile.effectiveControllerId=controllerId;record(w,tile,r,'territory-occupied')
+ recordOriginalCityOccupation(w,tile,r)
  return r
 }
 // Abstract provisional outcome using existing fatigue differential and
 // war-event scale only. No detailed battle or operational simulation.
 export function considerPrototypeOccupation(w,war,a,b,ta,tb,fa,fb){
- if(a.originalCivilizationId||b.originalCivilizationId||Math.abs(fa-fb)<=.2)return null
+ if(Math.abs(fa-fb)<=.2)return null
  const [loser,winner,t]=fa>fb?[a,b,ta]:[b,a,tb]
  if(t.legalOwnerId!==loser.id||t.effectiveControllerId!==loser.id||draw(w.seed,w.year,war.id,'occupation-outcome')>=.05*Math.abs(fa-fb))return null
  return applyPrototypeOccupation(w,war,t,winner.id)
@@ -50,5 +53,37 @@ export function endPrototypeOccupations(w,war){
   if(!t||t.legalOwnerId!==r.ownerId||t.effectiveControllerId!==r.controllerId)throw RangeError('occupation mismatch on peace')
   t.effectiveControllerId=r.ownerId;r.status='ended';r.endedYear=w.year
   record(w,t,r,'occupation-ended')
+  if(r.authorityContinuity)r.authorityContinuity.occupationEndedYear=w.year
+ }
+}
+
+// Original-city occupation is an independently recorded continuity review,
+// not an automatic change in the seat, dynasty, recognition or authority.
+function recordOriginalCityOccupation(w,t,r){
+ const lineage=(w.entities.civilizations??[]).find(c=>c.originTileId===t.id&&c.originalCityId)
+ if(!lineage)return
+ const city=(w.entities.settlements??[]).find(c=>c.id===lineage.originalCityId),authority=(w.entities.authorities??[]).find(a=>a.id===lineage.authorityId)
+ if(!city||!authority)throw RangeError('missing original civilization references')
+ const law=evaluateCivilizationOccupation({civilizationId:lineage.id,cityId:city.id,occupationRef:r.id,lineageRef:lineage.id,authorityInstitutionRef:authority.id,occupied:true,conditions:[{id:'verified-occupation',met:true}],hazardPerYear:0})
+ if(!law.eligible||!law.effects.includes('propose-civilization-continuity-review'))throw Error('authority continuity effect')
+ r.authorityContinuity={civilizationId:lineage.id,cityId:city.id,authorityId:authority.id,reviewYear:w.year,preserveLineage:true}
+ const regionIds=t.regionId?[t.regionId]:[]
+ w.annualChronicle.push({...describeHistoricalEvent({eventId:uid('original-city-occupied',r.id),start:w.year,end:w.year,fields:['state','politics'],regionIds,affectedRegionIds:regionIds,subjectIds:[lineage.id,city.id,authority.id,r.controllerId]}),kind:'original-city-occupied',assessmentLawId:law.lawId,occupationId:r.id,automaticAuthorityExtinction:false})
+}
+// Civil administration is a distinct annual state, not equivalent to military
+// control. Existing institutional trust and available food are provisional
+// service-capacity proxies; actual tax and judicial records are unavailable.
+export function updatePrototypeOccupationAdministration(w){
+ const tiles=new Map(w.tiles.map(t=>[t.id,t])),states=new Map((w.entities.nations??[]).map(n=>[n.id,n]))
+ for(const r of w.entities.occupations??[])if(r.status==='active'){
+  const t=tiles.get(r.tileId),p=t.annualSocial
+  if(!p)continue
+  const controller=states.get(r.controllerId),profiles=controller.tileIds.map(id=>tiles.get(id)?.annualSocial).filter(Boolean)
+  if(!profiles.length)continue
+  const capacity=profiles.reduce((sum,q)=>sum+q.government.institutionTrust,0)/profiles.length
+  const prior=r.administration?.capacity??0
+  const next=prior+(capacity-prior)*(-Math.expm1(-.1))
+  const assessment=describeCivilAdministration({regionId:t.regionId??t.id,taxRef:r.id,justiceRef:r.id,servicesRef:r.id})
+  r.administration={year:w.year,capacity:next,serviceCapacity:next*Number(!p.foodDisrupted),legalAdministration:'unassigned',taxRevenue:null,judicialCapacity:null,assessmentLawId:assessment.lawId}
  }
 }
