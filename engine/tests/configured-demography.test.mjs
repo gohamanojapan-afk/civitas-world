@@ -1,0 +1,8 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {configuredInheritedIdentity,configuredEthnicFormation,configuredSocialIntegration} from '../src/models/configured-demography.mjs'
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10)
+test('SM03 §29 identity source weights',()=>{close(configuredInheritedIdentity([100,50,20,0]),55);close(configuredInheritedIdentity([100,0,0,0],{familyInheritance:.5,educationInheritance:.1}),50);assert.throws(()=>configuredInheritedIdentity([100,0,0,0],{familyInheritance:.6}))})
+test('SM03 §33 five formation axes and duration threshold',()=>{const r=configuredEthnicFormation([100,80,60,40,20],20);close(r.score,68);assert.equal(r.eligible,false);assert.equal(configuredEthnicFormation([70,70,70,70,70],20).eligible,true);assert.equal(configuredEthnicFormation([100,100,100,100,100],19).eligible,false)})
+test('formation duration and invalid weights checked',()=>{assert.throws(()=>configuredEthnicFormation([100,100,100,100,100],-1));assert.throws(()=>configuredEthnicFormation([100,100,100,100,100],20,{formationCommunity:.5}));assert.equal(configuredEthnicFormation([80,80,80,80,80],10,{ethnicPersistence:10}).eligible,true)})
+test('SM03 integration remains six independent dimensions',()=>{const axes=Array.from({length:6},(_,i)=>({current:.5,contact:i===0?0:1,trust:1,beta:0,exclusion:0}));const result=configuredSocialIntegration(axes,1);close(result[0],.5);close(result[1],1-.5*Math.exp(-.04));close(configuredSocialIntegration(axes,1,{socialIntegration:0})[1],.5);assert.throws(()=>configuredSocialIntegration([{...axes[0],alpha:.1},...axes.slice(1)],1))})

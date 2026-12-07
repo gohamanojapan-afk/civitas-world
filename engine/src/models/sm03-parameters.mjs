@@ -191,6 +191,134 @@ export const SM03_PARAMETERS=[
         "reason": "Approved source 0560 §49; rate range endpoints are scenario candidates, not population rate limits"
       }
     ]
-  }
+  },
+{
+  "id": "SM03.educationInheritance",
+  "meaning": "educationInheritance",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0560 §29 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.communityInheritance",
+  "meaning": "communityInheritance",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.25,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.25,
+      "reason": "Approved source 0560 §29 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.experienceInheritance",
+  "meaning": "experienceInheritance",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0560 §29 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.formationCommunity",
+  "meaning": "formationCommunity",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.3,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.3,
+      "reason": "Approved source 0560 §33 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.formationHistory",
+  "meaning": "formationHistory",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0560 §33 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.formationCulture",
+  "meaning": "formationCulture",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0560 §33 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.formationInheritance",
+  "meaning": "formationInheritance",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0560 §33 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM03.formationRecognition",
+  "meaning": "formationRecognition",
+  "unit": "1",
+  "scope": "SM03",
+  "value": 0.1,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.1,
+      "reason": "Approved source 0560 §33 initial weight"
+    }
+  ]
+}
 ]
 export function sm03ParameterValues(overrides={}){validateParameterRegistry(SM03_PARAMETERS);const out=Object.fromEntries(SM03_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM03_PARAMETERS.find(p=>p.id==='SM03.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}for(const [a,b] of [['premodernBirthLow','premodernBirthHigh'],['premodernDeathLow','premodernDeathHigh'],['lowMortalityLow','lowMortalityHigh']])if(out[a]>out[b])throw new RangeError('reversed candidate range');return out}
