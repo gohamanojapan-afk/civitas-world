@@ -1,0 +1,7 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {configuredHistoricalLegacy as legacy,configuredPeaceDuration as peace,configuredEraWindow as era,configuredHistoricalEvaluationDue as evaluation} from '../src/models/configured-history.mjs'
+test('golden/dark duration and release hysteresis suppress repeat legacy',()=>{const a={kind:'golden',active:false,duration:29,score:.9,enter:.8,years:1};assert.deepEqual(legacy(a),{active:true,duration:0,eligible:true});assert.deepEqual(legacy({...a,active:true,score:.7}),{active:true,duration:0,eligible:false});assert.equal(legacy({...a,active:true,score:.6}).active,false);assert.equal(legacy({...a,kind:'dark'},{darkAgeDuration:31}).eligible,false)})
+test('century peace resets on interrupted condition',()=>{assert.equal(peace({previous:99,satisfied:true,years:1}).eligible,true);assert.deepEqual(peace({previous:99,satisfied:false,years:1}),{duration:0,eligible:false})})
+test('era window compares observations exactly 25 years apart',()=>{const h=Array.from({length:26},(_,year)=>({year,axes:[year,25-year]}));assert.deepEqual(era(h),{from:0,to:25,changes:[25,-25]});assert.equal(era(h.slice(1)),null);assert.throws(()=>era(h.filter(x=>x.year!==10)))})
+test('historical evaluation due every ten years after previous evaluation',()=>{assert.deepEqual(evaluation({lastYear:3,year:12}),{due:false,interval:10});assert.equal(evaluation({lastYear:3,year:13}).due,true);assert.throws(()=>evaluation({lastYear:3,year:2}))})
