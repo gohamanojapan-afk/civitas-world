@@ -1,8 +1,8 @@
 import {seededScenarioDraw} from './seeded-draw.mjs'
 import {evaluateStateReligion} from '../codex/src/state-religion.mjs'
-import {evaluatePartyFormation} from '../codex/src/political.mjs'
+import {evaluatePartyFormation,evaluateRevolution} from '../codex/src/political.mjs'
 import {configuredReligionFormation} from '../engine/src/models/configured-religion.mjs'
-import {configuredIdeologyBirthHazard} from '../engine/src/models/configured-ideology.mjs'
+import {configuredIdeologyBirthHazard,configuredRevolutionAssessment} from '../engine/src/models/configured-ideology.mjs'
 import {competingHazardProbabilities} from '../engine/src/models/sm01.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 const uid=(kind,tile,year)=>JSON.stringify([kind,tile,year])
@@ -44,6 +44,16 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  const partyEligible=organization&&residents>0&&tile.legalOwnerId!==null&&!exists('parties')
  const party=evaluatePartyFormation({conditions:[{id:'organized-state-community',met:partyEligible}],factors:{commonIdeas:profile.support[0],potentialSupporters:residents*profile.support[0],leadership:profile.authority,organization:profile.social[0],funding:profile.capital},hazardPerYear:configuredIdeologyBirthHazard({eligible:partyEligible,primordial:false,base:.08,knowledge:profile.social[2],communication:profile.social[0],grievance:1-food,experience:profile.authority,diversity:.5,alpha:1,beta:1,a:1,b:1,c:1})})
  candidates.push({kind:'party',law:party})
+ // A selected revolution is an attempt, not success. One political event
+ // competes with religion and party formation per tile/year. Prototype
+ // support index 1 denotes opposition; the success mapping is provisional.
+ const nation=(world.entities.nations??[]).find(x=>x.id===tile.legalOwnerId&&x.status==='active')
+ const government=(world.entities.governments??[]).find(x=>x.id===nation?.governmentId&&x.status==='active')
+ const organized=exists('parties'),legitimacy=profile.government.performanceLegitimacy
+ const opposition=profile.support[1],power=opposition*profile.social[0],crisis=1-food,reform=profile.government.institutionTrust
+ const eligible=!!nation&&!!government&&government.formedYear<year&&organized&&residents>0
+ const revolution=evaluateRevolution({conditions:[{id:'organized-opposition-and-existing-government',met:eligible}],factors:{populationSupport:opposition,organization:profile.social[0],effectivePower:power,governmentLegitimacy:legitimacy,reformPossibility:reform,socialCrisis:crisis},hazardPerYear:configuredRevolutionAssessment({eligible,support:opposition,base:.04,sensitivity:5,revolutionUtility:power+crisis*(1-reform),statusQuoUtility:legitimacy}).hazard})
+ candidates.push({kind:'revolution',law:revolution})
  const probabilities=competingHazardProbabilities(candidates.map(x=>x.law.hazard),1).events
  let draw=seededScenarioDraw(world.seed,year,id,'major-event')
  for(let i=0;i<candidates.length;i++){
@@ -53,10 +63,38 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
   if(kind==='religion'){
    append(world,'religions',{id:entityId,originTileId:id,formedYear:year,doctrine:Array(12).fill(50),status:'active'})
    record(world,tile,'religion-formed',law,[id,entityId],['religion'],{automaticConversion:false})
-  }else{
+  }else if(kind==='party'){
    append(world,'parties',{id:entityId,originTileId:id,stateId:tile.legalOwnerId,formedYear:year,status:'active'})
    record(world,tile,'party-formed',law,[id,entityId,tile.legalOwnerId],['politics'],{governmentChanged:false})
+  }else{
+   const probability=power+legitimacy>0?power/(power+legitimacy):0
+   const outcomeDraw=seededScenarioDraw(world.seed,year,id,'revolution-outcome')
+   const succeeded=outcomeDraw<probability
+   record(world,tile,'revolution-attempt',law,[id,nation.id,government.id],['politics'],{succeeded,successProbability:probability,outcomeDraw})
+   if(succeeded){
+    const successorId=uid('government',id,year)
+    government.status='ended';government.endedYear=year
+    append(world,'governments',{id:successorId,stateId:nation.id,formedYear:year,regime:'unspecified',status:'active',predecessorId:government.id})
+    nation.governmentId=successorId
+    record(world,tile,'government-changed',law,[id,nation.id,government.id,successorId],['state','politics'],{predecessorId:government.id,successorId,sovereigntyChanged:false})
+   }
   }
   break
  }
+}
+
+// Verify only this controller's local-state records. Existing unrelated
+// registries may be owned by another runtime, never rewritten here.
+export function validatePrototypePoliticalState(world){
+ const entities=world.entities??{},nations=entities.nations??[],governments=entities.governments??[],tiles=new Map(world.tiles.map(t=>[t.id,t]))
+ const ids=new Set()
+ for(const rows of [nations,governments,entities.religions??[],entities.parties??[]])for(const r of rows){if(typeof r.id!=='string'||!r.id||ids.has(r.id))throw new RangeError('duplicate political entity');ids.add(r.id)}
+ const governmentById=new Map(governments.map(g=>[g.id,g])),nationById=new Map(nations.map(n=>[n.id,n]))
+ for(const n of nations)if(n.structure==='local-state'){
+  if(n.tileIds.length!==1||n.status!=='active')throw new RangeError('local state shape')
+  const tile=tiles.get(n.tileIds[0]),g=governmentById.get(n.governmentId)
+  if(!tile||tile.legalOwnerId!==n.id||tile.effectiveControllerId!==n.id||!g||g.stateId!==n.id||g.status!=='active'||governments.filter(x=>x.stateId===n.id&&x.status==='active').length!==1)throw new RangeError('inconsistent local state')
+ }
+ for(const g of governments)if(g.predecessorId){const p=governmentById.get(g.predecessorId);if(!p||p.stateId!==g.stateId||p.status!=='ended'||p.endedYear!==g.formedYear)throw new RangeError('inconsistent government succession')}
+ for(const t of world.tiles)if(nationById.get(t.legalOwnerId)?.structure==='local-state'&&!nationById.get(t.legalOwnerId).tileIds.includes(t.id))throw new RangeError('unregistered local territory')
 }
