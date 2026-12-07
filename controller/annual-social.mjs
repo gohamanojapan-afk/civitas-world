@@ -51,7 +51,9 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
  if(policy.stateFormationReview!==undefined&&typeof policy.stateFormationReview!=='boolean')throw new RangeError('invalid review policy')
  if(policy.majorEvents!==undefined&&typeof policy.majorEvents!=='boolean')throw new RangeError('invalid major events policy')
  validateAnnualSocialProfiles(opening)
- const before=new Map(opening.tiles.map(t=>[t.id,t])),after=new Map(closing.tiles.map(t=>[t.id,t]))
+ const before=new Map(opening.tiles.map(t=>[t.id,t])),after=new Map(closing.tiles.map(t=>[t.id,t])),residentsByTile=new Map()
+ for(const g of closing.entities?.populationGroups??[])residentsByTile.set(g.tileId,(residentsByTile.get(g.tileId)??0)+g.population)
+ const wartime=new Set((opening.entities?.wars??[]).filter(w=>w.status==='active').flatMap(w=>w.parties))
  if(!closing.annualChronicle)closing.annualChronicle=[]
  for(const {id,projection,consumption} of proposals){
   const t=before.get(id),p=t.annualSocial;if(!p)continue
@@ -63,7 +65,7 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
   const authority=configuredAuthorityAfter({kind:'historical',current:p.authority,achievement:food,loss:0,gainMultiplier:1,lossMultiplier:1,titleAbuse:0,years:1})
   const identity=configuredNationalIdentity({current:p.identity,economicContact:food,socialContact:p.social[0],trust:p.government.institutionTrust,discrimination:0,lossRate:0,years:1})
   const diplomacy=configuredDiplomaticProjection({drivers:{threatsA:[0],threatsB:[0],ideology:0,religion:0,economicDependency:0,grievance:0,gratitude:p.identity},weights:{commonThreat:0,ideology:0,religion:0,economicDependency:0,grievance:0,gratitude:1},baseline:0,min:-1,max:1,current:p.diplomacy,eventRate:0,years:1}).value
-  const atWar=policy.warEffects===true&&(opening.entities.wars??[]).some(w=>w.status==='active'&&w.parties.includes(t.legalOwnerId))
+  const atWar=policy.warEffects===true&&wartime.has(t.legalOwnerId)
   const fatigue=configuredWarFatigue({current:p.fatigue,accumulation:atWar?.1:0,recovery:!atWar&&policy.peaceVerified?.1:0,years:1})
   const c=configuredCulturalAdjustment({preference:adjust(p.culture,food),authority:adjust(p.culturalAuthority,p.authority),ethnicMemory:{current:p.memory,reactivation:0},years:1})
   const capital=configuredAnnualCapital({capital:p.capital,completedInvestment:policy.completedInvestment??0}).capital
@@ -85,10 +87,10 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
    const evidence=describeEventEvidence({eventId,participants:[{subjectId:id,role:'affected',kind:'tile'}],changes:[{subjectId:id,metricId:'food-disruption',unit:'boolean-as-number',before:Number(p.foodDisrupted),after:Number(disrupted)}]})
    closing.annualChronicle.push({...event,kind:disrupted?'food-disruption-start':'food-disruption-end',assessmentLawId:law.lawId,evidence,shortage:law.shortage})
   }
-  const selected=(policy.stateFormationReview||policy.majorEvents)?selectPrototypeStateReview({world:closing,tile:next,profile:{government,fatigue,social},food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),seed:closing.seed,year:closing.year}):null
+  const selected=(policy.stateFormationReview||policy.majorEvents)?selectPrototypeStateReview({world:closing,tile:next,profile:{government,fatigue,social},food,residents:residentsByTile.get(id)??0,seed:closing.seed,year:closing.year}):null
   if(selected?.review){(closing.stateFormationReviews??=[]).push(selected.review);closing.annualChronicle.push(selected.event)}
   next.annualSocial={government,social,support,faith:religion.faith,religiousTrust:religion.trust,religiousRelations:religion.relations,religiousMemory:religion.memory,authority,identity,diplomacy,fatigue,culture:c.preference,culturalAuthority:c.authority,memory:c.ethnicMemory,capital,currencyTrust:currency?.value??p.currencyTrust,peace,golden:{active:golden.active,duration:golden.duration},foodDisrupted:disrupted,prosperity,significance,formationProbability:selected?.probability??formation.probability}
-  if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),profile:next.annualSocial})
+  if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:residentsByTile.get(id)??0,profile:next.annualSocial})
  }
  if(policy.religiousTransitions!==undefined)applyPrototypeReligiousTransitions(closing,policy.religiousTransitions)
  else if(policy.majorEvents)applyPrototypeReligiousTransitions(closing,planPrototypeReligiousTransitions(closing))
