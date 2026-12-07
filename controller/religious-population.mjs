@@ -2,6 +2,7 @@
 // Missing historical data means unclassified/unaffiliated in this prototype.
 // Births/deaths/migration use proportional allocation (age/faith correlation unavailable).
 import {proportionalIntegerAllocation} from '../engine/src/models/sm08.mjs'
+import {doctrineDistance} from '../engine/src/models/sm09.mjs'
 import {configuredFaithPropagation} from '../engine/src/models/configured-religion.mjs'
 import {evaluateAffiliationTransition} from '../codex/src/religious-affiliation-laws.mjs'
 import {seededScenarioDraw} from './seeded-draw.mjs'
@@ -93,10 +94,22 @@ export function applyPrototypeAffiliation(world,exchanges=[]){
   if(!p||!rows.length||!g.population)continue
   const exposure=rows[Math.floor(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-target')*rows.length)]
   const target=religions.get(exposure.id)
-  const m=affiliationStocks(g),source=(m.get(UNAFFILIATED)??0)>0?UNAFFILIATED:target.parentReligionId
+  const m=affiliationStocks(g)
+  let source=(m.get(UNAFFILIATED)??0)>0?UNAFFILIATED:target.parentReligionId,compatibility=.5
+  // When no unaffiliated or parent believers remain, sample an existing
+  // affiliation by its actual population. Doctrine distance is a provisional
+  // compatibility proxy, not a mandatory conversion or loss of belief.
+  if(!(m.get(source)??0)){
+   const eligible=[...m].filter(([id,n])=>id!==target.id&&religions.has(id)&&n>0&&Array.isArray(religions.get(id).doctrine)&&Array.isArray(target.doctrine)).sort(([a],[b])=>a<b?-1:a>b?1:0)
+   const total=sum(eligible.map(([,n])=>n))
+   if(!total)continue
+   let draw=seededScenarioDraw(world.seed,world.year,g.id,'affiliation-source')*total
+   for(const [id,n] of eligible){if(draw<n){source=id;break}draw-=n}
+   compatibility=1-doctrineDistance(religions.get(source).doctrine,target.doctrine,Array(12).fill(1/12))
+  }
   const n=source&&source!==target.id?(m.get(source)??0):0
   if(!n)continue
-  const probability=configuredFaithPropagation({current:0,mission:p.faith,trust:p.religiousTrust,contact:p.social[0]*exposure.share,compatibility:.5,years:1,compatibilityScale:1,trustScale:1})
+  const probability=configuredFaithPropagation({current:0,mission:p.faith,trust:p.religiousTrust,contact:p.social[0]*exposure.share,compatibility,years:1,compatibilityScale:1,trustScale:1})
   const expected=n*probability,whole=Math.floor(expected),amount=whole+Number(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-rounding')<expected-whole)
   if(amount)convertPrimaryAffiliation(g,source,target.id,amount/n,JSON.stringify(['affiliation',g.id,world.year,exposure.source]))
  }
