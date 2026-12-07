@@ -42,7 +42,7 @@ const adjust=(current,target)=>({current,target})
 // Currency, authority, diplomacy and social profiles here are illustrative
 // indices, not bank balances, legal offices or diplomatic treaties.
 export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
- if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents'].includes(k)))throw new RangeError('invalid social policy')
+ if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international'].includes(k)))throw new RangeError('invalid social policy')
  if(policy.enabled===undefined||policy.enabled===false)return
  if(policy.enabled!==true||typeof policy.peaceVerified!=='boolean'||typeof policy.currencyEligible!=='boolean')throw new RangeError('explicit prototype policy required')
  if(policy.stateFormationReview!==undefined&&typeof policy.stateFormationReview!=='boolean')throw new RangeError('invalid review policy')
