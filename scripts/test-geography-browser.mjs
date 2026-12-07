@@ -97,6 +97,10 @@ try{
   assert.match(await page.locator("#detail").textContent(),/鉱物産出記録：1件/);
   assert.match(await page.locator("#detail").textContent(),/mrds:fixture/);
   console.log(JSON.stringify({viewport,localBasinFixture:true,localResourceFixture:true}));
+  const localBundle={version:1,kind:"civitas-local-geography",earthSha256:fixtures.basins.earthSha256,references:{basins:fixtures.basins,resources:fixtures.resources}};
+  await page.locator("#localBundleFile").setInputFiles({name:"local-geography-bundle.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(localBundle))});
+  await page.waitForFunction(()=>document.querySelector("#localBundleStatus").textContent.includes("読込済み：流域・資源"));
+  console.log(JSON.stringify({viewport,localBundleImport:true}));
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
