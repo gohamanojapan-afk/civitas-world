@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/build-land-connectivity.py'
+      - 'world/transport-reference.mjs'
+      - 'scripts/test-transport-reference.mjs'
       - '.github/workflows/geo-07.yml'
       - 'scripts/enrich-land-connectivity.py'
       - 'scripts/build-water-connectivity.mjs'
@@ -29,6 +31,7 @@ jobs:
             curl --fail --location --retry 3 "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_${layer}.zip" -o "/tmp/${layer}.zip"
           done
           python scripts/classify-water-connectivity.py /tmp/ocean.zip /tmp/lakes.zip /tmp/land.zip
+      - run: node scripts/test-transport-reference.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: geo-07-physical-reference
