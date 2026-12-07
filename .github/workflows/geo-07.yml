@@ -4,6 +4,9 @@ on:
     paths:
       - 'scripts/build-land-connectivity.py'
       - 'world/transport-reference.mjs'
+      - 'world/geography-runtime.mjs'
+      - 'world/region-partition.mjs'
+      - 'world/integrated-geography-reference.mjs'
       - 'scripts/test-transport-reference.mjs'
       - '.github/workflows/geo-07.yml'
       - 'scripts/enrich-land-connectivity.py'
