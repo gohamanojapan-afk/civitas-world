@@ -15,3 +15,15 @@ test('reunification identity and regime are independent and costs use ME',()=>{
  const r=m.evaluateReunification(x);assert.equal(r.cost,15);assert.equal(r.identity.resultId,'old');assert.equal(r.regimeMode,'new');assert.equal(r.automaticRegimeRestoration,false);assert.equal(r.furtherDivisionPossible,true);
  assert.equal(m.evaluateReunification({...x,institutionalConditionsMet:false}).hazard,0);assert.throws(()=>m.evaluateReunification({...x,costs:[1,2]}));
 });
+
+test('province nested proposal cannot bypass parent eligibility',()=>{
+ const x={...b,stateId:'s',empireId:'e',cultureRef:'c',dynastyRef:'d',historyRef:'h',localInstitutionRef:'i',accepted:true,conditions:[{id:'external',met:false}]};
+ const r=m.evaluateProvinceTransition(x);assert.equal(r.hazard,0);assert.deepEqual(r.effects,[]);assert.deepEqual(r.identity.effects,[]);
+});
+test('reunification nested identity respects institutional and external gates',()=>{
+ const x={...b,routeRef:'r',historicalAffinityRef:'h',currentSupportRef:'s',institutionalDecisionRef:'d',lineageRef:'l',fiscalAssessmentRef:'f',predecessorIds:['a','b'],historicalStateId:'old',resultId:'old',mode:'restore',regimeMode:'new',accepted:true,institutionalConditionsMet:true,costs:[1,2,3,4,5]};
+ for(const y of [{institutionalConditionsMet:false},{conditions:[{id:'external',met:false}]},{accepted:false}]){
+ const r=m.evaluateReunification({...x,...y});assert.equal(r.hazard,0);assert.deepEqual(r.effects,[]);assert.deepEqual(r.identity.effects,[]);
+ }
+ assert.equal(m.evaluateReunification(x).identity.effects.length,1);
+});
