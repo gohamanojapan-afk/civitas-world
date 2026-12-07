@@ -39,3 +39,15 @@ export function evaluateNewRivalry(x){
  const r=refs(x,['previousConflictId','previousTerminationRef','newRelationshipRef','newRivalryAssessmentRef']);
  return propose('NEW-RIVALRY',x,r,'propose-new-diplomatic-rivalry',{fixedSuccessorConflict:false,automaticConflict:false});
 }
+
+// SM12 72: a cold war is a long-term international rivalry without direct war.
+// Duration classification is supplied externally: no unapproved time threshold.
+export function evaluateColdWarEligibility(x){
+ const evidence=refs(x,['firstPartyId','secondPartyId','rivalryAssessmentRef','durationAssessmentRef','directConflictAssessmentRef']);
+ if(evidence.firstPartyId===evidence.secondPartyId)throw new RangeError('distinct parties');
+ for(const key of ['longTermRivalry','directWar'])if(typeof x[key]!=='boolean')throw new TypeError(key);
+ return propose('COLD-WAR-ELIGIBILITY',x,evidence,'propose-cold-war',{automaticFormation:false},[
+  {id:'long-term-rivalry',met:x.longTermRivalry},
+  {id:'no-direct-war',met:!x.directWar}
+ ]);
+}
