@@ -40,3 +40,20 @@ test('unauthorized, missing capital and excessive credit rejected before committ
  assert.throws(()=>planPrototypeFinance(w,s,[form,open,{...loan,issued:1001n,approvedIssueLimit:1001n}],true),/capital headroom/);
  assert.equal(s.accounts.size,1);assert.equal(w.entities.banks,undefined);
 });
+
+import {commodityTradeProposal} from '../../engine/src/engine/commodity-trade-proposal.mjs';
+test('approved credit pays for real goods through existing same-bank settlement',()=>{
+ const w=fixture();w.entities.firms.push({id:'seller',status:'active'});
+ const s={...snapshot(),industrialInventory:new Map([['seller-stock',10],['buyer-stock',0]])};
+ const second={...open,id:'open-seller',pairId:'q',borrowerId:'seller',bankAccount:'bank:q',borrowerAccount:'firm:q'};
+ const p=planPrototypeFinance(w,s,[form,open,second,loan],true);
+ const payment={kind:'sameBankDepositPayment',payerBankAccount:'bank:p',payer:'firm:p',payeeBankAccount:'bank:q',payee:'firm:q'};
+ const trade=commodityTradeProposal(p.next,[{id:'sale',sellerStock:'seller-stock',buyerStock:'buyer-stock',quantity:2,unitPrice:10n,payment}]);
+ const ledger=new ConservationLedger(s);
+ ledger.commit('annual',[...p.operations,...trade.operations]);w.year++;applyPrototypeFinance(w,p);
+ const next=ledger.snapshot();validatePrototypeFinance(w,next);
+ assert.equal(next.industrialInventory.get('buyer-stock'),2);assert.equal(next.industrialInventory.get('seller-stock'),8);
+ assert.equal(next.accounts.get('firm:p').assets,30n);assert.equal(next.accounts.get('firm:p').liabilities,50n);
+ assert.equal(next.accounts.get('firm:q').assets,20n);assert.equal(next.accounts.get('capital').equity,100n);
+ assert.deepEqual(decodeConservationCheckpoint(encodeConservationCheckpoint(ledger)).snapshot(),next);
+});
