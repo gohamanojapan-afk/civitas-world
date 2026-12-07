@@ -13,3 +13,35 @@ export function equityFormation(x){bool(x,['jointFunding','ownershipDivision','a
 export function currencyUnion(x){bool(x,['accepted','commonCurrency','centralBank','fiscalTransfers']);return result('CURRENCY-UNION',x.accepted,['propose-currency-arrangement'],{components:{commonCurrency:x.commonCurrency,centralBank:x.centralBank,fiscalTransfers:x.fiscalTransfers},politicalUnionRequired:false})}
 export function currencySplit(x){bool(x,['accepted']);if(!['retain-old','issue-new','adopt-foreign','remain-union'].includes(x.kind))throw new TypeError('kind');return result('CURRENCY-SPLIT',x.accepted,['propose-currency-choice','evaluate-liability-succession'],{kind:x.kind})}
 export function financialSanction(x){bool(x,['accepted']);if(!['asset-freeze','settlement-restriction','capital-control'].includes(x.kind))throw new TypeError('kind');return result('FINANCIAL-SANCTION',x.accepted,['propose-financial-sanction','evaluate-alternative-settlement'],{kind:x.kind})}
+
+// SM06 monetary and fiscal diagnostics; existing decisions remain separate.
+import {moneyFormationHazard,currencyTrustTarget,monetaryAdjustment,bankStress,taylorRate,fiscalBalances,refinancingGap} from '../../engine/src/models/sm06.mjs';
+const refId=(v,k)=>{if(typeof v!=='string'||!v.trim())throw new TypeError(k);return v};
+const evidence=(x,keys)=>Object.fromEntries(keys.map(k=>[k,refId(x[k],k)]));
+export function assessMoneyFormation(x){
+ const r=evidence(x,['candidateCurrencyId','assessmentRef','coefficientRef']);
+ return {...moneyFormation({...x,hazardPerYear:moneyFormationHazard(x.base,x.utility,x.sensitivity,x.threshold)}),...r,committed:false};
+}
+export function evaluateCurrencyTrustChange(x){
+ const r=evidence(x,['currencyId','assessmentRef','coefficientRef']);
+ const target=currencyTrustTarget(x.scores,x.weights),next=monetaryAdjustment(x.current,target,x.years,x.halfLife);
+ const base=describeStochasticLaw({conditions:x.conditions,hazardPerYear:x.hazardPerYear,effects:['propose-currency-trust-change']});
+ return {lawId:'WL-SM06-CURRENCY-TRUST-CHANGE',...base,...r,target,proposedTrust:base.eligible?next:null,automaticCurrencyExtinction:false,committed:false};
+}
+export function assessBankStress(x){
+ const r=evidence(x,['bankId','currencyId','ledgerRef']);
+ const stress=bankStress(x.assets,x.liabilities,x.liquidAssets,x.due);
+ return {...bankCrisis({...x,liquidityShortage:stress.liquidityGap>0n,insolvent:stress.insolvent}),...r,stress,automaticLiquidation:false,committed:false};
+}
+export function evaluateMonetaryPolicy(x){
+ const r=evidence(x,['centralBankId','currencyId','decisionRef','coefficientRef']);
+ if(!['policy-rate','reserve-rule','asset-purchase','emergency-lending'].includes(x.mode))throw new TypeError('mode');
+ bool(x,['approved']);evaluateConditions(x.conditions);
+ const candidateRate=x.mode==='policy-rate'?taylorRate(x.neutral,x.inflation,x.target,x.gap,x.alpha,x.beta):null;
+ return {lawId:'WL-SM06-MONETARY-POLICY',...describeStochasticLaw({conditions:[...x.conditions,{id:'policy-approved',met:x.approved}],hazardPerYear:x.hazardPerYear,effects:['propose-monetary-policy']}),...r,mode:x.mode,candidateRate,automaticBalanceSheetChange:false,committed:false};
+}
+export function assessFiscalStress(x){
+ const r=evidence(x,['stateId','currencyId','ledgerRef','assessmentRef']);
+ const balances=fiscalBalances(x.revenue,x.primarySpending,x.interest),fundingGap=refinancingGap(x.maturing,x.interest,x.cash,x.newFunding);
+ return {...fiscalCrisis({...x,spending:x.primarySpending+x.interest,refinancingCapacity:x.newFunding}),...r,balances,fundingGap,automaticDefault:false,committed:false};
+}
