@@ -15,13 +15,18 @@ on:
       - 'scripts/build-land-water-fractions.py'
       - 'scripts/validate-multimodal-connectivity.py'
   workflow_dispatch:
+concurrency:
+  group: geo-07-physical-reference
+  cancel-in-progress: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python scripts/build-land-connectivity.py
       - run: python scripts/enrich-land-connectivity.py
       - uses: actions/setup-node@v4
@@ -44,3 +49,17 @@ jobs:
             physical-connectivity-local.json
             water-surface-connectivity-local.json
             land-water-fractions-local.json
+      - name: Publish only Natural Earth surface fraction reference
+        run: |
+          cp land-water-fractions-local.json world/data/surface-fractions-v1.json
+          git config user.name "civitas-geo-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add world/data/surface-fractions-v1.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Generate Natural Earth surface fraction reference"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
