@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25G",
-  "previousVerifiedCommit": "5527d816c6ed08759567de58cdfe85090a03974f",
+  "previousVerifiedCommit": "3b8b2b25e1e7d665f0e751444621d799201047cb",
   "addedFunctions": 544,
   "addedTests": 709,
-  "previousVerifiedAddedTests": 703,
+  "previousVerifiedAddedTests": 709,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25H verify SM06 CI; review residual SM07 onward coefficients and extend combined checkpoint persistence and world-state integration",
+  "next": "ME-25H review residual SM07 onward coefficients and extend durable combined checkpoint persistence and world-state integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -20,10 +20,10 @@
     "SM06 eight international currency weights and trust/adoption half-lives, valuation horizon, candidate transmission delay and financial hegemony persistence connected; institutional eligibility and thresholds external; no automatic policy adoption"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "3b8b2b25e1e7d665f0e751444621d799201047cb",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47757595189,
-    "tests": 741,
-    "passed": 741
+    "runId": 47757752876,
+    "tests": 747,
+    "passed": 747
   }
 }
