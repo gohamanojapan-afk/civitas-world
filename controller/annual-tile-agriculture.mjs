@@ -8,8 +8,11 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={}){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={}){
  const {world,ledgerCheckpoint}=state
+ if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil'].includes(k)))throw new RangeError('invalid environment request')
+ const {inactiveSoil=[]}=environment
+ if(!Array.isArray(inactiveSoil))throw new RangeError('invalid inactive soil requests')
  if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades'].includes(k)))throw new RangeError('invalid economy request')
  const {recipes=[],trades=[]}=economy
  if(!Array.isArray(recipes)||!Array.isArray(trades))throw new RangeError('invalid economic operations')
@@ -30,6 +33,15 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   const fertility=fraction(tiles.get(id).environment?.fertility,'historical fertility')
   closing.set(id,configuredSoilFertility({...soil,current:fertility,years:1},overrides.sm16??{}))
   regions.push({id,input:{...input,fertility},realized,overrides:overrides.sm04??{}})
+ }
+ // SM16 may also update explicitly selected nonagricultural permanent tiles.
+ // Never create a stock/account or infer fertility for ocean/reference-only tiles.
+ for(const request of inactiveSoil){
+  const {id,soil,overrides={}}=request
+  if(!tiles.has(id)||active.has(id)||closing.has(id))throw new RangeError('invalid or duplicate inactive tile')
+  if(Object.hasOwn(soil,'current')||Object.hasOwn(soil,'years'))throw new RangeError('controller owns opening state and annual duration')
+  const fertility=fraction(tiles.get(id).environment?.fertility,'historical fertility')
+  closing.set(id,configuredSoilFertility({...soil,current:fertility,years:1},overrides))
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.

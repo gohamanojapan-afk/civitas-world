@@ -28,7 +28,7 @@ function validateState(state){
  count(world?.year,'world year')
  if(!Array.isArray(world.tiles)||!world.tiles.length)throw new RangeError('world tiles required')
  const ids=new Set()
- for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||ids.has(t.id))throw new RangeError('invalid tile ID');ids.add(t.id)}
+ for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||ids.has(t.id))throw new RangeError('invalid tile ID');ids.add(t.id);if(t.environment&&Object.hasOwn(t.environment,'fertility'))fraction(t.environment.fertility,'historical fertility')}
  const ledger=ConservationLedger.restore(ledgerCheckpoint)
  const snap=ledger.snapshot(),active=new Set([...snap.population.keys(),...snap.food.keys()])
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
@@ -85,10 +85,10 @@ export async function initializeAnnualCheckpoint(path,state){
   await replace(path,state)
  })
 }
-export async function commitStoredAnnualTick(path,expectedYear,requests,transfers=[],economy={}){
+export async function commitStoredAnnualTick(path,expectedYear,requests,transfers=[],economy={},environment={}){
  return locked(path,async()=>{
   const state=await loadAnnualCheckpoint(path)
-  const result=commitAnnualTileAgriculture(state,expectedYear,requests,transfers,economy)
+  const result=commitAnnualTileAgriculture(state,expectedYear,requests,transfers,economy,environment)
   await replace(path,result.state)
   return result
  })
