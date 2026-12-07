@@ -146,7 +146,9 @@
     "GEO-09 approved R02G seven cached settlement sprites shared across observers; integrated prototype displays explicit committed settlement registry markers and labels by permanent tile, never infers settlements from tile population. Observer fixture and browser checks pending; actual settlement creation/urban progression belongs to owning controller/model line.",
     "GEO-09 settlement marker fixture and permanent position CI 47780738031 and 47780737989 success, browser CI 47780644919/47780635805/47780695089 success, successor Pages 47782210831 success. ME-26F now creates six original city entities. GEO-09 observers recognize all committed cities including unclassified original cities, with distinct diamond marker rather than invented stage, and show actual names and classification in root observer; genesis fixture and updated browser CI pending.",
     "GEO-09 six original city markers verified CI 47782524988 success, GEO-01 47782492448 and integrated browser 47782555449 success; successor Pages 47782948561 success.",
-    "GEO-07/09 observer local transport bundle loads existing permanent graph; explicit start/end tile selection, distance-minimal candidate restricted to 17 land arc samples per land edge, map overlay and distance summary. No historical road, actual access, or travel time inferred. Browser fixture CI 47783395681 pending."
+    "GEO-07/09 observer local transport bundle loads existing permanent graph; explicit start/end tile selection, distance-minimal candidate restricted to 17 land arc samples per land edge, map overlay and distance summary. No historical road, actual access, or travel time inferred. Browser fixture CI 47783395681 pending.",
+    "GEO-07/09 route preview browser CI 47783395681 passed both viewports with synthetic edge fixture; successor Pages 47783607623 success. ME-26I/J provides geographic-economy prototype and standard local bundle input; latest earlier numerical CI 47783609145 failed invalid basin fixture, current fixture source is corrected. No duplicate controller logic.",
+    "GEO-09 prepare-local-geography.py orchestrates existing basin/region, transport and resource builders in isolated temporary workspace, supports caller-owned archives and output-only local bundle, no Git upload or overwrite. MRDS path explicit; resource source requests remain existing scripts. Climate-only preparation CI 47784333100 pending; combined archive invocation not yet executed."
   ],
   "unverified": [
     "semantic classification",
@@ -167,7 +169,7 @@
     "full concept definitions",
     "full save validation",
     "settlement growth visualization",
-    "GEO: route preview browser CI and Pages; remaining cross-line urban stage transitions, historical resource baseline/active transport policy, data redistribution clearance. No new geographic design required."
+    "GEO: verify local preparation command and Pages, combined actual archive run when locally available. Cross-line geographic economy and urban stage integration, source redistribution clearance remain separate."
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
