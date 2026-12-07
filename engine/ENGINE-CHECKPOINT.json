@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-26A",
-  "previousVerifiedCommit": "b9addd005417030be3dcd79fb3bc8bc66b0f08e9",
+  "previousVerifiedCommit": "fb6ff251b5da418a7fb64269ab19f4335360bd54",
   "addedFunctions": 619,
-  "addedTests": 806,
-  "previousVerifiedAddedTests": 805,
+  "addedTests": 807,
+  "previousVerifiedAddedTests": 806,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26B verify state review and CLI; prioritize controller effect implementation with Codex and practical observer bridge",
+  "next": "ME-26B verify CLI CI; implement practical state formation effect and observer bridge, expand autonomous active regions and finish integrated prototype",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -40,10 +40,10 @@
     "Prototype state formation selection uses Codex gate and SM07 hazard with seeded draw and one pending review per tile; prototype community evidence and score mappings provisional; no sovereign state formation committed. CLI init/run/status added; CLI process verification pending."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "fb6ff251b5da418a7fb64269ab19f4335360bd54",
+  "pendingVerificationCommit": "ec8f8e1ddb070fe256509859b0bba3ee83cb4fe2",
   "lastConfirmedCI": {
-    "runId": 47765435195,
-    "tests": 843,
-    "passed": 843
+    "runId": 47765692071,
+    "tests": 844,
+    "passed": 844
   }
 }
