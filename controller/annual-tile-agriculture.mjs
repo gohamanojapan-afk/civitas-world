@@ -1,3 +1,4 @@
+import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance} from './prototype-finance.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {regionalAnnualProposal} from '../engine/src/engine/regional-annual-proposal.mjs'
 import {configuredSoilFertility} from '../engine/src/models/configured-environment.mjs'
@@ -27,8 +28,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil','resources','farmWater'].includes(k)))throw new RangeError('invalid environment request')
  const {inactiveSoil=[]}=environment
  if(!Array.isArray(inactiveSoil))throw new RangeError('invalid inactive soil requests')
- if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades'].includes(k)))throw new RangeError('invalid economy request')
- const {recipes=[],trades=[]}=economy
+ if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades','finance'].includes(k)))throw new RangeError('invalid economy request')
+ const {recipes=[],trades=[],finance=[]}=economy
  if(!Array.isArray(recipes)||!Array.isArray(trades))throw new RangeError('invalid economic operations')
  count(expectedYear,'expected year')
  if(!world||world.year!==expectedYear||!Array.isArray(world.tiles))throw new RangeError('stale or invalid world')
@@ -85,9 +86,10 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(resources.operations.length)resourcePreview.commit('resource-preview',resources.operations)
  const resourceNext=resourcePreview.snapshot()
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
- const trade=trades.length?commodityTradeProposal(production.next,trades):{operations:[],results:[],next:production.next}
+ const financial=planPrototypeFinance(world,production.next,finance,socialPolicy.currencyEligible===true)
+ const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
  const investment=planPrototypeInvestment(world,trade.next)
- const operations=[...proposal.operations,...resources.operations,...production.operations,...trade.operations,...investment.operations]
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...financial.operations,...trade.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -106,6 +108,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
+ applyPrototypeFinance(nextWorld,financial)
+ validatePrototypeFinance(nextWorld,ledger.snapshot())
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
