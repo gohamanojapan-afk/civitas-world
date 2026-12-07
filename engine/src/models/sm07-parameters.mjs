@@ -175,6 +175,102 @@ export const SM07_PARAMETERS=[
         "reason": "Approved source 0568 §29; reference candidate, not mandatory event threshold"
       }
     ]
-  }
+  },
+{
+  "id": "SM07.formationPopulationWeight",
+  "meaning": "formationPopulationWeight",
+  "unit": "1",
+  "scope": "SM07",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0568 §1 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM07.formationEconomyWeight",
+  "meaning": "formationEconomyWeight",
+  "unit": "1",
+  "scope": "SM07",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0568 §1 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM07.formationAdministrationWeight",
+  "meaning": "formationAdministrationWeight",
+  "unit": "1",
+  "scope": "SM07",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0568 §1 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM07.formationSecurityWeight",
+  "meaning": "formationSecurityWeight",
+  "unit": "1",
+  "scope": "SM07",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0568 §1 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM07.formationCohesionWeight",
+  "meaning": "formationCohesionWeight",
+  "unit": "1",
+  "scope": "SM07",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0568 §1 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM07.formationLegitimacyWeight",
+  "meaning": "formationLegitimacyWeight",
+  "unit": "1",
+  "scope": "SM07",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0568 §1 initial weight"
+    }
+  ]
+}
 ]
 export function sm07ParameterValues(overrides={}){validateParameterRegistry(SM07_PARAMETERS);const out=Object.fromEntries(SM07_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM07_PARAMETERS.find(p=>p.id==='SM07.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}

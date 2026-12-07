@@ -1,0 +1,11 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {configuredStateFormation as formation,configuredAdministrativeLoad as load,configuredGovernanceAdjustment as adjust} from '../src/models/configured-government.mjs'
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10)
+const f={axes:Array(6).fill(.7),accumulatedYears:1,base:.2,sensitivity:5,years:1,eligible:true}
+test('formation reference is logistic midpoint and accumulation not a gate',()=>{const r=formation(f);close(r.score,.7);close(r.probability,1-Math.exp(-.1));assert.equal(r.accumulation,'below-reference-range');assert.equal(formation({...f,eligible:false}).probability,0);assert.equal(formation({...f,accumulatedYears:10}).accumulation,'within-reference-range');assert.equal(formation({...f,accumulatedYears:21}).accumulation,'above-reference-range')})
+test('source formation weights geometric and zero factor limiting',()=>{close(formation({...f,axes:[.5,1,1,1,1,1]}).score,.5**.15);assert.equal(formation({...f,axes:[0,1,1,1,1,1]}).score,0);assert.throws(()=>formation(f,{formationPopulationWeight:.3}))})
+test('administration normalizes population and area before exponentiation',()=>{const r=load({population:200,area:300,referencePopulation:100,referenceArea:100,complexity:2,coefficients:[1,1,1],travelDays:60});close(r.demand,2**.9+3**.8+2);close(r.reach,Math.exp(-1));assert.throws(()=>load({population:1,area:1,referencePopulation:0,referenceArea:1}))})
+const input={governmentSupport:{current:0,target:1},performanceLegitimacy:{current:0,target:1},institutionTrust:{current:0,target:1},historicalLegitimacy:{current:1},autonomy:Array.from({length:5},()=>({current:0,target:1})),years:2}
+test('independent political half lives including natural historical decay',()=>{const r=adjust(input);close(r.governmentSupport,.5);close(r.performanceLegitimacy,1-2**(-2/5));close(r.institutionTrust,1-2**(-2/15));close(r.historicalLegitimacy,2**(-2/150));close(r.autonomy[0],1-2**(-2/10))})
+test('historical reactivation and independent autonomy',()=>{const r=adjust({...input,years:150,historicalLegitimacy:{current:0,target:1},autonomy:[{current:1,target:1},...input.autonomy.slice(1)]});close(r.historicalLegitimacy,.5);assert.equal(r.autonomy[0],1);assert.throws(()=>adjust({...input,autonomy:[]}))})
