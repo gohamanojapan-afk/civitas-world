@@ -15,7 +15,7 @@ import {civilizationProsperity} from '../engine/src/models/sm18.mjs'
 import {fraction,count,nonnegative} from '../engine/src/models/numeric.mjs'
 import {assessFoodDisruption} from '../codex/src/firm-food.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
-import {applyPrototypeMajorEvents} from './prototype-effects.mjs'
+import {applyPrototypeMajorEvents,validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {selectPrototypeStateReview} from './prototype-events.mjs'
 import {describeEventEvidence} from '../codex/src/history-evidence.mjs'
 // Provisional scoped prototype profile. This is not a nation, religion or
@@ -25,6 +25,7 @@ export function createAnnualSocialProfile(){
  return {government:{governmentSupport:.5,performanceLegitimacy:.5,institutionTrust:.5,historicalLegitimacy:.5,autonomy:Array(5).fill(.5)},social:Array(6).fill(.5),support:[.5,.5],faith:.5,religiousTrust:.5,religiousRelations:.5,religiousMemory:0,authority:.5,identity:.5,diplomacy:0,fatigue:0,culture:.5,culturalAuthority:.5,memory:1,capital:100,currencyTrust:.5,peace:0,golden:{active:false,duration:0},foodDisrupted:false,prosperity:.5,significance:0,formationProbability:0}
 }
 export function validateAnnualSocialProfiles(world){
+ validatePrototypePoliticalState(world)
  for(const t of world.tiles){const p=t.annualSocial;if(p===undefined)continue
  for(const k of ['faith','religiousTrust','religiousRelations','authority','identity','fatigue','culture','culturalAuthority','currencyTrust','prosperity','significance','formationProbability'])fraction(p[k],k)
  for(const k of ['religiousMemory','memory','capital','peace'])nonnegative(p[k],k)
