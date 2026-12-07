@@ -92,3 +92,34 @@ export function applyTileOwnedPartition(world,partition,{regionOwnedStateAbsent=
  for(const r of old.values())if(Object.keys(r).some(k=>!["id","tileIds"].includes(k)))throw Error("Region metadata requires reconciliation");
  return {...world,regions:checked.snapshot(),tiles:world.tiles.map(t=>({...t,regionId:checked.regionOf(t.id)}))};
 }
+
+// Split only when current sovereignty or connectivity requires it. No political
+// state is changed and no merge threshold is invented. Activation remains explicit.
+export function reconcileRegionSovereignty(tiles,regions){
+ const by=new Map(tiles.map(t=>[t.id,t])),seen=new Set(),reserved=new Set(regions.map(r=>r.id)),next=[];
+ if(by.size!==tiles.length||reserved.size!==regions.length)throw Error("Duplicate identity");
+ for(const r of regions){
+   if(typeof r.id!=="string"||!r.id||!Array.isArray(r.tileIds)||r.tileIds.length<1||r.tileIds.length>12)throw Error("Invalid source region");
+   const pending=new Set(r.tileIds);
+   if(pending.size!==r.tileIds.length)throw Error("Duplicate region tile");
+   for(const id of pending){if(!by.has(id)||seen.has(id))throw Error("Invalid source coverage");seen.add(id);}
+   const groups=[];
+   for(const start of [...pending].sort()){
+     if(!pending.delete(start))continue;
+     const first=by.get(start),q=[start];
+     for(let i=0;i<q.length;i++)for(const id of [...by.get(q[i]).neighbors].sort()){
+       if(!pending.has(id))continue;
+       const t=by.get(id);
+       if(t.legalOwnerId===first.legalOwnerId&&t.effectiveControllerId===first.effectiveControllerId&&t.neighbors.includes(q[i])){pending.delete(id);q.push(id);}
+     }
+     groups.push(q.sort());
+   }
+   for(let i=0;i<groups.length;i++){
+     let id=r.id;
+     if(i){id=r.id+":sovereignty:"+groups[i][0];while(reserved.has(id))id+=":";reserved.add(id);}
+     next.push({id,tileIds:groups[i]});
+   }
+ }
+ if(seen.size!==by.size)throw Error("Missing permanent tile");
+ return createRegionPartition(tiles,next);
+}
