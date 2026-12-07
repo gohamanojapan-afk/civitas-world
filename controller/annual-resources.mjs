@@ -56,3 +56,18 @@ export function applyAnnualResources(world,updates){
  for(const r of updates.forests)tiles.get(r.id).environment.forest.biomass=r.biomass
  for(const r of updates.minerals)deposits.get(r.id).known=r.known
 }
+
+// Explicit non-recycled farm-water allocation: allocated usable volume is
+// charged once against the basin's integrated net consumption. Other demand
+// may use the residual. Historical basin membership is caller initialized.
+export function annualFarmWaterAllocations(world,water,allocations=[]){
+ const a=index(allocations,'farm water allocations'),basins=index(water??[],'water requests'),tiles=new Map(world.tiles.map(t=>[t.id,t])),used=new Map(),result=new Map()
+ for(const [id,r] of a){
+  keys(r,['id','basinId','volume'])
+  if(!tiles.has(id)||tiles.get(id).waterBasinId!==r.basinId||!basins.has(r.basinId))throw new RangeError('historical basin allocation required')
+  const volume=nonnegative(r.volume,'farm water volume'),sum=finite((used.get(r.basinId)??0)+volume,'allocated volume')
+  if(sum>nonnegative(basins.get(r.basinId).consumption,'net consumption'))throw new RangeError('farm water overallocated')
+  used.set(r.basinId,sum);result.set(id,volume)
+ }
+ return result
+}

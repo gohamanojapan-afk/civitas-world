@@ -4,7 +4,7 @@ import {configuredSoilFertility} from '../engine/src/models/configured-environme
 import {industrialProductionProposal} from '../engine/src/engine/industrial-production-proposal.mjs'
 import {commodityTradeProposal} from '../engine/src/engine/commodity-trade-proposal.mjs'
 import {applyAnnualTileDynamics} from './annual-tile-dynamics.mjs'
-import {annualResourceProposal,applyAnnualResources} from './annual-resources.mjs'
+import {annualResourceProposal,applyAnnualResources,annualFarmWaterAllocations} from './annual-resources.mjs'
 import {updateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
@@ -13,7 +13,7 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // The caller must authorize inputs and transfer operations before this boundary.
 export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined){
  const {world,ledgerCheckpoint}=state
- if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil','resources'].includes(k)))throw new RangeError('invalid environment request')
+ if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil','resources','farmWater'].includes(k)))throw new RangeError('invalid environment request')
  const {inactiveSoil=[]}=environment
  if(!Array.isArray(inactiveSoil))throw new RangeError('invalid inactive soil requests')
  if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades'].includes(k)))throw new RangeError('invalid economy request')
@@ -27,6 +27,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const ledger=ConservationLedger.restore(ledgerCheckpoint),before=ledger.snapshot()
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
+ const water=annualFarmWaterAllocations(world,environment.resources?.water,environment.farmWater??[])
+ if([...water.keys()].some(id=>!active.has(id)))throw new RangeError('farm water requires active tile')
  const closing=new Map(),regions=[]
  for(const request of requests){
   const {id,input,soil,realized,overrides={}}=request
@@ -35,7 +37,12 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   if(input.days!==360)throw new RangeError('360-day calendar required')
   const fertility=fraction(tiles.get(id).environment?.fertility,'historical fertility')
   closing.set(id,configuredSoilFertility({...soil,current:fertility,years:1},overrides.sm16??{}))
-  regions.push({id,input:{...input,fertility},realized,overrides:overrides.sm04??{}})
+  if(water.has(id)&&Object.hasOwn(input,'waterAvailable'))throw new RangeError('basin allocation owns water availability')
+  if(Object.hasOwn(tiles.get(id),'historicalLandKm2')){
+   const land=tiles.get(id).historicalLandKm2,forest=tiles.get(id).environment?.forest?.area??0
+   if(!Number.isFinite(land)||land<0||land>tiles.get(id).areaKm2||!Number.isFinite(input.area)||input.area<0||input.area+forest>land)throw new RangeError('historical land use overallocated')
+  }
+  regions.push({id,input:{...input,...(water.has(id)?{waterAvailable:water.get(id)}:{}),fertility},realized,overrides:overrides.sm04??{}})
  }
  // SM16 may also update explicitly selected nonagricultural permanent tiles.
  // Never create a stock/account or infer fertility for ocean/reference-only tiles.
