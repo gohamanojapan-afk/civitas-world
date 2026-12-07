@@ -138,7 +138,8 @@
     "GEO-08 integrated adaptive region repair CI 47777457690 success. GEO-08/09 explicit initial-region candidate activation at new-world load, never automatically repartition restored worlds. Full basin-candidate activation CI pending.",
     "GEO-09 one-file local geography bundle with Earth SHA256 check, optional runtime inputs, local builder excluded from Git, browser import for climate/basin/resource references; core loader CI 47778041569 success, bundle-specific runtime and browser CI pending. No additional restricted data publication.",
     "GEO-08 initial geography-informed partition activation CI 47777871941 success: 3405 regions, 56 changed tiles, 29136 reference tiles preserved. GEO-09 local bundle CI 47778154362 success; browser CI 47778162902 success both desktop and mobile viewports.",
-    "GEO-09 loadPrototypeGeography bridge to existing controller/prototype-core.mjs with optional local bundle and initial regions; local individual reference SHA256 checks. Existing default CLI/browser entry points unchanged. Four active tiles and three autonomous years test registered, CI pending."
+    "GEO-09 loadPrototypeGeography bridge to existing controller/prototype-core.mjs with optional local bundle and initial regions; local individual reference SHA256 checks. Existing default CLI/browser entry points unchanged. Four active tiles and three autonomous years test registered, CI pending.",
+    "GEO-09 prototype bridge CI 47778705321 success: four active tiles, three years, 29136 reference tiles. Standard Node and browser startup now use shared geography loader (eae8deef, 5b3fe1c3); numerical engine CI 47779446157 passed including 100-year deterministic restart. Existing ME-26E parallel controller implements GEO-08 active-subset sovereignty reconciliation, merges within original region only; do not duplicate. Latest browser CI and Pages pending."
   ],
   "unverified": [
     "semantic classification",
@@ -160,7 +161,7 @@
     "geography bundling",
     "full save validation",
     "settlement growth visualization",
-    "GEO: connect unified geography to default prototype entry points in coordination with numerical/controller line; explicit live geographic compatibility policy; source redistribution review and full-world historical initialization distinct from reference implementation."
+    "GEO: verify standard browser startup and international region integration at latest revision; optional restricted local references are available via explicit loader, and license clearance and full-world historical initialization remain distinct from verified geography reference functionality."
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
