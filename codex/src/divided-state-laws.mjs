@@ -34,3 +34,14 @@ export function evaluateReDivision(x){
  const stability=communityStability(x.stabilityAxes,x.weights);
  return proposal('RE-DIVISION',x,{...r,stability,preserveHistoricalLineage:true,fixedHistoricalCycle:false,automaticDivision:false},'propose-redivision-review',[{id:'prior-reunification',met:flag(x.previouslyReunified,'previouslyReunified')}]);
 }
+
+// SM11 100: use the existing diplomatic support gate rather than create a second hazard.
+import {evaluateForeignSupportReview} from './diplomacy-obligation-laws.mjs';
+export function evaluateDividedStateSupport(x){
+ const r=refs(x,['historicalStateRef','divisionHistoryRef']);
+ if(!['fiscal','military','diplomatic'].includes(x.channel))throw new TypeError('support channel');
+ evaluateConditions(x.conditions);
+ const conditions=[...x.conditions,{id:'division-history-confirmed',met:flag(x.divisionHistoryConfirmed,'divisionHistoryConfirmed')}];
+ const support=evaluateForeignSupportReview({...x,conditions});
+ return {...support,...r,channel:x.channel,sourceOrdinals:[100],automaticReunification:false};
+}
