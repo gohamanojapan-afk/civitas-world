@@ -4,7 +4,7 @@ import {industrialProductionProposal} from '../../engine/src/engine/industrial-p
 const w=()=>({year:1,tiles:[{id:'a',regionId:'x'},{id:'b',regionId:'y'}],entities:{},mineralDeposits:[{id:'ore',tileId:'a'}],annualChronicle:[]});
 const recipe={id:'goods',potential:4,facility:4,laborLimit:4,transportLimit:4,fundingLimit:4,inputs:[{id:'ore-stock',perBatch:1}],outputs:[{id:'goods',perBatch:1}]};
 test('actual constrained production creates industry; dormancy and recovery preserve identity',()=>{
- const world=w(),snapshot={population:new Map(),food:new Map(),accounts:new Map(),industrialInventory:new Map([['ore-stock',3],['goods',0]])};
+ const world=w(),snapshot={population:new Map(),food:new Map(),accounts:new Map(),inTransit:new Map(),reserves:new Map(),industrialInventory:new Map([['ore-stock',3],['goods',0]])};
  const production=industrialProductionProposal(snapshot,[recipe]);
  applyPrototypeEconomicTransitions(world,[recipe],production.results,[]);
  const r=world.entities.industries[0],id=r.id;assert.equal(r.annualBatches,3);assert.equal(r.totalBatches,3);assert.equal(production.next.industrialInventory.get('goods'),3);
