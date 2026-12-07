@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24S",
+  "phase": "ME-24T",
   "previousVerifiedCommit": "776297ff132da67a32ed53555247e767d3477fc3",
   "addedFunctions": 519,
-  "addedTests": 643,
+  "addedTests": 647,
   "previousVerifiedAddedTests": 638,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24T industrial inventory and shared allocation",
+  "next": "ME-24U verify credit and industry CI and connect recipe quantities to ledger",
   "limitations": [
-    "Bilateral credit uses dedicated same-currency mirrored subaccounts, not aggregate bank sheets; authorization and multi-bank settlement pending; remaining embedded coefficient review pending"
+    "Bilateral same-currency dedicated subaccounts only; industrial inventory uses caller-defined commodity IDs and integer units, actual recipes and extraction-to-output constraints supplied externally; remaining coefficient review pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "f413339d102fac8ea98392c46cbfb69bab39bca2"
+  "pendingVerificationCommit": "b8a8c1d0d42b7094e0dd4ff73dcbb3f0954b9d2c"
 }
