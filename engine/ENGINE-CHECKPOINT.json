@@ -47,17 +47,18 @@
     "Root observer now reads same IndexedDB state via read-only bridge, displays tile markers and separate historical details and entity lists; legacy geographic generation/save remains distinct. Root bridge CI success; browser success.",
     "ME-26H all eligible land mode: 28566 / 29136 active reference tiles, 2 autonomous years, initialization 4035 ms, mean annual tick 22807 ms in CI; resident and political indexes. Browser small scenario verified, full mobile performance not verified. Eligibility provisional >50% land and finite reference climate, not actual historical habitability.",
     "ME-26I optional local reference economy: basin stocks/allocations use existing annual basin/controller adapter; one pilot evidence-linked mineral location with provisional quantities, direct land transport capacity limits barter, no inferred infrastructure or actual reserves. Browser local bundle and Node CIVITAS_GEOGRAPHY_BUNDLE loader connected; restricted source datasets absent from repository, controlled fixture passed in CI 47783953998 after correcting basin source field. Avoid redundant clone of full prior world.",
-    "ME-26J annual event/community/religious and territory indexes; 28566 tile two-year test measured 12850 ms/year at commit 82352cea, vs 22807 at ME-26H, different CI runs. Subsequent religious/territory index and browser annual commit/yield/stop changes await latest verification; full-world browser test 47784295719. Full restricted datasets not loaded; no actual historical reserves inferred; simple direct land barter only."
+    "ME-26J annual event/community/religious and territory indexes; 28566 tile two-year test measured 12850 ms/year at commit 82352cea, vs 22807 at ME-26H, different CI runs. Subsequent religious/territory index and browser annual commit/yield/stop changes await latest verification; full-world browser test 47784295719. Full restricted datasets not loaded; no actual historical reserves inferred; simple direct land barter only.",
+    "Cross-line religion integration caused failures in CI 47784507206 (legacy absent entities and undefined members); current religion transitions repaired, compatibility patch 9f5619cd makes validator accept absent entity registry. Full-world browser test 47784769379 passed 28566 tiles, one year, save/reload; 12-tile desktop/mobile 110-year and observer tests passed. Latest numerical rerun required after parallel changes and compatibility patch. Pages 47784767831 success for browser-tested revision."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "9f5619cd361dcf6e3dfa19e20fabdd4ae109aa9e",
   "lastConfirmedCI": {
     "runId": 47783953998,
     "tests": 861,
     "passed": 861
   },
   "lastBrowserCI": {
-    "runId": 47783954060,
+    "runId": 47784769379,
     "status": "success",
     "years": 110,
     "activeTiles": 12,
@@ -65,6 +66,12 @@
       "desktop",
       "mobile"
     ],
-    "rootObserver": true
+    "rootObserver": true,
+    "fullWorld": {
+      "activeTiles": 28566,
+      "years": 1,
+      "initMs": 3299,
+      "advanceAndReloadMs": 11199
+    }
   }
 }
