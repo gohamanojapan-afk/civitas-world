@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25M",
-  "previousVerifiedCommit": "1c960876e826aa0373dda10f55d8607e86cc5f51",
-  "addedFunctions": 577,
-  "addedTests": 745,
-  "previousVerifiedAddedTests": 739,
+  "phase": "ME-25N",
+  "previousVerifiedCommit": "09f5659d51f3a402c34cff7429c12cc37c009bcd",
+  "addedFunctions": 580,
+  "addedTests": 749,
+  "previousVerifiedAddedTests": 745,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25N verify SM11 CI and expand atomic environmental state",
+  "next": "ME-25O extend atomic environmental state; continue SM13–18 coefficient review",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -23,13 +23,14 @@
     "SM08 all ten source parameters connected; generational support and class reference-rate scaling are provisional; historical revolution threshold diagnostic only; no political event mutation",
     "SM09 fixed no automatic secularization; remaining source candidate multipliers and half-lives connected; diversity prevalence penalty provisional, fusion rate and eligibility external; no faith events or historical mutations",
     "SM10 coefficients connected; authority rate scaling and title-abuse loss coupling provisional; restoration/recovery rates and eligibility external; fixed lineage and liberation criteria diagnostic",
-    "SM11 ten source coefficients connected; identity gain combination provisional; adjustment duration diagnostics only, no state creation or political event mutation"
+    "SM11 ten source coefficients connected; identity gain combination provisional; adjustment duration diagnostics only, no state creation or political event mutation",
+    "SM12 separate memories and six driver multipliers connected; structural target weights and baseline external; no treaty or event mutation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "09f5659d51f3a402c34cff7429c12cc37c009bcd",
+  "pendingVerificationCommit": "025ffe5ccb66b7767aadae6953d801819180db35",
   "lastConfirmedCI": {
-    "runId": 47760903420,
-    "tests": 777,
-    "passed": 777
+    "runId": 47761007323,
+    "tests": 783,
+    "passed": 783
   }
 }
