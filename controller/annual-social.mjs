@@ -18,7 +18,7 @@ import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 import {validateGenesisCities} from './prototype-genesis.mjs'
 import {applyPrototypeMajorEvents,validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {selectPrototypeStateReview} from './prototype-events.mjs'
-import {applyPrototypeReligiousTransitions} from './prototype-religious-transitions.mjs'
+import {applyPrototypeReligiousTransitions,planPrototypeReligiousTransitions} from './prototype-religious-transitions.mjs'
 import {describeEventEvidence} from '../codex/src/history-evidence.mjs'
 // Provisional scoped prototype profile. This is not a nation, religion or
 // ethnic registry. No legal rights, affiliation, ownership or events of
@@ -91,5 +91,6 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
   if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),profile:next.annualSocial})
  }
  if(policy.religiousTransitions!==undefined)applyPrototypeReligiousTransitions(closing,policy.religiousTransitions)
+ else if(policy.majorEvents)applyPrototypeReligiousTransitions(closing,planPrototypeReligiousTransitions(closing))
  validateAnnualSocialProfiles(closing)
 }
