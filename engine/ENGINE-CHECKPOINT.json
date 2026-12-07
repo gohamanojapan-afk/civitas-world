@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26J",
-  "previousVerifiedCommit": "82352cea8b66d29258b9ff50f64ba68e10bb7b29",
-  "addedFunctions": 639,
-  "addedTests": 823,
-  "previousVerifiedAddedTests": 823,
+  "phase": "ME-26N",
+  "previousVerifiedCommit": "bd157ec89dd6c57e000ce88b3604cf09bd6f150e",
+  "addedFunctions": 643,
+  "addedTests": 825,
+  "previousVerifiedAddedTests": 825,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26K verify latest CI and full-world browser/Pages; prioritize long-run performance, settlement and trade/resource/transport coverage using existing kernels, avoid unnecessary expansion; close practical remaining scope.",
+  "next": "ME-26O confirm ME-26N full-world mobility and compact journal CI/browser/Pages; prioritize remaining playable model links (technology emergence, capital/production/trade and infrastructure, city/authority histories), durable long-run performance and actual local reference data when available. Avoid redundant audit and management; report practical completion versus outstanding full approved semantics.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -48,17 +48,21 @@
     "ME-26H all eligible land mode: 28566 / 29136 active reference tiles, 2 autonomous years, initialization 4035 ms, mean annual tick 22807 ms in CI; resident and political indexes. Browser small scenario verified, full mobile performance not verified. Eligibility provisional >50% land and finite reference climate, not actual historical habitability.",
     "ME-26I optional local reference economy: basin stocks/allocations use existing annual basin/controller adapter; one pilot evidence-linked mineral location with provisional quantities, direct land transport capacity limits barter, no inferred infrastructure or actual reserves. Browser local bundle and Node CIVITAS_GEOGRAPHY_BUNDLE loader connected; restricted source datasets absent from repository, controlled fixture passed in CI 47783953998 after correcting basin source field. Avoid redundant clone of full prior world.",
     "ME-26J annual event/community/religious and territory indexes; 28566 tile two-year test measured 12850 ms/year at commit 82352cea, vs 22807 at ME-26H, different CI runs. Subsequent religious/territory index and browser annual commit/yield/stop changes await latest verification; full-world browser test 47784295719. Full restricted datasets not loaded; no actual historical reserves inferred; simple direct land barter only.",
-    "Cross-line religion integration caused failures in CI 47784507206 (legacy absent entities and undefined members); current religion transitions repaired, compatibility patch 9f5619cd makes validator accept absent entity registry. Full-world browser test 47784769379 passed 28566 tiles, one year, save/reload; 12-tile desktop/mobile 110-year and observer tests passed. Latest numerical rerun required after parallel changes and compatibility patch. Pages 47784767831 success for browser-tested revision."
+    "Cross-line religion integration caused failures in CI 47784507206 (legacy absent entities and undefined members); current religion transitions repaired, compatibility patch 9f5619cd makes validator accept absent entity registry. Full-world browser test 47784769379 passed 28566 tiles, one year, save/reload; 12-tile desktop/mobile 110-year and observer tests passed. Latest numerical rerun required after parallel changes and compatibility patch. Pages 47784767831 success for browser-tested revision.",
+    "ME-26K repaired all three ME-26J failures: legacy optional entity registry, revolution fixture selects actual competing event without changing hazard. CI 47800004515 861/861. Settlement development opt-in (default new browser): SM05 eight approved weights, provisional hazard/half-tile resident allocation, seven tiers with five-year persistence, independent functions/capacity, original city identities retained. Full 28566-land 10-year run with year-5 file checkpoint/restart and 5155 settlements passed CI 47800489323 (862/862).",
+    "ME-26L one independent provisional mineral deposit and feedstock per evidence-bearing tile, linear recipe preview, all available direct physical cross-border barter links. Controlled two-deposit fixture passed CI 47800628216 862/862; restricted full reference bundle not tested, reserves and transport capacity provisional.",
+    "ME-26M voluntary adjacent-tile mobility (same sovereign or both unowned, no inferred cross-border admission), exact sex/cohort/affiliation population moves, food demand calculated after transfers. CI 47801148676 863/863; full-world 10-year test did not yet enable mobility, local mobility fixture passed; browser full world one year passed 47801148961; Pages 47801147603 success.",
+    "ME-26N compact large-scenario journal by omitting only validated zero-quantity physical operations, preserve nonzero/financial operations and annual transaction identity. Ten-year save/restart test now enables mobility and checks journal; CI 47801571176 and browser 47801571237 pending; exact Pages 47801569584 success."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "9f5619cd361dcf6e3dfa19e20fabdd4ae109aa9e",
+  "pendingVerificationCommit": "2dae9763eabb6dd71dfce4931299e2b99ba1ed5e",
   "lastConfirmedCI": {
-    "runId": 47783953998,
-    "tests": 861,
-    "passed": 861
+    "runId": 47801148676,
+    "tests": 863,
+    "passed": 863
   },
   "lastBrowserCI": {
-    "runId": 47784769379,
+    "runId": 47801148961,
     "status": "success",
     "years": 110,
     "activeTiles": 12,
@@ -70,8 +74,8 @@
     "fullWorld": {
       "activeTiles": 28566,
       "years": 1,
-      "initMs": 3299,
-      "advanceAndReloadMs": 11199
+      "initMs": 3316,
+      "advanceAndReloadMs": 11771
     }
   }
 }
