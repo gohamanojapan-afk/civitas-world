@@ -13,6 +13,7 @@ function digest(value) {
 function encode(ledger) {
   const { version, state, journal } = ledger.checkpoint()
   const payload = Object.fromEntries(amountFields.map(key => [key, [...state[key]]]))
+  if(state.industrialInventory!==undefined)payload.industrialInventory=[...state.industrialInventory]
   payload.accounts = [...state.accounts].map(([id, sheet]) => [
     id, sheet.assets.toString(), sheet.liabilities.toString(), sheet.equity.toString(),
   ])
@@ -46,6 +47,7 @@ function decode(text) {
   }
   const { version, state, journal } = JSON.parse(content)
   const tables = Object.fromEntries(amountFields.map(key => [key, new Map(uniqueEntries(state[key], 2))]))
+  if(state.industrialInventory!==undefined)tables.industrialInventory=new Map(uniqueEntries(state.industrialInventory,2))
   tables.accounts = new Map(uniqueEntries(state.accounts, 4).map(([id, assets, liabilities, equity]) => [
     id, { assets: amount(assets), liabilities: amount(liabilities), equity: amount(equity) },
   ]))
