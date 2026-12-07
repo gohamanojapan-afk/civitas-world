@@ -36,3 +36,19 @@ test('independent religions can form repeatedly in a populated tile',()=>{
  assert.ok(world.entities.religions.every(r=>r.parentReligionId===undefined));
  assert.notDeepEqual(world.entities.religions[0].doctrine,world.entities.religions[1].doctrine);
 });
+
+test('branch gains believers gradually even without unaffiliated residents',()=>{
+ const g=group('g','t',1000,[{religionId:'r',population:1000}]);
+ const w={year:3,seed:42,tiles:[{id:'t',annualSocial:{...createAnnualSocialProfile(),faith:1,social:Array(6).fill(1)}}],entities:{religions:[{id:'r',originTileId:'t',status:'active',formedYear:1},{id:'s',originTileId:'t',status:'active',formedYear:2,parentReligionId:'r'}],populationGroups:[g]}};
+ for(let y=3;y<50;y++){w.year=y;applyPrototypeAffiliation(w)}
+ assert.ok(affiliationStocks(g).get('s')>0);assert.ok(affiliationStocks(g).get('r')>0);assert.equal(g.population,1000);assert.equal([...affiliationStocks(g).values()].reduce((a,b)=>a+b,0),1000);
+});
+import {updateAnnualPopulationGroups} from '../../controller/annual-population-groups.mjs';
+test('existing annual demographic commit reconciles affiliation with exact tile ledger',()=>{
+ const a=group('a','x',100,[{religionId:'r',population:60},{religionId:'unaffiliated',population:40}]),b=group('b','y',20);
+ const opening={tiles:[{id:'x'},{id:'y'}],entities:{religions:[{id:'r'}],populationGroups:[a,b]}},closing=structuredClone(opening);
+ updateAnnualPopulationGroups(opening,closing,{population:new Map([['x',100],['y',20]])},{population:new Map([['x',75],['y',50]])},[{id:'x',realized:{births:10,deaths:5}},{id:'y',realized:{births:0,deaths:0}}],[{kind:'movePopulation',from:'x',to:'y',amount:30}],{vital:[{id:'a',births:10,deaths:5},{id:'b',births:0,deaths:0}],moves:[{from:'a',to:'b',amount:30}]});
+ assert.equal(affiliationStocks(closing.entities.populationGroups[0]).get('r'),45);
+ assert.equal(affiliationStocks(closing.entities.populationGroups[1]).get('r'),18);
+ assert.equal(a.population,100);
+});
