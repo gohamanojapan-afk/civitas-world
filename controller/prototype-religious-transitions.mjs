@@ -14,7 +14,7 @@ export function applyPrototypeReligiousTransitions(world,proposals){
  if(!Array.isArray(proposals))throw TypeError('religious proposals')
  if(!proposals.length)return
  const religions=world.entities.religions??[],institutions=world.entities.institutions??[],groups=new Map()
- const tiles=new Map(world.tiles.map(t=>[t.id,t]))
+ const tiles=new Map(world.tiles.map(t=>[t.id,t])),religionById=new Map(religions.map(r=>[r.id,r])),institutionById=new Map(institutions.map(r=>[r.id,r])),eventIds=new Set((world.annualChronicle??[]).map(e=>e.eventId))
  const existingIds=new Set(Object.values(world.entities).filter(Array.isArray).flatMap(a=>a.map(e=>e.id))),religionById=new Map(religions.map(r=>[r.id,r])),institutionById=new Map(institutions.map(i=>[i.id,i])),eventIds=new Set((world.annualChronicle??[]).map(e=>e.eventId))
  for(const p of proposals){
   if(!p||!Object.hasOwn(specs,p.kind)||!p.input)throw TypeError('religious proposal')
@@ -66,14 +66,16 @@ export function applyPrototypeReligiousTransitions(world,proposals){
 // organization/reform rate. Faith is a local proxy, NOT a count of believers.
 // Divide the local rate budget among active religions without a fixed cap.
 import {religiousOrganizationCapacity,religiousReformPressure} from '../engine/src/models/sm09.mjs'
+import {affiliationStocks,UNAFFILIATED} from './religious-population.mjs'
 import {sm09ParameterValues} from '../engine/src/models/sm09-parameters.mjs'
 const unit=v=>Math.max(0,Math.min(1,v))
 export function planPrototypeReligiousTransitions(world){
  const religions=(world.entities.religions??[]).filter(r=>r.status==='active'&&r.formedYear<world.year)
- const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map(),community=new Set(),orgsByReligion=new Map()
+ const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map(),believers=new Map(),orgsByReligion=new Map(),community=new Set()
+ for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){if(!orgsByReligion.has(i.religionId))orgsByReligion.set(i.religionId,[]);orgsByReligion.get(i.religionId).push(i)}},community=new Set(),orgsByReligion=new Map()
  for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){if(!orgsByReligion.has(i.religionId))orgsByReligion.set(i.religionId,[]);orgsByReligion.get(i.religionId).push(i)}}
  for(const r of religions){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
- for(const g of world.entities.populationGroups??[])population.set(g.tileId,(population.get(g.tileId)??0)+g.population)
+ for(const g of world.entities.populationGroups??[]){population.set(g.tileId,(population.get(g.tileId)??0)+g.population);for(const [id,n] of affiliationStocks(g))if(id!==UNAFFILIATED){const key=JSON.stringify([g.tileId,id]);believers.set(key,(believers.get(key)??0)+n)}}
  const proposals=[],params=sm09ParameterValues()
  for(const tile of world.tiles){
   const p=tile.annualSocial,local=byTile.get(tile.id)??[]
@@ -84,7 +86,7 @@ export function planPrototypeReligiousTransitions(world){
    const orgs=orgsByReligion.get(r.id)??[]
    const org=orgs.find(i=>i.formedYear<world.year)
    if(!orgs.length){
-    const values=[p.faith,p.authority,unit(p.capital/100),p.social[0]],exponents=[1,1,1,1]
+    const values=[members/population.get(tile.id),p.authority,unit(p.capital/100),p.social[0]],exponents=[1,1,1,1]
     proposals.push({kind:'organization',tileId:tile.id,input:{...common,organizationId:JSON.stringify(['religious-organization',r.id,world.year]),communityRef:tile.id,financeRef:tile.id,values,exponents,hazardPerYear:base*religiousOrganizationCapacity(values,exponents)}})
     continue
    }
