@@ -18,6 +18,7 @@ import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 import {validateGenesisCities} from './prototype-genesis.mjs'
 import {applyPrototypeMajorEvents,validatePrototypePoliticalState,createPrototypeEventIndex} from './prototype-effects.mjs'
 import {selectPrototypeStateReview} from './prototype-events.mjs'
+import {applyPrototypeAffiliation,validateReligiousPopulation} from './religious-population.mjs'
 import {applyPrototypeReligiousTransitions,planPrototypeReligiousTransitions} from './prototype-religious-transitions.mjs'
 import {describeEventEvidence} from '../codex/src/history-evidence.mjs'
 // Provisional scoped prototype profile. This is not a nation, religion or
@@ -28,6 +29,7 @@ export function createAnnualSocialProfile(){
 }
 export function validateAnnualSocialProfiles(world){
  validatePrototypePoliticalState(world)
+ validateReligiousPopulation(world)
  validateGenesisCities(world)
  for(const t of world.tiles){const p=t.annualSocial;if(p===undefined)continue
  for(const k of ['faith','religiousTrust','religiousRelations','authority','identity','fatigue','culture','culturalAuthority','currencyTrust','prosperity','significance','formationProbability'])fraction(p[k],k)
@@ -94,6 +96,6 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
   if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:residentsByTile.get(id)??0,profile:next.annualSocial,index})
  }
  if(policy.religiousTransitions!==undefined)applyPrototypeReligiousTransitions(closing,policy.religiousTransitions)
- else if(policy.majorEvents)applyPrototypeReligiousTransitions(closing,planPrototypeReligiousTransitions(closing))
+ else if(policy.majorEvents){applyPrototypeAffiliation(closing);applyPrototypeReligiousTransitions(closing,planPrototypeReligiousTransitions(closing))}
  validateAnnualSocialProfiles(closing)
 }
