@@ -1,6 +1,6 @@
 import { populationAfterFlows } from '../models/sm03.mjs'
 import { foodAfterFlows } from '../models/sm04.mjs'
-import { balanceSheetEquity } from '../models/sm06.mjs'
+import { balanceSheetEquity, bankCreditProjection } from '../models/sm06.mjs'
 import { count } from '../models/numeric.mjs'
 import { reserveAfterExtraction } from '../models/sm16.mjs'
 
@@ -49,6 +49,10 @@ function normalize(operation) {
     case 'loseFoodInTransit':
     case 'extractResource':
       return [kind, identifier(operation.source), count(operation.amount, 'amount')]
+    case 'bilateralCredit':
+      if (![operation.issued, operation.repaid].every(v => typeof v === 'bigint' && v >= 0n)) throw new RangeError('invalid credit amount')
+      if (operation.bank === operation.borrower) throw new RangeError('distinct counterparties required')
+      return [kind, identifier(operation.bank), identifier(operation.borrower), operation.issued.toString(), operation.repaid.toString()]
     case 'postBalanceSheet':
       if (![operation.assets, operation.liabilities, operation.equity].every(x => typeof x === 'bigint')) {
         throw new TypeError('financial amounts must be bigint')
@@ -76,6 +80,9 @@ function storedOperation(operation) {
     case 'loseFoodInTransit':
     case 'extractResource':
       return normalize({ kind, source: from, amount: to })
+    case 'bilateralCredit':
+      if (![amount,equity].every(v => typeof v === 'string')) throw new TypeError('invalid journal credit amount')
+      return normalize({kind,bank:from,borrower:to,issued:BigInt(amount),repaid:BigInt(equity)})
     case 'postBalanceSheet':
       if (![to, amount, equity].every(value => typeof value === 'string')) {
         throw new TypeError('invalid journal financial amount')
@@ -128,6 +135,16 @@ function apply(draft, [kind, from, to, amount, equity]) {
     case 'extractResource':
       draft.reserves.set(from, reserveAfterExtraction(recorded(draft.reserves, from), to))
       break
+    case 'bilateralCredit': {
+      // Dedicated bilateral subaccounts: bank loan equals borrower debt,
+      // bank deposit liability equals borrower deposit asset. Same currency.
+      const bank=recorded(draft.accounts,from), borrower=recorded(draft.accounts,to)
+      if(bank.assets!==borrower.liabilities||bank.liabilities!==borrower.assets)throw new RangeError('credit counterparty mismatch')
+      const next=bankCreditProjection(bank.assets,bank.liabilities,bank.equity,BigInt(amount),BigInt(equity),0n)
+      draft.accounts.set(from,balancedSheet(next.loans,next.deposits,next.equity))
+      draft.accounts.set(to,balancedSheet(next.deposits,next.loans,borrower.equity))
+      break
+    }
     case 'postBalanceSheet':
       recorded(draft.accounts, from)
       draft.accounts.set(from, balancedSheet(BigInt(to), BigInt(amount), BigInt(equity)))
