@@ -17,10 +17,10 @@ test('organization capacity and state authority are distinct',()=>{
 });
 test('reform pressure does not compel schism',()=>{
  const r=m.evaluateReligiousReform({...b,religionId:'r',organizationId:'o',reformAssessmentRef:'a',coefficientRef:'c',values:Array(5).fill(.5),weights:[1,0,0,0,0]});
- assert.equal(r.pressure,.5);assert.equal(r.automaticSchism,false);
+ assert.equal(r.pressure,.5);assert.equal(r.automaticSchism,false);assert.deepEqual(r.effects,['propose-internal-reform']);
 });
 test('schism uses existing numerical hazard and independent gate',()=>{
- const x={...b,parentReligionId:'r',candidateReligionId:'s',reformAssessmentRef:'a',coefficientRef:'c',baseHazardPerYear:.4,sensitivity:1,pressure:.5,acceptance:.2,trust:.2,threshold:.1,schismConditionsMet:true};
- const r=m.evaluateReligiousSchism(x);assert.ok(Math.abs(r.hazard-.2)<1e-12);assert.equal(r.preserveParentIdentity,true);assert.equal(r.automaticPopulationTransfer,false);
+ const x={...b,parentReligionId:'r',candidateReligionId:'s',reformAssessmentRef:'a',coefficientRef:'c',baseHazardPerYear:.4,sensitivity:1,pressure:.5,acceptance:.2,trust:.2,threshold:.1,separationCost:.1,schismConditionsMet:true};
+ const r=m.evaluateReligiousSchism(x);assert.ok(Math.abs(r.hazard-.2)<1e-12);assert.equal(r.preserveParentIdentity,true);assert.equal(r.automaticPopulationTransfer,false);assert.deepEqual(r.effects,['propose-schism']);assert.throws(()=>m.evaluateReligiousSchism({...x,separationCost:undefined}));
  assert.equal(m.evaluateReligiousSchism({...x,schismConditionsMet:false}).hazard,0);
 });
