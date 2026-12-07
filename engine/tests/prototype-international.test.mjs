@@ -166,3 +166,40 @@ test('all eligible land tiles initialize and advance together with real geograph
  assert.equal(next.world.entities.populationGroups.length,expected.length*2)
  console.log(JSON.stringify({allHabitable:true,activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:2,initMs:Math.round(initialized-start),annualMs:Math.round((performance.now()-initialized)/2)}))
 })
+
+import {createGeographyRuntime} from '../../world/geography-runtime.mjs'
+import {createGeographyModelInputs} from '../../world/geography-model-inputs.mjs'
+import {readFileSync} from 'node:fs'
+test('local geographic bundle interfaces drive basin allocation, evidence-linked extraction and transport-limited trade',()=>{
+ // Real permanent geometry, climate and land fraction. Optional restricted
+ // datasets are small controlled topology/evidence fixtures, not real reserves.
+ const earth=geo.earth,load=n=>JSON.parse(readFileSync(new URL('../../world/data/'+n+'-v1.json',import.meta.url),'utf8'))
+ const climate=load('climate'),surface=load('surface-fractions'),hash=surface.earthSha256
+ const initial=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false})
+ const a=initial.world.tiles[0],b=initial.world.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
+ assert.ok(b)
+ const basins={source:'controlled basin fixture',earthSha256:hash,basins:[{id:1,nextDown:2,areaKm2:1,upstreamAreaKm2:1},{id:2,nextDown:0,areaKm2:2,upstreamAreaKm2:3}],tiles:earth.tiles.map(t=>({id:t.id,basinIds:t.id===a.id?[1]:t.id===b.id?[2]:[]}))}
+ const resources={earthSha256:hash,tiles:earth.tiles.map(t=>({id:t.id,coverage:'unknown',mineralOccurrenceIds:t.id===b.id?['fixture:ore']:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}))}
+ const physical={earthSha256:hash,edges:[{a:a.id,b:b.id,distanceKm:100}]},water={earthSha256:hash,nodes:[],edges:[],shore:[],permanentLandSurfaceReference:earth.tiles.map(t=>({id:t.id,surfaceReference:'land'}))}
+ const runtime=createGeographyRuntime(earth,{datasets:{climate,'surface-fractions':surface,resources},basins,physical,water}),local={earth,runtime,adapter:createGeographyModelInputs(earth,runtime)}
+ const s=initializeScenarioState(local,{international:true,activeTiles:12,majorEvents:false,geographicEconomy:true}),w=s.world
+ assert.equal(w.mineralDeposits[0].tileId,b.id);assert.equal(w.mineralDeposits[0].evidenceId,'fixture:ore')
+ assert.equal(w.waterBasins.length,2);assert.equal(w.prototypeTransportLinks.length,1);assert.equal(w.prototypeTransportLinks[0].capacity,500000)
+ const ta=w.tiles.find(t=>t.id===a.id),tb=w.tiles.find(t=>t.id===b.id)
+ w.entities.nations=[ta,tb].map((t,i)=>({id:'n'+i,tileIds:[t.id],governmentId:'g'+i,structure:'local-state',status:'active',foundingYear:0}))
+ w.entities.governments=[0,1].map(i=>({id:'g'+i,stateId:'n'+i,formedYear:0,status:'active'}))
+ for(const [i,t] of [ta,tb].entries()){t.legalOwnerId='n'+i;t.effectiveControllerId='n'+i}
+ reconcilePrototypeRegions(w);treaty(w,JSON.stringify(['n0','n1']))
+ const snap=s.ledgerCheckpoint.state;snap.food.set(a.id,100*2200*360+2000000);s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ const plan=planScenarioYear(s,local)
+ assert.equal(plan.environment.farmWater.length,2)
+ assert.equal(plan.requests.find(x=>x.id===a.id).input.waterAvailable,undefined)
+ assert.ok(plan.environment.farmWater.every(r=>r.volume>0))
+ assert.equal(planPrototypeBarter(w,s.ledgerCheckpoint.state,2200).exchanges[0].food,500000)
+ assert.throws(()=>planScenarioYear(s,geo),/local/)
+ const next=advanceScenarioState(s,local,2)
+ assert.equal(next.world.year,2);assert.equal(next.ledgerCheckpoint.state.reserves.get('ore'),96)
+ assert.ok(next.world.annualChronicle.some(e=>e.kind==='barter-exchange'&&e.food===500000))
+ assert.ok(next.world.waterBasins.every(b=>b.stock>=0))
+ assert.equal(s.world.year,0)
+})
