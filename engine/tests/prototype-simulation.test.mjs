@@ -41,3 +41,16 @@ test('selected state formation reviews are deterministic and never transfer sove
  for(const r of reviews){assert.equal(r.status,'pending');assert.equal(r.committed,false);assert.equal(r.law.eligible,true);assert.ok(r.draw<r.probability);assert.ok(final.world.annualChronicle.some(e=>e.eventId===r.id&&e.formationCommitted===false))}
  assert.ok(final.world.tiles.every(t=>t.legalOwnerId===null&&t.effectiveControllerId===null))
 })
+
+import {execFile} from 'node:child_process'
+import {promisify} from 'node:util'
+const execute=promisify(execFile)
+test('prototype CLI initializes advances and reads saved world',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'civitas-cli-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const save=join(dir,'world.json'),cli=new URL('../../controller/run-prototype.mjs',import.meta.url)
+ const {fileURLToPath}=await import('node:url')
+ const run=async(...args)=>JSON.parse((await execute(process.execPath,[fileURLToPath(cli),...args,],{maxBuffer:1<<20})).stdout)
+ assert.equal((await run('init',save)).year,0)
+ assert.equal((await run('run',save,'2')).year,2)
+ const status=await run('status',save);assert.equal(status.year,2);assert.equal(status.tiles.length,2)
+})
