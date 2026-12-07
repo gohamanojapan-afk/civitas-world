@@ -22,10 +22,11 @@ export function applyPrototypeReligiousTransitions(world,proposals){
   const parent=religions.find(r=>r.id===parentId&&r.status==='active'&&r.formedYear<world.year)
   const tile=tiles.get(p.tileId)
   if(!tile||!parent||parent.originTileId!==tile.id)throw RangeError('religion must predate transition in its origin tile')
-  const org=institutions.find(r=>r.id===x.organizationId&&r.kind==='religious-organization'&&r.religionId===parentId&&r.formedYear<world.year)
+  const org=institutions.find(r=>r.id===x.organizationId&&r.kind==='religious-organization'&&r.religionId===parentId&&r.status==='active'&&r.formedYear<world.year)
   if(kind!=='organization'&&!org)throw RangeError('existing religious organization required')
   const newId=kind==='organization'?x.organizationId:kind==='schism'?x.candidateReligionId:null
   if(newId!==null&&existingIds.has(newId))throw RangeError('religious identity already exists')
+  doctrineProfile(parent.doctrine)
   const doctrine=kind==='organization'?null:doctrineProfile(x.proposedDoctrine)
   const law=specs[kind].evaluate(x)
   const candidate={...law,kind,subjectId:parentId,expectedEffect:specs[kind].effect,tileId:tile.id,newId,organizationId:x.organizationId,doctrine}
