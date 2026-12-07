@@ -39,3 +39,16 @@ test('international execution preserves consent and canonical law identity',()=>
  const other=evaluateIntegrationDynasty('INDEPENDENCE-MOVEMENT',{conditions,factors:{grievance:0,identity:0,organization:0,opportunity:0,satisfaction:0,mediation:0},hazardPerYear});
  assert.throws(()=>selectCompetingProposal({candidates:[m,other].map(l=>({...l,subjectId:'region',expectedEffect:'propose-independence-movement'})),years:1,uniform:.99}),/duplicate/);
 });
+
+test('interval proposals compete with annual hazards without double scaling',()=>{
+ const {hazard,...candidate}=a;
+ const interval={...candidate,years:2,probability:-Math.expm1(-2*hazard)};
+ const x={candidates:[interval,b],years:2,uniform:.9};
+ const r=selectCompetingProposal(x),expected=selectCompetingProposal({...x,candidates:[a,b]});
+ assert.ok(Math.abs(r.noneProbability-expected.noneProbability)<1e-15);
+ assert.ok(Math.abs(r.candidates[0].probability-expected.candidates[0].probability)<1e-15);
+ assert.equal(r.selected.lawId,expected.selected.lawId);
+ assert.throws(()=>selectCompetingProposal({...x,years:1}),/interval probability/);
+ assert.throws(()=>selectCompetingProposal({...x,candidates:[{...interval,probability:1}]}),/saturated/);
+ assert.equal(selectCompetingProposal({candidates:[{...interval,years:0,probability:0}],years:0,uniform:.99}).selected,null);
+});
