@@ -31,3 +31,17 @@ test('zero output and unsupported recipes do not generate industry',()=>{
  const world=w();applyPrototypeEconomicTransitions(world,[recipe],[{id:'goods',batches:0}],[]);
  assert.equal((world.entities.industries??[]).length,0);
 });
+
+import {applyPrototypeCommodityMoney} from '../../controller/prototype-economic-transitions.mjs';
+import {createAnnualSocialProfile} from '../../controller/annual-social.mjs';
+test('commodity money convention needs eligibility and actual onward exchange across partners',()=>{
+ const world=w();world.tiles.push({id:'c'});world.tiles.forEach(t=>t.annualSocial=createAnnualSocialProfile());
+ const receipt={donor:'a',recipient:'b',food:10,goods:1},spending={donor:'c',recipient:'a',food:10,goods:1};
+ for(let y=1;y<=100;y++){world.year=y;applyPrototypeCommodityMoney(world,[receipt,spending],false);applyPrototypeCommodityMoney(world,[receipt],true)}
+ assert.equal((world.entities.currencies??[]).length,0);
+ for(let y=101;y<2000;y++){world.year=y;applyPrototypeCommodityMoney(world,[receipt,spending],true);if(world.entities.currencies?.length)break}
+ assert.equal(world.entities.currencies.length,1);
+ const currency=world.entities.currencies[0];assert.equal(currency.originTileId,'a');assert.equal(currency.createsNewStock,false);
+ assert.equal(currency.unit,'existing-goods-item');assert.equal(world.annualChronicle.at(-1).assessmentLawId,'WL-SM06-MONEY-FORMATION');
+ world.year++;applyPrototypeCommodityMoney(world,[receipt,spending],true);assert.equal(world.entities.currencies.length,1);assert.equal(currency.lastCirculationYear,world.year);
+});
