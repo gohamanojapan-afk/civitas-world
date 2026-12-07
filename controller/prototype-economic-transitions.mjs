@@ -85,3 +85,23 @@ export function applyPrototypeCommodityMoney(w,exchanges,enabled){
  }
  if(rows.length)w.entities.currencies=rows
 }
+
+// Both parties must have a prior compatible commodity convention. The
+// verified barter goods transfer is the settlement itself, not a second
+// payment. Store an observed exchange ratio, not a modeled market price.
+export function applyPrototypeCommoditySettlement(w,exchanges,enabled){
+ const markets=w.entities.markets??[]
+ for(const m of markets)if(m.commoditySettlement!==undefined)m.commoditySettlement=null
+ if(!enabled)return
+ const currencies=new Map((w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit==='existing-goods-item'&&c.status==='active'&&c.formedYear<w.year).map(c=>[c.originTileId,c]))
+ const byId=new Map(markets.map(m=>[m.id,m]))
+ for(const x of exchanges){
+  const a=currencies.get(x.donor),b=currencies.get(x.recipient)
+  if(!a||!b)continue
+  const m=byId.get(uid('barter-market',...[x.donor,x.recipient].sort()))
+  if(!m||m.lastExchangeYear!==w.year||!Number.isSafeInteger(x.goods)||x.goods<=0||!Number.isSafeInteger(x.food)||x.food<=0)throw RangeError('unverified commodity settlement')
+  const s=m.commoditySettlement??={year:w.year,unit:'existing-goods-item',currencyIds:[a.id,b.id].sort(),goods:0,food:0}
+  s.goods+=x.goods;s.food+=x.food
+  if(!Number.isSafeInteger(s.goods)||!Number.isSafeInteger(s.food)||s.goods>m.annualGoods||s.food>m.annualFood)throw RangeError('commodity settlement exceeds verified exchange')
+ }
+}
