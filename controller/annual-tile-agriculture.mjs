@@ -7,6 +7,8 @@ import {applyAnnualTileDynamics} from './annual-tile-dynamics.mjs'
 import {annualResourceProposal,applyAnnualResources,annualFarmWaterAllocations} from './annual-resources.mjs'
 import {updateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {applyAnnualSocialProfiles} from './annual-social.mjs'
+import {planPrototypeBarter,applyPrototypeInternational,validatePrototypeRegions} from './prototype-international.mjs'
+import {validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
@@ -56,7 +58,15 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- const proposal=regionalAnnualProposal(before,regions,transfers)
+ let exchanges=[]
+ if(socialPolicy.international===true){
+  if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
+  validatePrototypeRegions(world)
+  const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy)
+  if(JSON.stringify(transfers)!==JSON.stringify(plan.operations))throw Error('unverified barter operations')
+  exchanges=plan.exchanges
+ }
+ const proposal=regionalAnnualProposal(before,regions,transfers,{allowBarter:socialPolicy.international===true})
  // Provisional deterministic ordering: transfers/harvest, production, then sales.
  // All subproposals see the preceding preview, and one journal entry commits all.
  const resources=annualResourceProposal(world,proposal.next,environment.resources??{})
@@ -74,5 +84,6 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  updateAnnualPopulationGroups(world,nextWorld,before,ledger.snapshot(),requests,transfers,populationPlan)
  applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy)
+ if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges);validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  return {state:{...structuredClone(state),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
 }
