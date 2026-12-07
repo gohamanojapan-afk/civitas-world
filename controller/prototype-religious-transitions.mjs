@@ -82,6 +82,8 @@ export function planPrototypeReligiousTransitions(world){
   const base=.03/local.length
   for(const r of local){
    const common={religionId:r.id,coefficientRef:'prototype-religious-proxy-v1',conditions:[{id:'resident-community',met:true}]}
+   const members=believers.get(JSON.stringify([tile.id,r.id]))??0
+   if(!members)continue
    const orgs=orgsByReligion.get(r.id)??[]
    const org=orgs.find(i=>i.formedYear<world.year)
    if(!orgs.length){
