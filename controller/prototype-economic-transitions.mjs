@@ -52,3 +52,36 @@ export function applyPrototypeEconomicTransitions(w,recipes,results,exchanges){
  for(const m of markets)if(!seen.has(m.id)){m.annualFood=0;m.annualGoods=0;m.status='dormant'}
  if(markets.length)w.entities.markets=markets
 }
+
+// SM06: provisional commodity-money convention, based on observable receipt
+// and onward spending of the existing fungible goods stock. No new asset,
+// deposit, bank, fiat balance or physical inventory is created.
+// This stage recognizes a medium of exchange only; it does not create prices.
+import {assessMoneyFormation} from '../codex/src/finance-laws.mjs'
+import {selectRuntimeProposal} from '../codex/src/contract.mjs'
+import {seededScenarioDraw as draw} from './seeded-draw.mjs'
+export function applyPrototypeCommodityMoney(w,exchanges,enabled){
+ if(!enabled)return
+ const tiles=new Map(w.tiles.map(t=>[t.id,t])),received=new Map(),spent=new Map()
+ const add=(m,id,other)=>{if(!m.has(id))m.set(id,new Set());m.get(id).add(other)}
+ for(const x of exchanges){
+  if(!tiles.has(x.donor)||!tiles.has(x.recipient)||x.donor===x.recipient||!Number.isSafeInteger(x.goods)||x.goods<=0||!Number.isSafeInteger(x.food)||x.food<=0)throw RangeError('money exchange evidence')
+  add(received,x.donor,x.recipient);add(spent,x.recipient,x.donor)
+ }
+ const rows=w.entities.currencies??=[],byTile=new Map(rows.filter(r=>r.kind==='commodity-goods').map(r=>[r.originTileId,r]))
+ for(const [id,from] of received){
+  const to=spent.get(id);if(!to||![...from].some(a=>[...to].some(b=>a!==b)))continue
+  const tile=tiles.get(id),p=tile.annualSocial;if(!p)continue
+  let currency=byTile.get(id)
+  if(currency){currency.lastCirculationYear=w.year;continue}
+  const candidateCurrencyId=uid('commodity-currency',id,w.year)
+  const trust=p.currencyTrust,utility=(trust+p.government.institutionTrust+p.social[0])/3
+  // Existing annual event scale reused provisionally; eligibility is explicit.
+  const law=assessMoneyFormation({candidateCurrencyId,assessmentRef:uid('commodity-circulation',id,w.year),coefficientRef:'prototype-commodity-money-v1',base:.03,utility,sensitivity:1,threshold:.5,trade:1,barterInefficiency:1,trust,fiscalDemand:0,storeOfValue:1,settlementTechnology:p.social[0],conditions:[{id:'observed-onward-commodity-circulation',met:true}]})
+  if(!selectRuntimeProposal({candidates:[{kind:'money',law,effect:'propose-money-formation'}],years:1,uniform:draw(w.seed,w.year,id,'commodity-money')}).selected)continue
+  currency={id:candidateCurrencyId,originTileId:id,kind:'commodity-goods',unit:'existing-goods-item',formedYear:w.year,lastCirculationYear:w.year,status:'active',createsNewStock:false}
+  rows.push(currency);byTile.set(id,currency)
+  record(w,tile,'commodity-money-formed',currency.id,law,{physicalStockCreated:0})
+ }
+ if(rows.length)w.entities.currencies=rows
+}
