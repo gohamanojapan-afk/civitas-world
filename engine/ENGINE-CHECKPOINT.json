@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25O",
-  "previousVerifiedCommit": "025ffe5ccb66b7767aadae6953d801819180db35",
-  "addedFunctions": 580,
-  "addedTests": 754,
-  "previousVerifiedAddedTests": 749,
+  "phase": "ME-25P",
+  "previousVerifiedCommit": "ea4f68a59913c04457436949697dcbac9eee5919",
+  "addedFunctions": 586,
+  "addedTests": 760,
+  "previousVerifiedAddedTests": 754,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25P verify inactive soil CI and continue SM13–18 coefficient review",
+  "next": "ME-25Q verify SM13 CI and continue SM14–18 coefficient review and atomic integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -25,13 +25,14 @@
     "SM10 coefficients connected; authority rate scaling and title-abuse loss coupling provisional; restoration/recovery rates and eligibility external; fixed lineage and liberation criteria diagnostic",
     "SM11 ten source coefficients connected; identity gain combination provisional; adjustment duration diagnostics only, no state creation or political event mutation",
     "SM12 separate memories and six driver multipliers connected; structural target weights and baseline external; no treaty or event mutation",
-    "Explicit inactive historical soil tiles can join stored annual atomic commit; no default update of all tiles, no new stock IDs, at least one active agricultural tile still required"
+    "Explicit inactive historical soil tiles can join stored annual atomic commit; no default update of all tiles, no new stock IDs, at least one active agricultural tile still required",
+    "SM13 aggregate cost, fatigue, recovery and loyalty rate multipliers, abstract intervention rate, four world-war scale weights connected; estimated costs not actual ledger posts; recovery scaling provisional; fixed three-failure criterion inherited from SM10"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "ea4f68a59913c04457436949697dcbac9eee5919",
+  "pendingVerificationCommit": "383dbb2b493448a885350f2fa53a08f3abda93fa",
   "lastConfirmedCI": {
-    "runId": 47761135883,
-    "tests": 787,
-    "passed": 787
+    "runId": 47761267201,
+    "tests": 792,
+    "passed": 792
   }
 }
