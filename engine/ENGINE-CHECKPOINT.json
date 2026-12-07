@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-26D",
-  "previousVerifiedCommit": "513ef1a4de132dd5187aee7625b3e9a7b856770e",
+  "previousVerifiedCommit": "ad4cb031bb08b96c312ade1e23ffa30773e60e3d",
   "addedFunctions": 624,
   "addedTests": 812,
-  "previousVerifiedAddedTests": 810,
+  "previousVerifiedAddedTests": 812,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26E verify major political transition, browser and broad active tile runtime; close practical remaining gaps",
+  "next": "ME-26E practical completion: connect actual geography partitions to ownership changes; add multi-tile state interaction and initial six-civilization scenario with existing laws; validate end-to-end browser runtime. Avoid adding precision or audit tasks unrelated to playable result.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -40,13 +40,23 @@
     "Prototype state formation selection uses Codex gate and SM07 hazard with seeded draw and one pending review per tile; prototype community evidence and score mappings provisional; no sovereign state formation committed. CLI init/run/status added; CLI init/run/status subprocess verified.",
     "Prototype controller applies selected single-tile nation/government, religion and party formation; no forced affiliation or government overthrow. Up to 128 active tiles selectable. Candidate evidence and rate mappings provisional; 12-tile 100-year integration verified.",
     "Browser prototype shares pure annual core with CLI, IndexedDB atomic batches, state/faith/party entities and local chronicle display. Desktop/mobile 110-year browser workflow verified; no general full-world sovereign or event system, no approved historical initialization.",
-    "Revolution attempt selected separately from success, provisional opposition and success mappings; government identity replacement preserves state/territory and predecessor. 128-tile 20-year and 150-year government transition tests pending."
+    "Revolution attempt selected separately from success, provisional opposition and success mappings; government identity replacement preserves state/territory and predecessor. 128-tile 20-year test verified; original 150-year normal scenario had no successful government change, so explicit high-opposition fixture verifies both unchanged-hazard outcomes and persisted succession."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "ae959afb3a553fdf9fb04d9c567324498bac65a0",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47777495464,
-    "tests": 848,
-    "passed": 848
+    "runId": 47778341730,
+    "tests": 850,
+    "passed": 850
+  },
+  "lastBrowserCI": {
+    "runId": 47778084172,
+    "status": "success",
+    "years": 110,
+    "activeTiles": 12,
+    "viewports": [
+      "desktop",
+      "mobile"
+    ]
   }
 }
