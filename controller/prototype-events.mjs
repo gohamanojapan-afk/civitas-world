@@ -1,4 +1,4 @@
-import {createHash} from 'node:crypto'
+import {seededScenarioDraw} from './seeded-draw.mjs'
 import {evaluateStateReligion} from '../codex/src/state-religion.mjs'
 import {configuredStateFormation} from '../engine/src/models/configured-government.mjs'
 import {competingHazardProbabilities} from '../engine/src/models/sm01.mjs'
@@ -18,7 +18,7 @@ export function selectPrototypeStateReview({world,tile,profile,food,residents,se
  const factors=Object.fromEntries(['population','economy','administration','security','cohesion','legitimacy'].map((k,i)=>[k,axes[i]]))
  const law=evaluateStateReligion('STATE-FORMATION',{factors,conditions,required,route:'indigenous-unification',hazardPerYear:-Math.log1p(-result.probability)})
  const probability=competingHazardProbabilities([law.hazard],1).events[0]
- const draw=createHash('sha256').update(JSON.stringify([seed,year,tile.id,law.lawId])).digest().readUInt32BE(0)/4294967296
+ const draw=seededScenarioDraw(seed,year,tile.id,law.lawId)
  if(!law.eligible||draw>=probability)return {probability,review:null}
  const eventId=JSON.stringify(['state-formation-review',tile.id,year]),regionIds=tile.regionId?[tile.regionId]:[]
  return {probability,review:{id:eventId,tileId:tile.id,status:'pending',year,law,probability,draw,committed:false},event:{...describeHistoricalEvent({eventId,start:year,end:year,fields:['politics'],regionIds,affectedRegionIds:regionIds,subjectIds:[tile.id]}),kind:'state-formation-review-selected',assessmentLawId:law.lawId,formationCommitted:false}}
