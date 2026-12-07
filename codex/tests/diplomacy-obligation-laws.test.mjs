@@ -26,3 +26,10 @@ test('support recipient and alliance participant retain independent decisions',(
 });
 
 test('breach review requires nonempty external conditions',()=>assert.throws(()=>m.evaluateTreatyBreachConsequences({conditions:[],classification:'intentional',hazardPerYear:.2,treatyId:'t',complianceAssessmentRef:'c',trustRef:'t1',memoryRef:'m',reputationRef:'r'})));
+
+test('foreign support proposal requires independent purpose records and recipient consent',()=>{
+ const x={...base,supporterId:'a',recipientId:'b',supporterPurposeRef:'p1',recipientPurposeRef:'p2',supportAssessmentRef:'s',recipientDecisionRef:'d',requestRef:'q',capabilityAssessmentRef:'c',dependencyAssessmentRef:'dep',autonomyAssessmentRef:'aut',recipientConsents:true};
+ const r=m.evaluateForeignSupportReview(x);assert.equal(r.hazard,.2);assert.equal(r.automaticTransfer,false);assert.equal(r.autonomy.refusalAllowed,true);assert.equal(r.committed,false);
+ const denied=m.evaluateForeignSupportReview({...x,recipientConsents:false});assert.equal(denied.hazard,0);assert.deepEqual(denied.effects,[]);
+ assert.throws(()=>m.evaluateForeignSupportReview({...x,recipientPurposeRef:'p1'}));assert.throws(()=>m.evaluateForeignSupportReview({...x,recipientConsents:undefined}));
+});
