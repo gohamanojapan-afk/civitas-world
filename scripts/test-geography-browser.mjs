@@ -73,6 +73,16 @@ try{
     assert.match(await page.locator("#detail").innerText(),/現代地理参照/);
     console.log(JSON.stringify({viewport,modernGeographySearch:true,selectedId:found.id}));
   }
+  await page.locator("#localClimateFile").setInputFiles("world/data/climate-v1.json");
+  await page.waitForFunction(()=>document.querySelector("#localClimateStatus").textContent.includes("WorldClim"));
+  const climateId=await detail(/^タイルID$/);
+  const climate=await page.evaluate(async id=>(await fetch("./world/data/climate-v1.json").then(r=>r.json())).tiles.find(t=>t.id===id),climateId);
+  await page.locator("#climateMonth").selectOption("7");
+  assert.equal(await detail(/^現代参考月平均気温$/),climate.monthlyTemperatureC[6]===null?"未取得":climate.monthlyTemperatureC[6]+" ℃");
+  assert.equal(await detail(/^現代参考月降水量$/),climate.monthlyPrecipitationMm[6]===null?"未取得":climate.monthlyPrecipitationMm[6]+" mm");
+  await page.locator("#mode").selectOption("local-rain");
+  assert.match(await page.locator("#mapNote").innerText(),/現代参照降水量/);
+  console.log(JSON.stringify({viewport,localClimateImport:true,monthlyClimateDetail:true}));
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
