@@ -124,3 +124,13 @@ const protectedRepair=fixtureRuntime.repairRegions(political,()=>true);
 assert.equal(protectedRepair.splits,1);
 assert.equal(protectedRepair.partition.snapshot().find(r=>r.tileIds.includes("b")).tileIds.length,1);
 assert.throws(()=>fixtureRuntime.repairRegions({...fixture,tiles:fixture.tiles.map(t=>t.id==="a"?{...t,neighbors:[]}:t)},()=>true),/identity/);
+
+const {readLocalGeographyBundle}=await import("../world/local-geography-bundle.mjs");
+const earthHash=read("world/data/surface-fractions-v1.json").earthSha256;
+const bundle={version:1,kind:"civitas-local-geography",earthSha256:earthHash,references:{climate:read("world/data/climate-v1.json")}};
+assert.equal(readLocalGeographyBundle(bundle,earthHash),bundle.references);
+assert.throws(()=>readLocalGeographyBundle(bundle,"0".repeat(64)),/SHA256/);
+assert.throws(()=>readLocalGeographyBundle({...bundle,references:{physical:{earthSha256:earthHash}}},earthHash),/Both/);
+const bundled=await loadGeographyRuntime(async p=>p==="fixture-bundle"?bundle:read(p),{localBundle:"fixture-bundle"});
+assert.deepEqual(bundled.runtime.tile(earth.tiles[0].id),loaded.runtime.tile(earth.tiles[0].id));
+console.log(JSON.stringify({localBundleRead:true,permanentTiles:bundled.world.tiles.length}));
