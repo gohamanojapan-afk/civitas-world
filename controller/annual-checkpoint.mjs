@@ -7,6 +7,7 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 import {validateAnnualResources} from './annual-resources.mjs'
 import {validateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {validatePrototypeRegions} from './prototype-international.mjs'
+import {validatePrototypeSettlements} from './prototype-settlements.mjs'
 import {validateAnnualSocialProfiles} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex')
@@ -38,6 +39,7 @@ function validateState(state){
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
+ validatePrototypeSettlements(world,snap.population)
  validatePrototypeRegions(world)
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
  for(const id of active){if(!tiles.has(id)||!snap.population.has(id)||!snap.food.has(id))throw new RangeError('inconsistent tile ledger');fraction(tiles.get(id).environment?.fertility,'historical fertility')}
