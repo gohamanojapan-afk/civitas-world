@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 const browser=await chromium.launch({headless:true})
 try{
  for(const viewport of [{width:1200,height:900},{width:390,height:844}]){
-  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message))
+  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('pageerror:',e.message)});page.on('console',m=>{if(m.type()==='error')console.error('browser:',m.text())})
   await page.goto('http://127.0.0.1:8000/prototype/',{waitUntil:'domcontentloaded'})
-  await page.getByText('準備完了',{exact:true}).waitFor({timeout:90000})
+  await page.getByText('準備完了',{exact:true}).waitFor({timeout:90000}).catch(async e=>{console.error('startup status:',await page.locator('#status').innerText(),errors);throw e})
   await page.locator('#tiles').fill('12');await page.locator('#new').click()
   await page.getByText('保存済み：0年',{exact:true}).waitFor()
   await page.locator('#ten').click();await page.getByText('保存済み：10年',{exact:true}).waitFor({timeout:90000})
@@ -33,9 +33,9 @@ try{
   await page.close()
  }
  const full=await browser.newPage({viewport:{width:1200,height:900}})
- const errors=[];full.on('pageerror',e=>errors.push(e.message))
+ const errors=[];full.on('pageerror',e=>{errors.push(e.message);console.error('full-world pageerror:',e.message)})
  await full.goto('http://127.0.0.1:8000/prototype/',{waitUntil:'domcontentloaded'})
- await full.getByText('準備完了',{exact:true}).waitFor({timeout:90000})
+ await full.getByText('準備完了',{exact:true}).waitFor({timeout:90000}).catch(async e=>{console.error('full-world startup status:',await full.locator('#status').innerText(),errors);throw e})
  await full.locator('#allHabitable').check()
  const start=Date.now()
  await full.locator('#new').click()
