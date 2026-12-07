@@ -8,7 +8,7 @@ import {annualResourceProposal,applyAnnualResources,annualFarmWaterAllocations} 
 import {updateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {applyAnnualSocialProfiles} from './annual-social.mjs'
 import {applyPrototypePartySupport} from './prototype-party-support.mjs'
-import {applyPrototypeEconomicTransitions,applyPrototypeCommodityMoney} from './prototype-economic-transitions.mjs'
+import {applyPrototypeEconomicTransitions,applyPrototypeCommodityMoney,applyPrototypeCommoditySettlement} from './prototype-economic-transitions.mjs'
 import {planPrototypeBarter,applyPrototypeInternational,validatePrototypeRegions} from './prototype-international.mjs'
 import {validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {applyPrototypeSettlements} from './prototype-settlements.mjs'
@@ -104,7 +104,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy,exchanges,investment.investment)
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(socialPolicy.majorEvents===true)applyPrototypePartySupport(nextWorld)
- if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
+ if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
