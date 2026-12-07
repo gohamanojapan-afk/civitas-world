@@ -22,3 +22,23 @@ test('withdrawal retains obligations',()=>{const r=m.evaluateHegemonyWithdrawal(
 test('currency and fiscal institutions are independent dimensions',()=>{
  const r=m.evaluateCurrencyIntegration({...base,communityId:'c',currencyProposalRef:'p',centralBankRef:'b',fiscalIntegrationRef:'f',costAssessmentRef:'a',commonCurrency:true,centralBank:true,fiscalIntegration:false});assert.deepEqual(r.dimensions,{commonCurrency:true,centralBank:true,fiscalIntegration:false});assert.equal(r.automaticPoliticalIntegration,false);
 });
+
+const chamber={chamberId:'lower',members:['a','b'],ballots:[{memberId:'a',approve:false},{memberId:'b',approve:true}],population:[1,3],economy:[1,1],privilege:[0,0],voteWeights:[0,1,0,0],threshold:.5,inclusive:false};
+test('explicit ballots calculate majority, unanimity and veto',()=>{
+ const x={...decision,chambers:[chamber]};
+ const r=m.evaluateInstitutionBallots(x);assert.equal(r.chambers[0].support,.75);assert.equal(r.procedurePassed,true);
+ assert.equal(m.evaluateInstitutionBallots({...x,procedure:'unanimity'}).hazard,0);
+ assert.equal(m.evaluateInstitutionBallots({...x,procedure:'veto',chambers:[{...chamber,vetoIds:['a']}]}).hazard,0);
+ assert.equal(m.evaluateInstitutionBallots({...x,chambers:[{...chamber,threshold:.75}]}).hazard,0);
+ assert.equal(m.evaluateInstitutionBallots({...x,chambers:[{...chamber,threshold:.75,inclusive:true}]}).eligible,true);
+});
+test('bicameral passage requires both chambers',()=>{
+ const x={...decision,procedure:'bicameral',chambers:[{...chamber,rule:'majority'},{...chamber,chamberId:'upper',rule:'unanimity'}]};
+ assert.equal(m.evaluateInstitutionBallots(x).eligible,false);
+ x.chambers[1].ballots=[{memberId:'a',approve:true},{memberId:'b',approve:true}];assert.equal(m.evaluateInstitutionBallots(x).eligible,true);
+});
+test('ballots reject incomplete, duplicate and unknown records',()=>{
+ const x={...decision,chambers:[chamber]};
+ for(const ballots of [[],[{memberId:'a',approve:true},{memberId:'a',approve:true}],[{memberId:'a',approve:true},{memberId:'x',approve:true}]])assert.throws(()=>m.evaluateInstitutionBallots({...x,chambers:[{...chamber,ballots}]}));
+ assert.throws(()=>m.evaluateInstitutionBallots({...x,chambers:[{...chamber,threshold:undefined}]}));
+});
