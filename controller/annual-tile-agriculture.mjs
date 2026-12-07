@@ -1,13 +1,18 @@
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {regionalAnnualProposal} from '../engine/src/engine/regional-annual-proposal.mjs'
 import {configuredSoilFertility} from '../engine/src/models/configured-environment.mjs'
+import {industrialProductionProposal} from '../engine/src/engine/industrial-production-proposal.mjs'
+import {commodityTradeProposal} from '../engine/src/engine/commodity-trade-proposal.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[]){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={}){
  const {world,ledgerCheckpoint}=state
+ if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades'].includes(k)))throw new RangeError('invalid economy request')
+ const {recipes=[],trades=[]}=economy
+ if(!Array.isArray(recipes)||!Array.isArray(trades))throw new RangeError('invalid economic operations')
  count(expectedYear,'expected year')
  if(!world||world.year!==expectedYear||!Array.isArray(world.tiles))throw new RangeError('stale or invalid world')
  const nextYear=count(expectedYear+1,'next year')
@@ -29,10 +34,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
  const proposal=regionalAnnualProposal(before,regions,transfers)
- const result=ledger.commit('tile-agriculture:'+expectedYear,proposal.operations)
+ // Provisional deterministic ordering: transfers/harvest, production, then sales.
+ // All subproposals see the preceding preview, and one journal entry commits all.
+ const production=recipes.length?industrialProductionProposal(proposal.next,recipes):{operations:[],results:[],next:proposal.next}
+ const trade=trades.length?commodityTradeProposal(production.next,trades):{operations:[],results:[],next:production.next}
+ const result=ledger.commit('tile-agriculture:'+expectedYear,[...proposal.operations,...production.operations,...trade.operations])
  if(result.duplicate)throw new RangeError('annual transaction already recorded')
  const nextWorld=structuredClone(world)
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
- return {state:{world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals}
+ return {state:{...structuredClone(state),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
 }
