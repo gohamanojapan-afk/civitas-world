@@ -36,3 +36,28 @@ export function evaluateAgriculturalRecovery(x){
  const surplus=foodSurplus(x.net,x.local,x.seed,x.reserve);
  return propose('WL-SM04-AGRICULTURAL-RECOVERY',x,{...r,capacity,surplus,automaticUrbanization:false},'propose-agricultural-recovery-review');
 }
+
+// SM04 11,38,45,47,49: independent food policy and structural transitions.
+import {agriculturalInputFactor,cropOutput,foodAfterFlows,requiredFarmLabor} from '../../engine/src/models/sm04.mjs';
+export function evaluateFoodPolicy(x){
+ const r=refs(x,['stateId','commodityId','decisionRef','reserveLedgerRef']);
+ if(!['subsidy','reserve-release','rationing','tariff','export-restriction'].includes(x.mode))throw new TypeError('mode');
+ const next=x.mode==='reserve-release'?foodAfterFlows(x.flows):null;
+ const base=propose('WL-SM04-FOOD-POLICY',x,{...r,mode:x.mode,automaticStockPosting:false},'propose-food-policy',[{id:'policy-approved',met:flag(x.approved,'approved')}]);
+ return {...base,proposedStock:base.eligible?next:null};
+}
+export function evaluateAgriculturalTransition(x){
+ const r=refs(x,['regionId','technologyRef','landRef','assessmentRef']);
+ if(!['revolution','collapse'].includes(x.mode))throw new TypeError('mode');
+ const before=cropOutput({...x.before,inputFactor:agriculturalInputFactor(x.before.inputs)});
+ const after=cropOutput({...x.after,inputFactor:agriculturalInputFactor(x.after.inputs)});
+ return propose('WL-SM04-AGRICULTURAL-TRANSITION',x,{...r,mode:x.mode,before,after,automaticCivilizationCollapse:false},'propose-agricultural-transition',[{id:'transition-assessed',met:flag(x.conditionsMet,'conditionsMet')}]);
+}
+export function evaluateFoodUrbanization(x){
+ const r=refs(x,['regionId','populationRef','foodAssessmentRef','laborAssessmentRef']);
+ const surplus=foodSurplus(x.net,x.local,x.seed,x.reserve);
+ const requiredLabor=requiredFarmLabor(x.productionTarget,x.productivity);
+ if(!Number.isSafeInteger(x.farmLabor)||x.farmLabor<0)throw new RangeError('farm labor');
+ const availableLabor=requiredLabor===null?0:Math.max(0,x.farmLabor-Math.ceil(requiredLabor));
+ return propose('WL-SM04-FOOD-URBANIZATION',x,{...r,surplus,requiredLabor,availableLabor,automaticMigration:false,automaticCityFormation:false},'propose-food-urbanization-review');
+}
