@@ -14,7 +14,7 @@ test('autonomous merger and faction split preserve support, original parties and
  assert.deepEqual(children.map(p=>p.factionAncestorId),['a','b']);assert.equal(m.supporters,0);
  w.year++;applyPrototypePartySupport(w);assert.equal(a.status,'merged');assert.equal(m.status,'split');assert.equal(a.supporters,0);
  validatePrototypePartySupport(JSON.parse(JSON.stringify(w)));
- const bad=structuredClone(w);bad.entities.parties[2].parentPartyIds=['missing'];assert.throws(()=>validatePrototypePartySupport(bad),/lineage/);
+ const bad=structuredClone(w);bad.entities.parties[2].parentPartyIds=['missing'];assert.throws(()=>validatePrototypePartySupport(bad),/invalid (party lineage|archived party)/);
 });
 test('different ideologies or foreign predecessor parties cannot merge automatically',()=>{
  const w=fixture();w.entities.parties[1].ideologyId='j';
