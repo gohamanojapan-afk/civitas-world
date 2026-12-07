@@ -35,3 +35,15 @@ assert.throws(()=>createBasinReference(fixtureEarth,fixture));
 fixture.tiles.pop();
 assert.throws(()=>createBasinReference(fixtureEarth,fixture));
 console.log("Basin coverage and topology rejection fixtures passed");
+
+let directEdges=0,memberships=0;
+for(const b of data.basins){
+ const path=ref.downstreamPath(b.id);
+ assert.equal(path[0],b.id);assert.equal(path.at(-1),ref.terminal(b.id));
+ for(let i=1;i<path.length;i++)assert.equal(ref.basin(path[i-1]).nextDown,path[i]);
+ for(const k of ref.upstream(b.id)){assert.equal(ref.basin(k).nextDown,b.id);directEdges++;}
+ for(const id of ref.memberTiles(b.id)){assert(ref.tile(id).basinIds.includes(b.id));memberships++;}
+}
+assert.equal(directEdges,data.stats.downstreamEdges);
+assert.equal(memberships,data.tiles.reduce((s,t)=>s+t.basinIds.length,0));
+console.log(JSON.stringify({directedBasinEdges:directEdges,basinTileMemberships:memberships,allPathsValidated:true}));
