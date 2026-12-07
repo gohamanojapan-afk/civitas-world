@@ -72,3 +72,68 @@ test('war and negotiated peace are separate events and retain sovereignty',()=>{
  assert.ok(peace);assert.ok(peace.annualChronicle.some(e=>e.kind==='peace-concluded'))
  assert.deepEqual(peace.tiles.map(t=>t.legalOwnerId),w.tiles.map(t=>t.legalOwnerId));validatePrototypeRegions(peace)
 })
+
+import {validateGenesisCities,selectGenesisTiles} from '../../controller/prototype-genesis.mjs'
+test('approved original six cities use seeded geographic suitability and independent persistent identities',()=>{
+ const settings={international:true,genesis:true,globalSpread:true,activeTiles:12,seed:42}
+ const s=initializeScenarioState(geo,settings),w=s.world
+ assert.deepEqual(s,initializeScenarioState(geo,settings))
+ const origins=w.entities.civilizations.map(c=>c.originTileId)
+ assert.equal(new Set(origins).size,6)
+ assert.notDeepEqual(origins,initializeScenarioState(geo,{...settings,seed:43}).world.entities.civilizations.map(c=>c.originTileId))
+ assert.equal(w.entities.nations.length,6);assert.equal(w.entities.settlements.length,6);assert.equal(w.entities.authorities.length,6)
+ assert.equal(w.tiles.filter(t=>t.legalOwnerId===null).length,6)
+ assert.equal([...s.ledgerCheckpoint.state.population.values()].reduce((a,b)=>a+b,0),1200)
+ validateGenesisCities(w);validatePrototypeRegions(w)
+ const next=advanceScenarioState(s,geo,10)
+ assert.deepEqual(next.world.entities.civilizations,w.entities.civilizations)
+ validateGenesisCities(next.world);validatePrototypePoliticalState(next.world);validatePrototypeRegions(next.world)
+ const bad=structuredClone(w);bad.entities.settlements[0].tileId='missing';assert.throws(()=>validateGenesisCities(bad))
+})
+test('globe-spread 512 active tiles advance two years using fixed real geography',()=>{
+ const s=initializeScenarioState(geo,{international:true,genesis:true,globalSpread:true,warEffects:true,activeTiles:512})
+ const tiles=s.world.tiles
+ assert.equal(tiles.length,512);assert.equal(new Set(tiles.map(t=>t.id)).size,512)
+ assert.ok(tiles.some(t=>t.lon<-90)&&tiles.some(t=>t.lon>90)&&tiles.some(t=>t.lat<0)&&tiles.some(t=>t.lat>0))
+ const next=advanceScenarioState(s,geo,2)
+ assert.equal(next.world.year,2);assert.equal(next.ledgerCheckpoint.journal.length,2)
+ assert.deepEqual(next.world.tiles.map(t=>t.id),tiles.map(t=>t.id))
+ validateGenesisCities(next.world);validatePrototypeRegions(next.world);validatePrototypePoliticalState(next.world)
+ console.log(JSON.stringify({globalSpread:true,activeTiles:512,years:2,longitude:[Math.min(...tiles.map(t=>t.lon)),Math.max(...tiles.map(t=>t.lon))],latitude:[Math.min(...tiles.map(t=>t.lat)),Math.max(...tiles.map(t=>t.lat))]}))
+})
+test('war exposure changes realized agriculture and group mortality without creating resources',()=>{
+ const {s,w,a,b,key}=fixture()
+ s.scenario.settings.warEffects=true;s.scenario.settings.baseMortality=0;s.scenario.settings.shortageMortality=0;s.scenario.settings.birthRate=0
+ const quiet=planScenarioYear(s,geo)
+ w.entities.wars=[{id:'w',pairId:key,parties:['n0','n1'],status:'active',startYear:0}]
+ const plan=planScenarioYear(s,geo)
+ assert.equal(plan.requests.find(x=>x.id===a.id).input.inputs.labor,.8)
+ assert.equal(quiet.requests.find(x=>x.id===a.id).input.inputs.labor,1)
+ assert.equal(plan.warImpacts.length,2)
+ const warDeaths=plan.warImpacts.reduce((sum,x)=>sum+x.warDeaths,0)
+ assert.ok(warDeaths>0)
+ assert.equal(plan.requests.reduce((sum,r)=>sum+r.realized.deaths,0),warDeaths)
+ const next=commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy).state
+ assert.equal([...next.ledgerCheckpoint.state.population.values()].reduce((sum,n)=>sum+n,0),1200-warDeaths)
+ assert.ok(next.world.tiles.find(t=>t.id===a.id).annualSocial.fatigue>0)
+ assert.equal(next.world.tiles.find(t=>t.id===a.id).annualSocial.peace,0)
+ assert.equal(s.world.year,0)
+})
+test('negotiated boundary transfer preserves both states and physical tile stocks',()=>{
+ const {w,a,b,key}=fixture()
+ const c=w.tiles.find(t=>t.id!==a.id&&t.id!==b.id&&a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
+ assert.ok(c)
+ c.legalOwnerId='n0';c.effectiveControllerId='n0';w.entities.nations[0].tileIds.push(c.id)
+ reconcilePrototypeRegions(w)
+ w.entities.wars=[{id:'w',pairId:key,parties:['n0','n1'],status:'active',startYear:0}]
+ w.internationalRelations=[{id:key,parties:['n0','n1'],value:-.5,treatyId:null}]
+ for(const t of w.tiles)t.annualSocial.fatigue=t.legalOwnerId==='n0'?.95:.6
+ w.year=1
+ let result
+ for(let seed=0;seed<10000;seed++){const x=structuredClone(w);x.seed=seed;applyPrototypeInternational(x,[],{warEffects:true});if(x.annualChronicle.some(e=>e.kind==='peace-boundary-changed')){result=x;break}}
+ assert.ok(result);assert.equal(result.entities.wars[0].status,'ended')
+ assert.equal(result.entities.nations[0].tileIds.length,1);assert.equal(result.entities.nations[1].tileIds.length,2)
+ assert.deepEqual(result.tiles.map(t=>t.id),w.tiles.map(t=>t.id))
+ assert.deepEqual(result.tiles.map(t=>t.environment),w.tiles.map(t=>t.environment))
+ validatePrototypeRegions(result);validatePrototypePoliticalState(result)
+})
