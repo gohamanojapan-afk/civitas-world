@@ -1,3 +1,4 @@
+import {validatePrototypeOccupation} from './prototype-occupation.mjs'
 import {seededScenarioDraw} from './seeded-draw.mjs'
 import {doctrineProfile} from '../engine/src/models/sm09.mjs'
 import {evaluateStateReligion} from '../codex/src/state-religion.mjs'
@@ -97,6 +98,7 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
 // Verify only this controller's local-state records. Existing unrelated
 // registries may be owned by another runtime, never rewritten here.
 export function validatePrototypePoliticalState(world){
+ const occupations=validatePrototypeOccupation(world)
  const entities=world.entities??{},nations=entities.nations??[],governments=entities.governments??[],tiles=new Map(world.tiles.map(t=>[t.id,t]))
  const ids=new Set()
  for(const rows of [nations,governments,entities.religions??[],entities.parties??[]])for(const r of rows){if(typeof r.id!=='string'||!r.id||ids.has(r.id))throw new RangeError('duplicate political entity');ids.add(r.id)}
@@ -117,7 +119,7 @@ export function validatePrototypePoliticalState(world){
   if(n.status==='absorbed'){const old=governmentById.get(n.governmentId);if(!old||old.status!=='ended'||!nationById.has(n.absorbedBy))throw new RangeError('invalid absorbed state');continue}
   if(!Array.isArray(n.tileIds)||!n.tileIds.length||new Set(n.tileIds).size!==n.tileIds.length||n.status!=='active')throw new RangeError('local state shape')
   const g=governmentById.get(n.governmentId)
-  if(n.tileIds.some(id=>!tiles.has(id)||tiles.get(id).legalOwnerId!==n.id||tiles.get(id).effectiveControllerId!==n.id)||!g||g.stateId!==n.id||g.status!=='active'||activeGovernmentCount.get(n.id)!==1)throw new RangeError('inconsistent local state')
+  if(n.tileIds.some(id=>!tiles.has(id)||tiles.get(id).legalOwnerId!==n.id||(tiles.get(id).effectiveControllerId!==n.id&&!occupations.has(id)))||!g||g.stateId!==n.id||g.status!=='active'||activeGovernmentCount.get(n.id)!==1)throw new RangeError('inconsistent local state')
  }
  for(const g of governments)if(g.predecessorId){const p=governmentById.get(g.predecessorId);if(!p||p.stateId!==g.stateId||p.status!=='ended'||p.endedYear!==g.formedYear)throw new RangeError('inconsistent government succession')}
  for(const t of world.tiles)if(nationById.get(t.legalOwnerId)?.structure==='local-state'&&!nationById.get(t.legalOwnerId).tileIds.includes(t.id))throw new RangeError('unregistered local territory')
