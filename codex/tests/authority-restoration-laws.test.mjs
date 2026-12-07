@@ -26,3 +26,16 @@ test('restoration score does not automatically restore old regime',()=>{
  const x={...b,dynastyId:'d',stateId:'s',legitimacyRef:'l',institutionRef:'i',decisionRef:'a',coefficientRef:'c',values:Array(6).fill(.5),weights:[1,0,0,0,0,0],approved:true};
  const r=m.evaluateDynastyRestoration(x);assert.equal(r.score,.5);assert.equal(r.automaticOldRegimeRestoration,false);assert.equal(m.evaluateDynastyRestoration({...x,approved:false}).hazard,0);
 });
+
+test('reconstruction uses authority dynamics without sovereign transfer',()=>{
+ const x={...b,institutionId:'i',cityId:'c',authorityTypeRef:'t',resourceAssessmentRef:'r',achievementRef:'a',coefficientRef:'k',current:.5,achievement:1,loss:0,alpha:1,beta:1,years:1};
+ const r=m.evaluateAuthorityReconstruction(x);assert.ok(r.proposedAuthority>.5);assert.equal(r.automaticSovereigntyChange,false);assert.equal(r.preserveOriginalLineage,true);
+ assert.equal(m.evaluateAuthorityReconstruction({...x,conditions:[{id:'external',met:false}]}).proposedAuthority,null);
+});
+test('return permits peaceful route without exclusive recognition',()=>{
+ const x={...b,institutionId:'i',currentCityId:'a',originalCityId:'b',agreementRef:'g',resourceAssessmentRef:'r',decisionRef:'d',route:'peaceful',returnConditionsMet:true,approved:true};
+ const r=m.evaluateAuthorityReturn(x);assert.equal(r.automaticExclusiveRecognition,false);assert.equal(r.preserveBothHistories,true);
+ assert.equal(m.evaluateAuthorityReturn({...x,route:'post-liberation'}).eligible,true);
+ assert.equal(m.evaluateAuthorityReturn({...x,approved:false}).hazard,0);
+ assert.throws(()=>m.evaluateAuthorityReturn({...x,originalCityId:'a'}));
+});
