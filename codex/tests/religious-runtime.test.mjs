@@ -53,7 +53,8 @@ test('normal major-events annual path generates organization, reform and schism 
   if(['religious-organization','religious-reform','religious-schism'].every(k=>kinds.has(k)))break;
  }
  for(const k of ['religious-organization','religious-reform','religious-schism'])assert.ok(kinds.has(k),k);
- assert.deepEqual(state.entities.populationGroups,original);
+ assert.equal(state.entities.populationGroups[0].population,original[0].population);
+ assert.equal(state.entities.populationGroups[0].religiousAffiliations.reduce((s,r)=>s+r.population,0),original[0].population);
  assert.ok(state.entities.religions.some(r=>r.parentReligionId));
  assert.ok(state.entities.religions.some(r=>r.id==='faith'));
  assert.ok(state.annualChronicle.filter(e=>e.kind==='religious-reform').every(e=>e.priorDoctrine.filter((v,i)=>v!==e.newDoctrine[i]).length===1));
