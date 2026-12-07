@@ -153,3 +153,16 @@ test('main observer reads saved historical tile state without mutating fixed geo
  assert.equal(projectSavedWorld(null,geo.earth),null)
  assert.throws(()=>projectSavedWorld(s,{...geo.earth,source:'different'}))
 })
+
+test('all eligible land tiles initialize and advance together with real geography',()=>{
+ const start=performance.now(),s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true})
+ const expected=geo.earth.tiles.filter(t=>{const q=geo.runtime.tile(t.id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}).map(t=>t.id).sort()
+ assert.ok(expected.length>512)
+ assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
+ const initialized=performance.now()
+ const next=advanceScenarioState(s,geo,2)
+ assert.equal(next.world.year,2);assert.equal(next.ledgerCheckpoint.journal.length,2);assert.deepEqual(next.world.tiles.map(t=>t.id).sort(),expected)
+ validatePrototypeRegions(next.world);validatePrototypePoliticalState(next.world);validateGenesisCities(next.world)
+ assert.equal(next.world.entities.populationGroups.length,expected.length*2)
+ console.log(JSON.stringify({allHabitable:true,activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:2,initMs:Math.round(initialized-start),annualMs:Math.round((performance.now()-initialized)/2)}))
+})
