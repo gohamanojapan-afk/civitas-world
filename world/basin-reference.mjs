@@ -6,7 +6,7 @@ export function createBasinReference(earth,data){
   if(!Number.isSafeInteger(b.id)||b.id<=0||basins.has(b.id)||!Number.isSafeInteger(b.nextDown)||b.nextDown<0||![b.areaKm2,b.upstreamAreaKm2].every(x=>Number.isFinite(x)&&x>=0))throw Error("Invalid basin");
   basins.set(b.id,Object.freeze({...b}));
  }
- const terminal=new Map();
+ const terminal=new Map(),upstream=new Map([...basins.keys()].map(k=>[k,[]])),tileMembers=new Map([...basins.keys()].map(k=>[k,[]]));
  for(const id of basins.keys()){
   const path=[],seen=new Set();let k=id;
   while(k&&!terminal.has(k)){
@@ -16,14 +16,19 @@ export function createBasinReference(earth,data){
   const end=k?terminal.get(k):path.at(-1);
   for(const x of path)terminal.set(x,end);
  }
+ for(const b of basins.values())if(b.nextDown)upstream.get(b.nextDown).push(b.id);
  for(const t of data.tiles){
   if(!ids.has(t.id)||links.has(t.id)||!Array.isArray(t.basinIds)||new Set(t.basinIds).size!==t.basinIds.length||t.basinIds.some(x=>!basins.has(x)))throw Error("Invalid tile basin link");
   links.set(t.id,Object.freeze([...t.basinIds]));
+  for(const k of t.basinIds)tileMembers.get(k).push(t.id);
  }
  if(links.size!==ids.size)throw Error("Incomplete tile identity coverage");
  return Object.freeze({
   tile(id){if(!links.has(id))throw Error("Unknown tile");const a=links.get(id);return {status:a.length===0?"unmatched":a.length===1?"matched":"ambiguous",basinIds:[...a]};},
   basin(id){return basins.has(id)?{...basins.get(id)}:null;},
-  terminal(id){return terminal.get(id)??null;}
+  terminal(id){return terminal.get(id)??null;},
+  downstreamPath(id){if(!basins.has(id))return null;const path=[];for(let k=id;k;k=basins.get(k).nextDown)path.push(k);return path;},
+  upstream(id){return upstream.has(id)?[...upstream.get(id)]:null;},
+  memberTiles(id){return tileMembers.has(id)?[...tileMembers.get(id)]:null;}
  });
 }
