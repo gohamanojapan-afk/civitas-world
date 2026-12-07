@@ -7,34 +7,41 @@ import {configuredIdeologyBirthHazard,configuredRevolutionAssessment} from '../e
 import {selectRuntimeProposal} from '../codex/src/contract.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 const uid=(kind,tile,year)=>JSON.stringify([kind,tile,year])
-const record=(world,tile,kind,law,subjects,fields,extra={})=>{
+const record=(world,tile,kind,law,subjects,fields,extra={},index)=>{
  const eventId=uid(kind,tile.id,world.year),regionIds=tile.regionId?[tile.regionId]:[]
- if(world.annualChronicle.some(e=>e.eventId===eventId))throw new RangeError('duplicate event')
+ if(index?index.eventIds.has(eventId):world.annualChronicle.some(e=>e.eventId===eventId))throw new RangeError('duplicate event')
+ index?.eventIds.add(eventId)
  world.annualChronicle.push({...describeHistoricalEvent({eventId,start:world.year,end:world.year,fields,regionIds,affectedRegionIds:regionIds,subjectIds:subjects}),kind,assessmentLawId:law.lawId,...extra})
 }
-function append(world,registry,entity){
+function append(world,registry,entity,index){
  const rows=world.entities[registry]??=[]
- if(rows.some(x=>x.id===entity.id))throw new RangeError('duplicate entity')
+ if(index?index.byRegistry.get(registry)?.has(entity.id):rows.some(x=>x.id===entity.id))throw new RangeError('duplicate entity')
  rows.push(entity)
+ if(index){if(!index.byRegistry.has(registry))index.byRegistry.set(registry,new Map());index.byRegistry.get(registry).set(entity.id,entity);if(entity.originTileId!==undefined){if(!index.origins.has(registry))index.origins.set(registry,new Set());index.origins.get(registry).add(entity.originTileId)}}
+}
+export function createPrototypeEventIndex(world){
+ const byRegistry=new Map(),origins=new Map()
+ for(const registry of ['nations','governments','religions','parties']){const rows=world.entities?.[registry]??[];byRegistry.set(registry,new Map(rows.map(r=>[r.id,r])));origins.set(registry,new Set(rows.map(r=>r.originTileId).filter(x=>x!==undefined)))}
+ return {byRegistry,origins,community:new Set((world.entities?.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId)),pending:new Map((world.stateFormationReviews??[]).filter(r=>r.status==='pending').map(r=>[r.tileId,r])),eventIds:new Set((world.annualChronicle??[]).map(e=>e.eventId))}
 }
 // Only the detached closing world is mutated. The annual controller persists
 // it with the exact stock ledger or discards all changes on failure.
 // Limited prototype: one local state per tile, religion and party formation;
 // no automatic conversion, no forced revolution outcome, no conquest.
-export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,profile}){
+export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,profile,index}){
  if(!Number.isSafeInteger(world.seed)||world.seed<0||!world.entities)throw new RangeError('prototype event seed')
- const year=world.year,id=tile.id,organization=(world.entities.institutions??[]).some(x=>x.tileId===id&&x.kind==='prototype-community')
- const review=selected?.review??(world.stateFormationReviews??[]).find(r=>r.tileId===id&&r.status==='pending')
+ const year=world.year,id=tile.id,organization=index?index.community.has(id):(world.entities.institutions??[]).some(x=>x.tileId===id&&x.kind==='prototype-community')
+ const review=selected?.review??(index?index.pending.get(id):(world.stateFormationReviews??[]).find(r=>r.tileId===id&&r.status==='pending'))
  if(review&&review.law.lawId==='WL-SM-07-STATE-FORMATION'&&review.law.eligible&&review.law.effects.includes('propose-state-formation')&&review.draw<review.probability&&review.status==='pending'&&review.year<=year&&organization&&residents>0&&food>=1&&tile.legalOwnerId===null&&tile.effectiveControllerId===null){
   const stateId=uid('nation',id,year),governmentId=uid('government',id,year)
-  append(world,'nations',{id:stateId,foundingYear:year,tileIds:[id],governmentId,structure:'local-state',status:'active'})
-  append(world,'governments',{id:governmentId,stateId,formedYear:year,regime:'unspecified',status:'active'})
+  append(world,'nations',{id:stateId,foundingYear:year,tileIds:[id],governmentId,structure:'local-state',status:'active'},index)
+  append(world,'governments',{id:governmentId,stateId,formedYear:year,regime:'unspecified',status:'active'},index)
   tile.legalOwnerId=stateId;tile.effectiveControllerId=stateId
-  review.status='committed';review.committed=true;review.committedYear=year;review.stateId=stateId
-  record(world,tile,'state-formed',review.law,[id,stateId,governmentId],['state','politics'],{formationCommitted:true,selectionId:review.id})
+  review.status='committed';review.committed=true;review.committedYear=year;review.stateId=stateId;index?.pending.delete(id)
+  record(world,tile,'state-formed',review.law,[id,stateId,governmentId],['state','politics'],{formationCommitted:true,selectionId:review.id},index)
  }
  const candidates=[]
- const exists=registry=>(world.entities[registry]??[]).some(x=>x.originTileId===id)
+ const exists=registry=>index?index.origins.get(registry)?.has(id):(world.entities[registry]??[]).some(x=>x.originTileId===id)
  const spiritualDemand=1-food*.5
  const religionDrivers=[spiritualDemand,profile.social[0],profile.social[2],profile.religiousTrust,profile.authority]
  const religionEligible=organization&&residents>0&&!exists('religions')
@@ -48,8 +55,10 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  // A selected revolution is an attempt, not success. One political event
  // competes with religion and party formation per tile/year. Prototype
  // support index 1 denotes opposition; the success mapping is provisional.
- const nation=(world.entities.nations??[]).find(x=>x.id===tile.legalOwnerId&&x.status==='active')
- const government=(world.entities.governments??[]).find(x=>x.id===nation?.governmentId&&x.status==='active')
+ const candidateNation=index?index.byRegistry.get('nations')?.get(tile.legalOwnerId):(world.entities.nations??[]).find(x=>x.id===tile.legalOwnerId)
+ const nation=candidateNation?.status==='active'?candidateNation:null
+ const candidateGovernment=index?index.byRegistry.get('governments')?.get(nation?.governmentId):(world.entities.governments??[]).find(x=>x.id===nation?.governmentId)
+ const government=candidateGovernment?.status==='active'?candidateGovernment:null
  const organized=exists('parties'),legitimacy=profile.government.performanceLegitimacy
  const opposition=profile.support[1],power=opposition*profile.social[0],crisis=1-food,reform=profile.government.institutionTrust
  const eligible=!!nation&&!!government&&government.formedYear<year&&organized&&residents>0
@@ -60,22 +69,22 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
   const {kind,law}=selection.selected
   const entityId=uid(kind,id,year)
   if(kind==='religion'){
-   append(world,'religions',{id:entityId,originTileId:id,formedYear:year,doctrine:Array(12).fill(50),status:'active'})
-   record(world,tile,'religion-formed',law,[id,entityId],['religion'],{automaticConversion:false})
+   append(world,'religions',{id:entityId,originTileId:id,formedYear:year,doctrine:Array(12).fill(50),status:'active'},index)
+   record(world,tile,'religion-formed',law,[id,entityId],['religion'],{automaticConversion:false},index)
   }else if(kind==='party'){
-   append(world,'parties',{id:entityId,originTileId:id,stateId:tile.legalOwnerId,formedYear:year,status:'active'})
-   record(world,tile,'party-formed',law,[id,entityId,tile.legalOwnerId],['politics'],{governmentChanged:false})
+   append(world,'parties',{id:entityId,originTileId:id,stateId:tile.legalOwnerId,formedYear:year,status:'active'},index)
+   record(world,tile,'party-formed',law,[id,entityId,tile.legalOwnerId],['politics'],{governmentChanged:false},index)
   }else{
    const probability=power+legitimacy>0?power/(power+legitimacy):0
    const outcomeDraw=seededScenarioDraw(world.seed,year,id,'revolution-outcome')
    const succeeded=outcomeDraw<probability
-   record(world,tile,'revolution-attempt',law,[id,nation.id,government.id],['politics'],{succeeded,successProbability:probability,outcomeDraw})
+   record(world,tile,'revolution-attempt',law,[id,nation.id,government.id],['politics'],{succeeded,successProbability:probability,outcomeDraw},index)
    if(succeeded){
     const successorId=uid('government',id,year)
     government.status='ended';government.endedYear=year
-    append(world,'governments',{id:successorId,stateId:nation.id,formedYear:year,regime:'unspecified',status:'active',predecessorId:government.id})
+    append(world,'governments',{id:successorId,stateId:nation.id,formedYear:year,regime:'unspecified',status:'active',predecessorId:government.id},index)
     nation.governmentId=successorId
-    record(world,tile,'government-changed',law,[id,nation.id,government.id,successorId],['state','politics'],{predecessorId:government.id,successorId,sovereigntyChanged:false})
+    record(world,tile,'government-changed',law,[id,nation.id,government.id,successorId],['state','politics'],{predecessorId:government.id,successorId,sovereigntyChanged:false},index)
    }
   }
  }
