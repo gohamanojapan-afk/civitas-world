@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24T",
-  "previousVerifiedCommit": "776297ff132da67a32ed53555247e767d3477fc3",
-  "addedFunctions": 519,
-  "addedTests": 647,
-  "previousVerifiedAddedTests": 638,
+  "phase": "ME-24U",
+  "previousVerifiedCommit": "b8a8c1d0d42b7094e0dd4ff73dcbb3f0954b9d2c",
+  "addedFunctions": 520,
+  "addedTests": 652,
+  "previousVerifiedAddedTests": 647,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24U verify credit and industry CI and connect recipe quantities to ledger",
+  "next": "ME-24V same-bank settlement and residual parameter review",
   "limitations": [
-    "Bilateral same-currency dedicated subaccounts only; industrial inventory uses caller-defined commodity IDs and integer units, actual recipes and extraction-to-output constraints supplied externally; remaining coefficient review pending"
+    "Ordered integer batch production; external recipe eligibility, units and shared labor/funding/transport allocations required; no autonomous allocation; bilateral credit only; remaining coefficients and full integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "b8a8c1d0d42b7094e0dd4ff73dcbb3f0954b9d2c"
+  "pendingVerificationCommit": "be83a2a0bf667bdef37b25a69fed0c157c3e9602"
 }
