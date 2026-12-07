@@ -7,6 +7,7 @@ import {applyAnnualTileDynamics} from './annual-tile-dynamics.mjs'
 import {annualResourceProposal,applyAnnualResources,annualFarmWaterAllocations} from './annual-resources.mjs'
 import {updateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {applyAnnualSocialProfiles} from './annual-social.mjs'
+import {applyPrototypeEconomicTransitions} from './prototype-economic-transitions.mjs'
 import {planPrototypeBarter,applyPrototypeInternational,validatePrototypeRegions} from './prototype-international.mjs'
 import {validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {applyPrototypeSettlements} from './prototype-settlements.mjs'
@@ -97,6 +98,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  updateAnnualPopulationGroups(world,nextWorld,before,ledger.snapshot(),requests,transfers,populationPlan)
  applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy,exchanges)
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
+ if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true)applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
  if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),ledger.snapshot().population)
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
