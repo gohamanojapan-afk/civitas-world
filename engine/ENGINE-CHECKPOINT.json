@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25P",
+  "phase": "ME-25Q",
   "previousVerifiedCommit": "383dbb2b493448a885350f2fa53a08f3abda93fa",
-  "addedFunctions": 586,
-  "addedTests": 760,
+  "addedFunctions": 594,
+  "addedTests": 769,
   "previousVerifiedAddedTests": 760,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25Q review SM14–18 remaining source coefficients and expand atomic state integration beyond existing economic and soil flows",
+  "next": "ME-25R connect SM16–18 residual source coefficients",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -26,10 +26,11 @@
     "SM11 ten source coefficients connected; identity gain combination provisional; adjustment duration diagnostics only, no state creation or political event mutation",
     "SM12 separate memories and six driver multipliers connected; structural target weights and baseline external; no treaty or event mutation",
     "Explicit inactive historical soil tiles can join stored annual atomic commit; no default update of all tiles, no new stock IDs, at least one active agricultural tile still required",
-    "SM13 aggregate cost, fatigue, recovery and loyalty rate multipliers, abstract intervention rate, four world-war scale weights connected; estimated costs not actual ledger posts; recovery scaling provisional; fixed three-failure criterion inherited from SM10"
+    "SM13 aggregate cost, fatigue, recovery and loyalty rate multipliers, abstract intervention rate, four world-war scale weights connected; estimated costs not actual ledger posts; recovery scaling provisional; fixed three-failure criterion inherited from SM10",
+    "SM14 frontier rates and candidate multipliers connected, historical 1.3 excluded; recovery potential/autonomy rate interpretation provisional; SM15 research exponents and conditional early multiplier connected, resource allocation external"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "b64410e204d22a3b110c8af4cf9167fdbd6dfbd7",
   "lastConfirmedCI": {
     "runId": 47761453941,
     "tests": 798,
