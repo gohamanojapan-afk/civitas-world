@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {applyPrototypeOccupation,considerPrototypeOccupation,validatePrototypeOccupation} from '../../controller/prototype-occupation.mjs';
+import {applyPrototypeOccupation,considerPrototypeOccupation,validatePrototypeOccupation,updatePrototypeOccupationAdministration} from '../../controller/prototype-occupation.mjs';
 import {applyPrototypeInternational} from '../../controller/prototype-international.mjs';
 import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs';
 import {createAnnualSocialProfile} from '../../controller/annual-social.mjs';
@@ -28,4 +28,17 @@ test('abstract autonomous outcome requires an active war and does not erase the 
  for(let y=2;y<2000;y++){w.year=y;if(considerPrototypeOccupation(w,war,a,b,ta,tb,1,0))break}
  assert.equal(ta.effectiveControllerId,'b');assert.equal(a.status,'active');assert.equal(ta.legalOwnerId,'a');
  validatePrototypePoliticalState(w);
+});
+test('original city can be occupied while lineage and authority remain distinct',()=>{
+ const w=fixture(),[a,b]=w.entities.nations,[ta,tb]=w.tiles,war=w.entities.wars[0];
+ a.originalCivilizationId='civilization';w.entities.civilizations=[{id:'civilization',originTileId:'a',originalCityId:'city',authorityId:'authority'}];
+ w.entities.settlements=[{id:'city',tileId:'a'}];w.entities.authorities=[{id:'authority',seatSettlementId:'city',profile:[50,50,50,50,50,50]}];
+ const before=structuredClone(w.entities.authorities);
+ for(let y=2;y<2000;y++){w.year=y;if(considerPrototypeOccupation(w,war,a,b,ta,tb,1,0))break}
+ const o=w.entities.occupations[0];assert.equal(o.authorityContinuity.authorityId,'authority');assert.deepEqual(w.entities.authorities,before);
+ assert.equal(ta.legalOwnerId,'a');assert.equal(ta.effectiveControllerId,'b');assert.equal(w.entities.civilizations[0].originTileId,'a');
+ updatePrototypeOccupationAdministration(w);assert.ok(o.administration.capacity>0&&o.administration.capacity<1);assert.equal(o.administration.taxRevenue,null);
+ const capacity=o.administration.capacity;w.year++;ta.annualSocial.foodDisrupted=true;updatePrototypeOccupationAdministration(w);
+ assert.ok(o.administration.capacity>capacity);assert.equal(o.administration.serviceCapacity,0);
+ applyPrototypeInternational(w,[],{warEffects:true});assert.equal(o.status,'ended');assert.equal(o.authorityContinuity.occupationEndedYear,w.year);assert.deepEqual(w.entities.authorities,before);
 });
