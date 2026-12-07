@@ -7,6 +7,8 @@ on:
       - 'scripts/audit-geography-semantics.py'
       - '.github/workflows/geo-09.yml'
       - 'world/geography-reference.mjs'
+      - 'world/geography-model-inputs.mjs'
+      - 'scripts/test-geography-model-inputs.mjs'
       - 'world/integrated-geography-reference.mjs'
       - 'world/basin-reference.mjs'
       - 'scripts/test-geography-reference.mjs'
@@ -33,6 +35,7 @@ jobs:
           node-version: '22'
       - run: node scripts/test-geography-reference.mjs
       - run: node scripts/test-integrated-geography-reference.mjs
+      - run: node scripts/test-geography-model-inputs.mjs
 
       - run: node --expose-gc scripts/benchmark-geography-reference.mjs
 
