@@ -1,0 +1,54 @@
+// SM07/SM13: abstract territorial control is distinct from legal sovereignty.
+// No combat implementation, forced cultural integration, or legal annexation.
+import {assessTerritorialControl} from '../codex/src/governance-laws.mjs'
+import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
+import {seededScenarioDraw as draw} from './seeded-draw.mjs'
+const uid=(...a)=>JSON.stringify(a)
+function record(w,t,r,kind){
+ const regionIds=t.regionId?[t.regionId]:[]
+ const law=assessTerritorialControl({legalTitle:false,militaryControl:kind==='territory-occupied',administrativeControl:false,residentSupport:false})
+ w.annualChronicle.push({...describeHistoricalEvent({eventId:uid(kind,r.id,w.year),start:w.year,end:w.year,fields:['state','politics'],regionIds,affectedRegionIds:regionIds,subjectIds:[r.ownerId,r.controllerId,t.id]}),kind,assessmentLawId:law.lawId,occupationId:r.id,warId:r.warId,legalTitleChanged:false})
+}
+export function validatePrototypeOccupation(w){
+ const tiles=new Map(w.tiles.map(t=>[t.id,t])),states=new Map((w.entities?.nations??[]).map(n=>[n.id,n])),wars=new Map((w.entities?.wars??[]).map(r=>[r.id,r])),active=new Map(),ids=new Set()
+ for(const r of w.entities?.occupations??[]){
+  const t=tiles.get(r.tileId),war=wars.get(r.warId)
+  if(typeof r.id!=='string'||!r.id||ids.has(r.id)||!t||!war||r.ownerId===r.controllerId||!states.has(r.ownerId)||!states.has(r.controllerId)||!war.parties.includes(r.ownerId)||!war.parties.includes(r.controllerId)||!Number.isSafeInteger(r.startYear)||r.startYear<war.startYear||r.startYear>w.year||!['active','ended'].includes(r.status))throw RangeError('invalid occupation reference')
+  ids.add(r.id)
+  if(r.status==='active'){
+   if(active.has(t.id)||war.status!=='active'||states.get(r.ownerId).status!=='active'||states.get(r.controllerId).status!=='active'||t.legalOwnerId!==r.ownerId||t.effectiveControllerId!==r.controllerId)throw RangeError('invalid active occupation')
+   active.set(t.id,r)
+  }else if(!Number.isSafeInteger(r.endedYear)||r.endedYear<r.startYear||r.endedYear>w.year)throw RangeError('invalid occupation end')
+ }
+ for(const t of w.tiles)if(t.legalOwnerId!==t.effectiveControllerId&&states.get(t.legalOwnerId)?.structure==='local-state'&&!active.has(t.id))throw RangeError('unrecorded effective control')
+ return active
+}
+// Only verified opposing parties in an ongoing abstract war; an occupation
+// is not a conquest or a transfer of government, population, or property.
+export function applyPrototypeOccupation(w,war,tile,controllerId){
+ if(war.status!=='active'||!war.parties.includes(tile.legalOwnerId)||!war.parties.includes(controllerId)||tile.legalOwnerId===controllerId||tile.effectiveControllerId!==tile.legalOwnerId)throw RangeError('occupation requires active opposing states')
+ const states=new Map((w.entities.nations??[]).map(n=>[n.id,n]))
+ if(states.get(tile.legalOwnerId)?.status!=='active'||states.get(controllerId)?.status!=='active')throw RangeError('active states required')
+ const r={id:uid('occupation',tile.id,w.year),warId:war.id,tileId:tile.id,ownerId:tile.legalOwnerId,controllerId,startYear:w.year,status:'active'}
+ const rows=w.entities.occupations??=[]
+ if(rows.some(x=>x.id===r.id||x.tileId===tile.id&&x.status==='active'))throw RangeError('duplicate occupation')
+ rows.push(r);tile.effectiveControllerId=controllerId;record(w,tile,r,'territory-occupied')
+ return r
+}
+// Abstract provisional outcome using existing fatigue differential and
+// war-event scale only. No detailed battle or operational simulation.
+export function considerPrototypeOccupation(w,war,a,b,ta,tb,fa,fb){
+ if(a.originalCivilizationId||b.originalCivilizationId||Math.abs(fa-fb)<=.2)return null
+ const [loser,winner,t]=fa>fb?[a,b,ta]:[b,a,tb]
+ if(t.legalOwnerId!==loser.id||t.effectiveControllerId!==loser.id||draw(w.seed,w.year,war.id,'occupation-outcome')>=.05*Math.abs(fa-fb))return null
+ return applyPrototypeOccupation(w,war,t,winner.id)
+}
+export function endPrototypeOccupations(w,war){
+ const tiles=new Map(w.tiles.map(t=>[t.id,t]))
+ for(const r of w.entities.occupations??[])if(r.warId===war.id&&r.status==='active'){
+  const t=tiles.get(r.tileId)
+  if(!t||t.legalOwnerId!==r.ownerId||t.effectiveControllerId!==r.controllerId)throw RangeError('occupation mismatch on peace')
+  t.effectiveControllerId=r.ownerId;r.status='ended';r.endedYear=w.year
+  record(w,t,r,'occupation-ended')
+ }
+}
