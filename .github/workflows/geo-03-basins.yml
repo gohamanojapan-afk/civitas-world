@@ -134,6 +134,31 @@ jobs:
           assert.equal(next.regions.length,earth.regions.length);
           console.log(JSON.stringify({runtimeAppliedRegions:next.regions.length,changedTiles:changes,unchangedReferenceTiles:earth.tiles.length,localOnly:true}));
           JS
+      - name: Advance all eligible tiles using actual local reference bundle
+        run: |
+          node --max-old-space-size=6144 --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          import {loadPrototypeGeography} from './world/load-geography-runtime.mjs';
+          import {initializeScenarioState,advanceScenarioState} from './controller/prototype-core.mjs';
+          import {settlementMarkers} from './world/settlement-observer.mjs';
+          const geo=await loadPrototypeGeography(async p=>JSON.parse(await readFile(p,'utf8')),{localBundle:'/tmp/civitas-full-geography.json',activateInitialRegions:true});
+          const started=performance.now();
+          const opening=initializeScenarioState(geo,{allHabitable:true,international:true,genesis:true,geographicEconomy:true,settlementDevelopment:true,populationMobility:true,warEffects:true});
+          assert.equal(opening.world.tiles.length,28566);
+          assert.equal(opening.world.waterBasins.length,16397);
+          assert(opening.world.mineralDeposits.length>0);
+          assert(opening.world.prototypeTransportLinks.length>0);
+          const next=advanceScenarioState(opening,geo,1);
+          assert.equal(next.world.year,1);
+          assert.equal(next.ledgerCheckpoint.journal.length,1);
+          assert.equal(next.world.tiles.length,28566);
+          assert.equal(next.world.waterBasins.length,16397);
+          assert(next.world.waterBasins.every(b=>Number.isFinite(b.stock)&&b.stock>=0));
+          assert(next.world.mineralDeposits.every(d=>geo.runtime.reference.resourceEvidence(d.tileId).mineralOccurrenceIds.includes(d.evidenceId)));
+          assert(settlementMarkers(next.world).length>=6);
+          console.log(JSON.stringify({fullReferenceAutonomousYear:true,activeTiles:next.world.tiles.length,basins:next.world.waterBasins.length,scenarioDeposits:next.world.mineralDeposits.length,transportLinks:next.world.prototypeTransportLinks.length,settlements:settlementMarkers(next.world).length,elapsedMs:Math.round(performance.now()-started),historicalQuantitiesProvisional:true}));
+          JS
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'
