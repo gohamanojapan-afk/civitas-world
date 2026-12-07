@@ -17,13 +17,14 @@ function append(world,registry,entity,index){
  const rows=world.entities[registry]??=[]
  if(index?index.byRegistry.get(registry)?.has(entity.id):rows.some(x=>x.id===entity.id))throw new RangeError('duplicate entity')
  rows.push(entity)
- if(index){if(!index.byRegistry.has(registry))index.byRegistry.set(registry,new Map());index.byRegistry.get(registry).set(entity.id,entity);if(entity.originTileId!==undefined){if(!index.origins.has(registry))index.origins.set(registry,new Set());index.origins.get(registry).add(entity.originTileId);if(registry==='religions')index.religionCounts.set(entity.originTileId,(index.religionCounts.get(entity.originTileId)??0)+1)}}
+ if(index){if(!index.byRegistry.has(registry))index.byRegistry.set(registry,new Map());index.byRegistry.get(registry).set(entity.id,entity);if(entity.originTileId!==undefined){if(!index.origins.has(registry))index.origins.set(registry,new Set());index.origins.get(registry).add(entity.originTileId);if(registry==='religions')index.religionCounts.set(entity.originTileId,(index.religionCounts.get(entity.originTileId)??0)+1);if(registry==='parties'){index.partyCounts.set(entity.originTileId,(index.partyCounts.get(entity.originTileId)??0)+1);if(entity.status==='active')index.activePartyScopes.add(JSON.stringify([entity.originTileId,entity.stateId]))}}}
 }
 export function createPrototypeEventIndex(world){
  const byRegistry=new Map(),origins=new Map()
  for(const registry of ['nations','governments','religions','parties']){const rows=world.entities?.[registry]??[];byRegistry.set(registry,new Map(rows.map(r=>[r.id,r])));origins.set(registry,new Set(rows.map(r=>r.originTileId).filter(x=>x!==undefined)))}
  const religionCounts=new Map();for(const r of world.entities?.religions??[])religionCounts.set(r.originTileId,(religionCounts.get(r.originTileId)??0)+1)
- return {byRegistry,origins,religionCounts,community:new Set((world.entities?.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId)),pending:new Map((world.stateFormationReviews??[]).filter(r=>r.status==='pending').map(r=>[r.tileId,r])),eventIds:new Set((world.annualChronicle??[]).map(e=>e.eventId))}
+ const partyCounts=new Map(),activePartyScopes=new Set();for(const r of world.entities?.parties??[]){partyCounts.set(r.originTileId,(partyCounts.get(r.originTileId)??0)+1);if(r.status==='active')activePartyScopes.add(JSON.stringify([r.originTileId,r.stateId]))}
+ return {byRegistry,origins,religionCounts,partyCounts,activePartyScopes,community:new Set((world.entities?.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId)),pending:new Map((world.stateFormationReviews??[]).filter(r=>r.status==='pending').map(r=>[r.tileId,r])),eventIds:new Set((world.annualChronicle??[]).map(e=>e.eventId))}
 }
 // Only the detached closing world is mutated. The annual controller persists
 // it with the exact stock ledger or discards all changes on failure.
@@ -51,8 +52,9 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  candidates.push({kind:'religion',law:religion})
  // Party formation is a real political organization change, not a revolution.
  // No unsupported inference that a selected revolution necessarily succeeds.
- const partyEligible=organization&&residents>0&&tile.legalOwnerId!==null&&!exists('parties')
- const party=evaluatePartyFormation({conditions:[{id:'organized-state-community',met:partyEligible}],factors:{commonIdeas:profile.support[0],potentialSupporters:residents*profile.support[0],leadership:profile.authority,organization:profile.social[0],funding:profile.capital},hazardPerYear:configuredIdeologyBirthHazard({eligible:partyEligible,primordial:false,base:.08,knowledge:profile.social[2],communication:profile.social[0],grievance:1-food,experience:profile.authority,diversity:.5,alpha:1,beta:1,a:1,b:1,c:1})})
+ const partyCount=index?(index.partyCounts.get(id)??0):(world.entities.parties??[]).filter(r=>r.originTileId===id).length
+ const partyEligible=organization&&residents>0&&tile.legalOwnerId!==null
+ const party=evaluatePartyFormation({conditions:[{id:'organized-state-community',met:partyEligible}],factors:{commonIdeas:profile.support[0],potentialSupporters:residents*profile.support[0],leadership:profile.authority,organization:profile.social[0],funding:profile.capital},hazardPerYear:configuredIdeologyBirthHazard({eligible:partyEligible,primordial:false,base:.08/(1+partyCount),knowledge:profile.social[2],communication:profile.social[0],grievance:1-food,experience:profile.authority,diversity:.5,alpha:1,beta:1,a:1,b:1,c:1})})
  candidates.push({kind:'party',law:party})
  // A selected revolution is an attempt, not success. One political event
  // competes with religion and party formation per tile/year. Prototype
@@ -61,7 +63,7 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  const nation=candidateNation?.status==='active'?candidateNation:null
  const candidateGovernment=index?index.byRegistry.get('governments')?.get(nation?.governmentId):(world.entities.governments??[]).find(x=>x.id===nation?.governmentId)
  const government=candidateGovernment?.status==='active'?candidateGovernment:null
- const organized=exists('parties'),legitimacy=profile.government.performanceLegitimacy
+ const organized=index?index.activePartyScopes.has(JSON.stringify([id,tile.legalOwnerId])):(world.entities.parties??[]).some(p=>p.originTileId===id&&p.stateId===tile.legalOwnerId&&p.status==='active'),legitimacy=profile.government.performanceLegitimacy
  const opposition=profile.support[1],power=opposition*profile.social[0],crisis=1-food,reform=profile.government.institutionTrust
  const eligible=!!nation&&!!government&&government.formedYear<year&&organized&&residents>0
  const revolution=evaluateRevolution({conditions:[{id:'organized-opposition-and-existing-government',met:eligible}],factors:{populationSupport:opposition,organization:profile.social[0],effectivePower:power,governmentLegitimacy:legitimacy,reformPossibility:reform,socialCrisis:crisis},hazardPerYear:configuredRevolutionAssessment({eligible,support:opposition,base:.04,sensitivity:5,revolutionUtility:power+crisis*(1-reform),statusQuoUtility:legitimacy}).hazard})
