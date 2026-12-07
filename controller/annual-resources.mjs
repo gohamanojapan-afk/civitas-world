@@ -28,7 +28,7 @@ export function annualResourceProposal(world,ledger,requests={}){
  }
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
  for(const [id,r] of forestRows){
-  keys(r,['id','harvest','damage','planting','overrides'])
+  keys(r,['id','harvest','damage','planting','overrides','inventoryId'])
   const f=tiles.get(id)?.environment?.forest;if(!f)throw new RangeError('missing historical forest')
   const grown=logisticGrowthAfter(f.biomass,sm16ParameterValues(r.overrides??{}).forestRegeneration,f.capacity,1)
   // Annual split: natural growth, then realized removals, then planting.
@@ -36,6 +36,7 @@ export function annualResourceProposal(world,ledger,requests={}){
   const removed=finite(nonnegative(r.harvest,'harvest')+nonnegative(r.damage,'damage'),'removal')
   const next=finite(grown-removed+nonnegative(r.planting,'planting'),'biomass')
   if(removed>grown||next>f.capacity||f.area===0&&next>0)throw new RangeError('forest stock bounds')
+  if(r.inventoryId!==undefined){const harvest=count(r.harvest,'timber harvest');if(r.inventoryId!=='wood:'+id||!ledger.industrialInventory?.has(r.inventoryId))throw new RangeError('matching timber inventory required');if(harvest)operations.push({kind:'industrialStockFlow',source:r.inventoryId,produced:harvest,consumed:0,discarded:0})}
   updates.forests.push({id,biomass:next})
  }
  const deposits=index(world.mineralDeposits??[],'deposits')

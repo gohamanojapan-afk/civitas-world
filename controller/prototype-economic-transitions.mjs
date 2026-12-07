@@ -17,7 +17,8 @@ export function applyPrototypeEconomicTransitions(w,recipes,results,exchanges){
  const tiles=new Map(w.tiles.map(t=>[t.id,t])),deposits=new Map((w.mineralDeposits??[]).map(d=>[d.inventoryId??'ore-stock',d]))
  const rows=w.entities.industries??=[],byRecipe=new Map(rows.map(r=>[r.recipeId,r])),actual=new Map(results.map(r=>[r.id,r.batches]))
  for(const recipe of recipes){
-  const d=recipe.inputs.length===1?deposits.get(recipe.inputs[0].id):null
+  const source=recipe.inputs.length===1?recipe.inputs[0].id:null
+  const d=source?(deposits.get(source)??(source.startsWith('wood:')?{tileId:source.slice(5)}:null)):null
   if(!d||!tiles.has(d.tileId)||!actual.has(recipe.id))continue
   const batches=actual.get(recipe.id)
   if(!Number.isSafeInteger(batches)||batches<0)throw RangeError('realized industry output')

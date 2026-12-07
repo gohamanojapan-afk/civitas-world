@@ -295,3 +295,16 @@ test('journal validation cache accepts exact emitted checkpoint and rejects muta
  cp.journal[0][1]='[]'
  assert.throws(()=>ConservationLedger.restore(cp),/fingerprint/)
 })
+
+test('renewable local timber feeds industry and conserves biomass and goods',()=>{
+ const s=initializeScenarioState(geo,{international:true,genesis:true,activeTiles:12,productiveInvestment:true,settlementDevelopment:true,annualExtraction:0}),t=s.world.tiles[0],id='wood:'+t.id,goods='goods:'+t.id
+ const plan=planScenarioYear(s,geo);assert.equal(plan.environment.resources.forests.find(r=>r.id===t.id).harvest,1)
+ const n=advanceScenarioState(s,geo,1),u=n.world.tiles[0]
+ assert.ok(u.environment.forest.biomass<t.environment.forest.biomass)
+ assert.equal(n.ledgerCheckpoint.state.industrialInventory.get(id),0)
+ assert.equal(n.ledgerCheckpoint.state.industrialInventory.get(goods),2)
+ assert.ok(n.world.entities.industries.some(r=>r.recipeId==='woodcraft:'+t.id&&r.annualBatches===1))
+ const bad=structuredClone(plan.environment);bad.resources.forests.find(r=>r.id===t.id).inventoryId='wood:wrong'
+ assert.throws(()=>commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,bad,plan.dynamics,plan.populationPlan,plan.socialPolicy),/matching timber/)
+ assert.equal(s.world.year,0)
+})
