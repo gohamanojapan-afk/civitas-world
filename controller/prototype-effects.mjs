@@ -98,12 +98,13 @@ export function validatePrototypePoliticalState(world){
   if(typeof i.id!=='string'||!i.id||ids.has(i.id)||!religion||!tiles.has(i.tileId)||!Number.isSafeInteger(i.formedYear)||i.formedYear<=religion.formedYear||i.formedYear>world.year||!['active','ended'].includes(i.status))throw RangeError('invalid religious organization')
   ids.add(i.id)
  }
- const governmentById=new Map(governments.map(g=>[g.id,g])),nationById=new Map(nations.map(n=>[n.id,n]))
+ const governmentById=new Map(governments.map(g=>[g.id,g])),nationById=new Map(nations.map(n=>[n.id,n])),activeGovernmentCount=new Map()
+ for(const g of governments)if(g.status==='active')activeGovernmentCount.set(g.stateId,(activeGovernmentCount.get(g.stateId)??0)+1)
  for(const n of nations)if(n.structure==='local-state'){
   if(n.status==='absorbed'){const old=governmentById.get(n.governmentId);if(!old||old.status!=='ended'||!nationById.has(n.absorbedBy))throw new RangeError('invalid absorbed state');continue}
   if(!Array.isArray(n.tileIds)||!n.tileIds.length||new Set(n.tileIds).size!==n.tileIds.length||n.status!=='active')throw new RangeError('local state shape')
   const g=governmentById.get(n.governmentId)
-  if(n.tileIds.some(id=>!tiles.has(id)||tiles.get(id).legalOwnerId!==n.id||tiles.get(id).effectiveControllerId!==n.id)||!g||g.stateId!==n.id||g.status!=='active'||governments.filter(x=>x.stateId===n.id&&x.status==='active').length!==1)throw new RangeError('inconsistent local state')
+  if(n.tileIds.some(id=>!tiles.has(id)||tiles.get(id).legalOwnerId!==n.id||tiles.get(id).effectiveControllerId!==n.id)||!g||g.stateId!==n.id||g.status!=='active'||activeGovernmentCount.get(n.id)!==1)throw new RangeError('inconsistent local state')
  }
  for(const g of governments)if(g.predecessorId){const p=governmentById.get(g.predecessorId);if(!p||p.stateId!==g.stateId||p.status!=='ended'||p.endedYear!==g.formedYear)throw new RangeError('inconsistent government succession')}
  for(const t of world.tiles)if(nationById.get(t.legalOwnerId)?.structure==='local-state'&&!nationById.get(t.legalOwnerId).tileIds.includes(t.id))throw new RangeError('unregistered local territory')
