@@ -26,3 +26,14 @@ test('title dilution compares supplied factors without revoking title',()=>{
  const x={...b,titleId:'t',issuerId:'i',priorAssessmentRef:'p',currentAssessmentRef:'c',grantPolicyRef:'g',before:{issuer:1,recipient:1,trust:1,scarcity:1},after:{issuer:1,recipient:1,trust:.5,scarcity:.5}};
  const r=m.evaluateTitleDilution(x);assert.equal(r.before,1);assert.equal(r.after,.25);assert.equal(r.change,-.75);assert.equal(r.automaticTitleRevocation,false);
 });
+
+test('short-term benefit and authority loss remain separate',()=>{
+ const x={...b,issuerId:'i',appointmentRef:'a',benefitAssessmentRef:'b',lossAssessmentRef:'l',coefficientRef:'c',immediateBenefit:10,current:.5,achievement:0,loss:1,alpha:1,beta:1,years:1};
+ const r=m.evaluateAppointmentAbuse(x);assert.equal(r.immediateBenefit,10);assert.ok(r.proposedAuthority<.5);assert.equal(r.automaticRevocation,false);
+ assert.equal(m.evaluateAppointmentAbuse({...x,conditions:[{id:'external',met:false}]}).proposedAuthority,null);
+});
+test('counter authority preserves independent layers and incumbent',()=>{
+ const profile=v=>({capacity:Array(6).fill(v),recognition:Array(6).fill(v),influence:Array(6).fill(v)});
+ const x={...b,incumbentAuthorityId:'a',challengerAuthorityId:'b',competitionAssessmentRef:'c',recognitionRef:'r',decisionRef:'d',cause:'sanction',incumbent:profile(.5),challenger:profile(.8),conditionsConfirmed:true};
+ const r=m.evaluateCounterAuthority(x);assert.equal(r.automaticReplacement,false);assert.equal(r.challenger.influence[0],.8);assert.equal(m.evaluateCounterAuthority({...x,conditionsConfirmed:false}).hazard,0);
+});
