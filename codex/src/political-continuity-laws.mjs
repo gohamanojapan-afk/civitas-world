@@ -16,8 +16,8 @@ export function evaluateCoalitionDissolution(x){
 export function evaluatePartyContinuity(x){
  const r=refs(x,['partyId','archiveRef','organizationRef','financialLedgerRef','assessmentRef']);
  if(!['dormancy','revival','dissolution','suppression-review'].includes(x.mode))throw new TypeError('mode');
- if(!Number.isSafeInteger(x.members)||x.members<0)throw new RangeError('members');
- return propose('PARTY-CONTINUITY',x,{...r,mode:x.mode,members:x.members,preservePartyId:true,preserveHistory:true,automaticSupportLoss:false},'propose-party-continuity-review');
+ if(x.members===undefined&&x.supporters===undefined||x.members!==undefined&&(!Number.isSafeInteger(x.members)||x.members<0)||x.supporters!==undefined&&(!Number.isSafeInteger(x.supporters)||x.supporters<0))throw new RangeError('members or supporters');
+ return propose('PARTY-CONTINUITY',x,{...r,mode:x.mode,members:x.members??null,...(x.supporters===undefined?{}:{supporters:x.supporters}),preservePartyId:true,preserveHistory:true,automaticSupportLoss:false},'propose-party-continuity-review');
 }
 export function evaluateForeignPartySupport(x){
  const r=refs(x,['partyId','supporterId','supportLedgerRef','decisionRef']);
