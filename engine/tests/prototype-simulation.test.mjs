@@ -33,7 +33,7 @@ test('zero harvest produces observed shortage and endogenous mortality without s
 
 test('selected state formation reviews are deterministic and never transfer sovereignty',async t=>{
  const dir=await mkdtemp(join(tmpdir(),'civitas-review-'));t.after(()=>rm(dir,{recursive:true,force:true}))
- const p=join(dir,'world.json');await startScenario(p,geo,{seed:42,stateFormationReview:true})
+ const p=join(dir,'world.json');await startScenario(p,geo,{seed:42,stateFormationReview:true,majorEvents:false})
  const final=await runScenarioYears(p,geo,100)
  const reviews=final.world.stateFormationReviews??[]
  assert.ok(reviews.length>0)
@@ -53,4 +53,16 @@ test('prototype CLI initializes advances and reads saved world',async t=>{
  assert.equal((await run('init',save)).year,0)
  assert.equal((await run('run',save,'2')).year,2)
  const status=await run('status',save);assert.equal(status.year,2);assert.equal(status.tiles.length,2)
+})
+
+test('major events commit actual state and religion and party registries on expanded geography',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'civitas-effects-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const p=join(dir,'world.json');await startScenario(p,geo,{activeTiles:12})
+ const final=await runScenarioYears(p,geo,100),w=final.world
+ assert.equal(w.tiles.length,12);assert.ok(w.entities.nations?.length>0&&w.entities.religions?.length>0&&w.entities.parties?.length>0)
+ for(const n of w.entities.nations){const tile=w.tiles.find(t=>t.id===n.tileIds[0]);assert.equal(tile.legalOwnerId,n.id);assert.equal(tile.effectiveControllerId,n.id);assert.ok(w.entities.governments.some(g=>g.id===n.governmentId&&g.stateId===n.id))}
+ assert.ok(w.annualChronicle.some(e=>e.kind==='state-formed'));assert.ok(w.annualChronicle.some(e=>e.kind==='religion-formed'&&e.automaticConversion===false))
+ assert.ok(w.annualChronicle.some(e=>e.kind==='party-formed'&&e.governmentChanged===false))
+ assert.deepEqual(await loadAnnualCheckpoint(p),final)
+ console.log(JSON.stringify({activeTiles:w.tiles.length,years:w.year,nations:w.entities.nations.length,religions:w.entities.religions.length,parties:w.entities.parties.length}))
 })
