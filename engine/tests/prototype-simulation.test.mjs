@@ -30,3 +30,14 @@ test('zero harvest produces observed shortage and endogenous mortality without s
  assert.ok(final.world.tiles.every(t=>t.annualSocial.government.governmentSupport<.5))
  assert.equal(new Set(final.world.annualChronicle.map(e=>e.eventId)).size,final.world.annualChronicle.length)
 })
+
+test('selected state formation reviews are deterministic and never transfer sovereignty',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'civitas-review-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const p=join(dir,'world.json');await startScenario(p,geo,{seed:42,stateFormationReview:true})
+ const final=await runScenarioYears(p,geo,100)
+ const reviews=final.world.stateFormationReviews??[]
+ assert.ok(reviews.length>0)
+ assert.equal(new Set(reviews.map(r=>r.tileId)).size,reviews.length)
+ for(const r of reviews){assert.equal(r.status,'pending');assert.equal(r.committed,false);assert.equal(r.law.eligible,true);assert.ok(r.draw<r.probability);assert.ok(final.world.annualChronicle.some(e=>e.eventId===r.id&&e.formationCommitted===false))}
+ assert.ok(final.world.tiles.every(t=>t.legalOwnerId===null&&t.effectiveControllerId===null))
+})
