@@ -90,12 +90,37 @@ test('128 active tiles advance 20 years; registry and population identities rema
  assert.equal(s.world.year,0)
  console.log(JSON.stringify({activeTiles:128,years:20,nations:next.world.entities.nations?.length??0,events:next.world.annualChronicle.length}))
 })
-test('political change retains state identity and old government history',()=>{
- const s=initializeScenarioState(geo,{activeTiles:12}),next=advanceScenarioState(s,geo,150)
- const events=next.world.annualChronicle.filter(e=>e.kind==='government-changed')
- assert.ok(events.length>0)
- for(const e of events){const old=next.world.entities.governments.find(g=>g.id===e.predecessorId),successor=next.world.entities.governments.find(g=>g.id===e.successorId);assert.equal(old.status,'ended');assert.equal(old.stateId,successor.stateId);assert.equal(e.sovereigntyChanged,false);assert.ok(next.world.annualChronicle.some(a=>a.kind==='revolution-attempt'&&a.start===e.start&&a.succeeded&&a.subjectIds.includes(old.id)))}
- validatePrototypePoliticalState(next.world)
- const corrupt=structuredClone(next.world);corrupt.entities.nations[0].governmentId='missing';assert.throws(()=>validatePrototypePoliticalState(corrupt),/local state/)
- console.log(JSON.stringify({years:150,governmentChanges:events.length,attempts:next.world.annualChronicle.filter(e=>e.kind==='revolution-attempt').length}))
+test('political change retains state identity and old government history',async t=>{
+ // A controlled starting scenario, not a scripted event: an existing
+ // local government and opposition, with shortage and low legitimacy.
+ // Choose fixed draws to cover the success and failure branches of the
+ // unchanged numerical hazard and the separate provisional outcome.
+ const dir=await mkdtemp(join(tmpdir(),'civitas-revolution-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const {initializeAnnualCheckpoint}=await import('../../controller/annual-checkpoint.mjs')
+ for(const succeeds of [true,false]){
+  const tileId=initializeScenarioState(geo).world.tiles[0].id
+  let seed=0
+  while(seed<100000&&(seededScenarioDraw(seed,1,tileId,'major-event')>=.02||(succeeds?seededScenarioDraw(seed,1,tileId,'revolution-outcome')>=.5:seededScenarioDraw(seed,1,tileId,'revolution-outcome')<=.99)))seed++
+  assert.ok(seed<100000)
+  const s=initializeScenarioState(geo,{seed,potentialYieldPerKm2:0,birthRate:0,baseMortality:0,shortageMortality:0})
+  const tile=s.world.tiles[0],profile=tile.annualSocial
+  tile.legalOwnerId='fixture-state';tile.effectiveControllerId='fixture-state'
+  s.world.entities.nations=[{id:'fixture-state',foundingYear:0,tileIds:[tile.id],governmentId:'fixture-government',structure:'local-state',status:'active'}]
+  s.world.entities.governments=[{id:'fixture-government',stateId:'fixture-state',formedYear:0,regime:'unspecified',status:'active'}]
+  s.world.entities.parties=[{id:'fixture-party',originTileId:tile.id,stateId:'fixture-state',formedYear:0,status:'active'}]
+  s.world.entities.religions=[{id:'fixture-religion',originTileId:tile.id,formedYear:0,doctrine:Array(12).fill(50),status:'active'}]
+  profile.support=[.1,.9];profile.social=Array(6).fill(.9);profile.government.performanceLegitimacy=.1;profile.government.institutionTrust=.1
+  const p=join(dir,String(succeeds)+'.json');await initializeAnnualCheckpoint(p,s)
+  const next=await runScenarioYears(p,geo,1),w=next.world
+  const attempt=w.annualChronicle.find(e=>e.kind==='revolution-attempt'&&e.subjectIds.includes('fixture-state'))
+  assert.ok(attempt);assert.equal(attempt.succeeded,succeeds)
+  const e=w.annualChronicle.find(e=>e.kind==='government-changed'&&e.subjectIds.includes('fixture-state'))
+  const nation=w.entities.nations.find(n=>n.id==='fixture-state'),old=w.entities.governments.find(g=>g.id==='fixture-government')
+  assert.equal(w.tiles[0].legalOwnerId,'fixture-state')
+  if(succeeds){assert.ok(e);const successor=w.entities.governments.find(g=>g.id===e.successorId);assert.equal(old.status,'ended');assert.equal(old.stateId,successor.stateId);assert.equal(nation.governmentId,successor.id);assert.equal(e.sovereigntyChanged,false)}
+  else{assert.equal(e,undefined);assert.equal(old.status,'active');assert.equal(nation.governmentId,old.id)}
+  validatePrototypePoliticalState(w);assert.deepEqual(await loadAnnualCheckpoint(p),next)
+  const corrupt=structuredClone(w);corrupt.entities.nations[0].governmentId='missing';assert.throws(()=>validatePrototypePoliticalState(corrupt),/local state/)
+ }
+ console.log(JSON.stringify({governmentTransition:'success and failure verified through stored annual controller',preservedStateIdentity:true}))
 })
