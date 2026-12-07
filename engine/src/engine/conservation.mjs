@@ -1,4 +1,5 @@
 import { populationAfterFlows } from '../models/sm03.mjs'
+import { industrialInventoryAfter } from '../models/sm05.mjs'
 import { foodAfterFlows } from '../models/sm04.mjs'
 import { balanceSheetEquity, bankCreditProjection } from '../models/sm06.mjs'
 import { count } from '../models/numeric.mjs'
@@ -49,6 +50,8 @@ function normalize(operation) {
     case 'loseFoodInTransit':
     case 'extractResource':
       return [kind, identifier(operation.source), count(operation.amount, 'amount')]
+    case 'industrialStockFlow':
+      return [kind,identifier(operation.source),count(operation.produced,'produced'),count(operation.consumed,'consumed'),count(operation.discarded,'discarded')]
     case 'bilateralCredit':
       if (![operation.issued, operation.repaid].every(v => typeof v === 'bigint' && v >= 0n)) throw new RangeError('invalid credit amount')
       if (operation.bank === operation.borrower) throw new RangeError('distinct counterparties required')
@@ -80,6 +83,8 @@ function storedOperation(operation) {
     case 'loseFoodInTransit':
     case 'extractResource':
       return normalize({ kind, source: from, amount: to })
+    case 'industrialStockFlow':
+      return normalize({kind,source:from,produced:to,consumed:amount,discarded:equity})
     case 'bilateralCredit':
       if (![amount,equity].every(v => typeof v === 'string')) throw new TypeError('invalid journal credit amount')
       return normalize({kind,bank:from,borrower:to,issued:BigInt(amount),repaid:BigInt(equity)})
@@ -135,6 +140,10 @@ function apply(draft, [kind, from, to, amount, equity]) {
     case 'extractResource':
       draft.reserves.set(from, reserveAfterExtraction(recorded(draft.reserves, from), to))
       break
+    case 'industrialStockFlow':
+      if(!draft.industrialInventory)throw new RangeError('industrial inventory not configured')
+      draft.industrialInventory.set(from,industrialInventoryAfter(recorded(draft.industrialInventory,from),to,0,amount,0,equity))
+      break
     case 'bilateralCredit': {
       // Dedicated bilateral subaccounts: bank loan equals borrower debt,
       // bank deposit liability equals borrower deposit asset. Same currency.
@@ -158,13 +167,14 @@ export class ConservationLedger {
   #state
   #journal = new Map()
 
-  constructor({ population, food, inTransit, reserves, accounts }) {
+  constructor({ population, food, inTransit, reserves, accounts, industrialInventory }) {
     if (!(accounts instanceof Map)) throw new TypeError('accounts must be a Map')
     this.#state = {
       population: amounts(population, 'population'),
       food: amounts(food, 'food'),
       inTransit: amounts(inTransit, 'in-transit food'),
       reserves: amounts(reserves, 'reserves'),
+      ...(industrialInventory===undefined?{}:{industrialInventory:amounts(industrialInventory,'industrial inventory')}),
       accounts: new Map([...accounts].map(([id, { assets, liabilities, equity }]) =>
         [identifier(id), balancedSheet(assets, liabilities, equity)])),
     }
