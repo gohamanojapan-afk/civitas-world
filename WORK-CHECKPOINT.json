@@ -148,7 +148,9 @@
     "GEO-09 six original city markers verified CI 47782524988 success, GEO-01 47782492448 and integrated browser 47782555449 success; successor Pages 47782948561 success.",
     "GEO-07/09 observer local transport bundle loads existing permanent graph; explicit start/end tile selection, distance-minimal candidate restricted to 17 land arc samples per land edge, map overlay and distance summary. No historical road, actual access, or travel time inferred. Browser fixture CI 47783395681 pending.",
     "GEO-07/09 route preview browser CI 47783395681 passed both viewports with synthetic edge fixture; successor Pages 47783607623 success. ME-26I/J provides geographic-economy prototype and standard local bundle input; latest earlier numerical CI 47783609145 failed invalid basin fixture, current fixture source is corrected. No duplicate controller logic.",
-    "GEO-09 prepare-local-geography.py orchestrates existing basin/region, transport and resource builders in isolated temporary workspace, supports caller-owned archives and output-only local bundle, no Git upload or overwrite. MRDS path explicit; resource source requests remain existing scripts. Climate-only preparation CI 47784333100 pending; combined archive invocation not yet executed."
+    "GEO-09 prepare-local-geography.py orchestrates existing basin/region, transport and resource builders in isolated temporary workspace, supports caller-owned archives and output-only local bundle, no Git upload or overwrite. MRDS path explicit; resource source requests remain existing scripts. Climate-only preparation CI 47784333100 pending; combined archive invocation not yet executed.",
+    "GEO-09 climate-only local preparation command and integrated loader verified in CI 47784559466; subsequent controller test stopped at cross-line ReferenceError members. Latest numerical CI 47785061864 logged 28566 eligible active tiles, two years, 8228ms/year; three unrelated social/political tests failed. Browser CI 47785061785 success including 28566 tiles, year advance and reload; Pages 47785060006 success.",
+    "GEO-03/09 reuse existing real archive acquisition and GEO builders in one isolated complete bundle preparation in existing geo-03 workflow, then load all references and activate initial partition; no restricted bundle publication. Full archive CI pending (c7d39e968c36a562f6bf6216355dade4dde897dc)."
   ],
   "unverified": [
     "semantic classification",
@@ -169,7 +171,7 @@
     "full concept definitions",
     "full save validation",
     "settlement growth visualization",
-    "GEO: verify local preparation command and Pages, combined actual archive run when locally available. Cross-line geographic economy and urban stage integration, source redistribution clearance remain separate."
+    "GEO: full real-source local bundle CI and final Pages confirmation. Cross-line historical resource policy and urban transitions remain owning controller/model work; redistribution clearance remains outstanding."
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
