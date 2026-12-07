@@ -29,3 +29,10 @@ test('missing organization, blocked conditions and duplicate proposals cannot cr
  assert.throws(()=>applyPrototypeReligiousTransitions(w,[organization,organization]),/duplicate/);
  assert.equal(w.entities.institutions.length,0);
 });
+
+test('ended institutions cannot authorize a reform or schism',()=>{
+ const w=world();applyPrototypeReligiousTransitions(w,[organization]);w.year++;w.entities.institutions[0].status='ended';
+ assert.throws(()=>applyPrototypeReligiousTransitions(w,[reform]),/existing religious organization/);
+ assert.throws(()=>applyPrototypeReligiousTransitions(w,[schism]),/existing religious organization/);
+ assert.equal(w.entities.religions.length,1);assert.equal(w.entities.religions[0].doctrine[0],50);
+});
