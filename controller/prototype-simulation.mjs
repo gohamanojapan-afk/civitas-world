@@ -1,11 +1,12 @@
 import {readFile} from 'node:fs/promises'
-import {createFixedScenarioGeography,initializeScenarioState,planScenarioYear} from './prototype-core.mjs'
+import {loadPrototypeGeography} from '../world/load-geography-runtime.mjs'
+import {initializeScenarioState,planScenarioYear} from './prototype-core.mjs'
 import {initializeAnnualCheckpoint,commitStoredAnnualTick,loadAnnualCheckpoint} from './annual-checkpoint.mjs'
 import {count} from '../engine/src/models/numeric.mjs'
 export {initializeScenarioState,planScenarioYear} from './prototype-core.mjs'
-const load=n=>readFile(new URL('../world/data/'+n+'-v1.json',import.meta.url),'utf8').then(JSON.parse)
 export async function loadFixedScenarioGeography(){
- return createFixedScenarioGeography(...await Promise.all(['earth','climate','surface-fractions'].map(load)))
+ const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8').then(JSON.parse)
+ return loadPrototypeGeography(read,{local:{climate:'world/data/climate-v1.json'}})
 }
 export async function runScenarioYears(path,geography,years){
  count(years,'years');let state=await loadAnnualCheckpoint(path)
