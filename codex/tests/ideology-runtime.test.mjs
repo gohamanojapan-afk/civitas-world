@@ -15,7 +15,7 @@ test('independent ideas arise repeatedly without creating a party or state',()=>
 test('no resident community means no autonomous ideological formation',()=>{
  const w=fixture();w.entities.populationGroups[0].population=0;
  for(let y=1;y<100;y++){w.year=y;applyPrototypeIdeologies(w)}
- assert.equal(w.entities.ideologies,undefined);
+ assert.equal((w.entities.ideologies??[]).length,0);
 });
 test('political parties may arise repeatedly in the same tile without a fixed cap',()=>{
  const w=fixture(),t=w.tiles[0],profile=t.annualSocial;
