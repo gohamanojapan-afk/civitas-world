@@ -71,3 +71,5 @@ export async function saveConservationCheckpoint(path, ledger) {
 export async function loadConservationCheckpoint(path) {
   return decode(await readFile(path, 'utf8'))
 }
+
+export {encode as encodeConservationCheckpoint,decode as decodeConservationCheckpoint}

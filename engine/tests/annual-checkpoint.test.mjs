@@ -1,0 +1,17 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {ConservationLedger} from '../src/engine/conservation.mjs'
+import {encodeAnnualCheckpoint as encode,decodeAnnualCheckpoint as decode,initializeAnnualCheckpoint as initialize,loadAnnualCheckpoint as load,commitStoredAnnualTick as tick} from '../../controller/annual-checkpoint.mjs'
+const make=()=>({world:{year:0,tiles:[{id:'a',environment:{fertility:.5}}]},extra:{seed:42},ledgerCheckpoint:new ConservationLedger({population:new Map([['a',1]]),food:new Map([['a',0]]),inTransit:new Map(),reserves:new Map(),accounts:new Map([['bank',{assets:100000000000000000003n,liabilities:100000000000000000004n,equity:-1n}]])}).checkpoint()})
+const requests=()=>[{id:'a',input:{waterAvailable:1,waterDemand:1,inputs:{labor:1,seed:1,energy:1,materials:1},area:10,potentialYield:100,temperatureSuitability:1,imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:1},soil:{improvement:0,degradation:0},realized:{births:0,deaths:0,discarded:0}}]
+async function path(t){const dir=await mkdtemp(join(tmpdir(),'annual-checkpoint-'));t.after(()=>rm(dir,{recursive:true,force:true}));return join(dir,'state.json')}
+test('combined roundtrip preserves world metadata and exact financial amounts',()=>{const s=make();assert.deepEqual(decode(encode(s)),s)})
+test('corrupt checksum and non-JSON metadata fail closed',()=>{const s=make(),bad=JSON.parse(encode(s));bad.content=bad.content.replace('42','43');assert.throws(()=>decode(JSON.stringify(bad)),/checksum/);assert.throws(()=>encode({...s,extra:new Map()}));assert.throws(()=>encode({...s,extra:Infinity}));assert.throws(()=>encode({...s,extra:undefined}))})
+test('persistent annual commit and restart reject stale years',async t=>{const p=await path(t),s=make();await initialize(p,s);await assert.rejects(initialize(p,s),/exists/);const r=await tick(p,0,requests());assert.deepEqual(await load(p),r.state);assert.equal(r.state.world.year,1);assert.equal(r.state.ledgerCheckpoint.journal.length,1);await assert.rejects(tick(p,0,requests()),/stale/);assert.equal((await tick(p,1,requests())).state.world.year,2)})
+test('failed transaction leaves durable bytes unchanged',async t=>{const p=await path(t);await initialize(p,make());const before=await readFile(p,'utf8'),r=requests();r[0].realized.deaths=2;await assert.rejects(tick(p,0,r));assert.equal(await readFile(p,'utf8'),before)})
+test('concurrent writers cannot advance same opening year twice',async t=>{const p=await path(t);await initialize(p,make());const r=await Promise.allSettled([tick(p,0,requests()),tick(p,0,requests())]);assert.equal(r.filter(x=>x.status==='fulfilled').length,1);assert.equal((await load(p)).world.year,1)})
+test('corrupt on-disk state cannot be replaced by a tick',async t=>{const p=await path(t);await initialize(p,make());const bad='{}';await writeFile(p,bad);await assert.rejects(tick(p,0,requests()));assert.equal(await readFile(p,'utf8'),bad)})
+test('world/ledger mismatched year and unknown tile rejected',()=>{const s=make();s.world.tiles[0].id='x';assert.throws(()=>encode(s),/inconsistent tile/);const a=make();const l=ConservationLedger.restore(a.ledgerCheckpoint);l.commit('tile-agriculture:0',[{kind:'recordBirths',source:'a',amount:0}]);assert.throws(()=>encode({...a,ledgerCheckpoint:l.checkpoint()}),/annual journal/)})
