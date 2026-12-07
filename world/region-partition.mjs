@@ -123,3 +123,41 @@ export function reconcileRegionSovereignty(tiles,regions){
  if(seen.size!==by.size)throw Error("Missing permanent tile");
  return createRegionPartition(tiles,next);
 }
+
+// Convert region-owned extensive stocks into new region totals only with
+// caller-authorized exact tile allocations. Financial/large quantities use
+// bigint; no rounding, area allocation, or entity/account reassignment.
+export function proposeRegionStockMigration(before,after,regionalStocks,tileAllocations){
+ if(!(regionalStocks instanceof Map)||!(tileAllocations instanceof Map))throw Error("Explicit region stocks and tile allocations required");
+ const old=before.snapshot(),next=after.snapshot(),ids=new Set(old.flatMap(r=>r.tileIds));
+ if(next.flatMap(r=>r.tileIds).length!==ids.size||next.some(r=>r.tileIds.some(id=>!ids.has(id)))||tileAllocations.size!==ids.size||regionalStocks.size!==old.length)throw Error("Stock migration identity mismatch");
+ const fields=Object.keys(regionalStocks.get(old[0]?.id)??{}).sort();
+ if(!fields.length)throw Error("No stock fields");
+ const types=new Map(fields.map(k=>[k,typeof regionalStocks.get(old[0].id)[k]]));
+ const zero=k=>types.get(k)==="bigint"?0n:0;
+ function validate(row){
+   if(!row||Object.keys(row).sort().join("\u0000")!==fields.join("\u0000"))throw Error("Stock field mismatch");
+   for(const k of fields){
+     const v=row[k];
+     if(typeof v!==types.get(k)||!(typeof v==="bigint"?v>=0n:Number.isSafeInteger(v)&&v>=0))throw Error("Invalid exact stock "+k);
+   }
+ }
+ function sum(tileIds){
+   const out=Object.fromEntries(fields.map(k=>[k,zero(k)]));
+   for(const id of tileIds){
+     const row=tileAllocations.get(id);validate(row);
+     for(const k of fields){
+       const v=out[k]+row[k];
+       if(typeof v==="number"&&!Number.isSafeInteger(v))throw Error("Stock overflow "+k);
+       out[k]=v;
+     }
+   }
+   return out;
+ }
+ for(const r of old){
+   const row=regionalStocks.get(r.id);validate(row);
+   const allocated=sum(r.tileIds);
+   for(const k of fields)if(allocated[k]!==row[k])throw Error("Source stock not conserved: "+r.id+" "+k);
+ }
+ return new Map(next.map(r=>[r.id,sum(r.tileIds)]));
+}
