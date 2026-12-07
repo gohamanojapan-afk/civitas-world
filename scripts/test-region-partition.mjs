@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {createRegionPartition,applyTileOwnedPartition,reconcileRegionSovereignty,proposeRegionStockMigration} from "../world/region-partition.mjs";
+import {createRegionPartition,applyTileOwnedPartition,reconcileRegionSovereignty,proposeRegionStockMigration,mergeCompatibleSmallRegions} from "../world/region-partition.mjs";
 const earth=JSON.parse(readFileSync("world/data/earth-v1.json","utf8"));
 const p=createRegionPartition(earth.tiles,earth.regions);
 const by=new Map(earth.tiles.map(t=>[t.id,t]));
@@ -80,3 +80,12 @@ const corrupt=new Map(allocations),key=earth.tiles[0].id;
 corrupt.set(key,{...corrupt.get(key),food:corrupt.get(key).food+1});
 assert.throws(()=>proposeRegionStockMigration(p,split,sourceStocks,corrupt),/not conserved/);
 console.log(JSON.stringify({regionOwnedStockMigration:true,sourceRegions:sourceStocks.size,destinationRegions:migrated.size,bigintConserved:true}));
+
+const repaired=mergeCompatibleSmallRegions(earth.tiles,split,(a,b)=>p.regionOf(a.tileIds[0])===p.regionOf(b.tileIds[0]));
+assert.equal(repaired.merges,changes.length);
+assert.deepEqual(canonical(repaired.partition),canonical(p));
+assert.deepEqual(totals(repaired.partition),originalTotals);
+assert.deepEqual(repaired.partition.regionEdges(),p.regionEdges());
+assert.equal(mergeCompatibleSmallRegions(changedTiles,reconciled,()=>true).partition.snapshot().find(r=>r.tileIds.includes(changedId)).tileIds.length,1);
+assert.equal(mergeCompatibleSmallRegions(earth.tiles,split,()=>false).merges,0);
+console.log(JSON.stringify({adaptiveMergeCount:repaired.merges,restoredRegions:repaired.partition.snapshot().length,stocksConserved:true}));
