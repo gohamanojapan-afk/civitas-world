@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26A",
+  "phase": "ME-26B",
   "previousVerifiedCommit": "ec8f8e1ddb070fe256509859b0bba3ee83cb4fe2",
-  "addedFunctions": 619,
-  "addedTests": 807,
+  "addedFunctions": 620,
+  "addedTests": 808,
   "previousVerifiedAddedTests": 807,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26B shortest practical completion: approved selected-event effect commits (state formation first), observer bridge and broader active geography, avoid adding new numerical precision unless essential",
+  "next": "ME-26C portable runtime and browser operation",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -37,10 +37,11 @@
     "Farm net water allocations linked to crop output, historical land bound checks when explicit; non-recycling assumption provisional; global 29136 tile two-year agricultural/soil stress trial verified",
     "Opt-in annualSocial tile profiles persist existing SM03/05/06/07–13/17/18 intensive trajectories; illustrative mappings, not real sovereign entities; actual food shortage onset/end recorded with Codex evidence, other proposed political effects not yet committed",
     "Provisional two-active-tile deterministic geography scenario with sex/age groups, age-specific births, competing mortality, climate-based farm policy, resource-limited industry and persistent social profiles; initial conditions and simplified mappings not calibrated; 100-year restart test verified",
-    "Prototype state formation selection uses Codex gate and SM07 hazard with seeded draw and one pending review per tile; prototype community evidence and score mappings provisional; no sovereign state formation committed. CLI init/run/status added; CLI init/run/status subprocess verified."
+    "Prototype state formation selection uses Codex gate and SM07 hazard with seeded draw and one pending review per tile; prototype community evidence and score mappings provisional; no sovereign state formation committed. CLI init/run/status added; CLI init/run/status subprocess verified.",
+    "Prototype controller applies selected single-tile nation/government, religion and party formation; no forced affiliation or government overthrow. Up to 128 active tiles selectable. Candidate evidence and rate mappings provisional; integration test pending."
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "891a5dbbb318153764d4af615a1bc876ce8a8aab",
   "lastConfirmedCI": {
     "runId": 47765775348,
     "tests": 845,
