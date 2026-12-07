@@ -60,3 +60,10 @@ if(original){
  assert.deepEqual(routeRecord.tileIds,[a,c,b]);
 }
 console.log("Runtime combined geographic layers, route policy and permanent infrastructure aggregation");
+
+const bridge={id:"fixture-bridge",kind:"bridge",a,b,distanceKm:100,directed:true};
+const extended=createTransportReference(earth,physical,water,[bridge]);
+assert.equal(extended.route(a,b,e=>e.mode==="infrastructure"?e.distanceKm:null).steps[0].infrastructureId,bridge.id);
+assert.equal(extended.route(b,a,e=>e.mode==="infrastructure"?e.distanceKm:null),null);
+assert.equal(extended.infrastructure(bridge.id).kind,"bridge");
+assert.throws(()=>createTransportReference(earth,physical,water,[bridge,bridge]),/infrastructure/);
