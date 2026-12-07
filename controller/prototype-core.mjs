@@ -7,10 +7,11 @@ import {expectedBirths,integerMortality,stochasticPopulationRound} from '../engi
 import {configuredIndustrialOutput,configuredRoadTime,configuredLending} from '../engine/src/models/configured-economy.mjs'
 import {createAnnualSocialProfile} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
+import {initializePrototypeLineages,initializePrototypeRegions,planPrototypeBarter} from './prototype-international.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
@@ -20,7 +21,7 @@ function config(input={}){
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
  if(!p.dailyEnergy||!p.forestCapacity)throw new RangeError('positive energy and forest capacity')
- if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean')throw new RangeError('explicit eligibility')
+ if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean')throw new RangeError('explicit eligibility')
  return p
 }
 export function createFixedScenarioGeography(earth,climate,surface){
@@ -44,12 +45,14 @@ export function initializeScenarioState(geography,settings={}){
  })
  const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=Array(76).fill(0);cohorts[20]=population;return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
- const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(),reserves:new Map([['ore',p.initialOre]]),industrialInventory:new Map([['ore-stock',0],['goods',0]]),accounts:new Map()})
+ if(p.international){initializePrototypeLineages(world);initializePrototypeRegions(world)}
+ const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(p.international?ids.map(id=>['barter:'+id,0]):[]),reserves:new Map([['ore',p.initialOre]]),industrialInventory:new Map([['ore-stock',0],['goods',0],...(p.international?ids.map(id=>['goods:'+id,1]):[])]),accounts:new Map()})
  return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source}}
 }
 export function planScenarioYear(state,geography){
  if(state.scenario?.kind!=='provisional-fixed-earth-demo-v1'||state.scenario.referenceSource!==geography.earth.source)throw new RangeError('scenario geography mismatch')
  const p=config(state.scenario.settings),year=state.world.year,ledger=state.ledgerCheckpoint.state
+ const barter=p.international?planPrototypeBarter(state.world,ledger,p.dailyEnergy):{operations:[],food:ledger.food}
  const vital=[],requests=[],frontiers=[],technologyAdoption=[],forests=[]
  const groups=state.world.entities.populationGroups
  for(const tile of state.world.tiles){
@@ -60,7 +63,7 @@ export function planScenarioYear(state,geography){
   const waterDemand=Math.max(1,ag.area*1000),waterAvailable=Math.max(0,q.climate.annualPrecipitationMm*ag.area)
   Object.assign(input,{waterDemand,waterAvailable,inputs:{labor:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:p.dailyEnergy})
   const projection=annualFoodPopulationProjection({...input,fertility,population:ledger.population.get(id)})
-  const food=projection.demand===0?1:Math.min(1,(ledger.food.get(id)+projection.produced)/projection.demand)
+  const food=projection.demand===0?1:Math.min(1,(barter.food.get(id)+projection.produced)/projection.demand)
   const births=stochasticPopulationRound(expectedBirths(f.cohorts,f.cohorts.map((_,i)=>i>=15&&i<45?p.birthRate:0),1),draw(p.seed,year,id,'birth'))
   const femaleBirths=stochasticPopulationRound(births/2,draw(p.seed,year,id,'sex'))
   let deaths=0
@@ -81,7 +84,7 @@ export function planScenarioYear(state,geography){
  const credit=configuredLending({eligible:p.currencyEligible,equity:10,riskWeightedAssets:100,newRiskWeight:1,liquidityLimit:100,borrowerLimit:100})
  const extraction=Math.min(p.annualExtraction,ledger.reserves.get('ore'),state.world.mineralDeposits[0].known)
  const recipes=[{id:'goods',potential:output,facility:100,laborLimit:ledger.population.get(tile.id),transportLimit:100/travel,fundingLimit:credit??100,inputs:[{id:'ore-stock',perBatch:1}],outputs:[{id:'goods',perBatch:1}]}]
- return {requests,economy:{recipes},environment:{resources:{forests,minerals:[{id:'ore',discovered:0,extracted:extraction,inventoryId:'ore-stock'}]}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:[]},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents}}
+ return {requests,transfers:barter.operations,economy:{recipes},environment:{resources:{forests,minerals:[{id:'ore',discovered:0,extracted:extraction,inventoryId:'ore-stock'}]}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:[]},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international}}
 }
 
 export function advanceScenarioState(state,geography,years=1){
@@ -89,7 +92,7 @@ export function advanceScenarioState(state,geography,years=1){
  let next=state
  for(let i=0;i<years;i++){
   const p=planScenarioYear(next,geography)
-  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,[],p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy).state
+  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy).state
  }
  return next
 }
