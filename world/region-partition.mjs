@@ -2,7 +2,7 @@
 // Tile-owned state and infrastructure are never rewritten. Region-owned stocks
 // require an approved allocation rule before the caller can activate a change.
 export function createRegionPartition(tiles,regions){
-  const by=new Map(tiles.map(t=>[t.id,t]));
+  const by=new Map(tiles.map(t=>[t.id,{id:t.id,neighbors:[...t.neighbors],legalOwnerId:t.legalOwnerId,effectiveControllerId:t.effectiveControllerId}]));
   if(by.size!==tiles.length)throw Error("Duplicate permanent tile");
   const owner=new Map(),groups=new Map();
   function valid(ids){
@@ -26,7 +26,7 @@ export function createRegionPartition(tiles,regions){
     const before=new Set(oldIds.flatMap(id=>groups.get(id)));
     const after=replacements.flatMap(r=>r.tileIds);
     if(after.length!==before.size||new Set(after).size!==before.size||after.some(k=>!before.has(k)))throw Error("Permanent membership changed");
-    return createRegionPartition(tiles,[...snapshot().filter(r=>!oldIds.includes(r.id)),...replacements]);
+    return createRegionPartition([...by.values()],[...snapshot().filter(r=>!oldIds.includes(r.id)),...replacements]);
   }
   function regionEdges(){
     const edges=new Map();
