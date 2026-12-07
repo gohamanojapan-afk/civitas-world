@@ -1,0 +1,63 @@
+// GEO-08: explicit, immutable computational repartition.
+// Tile-owned state and infrastructure are never rewritten. Region-owned stocks
+// require an approved allocation rule before the caller can activate a change.
+export function createRegionPartition(tiles,regions){
+  const by=new Map(tiles.map(t=>[t.id,t]));
+  if(by.size!==tiles.length)throw Error("Duplicate permanent tile");
+  const owner=new Map(),groups=new Map();
+  function valid(ids){
+    if(!Array.isArray(ids)||ids.length<1||ids.length>12||new Set(ids).size!==ids.length||ids.some(k=>!by.has(k)))throw Error("Invalid region membership");
+    const first=by.get(ids[0]);
+    if(ids.some(k=>by.get(k).legalOwnerId!==first.legalOwnerId||by.get(k).effectiveControllerId!==first.effectiveControllerId))throw Error("Mixed sovereignty");
+    const allowed=new Set(ids),seen=new Set([ids[0]]),q=[ids[0]];
+    for(let i=0;i<q.length;i++)for(const n of by.get(q[i]).neighbors)if(allowed.has(n)&&!seen.has(n)&&by.get(n).neighbors.includes(q[i])){seen.add(n);q.push(n);}
+    if(seen.size!==ids.length)throw Error("Disconnected region");
+  }
+  for(const r of regions){
+    if(typeof r.id!=="string"||!r.id||groups.has(r.id))throw Error("Invalid region ID");
+    valid(r.tileIds);
+    groups.set(r.id,[...r.tileIds].sort());
+    for(const k of r.tileIds){if(owner.has(k))throw Error("Overlapping regions");owner.set(k,r.id);}
+  }
+  if(owner.size!==by.size)throw Error("Missing permanent tile");
+  function snapshot(){return [...groups].map(([id,tileIds])=>({id,tileIds:[...tileIds]}));}
+  function replace(oldIds,replacements){
+    if(!oldIds.length||new Set(oldIds).size!==oldIds.length||oldIds.some(id=>!groups.has(id)))throw Error("Unknown source region");
+    const before=new Set(oldIds.flatMap(id=>groups.get(id)));
+    const after=replacements.flatMap(r=>r.tileIds);
+    if(after.length!==before.size||new Set(after).size!==before.size||after.some(k=>!before.has(k)))throw Error("Permanent membership changed");
+    return createRegionPartition(tiles,[...snapshot().filter(r=>!oldIds.includes(r.id)),...replacements]);
+  }
+  function regionEdges(){
+    const edges=new Map();
+    for(const [a,t] of by)for(const b of t.neighbors){
+      if(!by.has(b)||a>=b)continue;
+      if(!by.get(b).neighbors.includes(a))throw Error("Asymmetric permanent adjacency");
+      const ra=owner.get(a),rb=owner.get(b);
+      if(ra===rb)continue;
+      const pair=[ra,rb].sort(),key=JSON.stringify(pair);
+      if(!edges.has(key))edges.set(key,{a:pair[0],b:pair[1],tileEdges:[]});
+      edges.get(key).tileEdges.push({a,b});
+    }
+    return [...edges.values()].sort((a,b)=>a.a.localeCompare(b.a)||a.b.localeCompare(b.b));
+  }
+  function aggregateTileStocks(stocks,fields){
+    if(new Set(fields).size!==fields.length)throw Error("Duplicate stock field");
+    return snapshot().map(r=>({id:r.id,stocks:Object.fromEntries(fields.map(f=>{
+      let sum=0;
+      for(const k of r.tileIds){
+        const v=stocks instanceof Map?stocks.get(k)?.[f]:stocks[k]?.[f];
+        if(!Number.isSafeInteger(v)||!Number.isSafeInteger(sum+v))throw Error("Missing or non-exact integer stock "+f);
+        sum+=v;
+      }
+      return [f,sum];
+    }))}));
+  }
+  return Object.freeze({
+    snapshot,regionEdges,aggregateTileStocks,
+    regionOf:id=>owner.get(id)??null,
+    split(id,parts){if(parts.length<2)throw Error("Split requires multiple regions");return replace([id],parts);},
+    merge(ids,newId){if(ids.length<2||ids.some(id=>!groups.has(id)))throw Error("Merge requires existing regions");return replace(ids,[{id:newId,tileIds:ids.flatMap(id=>groups.get(id))}]);},
+    repartition:replace
+  });
+}
