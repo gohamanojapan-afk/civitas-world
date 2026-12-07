@@ -53,6 +53,11 @@ function normalize(operation) {
       return [kind, identifier(operation.source), count(operation.amount, 'amount')]
     case 'industrialStockFlow':
       return [kind,identifier(operation.source),count(operation.produced,'produced'),count(operation.consumed,'consumed'),count(operation.discarded,'discarded')]
+    case 'interbankDepositPayment': {
+      const ids=[operation.payerBankAccount,operation.payer,operation.payeeBankAccount,operation.payee,operation.payerCentralAccount,operation.payerReserveAccount,operation.payeeCentralAccount,operation.payeeReserveAccount].map(identifier)
+      if(new Set(ids).size!==8||typeof operation.amount!=='bigint'||operation.amount<0n)throw new RangeError('invalid interbank payment')
+      return [kind,...ids,operation.amount.toString()]
+    }
     case 'sameBankDepositPayment': {
       const ids=[operation.payerBankAccount,operation.payer,operation.payeeBankAccount,operation.payee].map(identifier)
       if(new Set(ids).size!==4||typeof operation.amount!=='bigint'||operation.amount<0n)throw new RangeError('invalid deposit payment')
@@ -92,6 +97,9 @@ function storedOperation(operation) {
       return normalize({ kind, source: from, amount: to })
     case 'industrialStockFlow':
       return normalize({kind,source:from,produced:to,consumed:amount,discarded:equity})
+    case 'interbankDepositPayment':
+      if(typeof operation[9]!=='string')throw new TypeError('invalid journal interbank amount')
+      return normalize({kind,payerBankAccount:from,payer:to,payeeBankAccount:amount,payee:equity,payerCentralAccount:operation[5],payerReserveAccount:operation[6],payeeCentralAccount:operation[7],payeeReserveAccount:operation[8],amount:BigInt(operation[9])})
     case 'sameBankDepositPayment':
       if(typeof operation[5]!=='string')throw new TypeError('invalid journal payment amount')
       return normalize({kind,payerBankAccount:from,payer:to,payeeBankAccount:amount,payee:equity,amount:BigInt(operation[5])})
@@ -119,7 +127,7 @@ function transfer(donor, receiver, from, to, amount, change) {
   receiver.set(to, change(recorded(receiver, to), amount, 0))
 }
 
-function apply(draft, [kind, from, to, amount, equity, extra]) {
+function apply(draft, [kind, from, to, amount, equity, extra, reserveFrom, centralTo, reserveTo, paymentAmount]) {
   switch (kind) {
     case 'moveIndustrialStock':
       if(!draft.industrialInventory)throw new RangeError('industrial inventory not configured')
@@ -157,6 +165,13 @@ function apply(draft, [kind, from, to, amount, equity, extra]) {
     case 'industrialStockFlow':
       if(!draft.industrialInventory)throw new RangeError('industrial inventory not configured')
       draft.industrialInventory.set(from,industrialInventoryAfter(recorded(draft.industrialInventory,from),to,0,amount,0,equity))
+      break
+    case 'interbankDepositPayment':
+      // Two mirrored transfers in the same atomic draft. Central bank
+      // reserve liabilities mirror the commercial banks' reserve assets.
+      // Caller verifies common currency, central bank and account ownership.
+      apply(draft,['sameBankDepositPayment',from,to,amount,equity,paymentAmount])
+      apply(draft,['sameBankDepositPayment',extra,reserveFrom,centralTo,reserveTo,paymentAmount])
       break
     case 'sameBankDepositPayment': {
       // Caller must establish that both bank subaccounts belong to the same
