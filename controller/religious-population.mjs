@@ -34,9 +34,9 @@ export function applyReligiousVitalFlows(g,births,deaths){
  store(g,m)
 }
 export function validateReligiousPopulation(world){
- const ids=new Set((world.entities.religions??[]).map(r=>r.id))
+ const ids=new Set((world.entities?.religions??[]).map(r=>r.id))
  if(ids.has(UNAFFILIATED))throw RangeError('reserved affiliation ID')
- for(const g of world.entities.populationGroups??[])if(g.religiousAffiliations!==undefined)for(const id of affiliationStocks(g).keys())if(id!==UNAFFILIATED&&!ids.has(id))throw RangeError('unknown primary religion')
+ for(const g of world.entities?.populationGroups??[])if(g.religiousAffiliations!==undefined)for(const id of affiliationStocks(g).keys())if(id!==UNAFFILIATED&&!ids.has(id))throw RangeError('unknown primary religion')
 }
 // Explicit conversion uses the existing conservation law. Only these counts
 // change, never population, cohorts, citizenship or faith strength.
@@ -53,9 +53,9 @@ export function convertPrimaryAffiliation(g,from,to,probability,assessmentRef){
 }
 export function applyPrototypeAffiliation(world){
  const byTile=new Map(),tiles=new Map(world.tiles.map(t=>[t.id,t]))
- for(const r of world.entities.religions??[])if(r.status==='active'&&r.formedYear<world.year){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
+ for(const r of world.entities?.religions??[])if(r.status==='active'&&r.formedYear<world.year){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
  for(const rows of byTile.values())rows.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
- for(const g of world.entities.populationGroups??[]){
+ for(const g of world.entities?.populationGroups??[]){
   const p=tiles.get(g.tileId)?.annualSocial,rows=byTile.get(g.tileId)??[]
   if(!p||!rows.length||!g.population)continue
   const target=rows[Math.floor(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-target')*rows.length)]
