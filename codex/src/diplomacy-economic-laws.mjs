@@ -1,7 +1,7 @@
 // SM-12 rows 51–60. Approved summary: codex/approval-inventory.json.
 // Abstract proposals only: no resource allocation, payment or diplomatic state mutation.
 import {describeStochasticLaw,evaluateConditions} from './contract.mjs';
-import {acceptableNegotiationOptions} from '../../engine/src/models/sm12.mjs';
+import {acceptableNegotiationOptions,treatyUtility} from '../../engine/src/models/sm12.mjs';
 const id=(v,k)=>{if(typeof v!=='string'||!v.trim())throw new TypeError(k);return v};
 const refs=(x,keys)=>Object.fromEntries(keys.map(k=>[k,id(x[k],k)]));
 const distinct=(a,b)=>{if(a===b)throw new RangeError('distinct parties required')};
@@ -39,4 +39,21 @@ export function evaluateDiplomaticNegotiation(x){
  const optionIds=list(x.options.map(o=>o.id),'option IDs');
  const acceptable=acceptableNegotiationOptions(x.options,x.reservations).map(o=>o.id);
  return propose('NEGOTIATION',x,{parties,optionIds,acceptableOptionIds:acceptable,...refs(x,['negotiationId','utilityAssessmentRef'])},'propose-negotiation-agreement',{selectedOptionId:null,automaticAgreement:false},[{id:'mutually-acceptable-option',met:acceptable.length>0}]);
+}
+
+// SM12 39,60: treaty utility is calculated by the existing numerical model.
+// Options carry benefit, cost and risk for each participant in the same utility units.
+export function evaluateTreatyNegotiation(x){
+ const parties=list(x.parties,'parties');
+ if(!Array.isArray(x.options))throw new TypeError('options');
+ const options=x.options.map(o=>{
+  if(!Array.isArray(o.assessments)||o.assessments.length!==parties.length)throw new RangeError('aligned assessments');
+  const utilities=o.assessments.map((a,i)=>{
+   if(a.partyId!==parties[i])throw new RangeError('assessment party mismatch');
+   return treatyUtility(a.benefit,a.cost,a.risk);
+  });
+  return {id:o.id,utilities};
+ });
+ const result=evaluateDiplomaticNegotiation({...x,parties,options});
+ return {...result,lawId:'WL-SM-12-TREATY-NEGOTIATION',treatyProposalRef:id(x.treatyProposalRef,'treatyProposalRef'),optionUtilities:options,automaticRatification:false};
 }
