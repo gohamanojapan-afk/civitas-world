@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24W",
-  "previousVerifiedCommit": "9865b035b10eeb57a86df842c182e546c9e125ee",
+  "phase": "ME-24X",
+  "previousVerifiedCommit": "19cfb9f2ec2f2806a3f63bcfe8777a65c41ff47f",
   "addedFunctions": 521,
-  "addedTests": 660,
-  "previousVerifiedAddedTests": 656,
+  "addedTests": 664,
+  "previousVerifiedAddedTests": 660,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24X interbank reserve settlement",
+  "next": "ME-24Y verify interbank CI; parameter review and integration",
   "limitations": [
-    "Commodity ownership, identity, price, currency and bank relationship externally authorized; integer quantities; same-bank trade only; residual coefficient review pending"
+    "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "19cfb9f2ec2f2806a3f63bcfe8777a65c41ff47f"
+  "pendingVerificationCommit": "d68cb60bc7f7077cd73bdd75e6d855c7439ab33f"
 }
