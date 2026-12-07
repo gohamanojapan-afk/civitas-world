@@ -120,10 +120,14 @@ test('war exposure changes realized agriculture and group mortality without crea
  assert.equal(s.world.year,0)
 })
 test('negotiated boundary transfer preserves both states and physical tile stocks',()=>{
- const {w,a,b,key}=fixture()
- const c=w.tiles.find(t=>t.id!==a.id&&t.id!==b.id&&a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
- assert.ok(c)
- c.legalOwnerId='n0';c.effectiveControllerId='n0';w.entities.nations[0].tileIds.push(c.id)
+ const s=initializeScenarioState(geo,{international:true,activeTiles:128,majorEvents:false}),w=s.world,key=JSON.stringify(['n0','n1'])
+ const by=new Map(w.tiles.map(t=>[t.id,t]))
+ const a=w.tiles.find(t=>t.neighbors.filter(id=>by.get(id)?.neighbors.includes(t.id)).length>=2)
+ assert.ok(a)
+ const [b,c]=a.neighbors.filter(id=>by.get(id)?.neighbors.includes(a.id)).map(id=>by.get(id))
+ w.entities.nations=[{id:'n0',tileIds:[a.id,c.id],governmentId:'g0',structure:'local-state',status:'active',foundingYear:0},{id:'n1',tileIds:[b.id],governmentId:'g1',structure:'local-state',status:'active',foundingYear:0}]
+ w.entities.governments=[0,1].map(i=>({id:'g'+i,stateId:'n'+i,formedYear:0,status:'active',regime:'unspecified'}))
+ for(const t of [a,c]){t.legalOwnerId='n0';t.effectiveControllerId='n0'}b.legalOwnerId='n1';b.effectiveControllerId='n1'
  reconcilePrototypeRegions(w)
  w.entities.wars=[{id:'w',pairId:key,parties:['n0','n1'],status:'active',startYear:0}]
  w.internationalRelations=[{id:key,parties:['n0','n1'],value:-.5,treatyId:null}]
