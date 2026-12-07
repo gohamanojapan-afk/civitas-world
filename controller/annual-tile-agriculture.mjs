@@ -85,5 +85,6 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  updateAnnualPopulationGroups(world,nextWorld,before,ledger.snapshot(),requests,transfers,populationPlan)
  applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy)
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
- return {state:{...structuredClone(state),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
+ const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
+ return {state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
 }
