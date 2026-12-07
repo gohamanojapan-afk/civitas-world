@@ -178,7 +178,7 @@ test('local geographic bundle interfaces drive basin allocation, evidence-linked
  const initial=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false})
  const a=initial.world.tiles[0],b=initial.world.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
  assert.ok(b)
- const basins={source:'controlled basin fixture',earthSha256:hash,basins:[{id:1,nextDown:2,areaKm2:1,upstreamAreaKm2:1},{id:2,nextDown:0,areaKm2:2,upstreamAreaKm2:3}],tiles:earth.tiles.map(t=>({id:t.id,basinIds:t.id===a.id?[1]:t.id===b.id?[2]:[]}))}
+ const basins={source:'HydroBASINS v1c standard level 6',earthSha256:hash,basins:[{id:1,nextDown:2,areaKm2:1,upstreamAreaKm2:1},{id:2,nextDown:0,areaKm2:2,upstreamAreaKm2:3}],tiles:earth.tiles.map(t=>({id:t.id,basinIds:t.id===a.id?[1]:t.id===b.id?[2]:[]}))}
  const resources={earthSha256:hash,tiles:earth.tiles.map(t=>({id:t.id,coverage:'unknown',mineralOccurrenceIds:t.id===b.id?['fixture:ore']:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}))}
  const physical={earthSha256:hash,edges:[{a:a.id,b:b.id,distanceKm:100}]},water={earthSha256:hash,nodes:[],edges:[],shore:[],permanentLandSurfaceReference:earth.tiles.map(t=>({id:t.id,surfaceReference:'land'}))}
  const runtime=createGeographyRuntime(earth,{datasets:{climate,'surface-fractions':surface,resources},basins,physical,water}),local={earth,runtime,adapter:createGeographyModelInputs(earth,runtime)}
