@@ -1,0 +1,12 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {configuredFarmProfitExpectation,configuredAgriculturalRevolution} from '../src/models/configured-agriculture.mjs'
+const forecast=(yearOffset,price)=>({yearOffset,price,quantity:10,input:10,wages:5,rent:3,tax:1,interest:1})
+test('three-year farm forecast preserves losses and excludes fourth year',()=>{const f=[forecast(1,1),forecast(2,3),forecast(3,4),forecast(4,100)];assert.deepEqual(configuredFarmProfitExpectation(f),{horizon:3,profits:[-10,10,20],total:20,annualMean:20/3});assert.equal(configuredFarmProfitExpectation(f,{farmHorizon:2}).annualMean,0)})
+test('farm forecast requires consecutive complete years',()=>{assert.equal(configuredFarmProfitExpectation([forecast(1,1)]),null);assert.throws(()=>configuredFarmProfitExpectation([forecast(1,1),forecast(3,1),forecast(4,1)]));assert.throws(()=>configuredFarmProfitExpectation([],{farmHorizon:0}))})
+const history=(from=20)=>Array.from({length:31},(_,year)=>({year,productivity:year>=from?150:100,yieldPerArea:1,outputPerWorker:2,harvestStability:.8,foodSurplusRate:.2,nonFarmPopulation:10}))
+const criteria={multiTechnologySupported:true,otherAxesSatisfied:true}
+test('50 percent gain over 30 years and ten full years sustained',()=>{const r=configuredAgriculturalRevolution(history(),criteria);assert.equal(r.gain,.5);assert.equal(r.persistentYears,10);assert.equal(r.eligible,true);assert.equal(configuredAgriculturalRevolution(history(21),criteria).eligible,false)})
+test('multiple technologies and other evaluated axes are mandatory',()=>{assert.equal(configuredAgriculturalRevolution(history(),{...criteria,multiTechnologySupported:false}).eligible,false);assert.equal(configuredAgriculturalRevolution(history(),{...criteria,otherAxesSatisfied:false}).eligible,false)})
+test('missing data and interrupted improvement are not eligibility',()=>{assert.equal(configuredAgriculturalRevolution(history().slice(1),criteria).eligible,false);const h=history();h[25].productivity=100;assert.equal(configuredAgriculturalRevolution(h,criteria).persistentYears,4);assert.throws(()=>configuredAgriculturalRevolution(history().filter(x=>x.year!==15),criteria))})
+test('zero baseline and invalid durations are guarded',()=>{const h=history();h[0].productivity=0;assert.equal(configuredAgriculturalRevolution(h,criteria).reason,'zero baseline');assert.throws(()=>configuredAgriculturalRevolution(history(),criteria,{productivityPersistence:31}));assert.throws(()=>configuredAgriculturalRevolution(history(),criteria,{revolutionWindow:0}))})
