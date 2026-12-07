@@ -1,0 +1,74 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {loadFixedScenarioGeography} from '../../controller/prototype-simulation.mjs'
+import {initializeScenarioState,advanceScenarioState,planScenarioYear} from '../../controller/prototype-core.mjs'
+import {applyPrototypeInternational,planPrototypeBarter,validatePrototypeRegions,reconcilePrototypeRegions} from '../../controller/prototype-international.mjs'
+import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs'
+import {commitAnnualTileAgriculture} from '../../controller/annual-tile-agriculture.mjs'
+import {ConservationLedger} from '../src/engine/conservation.mjs'
+import {seededScenarioDraw as draw} from '../../controller/seeded-draw.mjs'
+const geo=await loadFixedScenarioGeography()
+function fixture(){
+ const s=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false})
+ const w=s.world,a=w.tiles[0],b=w.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
+ assert.ok(b)
+ w.entities.nations=[a,b].map((t,i)=>({id:'n'+i,tileIds:[t.id],governmentId:'g'+i,structure:'local-state',status:'active',foundingYear:0}))
+ w.entities.governments=[0,1].map(i=>({id:'g'+i,stateId:'n'+i,formedYear:0,status:'active',regime:'unspecified'}))
+ for(const [i,t] of [a,b].entries()){t.legalOwnerId='n'+i;t.effectiveControllerId='n'+i}
+ reconcilePrototypeRegions(w)
+ return {s,w,a,b,key:JSON.stringify(['n0','n1'])}
+}
+function treaty(w,key){w.internationalRelations=[{id:key,parties:['n0','n1'],value:.8,treatyId:'t'}];w.entities.treaties=[{id:'t',parties:['n0','n1'],status:'active',kind:'barter',formedYear:0}]}
+test('six permanent authority lineages and real active region partitions persist in 100-year scenario',()=>{
+ const s=initializeScenarioState(geo,{international:true,activeTiles:12})
+ assert.deepEqual(s.world.entities.civilizations.map(x=>x.name),['サクラ','リベルタ','アカデミア','ポルト','フォルム','コンコルディア'])
+ const n=advanceScenarioState(s,geo,100)
+ assert.deepEqual(n.world.entities.civilizations,s.world.entities.civilizations)
+ validatePrototypeRegions(n.world);validatePrototypePoliticalState(n.world)
+ assert.equal(n.world.year,100);assert.equal(n.ledgerCheckpoint.journal.length,100)
+ assert.deepEqual(n.world.tiles.map(t=>t.id),s.world.tiles.map(t=>t.id))
+ console.log(JSON.stringify({internationalYears:100,activeTiles:12,lineages:6,regions:n.world.regions.length,relations:n.world.internationalRelations.length,treaties:n.world.entities.treaties.length,events:n.world.annualChronicle.length}))
+})
+test('barter conserves both legs in annual ledger and blocks invalid requests',()=>{
+ const {s,w,a,b,key}=fixture();treaty(w,key)
+ const snap=s.ledgerCheckpoint.state,demand=100*2200*360
+ snap.food.set(a.id,demand+2000000);snap.food.set(b.id,0)
+ s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ const plan=planScenarioYear(s,geo),barter=planPrototypeBarter(w,s.ledgerCheckpoint.state,2200)
+ assert.equal(barter.exchanges.length,1)
+ assert.equal(barter.exchanges[0].food,1000000)
+ assert.deepEqual(plan.transfers,barter.operations)
+ const result=commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy).state
+ assert.ok(result.world.annualChronicle.some(e=>e.kind==='barter-exchange'))
+ assert.equal(result.ledgerCheckpoint.state.industrialInventory.get('goods:'+a.id),2)
+ assert.equal(result.ledgerCheckpoint.state.industrialInventory.get('goods:'+b.id),0)
+ assert.equal(result.ledgerCheckpoint.state.inTransit.get('barter:'+a.id),0)
+ assert.throws(()=>commitAnnualTileAgriculture(s,0,plan.requests,[],plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy),/barter/)
+})
+test('peaceful integration preserves predecessor and repartitions real tiles; later independence is distinct',()=>{
+ const {w,a,b,key}=fixture();treaty(w,key)
+ w.year=1
+ let found
+ for(let seed=0;seed<10000;seed++){const x=structuredClone(w);x.seed=seed;applyPrototypeInternational(x);if(x.annualChronicle.some(e=>e.kind==='state-integrated')){found=x;break}}
+ assert.ok(found);const n=found.entities.nations.find(n=>n.status==='active')
+ assert.equal(n.tileIds.length,2);assert.equal(found.entities.nations.filter(n=>n.status==='absorbed').length,1)
+ validatePrototypeRegions(found);validatePrototypePoliticalState(found)
+ for(const t of found.tiles)if(n.tileIds.includes(t.id)){t.annualSocial.government.performanceLegitimacy=.05;t.annualSocial.government.institutionTrust=.05;t.annualSocial.identity=.95;t.annualSocial.social=Array(6).fill(.9)}
+ let movement
+ for(let seed=0;seed<10000;seed++){const x=structuredClone(found);x.year=2;x.seed=seed;applyPrototypeInternational(x);if(x.independenceMovements.some(m=>m.status==='active')){movement=x;break}}
+ assert.ok(movement);assert.equal(movement.entities.nations.filter(n=>n.status==='active').length,1)
+ let separated
+ for(let seed=0;seed<10000;seed++){const x=structuredClone(movement);x.year=3;x.seed=seed;applyPrototypeInternational(x);if(x.annualChronicle.some(e=>e.kind==='state-separated')){separated=x;break}}
+ assert.ok(separated);assert.equal(separated.entities.nations.filter(n=>n.status==='active').length,2);validatePrototypeRegions(separated);validatePrototypePoliticalState(separated)
+})
+test('war and negotiated peace are separate events and retain sovereignty',()=>{
+ const {w,key}=fixture();w.year=1;w.internationalRelations=[{id:key,parties:['n0','n1'],value:-1,treatyId:null}]
+ for(const t of w.tiles){t.annualSocial.government.performanceLegitimacy=.01;t.annualSocial.fatigue=.95}
+ let war
+ for(let seed=0;seed<10000;seed++){const x=structuredClone(w);x.seed=seed;applyPrototypeInternational(x);if(x.entities.wars.some(v=>v.status==='active')){war=x;break}}
+ assert.ok(war);assert.equal(war.entities.wars.length,1)
+ let peace
+ for(let seed=0;seed<10000;seed++){const x=structuredClone(war);x.seed=seed;x.year=2;applyPrototypeInternational(x);if(x.entities.wars[0].status==='ended'){peace=x;break}}
+ assert.ok(peace);assert.ok(peace.annualChronicle.some(e=>e.kind==='peace-concluded'))
+ assert.deepEqual(peace.tiles.map(t=>t.legalOwnerId),w.tiles.map(t=>t.legalOwnerId));validatePrototypeRegions(peace)
+})
