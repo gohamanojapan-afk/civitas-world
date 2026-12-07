@@ -5,6 +5,7 @@ on:
       - 'scripts/build-basins.py'
       - 'scripts/build-geography-regions.py'
       - 'world/geography-runtime.mjs'
+      - 'world/geography-model-inputs.mjs'
       - 'world/region-partition.mjs'
       - 'scripts/validate-basin-network.py'
       - 'scripts/test-basin-reference.mjs'
@@ -59,6 +60,18 @@ jobs:
           assert.equal(regionCandidate.earthSha256,createHash('sha256').update(readFileSync('world/data/earth-v1.json')).digest('hex'));
           const datasets=Object.fromEntries(['terrain','climate','soil-vegetation','landcover','hydro-links'].map(n=>[n,read('world/data/'+n+'-v1.json')]));
           const runtime=createGeographyRuntime(earth,{datasets,basins,regionCandidate});
+          const {createGeographyModelInputs}=await import('./world/geography-model-inputs.mjs');
+          const {riverSupplyChain}=await import('./engine/src/models/sm02.mjs');
+          const adapter=createGeographyModelInputs(earth,runtime);
+          const balance=adapter.basinWaterBalance(()=>({localInflow:1,demand:0}),riverSupplyChain);
+          assert.equal(balance.rows.length,basins.basins.length);
+          assert.equal(balance.terminalTotal,basins.basins.length);
+          assert.equal(balance.consumedTotal,0);
+          const consumed=adapter.basinWaterBalance(()=>({localInflow:2,demand:1}),riverSupplyChain);
+          assert.equal(consumed.consumedTotal,basins.basins.length);
+          assert.equal(consumed.terminalTotal,basins.basins.length);
+          assert.throws(()=>adapter.basinWaterBalance(()=>null,riverSupplyChain),/invalid basin water input/);
+          console.log(JSON.stringify({basinWaterModelNodes:balance.rows.length,syntheticInputConserved:true,terminalTotal:consumed.terminalTotal}));
           const next=runtime.applyPartition(runtime.candidate,{regionOwnedStateAbsent:true});
           const updated=createGeographyRuntime(next,{datasets,basins});
           let changes=0;
