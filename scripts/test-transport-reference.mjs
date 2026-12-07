@@ -72,3 +72,31 @@ assert.equal(extended.route(a,b,e=>e.mode==="infrastructure"?e.distanceKm:null).
 assert.equal(extended.route(b,a,e=>e.mode==="infrastructure"?e.distanceKm:null),null);
 assert.equal(extended.infrastructure(bridge.id).kind,"bridge");
 assert.throws(()=>createTransportReference(earth,physical,water,[bridge,bridge]),/infrastructure/);
+
+const regional=runtime.regionalClimate({landOnly:false});
+assert.equal(regional.length,earth.regions.length);
+const totalArea=earth.tiles.reduce((s,t)=>s+t.areaKm2,0);
+assert(Math.abs(regional.reduce((s,r)=>s+r.temperatureC.totalWeight,0)-totalArea)<1e-5*totalArea);
+const climateBy=new Map(datasets.climate.tiles.map(t=>[t.id,t]));
+const areaBy=new Map(earth.tiles.map(t=>[t.id,t.areaKm2]));
+for(const [field,result] of [["annualTemperatureC","temperatureC"],["annualPrecipitationMm","precipitationMm"]]){
+ let numerator=0,weight=0;
+ for(const t of earth.tiles){const v=climateBy.get(t.id)[field];if(v!==null){numerator+=v*t.areaKm2;weight+=t.areaKm2;}}
+ const reconstructed=regional.reduce((s,r)=>s+(r[result].value===null?0:r[result].value*r[result].observedWeight),0);
+ assert(Math.abs(reconstructed-numerator)<1e-8*Math.max(1,Math.abs(numerator)));
+ assert(Math.abs(regional.reduce((s,r)=>s+r[result].observedWeight,0)-weight)<1e-8*weight);
+}
+if(datasets["surface-fractions"]){
+ const fractions=new Map(datasets["surface-fractions"].tiles.map(t=>[t.id,t.landFraction]));
+ const land=runtime.regionalClimate();
+ const area=earth.tiles.reduce((s,t)=>s+t.areaKm2*fractions.get(t.id),0);
+ assert(Math.abs(land.reduce((s,r)=>s+r.temperatureC.totalWeight,0)-area)<1e-8*area);
+}
+const metric=(e,from,to)=>({capacity:1,cost:e.distanceKm,time:e.distanceKm});
+const network=runtime.regionalTransport(metric);
+const crossEdges=runtime.partition.regionEdges().reduce((s,r)=>s+r.tileEdges.length,0);
+assert.equal(network.reduce((s,g)=>s+g.connections.length,0),2*crossEdges);
+assert.equal(network.reduce((s,g)=>s+g.parallelCapacity,0),2*crossEdges);
+assert.deepEqual(runtime.regionalTransport(()=>null),[]);
+assert.throws(()=>runtime.regionalTransport(()=>({capacity:-1,cost:1,time:1})),/metric/);
+console.log(JSON.stringify({regionalClimate:regional.length,regionalDirectedLinks:network.length,regionalPermanentConnections:2*crossEdges,weightedClimateConserved:true}));
