@@ -1,0 +1,11 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {ConservationLedger} from '../src/engine/conservation.mjs'
+import {commodityTradeProposal} from '../src/engine/commodity-trade-proposal.mjs'
+const sheet=(assets,liabilities)=>({assets,liabilities,equity:assets-liabilities})
+const make=()=>new ConservationLedger({population:new Map(),food:new Map(),inTransit:new Map(),reserves:new Map(),industrialInventory:new Map([['s:steel',10],['p:steel',0]]),accounts:new Map([['a:p',sheet(100n,80n)],['p',sheet(80n,100n)],['b:s',sheet(50n,20n)],['s',sheet(20n,50n)],['cb:a',sheet(0n,60n)],['a:reserve',sheet(60n,0n)],['cb:b',sheet(0n,10n)],['b:reserve',sheet(10n,0n)]])})
+const payment={kind:'interbankDepositPayment',payerBankAccount:'a:p',payer:'p',payeeBankAccount:'b:s',payee:'s',payerCentralAccount:'cb:a',payerReserveAccount:'a:reserve',payeeCentralAccount:'cb:b',payeeReserveAccount:'b:reserve',amount:30n}
+test('deposit and reserve transfers preserve each commercial bank aggregate equity',()=>{const l=make();l.commit('payment',[payment]);const a=l.snapshot().accounts;assert.equal(a.get('p').assets,50n);assert.equal(a.get('s').assets,50n);assert.equal(a.get('a:reserve').assets,30n);assert.equal(a.get('b:reserve').assets,40n);assert.equal(a.get('a:p').equity+a.get('a:reserve').equity,80n);assert.equal(a.get('b:s').equity+a.get('b:reserve').equity,40n);assert.equal(a.get('cb:a').liabilities+a.get('cb:b').liabilities,70n);assert.equal(ConservationLedger.restore(l.checkpoint()).commit('payment',[payment]).duplicate,true)})
+test('reserve shortage rolls back deposit transfer and goods',()=>{const l=make(),before=l.snapshot();assert.throws(()=>l.commit('bad',[{kind:'moveIndustrialStock',from:'s:steel',to:'p:steel',amount:1},{...payment,amount:61n}]));assert.deepEqual(l.snapshot(),before)})
+test('interbank goods trade settles on both ledgers',()=>{const l=make(),p=commodityTradeProposal(l.snapshot(),[{id:'trade',sellerStock:'s:steel',buyerStock:'p:steel',quantity:3,unitPrice:10n,payment}]);l.commit('trade',p.operations);assert.equal(l.snapshot().industrialInventory.get('p:steel'),3);assert.equal(l.snapshot().accounts.get('a:reserve').assets,30n);assert.deepEqual(l.snapshot(),p.next)})
+test('reject cross-leg account alias',()=>assert.throws(()=>make().commit('bad',[{...payment,payerReserveAccount:'p'}])))
