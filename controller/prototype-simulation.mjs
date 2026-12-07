@@ -11,17 +11,17 @@ import {initializeAnnualCheckpoint,commitStoredAnnualTick,loadAnnualCheckpoint} 
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
- for(const k of ['seed','initialPopulation','initialOre','annualExtraction'])count(p[k],k)
- if(p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
+ for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
+ if(p.activeTiles<2||p.activeTiles>128||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
  for(const k of ['cultivatedFraction','forestFraction','fertility'])fraction(p[k],k)
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
  if(!p.dailyEnergy||!p.forestCapacity)throw new RangeError('positive energy and forest capacity')
- if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean')throw new RangeError('explicit eligibility')
+ if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean')throw new RangeError('explicit eligibility')
  return p
 }
 const draw=(seed,year,id,kind)=>createHash('sha256').update(JSON.stringify([seed,year,id,kind])).digest().readUInt32BE(0)/4294967296
@@ -37,7 +37,9 @@ export function initializeScenarioState(geography,settings={}){
  const valid=id=>{const q=runtime.tile(id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}
  const region=earth.regions.find(r=>r.tileIds.length>=2&&r.tileIds.slice(0,2).every(valid))
  if(!region)throw new RangeError('no eligible scenario region')
- const ids=region.tileIds.slice(0,2),tiles=ids.map(id=>{
+ const ids=region.tileIds.slice(0,2);for(const r of earth.regions)for(const id of r.tileIds){if(ids.length<p.activeTiles&&!ids.includes(id)&&valid(id))ids.push(id)}
+ if(ids.length!==p.activeTiles)throw new RangeError('insufficient active tiles')
+ const tiles=ids.map(id=>{
   const t=structuredClone(by.get(id)),g=runtime.tile(id)
   // Modern land fraction is used solely as a provisional scenario assumption.
   const land=t.areaKm2*g.surfaceFractions.landFraction
@@ -83,7 +85,7 @@ export function planScenarioYear(state,geography){
  const credit=configuredLending({eligible:p.currencyEligible,equity:10,riskWeightedAssets:100,newRiskWeight:1,liquidityLimit:100,borrowerLimit:100})
  const extraction=Math.min(p.annualExtraction,ledger.reserves.get('ore'),state.world.mineralDeposits[0].known)
  const recipes=[{id:'goods',potential:output,facility:100,laborLimit:ledger.population.get(tile.id),transportLimit:100/travel,fundingLimit:credit??100,inputs:[{id:'ore-stock',perBatch:1}],outputs:[{id:'goods',perBatch:1}]}]
- return {requests,economy:{recipes},environment:{resources:{forests,minerals:[{id:'ore',discovered:0,extracted:extraction,inventoryId:'ore-stock'}]}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:[]},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview}}
+ return {requests,economy:{recipes},environment:{resources:{forests,minerals:[{id:'ore',discovered:0,extracted:extraction,inventoryId:'ore-stock'}]}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:[]},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents}}
 }
 export async function runScenarioYears(path,geography,years){
  count(years,'years');let state=await loadAnnualCheckpoint(path)
