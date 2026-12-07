@@ -1,3 +1,4 @@
+import {moveReligiousPopulation,applyReligiousVitalFlows,validateReligiousPopulation} from './religious-population.mjs'
 import {count} from '../engine/src/models/numeric.mjs'
 import {populationAfterFlows,ageOneYear} from '../engine/src/models/sm03.mjs'
 // SM03 §§1–6,15–25. Existing mutually exclusive groups, optional single-year
@@ -15,6 +16,7 @@ export function updateAnnualPopulationGroups(openingWorld,closingWorld,openingLe
  const m=groups(openingWorld)
  if(!m){if(plan!==undefined)throw new RangeError('no existing group registry');return}
  validateAnnualPopulationGroups(openingWorld,openingLedger)
+ validateReligiousPopulation(openingWorld)
  if(!plan||!Array.isArray(plan.vital)||!Array.isArray(plan.moves)||Object.keys(plan).some(k=>!['vital','moves'].includes(k)))throw new RangeError('explicit group allocation required')
  const closing=groups(closingWorld),vitals=new Map(),tiles=new Map()
  for(const r of plan.vital){if(!m.has(r.id)||vitals.has(r.id)||Object.keys(r).some(k=>!['id','births','deaths','cohortDeaths'].includes(k)))throw new RangeError('invalid vital allocation');vitals.set(r.id,r);const k=m.get(r.id).tileId,t=tiles.get(k)??{births:0,deaths:0};t.births=count(t.births+count(r.births,'births'),'births');t.deaths=count(t.deaths+count(r.deaths,'deaths'),'deaths');tiles.set(k,t)}
@@ -31,10 +33,12 @@ export function updateAnnualPopulationGroups(openingWorld,closingWorld,openingLe
   if((a.cohorts===undefined)!==(b.cohorts===undefined))throw new RangeError('incompatible cohort representation')
   if(a.cohorts!==undefined){if(!Array.isArray(r.cohorts)||r.cohorts.length!==a.cohorts.length||a.cohorts.length!==b.cohorts.length||sum(r.cohorts)!==amount)throw new RangeError('invalid migration cohorts');a.cohorts=a.cohorts.map((v,i)=>count(v-r.cohorts[i],'remaining cohort'));b.cohorts=b.cohorts.map((v,i)=>count(v+r.cohorts[i],'arrived cohort'))}
   else if(r.cohorts!==undefined)throw new RangeError('unexpected cohorts')
+  moveReligiousPopulation(a,b,amount)
   a.population=populationAfterFlows({population:a.population,births:0,deaths:0,arrivals:0,departures:amount})
   b.population=populationAfterFlows({population:b.population,births:0,deaths:0,arrivals:amount,departures:0})
  }
  for(const k of new Set([...expected.keys(),...actual.keys()]))if((expected.get(k)??0)!==(actual.get(k)??0))throw new RangeError('group migration totals mismatch')
- for(const [id,r] of vitals){const g=closing.get(id);g.population=populationAfterFlows({population:g.population,births:r.births,deaths:r.deaths,arrivals:0,departures:0});if(g.cohorts!==undefined){if(!Array.isArray(r.cohortDeaths)||r.cohortDeaths.length!==g.cohorts.length||sum(r.cohortDeaths)!==r.deaths)throw new RangeError('cohort death mismatch');g.cohorts=ageOneYear(g.cohorts.map((v,i)=>count(v-r.cohortDeaths[i],'survivors')),r.births)}else if(r.cohortDeaths!==undefined)throw new RangeError('unexpected cohort deaths')}
+ for(const [id,r] of vitals){const g=closing.get(id);applyReligiousVitalFlows(g,r.births,r.deaths);g.population=populationAfterFlows({population:g.population,births:r.births,deaths:r.deaths,arrivals:0,departures:0});if(g.cohorts!==undefined){if(!Array.isArray(r.cohortDeaths)||r.cohortDeaths.length!==g.cohorts.length||sum(r.cohortDeaths)!==r.deaths)throw new RangeError('cohort death mismatch');g.cohorts=ageOneYear(g.cohorts.map((v,i)=>count(v-r.cohortDeaths[i],'survivors')),r.births)}else if(r.cohortDeaths!==undefined)throw new RangeError('unexpected cohort deaths')}
  validateAnnualPopulationGroups(closingWorld,closingLedger)
+ validateReligiousPopulation(closingWorld)
 }
