@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25G",
+  "phase": "ME-25H",
   "previousVerifiedCommit": "3b8b2b25e1e7d665f0e751444621d799201047cb",
-  "addedFunctions": 544,
-  "addedTests": 709,
+  "addedFunctions": 547,
+  "addedTests": 714,
   "previousVerifiedAddedTests": 709,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25H review residual SM07 onward coefficients and extend durable combined checkpoint persistence and world-state integration",
+  "next": "ME-25I combined world and conservation checkpoint persistence",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -17,10 +17,11 @@
     "C-008 SM04 0.02 superseded; SM16 fertility 0.01 applied once to active tiles in scoped controller; forest and infrastructure stock integration pending",
     "SM05 configured urban productivity factors, depreciation, tier persistence, investment horizon and metropolitan/industrial eligibility remain pure calculations",
     "Annual controller now previews food, population, soil, industrial recipes and bank-settled trades then commits one journal transaction; production-before-trade order provisional, funding and identity externally authorized",
-    "SM06 eight international currency weights and trust/adoption half-lives, valuation horizon, candidate transmission delay and financial hegemony persistence connected; institutional eligibility and thresholds external; no automatic policy adoption"
+    "SM06 eight international currency weights and trust/adoption half-lives, valuation horizon, candidate transmission delay and financial hegemony persistence connected; institutional eligibility and thresholds external; no automatic policy adoption",
+    "SM07 formation six weights and reference accumulation range, normalized administrative demand/reach and independent governance half-lives connected; targets and eligibility external; historical maintenance target provisional"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "0928e02245eaccc7fb513517afa75ea7f77bf86c",
   "lastConfirmedCI": {
     "runId": 47757752876,
     "tests": 747,
