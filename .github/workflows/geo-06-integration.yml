@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/build-resource-integration.py'
+      - 'world/integrated-geography-reference.mjs'
+      - 'world/geography-reference.mjs'
       - '.github/workflows/geo-06-integration.yml'
   workflow_dispatch:
 permissions:
@@ -18,3 +20,26 @@ jobs:
       - run: python scripts/probe-coal.py
       - run: python scripts/probe-energy.py
       - run: python scripts/build-resource-integration.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createIntegratedGeographyReference} from './world/integrated-geography-reference.mjs';
+          const read=p=>JSON.parse(readFileSync(p,'utf8'));
+          const earth=read('world/data/earth-v1.json'), resources=read('resource-integrated-local.json');
+          const ref=createIntegratedGeographyReference(earth,{resources});
+          const totals={mineralOccurrenceIds:0,coalMineIds:0,petroleumAssessmentProvinceIds:0};
+          for(const t of earth.tiles){
+            const row=ref.resourceEvidence(t.id);
+            assert.equal(row.coverage,'unknown');
+            for(const k of Object.keys(totals))totals[k]+=row[k].length;
+          }
+          for(const [k,s] of Object.entries({mineralOccurrenceIds:'mineral',coalMineIds:'coal',petroleumAssessmentProvinceIds:'petroleum'})){
+            assert.equal(totals[k],resources.sources.find(x=>x.type===s).summary.links);
+            assert(totals[k]>0);
+          }
+          console.log('Full local resource reference integration',totals);
+          JS
