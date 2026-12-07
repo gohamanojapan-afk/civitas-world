@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'scripts/audit-regions.py'
+      - 'world/region-partition.mjs'
+      - 'scripts/test-region-partition.mjs'
       - 'scripts/audit-region-compactness.py'
       - 'scripts/audit-region-conservation.py'
       - 'scripts/audit-region-transport.py'
@@ -19,3 +21,7 @@ jobs:
       - run: python scripts/audit-region-compactness.py
       - run: python scripts/audit-region-conservation.py
       - run: python scripts/audit-region-transport.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-region-partition.mjs
