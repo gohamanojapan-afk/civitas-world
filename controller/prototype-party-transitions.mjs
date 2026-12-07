@@ -29,7 +29,7 @@ export function applyPrototypePartyTransitions(w){
     const trust=social.government.institutionTrust,scale=a.supportShare+b.supportShare
     const power=social.social[0],finance=0,conflict=1-trust,identity=0,utility=partyMergeUtility(scale,power,finance,conflict,identity)
     const approved=utility>0&&draw(w.seed,w.year,a.id,'merge-consent')<trust&&draw(w.seed,w.year,b.id,'merge-consent')<trust
-    const mergedPartyId=uid('party-merger',a.id,b.id,w.year)
+    const mergedPartyId=uid('party-merger',tileId,w.year)
     const law=evaluatePartyMerger({firstPartyId:a.id,secondPartyId:b.id,mergedPartyId,lineageRef:mergedPartyId,agreementRef:mergedPartyId,scale,power,finance,conflict,identity,approved,conditions:[{id:'shared-ideology',met:true}],hazardPerYear:.03*Math.max(0,utility)})
     candidates.push({...law,subjectId:mergedPartyId,expectedEffect:'propose-party-merger'})
    }
@@ -41,7 +41,7 @@ export function applyPrototypePartyTransitions(w){
    const p=merged[Math.floor(draw(w.seed,w.year,tileId,'party-split-target')*merged.length)],conflict=1-social.government.institutionTrust
    const counts=proportionalIntegerAllocation(p.supporters,p.factions.map(f=>f.foundingSupporters))
    if(counts.every(n=>n>0)){
-    const factions=p.factions.map((f,i)=>({factionId:uid('party-split',p.id,f.parentPartyId,w.year),supporters:counts[i]}))
+    const factions=p.factions.map((f,i)=>({factionId:uid('party-split',tileId,w.year,i),supporters:counts[i]}))
     const law=evaluatePartySplit({parentPartyId:p.id,lineageRef:p.id,decisionRef:uid(p.id,w.year),total:p.supporters,factions,metric:'supporters',approved:draw(w.seed,w.year,p.id,'split-consent')<conflict,conditions:[{id:'distinct-supported-factions',met:true}],hazardPerYear:.03*conflict})
     candidates.push({...law,subjectId:p.id,expectedEffect:'propose-party-split'})
    }
