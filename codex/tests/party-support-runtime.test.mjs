@@ -19,3 +19,12 @@ test('a predecessor state party does not gain current residents automatically',(
  assert.ok(w.entities.parties.every(p=>p.supporters===0&&p.status==='dormant'&&p.stateId==='s'));
  w.entities.parties[0].supporters=101;assert.throws(()=>validatePrototypePartySupport(w),/exceeds residents/);
 });
+
+import {createPrototypeEventIndex} from '../../controller/prototype-effects.mjs';
+test('known zero-support parties cannot satisfy organized opposition gate',()=>{
+ const w=fixture(),key=JSON.stringify(['t','s']);
+ w.entities.parties.forEach(p=>{p.supporters=0;p.supportShare=0});
+ assert.equal(createPrototypeEventIndex(w).activePartyScopes.has(key),false);
+ w.entities.parties[0].supporters=1;w.entities.parties[0].supportShare=.01;
+ assert.equal(createPrototypeEventIndex(w).activePartyScopes.has(key),true);
+});
