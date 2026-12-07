@@ -27,3 +27,10 @@ test('reunification nested identity respects institutional and external gates',(
  }
  assert.equal(m.evaluateReunification(x).identity.effects.length,1);
 });
+
+test('empire formation uses overlapping attributes without automatic classification',()=>{
+ const x={...b,candidateId:'e',formationRouteRef:'r',institutionalAssessmentRef:'i',decisionRef:'d',coefficientRef:'c',route:'dynasty',attributes:[1,.5,0,0,0,0,0,0],weights:[.5,.5,0,0,0,0,0,0],formationConditionsMet:true};
+ const r=m.evaluateEmpireFormation(x);assert.equal(r.score,.75);assert.deepEqual(r.attributes,x.attributes);assert.equal(r.automaticClassification,false);assert.equal(r.automaticTerritorialMerger,false);
+ assert.equal(m.evaluateEmpireFormation({...x,formationConditionsMet:false}).hazard,0);
+ assert.throws(()=>m.evaluateEmpireFormation({...x,attributes:[1]}));
+});
