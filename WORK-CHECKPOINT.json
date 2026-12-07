@@ -103,7 +103,10 @@
     "GEO-08 geography-aware adjacent region boundary swaps implemented 0e4ecc7, preserves region sizes/IDs, contiguous membership, sovereignty and area; no weighted coefficients; local only. Full basin workflow 47751736868 pending; no live state migration.",
     "GEO-07 full surface reference CI 47751662540 success: complement 70556 ocean, 310 land; permanent land mesh 452 ocean, 28433 land, 250 lake, 1 unknown; 207017 ocean endpoint edges, 1181 unresolved. Permanent IDs unchanged; no navigability inference.",
     "GEO-08 geographic boundary optimization CI 47751736868 success: 3405 regions, 28 swaps, 56 changed tile assignments, 8861 region edges; area and sovereignty retained. Local candidate, not activated.",
-    "GEO-08 immutable explicit region split/merge/repartition API and tile-owned integer stock aggregation CI 47752033379 success: 3303 simultaneous splits and restoration, 6708 split regions, original stock totals and permanent-edge graph restored. No region-owned stock allocation or automatic activation."
+    "GEO-08 immutable explicit region split/merge/repartition API and tile-owned integer stock aggregation CI 47752033379 success: 3303 simultaneous splits and restoration, 6708 split regions, original stock totals and permanent-edge graph restored. No region-owned stock allocation or automatic activation.",
+    "GEO-07 permanent mesh transport reference CI 47752973357 success; explicit access/cost policy required; no navigability inferred. GEO-08 tile-owned world partition application CI 47753002632 success. Successor Pages 47753128150 success.",
+    "GEO-09 geography runtime combines terrain, climate, hydrography, soil/vegetation, landcover, optional basins/resources, explicit transport access and region infrastructure segments. Actual local region candidate application and runtime transport integration committed; CI pending.",
+    "GEO-01/07 area-weighted land/lake/ocean/unresolved fractions from Natural Earth 10m polygon raster and spherical triangle sampling; preserve full cell area and ID. Coarse/fine delta recorded; estimated fractions not exact coastal clipping. Full CI pending."
   ],
   "unverified": [
     "browser runtime",
