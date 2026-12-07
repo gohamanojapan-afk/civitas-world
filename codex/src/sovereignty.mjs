@@ -10,3 +10,21 @@ export function proposeProvince(x){const stateId=id(x.stateId),empireId=id(x.emp
 export function proposeReunificationIdentity(x){if(!['restore','absorb','new'].includes(x.mode))throw new TypeError('mode');const resultId=id(x.resultId);if(!Array.isArray(x.predecessorIds)||x.predecessorIds.length<2||new Set(x.predecessorIds).size!==x.predecessorIds.length)throw new TypeError('predecessors');x.predecessorIds.forEach(id);if(x.mode==='restore'&&resultId!==id(x.historicalStateId))throw new RangeError('restore identity');if(x.mode==='absorb'&&!x.predecessorIds.includes(resultId))throw new RangeError('absorbing identity');if(x.mode==='new'&&(x.predecessorIds.includes(resultId)||resultId===x.historicalStateId))throw new RangeError('new identity');return {lawId:'WL-SM11-REUNIFICATION-IDENTITY',hazard:null,mode:x.mode,resultId,predecessorIds:[...x.predecessorIds],preserveLineage:true,restoreOldRegimeRequired:false,effects:flag(x.accepted)?['propose-reunification-identity']:[]}}
 
 export function aggregateUniqueMembershipRecords(edges,root,records){validateNestedMembership(edges);id(root);if(!Array.isArray(records))throw new TypeError('records');const reachable=new Set([root]);let changed=true;while(changed){changed=false;for(const e of edges)if(reachable.has(e.communityId)&&!reachable.has(e.memberId)){reachable.add(e.memberId);changed=true}}const unique=new Map();for(const r of records){id(r.memberId);id(r.recordId);if(!['population','asset','authority'].includes(r.kind)||!Number.isFinite(r.amount)||r.amount<0)throw new TypeError('record');if(!reachable.has(r.memberId))continue;const key=JSON.stringify([r.kind,r.recordId]);if(unique.has(key)&&unique.get(key).amount!==r.amount)throw new RangeError('inconsistent duplicate record');unique.set(key,r)}const totals={population:0,asset:0,authority:0};for(const r of unique.values()){totals[r.kind]+=r.amount;if(!Number.isFinite(totals[r.kind]))throw new RangeError('overflow')}return {lawId:'WL-SM11-NESTED-MEMBERSHIP',hazard:null,totals,uniqueCount:unique.size,effects:[]}}
+
+// SM11 6,11,16–19: gate a proposed delegation on the full candidate graph and claims.
+// Only proposals are evaluated here; the controller owns state changes.
+import {describeStochasticLaw,evaluateConditions} from './contract.mjs';
+import {exclusiveClaimConflicts} from '../../engine/src/models/sm11.mjs';
+export function evaluateSovereigntyDelegation(x){
+ const owner=id(x.ownerId),recipient=id(x.recipientId);
+ if(owner===recipient||!sovereigntyAxes.includes(x.axis))throw new RangeError('delegation identity or axis');
+ const proposed={owner,right:x.axis,recipient,exclusive:flag(x.exclusive)};
+ if(!Array.isArray(x.existingClaims)||!Array.isArray(x.membershipEdges))throw new TypeError('candidate records');
+ for(const claim of x.existingClaims)if(!sovereigntyAxes.includes(claim.right))throw new RangeError('unknown sovereignty axis');
+ const conflicts=exclusiveClaimConflicts([...x.existingClaims,proposed]);
+ validateNestedMembership(x.membershipEdges);
+ const profile=assessSovereignty(x.profile);
+ evaluateConditions(x.conditions);
+ const conditions=[...x.conditions,{id:'no-exclusive-delegation-conflict',met:conflicts.length===0}];
+ return {lawId:'WL-SM11-DELEGATION-REVIEW',...describeStochasticLaw({conditions,hazardPerYear:x.hazardPerYear,effects:['propose-sovereignty-delegation']}),proposed,conflicts,profile,committed:false};
+}
