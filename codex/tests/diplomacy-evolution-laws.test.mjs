@@ -19,3 +19,22 @@ test('regime change preserves debt and historical records',()=>{
  const r=m.evaluateRegimeDiplomaticChange({...base,...cases[3][1]});
  assert.equal(r.automaticDebtCancellation,false);assert.equal(r.preserveHistoricalRecords,true);
 });
+
+test('reactivation uses existing numerical model for independent memories',()=>{
+ const x={...base,...cases[0][1],gratitude:20,grievance:80,gratitudeActivation:.5,grievanceActivation:.25};
+ const r=m.assessDiplomaticMemoryChange(x);assert.deepEqual(r.prior,{gratitude:20,grievance:80});assert.deepEqual(r.proposedMemory,{gratitude:60,grievance:85});
+ assert.equal(r.automaticHistoryRewrite,false);assert.equal(r.committed,false);
+ assert.equal(m.assessDiplomaticMemoryChange({...x,conditions:[{id:'evidence',met:false}]}).proposedMemory,null);
+ assert.throws(()=>m.assessDiplomaticMemoryChange({...x,grievanceActivation:1.1}));
+});
+test('reconciliation reduces present influence without erasing historical grievance',()=>{
+ const x={...base,historicalEventRef:'h',relationshipRef:'r',reconciliationAssessmentRef:'a',grievance:80,reconciliation:.5};
+ const r=m.assessReconciliationInfluence(x);assert.equal(r.historicalGrievance,80);assert.equal(r.proposedCurrentInfluence,40);assert.equal(r.preserveHistoricalFact,true);
+ assert.equal(m.assessReconciliationInfluence({...x,conditions:[{id:'evidence',met:false}]}).proposedCurrentInfluence,null);
+});
+test('shared ideology permits but never compels rivalry',()=>{
+ const x={...base,relationshipRef:'r',sharedIdeologyRef:'i',rivalryAssessmentRef:'a',sharedIdeology:true};
+ assert.equal(m.evaluateSharedIdeologyRivalry(x).automaticConflict,false);
+ const r=m.evaluateSharedIdeologyRivalry({...x,sharedIdeology:false});assert.equal(r.hazard,0);assert.deepEqual(r.effects,[]);
+ assert.throws(()=>m.evaluateSharedIdeologyRivalry({...x,sharedIdeology:undefined}));
+});
