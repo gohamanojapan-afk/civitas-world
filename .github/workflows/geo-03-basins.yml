@@ -26,7 +26,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install geopandas pyogrio shapely
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install geopandas pyogrio shapely numpy scipy rasterio pillow
       - name: Fetch all 9 released continental archives
         shell: bash
         run: |
@@ -40,14 +43,40 @@ jobs:
               --output "/tmp/basins/${file}"
             test -s "/tmp/basins/${file}"
           done
-      - name: Validate level 6 and tile intersection candidate
-        run: BASIN_LEVEL=6 python scripts/build-basins.py /tmp/basins/*.zip
+      - name: Prepare complete local reference bundle from existing sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/natural-earth
+          for layer in land lakes ocean; do
+            curl --fail --location --retry 3 "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_${layer}.zip" -o "/tmp/natural-earth/${layer}.zip"
+          done
+          curl --fail --location --retry 2 --max-time 600 https://mrdata.usgs.gov/mrds/mrds-csv.zip -o /tmp/mrds.zip
+          python scripts/prepare-local-geography.py --basins-dir /tmp/basins --natural-earth-dir /tmp/natural-earth --mrds-zip /tmp/mrds.zip --output /tmp/civitas-full-geography.json
+      - name: Load the complete local bundle without publishing it
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile,writeFile} from 'node:fs/promises';
+          import {loadPrototypeGeography} from './world/load-geography-runtime.mjs';
+          const read=async p=>JSON.parse(await readFile(p,'utf8'));
+          const path='/tmp/civitas-full-geography.json';
+          const geo=await loadPrototypeGeography(read,{localBundle:path,activateInitialRegions:true});
+          assert.equal(geo.earth.tiles.length,29136);
+          assert.equal(geo.runtime.reference.basinOrder().length,16397);
+          assert.deepEqual(geo.runtime.transport.counts(),{nodes:100002,edges:300000});
+          let minerals=0;
+          for(const t of geo.earth.tiles)minerals+=geo.runtime.reference.resourceEvidence(t.id).mineralOccurrenceIds.length;
+          assert(minerals>0);
+          const bundle=await read(path);
+          await writeFile('world/data/basins-v1.json',JSON.stringify(bundle.references.basins));
+          await writeFile('geography-regions-local.json',JSON.stringify(bundle.references.regionCandidate));
+          console.log(JSON.stringify({completeLocalBundle:true,tiles:geo.earth.tiles.length,basins:geo.runtime.reference.basinOrder().length,transport:geo.runtime.transport.counts(),minerals,regions:geo.earth.regions.length}));
+          JS
       - name: Validate upstream order and synthetic tracer conservation
         run: python scripts/validate-basin-network.py
       - name: Validate read-only basin reference
         run: node scripts/test-basin-reference.mjs
-      - name: Build local geography-aware computational regions
-        run: python scripts/build-geography-regions.py
       - name: Apply geographic region candidate to isolated tile-owned world
         run: |
           node --input-type=module <<'JS'
