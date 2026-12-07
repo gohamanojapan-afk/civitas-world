@@ -154,17 +154,24 @@ test('main observer reads saved historical tile state without mutating fixed geo
  assert.throws(()=>projectSavedWorld(s,{...geo.earth,source:'different'}))
 })
 
-test('all eligible land tiles initialize and advance together with real geography',()=>{
- const start=performance.now(),s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true})
+test('all eligible land tiles advance ten years with checkpoint restart and settlement development',async t=>{
+ const start=performance.now();let s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true})
  const expected=geo.earth.tiles.filter(t=>{const q=geo.runtime.tile(t.id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}).map(t=>t.id).sort()
  assert.ok(expected.length>512)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
  const initialized=performance.now()
- const next=advanceScenarioState(s,geo,2)
- assert.equal(next.world.year,2);assert.equal(next.ledgerCheckpoint.journal.length,2);assert.deepEqual(next.world.tiles.map(t=>t.id).sort(),expected)
+ const dir=await mkdtemp(join(tmpdir(),'civitas-global-'));t.after(()=>rm(dir,{recursive:true,force:true}));const path=join(dir,'year5.json')
+ s=advanceScenarioState(s,geo,5)
+ await initializeAnnualCheckpoint(path,s);s=await loadAnnualCheckpoint(path)
+ assert.equal(s.world.year,5);assert.equal(s.ledgerCheckpoint.journal.length,5)
+ const next=advanceScenarioState(s,geo,5)
+ assert.equal(next.world.year,10);assert.equal(next.ledgerCheckpoint.journal.length,10);assert.deepEqual(next.world.tiles.map(t=>t.id).sort(),expected)
+ validatePrototypeSettlements(next.world,next.ledgerCheckpoint.state.population)
+ assert.ok(next.world.entities.settlements.length>6)
+ assert.ok(next.world.annualChronicle.some(e=>e.kind==='settlement-formed'))
  validatePrototypeRegions(next.world);validatePrototypePoliticalState(next.world);validateGenesisCities(next.world)
  assert.equal(next.world.entities.populationGroups.length,expected.length*2)
- console.log(JSON.stringify({allHabitable:true,activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:2,initMs:Math.round(initialized-start),annualMs:Math.round((performance.now()-initialized)/2)}))
+ console.log(JSON.stringify({allHabitable:true,activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
 })
 
 import {createGeographyRuntime} from '../../world/geography-runtime.mjs'
@@ -202,4 +209,23 @@ test('local geographic bundle interfaces drive basin allocation, evidence-linked
  assert.ok(next.world.annualChronicle.some(e=>e.kind==='barter-exchange'&&e.food===500000))
  assert.ok(next.world.waterBasins.every(b=>b.stock>=0))
  assert.equal(s.world.year,0)
+})
+
+import {mkdtemp,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {initializeAnnualCheckpoint,loadAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
+import {applyPrototypeSettlements,validatePrototypeSettlements} from '../../controller/prototype-settlements.mjs'
+test('original city residents remain a subset and tier changes require five consecutive years in both directions',()=>{
+ const s=initializeScenarioState(geo,{international:true,genesis:true,activeTiles:12,initialPopulation:4000,settlementDevelopment:true}),w=s.world,city=w.entities.settlements[0],tile=w.tiles.find(t=>t.id===city.tileId)
+ const pop=new Map([[tile.id,4000]]),proposals=w.entities.settlements.map(c=>({id:c.tileId,projection:{capacity:10000,demand:4000,water:1},consumption:{consumed:4000}}))
+ const identity=city.id
+ for(let y=1;y<=5;y++){w.year=y;applyPrototypeSettlements(w,proposals,new Map([...s.ledgerCheckpoint.state.population,...pop]));assert.equal(city.stage,y<5?0:2)}
+ assert.equal(city.population,2000);assert.equal(city.id,identity)
+ pop.set(tile.id,100)
+ for(let y=6;y<=10;y++){w.year=y;applyPrototypeSettlements(w,proposals,new Map([...s.ledgerCheckpoint.state.population,...pop]));assert.equal(city.stage,y<10?2:0)}
+ assert.equal(city.population,50);assert.equal(city.id,identity)
+ const bad=structuredClone(w);bad.entities.settlements[0].population=101
+ assert.throws(()=>validatePrototypeSettlements(bad,new Map([...s.ledgerCheckpoint.state.population,...pop])),/exceed/)
+ assert.equal(w.annualChronicle.filter(e=>e.kind==='settlement-tier-changed'&&e.subjectIds.includes(identity)).length,2)
 })
