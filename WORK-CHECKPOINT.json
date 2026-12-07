@@ -96,7 +96,11 @@
     "GEO-01 browser run 47144561598 failed before browser startup: Playwright 1.51.1 unsupported on Ubuntu 26.04; Pages 47144558649 passed. Pin Ubuntu 24.04 and update Playwright to 1.56.1; retest pending.",
     "GEO-01 browser run 47145023496 and Pages 47145021649 passed; startup 653ms desktop, 565ms mobile viewport in CI. Added full permanent identity and save/restore roundtrip browser checks.",
     "GEO-01 save/restore run 47147626595 and Pages 47147622566 passed, all 29136 permanent identities and complete saved state in both viewports. GEO-02 browser terrain detail reference assertions added; execution pending.",
-    "GEO-02 browser terrain assertions passed 47285181665; successor Pages 47291165205 passed with unchanged observer, terrain and test blobs. GEO-03 local Level 6 read-only basin reference API and full-data CI tests added; pending."
+    "GEO-02 browser terrain assertions passed 47285181665; successor Pages 47291165205 passed with unchanged observer, terrain and test blobs. GEO-03 local Level 6 read-only basin reference API and full-data CI tests added; pending.",
+    "GEO-09 integrated geography/basin API CI 47296884470 success; GEO-02 land-masked elevation and terrain sidecar CI 47304134714 success; GEO-09 land terrain lookup CI 47304488485 success.",
+    "GEO-06 full local resource evidence integration CI 47737959588 success and Pages 47737959172 success; GEO-07 land-only edge enrichment CI 47737894770 success.",
+    "GEO-07 water surface classification CI 47737936669 failed at complement-only lake count assertion; full mesh classification with explicit polygon hits and independent source spot checks committed 9e261431; CI 47751662540 pending.",
+    "GEO-08 geography-aware adjacent region boundary swaps implemented 0e4ecc7, preserves region sizes/IDs, contiguous membership, sovereignty and area; no weighted coefficients; local only. Full basin workflow 47751736868 pending; no live state migration."
   ],
   "unverified": [
     "browser runtime",
