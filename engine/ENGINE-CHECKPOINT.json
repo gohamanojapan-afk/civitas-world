@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25A",
-  "previousVerifiedCommit": "00fc92f842e43fd1e17626cc0805c99fc879a659",
+  "previousVerifiedCommit": "3595cd621ad1edf214249723e9388a0e6f5983d1",
   "addedFunctions": 529,
   "addedTests": 677,
-  "previousVerifiedAddedTests": 673,
+  "previousVerifiedAddedTests": 677,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25B verify ME-25A CI; connect remaining SM04 agricultural horizon and sustained productivity criteria, then world-state controller",
+  "next": "ME-25B connect remaining SM04 agricultural horizon and sustained productivity criteria, then world-state controller and all-model integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
@@ -15,10 +15,10 @@
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "3595cd621ad1edf214249723e9388a0e6f5983d1",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47755910315,
-    "tests": 711,
-    "passed": 711
+    "runId": 47756056867,
+    "tests": 715,
+    "passed": 715
   }
 }
