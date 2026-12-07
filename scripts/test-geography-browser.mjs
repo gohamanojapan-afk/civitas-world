@@ -83,6 +83,20 @@ try{
   await page.locator("#mode").selectOption("local-rain");
   assert.match(await page.locator("#mapNote").innerText(),/現代参照降水量/);
   console.log(JSON.stringify({viewport,localClimateImport:true,monthlyClimateDetail:true}));
+  const localId=await detail(/^タイルID$/);
+  const fixtures=await page.evaluate(async id=>{
+    const raw=await fetch("./world/data/earth-v1.json").then(r=>r.arrayBuffer()),earth=JSON.parse(new TextDecoder().decode(raw));
+    const earthSha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",raw)),v=>v.toString(16).padStart(2,"0")).join("");
+    return {basins:{earthSha256,source:"HydroBASINS v1c standard level 6",basins:[{id:1,nextDown:2,areaKm2:10,upstreamAreaKm2:10},{id:2,nextDown:0,areaKm2:20,upstreamAreaKm2:30}],tiles:earth.tiles.map(t=>({id:t.id,basinIds:t.id===id?[1]:[]}))},resources:{earthSha256,tiles:earth.tiles.map(t=>({id:t.id,coverage:"unknown",mineralOccurrenceIds:t.id===id?["mrds:fixture"]:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}))}};
+  },localId);
+  await page.locator("#localBasinFile").setInputFiles({name:"basin-fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fixtures.basins))});
+  await page.waitForFunction(()=>document.querySelector("#localBasinStatus").textContent.includes("読込済み"));
+  assert.match(await page.locator("#detail").textContent(),/下流経路：1 → 2/);
+  await page.locator("#localResourceFile").setInputFiles({name:"resource-fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(fixtures.resources))});
+  await page.waitForFunction(()=>document.querySelector("#localResourceStatus").textContent.includes("読込済み"));
+  assert.match(await page.locator("#detail").textContent(),/鉱物産出記録：1件/);
+  assert.match(await page.locator("#detail").textContent(),/mrds:fixture/);
+  console.log(JSON.stringify({viewport,localBasinFixture:true,localResourceFixture:true}));
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
