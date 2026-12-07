@@ -58,7 +58,7 @@ test('unaffiliated default is exact at zero and positive population',()=>{assert
 import {applyAnnualSocialProfiles} from '../../controller/annual-social.mjs';
 function contactWorld(){
  const p={...createAnnualSocialProfile(),faith:1,social:Array(6).fill(1)};
- return {year:3,seed:42,tiles:['x','y','z'].map(id=>({id,annualSocial:structuredClone(p)})),entities:{religions:[{id:'r',originTileId:'x',status:'active',formedYear:1}],populationGroups:[group('a','x',1000,[{religionId:'r',population:1000}]),group('b','y',10000),group('c','z',10000)],institutions:[]},annualChronicle:[]};
+ return {year:3,seed:42,tiles:['x','y','z'].map(id=>({id,annualSocial:structuredClone(p)})),entities:{religions:[{id:'r',originTileId:'x',status:'active',formedYear:1,doctrine:Array(12).fill(50)}],populationGroups:[group('a','x',1000,[{religionId:'r',population:1000}]),group('b','y',10000),group('c','z',10000)],institutions:[]},annualChronicle:[]};
 }
 test('verified trade spreads faith across regions with no same-year cascade',()=>{
  const w=contactWorld(),exchanges=[{donor:'x',recipient:'y',food:100,goods:1},{donor:'y',recipient:'z',food:100,goods:1}];
