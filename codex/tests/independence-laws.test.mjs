@@ -4,7 +4,7 @@ import * as m from '../src/independence-laws.mjs';
 const base={conditions:[{id:'external',met:true}],hazardPerYear:.2};
 test('movement emergence uses ME hazard without establishing a state',()=>{
  const x={...base,parentStateId:'p',regionId:'r',movementAssessmentRef:'m',coefficientRef:'c',baseHazardPerYear:.4,drivers:[0,0,0,0,0,0],weights:[1,1,1,1,1,1]};
- const r=m.evaluateIndependenceMovement(x);assert.equal(r.hazard,.2);assert.equal(r.automaticIndependence,false);assert.deepEqual(r.effects,['propose-independence-movement']);assert.equal(r.committed,false);
+ const r=m.evaluateIndependenceMovement(x);assert.equal(r.hazard,.2);assert.equal(r.lawId,'WL-SM-11-INDEPENDENCE-MOVEMENT');assert.equal(r.automaticIndependence,false);assert.deepEqual(r.effects,['propose-independence-movement']);assert.equal(r.committed,false);
  assert.equal(m.evaluateIndependenceMovement({...x,conditions:[{id:'external',met:false}]}).hazard,0);
 });
 test('independence establishment has separate explicit gates',()=>{
