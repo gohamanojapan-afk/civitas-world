@@ -27,7 +27,7 @@ console.log(tile);
 node scripts/build-local-geography-bundle.mjs climate=world/data/climate-v1.json basins=world/data/basins-v1.json regionCandidate=geography-regions-local.json
 ```
 
-生成した `local-geography-bundle.json` は Git 追跡対象外。ランタイムには `localBundle:"local-geography-bundle.json"` で指定し、ブラウザの地理参照一括JSONでは気候・流域・資源の参照を読み込む。交通網・地域候補はランタイム側のみ。ファイルを公開しないこと。
+生成した `local-geography-bundle.json` は Git 追跡対象外。ランタイムには `localBundle:"local-geography-bundle.json"` で指定し、ブラウザの地理参照一括JSONでは気候・流域・資源の参照を読み込む。交通網を含めると地理観測画面で陸域標本のみの恒久タイル間経路を確認できる（道路・通行可否ではない）。地域候補はランタイム側のみ。ファイルを公開しないこと。
 
 既存の自律稼働プロトタイプへは同じローダーの `loadPrototypeGeography(read, options)` を使う。返却値を `controller/prototype-core.mjs` の `initializeScenarioState` と `advanceScenarioState` にそのまま渡せる。試作には気候参照が必要。地域候補を適用した場合は再開時にも同じ地理構成を使用する。標準のCLI・ブラウザ起動も同じ統合ローダーを使用する。既定では従来の気候参照を使用し、追加のローカルデータは明示的なローダー呼び出しで指定する。
 
