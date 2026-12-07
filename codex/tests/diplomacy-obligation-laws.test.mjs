@@ -24,3 +24,5 @@ test('support recipient and alliance participant retain independent decisions',(
  assert.equal(a.refusalAllowed,true);assert.equal(a.automaticCompliance,false);assert.equal(b.automaticParticipation,false);
  for(const r of [a,b]){assert.equal(r.committed,false);assert.deepEqual(r.effects,[]);}
 });
+
+test('breach review requires nonempty external conditions',()=>assert.throws(()=>m.evaluateTreatyBreachConsequences({conditions:[],classification:'intentional',hazardPerYear:.2,treatyId:'t',complianceAssessmentRef:'c',trustRef:'t1',memoryRef:'m',reputationRef:'r'})));
