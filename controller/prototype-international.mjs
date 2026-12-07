@@ -104,13 +104,13 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
  for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:'WL-SM-12-TREATY'},x)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
- const used=new Set(),by=new Map(active(w).map(n=>[n.id,n]))
+ const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=new Map(w.tiles.map(t=>[t.id,t])),relationById=new Map(relations.map(r=>[r.id,r]))
  for(const [key,[ta,tb]] of neighbors(w)){
   const a=by.get(ta.legalOwnerId),b=by.get(tb.legalOwnerId)
   if(!a||!b||a.status!=='active'||b.status!=='active'||used.has(a.id)||used.has(b.id))continue
-  const aa=w.tiles.filter(t=>a.tileIds.includes(t.id)),bb=w.tiles.filter(t=>b.tileIds.includes(t.id))
+  const aa=a.tileIds.map(id=>tileById.get(id)),bb=b.tileIds.map(id=>tileById.get(id))
   const pa=avg(aa,t=>t.annualSocial.prosperity),pb=avg(bb,t=>t.annualSocial.prosperity),leg=avg([...aa,...bb],t=>t.annualSocial.government.performanceLegitimacy)
-  let r=relations.find(x=>x.id===key);if(!r){r={id:key,parties:[a.id,b.id].sort(),value:0,treatyId:null};relations.push(r)}
+  let r=relationById.get(key);if(!r){r={id:key,parties:[a.id,b.id].sort(),value:0,treatyId:null};relations.push(r);relationById.set(key,r)}
   const war=wars.find(x=>x.pairId===key&&x.status==='active')
   r.value=configuredDiplomaticProjection({drivers:{threatsA:[0],threatsB:[0],ideology:1-Math.abs(pa-pb),religion:0,economicDependency:r.treatyId?.5:0,grievance:war?1:0,gratitude:0},weights:{commonThreat:0,ideology:.35,religion:0,economicDependency:.3,grievance:1,gratitude:0},baseline:-.15,min:-1,max:1,current:r.value,eventRate:0,years:1}).value
   if(war){
@@ -148,7 +148,7 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
  // A movement must predate establishment; only connected residual states.
  for(const n of active(w)){
   if(used.has(n.id)||n.tileIds.length<2||wars.some(x=>x.status==='active'&&x.parties.includes(n.id)))continue
-  const t=w.tiles.find(t=>n.tileIds.includes(t.id)&&connected(w.tiles,n.tileIds.filter(id=>id!==t.id)))
+  const t=n.tileIds.map(id=>tileById.get(id)).sort((a,b)=>w.tiles.indexOf(a)-w.tiles.indexOf(b)).find(t=>connected(w.tiles,n.tileIds.filter(id=>id!==t.id)))
   if(!t)continue
   const p=t.annualSocial,grievance=1-p.government.performanceLegitimacy
   let m=movements.find(x=>x.tileId===t.id&&x.parentStateId===n.id&&x.status==='active')
