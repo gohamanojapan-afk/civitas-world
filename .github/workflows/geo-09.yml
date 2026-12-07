@@ -39,7 +39,6 @@ jobs:
           node-version: '22'
       - run: node scripts/test-geography-reference.mjs
       - run: node scripts/test-integrated-geography-reference.mjs
-      - run: node scripts/test-geography-model-inputs.mjs
       - run: python scripts/prepare-local-geography.py --output /tmp/civitas-local-bundle.json
       - run: |
           node --input-type=module <<'JS'
@@ -50,6 +49,7 @@ jobs:
           assert.equal(geo.earth.tiles.length,29136);
           console.log('Local preparation command and runtime verified');
           JS
+      - run: node scripts/test-geography-model-inputs.mjs
 
       - run: node --expose-gc scripts/benchmark-geography-reference.mjs
 
