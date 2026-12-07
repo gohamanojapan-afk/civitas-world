@@ -1,0 +1,13 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {ConservationLedger} from '../src/engine/conservation.mjs'
+import {commitAnnualTileAgriculture as tick} from '../../controller/annual-tile-agriculture.mjs'
+const make=()=>({world:{year:0,tiles:[{id:'a',environment:{fertility:.5}},{id:'b',environment:{fertility:.2}},{id:'unoccupied',environment:{fertility:.9}}]},ledgerCheckpoint:new ConservationLedger({population:new Map([['a',1],['b',1]]),food:new Map([['a',0],['b',0]]),inTransit:new Map(),reserves:new Map(),accounts:new Map()}).checkpoint()})
+const input={waterAvailable:1,waterDemand:1,inputs:{labor:1,seed:1,energy:1,materials:1},area:10,potentialYield:100,temperatureSuitability:1,imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:1}
+const requests=()=>['a','b'].map(id=>({id,input:{...input},soil:{improvement:0,degradation:0},realized:{births:0,deaths:0,discarded:0}}))
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10)
+test('annual world and ledger advance together from opening fertility',()=>{const initial=make(),before=structuredClone(initial),r=tick(initial,0,requests());assert.deepEqual(initial,before);assert.equal(r.state.world.year,1);close(r.state.world.tiles[0].environment.fertility,1-.5*Math.exp(-.01));assert.equal(r.proposals[0].projection.produced,500);assert.equal(r.state.ledgerCheckpoint.state.food.get('a'),140);assert.equal(r.state.world.tiles[2].environment.fertility,.9);assert.equal(r.state.ledgerCheckpoint.journal.length,1)})
+test('next year uses prior closing fertility, prevents stale year and duplicate mutation',()=>{const a=tick(make(),0,requests());assert.throws(()=>tick(a.state,0,requests()));const b=tick(a.state,1,requests());close(b.proposals[0].projection.produced,1000*a.state.world.tiles[0].environment.fertility);close(b.state.world.tiles[0].environment.fertility,1-.5*Math.exp(-.02));assert.equal(b.state.ledgerCheckpoint.journal.length,2)})
+test('late ledger failure leaves every tile and stock unchanged',()=>{const initial=make(),before=structuredClone(initial),r=requests();r[1].realized.deaths=2;assert.throws(()=>tick(initial,0,r));assert.deepEqual(initial,before)})
+test('reject incomplete, duplicate, injected fertility and wrong annual calendar',()=>{const s=make();assert.throws(()=>tick(s,0,requests().slice(1)));const r=requests();assert.throws(()=>tick(s,0,[r[0],r[0]]));assert.throws(()=>tick(s,0,[{...r[0],input:{...input,fertility:1}},r[1]]));assert.throws(()=>tick(s,0,[{...r[0],input:{...input,days:365}},r[1]]))})
+test('restored state and repeated calculation are deterministic',()=>{const a=tick(make(),0,requests());const b=tick(structuredClone(a.state),1,requests());assert.deepEqual(b,tick(a.state,1,requests()))})
