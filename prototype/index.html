@@ -17,6 +17,7 @@ import {loadPrototypeGeography} from '../world/load-geography-runtime.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {validateAnnualResources} from '../controller/annual-resources.mjs'
 import {validateAnnualPopulationGroups} from '../controller/annual-population-groups.mjs'
+import {validatePrototypeRegions} from '../controller/prototype-international.mjs'
 import {validateAnnualSocialProfiles} from '../controller/annual-social.mjs'
 const $=id=>document.getElementById(id)
 let db,geo,state=null,busy=true
@@ -30,18 +31,18 @@ function transact(mode,action){return new Promise((resolve,reject)=>{
  q.onsuccess=()=>{try{result=action(q.result??null);if(mode==='readwrite'){validate(result);store.put(result,'current')}}catch(e){failure=e;tx.abort()}}
  tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error??new Error('保存に失敗しました'));tx.onerror=()=>{}
 })}
-function validate(s){if(!s)return null;const l=ConservationLedger.restore(s.ledgerCheckpoint).snapshot();validateAnnualResources(s.world,l);validateAnnualPopulationGroups(s.world,l);validateAnnualSocialProfiles(s.world);if(s.ledgerCheckpoint.journal.length!==s.world.year)throw Error('年次台帳不一致');return s}
+function validate(s){if(!s)return null;const l=ConservationLedger.restore(s.ledgerCheckpoint).snapshot();validateAnnualResources(s.world,l);validateAnnualPopulationGroups(s.world,l);validateAnnualSocialProfiles(s.world);validatePrototypeRegions(s.world);if(s.ledgerCheckpoint.journal.length!==s.world.year)throw Error('年次台帳不一致');return s}
 function render(){
  const w=state?.world,l=state?.ledgerCheckpoint.state;$('metrics').textContent=w?'年 '+w.year+' ｜ 人口 '+[...l.population.values()].reduce((a,b)=>a+b,0)+' ｜ 国家 '+(w.entities.nations??[]).length+' ｜ 宗教 '+(w.entities.religions??[]).length+' ｜ 政党 '+(w.entities.parties??[]).length:'世界を生成してください'
  $('rows').replaceChildren();$('events').replaceChildren();const ctx=$('map').getContext('2d'),width=900,height=460;ctx.clearRect(0,0,width,height);ctx.strokeStyle='#354554'
  for(let i=0;i<=12;i++){ctx.beginPath();ctx.moveTo(i*width/12,0);ctx.lineTo(i*width/12,height);ctx.stroke()}for(let i=0;i<=6;i++){ctx.beginPath();ctx.moveTo(0,i*height/6);ctx.lineTo(width,i*height/6);ctx.stroke()}
  if(!w)return
  for(const t of w.tiles){const tr=document.createElement('tr');for(const v of [t.id,l.population.get(t.id),t.annualSocial.foodDisrupted?'不足':'充足',t.annualSocial.prosperity.toFixed(3),t.legalOwnerId?'成立':'未成立',(w.entities.religions??[]).filter(x=>x.originTileId===t.id).length,(w.entities.parties??[]).filter(x=>x.originTileId===t.id).length]){const td=document.createElement('td');td.textContent=String(v);tr.append(td)}$('rows').append(tr);ctx.fillStyle=t.legalOwnerId?'#dbbc79':'#85c6dc';ctx.beginPath();ctx.arc((t.lon+180)/360*width,(90-t.lat)/180*height,4,0,Math.PI*2);ctx.fill()}
- const labels={'state-formed':'国家成立','religion-formed':'宗教成立','party-formed':'政党成立','revolution-attempt':'革命の試み','government-changed':'政府交代','state-formation-review-selected':'国家形成候補','food-disruption-start':'食料不足開始','food-disruption-end':'食料不足解消'}
+ const labels={'state-formed':'国家成立','religion-formed':'宗教成立','party-formed':'政党成立','revolution-attempt':'革命の試み','government-changed':'政府交代','state-integrated':'国家統合','state-separated':'国家分離','independence-movement':'独立運動','treaty-formed':'条約成立','barter-exchange':'物々交換','war-started':'戦争開始','peace-concluded':'講和','state-formation-review-selected':'国家形成候補','food-disruption-start':'食料不足開始','food-disruption-end':'食料不足解消'}
  for(const e of w.annualChronicle.slice().reverse()){const div=document.createElement('div');div.textContent=e.start+'年｜'+(labels[e.kind]??e.kind)+'｜'+e.subjectIds.join(' / ');$('events').append(div)}
 }
 async function operate(action){if(busy)return;busy=true;controls();$('status').textContent='計算・保存中';try{state=validate(await transact('readwrite',action));render();$('status').textContent='保存済み：'+state.world.year+'年'}catch(e){$('status').textContent='エラー：'+e.message}finally{busy=false;controls()}}
-$('new').onclick=()=>{if(state&&!confirm('現在のブラウザ保存を置き換えますか？'))return;operate(()=>initializeScenarioState(geo,{seed:Number($('seed').value),activeTiles:Number($('tiles').value)}))}
+$('new').onclick=()=>{if(state&&!confirm('現在のブラウザ保存を置き換えますか？'))return;operate(()=>initializeScenarioState(geo,{seed:Number($('seed').value),activeTiles:Number($('tiles').value),international:true}))}
 for(const [id,n] of [['step',1],['ten',10],['hundred',100]])$(id).onclick=()=>operate(s=>{if(!s)throw Error('世界未初期化');return advanceScenarioState(validate(s),geo,n)})
 try{const load=async p=>{const r=await fetch('../'+p);if(!r.ok)throw Error(p+' 読込失敗');return r.json()};[db,geo]=await Promise.all([openDB(),loadPrototypeGeography(load,{local:{climate:'world/data/climate-v1.json'}})]);state=validate(await transact('readonly',s=>s));render();$('status').textContent=state?'保存済み：'+state.world.year+'年':'準備完了';busy=false;controls()}catch(e){$('status').textContent='初期化エラー：'+e.message}
 </script></html>
