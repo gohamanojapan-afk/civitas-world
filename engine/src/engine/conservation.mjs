@@ -52,6 +52,11 @@ function normalize(operation) {
       return [kind, identifier(operation.source), count(operation.amount, 'amount')]
     case 'industrialStockFlow':
       return [kind,identifier(operation.source),count(operation.produced,'produced'),count(operation.consumed,'consumed'),count(operation.discarded,'discarded')]
+    case 'sameBankDepositPayment': {
+      const ids=[operation.payerBankAccount,operation.payer,operation.payeeBankAccount,operation.payee].map(identifier)
+      if(new Set(ids).size!==4||typeof operation.amount!=='bigint'||operation.amount<0n)throw new RangeError('invalid deposit payment')
+      return [kind,...ids,operation.amount.toString()]
+    }
     case 'bilateralCredit':
       if (![operation.issued, operation.repaid].every(v => typeof v === 'bigint' && v >= 0n)) throw new RangeError('invalid credit amount')
       if (operation.bank === operation.borrower) throw new RangeError('distinct counterparties required')
@@ -85,6 +90,9 @@ function storedOperation(operation) {
       return normalize({ kind, source: from, amount: to })
     case 'industrialStockFlow':
       return normalize({kind,source:from,produced:to,consumed:amount,discarded:equity})
+    case 'sameBankDepositPayment':
+      if(typeof operation[5]!=='string')throw new TypeError('invalid journal payment amount')
+      return normalize({kind,payerBankAccount:from,payer:to,payeeBankAccount:amount,payee:equity,amount:BigInt(operation[5])})
     case 'bilateralCredit':
       if (![amount,equity].every(v => typeof v === 'string')) throw new TypeError('invalid journal credit amount')
       return normalize({kind,bank:from,borrower:to,issued:BigInt(amount),repaid:BigInt(equity)})
@@ -109,7 +117,7 @@ function transfer(donor, receiver, from, to, amount, change) {
   receiver.set(to, change(recorded(receiver, to), amount, 0))
 }
 
-function apply(draft, [kind, from, to, amount, equity]) {
+function apply(draft, [kind, from, to, amount, equity, extra]) {
   switch (kind) {
     case 'movePopulation':
       transfer(draft.population, draft.population, from, to, amount, populationChange)
@@ -144,6 +152,20 @@ function apply(draft, [kind, from, to, amount, equity]) {
       if(!draft.industrialInventory)throw new RangeError('industrial inventory not configured')
       draft.industrialInventory.set(from,industrialInventoryAfter(recorded(draft.industrialInventory,from),to,0,amount,0,equity))
       break
+    case 'sameBankDepositPayment': {
+      // Caller must establish that both bank subaccounts belong to the same
+      // bank and currency. No interbank reserve settlement is implied.
+      const a=recorded(draft.accounts,from),p=recorded(draft.accounts,to)
+      const b=recorded(draft.accounts,amount),q=recorded(draft.accounts,equity)
+      const n=BigInt(extra)
+      if(a.assets!==p.liabilities||a.liabilities!==p.assets||b.assets!==q.liabilities||b.liabilities!==q.assets)throw new RangeError('deposit counterparty mismatch')
+      if(n>p.assets)throw new RangeError('insufficient deposit')
+      draft.accounts.set(from,balancedSheet(a.assets,a.liabilities-n,a.equity+n))
+      draft.accounts.set(to,balancedSheet(p.assets-n,p.liabilities,p.equity-n))
+      draft.accounts.set(amount,balancedSheet(b.assets,b.liabilities+n,b.equity-n))
+      draft.accounts.set(equity,balancedSheet(q.assets+n,q.liabilities,q.equity+n))
+      break
+    }
     case 'bilateralCredit': {
       // Dedicated bilateral subaccounts: bank loan equals borrower debt,
       // bank deposit liability equals borrower deposit asset. Same currency.
