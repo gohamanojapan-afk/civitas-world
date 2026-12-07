@@ -22,7 +22,8 @@ export function evaluateEmpireContraction(x){
 }
 export function evaluateProvinceTransition(x){
  const r=refs(x,['cultureRef','dynastyRef','historyRef','localInstitutionRef']);
- const identity=proposeProvince(x);
+ const eligible=evaluateConditions(x.conditions).eligible&&flag(x.accepted,'accepted');
+ const identity=proposeProvince({...x,accepted:eligible});
  return proposal('PROVINCE-TRANSITION',x,{...r,identity,preserveStateId:true,preserveHistory:true},'propose-province-status',[{id:'province-accepted',met:flag(x.accepted,'accepted')}]);
 }
 export function evaluateWorldUnification(x){
@@ -33,7 +34,9 @@ export function evaluateWorldUnification(x){
 export function evaluateReunification(x){
  const r=refs(x,['routeRef','historicalAffinityRef','currentSupportRef','institutionalDecisionRef','lineageRef','fiscalAssessmentRef']);
  if(!['restore','new'].includes(x.regimeMode))throw new TypeError('regime mode');
- const identity=proposeReunificationIdentity(x);
+ const accepted=flag(x.accepted,'accepted'),institutionalConditionsMet=flag(x.institutionalConditionsMet,'institutionalConditionsMet');
+ const eligible=evaluateConditions(x.conditions).eligible&&accepted&&institutionalConditionsMet;
+ const identity=proposeReunificationIdentity({...x,accepted:eligible});
  const cost=reunificationCost(x.costs);
  return proposal('REUNIFICATION-REVIEW',x,{...r,identity,cost,regimeMode:x.regimeMode,automaticRegimeRestoration:false,furtherDivisionPossible:true},'propose-reunification-review',[{id:'reunification-accepted',met:flag(x.accepted,'accepted')},{id:'institutional-conditions',met:flag(x.institutionalConditionsMet,'institutionalConditionsMet')}]);
 }
