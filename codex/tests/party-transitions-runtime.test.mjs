@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {applyPrototypePartyTransitions} from '../../controller/prototype-party-transitions.mjs';
-import {applyPrototypePartySupport} from '../../controller/prototype-party-support.mjs';
+import {applyPrototypePartySupport,validatePrototypePartySupport} from '../../controller/prototype-party-support.mjs';
 import {createAnnualSocialProfile} from '../../controller/annual-social.mjs';
 const fixture=()=>({year:2,seed:42,tiles:[{id:'t',legalOwnerId:'s',annualSocial:{...createAnnualSocialProfile(),social:Array(6).fill(1),government:{...createAnnualSocialProfile().government,institutionTrust:1}}}],entities:{populationGroups:[{id:'g',tileId:'t',population:100}],parties:['a','b'].map(id=>({id,stateId:'s',originTileId:'t',formedYear:1,status:'active',ideologyId:'i',supporters:30,supportShare:.3}))},annualChronicle:[]});
 test('autonomous merger and faction split preserve support, original parties and chronology',()=>{
@@ -13,6 +13,8 @@ test('autonomous merger and faction split preserve support, original parties and
  assert.equal(children.reduce((s,p)=>s+p.supporters,0),60);assert.equal(children.reduce((s,p)=>s+p.supportShare,0),.6);assert.equal(w.entities.populationGroups[0].population,100);
  assert.deepEqual(children.map(p=>p.factionAncestorId),['a','b']);assert.equal(m.supporters,0);
  w.year++;applyPrototypePartySupport(w);assert.equal(a.status,'merged');assert.equal(m.status,'split');assert.equal(a.supporters,0);
+ validatePrototypePartySupport(JSON.parse(JSON.stringify(w)));
+ const bad=structuredClone(w);bad.entities.parties[2].parentPartyIds=['missing'];assert.throws(()=>validatePrototypePartySupport(bad),/lineage/);
 });
 test('different ideologies or foreign predecessor parties cannot merge automatically',()=>{
  const w=fixture();w.entities.parties[1].ideologyId='j';
