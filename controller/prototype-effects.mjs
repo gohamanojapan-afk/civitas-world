@@ -17,12 +17,13 @@ function append(world,registry,entity,index){
  const rows=world.entities[registry]??=[]
  if(index?index.byRegistry.get(registry)?.has(entity.id):rows.some(x=>x.id===entity.id))throw new RangeError('duplicate entity')
  rows.push(entity)
- if(index){if(!index.byRegistry.has(registry))index.byRegistry.set(registry,new Map());index.byRegistry.get(registry).set(entity.id,entity);if(entity.originTileId!==undefined){if(!index.origins.has(registry))index.origins.set(registry,new Set());index.origins.get(registry).add(entity.originTileId)}}
+ if(index){if(!index.byRegistry.has(registry))index.byRegistry.set(registry,new Map());index.byRegistry.get(registry).set(entity.id,entity);if(entity.originTileId!==undefined){if(!index.origins.has(registry))index.origins.set(registry,new Set());index.origins.get(registry).add(entity.originTileId);if(registry==='religions')index.religionCounts.set(entity.originTileId,(index.religionCounts.get(entity.originTileId)??0)+1)}}
 }
 export function createPrototypeEventIndex(world){
  const byRegistry=new Map(),origins=new Map()
  for(const registry of ['nations','governments','religions','parties']){const rows=world.entities?.[registry]??[];byRegistry.set(registry,new Map(rows.map(r=>[r.id,r])));origins.set(registry,new Set(rows.map(r=>r.originTileId).filter(x=>x!==undefined)))}
- return {byRegistry,origins,community:new Set((world.entities?.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId)),pending:new Map((world.stateFormationReviews??[]).filter(r=>r.status==='pending').map(r=>[r.tileId,r])),eventIds:new Set((world.annualChronicle??[]).map(e=>e.eventId))}
+ const religionCounts=new Map();for(const r of world.entities.religions??[])religionCounts.set(r.originTileId,(religionCounts.get(r.originTileId)??0)+1)
+ return {byRegistry,origins,religionCounts,community:new Set((world.entities?.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId)),pending:new Map((world.stateFormationReviews??[]).filter(r=>r.status==='pending').map(r=>[r.tileId,r])),eventIds:new Set((world.annualChronicle??[]).map(e=>e.eventId))}
 }
 // Only the detached closing world is mutated. The annual controller persists
 // it with the exact stock ledger or discards all changes on failure.
@@ -44,8 +45,9 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  const exists=registry=>index?index.origins.get(registry)?.has(id):(world.entities[registry]??[]).some(x=>x.originTileId===id)
  const spiritualDemand=1-food*.5
  const religionDrivers=[spiritualDemand,profile.social[0],profile.social[2],profile.religiousTrust,profile.authority]
- const religionEligible=organization&&residents>0&&!exists('religions')
- const religion=evaluateStateReligion('RELIGION-BIRTH',{conditions:[{id:'local-community',met:religionEligible}],factors:Object.fromEntries(['spiritualDemand','socialExperience','knowledge','faithExchange','leadership'].map((k,i)=>[k,religionDrivers[i]])),hazardPerYear:configuredReligionFormation({eligible:religionEligible,primordial:false,base:.03,drivers:religionDrivers,coefficients:Array(5).fill(1)})})
+ const religionCount=index?(index.religionCounts.get(id)??0):(world.entities.religions??[]).filter(r=>r.originTileId===id).length
+ const religionEligible=organization&&residents>0
+ const religion=evaluateStateReligion('RELIGION-BIRTH',{conditions:[{id:'local-community',met:religionEligible}],factors:Object.fromEntries(['spiritualDemand','socialExperience','knowledge','faithExchange','leadership'].map((k,i)=>[k,religionDrivers[i]])),hazardPerYear:configuredReligionFormation({eligible:religionEligible,primordial:false,base:.03/(1+religionCount),drivers:religionDrivers,coefficients:Array(5).fill(1)})})
  candidates.push({kind:'religion',law:religion})
  // Party formation is a real political organization change, not a revolution.
  // No unsupported inference that a selected revolution necessarily succeeds.
@@ -69,7 +71,7 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
   const {kind,law}=selection.selected
   const entityId=uid(kind,id,year)
   if(kind==='religion'){
-   append(world,'religions',{id:entityId,originTileId:id,formedYear:year,doctrine:Array(12).fill(50),status:'active'},index)
+   append(world,'religions',{id:entityId,originTileId:id,formedYear:year,doctrine:Array.from({length:12},(_,i)=>100*seededScenarioDraw(world.seed,year,id,'new-doctrine:'+i)),status:'active'},index)
    record(world,tile,'religion-formed',law,[id,entityId],['religion'],{automaticConversion:false},index)
   }else if(kind==='party'){
    append(world,'parties',{id:entityId,originTileId:id,stateId:tile.legalOwnerId,formedYear:year,status:'active'},index)
