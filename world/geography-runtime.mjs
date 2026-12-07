@@ -14,6 +14,51 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
  const labels=modernLabels===null?null:createGeographyLabels(world,modernLabels);
  const partition=createRegionPartition(world.tiles,world.regions);
  const candidate=regionCandidate===null?null:createRegionPartition(world.tiles,regionCandidate.regions);
+ const areaById=new Map(world.tiles.map(t=>[t.id,t.areaKm2]));
+ function regionalClimate({landOnly=true}={}){
+   const weight=id=>{
+     const a=areaById.get(id);
+     if(!Number.isFinite(a)||a<=0)throw Error("Invalid tile area");
+     if(!landOnly)return a;
+     const f=reference.scalar(id,"surface-fractions","landFraction");
+     if(f===null)return null;
+     if(!Number.isFinite(f)||f<0||f>1)throw Error("Invalid land fraction");
+     return a*f;
+   };
+   const aggregate=field=>partition.aggregateIntensive(id=>({value:reference.scalar(id,"climate",field),weight:weight(id)}));
+   const temperature=aggregate("annualTemperatureC"),precipitation=aggregate("annualPrecipitationMm");
+   return temperature.map((t,i)=>({id:t.id,weightBasis:landOnly?"estimated-land-area-km2":"full-cell-area-km2",temperatureC:t,precipitationMm:precipitation[i]}));
+ }
+ // Aggregate parallel directed links without treating their minimum cost/time
+ // as one fictitious physical connection. A fresh snapshot follows each change.
+ function regionalTransport(evaluate){
+   if(!transport)throw Error("Transport reference unavailable");
+   if(typeof evaluate!=="function")throw Error("Explicit transport metric policy required");
+   const links=new Map();
+   for(const group of partition.regionEdges())for(const {a,b} of group.tileEdges){
+     const edge=transport.edge(a,b);
+     if(!edge)throw Error("Missing permanent transport edge");
+     add(edge,a,b);add(edge,b,a);
+   }
+   for(const link of infrastructure){
+     if(partition.regionOf(link.a)===null||partition.regionOf(link.b)===null)continue;
+     if(partition.regionOf(link.a)===partition.regionOf(link.b))continue;
+     const edge=transport.infrastructure(link.id);
+     add(edge,link.a,link.b);if(link.directed!==true)add(edge,link.b,link.a);
+   }
+   function add(edge,from,to){
+     const a=partition.regionOf(from),b=partition.regionOf(to);
+     const m=evaluate(edge,from,to);if(m===null)return;
+     for(const k of ["capacity","cost","time"])if(!Number.isFinite(m[k])||m[k]<0)throw Error("Invalid regional transport metric "+k);
+     const key=JSON.stringify([a,b]);
+     if(!links.has(key))links.set(key,{from:a,to:b,parallelCapacity:0,connections:[]});
+     const group=links.get(key);
+     group.parallelCapacity+=m.capacity;
+     if(!Number.isFinite(group.parallelCapacity))throw Error("Regional capacity overflow");
+     group.connections.push({from,to,mode:edge.mode,infrastructureId:edge.mode==="infrastructure"?edge.id:null,distanceKm:edge.distanceKm,capacity:m.capacity,cost:m.cost,time:m.time});
+   }
+   return [...links.values()].sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to));
+ }
  // Region references derive from current membership; permanent routes do not.
  function regionInfrastructure(routes){
    const ids=new Set(),groups=new Map(),internal=[];
@@ -39,7 +84,7 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
    if(!reference.hasTile(id))throw Error("Unknown permanent tile");
    return {id,regionId:partition.regionOf(id),landTerrain:reference.landTerrain(id),basin:reference.basinTile(id),climate:reference.get(id,"climate"),soil:reference.get(id,"soil-vegetation"),hydrography:reference.get(id,"hydro-links"),landcover:reference.get(id,"landcover"),resources:reference.resourceEvidence(id),surface:transport?.node(id)?.surfaceReference??null,surfaceFractions:reference.get(id,"surface-fractions"),modernGeography:labels?.get(id)??null};
  }
- return Object.freeze({reference,transport,partition,candidate,tile,regionInfrastructure,
+ return Object.freeze({reference,transport,partition,candidate,tile,regionInfrastructure,regionalClimate,regionalTransport,
    searchModernGeography(query,limit){return labels?labels.search(query,limit):null;},
    route(start,end,access){if(!transport)throw Error("Transport reference unavailable");if(typeof access!=="function")throw Error("Explicit access policy required");return transport.route(start,end,(edge,from,to)=>access(edge,from,to,{fromSurface:transport.node(from).surfaceReference,toSurface:transport.node(to).surfaceReference,fromRegion:partition.regionOf(from),toRegion:partition.regionOf(to)}));},
    applyPartition(next,options){return applyTileOwnedPartition(world,next,options);}
