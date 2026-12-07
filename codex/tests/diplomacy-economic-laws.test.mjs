@@ -28,3 +28,15 @@ test('negotiation rejects ambiguous parties, options or units alignment',()=>{
  assert.throws(()=>m.evaluateDiplomaticNegotiation({...negotiation,reservations:[2]}));
  assert.throws(()=>m.evaluateDiplomaticNegotiation({...negotiation,conditions:[]}));
 });
+
+test('treaty utility uses benefit, concession cost and risk for each identified party',()=>{
+ const x={...negotiation,treatyProposalRef:'t',options:[
+ {id:'x',assessments:[{partyId:'a',benefit:6,cost:2,risk:1},{partyId:'b',benefit:5,cost:1,risk:1}]},
+ {id:'y',assessments:[{partyId:'a',benefit:9,cost:1,risk:0},{partyId:'b',benefit:4,cost:1,risk:1}]}]};
+ const before=JSON.stringify(x);const r=m.evaluateTreatyNegotiation(x);
+ assert.deepEqual(r.optionUtilities,[{id:'x',utilities:[3,3]},{id:'y',utilities:[8,2]}]);
+ assert.deepEqual(r.acceptableOptionIds,['x']);assert.equal(r.automaticRatification,false);assert.equal(r.selectedOptionId,null);assert.equal(JSON.stringify(x),before);
+ const blocked=m.evaluateTreatyNegotiation({...x,reservations:[4,4]});assert.equal(blocked.hazard,0);assert.deepEqual(blocked.effects,[]);
+ const swapped={...x,options:[{...x.options[0],assessments:[...x.options[0].assessments].reverse()}]};assert.throws(()=>m.evaluateTreatyNegotiation(swapped));
+ assert.throws(()=>m.evaluateTreatyNegotiation({...x,options:[{id:'z',assessments:[{partyId:'a',benefit:1,cost:-1,risk:0},{partyId:'b',benefit:1,cost:0,risk:0}]}]}));
+});
