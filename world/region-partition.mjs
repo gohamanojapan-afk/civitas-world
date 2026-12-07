@@ -53,8 +53,27 @@ export function createRegionPartition(tiles,regions){
       return [f,sum];
     }))}));
   }
+  // Callers supply the physically appropriate weight for each intensive variable.
+  // Missing observations retain explicit coverage and never count as zero values.
+  function aggregateIntensive(read){
+    if(typeof read!=="function")throw Error("Explicit value and weight policy required");
+    return snapshot().map(r=>{
+      let weighted=0,observedWeight=0,totalWeight=0,missingTiles=0,unknownWeightTiles=0;
+      for(const id of r.tileIds){
+        const {value,weight}=read(id);
+        if(value!==null&&!Number.isFinite(value))throw Error("Invalid intensive value");
+        if(weight===null){unknownWeightTiles++;if(value===null)missingTiles++;continue;}
+        if(!Number.isFinite(weight)||weight<0)throw Error("Invalid intensive weight");
+        totalWeight+=weight;
+        if(value===null){missingTiles++;continue;}
+        observedWeight+=weight;weighted+=value*weight;
+      }
+      if(![weighted,observedWeight,totalWeight].every(Number.isFinite))throw Error("Intensive aggregation overflow");
+      return {id:r.id,value:observedWeight>0?weighted/observedWeight:null,observedWeight,totalWeight,coverage:unknownWeightTiles===0&&totalWeight>0?observedWeight/totalWeight:null,missingTiles,unknownWeightTiles};
+    });
+  }
   return Object.freeze({
-    snapshot,regionEdges,aggregateTileStocks,
+    snapshot,regionEdges,aggregateTileStocks,aggregateIntensive,
     regionOf:id=>owner.get(id)??null,
     split(id,parts){if(parts.length<2)throw Error("Split requires multiple regions");return replace([id],parts);},
     merge(ids,newId){if(ids.length<2||ids.some(id=>!groups.has(id)))throw Error("Merge requires existing regions");return replace(ids,[{id:newId,tileIds:ids.flatMap(id=>groups.get(id))}]);},
