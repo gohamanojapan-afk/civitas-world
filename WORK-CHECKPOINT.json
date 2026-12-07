@@ -132,41 +132,31 @@
     "GEO-05/09 agricultural adapter CI 47762831494 success: 29136 permanent tile area checks with historical fixtures. GEO-08 exact regional stock migration CI 47762827088 success: 3405 to 6708 regions and BigInt conservation. Prior latest Pages 47763581007 success.",
     "GEO-09 unified geography loader and annualAgricultureRequests adapter to existing atomic controller; real geography datasets and two annual commits with two explicitly initialized active tiles tested in pending CI. No historical state auto-initialization or additional publication of restricted data.",
     "GEO-09 actual geography loader and annual controller integration CI 47765185291 and 47765193235 success: 29136 permanent reference tiles, two active historical-fixture tiles, two annual commits. Successor Pages 47765462361 success. GEO-03 prior full basin run 47765118974 success.",
-    "GEO-03/09 basinScenarioState and annualBasinRequests prepare existing SM16 controller input from explicitly adopted basin topology, caller-owned initial stocks and membership, annual precipitation/evaporation/demand/retention. Provisional operating order explicit; no measured historical discharge inferred. Full-network two-year controller CI pending."
+    "GEO-03/09 basinScenarioState and annualBasinRequests prepare existing SM16 controller input from explicitly adopted basin topology, caller-owned initial stocks and membership, annual precipitation/evaporation/demand/retention. Provisional operating order explicit; no measured historical discharge inferred. Full-network two-year controller CI pending.",
+    "GEO-03/09 full real basin topology annual SM16 controller CI 47765742743 success: 16397 basins, 26455 scenario tile memberships, two annual updates with synthetic water stocks. GEO-07 CI 47765711853 success; successor Pages 47765886932 success.",
+    "GEO-08 adaptive merge of adjacent sovereignty-compatible small regions toward nominal nine, with explicit geographic compatibility. CI 47777309610 success: 3303 merges restore 3405 regions from 6708 with exact stocks and original transport graph. Integrated runtime repair API committed; latest CI pending."
   ],
   "unverified": [
-    "browser runtime",
-    "actual land count",
-    "test execution",
     "semantic classification",
-    "new observer browser runtime and Pages deployment",
     "R02D actual land count, spherical area, runtime and region distribution",
     "R02E rendering and mobile performance",
     "R02F mobile startup and redraw performance",
-    "R02H browser runtime and startup timings",
-    "GEO-01 visual alignment and browser runtime",
     "GEO-02 observer runtime, land-only sampling, legacy save behavior and simulation baseline migration",
     "GEO-03 visual alignment, browser runtime, tile association geographic spot checks, flow topology, basin coverage and historical reservoir separation",
     "GEO-04 source download, climate sampling coverage, license review, geographic spot checks and observer integration",
     "WorldClim public redistribution permission; future commercial replacement and browser integration",
     "GEO-05 source licensing, acquisition, sampling, coverage, fertility model and observer integration",
-    "GEO-06 source acquisition, license, commodity mapping, tile links, geographic coverage and observer integration",
-    "GEO-03 GitHub Release nine ZIP full byte downloads, archives SHA-256 validation, Level-3 fields/topology/tile link coverage, and HydroSHEDS raw/derived redistribution permission"
+    "GEO-06 source acquisition, license, commodity mapping, tile links, geographic coverage and observer integration"
   ],
   "remaining": [
-    "Verify fixed Earth build and activate R02H after dataset exists",
-    "Precompute and publish fixed Earth dataset; eliminate runtime spherical grid and land classification",
     "original six civilizations",
     "real environmental data",
     "full entity schemas",
     "full concept definitions",
     "geography bundling",
     "full save validation",
-    "30k permanent tiles and adaptive regions",
-    "modern geographic reference labels",
     "settlement growth visualization",
-    "tile-level transport routing",
-    "GEO-03 Level 6 independent graph audit, geographic checks and permitted integration; redistribution review pending"
+    "GEO: local geography-informed initial region candidate activation and explicit live compatibility policy; permitted local reference bundling and source redistribution review; historical geographic baseline and full-world controller integration remain distinct from verified modern geography APIs."
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
