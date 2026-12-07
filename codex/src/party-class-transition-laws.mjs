@@ -34,8 +34,9 @@ export function evaluatePartySplit(x){
  if(!Array.isArray(x.factions)||x.factions.length<2)throw new RangeError('factions');
  const ids=x.factions.map(f=>id(f.factionId,'faction'));
  if(new Set(ids).size!==ids.length)throw new RangeError('duplicate faction');
- const counts=partitionFactionMembership(x.total,x.factions.map(f=>f.members));
- return propose('WL-SM08-PARTY-SPLIT',x,{...r,factions:ids.map((factionId,i)=>({factionId,members:counts[i]})),preserveParentHistory:true},'propose-party-split',[{id:'split-approved',met:flag(x.approved,'approved')}]);
+ const metric=x.metric??'members';if(!['members','supporters'].includes(metric))throw new RangeError('faction metric');
+ const counts=partitionFactionMembership(x.total,x.factions.map(f=>f[metric]));
+ return propose('WL-SM08-PARTY-SPLIT',x,{...r,metric,factions:ids.map((factionId,i)=>({factionId,[metric]:counts[i]})),preserveParentHistory:true},'propose-party-split',[{id:'split-approved',met:flag(x.approved,'approved')}]);
 }
 export function evaluateCoalition(x){
  const r=refs(x,['legislatureId','agreementRef','decisionRef']);
