@@ -98,11 +98,7 @@ test('political change retains state identity and old government history',async 
  const dir=await mkdtemp(join(tmpdir(),'civitas-revolution-'));t.after(()=>rm(dir,{recursive:true,force:true}))
  const {initializeAnnualCheckpoint}=await import('../../controller/annual-checkpoint.mjs')
  for(const succeeds of [true,false]){
-  const tileId=initializeScenarioState(geo).world.tiles[0].id
-  let seed=0
-  while(seed<100000&&(seededScenarioDraw(seed,1,tileId,'major-event')>=.02||(succeeds?seededScenarioDraw(seed,1,tileId,'revolution-outcome')>=.5:seededScenarioDraw(seed,1,tileId,'revolution-outcome')<=.99)))seed++
-  assert.ok(seed<100000)
-  const s=initializeScenarioState(geo,{seed,potentialYieldPerKm2:0,birthRate:0,baseMortality:0,shortageMortality:0})
+  const s=initializeScenarioState(geo,{seed:0,potentialYieldPerKm2:0,birthRate:0,baseMortality:0,shortageMortality:0})
   const tile=s.world.tiles[0],profile=tile.annualSocial
   tile.legalOwnerId='fixture-state';tile.effectiveControllerId='fixture-state'
   s.world.entities.nations=[{id:'fixture-state',foundingYear:0,tileIds:[tile.id],governmentId:'fixture-government',structure:'local-state',status:'active'}]
@@ -110,6 +106,16 @@ test('political change retains state identity and old government history',async 
   s.world.entities.parties=[{id:'fixture-party',originTileId:tile.id,stateId:'fixture-state',formedYear:0,status:'active'}]
   s.world.entities.religions=[{id:'fixture-religion',originTileId:tile.id,formedYear:0,doctrine:Array(12).fill(50),status:'active'}]
   profile.support=[.1,.9];profile.social=Array(6).fill(.9);profile.government.performanceLegitimacy=.1;profile.government.institutionTrust=.1
+  // Other eligible events compete with revolution. Find a deterministic draw
+  // against the actual combined law, not a hard-coded interval.
+  let found=false
+  for(let seed=0;seed<10000;seed++){
+   const outcome=seededScenarioDraw(seed,1,tile.id,'revolution-outcome');if(succeeds?outcome>=.5:outcome<=.99)continue
+   s.world.seed=seed;s.scenario.settings.seed=seed
+   const trial=advanceScenarioState(s,geo,1)
+   if(trial.world.annualChronicle.some(e=>e.kind==='revolution-attempt'&&e.subjectIds.includes('fixture-state')&&e.succeeded===succeeds)){found=true;break}
+  }
+  assert.ok(found,'deterministic competing-event fixture')
   const p=join(dir,String(succeeds)+'.json');await initializeAnnualCheckpoint(p,s)
   const next=await runScenarioYears(p,geo,1),w=next.world
   const attempt=w.annualChronicle.find(e=>e.kind==='revolution-attempt'&&e.subjectIds.includes('fixture-state'))
