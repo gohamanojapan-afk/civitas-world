@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25K",
-  "previousVerifiedCommit": "5a87152f933eabbe1c56ef576fe8e69cc2cfa4f3",
+  "previousVerifiedCommit": "e3f304337b262ba049f02bd6f132f83df3133733",
   "addedFunctions": 566,
   "addedTests": 733,
-  "previousVerifiedAddedTests": 727,
+  "previousVerifiedAddedTests": 733,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25L verify SM09 CI; review SM10–18 residual coefficients and extend atomic world-state integration",
+  "next": "ME-25L review SM10–18 residual source coefficients; expand atomic world-state integration beyond existing agricultural/industrial/financial flows",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -24,10 +24,10 @@
     "SM09 fixed no automatic secularization; remaining source candidate multipliers and half-lives connected; diversity prevalence penalty provisional, fusion rate and eligibility external; no faith events or historical mutations"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "e3f304337b262ba049f02bd6f132f83df3133733",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47759228559,
-    "tests": 765,
-    "passed": 765
+    "runId": 47759362890,
+    "tests": 771,
+    "passed": 771
   }
 }
