@@ -29,6 +29,8 @@ node scripts/build-local-geography-bundle.mjs climate=world/data/climate-v1.json
 
 生成した `local-geography-bundle.json` は Git 追跡対象外。ランタイムには `localBundle:"local-geography-bundle.json"` で指定し、ブラウザの地理参照一括JSONでは気候・流域・資源の参照を読み込む。交通網・地域候補はランタイム側のみ。ファイルを公開しないこと。
 
+既存の自律稼働プロトタイプへは同じローダーの `loadPrototypeGeography(read, options)` を使う。返却値を `controller/prototype-core.mjs` の `initializeScenarioState` と `advanceScenarioState` にそのまま渡せる。試作には気候参照が必要。地域候補を適用した場合は再開時にも同じ地理構成を使用する。現時点では既存のCLI・ブラウザ既定入口を置換していない。
+
 歴史世界と台帳が初期化済みの場合は `models.annualAgricultureRequests(openingWorld, activeTileIds, read)` で既存の `controller/annual-tile-agriculture.mjs` の年次更新要求を作る。read は歴史耕地面積、収量、気温適性、入力資源、土壌変化要求、人口・食料フローの明示的な値を返す。コントローラーが年次状態と台帳を確定する。
 
 `node scripts/test-geography-model-inputs.mjs` で実データと明示的な試験用歴史状態の接続を実行する。これは全モデル統合や歴史初期化の完成を意味しない。
