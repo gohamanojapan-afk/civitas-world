@@ -101,6 +101,22 @@ try{
   await page.locator("#localBundleFile").setInputFiles({name:"local-geography-bundle.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(localBundle))});
   await page.waitForFunction(()=>document.querySelector("#localBundleStatus").textContent.includes("読込済み：流域・資源"));
   console.log(JSON.stringify({viewport,localBundleImport:true}));
+  const transportFixture=await page.evaluate(async hash=>{
+    const earth=await fetch("./world/data/earth-v1.json").then(r=>r.json()),by=new Map(earth.tiles.map(t=>[t.id,t]));
+    const a=earth.tiles.find(t=>t.neighbors.some(id=>by.has(id)&&by.get(id).neighbors.includes(t.id))),b=by.get(a.neighbors.find(id=>by.has(id)&&by.get(id).neighbors.includes(a.id)));
+    return {a:a.id,b:b.id,physical:{earthSha256:hash,edges:[{a:a.id,b:b.id,distanceKm:70,arcSurfaceSamples:{land:17,lake:0,ocean:0,unresolved:0}}]},water:{earthSha256:hash,permanentLandSurfaceReference:earth.tiles.map(t=>({id:t.id,surfaceReference:"land"})),nodes:[],edges:[],shore:[]}};
+  },fixtures.basins.earthSha256);
+  const routeBundle={...localBundle,references:{...localBundle.references,physical:transportFixture.physical,water:transportFixture.water}};
+  await page.locator("#localBundleFile").setInputFiles({name:"local-transport-fixture.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(routeBundle))});
+  await page.waitForFunction(()=>document.querySelector("#localBundleStatus").textContent.includes("交通網"));
+  await page.locator("#routeCompute").evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true});
+  await page.locator("#routeStart").fill(transportFixture.a);
+  await page.locator("#routeEnd").fill(transportFixture.b);
+  await page.locator("#routeCompute").click();
+  assert.match(await page.locator("#routeStatus").textContent(),/70\.0 km \/ 1区間/);
+  await page.locator("#routeClear").click();
+  assert.equal(await page.locator("#routeStatus").textContent(),"交通網読込済み");
+  console.log(JSON.stringify({viewport,localRoutePreview:true,syntheticEdgeFixture:true}));
   await page.locator("#zoomIn").click();
   await page.locator("#panE").click();
   await page.locator("#global").click();
