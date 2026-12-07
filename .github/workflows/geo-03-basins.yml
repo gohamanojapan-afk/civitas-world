@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/build-basins.py'
+      - 'scripts/build-geography-regions.py'
       - 'scripts/validate-basin-network.py'
       - 'scripts/test-basin-reference.mjs'
       - 'world/basin-reference.mjs'
@@ -42,6 +43,8 @@ jobs:
         run: python scripts/validate-basin-network.py
       - name: Validate read-only basin reference
         run: node scripts/test-basin-reference.mjs
+      - name: Build local geography-aware computational regions
+        run: python scripts/build-geography-regions.py
       - name: Report only validation summary (not raw or derived dataset)
         run: |
           python - <<'PY'
