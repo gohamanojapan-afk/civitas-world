@@ -1,16 +1,16 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24U",
+  "phase": "ME-24V",
   "previousVerifiedCommit": "b8a8c1d0d42b7094e0dd4ff73dcbb3f0954b9d2c",
   "addedFunctions": 520,
-  "addedTests": 652,
+  "addedTests": 656,
   "previousVerifiedAddedTests": 647,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24V same-bank settlement and residual parameter review",
+  "next": "ME-24W verify recipe and payment CI; couple funding and inventory settlement; review coefficients",
   "limitations": [
-    "Ordered integer batch production; external recipe eligibility, units and shared labor/funding/transport allocations required; no autonomous allocation; bilateral credit only; remaining coefficients and full integration pending"
+    "Ordered integer batch production with externally allocated labor/funding/transport limits; same-bank payment uses four dedicated matched subaccounts with externally verified bank/currency identity; interbank reserves and global integration pending; residual coefficient review pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "be83a2a0bf667bdef37b25a69fed0c157c3e9602"
+  "pendingVerificationCommit": "9865b035b10eeb57a86df842c182e546c9e125ee"
 }
