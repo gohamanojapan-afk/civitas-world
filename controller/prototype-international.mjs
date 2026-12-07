@@ -1,3 +1,4 @@
+import {considerPrototypeOccupation,endPrototypeOccupations} from './prototype-occupation.mjs'
 import {prototypeTransportCapacity} from './prototype-investment.mjs'
 import {createRegionPartition,reconcileRegionSovereignty,mergeCompatibleSmallRegions,applyTileOwnedPartition} from '../world/region-partition.mjs'
 import {configuredOriginalLineageAssessment} from '../engine/src/models/configured-persons.mjs'
@@ -134,13 +135,16 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
    if(warEffects&&accepted&&!a.originalCivilizationId&&!b.originalCivilizationId&&!used.has(a.id)&&!used.has(b.id)){
     const fa=avg(aa,t=>t.annualSocial.fatigue),fb=avg(bb,t=>t.annualSocial.fatigue)
     const [loser,winner,border]=fa>fb?[a,b,ta]:[b,a,tb]
-    if(Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(tileById,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
+    if((border.effectiveControllerId===loser.id||border.effectiveControllerId===winner.id&&(w.entities.occupations??[]).some(o=>o.status==='active'&&o.warId===war.id&&o.tileId===border.id))&&Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(tileById,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
    }
    const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'},...(concession?[{id:'mutual-boundary-adjustment',domain:'territory'}]:[])],conditions:gate('mutual-acceptance',accepted)})
    if(law.eligible&&law.effects.includes('propose-peace-terms')){
+    endPrototypeOccupations(w,war)
     war.status='ended';war.endedYear=w.year
     if(concession){const {loser,winner,border}=concession;loser.tileIds=loser.tileIds.filter(id=>id!==border.id);winner.tileIds=[...winner.tileIds,border.id].sort();border.legalOwnerId=winner.id;border.effectiveControllerId=winner.id;used.add(loser.id);used.add(winner.id);record(w,'peace-boundary-changed',[loser.id,winner.id,border.id],law,{warId:war.id},index)}
     record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:!!concession},index)
+   }else if(warEffects&&!used.has(a.id)&&!used.has(b.id)){
+    if(considerPrototypeOccupation(w,war,a,b,ta,tb,avg(aa,t=>t.annualSocial.fatigue),avg(bb,t=>t.annualSocial.fatigue))){used.add(a.id);used.add(b.id)}
    }
    continue
   }
