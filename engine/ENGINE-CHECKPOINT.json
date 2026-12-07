@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25P",
-  "previousVerifiedCommit": "ea4f68a59913c04457436949697dcbac9eee5919",
+  "previousVerifiedCommit": "383dbb2b493448a885350f2fa53a08f3abda93fa",
   "addedFunctions": 586,
   "addedTests": 760,
-  "previousVerifiedAddedTests": 754,
+  "previousVerifiedAddedTests": 760,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25Q verify SM13 CI and continue SM14–18 coefficient review and atomic integration",
+  "next": "ME-25Q review SM14–18 remaining source coefficients and expand atomic state integration beyond existing economic and soil flows",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -29,10 +29,10 @@
     "SM13 aggregate cost, fatigue, recovery and loyalty rate multipliers, abstract intervention rate, four world-war scale weights connected; estimated costs not actual ledger posts; recovery scaling provisional; fixed three-failure criterion inherited from SM10"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "383dbb2b493448a885350f2fa53a08f3abda93fa",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47761267201,
-    "tests": 792,
-    "passed": 792
+    "runId": 47761453941,
+    "tests": 798,
+    "passed": 798
   }
 }
