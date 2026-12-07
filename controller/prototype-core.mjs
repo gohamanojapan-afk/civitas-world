@@ -8,20 +8,21 @@ import {configuredIndustrialOutput,configuredRoadTime,configuredLending} from '.
 import {createAnnualSocialProfile} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
 import {initializePrototypeLineages,initializePrototypeRegions,planPrototypeBarter} from './prototype-international.mjs'
+import {selectGenesisTiles,initializeGenesisCities} from './prototype-genesis.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
- if(p.activeTiles<2||p.activeTiles>128||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
+ if(p.activeTiles<2||p.activeTiles>512||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
  for(const k of ['cultivatedFraction','forestFraction','fertility'])fraction(p[k],k)
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
  if(!p.dailyEnergy||!p.forestCapacity)throw new RangeError('positive energy and forest capacity')
- if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean')throw new RangeError('explicit eligibility')
+ if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||p.genesis&&(!p.international||p.activeTiles<6))throw new RangeError('explicit eligibility')
  return p
 }
 export function createFixedScenarioGeography(earth,climate,surface){
@@ -34,7 +35,17 @@ export function initializeScenarioState(geography,settings={}){
  const valid=id=>{const q=runtime.tile(id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}
  const region=earth.regions.find(r=>r.tileIds.length>=2&&r.tileIds.slice(0,2).every(valid))
  if(!region)throw new RangeError('no eligible scenario region')
- const ids=region.tileIds.slice(0,2);for(const r of earth.regions)for(const id of r.tileIds){if(ids.length<p.activeTiles&&!ids.includes(id)&&valid(id))ids.push(id)}
+ const origins=p.genesis?selectGenesisTiles(geography,p).origins:[]
+ const ids=p.genesis?[...origins]:region.tileIds.slice(0,2),chosen=new Set(ids)
+ const add=id=>{if(ids.length<p.activeTiles&&!chosen.has(id)&&valid(id)){ids.push(id);chosen.add(id)}}
+ // Preserve the legacy local fixture. For a global sample select complete
+ // region clusters spread over the fixed world's longitude/latitude extent.
+ const regions=p.globalSpread?[...earth.regions].sort((a,b)=>{const x=by.get(a.tileIds[0]),y=by.get(b.tileIds[0]);return x.lon-y.lon||x.lat-y.lat||a.id.localeCompare(b.id)}):earth.regions
+ if(p.globalSpread){
+  const eligible=regions.filter(r=>r.tileIds.some(valid)),step=eligible.length/Math.max(1,Math.ceil((p.activeTiles-ids.length)/6))
+  for(let k=0;k<Math.ceil((p.activeTiles-origins.length)/6)&&ids.length<p.activeTiles;k++)for(const id of eligible[Math.min(eligible.length-1,Math.floor((k+.5)*step))].tileIds)add(id)
+ }
+ for(const r of regions)for(const id of r.tileIds)add(id)
  if(ids.length!==p.activeTiles)throw new RangeError('insufficient active tiles')
  const tiles=ids.map(id=>{
   const t=structuredClone(by.get(id)),g=runtime.tile(id)
@@ -45,7 +56,7 @@ export function initializeScenarioState(geography,settings={}){
  })
  const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=Array(76).fill(0);cohorts[20]=population;return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
- if(p.international){initializePrototypeLineages(world);initializePrototypeRegions(world)}
+ if(p.international){if(p.genesis)initializeGenesisCities(world,origins);else initializePrototypeLineages(world);initializePrototypeRegions(world)}
  const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(p.international?ids.map(id=>['barter:'+id,0]):[]),reserves:new Map([['ore',p.initialOre]]),industrialInventory:new Map([['ore-stock',0],['goods',0],...(p.international?ids.map(id=>['goods:'+id,1]):[])]),accounts:new Map()})
  return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source}}
 }
@@ -54,9 +65,10 @@ export function planScenarioYear(state,geography){
  const p=config(state.scenario.settings),year=state.world.year,ledger=state.ledgerCheckpoint.state
  const barter=p.international?planPrototypeBarter(state.world,ledger,p.dailyEnergy):{operations:[],food:ledger.food}
  const vital=[],requests=[],frontiers=[],technologyAdoption=[],forests=[]
- const groups=state.world.entities.populationGroups
+ const groups=state.world.entities.populationGroups,groupsByTile=new Map()
+ for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
  for(const tile of state.world.tiles){
-  const id=tile.id,q=geography.runtime.tile(id),local=groups.filter(g=>g.tileId===id),f=local.find(g=>g.sex==='female'),m=local.find(g=>g.sex==='male')
+  const id=tile.id,q=geography.runtime.tile(id),local=groupsByTile.get(id)??[],f=local.find(g=>g.sex==='female'),m=local.find(g=>g.sex==='male')
   if(local.length!==2||!f||!m)throw new RangeError('scenario groups')
   const ag=geography.adapter.agriculturalInput(id,{id,total:tile.areaKm2,land:tile.historicalLandKm2,cultivatedKm2:tile.historicalLandKm2*p.cultivatedFraction,fertility:tile.environment.fertility},(h,g)=>({potentialYieldPerKm2:p.potentialYieldPerKm2,temperatureSuitability:Math.max(.1,1-Math.abs(g.climate.annualTemperatureC-20)/60)}))
   const {fertility,...input}=ag
@@ -68,7 +80,7 @@ export function planScenarioYear(state,geography){
   const femaleBirths=stochasticPopulationRound(births/2,draw(p.seed,year,id,'sex'))
   let deaths=0
   for(const g of [f,m]){
-   const cohortDeaths=g.cohorts.map((n,i)=>{const rate=p.baseMortality*(i>=75?5:1);return integerMortality(n,[rate,p.shortageMortality*(1-food)],1,draw(p.seed,year,g.id,'death:'+i)).deaths.reduce((a,b)=>a+b,0)})
+   const cohortDeaths=g.cohorts.map((n,i)=>{if(n===0)return 0;const rate=p.baseMortality*(i>=75?5:1);return integerMortality(n,[rate,p.shortageMortality*(1-food)],1,draw(p.seed,year,g.id,'death:'+i)).deaths.reduce((a,b)=>a+b,0)})
    const total=cohortDeaths.reduce((a,b)=>a+b,0);deaths+=total
    vital.push({id:g.id,births:g===f?femaleBirths:births-femaleBirths,deaths:total,cohortDeaths})
   }
