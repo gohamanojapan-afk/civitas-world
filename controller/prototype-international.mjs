@@ -88,7 +88,7 @@ const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{
  if(!Object.hasOwn(expectedEffects,l.lawId))throw Error('unregistered international execution effect')
  return {...l,subjectId:id,expectedEffect:expectedEffects[l.lawId]}
 }),years:1,uniform:draw(w.seed,w.year,id,'international')}).selected
-function connected(tiles,ids){const by=new Map(tiles.map(t=>[t.id,t])),s=new Set(ids),q=[ids[0]],seen=new Set(q);for(let i=0;i<q.length;i++)for(const n of by.get(q[i]).neighbors)if(s.has(n)&&!seen.has(n)&&by.get(n).neighbors.includes(q[i])){seen.add(n);q.push(n)}return seen.size===ids.length}
+function connected(tiles,ids){const by=tiles instanceof Map?tiles:new Map(tiles.map(t=>[t.id,t])),s=new Set(ids),q=[ids[0]],seen=new Set(q);for(let i=0;i<q.length;i++)for(const n of by.get(q[i]).neighbors)if(s.has(n)&&!seen.has(n)&&by.get(n).neighbors.includes(q[i])){seen.add(n);q.push(n)}return seen.size===ids.length}
 function merge(w,a,b,law){
  const ids=[...a.tileIds,...b.tileIds].sort()
  if(!connected(w.tiles,ids))return false
@@ -108,7 +108,7 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
  for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:'WL-SM-12-TREATY'},x)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
- const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=new Map(w.tiles.map(t=>[t.id,t])),relationById=new Map(relations.map(r=>[r.id,r]))
+ const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=new Map(w.tiles.map(t=>[t.id,t])),tileOrder=new Map(w.tiles.map((t,i)=>[t.id,i])),relationById=new Map(relations.map(r=>[r.id,r]))
  for(const [key,[ta,tb]] of neighbors(w)){
   const a=by.get(ta.legalOwnerId),b=by.get(tb.legalOwnerId)
   if(!a||!b||a.status!=='active'||b.status!=='active'||used.has(a.id)||used.has(b.id))continue
@@ -128,7 +128,7 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
    if(warEffects&&accepted&&!a.originalCivilizationId&&!b.originalCivilizationId&&!used.has(a.id)&&!used.has(b.id)){
     const fa=avg(aa,t=>t.annualSocial.fatigue),fb=avg(bb,t=>t.annualSocial.fatigue)
     const [loser,winner,border]=fa>fb?[a,b,ta]:[b,a,tb]
-    if(Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(w.tiles,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
+    if(Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(tileById,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
    }
    const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'},...(concession?[{id:'mutual-boundary-adjustment',domain:'territory'}]:[])],conditions:gate('mutual-acceptance',accepted)})
    if(law.eligible&&law.effects.includes('propose-peace-terms')){
@@ -152,7 +152,7 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
  // A movement must predate establishment; only connected residual states.
  for(const n of active(w)){
   if(used.has(n.id)||n.tileIds.length<2||wars.some(x=>x.status==='active'&&x.parties.includes(n.id)))continue
-  const t=n.tileIds.map(id=>tileById.get(id)).sort((a,b)=>w.tiles.indexOf(a)-w.tiles.indexOf(b)).find(t=>connected(w.tiles,n.tileIds.filter(id=>id!==t.id)))
+  const t=n.tileIds.map(id=>tileById.get(id)).sort((a,b)=>tileOrder.get(a.id)-tileOrder.get(b.id)).find(t=>connected(tileById,n.tileIds.filter(id=>id!==t.id)))
   if(!t)continue
   const p=t.annualSocial,grievance=1-p.government.performanceLegitimacy
   let m=movements.find(x=>x.tileId===t.id&&x.parentStateId===n.id&&x.status==='active')
