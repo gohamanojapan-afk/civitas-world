@@ -28,3 +28,15 @@ export function describeSupportAutonomy(x){
 export function describeAllianceDecision(x){
  return {lawId:'WL-SM-12-ALLIANCE-DECISION',...refs(x,['treatyId','partyId','obligationRef','independentDecisionRef']),automaticParticipation:false,hazard:null,effects:[],committed:false};
 }
+
+ // SM-12 73–76: abstract foreign support review, independent purposes and recipient decision.
+export function evaluateForeignSupportReview(x){
+ const evidence=refs(x,['supporterId','recipientId','supporterPurposeRef','recipientPurposeRef','supportAssessmentRef','recipientDecisionRef','requestRef','capabilityAssessmentRef','dependencyAssessmentRef','autonomyAssessmentRef']);
+ if(evidence.supporterId===evidence.recipientId)throw new RangeError('distinct support parties');
+ if(evidence.supporterPurposeRef===evidence.recipientPurposeRef)throw new RangeError('independent purpose records required');
+ if(typeof x.recipientConsents!=='boolean')throw new TypeError('recipient consent');
+ evaluateConditions(x.conditions);
+ const conditions=[...x.conditions,{id:'recipient-consent',met:x.recipientConsents}];
+ const autonomy=describeSupportAutonomy(evidence);
+ return propose('FOREIGN-SUPPORT-REVIEW',{...x,conditions},Object.keys(evidence),'propose-foreign-support-review',{autonomy,automaticCompliance:false,automaticTransfer:false});
+}
