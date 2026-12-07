@@ -16,6 +16,7 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
  const partition=createRegionPartition(world.tiles,world.regions);
  const candidate=regionCandidate===null?null:createRegionPartition(world.tiles,regionCandidate.regions);
  const areaById=new Map(world.tiles.map(t=>[t.id,t.areaKm2]));
+ const adjacencyById=new Map(world.tiles.map(t=>[t.id,JSON.stringify([...t.neighbors].sort())]));
  function regionalClimate({landOnly=true}={}){
    const weight=id=>{
      const a=areaById.get(id);
@@ -89,10 +90,10 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
    searchModernGeography(query,limit){return labels?labels.search(query,limit):null;},
    route(start,end,access){if(!transport)throw Error("Transport reference unavailable");if(typeof access!=="function")throw Error("Explicit access policy required");return transport.route(start,end,(edge,from,to)=>access(edge,from,to,{fromSurface:transport.node(from).surfaceReference,toSurface:transport.node(to).surfaceReference,fromRegion:partition.regionOf(from),toRegion:partition.regionOf(to)}));},
    repairRegions(currentWorld,compatible){
-     if(currentWorld.tiles.length!==areaById.size||new Set(currentWorld.tiles.map(t=>t.id)).size!==areaById.size||currentWorld.tiles.some(t=>areaById.get(t.id)!==t.areaKm2))throw Error("Permanent tile identity changed");
+     if(currentWorld.tiles.length!==areaById.size||new Set(currentWorld.tiles.map(t=>t.id)).size!==areaById.size||currentWorld.tiles.some(t=>areaById.get(t.id)!==t.areaKm2||adjacencyById.get(t.id)!==JSON.stringify([...t.neighbors].sort())))throw Error("Permanent tile identity changed");
      if(typeof compatible!=="function")throw Error("Explicit geographic compatibility required");
      const split=reconcileRegionSovereignty(currentWorld.tiles,currentWorld.regions);
-     const result=mergeCompatibleSmallRegions(currentWorld.tiles,split,(a,b,edges)=>compatible(a,b,edges,id=>tile(id)));
+     const result=mergeCompatibleSmallRegions(currentWorld.tiles,split,(a,b,edges)=>compatible(a,b,edges,id=>{const {regionId,...physical}=tile(id);return physical;}));
      return {partition:result.partition,splits:split.snapshot().length-currentWorld.regions.length,merges:result.merges};
    },
    applyPartition(next,options){return applyTileOwnedPartition(world,next,options);}
