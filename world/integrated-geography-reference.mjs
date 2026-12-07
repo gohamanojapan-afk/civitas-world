@@ -33,6 +33,7 @@ function combine(geography,basins){
     basinTile(id){if(!geography.hasTile(id))throw Error('Unknown permanent tile');return basins?basins.tile(id):null;},
     basin(id){return basins?basins.basin(id):null;},
     basinTerminal(id){return basins?basins.terminal(id):null;},
+    basinOrder(){return basins?basins.order():null;},
     basinDownstreamPath(id){return basins?basins.downstreamPath(id):null;},
     basinUpstream(id){return basins?basins.upstream(id):null;},
     basinMemberTiles(id){return basins?basins.memberTiles(id):null;}
