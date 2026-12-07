@@ -12,7 +12,8 @@
 <section><h2>活動地域</h2><div class="scroll"><table><thead><tr><th>ID</th><th>人口</th><th>食料充足</th><th>繁栄</th><th>国家</th><th>宗教</th><th>政党</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section><h2>年代記</h2><div id="events"></div></section>
 <script type="module">
-import {createFixedScenarioGeography,initializeScenarioState,advanceScenarioState} from '../controller/prototype-core.mjs'
+import {initializeScenarioState,advanceScenarioState} from '../controller/prototype-core.mjs'
+import {loadPrototypeGeography} from '../world/load-geography-runtime.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {validateAnnualResources} from '../controller/annual-resources.mjs'
 import {validateAnnualPopulationGroups} from '../controller/annual-population-groups.mjs'
@@ -42,5 +43,5 @@ function render(){
 async function operate(action){if(busy)return;busy=true;controls();$('status').textContent='計算・保存中';try{state=validate(await transact('readwrite',action));render();$('status').textContent='保存済み：'+state.world.year+'年'}catch(e){$('status').textContent='エラー：'+e.message}finally{busy=false;controls()}}
 $('new').onclick=()=>{if(state&&!confirm('現在のブラウザ保存を置き換えますか？'))return;operate(()=>initializeScenarioState(geo,{seed:Number($('seed').value),activeTiles:Number($('tiles').value)}))}
 for(const [id,n] of [['step',1],['ten',10],['hundred',100]])$(id).onclick=()=>operate(s=>{if(!s)throw Error('世界未初期化');return advanceScenarioState(validate(s),geo,n)})
-try{const load=async n=>{const r=await fetch('../world/data/'+n+'-v1.json');if(!r.ok)throw Error(n+' 読込失敗');return r.json()};[db,geo]=await Promise.all([openDB(),Promise.all(['earth','climate','surface-fractions'].map(load)).then(a=>createFixedScenarioGeography(...a))]);state=validate(await transact('readonly',s=>s));render();$('status').textContent=state?'保存済み：'+state.world.year+'年':'準備完了';busy=false;controls()}catch(e){$('status').textContent='初期化エラー：'+e.message}
+try{const load=async p=>{const r=await fetch('../'+p);if(!r.ok)throw Error(p+' 読込失敗');return r.json()};[db,geo]=await Promise.all([openDB(),loadPrototypeGeography(load,{local:{climate:'world/data/climate-v1.json'}})]);state=validate(await transact('readonly',s=>s));render();$('status').textContent=state?'保存済み：'+state.world.year+'年':'準備完了';busy=false;controls()}catch(e){$('status').textContent='初期化エラー：'+e.message}
 </script></html>
