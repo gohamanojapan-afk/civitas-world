@@ -8,3 +8,16 @@ test('only distinct ended failures count',()=>{const e={movementId:'m',civilizat
 test('authority transfer requires external decision',()=>assert.equal(m.describeAuthorityReview({movementId:'m',reviewRef:'r',authorityRef:'a',relocationRef:'l',reconstructionRef:'c'}).automaticTransfer,false));
 
 test('missing civilization identity cannot count as a failure',()=>assert.throws(()=>m.reviewHistoricalMovement({movementId:'m',civilizationId:'c',records:[{movementId:'m',warId:'w',status:'ended',outcome:'failure'}]})));
+
+test('authority review eligibility derives from scoped history, never transfers authority',()=>{
+ const e={movementId:'m',civilizationId:'c',warId:'1',status:'ended',outcome:'failure'};
+ const x={movementId:'m',civilizationId:'c',reviewRef:'r',authorityRef:'a',relocationRef:'l',reconstructionRef:'b'};
+ const records=[e,e,{...e,warId:'2'},{...e,warId:'3',status:'ceasefire'},{...e,warId:'4',civilizationId:'other'}];
+ const notYet=m.evaluateLiberationAuthorityReview({...x,records});
+ assert.equal(notYet.eligible,false);assert.equal(notYet.referral,null);
+ const ready=m.evaluateLiberationAuthorityReview({...x,records:[...records,{...e,warId:'5'}]});
+ assert.equal(ready.eligible,true);assert.deepEqual(ready.failures,['1','2','5']);
+ assert.equal(ready.referral.automaticTransfer,false);assert.equal(ready.automaticTransfer,false);
+ assert.equal(ready.committed,false);assert.deepEqual(ready.effects,[]);
+ assert.throws(()=>m.evaluateLiberationAuthorityReview({...x,reviewRef:null,records:[...records,{...e,warId:'5'}]}));
+});
