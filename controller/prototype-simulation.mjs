@@ -12,7 +12,7 @@ export async function runScenarioYears(path,geography,years){
  count(years,'years');let state=await loadAnnualCheckpoint(path)
  for(let i=0;i<years;i++){
   const p=planScenarioYear(state,geography)
-  const r=await commitStoredAnnualTick(path,state.world.year,p.requests,[],p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy)
+  const r=await commitStoredAnnualTick(path,state.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy)
   state=r.state
  }
  return state
