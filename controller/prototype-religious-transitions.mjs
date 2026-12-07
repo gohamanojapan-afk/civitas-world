@@ -60,3 +60,45 @@ export function applyPrototypeReligiousTransitions(world,proposals){
   ;(world.annualChronicle??=[]).push({...describeHistoricalEvent({eventId:c.eventId,start:world.year,end:world.year,fields:['religion'],regionIds,affectedRegionIds:regionIds,subjectIds:subjects}),kind:'religious-'+c.kind,assessmentLawId:c.lawId,...extra})
  }
 }
+
+// Provisional autonomous scenario mapping. The existing religion birth base
+// (.03/year) is reused as a shared local event-rate scale, not an approved
+// organization/reform rate. Faith is a local proxy, NOT a count of believers.
+// Divide the local rate budget among active religions without a fixed cap.
+import {religiousOrganizationCapacity,religiousReformPressure} from '../engine/src/models/sm09.mjs'
+import {sm09ParameterValues} from '../engine/src/models/sm09-parameters.mjs'
+const unit=v=>Math.max(0,Math.min(1,v))
+export function planPrototypeReligiousTransitions(world){
+ const religions=(world.entities.religions??[]).filter(r=>r.status==='active'&&r.formedYear<world.year)
+ const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map()
+ for(const r of religions){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
+ for(const g of world.entities.populationGroups??[])population.set(g.tileId,(population.get(g.tileId)??0)+g.population)
+ const proposals=[],params=sm09ParameterValues()
+ for(const tile of world.tiles){
+  const p=tile.annualSocial,local=byTile.get(tile.id)??[]
+  if(!p||!(population.get(tile.id)>0)||!local.length||!institutions.some(i=>i.tileId===tile.id&&i.kind==='prototype-community'))continue
+  const base=.03/local.length
+  for(const r of local){
+   const common={religionId:r.id,coefficientRef:'prototype-religious-proxy-v1',conditions:[{id:'resident-community',met:true}]}
+   const orgs=institutions.filter(i=>i.kind==='religious-organization'&&i.religionId===r.id&&i.status==='active')
+   const org=orgs.find(i=>i.formedYear<world.year)
+   if(!orgs.length){
+    const values=[p.faith,p.authority,unit(p.capital/100),p.social[0]],exponents=[1,1,1,1]
+    proposals.push({kind:'organization',tileId:tile.id,input:{...common,organizationId:JSON.stringify(['religious-organization',r.id,world.year]),communityRef:tile.id,financeRef:tile.id,values,exponents,hazardPerYear:base*religiousOrganizationCapacity(values,exponents)}})
+    continue
+   }
+   if(!org)continue
+   const draw=(label)=>seededScenarioDraw(world.seed,world.year,r.id,label)
+   const axis=Math.floor(draw('doctrine-axis')*12),target=100*draw('doctrine-target')
+   const difference=Math.abs(target-r.doctrine[axis])/100
+   const values=[difference,1-p.religiousTrust,1-p.prosperity,0,p.social[2]],weights=Array(5).fill(.2)
+   const pressure=religiousReformPressure(values,weights)
+   const proposedDoctrine=[...r.doctrine]
+   proposedDoctrine[axis]+=pressure*(target-proposedDoctrine[axis])
+   const decision={...common,organizationId:org.id,reformAssessmentRef:JSON.stringify(['reform-assessment',r.id,world.year]),proposedDoctrine}
+   proposals.push({kind:'reform',tileId:tile.id,input:{...decision,values,weights,hazardPerYear:base*pressure*p.religiousTrust}})
+   proposals.push({kind:'schism',tileId:tile.id,input:{...decision,parentReligionId:r.id,candidateReligionId:JSON.stringify(['religious-branch',r.id,world.year]),baseHazardPerYear:base*params.schismMultiplier*pressure,sensitivity:1,pressure,acceptance:p.religiousTrust,trust:p.religiousTrust,threshold:0,separationCost:0,schismConditionsMet:pressure>0&&difference>0}})
+  }
+ }
+ return proposals
+}
