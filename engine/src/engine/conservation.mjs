@@ -67,6 +67,8 @@ function normalize(operation) {
       if (![operation.issued, operation.repaid].every(v => typeof v === 'bigint' && v >= 0n)) throw new RangeError('invalid credit amount')
       if (operation.bank === operation.borrower) throw new RangeError('distinct counterparties required')
       return [kind, identifier(operation.bank), identifier(operation.borrower), operation.issued.toString(), operation.repaid.toString()]
+    case 'openZeroAccount':
+      return [kind, identifier(operation.account)]
     case 'postBalanceSheet':
       if (![operation.assets, operation.liabilities, operation.equity].every(x => typeof x === 'bigint')) {
         throw new TypeError('financial amounts must be bigint')
@@ -106,6 +108,8 @@ function storedOperation(operation) {
     case 'bilateralCredit':
       if (![amount,equity].every(v => typeof v === 'string')) throw new TypeError('invalid journal credit amount')
       return normalize({kind,bank:from,borrower:to,issued:BigInt(amount),repaid:BigInt(equity)})
+    case 'openZeroAccount':
+      return normalize({kind,account:from})
     case 'postBalanceSheet':
       if (![to, amount, equity].every(value => typeof value === 'string')) {
         throw new TypeError('invalid journal financial amount')
@@ -197,6 +201,10 @@ function apply(draft, [kind, from, to, amount, equity, extra, reserveFrom, centr
       draft.accounts.set(to,balancedSheet(next.deposits,next.loans,borrower.equity))
       break
     }
+    case 'openZeroAccount':
+      if(draft.accounts.has(from))throw new RangeError('account already exists')
+      draft.accounts.set(from,balancedSheet(0n,0n,0n))
+      break
     case 'postBalanceSheet':
       recorded(draft.accounts, from)
       draft.accounts.set(from, balancedSheet(BigInt(to), BigInt(amount), BigInt(equity)))
