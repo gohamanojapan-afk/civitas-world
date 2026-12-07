@@ -1,0 +1,10 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {configuredWarFatigue as fatigue,configuredConflictCostEstimate as costs,configuredPostConflictRates as rates,configuredInterventionRate as intervention,configuredWorldWarScale as scale,configuredLiberationPolicyReference as liberation} from '../src/models/configured-conflict.mjs'
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-10)
+test('fatigue multiplier changes accumulation separately from recovery',()=>{const a={current:0,accumulation:.1,recovery:0,years:1};close(fatigue(a),1-Math.exp(-.1));close(fatigue(a,{fatigueMultiplier:2}),1-Math.exp(-.2))})
+test('fiscal and occupation cost estimates remain separate',()=>{assert.deepEqual(costs({warExpense:10,occupationCosts:[1,2,3,4]},{fiscalBurdenMultiplier:2,occupationCostMultiplier:3}),{war:20,occupation:30});assert.throws(()=>costs({warExpense:10,occupationCosts:[1]}))})
+test('independent recovery and loyalty scales do not create resources',()=>{const a={resources:Array(10).fill(.5),weights:Array(10).fill(.1),recoveryRate:2,loyaltyRate:.1};const r=rates(a,{recoveryMultiplier:2,loyaltyMultiplier:3});close(r.capacity,.5);close(r.recoveryRate,2);close(r.loyaltyRate,.3)})
+test('intervention requires externally verified eligibility',()=>{close(intervention({eligible:true,evaluatedRate:.1},{interventionMultiplier:2}),.2);assert.equal(intervention({eligible:false,evaluatedRate:.1}),0);assert.throws(()=>intervention({evaluatedRate:.1}))})
+test('world war scale uses source four weights, no classification',()=>{close(scale({population:1,economy:0,geography:0,civilization:0}),30);close(scale({population:1,economy:1,geography:1,civilization:1}),100);assert.throws(()=>scale({population:1,economy:1,geography:1,civilization:1},{warPopulationWeight:.4}))})
+test('inherited three-failure reference cannot be overridden',()=>{assert.equal(liberation(2),false);assert.equal(liberation(3),true);assert.throws(()=>liberation(3,{failedLiberations:4}));assert.throws(()=>liberation(2.5))})
