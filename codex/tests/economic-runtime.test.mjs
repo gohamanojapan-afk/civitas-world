@@ -45,3 +45,20 @@ test('commodity money convention needs eligibility and actual onward exchange ac
  assert.equal(currency.unit,'existing-goods-item');assert.equal(world.annualChronicle.at(-1).assessmentLawId,'WL-SM06-MONEY-FORMATION');
  world.year++;applyPrototypeCommodityMoney(world,[receipt,spending],true);assert.equal(world.entities.currencies.length,1);assert.equal(currency.lastCirculationYear,world.year);
 });
+
+import {applyPrototypeCommoditySettlement} from '../../controller/prototype-economic-transitions.mjs';
+test('compatible prior commodity conventions account for real settlement once',()=>{
+ const world=w();world.year=2;
+ const c=id=>({id:'currency:'+id,originTileId:id,kind:'commodity-goods',unit:'existing-goods-item',status:'active',formedYear:1});
+ world.entities.currencies=[c('a'),c('b')];
+ const x={donor:'a',recipient:'b',food:20,goods:1};
+ applyPrototypeEconomicTransitions(world,[],[],[x,x]);
+ applyPrototypeCommoditySettlement(world,[x,x],true);
+ const m=world.entities.markets[0];
+ assert.deepEqual(m.commoditySettlement,{year:2,unit:'existing-goods-item',currencyIds:['currency:a','currency:b'],goods:2,food:40});
+ assert.equal(m.annualGoods,2);assert.equal(m.goodsVolume,2);
+ assert.throws(()=>applyPrototypeCommoditySettlement(world,[x,x,x],true),/exceeds verified/);
+ world.year++;applyPrototypeEconomicTransitions(world,[],[],[x]);world.entities.currencies[1].formedYear=world.year;
+ applyPrototypeCommoditySettlement(world,[x],true);assert.equal(m.commoditySettlement,null);
+ world.entities.currencies[1].formedYear=1;applyPrototypeCommoditySettlement(world,[x],false);assert.equal(m.commoditySettlement,null);
+});
