@@ -18,9 +18,9 @@ export function settlementMarkers(world){
    if(row.status==="ended"||row.status==="abandoned"||row.status==="destroyed")continue;
    const t=tiles.get(row.tileId);
    if(!t)continue;
-   const stage=Number.isInteger(row.stage)?row.stage:levels.indexOf(row.level);
-   if(stage<0||stage>6)continue;
-   out.push({id:row.id,tileId:t.id,lon:t.lon,lat:t.lat,regionId:t.regionId??null,stage,label:typeof row.name==="string"&&row.name?row.name:row.id});
+   const candidate=Number.isInteger(row.stage)?row.stage:levels.indexOf(row.level);
+   const stage=candidate>=0&&candidate<=6?candidate:null;
+   out.push({id:row.id,tileId:t.id,lon:t.lon,lat:t.lat,regionId:t.regionId??null,stage,stageLabel:stage===null?(row.permanentOrigin?"原初都市・規模未分類":"規模未分類"):settlementStages[stage],label:typeof row.name==="string"&&row.name?row.name:row.id});
  }
  return out;
 }
