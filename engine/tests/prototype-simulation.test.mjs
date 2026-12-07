@@ -66,3 +66,17 @@ test('major events commit actual state and religion and party registries on expa
  assert.deepEqual(await loadAnnualCheckpoint(p),final)
  console.log(JSON.stringify({activeTiles:w.tiles.length,years:w.year,nations:w.entities.nations.length,religions:w.entities.religions.length,parties:w.entities.parties.length}))
 })
+
+import {createHash} from 'node:crypto'
+import {seededScenarioDraw} from '../../controller/seeded-draw.mjs'
+import {advanceScenarioState} from '../../controller/prototype-core.mjs'
+test('portable seeded draws exactly match original Node SHA256',()=>{
+ for(const parts of [[42,1,'hex:42','birth'],[0,100,'宗教','a'.repeat(200)],[],[4294967295,1000,'group:0:female','death:75']])assert.equal(seededScenarioDraw(...parts),createHash('sha256').update(JSON.stringify(parts)).digest().readUInt32BE(0)/4294967296)
+})
+test('portable browser core and file-backed Node runtime yield identical state',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'civitas-portable-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const p=join(dir,'world.json'),initial=await startScenario(p,geo,{activeTiles:4})
+ const expected=advanceScenarioState(initial,geo,20)
+ assert.deepEqual(await runScenarioYears(p,geo,20),expected)
+ assert.equal(initial.world.year,0)
+})
