@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25D",
+  "phase": "ME-25E",
   "previousVerifiedCommit": "5fb8061569b92ba0a983ec961c6effb0cdf4b899",
-  "addedFunctions": 536,
-  "addedTests": 693,
+  "addedFunctions": 539,
+  "addedTests": 699,
   "previousVerifiedAddedTests": 693,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25E connect metropolitan and industrial change persistence and other residual coefficients; extend atomic world-state integration",
+  "next": "ME-25F verify ME-25E CI; extend atomic annual controller to industrial production and trade",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
@@ -15,10 +15,11 @@
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
     "SM04 profit forecast equal weighting and rolling baseline are provisional numerical conventions; productivity index and other-axis/multi-technology evidence supplied externally; no LEGACY mutation",
     "Scoped controller for tile-keyed population/food and historical fertility; all active tiles must participate; authorization, durable combined checkpoint persistence, general tick, and unoccupied tile evolution remain separate",
-    "SM05 configured urban productivity factors, depreciation, tier persistence and investment horizon are pure calculations; metropolitan and industrial change persistence not connected"
+    "SM05 configured urban productivity factors, depreciation, tier persistence and investment horizon are pure calculations; metropolitan and industrial change persistence not connected",
+    "SM05 urban thresholds registered, metropolitan pair persistence and industrial eligibility calculated; linkage weights/minimum and industrial changes supplied explicitly; all-five sustained improvement is provisional; no group formation or history mutation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "aafcbb77ad5e8c9b9efd4a914f646c02bae9ae84",
   "lastConfirmedCI": {
     "runId": 47757067535,
     "tests": 731,
