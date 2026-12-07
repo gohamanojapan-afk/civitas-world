@@ -99,7 +99,7 @@ function merge(w,a,b,law){
 // Scope: bilateral neighbors, peaceful accession, secession after a separate
 // movement, abstract conflict and negotiated ceasefire. No combat casualties,
 // annexation by war, or automatic political/religious conversion.
-export function applyPrototypeInternational(world,exchanges=[]){
+export function applyPrototypeInternational(world,exchanges=[],{warEffects=false}={}){
  const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
  for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:'WL-SM-12-TREATY'},x)
  // Record only neighbors existing at opening of this phase. Each state may
@@ -114,11 +114,24 @@ export function applyPrototypeInternational(world,exchanges=[]){
   const war=wars.find(x=>x.pairId===key&&x.status==='active')
   r.value=configuredDiplomaticProjection({drivers:{threatsA:[0],threatsB:[0],ideology:1-Math.abs(pa-pb),religion:0,economicDependency:r.treatyId?.5:0,grievance:war?1:0,gratitude:0},weights:{commonThreat:0,ideology:.35,religion:0,economicDependency:.3,grievance:1,gratitude:0},baseline:-.15,min:-1,max:1,current:r.value,eventRate:0,years:1}).value
   if(war){
-   for(const t of [...aa,...bb]){t.annualSocial.fatigue=configuredWarFatigue({current:t.annualSocial.fatigue,accumulation:.1,recovery:0,years:1});t.annualSocial.peace=0}
+   for(const t of [...aa,...bb]){if(!warEffects)t.annualSocial.fatigue=configuredWarFatigue({current:t.annualSocial.fatigue,accumulation:.1,recovery:0,years:1});t.annualSocial.peace=0}
    const fatigue=avg([...aa,...bb],t=>t.annualSocial.fatigue)
    const accepted=draw(w.seed,w.year,key,'peace-a')<fatigue&&draw(w.seed,w.year,key,'peace-b')<fatigue
-   const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'}],conditions:gate('mutual-acceptance',accepted)})
-   if(law.eligible&&law.effects.includes('propose-peace-terms')){war.status='ended';war.endedYear=w.year;record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:false})}
+   // An independently accepted negotiated boundary adjustment, not a battle
+   // outcome or automatic annexation. Protect original cities and keep the
+   // losing state's remainder connected. Provisional decision mapping.
+   let concession=null
+   if(warEffects&&accepted&&!a.originalCivilizationId&&!b.originalCivilizationId&&!used.has(a.id)&&!used.has(b.id)){
+    const fa=avg(aa,t=>t.annualSocial.fatigue),fb=avg(bb,t=>t.annualSocial.fatigue)
+    const [loser,winner,border]=fa>fb?[a,b,ta]:[b,a,tb]
+    if(Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(w.tiles,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
+   }
+   const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'},...(concession?[{id:'mutual-boundary-adjustment',domain:'territory'}]:[])],conditions:gate('mutual-acceptance',accepted)})
+   if(law.eligible&&law.effects.includes('propose-peace-terms')){
+    war.status='ended';war.endedYear=w.year
+    if(concession){const {loser,winner,border}=concession;loser.tileIds=loser.tileIds.filter(id=>id!==border.id);winner.tileIds=[...winner.tileIds,border.id].sort();border.legalOwnerId=winner.id;border.effectiveControllerId=winner.id;used.add(loser.id);used.add(winner.id);record(w,'peace-boundary-changed',[loser.id,winner.id,border.id],law,{warId:war.id})}
+    record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:!!concession})
+   }
    continue
   }
   const benefit=1-Math.abs(pa-pb),cost=.2,risk=bounded(-r.value)
