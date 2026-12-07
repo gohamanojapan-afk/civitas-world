@@ -1,4 +1,5 @@
 import {seededScenarioDraw} from './seeded-draw.mjs'
+import {doctrineProfile} from '../engine/src/models/sm09.mjs'
 import {evaluateStateReligion} from '../codex/src/state-religion.mjs'
 import {evaluatePartyFormation,evaluateRevolution} from '../codex/src/political.mjs'
 import {configuredReligionFormation} from '../engine/src/models/configured-religion.mjs'
@@ -86,6 +87,17 @@ export function validatePrototypePoliticalState(world){
  const entities=world.entities??{},nations=entities.nations??[],governments=entities.governments??[],tiles=new Map(world.tiles.map(t=>[t.id,t]))
  const ids=new Set()
  for(const rows of [nations,governments,entities.religions??[],entities.parties??[]])for(const r of rows){if(typeof r.id!=='string'||!r.id||ids.has(r.id))throw new RangeError('duplicate political entity');ids.add(r.id)}
+ const religions=entities.religions??[],religionById=new Map(religions.map(r=>[r.id,r]))
+ for(const r of religions){
+  doctrineProfile(r.doctrine)
+  if(!tiles.has(r.originTileId)||!Number.isSafeInteger(r.formedYear)||r.formedYear<0||r.formedYear>world.year)throw RangeError('invalid religious origin')
+  if(r.parentReligionId!==undefined){const parent=religionById.get(r.parentReligionId);if(!parent||parent.formedYear>=r.formedYear)throw RangeError('invalid religious lineage')}
+ }
+ for(const i of entities.institutions??[])if(i.kind==='religious-organization'){
+  const religion=religionById.get(i.religionId)
+  if(typeof i.id!=='string'||!i.id||ids.has(i.id)||!religion||!tiles.has(i.tileId)||!Number.isSafeInteger(i.formedYear)||i.formedYear<=religion.formedYear||i.formedYear>world.year||!['active','ended'].includes(i.status))throw RangeError('invalid religious organization')
+  ids.add(i.id)
+ }
  const governmentById=new Map(governments.map(g=>[g.id,g])),nationById=new Map(nations.map(n=>[n.id,n]))
  for(const n of nations)if(n.structure==='local-state'){
   if(n.status==='absorbed'){const old=governmentById.get(n.governmentId);if(!old||old.status!=='ended'||!nationById.has(n.absorbedBy))throw new RangeError('invalid absorbed state');continue}
