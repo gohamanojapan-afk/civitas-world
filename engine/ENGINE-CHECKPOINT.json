@@ -1,26 +1,27 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25C",
-  "previousVerifiedCommit": "d1a089963aa29c93afc6bf8911474fc81bd5831a",
-  "addedFunctions": 532,
-  "addedTests": 688,
-  "previousVerifiedAddedTests": 683,
+  "phase": "ME-25D",
+  "previousVerifiedCommit": "47784631e0160a9fdc9425f629581e957a0e4bc1",
+  "addedFunctions": 536,
+  "addedTests": 693,
+  "previousVerifiedAddedTests": 688,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25D verify annual tile agriculture CI; connect remaining coefficients and integrate additional state transitions",
+  "next": "ME-25E verify SM05 CI and connect metropolitan and industrial change persistence and other residual coefficients; extend atomic world-state integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
     "SM04 source 0.02 soil recovery preserved as historical only, excluded from active config by C-008; grain elasticity connected; remaining agricultural horizon and revolution criteria not connected",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
     "SM04 profit forecast equal weighting and rolling baseline are provisional numerical conventions; productivity index and other-axis/multi-technology evidence supplied externally; no LEGACY mutation",
-    "Scoped controller for tile-keyed population/food and historical fertility; all active tiles must participate; authorization, durable combined checkpoint persistence, general tick, and unoccupied tile evolution remain separate"
+    "Scoped controller for tile-keyed population/food and historical fertility; all active tiles must participate; authorization, durable combined checkpoint persistence, general tick, and unoccupied tile evolution remain separate",
+    "SM05 configured urban productivity factors, depreciation, tier persistence and investment horizon are pure calculations; metropolitan and industrial change persistence not connected"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "47784631e0160a9fdc9425f629581e957a0e4bc1",
+  "pendingVerificationCommit": "5fb8061569b92ba0a983ec961c6effb0cdf4b899",
   "lastConfirmedCI": {
-    "runId": 47756750038,
-    "tests": 721,
-    "passed": 721
+    "runId": 47756949921,
+    "tests": 726,
+    "passed": 726
   }
 }
