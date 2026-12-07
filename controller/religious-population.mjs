@@ -1,0 +1,71 @@
+// SM09 15,23–25: sparse primary affiliation stocks subordinate to group population.
+// Missing historical data means unclassified/unaffiliated in this prototype.
+// Births/deaths/migration use proportional allocation (age/faith correlation unavailable).
+import {proportionalIntegerAllocation} from '../engine/src/models/sm08.mjs'
+import {configuredFaithPropagation} from '../engine/src/models/configured-religion.mjs'
+import {evaluateAffiliationTransition} from '../codex/src/religious-affiliation-laws.mjs'
+import {seededScenarioDraw} from './seeded-draw.mjs'
+export const UNAFFILIATED='unaffiliated'
+const count=n=>{if(!Number.isSafeInteger(n)||n<0)throw RangeError('affiliation count');return n}
+const sum=a=>a.reduce((s,n)=>count(s+count(n)),0)
+export function affiliationStocks(group){
+ const rows=group.religiousAffiliations??(group.population?[{religionId:UNAFFILIATED,population:group.population}]:[])
+ if(!Array.isArray(rows))throw RangeError('affiliation stocks')
+ const m=new Map()
+ for(const r of rows){if(typeof r.religionId!=='string'||!r.religionId||m.has(r.religionId))throw RangeError('duplicate affiliation');m.set(r.religionId,count(r.population))}
+ if(sum([...m.values()])!==count(group.population))throw RangeError('affiliation population mismatch')
+ return m
+}
+function store(g,m){g.religiousAffiliations=[...m].filter(([,n])=>n>0).sort(([a],[b])=>a<b?-1:a>b?1:0).map(([religionId,population])=>({religionId,population}))}
+function allocate(n,m){const ids=[...m.keys()].sort(),weights=ids.map(id=>m.get(id));if(n===0)return new Map();if(!sum(weights))return new Map([[UNAFFILIATED,n]]);const a=proportionalIntegerAllocation(n,weights);return new Map(ids.map((id,i)=>[id,a[i]]))}
+
+export function moveReligiousPopulation(a,b,n){
+ if(a.religiousAffiliations===undefined&&b.religiousAffiliations===undefined)return
+ const from=affiliationStocks(a),to=affiliationStocks(b);count(n);if(n>a.population)throw RangeError('affiliation migration exceeds residents')
+ for(const [id,k] of allocate(n,from)){from.set(id,from.get(id)-k);to.set(id,count((to.get(id)??0)+k))}
+ store(a,from);store(b,to)
+}
+export function applyReligiousVitalFlows(g,births,deaths){
+ if(g.religiousAffiliations===undefined)return
+ const m=affiliationStocks(g);count(births);count(deaths);if(deaths>g.population)throw RangeError('affiliation deaths exceed residents')
+ const children=allocate(births,m)
+ for(const [id,n] of allocate(deaths,m))m.set(id,m.get(id)-n)
+ for(const [id,n] of children)m.set(id,count((m.get(id)??0)+n))
+ store(g,m)
+}
+export function validateReligiousPopulation(world){
+ const ids=new Set((world.entities.religions??[]).map(r=>r.id))
+ if(ids.has(UNAFFILIATED))throw RangeError('reserved affiliation ID')
+ for(const g of world.entities.populationGroups??[])if(g.religiousAffiliations!==undefined)for(const id of affiliationStocks(g).keys())if(id!==UNAFFILIATED&&!ids.has(id))throw RangeError('unknown primary religion')
+}
+// Explicit conversion uses the existing conservation law. Only these counts
+// change, never population, cohorts, citizenship or faith strength.
+export function convertPrimaryAffiliation(g,from,to,probability,assessmentRef){
+ if(from===to||typeof from!=='string'||typeof to!=='string'||!Number.isFinite(probability)||probability<0||probability>1)throw RangeError('conversion')
+ const m=affiliationStocks(g),a=m.get(from)??0,b=m.get(to)??0
+ if(a===0)return 0
+ // Include nonaffiliation even when both parties are religions.
+ const ids=[...new Set([from,to,UNAFFILIATED])],rows=ids.map((id,i)=>ids.map((_,j)=>i===j?1:0))
+ rows[0][0]=1-probability;rows[0][1]=probability
+ const result=evaluateAffiliationTransition({groupId:g.id,populationRef:g.id,assessmentRef,affiliationIds:ids,unaffiliatedId:UNAFFILIATED,population:ids.map(id=>m.get(id)??0),transitionRows:rows,conditions:[{id:'explicit-conversion',met:true}],hazardPerYear:0})
+ for(let i=0;i<ids.length;i++)m.set(ids[i],result.proposedPopulation[i])
+ store(g,m);return (m.get(to)??0)-b
+}
+export function applyPrototypeAffiliation(world){
+ const byTile=new Map(),tiles=new Map(world.tiles.map(t=>[t.id,t]))
+ for(const r of world.entities.religions??[])if(r.status==='active'&&r.formedYear<world.year){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
+ for(const rows of byTile.values())rows.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
+ for(const g of world.entities.populationGroups??[]){
+  const p=tiles.get(g.tileId)?.annualSocial,rows=byTile.get(g.tileId)??[]
+  if(!p||!rows.length||!g.population)continue
+  const target=rows[Math.floor(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-target')*rows.length)]
+  const m=affiliationStocks(g),n=m.get(UNAFFILIATED)??0
+  if(!n)continue
+  // Existing faith-propagation model; local social indices and neutral scale
+  // are provisional. Stochastic rounding avoids permanent small-group lockout.
+  const probability=configuredFaithPropagation({current:0,mission:p.faith,trust:p.religiousTrust,contact:p.social[0],compatibility:.5,years:1,compatibilityScale:1,trustScale:1})
+  const expected=n*probability,whole=Math.floor(expected),amount=whole+Number(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-rounding')<expected-whole)
+  if(amount)convertPrimaryAffiliation(g,UNAFFILIATED,target.id,amount/n,JSON.stringify(['affiliation',g.id,world.year]))
+ }
+ validateReligiousPopulation(world)
+}
