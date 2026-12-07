@@ -4,7 +4,7 @@
 import {createGeographyLabels} from "./geography-labels.mjs";
 import {createIntegratedGeographyReference} from "./integrated-geography-reference.mjs";
 import {createTransportReference} from "./transport-reference.mjs";
-import {createRegionPartition,applyTileOwnedPartition} from "./region-partition.mjs";
+import {createRegionPartition,applyTileOwnedPartition,reconcileRegionSovereignty,mergeCompatibleSmallRegions} from "./region-partition.mjs";
 
 export function createGeographyRuntime(world,{datasets={},basins=null,physical=null,water=null,regionCandidate=null,infrastructure=[],modernLabels=null}={}){
  if(infrastructure.length&&physical===null)throw Error("Transport reference required for infrastructure");
@@ -88,6 +88,13 @@ export function createGeographyRuntime(world,{datasets={},basins=null,physical=n
  return Object.freeze({reference,transport,partition,candidate,tile,regionInfrastructure,regionalClimate,regionalTransport,
    searchModernGeography(query,limit){return labels?labels.search(query,limit):null;},
    route(start,end,access){if(!transport)throw Error("Transport reference unavailable");if(typeof access!=="function")throw Error("Explicit access policy required");return transport.route(start,end,(edge,from,to)=>access(edge,from,to,{fromSurface:transport.node(from).surfaceReference,toSurface:transport.node(to).surfaceReference,fromRegion:partition.regionOf(from),toRegion:partition.regionOf(to)}));},
+   repairRegions(currentWorld,compatible){
+     if(currentWorld.tiles.length!==areaById.size||new Set(currentWorld.tiles.map(t=>t.id)).size!==areaById.size||currentWorld.tiles.some(t=>areaById.get(t.id)!==t.areaKm2))throw Error("Permanent tile identity changed");
+     if(typeof compatible!=="function")throw Error("Explicit geographic compatibility required");
+     const split=reconcileRegionSovereignty(currentWorld.tiles,currentWorld.regions);
+     const result=mergeCompatibleSmallRegions(currentWorld.tiles,split,(a,b,edges)=>compatible(a,b,edges,id=>tile(id)));
+     return {partition:result.partition,splits:split.snapshot().length-currentWorld.regions.length,merges:result.merges};
+   },
    applyPartition(next,options){return applyTileOwnedPartition(world,next,options);}
  });
 }
