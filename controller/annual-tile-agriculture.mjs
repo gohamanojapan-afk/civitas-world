@@ -12,6 +12,7 @@ import {planPrototypeBarter,applyPrototypeInternational,validatePrototypeRegions
 import {validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {applyPrototypeSettlements} from './prototype-settlements.mjs'
 import {planPrototypeMigration,recordPrototypeMigration} from './prototype-migration.mjs'
+import {applyPrototypeScience} from './prototype-science.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
@@ -99,6 +100,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy,exchanges)
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true)applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges)
+ if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
  if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),ledger.snapshot().population)
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state

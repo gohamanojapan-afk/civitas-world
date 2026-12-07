@@ -249,3 +249,17 @@ test('voluntary adjacent migration uses actual cohorts and keeps global populati
  assert.equal(s.ledgerCheckpoint.state.population.get(a.id),1000)
  assert.throws(()=>commitAnnualTileAgriculture(s,0,plan.requests,[],plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy),/unverified/)
 })
+
+import {applyPrototypeScience,validatePrototypeScience} from '../../controller/prototype-science.mjs'
+test('practical technology emerges, propagates from opening neighbors and remains capacity bounded',()=>{
+ const s=initializeScenarioState(geo,{activeTiles:12,scienceDevelopment:true}),w=s.world,a=w.tiles[0],b=w.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id));assert.ok(b)
+ a.science.knowledge=100;a.technologyAdoption.tool=1;a.annualSocial.capital=100;a.annualSocial.prosperity=1
+ let discovered
+ for(let seed=0;seed<1000;seed++){w.seed=seed;const next=structuredClone(w);next.year=1;applyPrototypeScience(w,next,s.ledgerCheckpoint.state.population);if(next.tiles[0].science.technologies['irrigation']){discovered=next;break}}
+ assert.ok(discovered);assert.equal(w.tiles[0].science.technologies.irrigation,undefined)
+ assert.ok(discovered.entities.technologies.some(x=>x.id==='irrigation'))
+ const next=structuredClone(discovered);next.year=2;applyPrototypeScience(discovered,next,s.ledgerCheckpoint.state.population)
+ assert.ok(next.tiles.find(t=>t.id===b.id).science.technologies.irrigation);validatePrototypeScience(next)
+ assert.ok(next.annualChronicle.some(e=>e.kind==='technology-transferred'&&e.subjectIds.includes(b.id)))
+ const corrupt=structuredClone(next);corrupt.tiles[0].science.technologies.irrigation.adoption=1;assert.throws(()=>validatePrototypeScience(corrupt),/capacity/)
+})
