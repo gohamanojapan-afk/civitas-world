@@ -22,3 +22,9 @@ test('redivision review preserves lineage and never compels historical cycles',(
  const r=m.evaluateReDivision(x);assert.equal(r.stability,.5);assert.equal(r.preserveHistoricalLineage,true);assert.equal(r.fixedHistoricalCycle,false);assert.equal(r.automaticDivision,false);
  assert.equal(m.evaluateReDivision({...x,previouslyReunified:false}).hazard,0);
 });
+
+test('divided-state support reuses diplomatic gate and respects recipient decisions',()=>{
+ const x={...b,historicalStateRef:'h',divisionHistoryRef:'div',divisionHistoryConfirmed:true,channel:'fiscal',supporterId:'a',recipientId:'b',supporterPurposeRef:'p1',recipientPurposeRef:'p2',supportAssessmentRef:'s',recipientDecisionRef:'d',requestRef:'q',capabilityAssessmentRef:'c',dependencyAssessmentRef:'dep',autonomyAssessmentRef:'aut',recipientConsents:true};
+ const r=m.evaluateDividedStateSupport(x);assert.equal(r.lawId,'WL-SM-12-FOREIGN-SUPPORT-REVIEW');assert.equal(r.hazard,.2);assert.equal(r.automaticTransfer,false);assert.equal(r.automaticReunification,false);assert.equal(r.committed,false);
+ for(const y of [{divisionHistoryConfirmed:false},{recipientConsents:false}]){const denied=m.evaluateDividedStateSupport({...x,...y});assert.equal(denied.hazard,0);assert.deepEqual(denied.effects,[]);}
+});
