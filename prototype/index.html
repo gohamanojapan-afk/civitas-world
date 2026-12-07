@@ -8,11 +8,12 @@
 <p><small>暫定初期条件による試作。固定地球・実地理参照を使用し、現代参照値を歴史の実測値とはみなしません。保存先はこのブラウザのIndexedDBです。</small></p>
 <p id="status" role="status">地理データを読み込んでいます</p>
 <section class="controls"><label>Seed <input id="seed" type="number" min="0" max="4294967295" value="42"></label><label>活動タイル <input id="tiles" type="number" min="2" max="128" value="12"></label><button id="new" disabled>新規世界</button><button id="step" disabled>1年進む</button><button id="ten" disabled>10年進む</button><button id="hundred" disabled>100年進む</button></section>
-<section><div id="metrics"></div><canvas id="map" width="720" height="720" aria-label="実地球上の活動タイルと国家・人口"></canvas><small>北極中心の実地球地図。色は現在の国家帰属、点の大きさは活動タイル人口（集落数ではない）。非活動タイルには政治状態を推定しません。</small></section>
+<section><div id="metrics"></div><canvas id="map" width="720" height="720" aria-label="実地球上の活動タイルと国家・人口"></canvas><small id="settlementStatus">集落：世界未生成</small><p><small>北極中心の実地球地図。色は現在の国家帰属、点の大きさは活動タイル人口（集落数ではない）。非活動タイルには政治状態を推定しません。集落の模型は登録済みの集落のみ表示します（城壁は規模の記号）。</small></p></section>
 <section><h2>活動地域</h2><div class="scroll"><table><thead><tr><th>ID</th><th>計算地域</th><th>現代地名（参考）</th><th>人口</th><th>食料充足</th><th>繁栄</th><th>国家</th><th>宗教</th><th>政党</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section><h2>年代記</h2><div id="events"></div></section>
 <script type="module">
 import {initializeScenarioState,advanceScenarioState} from '../controller/prototype-core.mjs'
+import {createSettlementSprites,settlementMarkers,settlementStages} from '../world/settlement-observer.mjs'
 import {loadPrototypeGeography} from '../world/load-geography-runtime.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {validateAnnualResources} from '../controller/annual-resources.mjs'
@@ -21,6 +22,7 @@ import {validatePrototypeRegions} from '../controller/prototype-international.mj
 import {validateAnnualSocialProfiles} from '../controller/annual-social.mjs'
 const $=id=>document.getElementById(id)
 let db,geo,state=null,busy=true
+const settlementSprites=createSettlementSprites();
 const baseMap=new Image();baseMap.onload=()=>{if(geo)render()};baseMap.src="../world/maps/natural-earth-v1.png";
 function project(lon,lat){const a=lon*Math.PI/180,r=348*(90-lat)/180;return [360+r*Math.sin(a),360+r*Math.cos(a)]}
 function ownerColor(id){if(id==null)return "#85c6dc";let h=0;for(const c of id)h=(Math.imul(h,31)+c.charCodeAt(0))>>>0;return "hsl("+(h%360)+" 75% 67%)"}
@@ -38,8 +40,10 @@ function validate(s){if(!s)return null;const l=ConservationLedger.restore(s.ledg
 function render(){
  const w=state?.world,l=state?.ledgerCheckpoint.state;$('metrics').textContent=w?'年 '+w.year+' ｜ 人口 '+[...l.population.values()].reduce((a,b)=>a+b,0)+' ｜ 国家 '+(w.entities.nations??[]).length+' ｜ 宗教 '+(w.entities.religions??[]).length+' ｜ 政党 '+(w.entities.parties??[]).length:'世界を生成してください'
  $('rows').replaceChildren();$('events').replaceChildren();const ctx=$('map').getContext('2d'),width=720,height=720;ctx.clearRect(0,0,width,height);ctx.fillStyle='#173e58';ctx.fillRect(0,0,width,height);if(baseMap.complete&&baseMap.naturalWidth)ctx.drawImage(baseMap,0,0,width,height);else{ctx.fillStyle='#e5e8e9';ctx.fillText('実地球地図を読み込み中',250,360)}
+ $('settlementStatus').textContent=w?'登録済み集落：'+(w.entities.settlements??[]).length+'件':'集落：世界未生成';
  if(!w)return
  for(const t of w.tiles){const tr=document.createElement('tr');const ref=geo.runtime.tile(t.id).modernGeography,admin=ref?.modernAdminCandidates?.[0],city=ref?.nearestReferenceCity;for(const v of [t.id,t.regionId??'未設定',[admin?.nameJa??admin?.name,city?.nameJa??city?.name].filter(Boolean).join(' / ')||'未取得',l.population.get(t.id),t.annualSocial.foodDisrupted?'不足':'充足',t.annualSocial.prosperity.toFixed(3),t.legalOwnerId?'成立':'未成立',(w.entities.religions??[]).filter(x=>x.originTileId===t.id).length,(w.entities.parties??[]).filter(x=>x.originTileId===t.id).length]){const td=document.createElement('td');td.textContent=String(v);tr.append(td)}$('rows').append(tr);ctx.fillStyle=ownerColor(t.legalOwnerId);ctx.beginPath();ctx.arc(...project(t.lon,t.lat),Math.max(2,Math.min(10,2+Math.log10(1+l.population.get(t.id)))),0,Math.PI*2);ctx.fill();ctx.strokeStyle='#182532';ctx.lineWidth=1;ctx.stroke()}
+ const markers=settlementMarkers(w);ctx.save();ctx.imageSmoothingEnabled=false;ctx.font='11px system-ui';ctx.textAlign='center';for(const m of markers){const [x,y]=project(m.lon,m.lat),size=18+m.stage*3;ctx.drawImage(settlementSprites[m.stage],x-size/2,y-size*.8,size,size);ctx.fillStyle='#101923';ctx.strokeStyle='#101923';ctx.lineWidth=3;const label=m.label+' · '+settlementStages[m.stage];ctx.strokeText(label,x,y+size*.5);ctx.fillStyle='#fff0d1';ctx.fillText(label,x,y+size*.5)}ctx.restore();
  const labels={'state-formed':'国家成立','religion-formed':'宗教成立','party-formed':'政党成立','revolution-attempt':'革命の試み','government-changed':'政府交代','state-integrated':'国家統合','state-separated':'国家分離','independence-movement':'独立運動','treaty-formed':'条約成立','barter-exchange':'物々交換','war-started':'戦争開始','peace-concluded':'講和','state-formation-review-selected':'国家形成候補','food-disruption-start':'食料不足開始','food-disruption-end':'食料不足解消'}
  for(const e of w.annualChronicle.slice().reverse()){const div=document.createElement('div');div.textContent=e.start+'年｜'+(labels[e.kind]??e.kind)+'｜'+e.subjectIds.join(' / ');$('events').append(div)}
 }
