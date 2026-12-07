@@ -23,7 +23,14 @@ export function createBasinReference(earth,data){
   for(const k of t.basinIds)tileMembers.get(k).push(t.id);
  }
  if(links.size!==ids.size)throw Error("Incomplete tile identity coverage");
+ const degree=new Map([...upstream].map(([k,v])=>[k,v.length])),order=[...degree.keys()].filter(k=>degree.get(k)===0).sort((a,b)=>a-b);
+ for(let i=0;i<order.length;i++){
+   const n=basins.get(order[i]).nextDown;
+   if(n){degree.set(n,degree.get(n)-1);if(degree.get(n)===0)order.push(n);}
+ }
+ if(order.length!==basins.size)throw Error("Invalid basin order");
  return Object.freeze({
+  order:()=>[...order],
   tile(id){if(!links.has(id))throw Error("Unknown tile");const a=links.get(id);return {status:a.length===0?"unmatched":a.length===1?"matched":"ambiguous",basinIds:[...a]};},
   basin(id){return basins.has(id)?{...basins.get(id)}:null;},
   terminal(id){return terminal.get(id)??null;},
