@@ -1,21 +1,22 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25A",
+  "phase": "ME-25B",
   "previousVerifiedCommit": "3595cd621ad1edf214249723e9388a0e6f5983d1",
-  "addedFunctions": 529,
-  "addedTests": 677,
+  "addedFunctions": 531,
+  "addedTests": 683,
   "previousVerifiedAddedTests": 677,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25B connect remaining SM04 agricultural horizon and sustained productivity criteria, then world-state controller and all-model integration",
+  "next": "ME-25C verify agricultural CI and connect SM16 fertility to annual conservation-state transition",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
     "SM04 source 0.02 soil recovery preserved as historical only, excluded from active config by C-008; grain elasticity connected; remaining agricultural horizon and revolution criteria not connected",
-    "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation"
+    "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
+    "SM04 profit forecast equal weighting and rolling baseline are provisional numerical conventions; productivity index and other-axis/multi-technology evidence supplied externally; no LEGACY mutation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "d1a089963aa29c93afc6bf8911474fc81bd5831a",
   "lastConfirmedCI": {
     "runId": 47756056867,
     "tests": 715,
