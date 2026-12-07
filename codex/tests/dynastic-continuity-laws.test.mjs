@@ -28,3 +28,9 @@ test('dynasty replacement does not erase state history or debt',()=>{
  const r=m.evaluateDynastyReplacement(x);assert.equal(r.preserveStateId,true);assert.equal(r.automaticDebtCancellation,false);assert.equal(r.preserveHistoricalRecords,true);
  assert.equal(m.evaluateDynastyReplacement({...x,approved:false}).hazard,0);
 });
+
+test('local reunification reuses SM11 identity and gates, permits symbolic former dynasty',()=>{
+ const x={...b,localCoalitionRef:'c',centralInstitutionRef:'i',formerDynastyRef:'f',reorganizationRef:'r',localConditionsMet:true,routeRef:'route',historicalAffinityRef:'h',currentSupportRef:'s',institutionalDecisionRef:'d',lineageRef:'l',fiscalAssessmentRef:'fiscal',predecessorIds:['a','b'],historicalStateId:'old',resultId:'old',mode:'restore',regimeMode:'new',accepted:true,institutionalConditionsMet:true,costs:[1,2,3,4,5]};
+ const r=m.evaluateLocalReunification(x);assert.equal(r.lawId,'WL-SM11-REUNIFICATION-REVIEW');assert.equal(r.cost,15);assert.equal(r.symbolicFormerDynastyPossible,true);assert.equal(r.automaticFormerDynastyRestoration,false);
+ const denied=m.evaluateLocalReunification({...x,localConditionsMet:false});assert.equal(denied.hazard,0);assert.deepEqual(denied.effects,[]);assert.deepEqual(denied.identity.effects,[]);
+});
