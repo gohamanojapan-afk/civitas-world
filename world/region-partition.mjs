@@ -61,3 +61,15 @@ export function createRegionPartition(tiles,regions){
     repartition:replace
   });
 }
+
+// Explicit application to a world with tile-owned state only. The caller must
+// attest region-owned state is absent; this does not allocate regional stocks.
+export function applyTileOwnedPartition(world,partition,{regionOwnedStateAbsent=false}={}){
+ if(regionOwnedStateAbsent!==true)throw Error("Region-owned state must be reconciled before repartition");
+ const regions=partition.snapshot();
+ const checked=createRegionPartition(world.tiles,regions);
+ const old=new Map(world.regions.map(r=>[r.id,r]));
+ // Never silently discard unknown regional state or metadata.
+ for(const r of old.values())if(Object.keys(r).some(k=>!["id","tileIds"].includes(k)))throw Error("Region metadata requires reconciliation");
+ return {...world,regions:checked.snapshot(),tiles:world.tiles.map(t=>({...t,regionId:checked.regionOf(t.id)}))};
+}
