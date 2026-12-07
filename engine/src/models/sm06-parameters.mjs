@@ -159,6 +159,134 @@ export const SM06_PARAMETERS=[
         "reason": "Approved source 0566 §90; institution-dependent candidate"
       }
     ]
-  }
+  },
+{
+  "id": "SM06.internationalTrustWeight",
+  "meaning": "internationalTrustWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.2,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.2,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.tradeUseWeight",
+  "meaning": "tradeUseWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.financialLiquidityWeight",
+  "meaning": "financialLiquidityWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.purchasingStabilityWeight",
+  "meaning": "purchasingStabilityWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.15,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.15,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.settlementNetworkWeight",
+  "meaning": "settlementNetworkWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.1,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.1,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.propertyRightsWeight",
+  "meaning": "propertyRightsWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.1,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.1,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.safeAssetWeight",
+  "meaning": "safeAssetWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.1,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.1,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+},
+{
+  "id": "SM06.politicalInfluenceWeight",
+  "meaning": "politicalInfluenceWeight",
+  "unit": "1",
+  "scope": "SM06",
+  "value": 0.05,
+  "min": 0,
+  "max": 1,
+  "status": "PROVISIONAL",
+  "history": [
+    {
+      "value": 0.05,
+      "reason": "Approved source 0566 §§69–71 initial weight"
+    }
+  ]
+}
 ]
 export function sm06ParameterValues(overrides={}){validateParameterRegistry(SM06_PARAMETERS);const out=Object.fromEntries(SM06_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM06_PARAMETERS.find(p=>p.id==='SM06.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.policyDelayLow>out.policyDelayHigh||out.currencyTrustHalfLife<=0||out.internationalCurrencyHalfLife<=0)throw new RangeError('invalid duration');return out}
