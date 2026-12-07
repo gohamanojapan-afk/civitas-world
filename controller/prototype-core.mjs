@@ -15,7 +15,7 @@ import {prototypeTechnologyEffect} from './prototype-science.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
@@ -25,7 +25,7 @@ function config(input={}){
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
  if(!p.dailyEnergy||!p.forestCapacity)throw new RangeError('positive energy and forest capacity')
- if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||typeof p.warEffects!=='boolean'||typeof p.allHabitable!=='boolean'||typeof p.geographicEconomy!=='boolean'||typeof p.settlementDevelopment!=='boolean'||typeof p.populationMobility!=='boolean'||typeof p.scienceDevelopment!=='boolean'||p.warEffects&&!p.international||p.genesis&&(!p.international||!p.allHabitable&&p.activeTiles<6))throw new RangeError('explicit eligibility')
+ if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||typeof p.warEffects!=='boolean'||typeof p.allHabitable!=='boolean'||typeof p.geographicEconomy!=='boolean'||typeof p.settlementDevelopment!=='boolean'||typeof p.populationMobility!=='boolean'||typeof p.scienceDevelopment!=='boolean'||typeof p.productiveInvestment!=='boolean'||p.productiveInvestment&&!p.international||p.warEffects&&!p.international||p.genesis&&(!p.international||!p.allHabitable&&p.activeTiles<6))throw new RangeError('explicit eligibility')
  return p
 }
 export function createFixedScenarioGeography(earth,climate,surface){
@@ -65,6 +65,7 @@ export function initializeScenarioState(geography,settings={}){
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
  if(p.settlementDevelopment)world.prototypeSettlementDevelopment=true
  if(p.populationMobility)world.prototypePopulationMobility=true
+ if(p.productiveInvestment){world.prototypeInvestment=true;for(const t of world.tiles)t.infrastructureCondition=.5}
  if(p.scienceDevelopment){world.prototypeScience=true;for(const t of world.tiles)t.science={knowledge:0,technologies:{}}}
  if(p.international){if(p.genesis)initializeGenesisCities(world,origins);else initializePrototypeLineages(world);initializePrototypeRegions(world)}
  if(p.geographicEconomy)initializeGeographicEconomy(world,geography,p)
@@ -113,7 +114,7 @@ export function planScenarioYear(state,geography){
  for(const deposit of state.world.mineralDeposits){
   const tile=tilesById.get(deposit.tileId),adoption=tile.technologyAdoption.tool,inventoryId=deposit.inventoryId??'ore-stock',labor=ledger.population.get(tile.id)*(exposure(tile)?.8:1)
   const output=configuredIndustrialOutput({productivity:1+adoption+.5*prototypeTechnologyEffect(tile,'craft-tools'),capital:tile.annualSocial.capital,labor,facility:100,inputs:[]})
-  const travel=configuredRoadTime(1,output,100),extraction=Math.min(p.annualExtraction,ledger.reserves.get(deposit.id),deposit.known)
+  const travel=configuredRoadTime(1,output,Math.max(1,100*(tile.infrastructureCondition??1)*(1+prototypeTechnologyEffect(tile,'roadcraft')))),extraction=Math.min(p.annualExtraction,ledger.reserves.get(deposit.id),deposit.known)
   minerals.push({id:deposit.id,discovered:0,extracted:extraction,inventoryId})
   if(extraction||ledger.industrialInventory.get(inventoryId)>0||!localEconomy)recipes.push({id:deposit.id==='ore'?'goods':'goods:'+tile.id,potential:output,facility:100,laborLimit:labor,transportLimit:100/travel,fundingLimit:credit??100,inputs:[{id:inventoryId,perBatch:1}],outputs:[{id:p.genesis||localEconomy&&p.international?'goods:'+tile.id:'goods',perBatch:1}]})
  }

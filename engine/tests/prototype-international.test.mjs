@@ -263,3 +263,14 @@ test('practical technology emerges, propagates from opening neighbors and remain
  assert.ok(next.annualChronicle.some(e=>e.kind==='technology-transferred'&&e.subjectIds.includes(b.id)))
  const corrupt=structuredClone(next);corrupt.tiles[0].science.technologies.irrigation.adoption=1;assert.throws(()=>validatePrototypeScience(corrupt),/capacity/)
 })
+
+import {planPrototypeInvestment,prototypeTransportCapacity} from '../../controller/prototype-investment.mjs'
+test('real finished goods fund capital and infrastructure in the annual transaction',()=>{
+ const s=initializeScenarioState(geo,{international:true,genesis:true,activeTiles:12,productiveInvestment:true,majorEvents:false}),t=s.world.tiles[0],id='goods:'+t.id
+ s.ledgerCheckpoint.state.industrialInventory.set(id,21);s.ledgerCheckpoint=new ConservationLedger(s.ledgerCheckpoint.state).checkpoint()
+ const plan=planPrototypeInvestment(s.world,s.ledgerCheckpoint.state);assert.equal(plan.investment.get(t.id),25);assert.equal(plan.operations[0].consumed,10)
+ const n=advanceScenarioState(s,geo,1),u=n.world.tiles[0]
+ assert.equal(u.annualSocial.capital,121);assert.ok(u.infrastructureCondition>t.infrastructureCondition)
+ assert.ok(n.ledgerCheckpoint.state.industrialInventory.get(id)<21);assert.equal(s.ledgerCheckpoint.state.industrialInventory.get(id),21)
+ assert.ok(prototypeTransportCapacity(u,u,1000000)>prototypeTransportCapacity(t,t,1000000))
+})

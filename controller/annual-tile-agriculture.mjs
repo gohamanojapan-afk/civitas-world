@@ -13,6 +13,7 @@ import {validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {applyPrototypeSettlements} from './prototype-settlements.mjs'
 import {planPrototypeMigration,recordPrototypeMigration} from './prototype-migration.mjs'
 import {applyPrototypeScience} from './prototype-science.mjs'
+import {planPrototypeInvestment,applyPrototypeInvestment} from './prototype-investment.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
@@ -82,7 +83,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const resourceNext=resourcePreview.snapshot()
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  const trade=trades.length?commodityTradeProposal(production.next,trades):{operations:[],results:[],next:production.next}
- const operations=[...proposal.operations,...resources.operations,...production.operations,...trade.operations]
+ const investment=planPrototypeInvestment(world,trade.next)
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...trade.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -97,9 +99,10 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyAnnualResources(nextWorld,resources.updates)
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  updateAnnualPopulationGroups(world,nextWorld,before,ledger.snapshot(),requests,transfers,populationPlan)
- applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy,exchanges)
+ applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy,exchanges,investment.investment)
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true)applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges)
+ applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
  if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),ledger.snapshot().population)

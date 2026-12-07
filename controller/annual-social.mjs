@@ -46,7 +46,7 @@ const adjust=(current,target)=>({current,target})
 // No event probability is treated as an automatic change of sovereignty.
 // Currency, authority, diplomacy and social profiles here are illustrative
 // indices, not bank balances, legal offices or diplomatic treaties.
-export function applyAnnualSocialProfiles(opening,closing,proposals,policy={},exchanges=[]){
+export function applyAnnualSocialProfiles(opening,closing,proposals,policy={},exchanges=[],completedByTile=new Map()){
  if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international','warEffects','religiousTransitions'].includes(k)))throw new RangeError('invalid social policy')
  if(policy.enabled===undefined||policy.enabled===false)return
  if(policy.enabled!==true||typeof policy.peaceVerified!=='boolean'||typeof policy.currencyEligible!=='boolean')throw new RangeError('explicit prototype policy required')
@@ -71,7 +71,7 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={},ex
   const atWar=policy.warEffects===true&&wartime.has(t.legalOwnerId)
   const fatigue=configuredWarFatigue({current:p.fatigue,accumulation:atWar?.1:0,recovery:!atWar&&policy.peaceVerified?.1:0,years:1})
   const c=configuredCulturalAdjustment({preference:adjust(p.culture,food),authority:adjust(p.culturalAuthority,p.authority),ethnicMemory:{current:p.memory,reactivation:0},years:1})
-  const capital=configuredAnnualCapital({capital:p.capital,completedInvestment:policy.completedInvestment??0}).capital
+  const capital=configuredAnnualCapital({capital:p.capital,completedInvestment:completedByTile.get(id)??policy.completedInvestment??0}).capital
   const currency=configuredCurrencyTrust({eligible:policy.currencyEligible,current:p.currencyTrust,scores:[food,food,p.government.institutionTrust,p.government.institutionTrust,p.identity,p.social[0],p.culture,p.authority],weights:Array(8).fill(.125),years:1})
   const peace=configuredPeaceDuration({previous:p.peace,satisfied:policy.peaceVerified&&!atWar,years:1}).duration
   const axes=[food,Math.min(1,capital/100),food,government.institutionTrust,social[1],food,social[2],c.preference]

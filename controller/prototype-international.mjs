@@ -1,3 +1,4 @@
+import {prototypeTransportCapacity} from './prototype-investment.mjs'
 import {createRegionPartition,reconcileRegionSovereignty,mergeCompatibleSmallRegions,applyTileOwnedPartition} from '../world/region-partition.mjs'
 import {configuredOriginalLineageAssessment} from '../engine/src/models/configured-persons.mjs'
 import {configuredDiplomaticProjection} from '../engine/src/models/configured-diplomacy.mjs'
@@ -71,7 +72,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  const borders=physical===null?neighbors(world):world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
  for(const [k,[a,b]] of borders){
   if(warPairs.has(k))continue
-  const capacity=physical===null?1000000:physical.get(pair(a.id,b.id))??0
+  const capacity=prototypeTransportCapacity(a,b,physical===null?1000000:physical.get(pair(a.id,b.id))??0)
   if(!capacity)continue
   const relation=relations.get(k)
   if(!relation?.treatyId)continue
