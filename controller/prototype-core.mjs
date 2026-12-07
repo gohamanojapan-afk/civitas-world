@@ -42,8 +42,11 @@ export function initializeScenarioState(geography,settings={}){
  // region clusters spread over the fixed world's longitude/latitude extent.
  const regions=p.globalSpread?[...earth.regions].sort((a,b)=>{const x=by.get(a.tileIds[0]),y=by.get(b.tileIds[0]);return x.lon-y.lon||x.lat-y.lat||a.id.localeCompare(b.id)}):earth.regions
  if(p.globalSpread){
-  const eligible=regions.filter(r=>r.tileIds.some(valid)),step=eligible.length/Math.max(1,Math.ceil((p.activeTiles-ids.length)/6))
-  for(let k=0;k<Math.ceil((p.activeTiles-origins.length)/6)&&ids.length<p.activeTiles;k++)for(const id of eligible[Math.min(eligible.length-1,Math.floor((k+.5)*step))].tileIds)add(id)
+  const eligible=regions.map(r=>r.tileIds.filter(valid)).filter(ids=>ids.length)
+  const n=Math.min(eligible.length,Math.max(1,Math.ceil((p.activeTiles-ids.length)/4))),step=eligible.length/n
+  const samples=Array.from({length:n},(_,k)=>eligible[Math.floor((k+.5)*step)])
+  // Round-robin clusters: never fill the quota in the westernmost samples.
+  for(let i=0;i<12&&ids.length<p.activeTiles;i++)for(const sample of samples)if(sample[i]!==undefined)add(sample[i])
  }
  for(const r of regions)for(const id of r.tileIds)add(id)
  if(ids.length!==p.activeTiles)throw new RangeError('insufficient active tiles')
