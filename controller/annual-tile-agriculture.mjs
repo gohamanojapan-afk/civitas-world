@@ -80,7 +80,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const resourceNext=resourcePreview.snapshot()
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  const trade=trades.length?commodityTradeProposal(production.next,trades):{operations:[],results:[],next:production.next}
- const result=ledger.commit('tile-agriculture:'+expectedYear,[...proposal.operations,...resources.operations,...production.operations,...trade.operations])
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...trade.operations]
+ // All proposals have already validated every source and operation. For
+ // large scenario journals omit only verified zero-quantity physical flows.
+ // Retain every nonzero and financial operation and an annual transaction
+ // even when all physical flows are zero. Small/legacy contracts unchanged.
+ const zeroKinds=new Set(['recordBirths','recordDeaths','recordHarvest','discardFood','consumeFood','extractResource','movePopulation','dispatchFood','deliverFood','loseFoodInTransit','moveIndustrialStock'])
+ const compact=active.size>512&&state.scenario?.kind==='provisional-fixed-earth-demo-v1'?operations.filter(op=>!(zeroKinds.has(op.kind)&&op.amount===0||op.kind==='industrialStockFlow'&&op.produced===0&&op.consumed===0&&op.discarded===0)):operations
+ const result=ledger.commit('tile-agriculture:'+expectedYear,compact.length?compact:[operations[0]])
  if(result.duplicate)throw new RangeError('annual transaction already recorded')
  const nextWorld=structuredClone(world)
  nextWorld.year=nextYear

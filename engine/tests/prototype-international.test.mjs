@@ -155,7 +155,7 @@ test('main observer reads saved historical tile state without mutating fixed geo
 })
 
 test('all eligible land tiles advance ten years with checkpoint restart and settlement development',async t=>{
- const start=performance.now();let s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true})
+ const start=performance.now();let s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true})
  const expected=geo.earth.tiles.filter(t=>{const q=geo.runtime.tile(t.id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}).map(t=>t.id).sort()
  assert.ok(expected.length>512)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
@@ -171,7 +171,9 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  assert.ok(next.world.annualChronicle.some(e=>e.kind==='settlement-formed'))
  validatePrototypeRegions(next.world);validatePrototypePoliticalState(next.world);validateGenesisCities(next.world)
  assert.equal(next.world.entities.populationGroups.length,expected.length*2)
- console.log(JSON.stringify({allHabitable:true,activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
+ assert.ok(next.world.annualChronicle.some(e=>e.kind==='voluntary-migration'))
+ for(const [,fingerprint] of next.ledgerCheckpoint.journal)assert.ok(JSON.parse(fingerprint).every(op=>!['recordBirths','recordDeaths','recordHarvest','discardFood','consumeFood','extractResource','movePopulation','dispatchFood','deliverFood','loseFoodInTransit','moveIndustrialStock'].includes(op[0])||op.at(-1)>0))
+ console.log(JSON.stringify({allHabitable:true,mobility:true,journalBytes:next.ledgerCheckpoint.journal.reduce((sum,x)=>sum+x[1].length,0),activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
 })
 
 import {createGeographyRuntime} from '../../world/geography-runtime.mjs'
