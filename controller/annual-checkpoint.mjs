@@ -8,6 +8,7 @@ import {validateAnnualResources} from './annual-resources.mjs'
 import {validateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {validatePrototypeRegions} from './prototype-international.mjs'
 import {validatePrototypeInvestment} from './prototype-investment.mjs'
+import {validatePrototypeCivilizationHistory} from './prototype-civilization-history.mjs'
 import {validatePrototypeScience} from './prototype-science.mjs'
 import {validatePrototypeSettlements} from './prototype-settlements.mjs'
 import {validateAnnualSocialProfiles} from './annual-social.mjs'
@@ -43,6 +44,7 @@ function validateState(state){
  validateAnnualSocialProfiles(world)
  validatePrototypeSettlements(world,snap.population)
  validatePrototypeScience(world)
+ validatePrototypeCivilizationHistory(world)
  validatePrototypeInvestment(world)
  validatePrototypeRegions(world)
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))

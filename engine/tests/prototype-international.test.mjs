@@ -274,3 +274,13 @@ test('real finished goods fund capital and infrastructure in the annual transact
  assert.ok(n.ledgerCheckpoint.state.industrialInventory.get(id)<21);assert.equal(s.ledgerCheckpoint.state.industrialInventory.get(id),21)
  assert.ok(prototypeTransportCapacity(u,u,1000000)>prototypeTransportCapacity(t,t,1000000))
 })
+
+import {validatePrototypeCivilizationHistory} from '../../controller/prototype-civilization-history.mjs'
+test('six lineage identities persist while authority and city history evolve',()=>{
+ const s=initializeScenarioState(geo,{activeTiles:12,international:true,genesis:true,settlementDevelopment:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true})
+ const n=advanceScenarioState(s,geo,8)
+ assert.deepEqual(n.world.entities.civilizations,s.world.entities.civilizations)
+ assert.equal(n.world.civilizationHistory.length,8);assert.notDeepEqual(n.world.entities.authorities.map(a=>a.profile),s.world.entities.authorities.map(a=>a.profile))
+ for(const row of n.world.civilizationHistory)for(let k=0;k<6;k++)assert.ok(Math.abs(row.rows.reduce((sum,r)=>sum+r.relativeAuthority[k],0)-1)<1e-10)
+ validatePrototypeCivilizationHistory(n.world);assert.equal(s.world.year,0)
+})
