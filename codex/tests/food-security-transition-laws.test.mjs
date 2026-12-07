@@ -21,3 +21,17 @@ test('recovery retains deficits and bottlenecks',()=>{
  const x={...b,regionId:'r',landRef:'l',equipmentRef:'e',skillRef:'s',fundingRef:'f',values:[0,1,1,1,1,1],net:10,local:10,seed:2,reserve:1};
  const r=m.evaluateAgriculturalRecovery(x);assert.equal(r.capacity,0);assert.equal(r.surplus,-3);assert.equal(r.automaticUrbanization,false);
 });
+
+test('reserve release is bounded by stock and approval',()=>{
+ const x={...b,stateId:'s',commodityId:'c',decisionRef:'d',reserveLedgerRef:'l',mode:'reserve-release',approved:true,flows:{stock:10,produced:0,imported:0,exported:0,consumed:4,discarded:0}};
+ assert.equal(m.evaluateFoodPolicy(x).proposedStock,6);assert.equal(m.evaluateFoodPolicy({...x,approved:false}).proposedStock,null);assert.throws(()=>m.evaluateFoodPolicy({...x,flows:{...x.flows,consumed:11}}));
+});
+test('agricultural collapse follows resource limits without compulsory civilization collapse',()=>{
+ const crop={area:10,potentialYield:2,suitability:1,fertility:1,inputs:{labor:1,water:1,seed:1,energy:1,materials:1}};
+ const x={...b,regionId:'r',technologyRef:'t',landRef:'l',assessmentRef:'a',mode:'collapse',before:crop,after:{...crop,inputs:{...crop.inputs,water:0}},conditionsMet:true};
+ const r=m.evaluateAgriculturalTransition(x);assert.equal(r.before,20);assert.equal(r.after,0);assert.equal(r.automaticCivilizationCollapse,false);
+});
+test('food surplus and released labor do not force migration',()=>{
+ const x={...b,regionId:'r',populationRef:'p',foodAssessmentRef:'f',laborAssessmentRef:'l',net:100,local:70,seed:10,reserve:10,productionTarget:100,productivity:5,farmLabor:30};
+ const r=m.evaluateFoodUrbanization(x);assert.equal(r.surplus,10);assert.equal(r.availableLabor,10);assert.equal(r.automaticMigration,false);
+});
