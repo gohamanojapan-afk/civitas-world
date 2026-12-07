@@ -1,22 +1,23 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-24Y",
-  "previousVerifiedCommit": "d68cb60bc7f7077cd73bdd75e6d855c7439ab33f",
-  "addedFunctions": 525,
-  "addedTests": 670,
-  "previousVerifiedAddedTests": 664,
+  "phase": "ME-24Z",
+  "previousVerifiedCommit": "630eb17d2597c812000ec9910b9e6706d6d6eb72",
+  "addedFunctions": 526,
+  "addedTests": 673,
+  "previousVerifiedAddedTests": 670,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-24Z verify SM16 CI; review remaining coefficients and connect to numerical calculations and world-state controller",
+  "next": "ME-25A verify ME-24Z CI; connect remaining SM04 and SM03 source coefficients and integrate state-controller authority",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
-    "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet"
+    "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
+    "SM04 source 0.02 soil recovery preserved as historical only, excluded from active config by C-008; grain elasticity connected; remaining agricultural horizon and revolution criteria not connected"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "630eb17d2597c812000ec9910b9e6706d6d6eb72",
+  "pendingVerificationCommit": "00fc92f842e43fd1e17626cc0805c99fc879a659",
   "lastConfirmedCI": {
-    "runId": 47753057474,
-    "tests": 702,
-    "passed": 702
+    "runId": 47755766412,
+    "tests": 708,
+    "passed": 708
   }
 }
