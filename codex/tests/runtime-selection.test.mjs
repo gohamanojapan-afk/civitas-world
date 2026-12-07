@@ -22,3 +22,14 @@ test('invalid effects and duplicate routes cannot reach the controller',()=>{
  const blocked={...candidates[0],law:{...religion,eligible:false}};
  assert.equal(selectRuntimeProposal({candidates:[blocked],years:1,uniform:0}).selected,null);
 });
+
+test('state formation review shares the runtime selector and requires all prerequisites',()=>{
+ const input={conditions,factors:{population:1,economy:1,administration:1,security:1,cohesion:1,legitimacy:1},required:{organization:true,residents:true,resources:true},route:'indigenous-unification',hazardPerYear:.2};
+ const candidate=law=>({kind:'state-formation-review',law,effect:'propose-state-formation'});
+ const law=evaluateStateReligion('STATE-FORMATION',input);
+ const x={candidates:[candidate(law)],years:1,uniform:0};
+ assert.equal(selectRuntimeProposal(x).selected.law.lawId,'WL-SM-07-STATE-FORMATION');
+ assert.equal(selectRuntimeProposal({...x,uniform:.99}).selected,null);
+ const denied=evaluateStateReligion('STATE-FORMATION',{...input,required:{...input.required,resources:false}});
+ assert.equal(selectRuntimeProposal({...x,candidates:[candidate(denied)]}).selected,null);
+});
