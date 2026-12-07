@@ -54,3 +54,39 @@ test('existing annual demographic commit reconciles affiliation with exact tile 
 });
 
 test('unaffiliated default is exact at zero and positive population',()=>{assert.equal(affiliationStocks(group('g','t',0)).size,0);assert.equal(affiliationStocks(group('g','t',10)).get('unaffiliated'),10)});
+
+import {applyAnnualSocialProfiles} from '../../controller/annual-social.mjs';
+function contactWorld(){
+ const p={...createAnnualSocialProfile(),faith:1,social:Array(6).fill(1)};
+ return {year:3,seed:42,tiles:['x','y','z'].map(id=>({id,annualSocial:structuredClone(p)})),entities:{religions:[{id:'r',originTileId:'x',status:'active',formedYear:1}],populationGroups:[group('a','x',1000,[{religionId:'r',population:1000}]),group('b','y',10000),group('c','z',10000)],institutions:[]},annualChronicle:[]};
+}
+test('verified trade spreads faith across regions with no same-year cascade',()=>{
+ const w=contactWorld(),exchanges=[{donor:'x',recipient:'y',food:100,goods:1},{donor:'y',recipient:'z',food:100,goods:1}];
+ const copy=structuredClone(w);
+ applyPrototypeAffiliation(w,exchanges);applyPrototypeAffiliation(copy,[...exchanges].reverse());
+ assert.deepEqual(w,copy);
+ assert.ok(affiliationStocks(w.entities.populationGroups[1]).get('r')>0);
+ assert.equal(affiliationStocks(w.entities.populationGroups[2]).get('r'),undefined);
+ w.year++;applyPrototypeAffiliation(w,exchanges);
+ assert.equal(w.entities.populationGroups[1].population,10000);
+ validateReligiousPopulation(w);
+});
+test('migrant faith is available outside its birthplace without a trade link',()=>{
+ const w=contactWorld();const g=w.entities.populationGroups[1];
+ g.religiousAffiliations=[{religionId:'r',population:100},{religionId:'unaffiliated',population:9900}];
+ applyPrototypeAffiliation(w);
+ assert.ok(affiliationStocks(g).get('r')>100);
+ assert.equal(affiliationStocks(w.entities.populationGroups[2]).get('r'),undefined);
+});
+test('annual social integration receives real exchanges, with no forced population change',()=>{
+ const opening=contactWorld(),closing=structuredClone(opening);
+ applyAnnualSocialProfiles(opening,closing,[],{enabled:true,peaceVerified:true,currencyEligible:false,majorEvents:true},[{donor:'x',recipient:'y',food:100,goods:1}]);
+ assert.ok(affiliationStocks(closing.entities.populationGroups[1]).get('r')>0);
+ assert.equal(affiliationStocks(opening.entities.populationGroups[1]).get('r'),undefined);
+ assert.equal(closing.entities.populationGroups[1].population,10000);
+});
+test('invalid or empty trade cannot imply exposure',()=>{
+ const w=contactWorld();assert.throws(()=>applyPrototypeAffiliation(w,[{donor:'x',recipient:'y',food:0,goods:1}]),/invalid religious trade/);
+ applyPrototypeAffiliation(w,[]);
+ assert.equal(affiliationStocks(w.entities.populationGroups[1]).get('r'),undefined);
+});
