@@ -29,7 +29,7 @@ import {evaluateDiplomacy} from '../src/diplomacy.mjs';
 import {evaluateIntegrationDynasty} from '../src/integration-dynasty.mjs';
 import {evaluateIndependenceMovement} from '../src/independence-laws.mjs';
 test('international execution preserves consent and canonical law identity',()=>{
- const conditions=[{id:'external',met:true}],hazardPerYear:.2;
+ const conditions=[{id:'external',met:true}],hazardPerYear=.2;
  const treaty=evaluateDiplomacy('TREATY',{conditions,factors:{benefit:1,cost:0,risk:0},hazardPerYear});
  const integration=evaluateIntegrationDynasty('INTEGRATION',{conditions,factors:{integrationUtility:1},required:{qualification:true,memberApproval:false,domesticRatification:true},routes:['economic'],hazardPerYear});
  const c=[{...treaty,subjectId:'pair',expectedEffect:'propose-treaty'},{...integration,subjectId:'pair',expectedEffect:'propose-integration'}];
