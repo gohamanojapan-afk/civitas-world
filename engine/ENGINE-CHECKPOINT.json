@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25D",
-  "previousVerifiedCommit": "47784631e0160a9fdc9425f629581e957a0e4bc1",
+  "previousVerifiedCommit": "5fb8061569b92ba0a983ec961c6effb0cdf4b899",
   "addedFunctions": 536,
   "addedTests": 693,
-  "previousVerifiedAddedTests": 688,
+  "previousVerifiedAddedTests": 693,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25E verify SM05 CI and connect metropolitan and industrial change persistence and other residual coefficients; extend atomic world-state integration",
+  "next": "ME-25E connect metropolitan and industrial change persistence and other residual coefficients; extend atomic world-state integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM16 three source coefficients connected to pure calculations and annual food projection; controller must commit fertility once, no funded reconstruction or forest stock ledger integration yet",
@@ -18,10 +18,10 @@
     "SM05 configured urban productivity factors, depreciation, tier persistence and investment horizon are pure calculations; metropolitan and industrial change persistence not connected"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "5fb8061569b92ba0a983ec961c6effb0cdf4b899",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47756949921,
-    "tests": 726,
-    "passed": 726
+    "runId": 47757067535,
+    "tests": 731,
+    "passed": 731
   }
 }
