@@ -111,7 +111,9 @@
     "GEO-07 independent explicit infrastructure links with directional access and stable IDs added to transport and integrated runtime; tests committed, CI pending.",
     "GEO-01 modern Natural Earth administrative and populated-place dictionary generation, English/Japanese tile search and observer map navigation implemented; generated data and browser verification pending. Modern labels not political ownership or historical settlements.",
     "GEO-01 modern geographic dictionary CI 47754242030 success: 29136 permanent tiles, 28682 matched administrative labels, zero ambiguous, 7342 mapped cities; English/Japanese lookup verified. Generated revision Pages 47754308505 success.",
-    "GEO-09 modern label runtime lookup, GEO-02 land-only terrain observer detail and GEO-01 estimated surface fraction observer detail implemented; browser verification pending. Publish Natural Earth-only fraction sidecar via GEO-07 workflow; no restricted basin/resource data publication."
+    "GEO-09 modern label runtime lookup, GEO-02 land-only terrain observer detail and GEO-01 estimated surface fraction observer detail implemented; browser verification pending. Publish Natural Earth-only fraction sidecar via GEO-07 workflow; no restricted basin/resource data publication.",
+    "GEO-01 Japanese geography dictionary navigation and GEO-02 land-only terrain detail passed browser tests 47754517563 and 47754597678 in desktop and mobile viewports. Independent infrastructure route CI 47754145851 succeeded. Pages 47754626466 succeeded for prior checkpoint. Surface fraction publication run 47754550647 cancelled by subsequent commits; latest replacement not yet verified.",
+    "GEO-08 weighted intensive variable aggregation with explicit weights, missingness and coverage passed CI 47754848508. GEO-08/09 regional climate aggregation by full cell or estimated land area and directed regional transport aggregation with per-connection capacity/cost/time implemented; full-data CI pending. Parallel capacity is a boundary-link sum, not end-to-end network throughput; no unapproved coefficients."
   ],
   "unverified": [
     "browser runtime",
