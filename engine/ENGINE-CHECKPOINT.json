@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25Q",
-  "previousVerifiedCommit": "383dbb2b493448a885350f2fa53a08f3abda93fa",
-  "addedFunctions": 594,
-  "addedTests": 769,
-  "previousVerifiedAddedTests": 760,
+  "phase": "ME-25R",
+  "previousVerifiedCommit": "b64410e204d22a3b110c8af4cf9167fdbd6dfbd7",
+  "addedFunctions": 603,
+  "addedTests": 777,
+  "previousVerifiedAddedTests": 769,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25R connect SM16–18 residual source coefficients",
+  "next": "ME-25S extend atomic controller with frontier and science state; verify cross-model integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -27,13 +27,14 @@
     "SM12 separate memories and six driver multipliers connected; structural target weights and baseline external; no treaty or event mutation",
     "Explicit inactive historical soil tiles can join stored annual atomic commit; no default update of all tiles, no new stock IDs, at least one active agricultural tile still required",
     "SM13 aggregate cost, fatigue, recovery and loyalty rate multipliers, abstract intervention rate, four world-war scale weights connected; estimated costs not actual ledger posts; recovery scaling provisional; fixed three-failure criterion inherited from SM10",
-    "SM14 frontier rates and candidate multipliers connected, historical 1.3 excluded; recovery potential/autonomy rate interpretation provisional; SM15 research exponents and conditional early multiplier connected, resource allocation external"
+    "SM14 frontier rates and candidate multipliers connected, historical 1.3 excluded; recovery potential/autonomy rate interpretation provisional; SM15 research exponents and conditional early multiplier connected, resource allocation external",
+    "SM17 and SM18 residual registered numeric coefficients connected; fusion and cultural condition external; history scoring and thresholds external; no event writes; SM16 three scalar source parameters already connected, category-specific rates remain explicit inputs"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "b64410e204d22a3b110c8af4cf9167fdbd6dfbd7",
+  "pendingVerificationCommit": "85a1e63f4934978a9f7d1ed726ba3cd540aacf82",
   "lastConfirmedCI": {
-    "runId": 47761453941,
-    "tests": 798,
-    "passed": 798
+    "runId": 47761860607,
+    "tests": 807,
+    "passed": 807
   }
 }
