@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIVITAS 統合シミュレーション試作</title>
+<style>
+:root{color-scheme:dark}body{font:15px system-ui;background:#131b24;color:#e5eaf0;margin:0;padding:20px;max-width:1100px;margin:auto}h1{color:#dcc69b;font-size:1.6rem}button,input{font:inherit;padding:10px;border:1px solid #65798e;border-radius:6px;background:#273849;color:white}button:disabled{opacity:.5}button{cursor:pointer}label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}input{width:100px}section{background:#1c2834;padding:14px;border-radius:10px;margin:12px 0}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#metrics{display:flex;flex-wrap:wrap;gap:24px;font-size:1.15rem}canvas{width:100%;height:auto;background:#101923}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:left;border-bottom:1px solid #394858}.scroll{overflow:auto}#events{max-height:330px;overflow:auto}small{color:#b9c6d4}#status{min-height:1.5em}
+</style>
+<h1>CIVITAS — 統合シミュレーション</h1>
+<p><small>暫定初期条件による試作。固定地球・実地理参照を使用し、現代参照値を歴史の実測値とはみなしません。保存先はこのブラウザのIndexedDBです。</small></p>
+<p id="status" role="status">地理データを読み込んでいます</p>
+<section class="controls"><label>Seed <input id="seed" type="number" min="0" max="4294967295" value="42"></label><label>活動タイル <input id="tiles" type="number" min="2" max="128" value="12"></label><button id="new" disabled>新規世界</button><button id="step" disabled>1年進む</button><button id="ten" disabled>10年進む</button><button id="hundred" disabled>100年進む</button></section>
+<section><div id="metrics"></div><canvas id="map" width="900" height="460" aria-label="活動タイル位置"></canvas><small>点は活動タイルの実際の中心座標。地球全体の領土境界ではありません。</small></section>
+<section><h2>活動地域</h2><div class="scroll"><table><thead><tr><th>ID</th><th>人口</th><th>食料充足</th><th>繁栄</th><th>国家</th><th>宗教</th><th>政党</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section><h2>年代記</h2><div id="events"></div></section>
+<script type="module">
+import {createFixedScenarioGeography,initializeScenarioState,advanceScenarioState} from '../controller/prototype-core.mjs'
+import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
+import {validateAnnualResources} from '../controller/annual-resources.mjs'
+import {validateAnnualPopulationGroups} from '../controller/annual-population-groups.mjs'
+import {validateAnnualSocialProfiles} from '../controller/annual-social.mjs'
+const $=id=>document.getElementById(id)
+let db,geo,state=null,busy=true
+const buttons=['new','step','ten','hundred']
+function controls(){for(const k of buttons)$(k).disabled=busy||(k!=='new'&&!state)}
+function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open('civitas-integrated-prototype-v1',1);q.onupgradeneeded=()=>q.result.createObjectStore('world');q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+// Read and write inside one transaction. A failed calculation or storage
+// error aborts the entire batch. Map/BigInt use the browser structured clone.
+function transact(mode,action){return new Promise((resolve,reject)=>{
+ const tx=db.transaction('world',mode),store=tx.objectStore('world'),q=store.get('current');let result,failure
+ q.onsuccess=()=>{try{result=action(q.result??null);if(mode==='readwrite')store.put(result,'current')}catch(e){failure=e;tx.abort()}}
+ tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failure??tx.error??new Error('保存に失敗しました'));tx.onerror=()=>{}
+})}
+function validate(s){if(!s)return null;const l=ConservationLedger.restore(s.ledgerCheckpoint).snapshot();validateAnnualResources(s.world,l);validateAnnualPopulationGroups(s.world,l);validateAnnualSocialProfiles(s.world);if(s.ledgerCheckpoint.journal.length!==s.world.year)throw Error('年次台帳不一致');return s}
+function render(){
+ const w=state?.world,l=state?.ledgerCheckpoint.state;$('metrics').textContent=w?'年 '+w.year+' ｜ 人口 '+[...l.population.values()].reduce((a,b)=>a+b,0)+' ｜ 国家 '+(w.entities.nations??[]).length+' ｜ 宗教 '+(w.entities.religions??[]).length+' ｜ 政党 '+(w.entities.parties??[]).length:'世界を生成してください'
+ $('rows').replaceChildren();$('events').replaceChildren();const ctx=$('map').getContext('2d'),width=900,height=460;ctx.clearRect(0,0,width,height);ctx.strokeStyle='#354554'
+ for(let i=0;i<=12;i++){ctx.beginPath();ctx.moveTo(i*width/12,0);ctx.lineTo(i*width/12,height);ctx.stroke()}for(let i=0;i<=6;i++){ctx.beginPath();ctx.moveTo(0,i*height/6);ctx.lineTo(width,i*height/6);ctx.stroke()}
+ if(!w)return
+ for(const t of w.tiles){const tr=document.createElement('tr');for(const v of [t.id,l.population.get(t.id),t.annualSocial.foodDisrupted?'不足':'充足',t.annualSocial.prosperity.toFixed(3),t.legalOwnerId?'成立':'未成立',(w.entities.religions??[]).filter(x=>x.originTileId===t.id).length,(w.entities.parties??[]).filter(x=>x.originTileId===t.id).length]){const td=document.createElement('td');td.textContent=String(v);tr.append(td)}$('rows').append(tr);ctx.fillStyle=t.legalOwnerId?'#dbbc79':'#85c6dc';ctx.beginPath();ctx.arc((t.lon+180)/360*width,(90-t.lat)/180*height,4,0,Math.PI*2);ctx.fill()}
+ const labels={'state-formed':'国家成立','religion-formed':'宗教成立','party-formed':'政党成立','state-formation-review-selected':'国家形成候補','food-disruption-start':'食料不足開始','food-disruption-end':'食料不足解消'}
+ for(const e of w.annualChronicle.slice().reverse()){const div=document.createElement('div');div.textContent=e.start+'年｜'+(labels[e.kind]??e.kind)+'｜'+e.subjectIds.join(' / ');$('events').append(div)}
+}
+async function operate(action){if(busy)return;busy=true;controls();$('status').textContent='計算・保存中';try{state=validate(await transact('readwrite',action));render();$('status').textContent='保存済み：'+state.world.year+'年'}catch(e){$('status').textContent='エラー：'+e.message}finally{busy=false;controls()}}
+$('new').onclick=()=>{if(state&&!confirm('現在のブラウザ保存を置き換えますか？'))return;operate(()=>initializeScenarioState(geo,{seed:Number($('seed').value),activeTiles:Number($('tiles').value)}))}
+for(const [id,n] of [['step',1],['ten',10],['hundred',100]])$(id).onclick=()=>operate(s=>{if(!s)throw Error('世界未初期化');return advanceScenarioState(validate(s),geo,n)})
+try{const load=async n=>{const r=await fetch('../world/data/'+n+'-v1.json');if(!r.ok)throw Error(n+' 読込失敗');return r.json()};[db,geo]=await Promise.all([openDB(),Promise.all(['earth','climate','surface-fractions'].map(load)).then(a=>createFixedScenarioGeography(...a))]);state=validate(await transact('readonly',s=>s));render();$('status').textContent=state?'保存済み：'+state.world.year+'年':'準備完了';busy=false;controls()}catch(e){$('status').textContent='初期化エラー：'+e.message}
+</script></html>
