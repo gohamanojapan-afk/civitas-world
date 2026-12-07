@@ -130,7 +130,9 @@
     "GEO-05/09 explicit historical cultivated area, fertility and caller-supplied agricultural policy adapter to existing SM-04, no modern-to-historical inference. Full tile fixture CI pending.",
     "GEO-08 exact region-owned stock migration proposal via explicitly supplied tile allocations, integer/BigInt conservation per source region, no implicit allocation or controller mutation. Fixture CI pending.",
     "GEO-05/09 agricultural adapter CI 47762831494 success: 29136 permanent tile area checks with historical fixtures. GEO-08 exact regional stock migration CI 47762827088 success: 3405 to 6708 regions and BigInt conservation. Prior latest Pages 47763581007 success.",
-    "GEO-09 unified geography loader and annualAgricultureRequests adapter to existing atomic controller; real geography datasets and two annual commits with two explicitly initialized active tiles tested in pending CI. No historical state auto-initialization or additional publication of restricted data."
+    "GEO-09 unified geography loader and annualAgricultureRequests adapter to existing atomic controller; real geography datasets and two annual commits with two explicitly initialized active tiles tested in pending CI. No historical state auto-initialization or additional publication of restricted data.",
+    "GEO-09 actual geography loader and annual controller integration CI 47765185291 and 47765193235 success: 29136 permanent reference tiles, two active historical-fixture tiles, two annual commits. Successor Pages 47765462361 success. GEO-03 prior full basin run 47765118974 success.",
+    "GEO-03/09 basinScenarioState and annualBasinRequests prepare existing SM16 controller input from explicitly adopted basin topology, caller-owned initial stocks and membership, annual precipitation/evaporation/demand/retention. Provisional operating order explicit; no measured historical discharge inferred. Full-network two-year controller CI pending."
   ],
   "unverified": [
     "browser runtime",
