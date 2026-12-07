@@ -155,7 +155,7 @@ test('main observer reads saved historical tile state without mutating fixed geo
 })
 
 test('all eligible land tiles advance ten years with checkpoint restart and settlement development',async t=>{
- const start=performance.now();let s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true})
+ const start=performance.now();let s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true})
  const expected=geo.earth.tiles.filter(t=>{const q=geo.runtime.tile(t.id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}).map(t=>t.id).sort()
  assert.ok(expected.length>512)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
@@ -172,8 +172,12 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  validatePrototypeRegions(next.world);validatePrototypePoliticalState(next.world);validateGenesisCities(next.world)
  assert.equal(next.world.entities.populationGroups.length,expected.length*2)
  assert.ok(next.world.annualChronicle.some(e=>e.kind==='voluntary-migration'))
+ assert.ok(next.world.annualChronicle.some(e=>e.kind==='technology-discovered'))
+ assert.ok(next.world.annualChronicle.some(e=>e.kind==='technology-transferred'))
+ assert.equal(next.world.civilizationHistory.length,10)
+ validatePrototypeScience(next.world);validatePrototypeCivilizationHistory(next.world)
  for(const [,fingerprint] of next.ledgerCheckpoint.journal)assert.ok(JSON.parse(fingerprint).every(op=>!['recordBirths','recordDeaths','recordHarvest','discardFood','consumeFood','extractResource','movePopulation','dispatchFood','deliverFood','loseFoodInTransit','moveIndustrialStock'].includes(op[0])||op.at(-1)>0))
- console.log(JSON.stringify({allHabitable:true,mobility:true,journalBytes:next.ledgerCheckpoint.journal.reduce((sum,x)=>sum+x[1].length,0),activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
+ console.log(JSON.stringify({allHabitable:true,mobility:true,science:true,investment:true,civilizationHistory:true,technologies:next.world.entities.technologies.length,journalBytes:next.ledgerCheckpoint.journal.reduce((sum,x)=>sum+x[1].length,0),activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
 })
 
 import {createGeographyRuntime} from '../../world/geography-runtime.mjs'
@@ -283,4 +287,11 @@ test('six lineage identities persist while authority and city history evolve',()
  assert.equal(n.world.civilizationHistory.length,8);assert.notDeepEqual(n.world.entities.authorities.map(a=>a.profile),s.world.entities.authorities.map(a=>a.profile))
  for(const row of n.world.civilizationHistory)for(let k=0;k<6;k++)assert.ok(Math.abs(row.rows.reduce((sum,r)=>sum+r.relativeAuthority[k],0)-1)<1e-10)
  validatePrototypeCivilizationHistory(n.world);assert.equal(s.world.year,0)
+})
+
+test('journal validation cache accepts exact emitted checkpoint and rejects mutated fingerprint',()=>{
+ const initial=initializeScenarioState(geo,{activeTiles:2}),next=advanceScenarioState(initial,geo,1),cp=next.ledgerCheckpoint
+ assert.deepEqual(ConservationLedger.restore(cp).checkpoint(),cp)
+ cp.journal[0][1]='[]'
+ assert.throws(()=>ConservationLedger.restore(cp),/fingerprint/)
 })

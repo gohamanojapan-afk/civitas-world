@@ -206,6 +206,10 @@ function apply(draft, [kind, from, to, amount, equity, extra, reserveFrom, centr
 
 // A scoped, in-memory transaction path. Callers supply typed ledger IDs;
 // commodity classification, authorization and persistence are separate concerns.
+// A checkpoint emitted by this module carries a private weak validation
+// cache. Only exact, unchanged immutable fingerprints may skip re-parsing.
+// Reloaded/edited checkpoints still use the full validation path.
+const verifiedJournals=new WeakMap()
 export class ConservationLedger {
   #state
   #journal = new Map()
@@ -228,7 +232,9 @@ export class ConservationLedger {
   }
 
   checkpoint() {
-    return { version: 1, state: this.snapshot(), journal: [...this.#journal] }
+    const checkpoint={version:1,state:this.snapshot(),journal:[...this.#journal]}
+    verifiedJournals.set(checkpoint,[...this.#journal])
+    return checkpoint
   }
 
   static restore(checkpoint) {
@@ -236,6 +242,9 @@ export class ConservationLedger {
       throw new RangeError('unsupported conservation checkpoint')
     }
     const ledger = new ConservationLedger(checkpoint.state)
+    const verified=verifiedJournals.get(checkpoint)
+    const unchanged=verified?.length===checkpoint.journal.length&&checkpoint.journal.every((entry,i)=>Array.isArray(entry)&&entry.length===2&&entry[0]===verified[i][0]&&entry[1]===verified[i][1])
+    if(unchanged){ledger.#journal=new Map(verified);return ledger}
     for (const entry of checkpoint.journal) {
       if (!Array.isArray(entry) || entry.length !== 2 || typeof entry[1] !== 'string') {
         throw new TypeError('invalid journal entry')
