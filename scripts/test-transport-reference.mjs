@@ -25,3 +25,30 @@ assert(coast);
 assert.equal(ref.node(coast.water).surfaceReference,"land");
 const copy=ref.node(a);copy.lat=999;assert.notEqual(ref.node(a).lat,999);
 console.log(JSON.stringify({counts:ref.counts(),landOnlyDisconnected:true,geometricDistanceKm:route.distanceKm,geometricSteps:route.steps.length,accessPolicyRequired:true,reverseSymmetry:true}));
+
+const {createGeographyRuntime}=await import("../world/geography-runtime.mjs");
+const datasets=Object.fromEntries(["terrain","climate","soil-vegetation","landcover","hydro-links"].map(n=>[n,read("world/data/"+n+"-v1.json")]));
+const runtime=createGeographyRuntime(earth,{datasets,physical,water});
+assert.equal(runtime.tile(a).soil.id,a);
+assert.equal(runtime.tile(a).hydrography.id,a);
+assert.equal(runtime.tile(a).climate.id,a);
+assert.equal(runtime.tile(a).surface,ref.node(a).surfaceReference);
+const candidate=runtime.route(a,b,geometry);
+assert(Math.abs(candidate.cost-route.cost)<1e-6);
+const oceanEdge=water.edges.find(e=>e.surfaceReference==="ocean-endpoints");
+const oceanRoute=runtime.route(oceanEdge.a,oceanEdge.b,(e,from,to,ctx)=>e.mode==="water"&&ctx.fromSurface==="ocean"&&ctx.toSurface==="ocean"?e.distanceKm:null);
+assert(oceanRoute);
+assert.equal(runtime.route(coast.water,oceanEdge.b,(e,from,to,ctx)=>ctx.fromSurface==="ocean"&&ctx.toSurface==="ocean"?e.distanceKm:null),null);
+const routeRecord={id:"fixture-infrastructure",tileIds:[a,c,b]};
+const before=runtime.regionInfrastructure([routeRecord]);
+assert.equal(before.internal.length+before.links.reduce((s,l)=>s+l.segments.length,0),2);
+const original=runtime.partition.snapshot().find(r=>r.tileIds.length===2&&r.tileIds.includes(r.tileIds[0]));
+if(original){
+ const split=runtime.partition.split(original.id,original.tileIds.map((id,i)=>({id:original.id+":part:"+i,tileIds:[id]})));
+ const next=runtime.applyPartition(split,{regionOwnedStateAbsent:true});
+ const updated=createGeographyRuntime(next);
+ const after=updated.regionInfrastructure([routeRecord]);
+ assert.equal(after.internal.length+after.links.reduce((s,l)=>s+l.segments.length,0),2);
+ assert.deepEqual(routeRecord.tileIds,[a,c,b]);
+}
+console.log("Runtime combined geographic layers, route policy and permanent infrastructure aggregation");
