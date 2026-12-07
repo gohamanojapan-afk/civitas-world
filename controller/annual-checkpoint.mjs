@@ -11,6 +11,7 @@ import {validatePrototypeInvestment} from './prototype-investment.mjs'
 import {validatePrototypeCivilizationHistory} from './prototype-civilization-history.mjs'
 import {validatePrototypeScience} from './prototype-science.mjs'
 import {validatePrototypeSettlements} from './prototype-settlements.mjs'
+import {validatePrototypePartySupport} from './prototype-party-support.mjs'
 import {validateAnnualSocialProfiles} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex')
@@ -42,6 +43,7 @@ function validateState(state){
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
+ validatePrototypePartySupport(world)
  validatePrototypeSettlements(world,snap.population)
  validatePrototypeScience(world)
  validatePrototypeCivilizationHistory(world)
