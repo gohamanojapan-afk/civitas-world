@@ -13,7 +13,7 @@ import {initializeGeographicEconomy,planGeographicWater,validateGeographicEconom
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
@@ -23,7 +23,7 @@ function config(input={}){
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
  if(!p.dailyEnergy||!p.forestCapacity)throw new RangeError('positive energy and forest capacity')
- if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||typeof p.warEffects!=='boolean'||typeof p.allHabitable!=='boolean'||typeof p.geographicEconomy!=='boolean'||p.warEffects&&!p.international||p.genesis&&(!p.international||!p.allHabitable&&p.activeTiles<6))throw new RangeError('explicit eligibility')
+ if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||typeof p.warEffects!=='boolean'||typeof p.allHabitable!=='boolean'||typeof p.geographicEconomy!=='boolean'||typeof p.settlementDevelopment!=='boolean'||p.warEffects&&!p.international||p.genesis&&(!p.international||!p.allHabitable&&p.activeTiles<6))throw new RangeError('explicit eligibility')
  return p
 }
 export function createFixedScenarioGeography(earth,climate,surface){
@@ -61,6 +61,7 @@ export function initializeScenarioState(geography,settings={}){
  })
  const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=Array(76).fill(0);cohorts[20]=population;return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
+ if(p.settlementDevelopment)world.prototypeSettlementDevelopment=true
  if(p.international){if(p.genesis)initializeGenesisCities(world,origins);else initializePrototypeLineages(world);initializePrototypeRegions(world)}
  if(p.geographicEconomy)initializeGeographicEconomy(world,geography,p)
  const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(p.international?ids.map(id=>['barter:'+id,0]):[]),reserves:new Map(world.mineralDeposits.map(d=>[d.id,p.initialOre])),industrialInventory:new Map([['ore-stock',0],['goods',0],...(p.international?ids.map(id=>['goods:'+id,1]):[])]),accounts:new Map()})
