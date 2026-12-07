@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25Y",
-  "previousVerifiedCommit": "5f53a64f6905fcea9b4549fabe1b00f3682c8131",
-  "addedFunctions": 613,
-  "addedTests": 803,
-  "previousVerifiedAddedTests": 800,
+  "phase": "ME-25Z",
+  "previousVerifiedCommit": "63ccf36b4ea0b0609c226cc4c447c4e2d88b0236",
+  "addedFunctions": 618,
+  "addedTests": 805,
+  "previousVerifiedAddedTests": 803,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25Z verify social CI and autonomous geography-backed scenario",
+  "next": "ME-26A verify autonomous scenario CI; connect eligible event proposals and extend scenario coverage",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -35,13 +35,14 @@
     "SM03 existing tile-linked group registry and optional single-year cohorts reconcile explicit migration/birth/death allocation with tile ledger; provisional representation, no new groups or automatic identity transitions",
     "Actual 29136-tile fixed Earth reference used in a 20-year, two-active-tile scenario with all model interfaces; synthetic initial conditions and drivers, social trajectories diagnostic only; 20 years verified, not full world initialization or autonomous simulation",
     "Farm net water allocations linked to crop output, historical land bound checks when explicit; non-recycling assumption provisional; global 29136 tile two-year agricultural/soil stress trial verified",
-    "Opt-in annualSocial tile profiles persist existing SM03/05/06/07–13/17/18 intensive trajectories; illustrative mappings, not real sovereign entities; actual food shortage onset/end recorded with Codex evidence, other proposed political effects not yet committed"
+    "Opt-in annualSocial tile profiles persist existing SM03/05/06/07–13/17/18 intensive trajectories; illustrative mappings, not real sovereign entities; actual food shortage onset/end recorded with Codex evidence, other proposed political effects not yet committed",
+    "Provisional two-active-tile deterministic geography scenario with sex/age groups, age-specific births, competing mortality, climate-based farm policy, resource-limited industry and persistent social profiles; initial conditions and simplified mappings not calibrated; 100-year restart test pending"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "63ccf36b4ea0b0609c226cc4c447c4e2d88b0236",
+  "pendingVerificationCommit": "b9addd005417030be3dcd79fb3bc8bc66b0f08e9",
   "lastConfirmedCI": {
-    "runId": 47763500929,
-    "tests": 838,
-    "passed": 838
+    "runId": 47765234134,
+    "tests": 841,
+    "passed": 841
   }
 }
