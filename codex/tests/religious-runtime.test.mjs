@@ -67,3 +67,12 @@ test('autonomous planning needs a prior religion, populated community, and respe
  const closing=structuredClone(w);applyAnnualSocialProfiles(w,closing,[],{enabled:true,peaceVerified:true,currencyEligible:false,majorEvents:true,religiousTransitions:[]});
  assert.deepEqual(closing.annualChronicle,[]);
 });
+
+import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs';
+test('persisted religious references and doctrine are validated on restart',()=>{
+ const w=world();applyPrototypeReligiousTransitions(w,[organization]);w.year++;applyPrototypeReligiousTransitions(w,[schism]);
+ const saved=JSON.parse(JSON.stringify(w));validatePrototypePoliticalState(saved);
+ const broken=structuredClone(saved);broken.entities.religions[1].parentReligionId='missing';assert.throws(()=>validatePrototypePoliticalState(broken),/lineage/);
+ const badOrg=structuredClone(saved);badOrg.entities.institutions[0].religionId='missing';assert.throws(()=>validatePrototypePoliticalState(badOrg),/organization/);
+ const badDoctrine=structuredClone(saved);badDoctrine.entities.religions[0].doctrine[0]=101;assert.throws(()=>validatePrototypePoliticalState(badDoctrine));
+});
