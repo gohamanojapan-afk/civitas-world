@@ -106,7 +106,10 @@
     "GEO-08 immutable explicit region split/merge/repartition API and tile-owned integer stock aggregation CI 47752033379 success: 3303 simultaneous splits and restoration, 6708 split regions, original stock totals and permanent-edge graph restored. No region-owned stock allocation or automatic activation.",
     "GEO-07 permanent mesh transport reference CI 47752973357 success; explicit access/cost policy required; no navigability inferred. GEO-08 tile-owned world partition application CI 47753002632 success. Successor Pages 47753128150 success.",
     "GEO-09 geography runtime combines terrain, climate, hydrography, soil/vegetation, landcover, optional basins/resources, explicit transport access and region infrastructure segments. Actual local region candidate application and runtime transport integration committed; CI pending.",
-    "GEO-01/07 area-weighted land/lake/ocean/unresolved fractions from Natural Earth 10m polygon raster and spherical triangle sampling; preserve full cell area and ID. Coarse/fine delta recorded; estimated fractions not exact coastal clipping. Full CI pending."
+    "GEO-01/07 area-weighted land/lake/ocean/unresolved fractions from Natural Earth 10m polygon raster and spherical triangle sampling; preserve full cell area and ID. Coarse/fine delta recorded; estimated fractions not exact coastal clipping. Full CI pending.",
+    "GEO-01/07/09 full surface fractions and integrated transport runtime CI 47753671730 success: 29136 tiles, 5026 mixed-surface tiles, mean unweighted tile fractions land .9638713, lake .0088902, ocean .0272385, max coarse/fine delta .1871557; geometric route 5144.860329 km, 71 steps. GEO-08/09 isolated actual geography region candidate application CI 47753665412 success: 3405 regions, 56 changed tiles, all 29136 tile references unchanged. Pages 47753701559 success.",
+    "GEO-07 independent explicit infrastructure links with directional access and stable IDs added to transport and integrated runtime; tests committed, CI pending.",
+    "GEO-01 modern Natural Earth administrative and populated-place dictionary generation, English/Japanese tile search and observer map navigation implemented; generated data and browser verification pending. Modern labels not political ownership or historical settlements."
   ],
   "unverified": [
     "browser runtime",
