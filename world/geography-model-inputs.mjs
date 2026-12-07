@@ -121,5 +121,54 @@ export function createGeographyModelInputs(world,runtime){
      return {id,input:{...structuredClone(input),area:geo.area,potentialYield:geo.potentialYield,temperatureSuitability:geo.temperatureSuitability,days:360},soil:structuredClone(soil),realized:structuredClone(realized),overrides:structuredClone(overrides)};
    });
  }
- return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance,agriculturalInput,annualAgricultureRequests});
+ // Explicit scenario adoption of modern basin topology only. Stocks and
+ // tile memberships must be authorized by the caller; no historical inference.
+ const basinId=id=>"hybas:"+id;
+ function basinScenarioState(readStock,selectMembership){
+   const order=runtime.reference.basinOrder();
+   if(order===null)throw Error("Basin reference unavailable");
+   if(typeof readStock!=="function"||typeof selectMembership!=="function")throw Error("Explicit basin scenario inputs required");
+   const waterBasins=order.map(id=>{
+     const b=runtime.reference.basin(id),stock=readStock(b);
+     if(!Number.isFinite(stock)||stock<0)throw Error("Invalid opening water stock");
+     return {id:basinId(id),nextDown:b.nextDown?basinId(b.nextDown):null,stock};
+   });
+   const memberships=new Map();
+   for(const id of area.keys()){
+     const link=runtime.reference.basinTile(id),chosen=selectMembership(id,link);
+     if(chosen===null)continue;
+     if(!link.basinIds.includes(chosen))throw Error("Invalid scenario basin membership");
+     memberships.set(id,basinId(chosen));
+   }
+   return {waterBasins,memberships};
+ }
+ // Explicit provisional operating policy: evaporation first, then demand,
+ // then target retention; remainder flows downstream in the same annual step.
+ // Outputs match the existing SM16 annual-resource controller's input contract.
+ function annualBasinRequests(openingWorld,read){
+   const order=runtime.reference.basinOrder();
+   if(order===null)throw Error("Basin reference unavailable");
+   if(typeof read!=="function"||!Array.isArray(openingWorld.waterBasins))throw Error("Explicit historical basin state required");
+   const stocks=new Map(openingWorld.waterBasins.map(b=>[b.id,b])),incoming=new Map(),water=[],balances=[];
+   if(stocks.size!==order.length||openingWorld.waterBasins.length!==order.length)throw Error("Basin topology mismatch");
+   let openingTotal=0,precipitationTotal=0,evaporationTotal=0,consumptionTotal=0,terminalTotal=0,closingTotal=0;
+   for(const key of order){
+     const id=basinId(key),b=stocks.get(id),ref=runtime.reference.basin(key),next=ref.nextDown?basinId(ref.nextDown):null;
+     if(!b||b.nextDown!==next||!Number.isFinite(b.stock)||b.stock<0)throw Error("Historical basin topology or stock mismatch");
+     const upstreamInflow=incoming.get(id)??0,p=read(structuredClone(b),ref);
+     if(!p||!["precipitation","evaporation","demand","retentionTarget"].every(k=>Number.isFinite(p[k])&&p[k]>=0))throw Error("Invalid annual water policy");
+     const available=b.stock+p.precipitation+upstreamInflow;
+     if(!Number.isFinite(available))throw Error("Water overflow");
+     const evaporation=Math.min(p.evaporation,available),consumption=Math.min(p.demand,available-evaporation);
+     const remaining=available-evaporation-consumption,closing=Math.min(p.retentionTarget,remaining),outflow=remaining-closing;
+     if(next)incoming.set(next,(incoming.get(next)??0)+outflow);else terminalTotal+=outflow;
+     water.push({id,precipitation:p.precipitation,evaporation,consumption,outflow});
+     balances.push({id,upstreamInflow,closing,unmet:p.demand-consumption});
+     openingTotal+=b.stock;precipitationTotal+=p.precipitation;evaporationTotal+=evaporation;consumptionTotal+=consumption;closingTotal+=closing;
+   }
+   const totals={openingTotal,precipitationTotal,evaporationTotal,consumptionTotal,terminalTotal,closingTotal};
+   if(!Object.values(totals).every(Number.isFinite)||Math.abs(openingTotal+precipitationTotal-evaporationTotal-consumptionTotal-terminalTotal-closingTotal)>1e-9*Math.max(1,openingTotal+precipitationTotal))throw Error("Annual basin conservation failure");
+   return {water,balances,totals};
+ }
+ return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance,agriculturalInput,annualAgricultureRequests,basinScenarioState,annualBasinRequests});
 }
