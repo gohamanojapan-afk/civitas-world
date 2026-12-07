@@ -115,3 +115,12 @@ for(let year=0;year<2;year++){
 }
 assert.throws(()=>loaded.models.annualAgricultureRequests(state.world,ids,(id,t,r)=>({...request(id,t,r),cultivatedKm2:t.areaKm2})),/historical/);
 console.log(JSON.stringify({actualGeographyAnnualController:true,activeTiles:ids.length,years:state.world.year,permanentTiles:state.world.tiles.length,historicalFixtureOnly:true}));
+
+const repair=fixtureRuntime.repairRegions(fixture,(a,b,edges,read)=>edges.every(e=>read(e.a).id===e.a&&read(e.b).id===e.b));
+assert.equal(repair.merges,2);
+assert.equal(repair.partition.snapshot().length,1);
+const political={...fixture,tiles:fixture.tiles.map(t=>t.id==="b"?{...t,legalOwnerId:"other"}:t)};
+const protectedRepair=fixtureRuntime.repairRegions(political,()=>true);
+assert.equal(protectedRepair.splits,1);
+assert.equal(protectedRepair.partition.snapshot().find(r=>r.tileIds.includes("b")).tileIds.length,1);
+assert.throws(()=>fixtureRuntime.repairRegions({...fixture,tiles:fixture.tiles.map(t=>t.id==="a"?{...t,neighbors:[]}:t)},()=>true),/identity/);
