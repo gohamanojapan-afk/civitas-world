@@ -1,4 +1,4 @@
-import {createHash} from 'node:crypto'
+import {seededScenarioDraw} from './seeded-draw.mjs'
 import {evaluateStateReligion} from '../codex/src/state-religion.mjs'
 import {evaluatePartyFormation} from '../codex/src/political.mjs'
 import {configuredReligionFormation} from '../engine/src/models/configured-religion.mjs'
@@ -45,7 +45,7 @@ export function applyPrototypeMajorEvents(world,tile,{selected,food,residents,pr
  const party=evaluatePartyFormation({conditions:[{id:'organized-state-community',met:partyEligible}],factors:{commonIdeas:profile.support[0],potentialSupporters:residents*profile.support[0],leadership:profile.authority,organization:profile.social[0],funding:profile.capital},hazardPerYear:configuredIdeologyBirthHazard({eligible:partyEligible,primordial:false,base:.08,knowledge:profile.social[2],communication:profile.social[0],grievance:1-food,experience:profile.authority,diversity:.5,alpha:1,beta:1,a:1,b:1,c:1})})
  candidates.push({kind:'party',law:party})
  const probabilities=competingHazardProbabilities(candidates.map(x=>x.law.hazard),1).events
- let draw=createHash('sha256').update(JSON.stringify([world.seed,year,id,'major-event'])).digest().readUInt32BE(0)/4294967296
+ let draw=seededScenarioDraw(world.seed,year,id,'major-event')
  for(let i=0;i<candidates.length;i++){
   if(draw>=probabilities[i]){draw-=probabilities[i];continue}
   const {kind,law}=candidates[i];if(!law.eligible)break
