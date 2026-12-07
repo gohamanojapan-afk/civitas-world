@@ -1,6 +1,6 @@
 // GEO-07: permanent-mesh route reference, with explicit caller-supplied access.
 // Geometric candidates are not infrastructure or proof of navigability.
-export function createTransportReference(earth,physical,water){
+export function createTransportReference(earth,physical,water,infrastructure=[]){
  const land=new Map(earth.tiles.map(t=>[t.id,t])),nodes=new Map(),adj=new Map(),edges=new Map();
  if(land.size!==earth.tiles.length||physical.earthSha256!==water.earthSha256||!physical.earthSha256)throw Error("Transport reference identity mismatch");
  const surface=new Map(water.permanentLandSurfaceReference.map(t=>[t.id,t]));
@@ -30,6 +30,15 @@ export function createTransportReference(earth,physical,water){
    if(!land.has(e.land)||land.has(e.water)||!land.get(e.land).neighbors.includes(e.water))throw Error("Invalid transition");
    add(e.land,e.water,"transition",e);
  }
+ // Explicit infrastructure can span nonadjacent nodes and coexist with mesh edges.
+ const infrastructureById=new Map();
+ for(const row of infrastructure){
+   const {id,a,b,kind,distanceKm}=row;
+   if(typeof id!=="string"||!id||infrastructureById.has(id)||!nodes.has(a)||!nodes.has(b)||a===b||typeof kind!=="string"||!kind||!Number.isFinite(distanceKm)||distanceKm<=0)throw Error("Invalid infrastructure link");
+   const e=Object.freeze({...structuredClone(row),mode:"infrastructure"});
+   infrastructureById.set(id,e);
+   adj.get(a).push([b,e]);if(row.directed!==true)adj.get(b).push([a,e]);
+ }
  function route(start,end,access){
    if(!nodes.has(start)||!nodes.has(end))throw Error("Unknown mesh node");
    if(typeof access!=="function")throw Error("Explicit access policy required");
@@ -39,7 +48,7 @@ export function createTransportReference(earth,physical,water){
    while(heap.length){
      const [d,u]=pop();if(distance.get(u)!==d)continue;
      if(u===end){
-       const steps=[];for(let v=end;v!==start;){const [a,e,cost]=previous.get(v);steps.push({from:a,to:v,mode:e.mode,distanceKm:e.distanceKm,cost});v=a;}
+       const steps=[];for(let v=end;v!==start;){const [a,e,cost]=previous.get(v);steps.push({from:a,to:v,mode:e.mode,...(e.mode==="infrastructure"?{infrastructureId:e.id}:{}),distanceKm:e.distanceKm,cost});v=a;}
        steps.reverse();return {cost:d,distanceKm:steps.reduce((s,e)=>s+e.distanceKm,0),steps};
      }
      for(const [v,e] of adj.get(u)){
@@ -56,6 +65,7 @@ export function createTransportReference(earth,physical,water){
    node:id=>nodes.has(id)?structuredClone(nodes.get(id)):null,
    edge:(a,b)=>edges.has(key(a,b))?structuredClone(edges.get(key(a,b))):null,
    neighbors:id=>{if(!adj.has(id))throw Error("Unknown mesh node");return adj.get(id).map(([to,e])=>({to,...structuredClone(e)}));},
+   infrastructure:id=>infrastructureById.has(id)?structuredClone(infrastructureById.get(id)):null,
    route,
    counts:()=>({nodes:nodes.size,edges:edges.size})
  });
