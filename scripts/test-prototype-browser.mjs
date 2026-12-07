@@ -22,6 +22,14 @@ try{
   assert.match(await page.locator('#metrics').innerText(),/政党 [1-9]/)
   assert.equal(errors.length,0,errors.join('\n'))
   console.log(JSON.stringify({viewport,years:110,activeTiles:12,reload:true,events:true}))
+  await page.goto('http://127.0.0.1:8000/',{waitUntil:'domcontentloaded'})
+  await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('29136'),{},{timeout:90000})
+  await page.locator('#readSimulation').click()
+  await page.waitForFunction(()=>document.querySelector('#simulationStatus').textContent.includes('YEAR 110'),{},{timeout:30000})
+  assert.match(await page.locator('#simulationStatus').innerText(),/活動タイル 12/)
+  assert.equal(await page.locator('#mode').inputValue(),'nation')
+  assert.equal(errors.length,0,errors.join('\n'))
+  console.log(JSON.stringify({viewport,rootObserver:true,savedYear:110}))
   await page.close()
  }
 }finally{await browser.close()}
