@@ -161,3 +161,10 @@ for(const k of ["id","tileId","lon","lat"])assert.equal(grown[k],marker[k]);
 assert.deepEqual(settlementMarkers({tiles:[t0],entities:{}}),[]);
 assert.deepEqual(settlementMarkers({...settlementFixture,entities:{settlements:[{...settlementFixture.entities.settlements[0],status:"abandoned"}]}}),[]);
 console.log(JSON.stringify({settlementObserver:true,stableSettlementLocation:true,fixtureOnly:true}));
+
+const genesis=initializeScenarioState(prototype,{activeTiles:6,seed:42,international:true,genesis:true});
+const originalMarkers=settlementMarkers(genesis.world);
+assert.equal(originalMarkers.length,6);
+assert.equal(new Set(originalMarkers.map(m=>m.tileId)).size,6);
+assert(originalMarkers.every(m=>m.stage===null&&m.stageLabel==="原初都市・規模未分類"));
+console.log(JSON.stringify({originalCityMarkers:originalMarkers.length,explicitUnclassifiedSize:true}));
