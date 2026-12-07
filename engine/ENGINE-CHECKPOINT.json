@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
   "phase": "ME-25X",
-  "previousVerifiedCommit": "3fa2a935172235c97e73ca793d9dc676f23c6167",
+  "previousVerifiedCommit": "5f53a64f6905fcea9b4549fabe1b00f3682c8131",
   "addedFunctions": 610,
   "addedTests": 800,
-  "previousVerifiedAddedTests": 796,
+  "previousVerifiedAddedTests": 800,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25Y verify global stress and farm allocation CI; move social/political state into authoritative annual controller and resolve law-event interfaces",
+  "next": "ME-25Y prioritize practical runtime completion: persist existing social/political model state through controller, connect law and event interfaces, then run minimal end-to-end playable scenario and long-run validation",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -34,13 +34,13 @@
     "SM16 historical connected-basin water, forest stock and mineral discovery/extraction atomic; forest annual growth/removal/planting split provisional, mineral matching unit/ownership authorization external; water/forest realized flows still externally authorized; farm allocation now optionally linked",
     "SM03 existing tile-linked group registry and optional single-year cohorts reconcile explicit migration/birth/death allocation with tile ledger; provisional representation, no new groups or automatic identity transitions",
     "Actual 29136-tile fixed Earth reference used in a 20-year, two-active-tile scenario with all model interfaces; synthetic initial conditions and drivers, social trajectories diagnostic only; 20 years verified, not full world initialization or autonomous simulation",
-    "Farm net water allocations linked to crop output, historical land bound checks when explicit; non-recycling assumption provisional; global 29136 tile two-year agricultural/soil stress trial pending verification"
+    "Farm net water allocations linked to crop output, historical land bound checks when explicit; non-recycling assumption provisional; global 29136 tile two-year agricultural/soil stress trial verified"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "5f53a64f6905fcea9b4549fabe1b00f3682c8131",
+  "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47763286827,
-    "tests": 834,
-    "passed": 834
+    "runId": 47763500929,
+    "tests": 838,
+    "passed": 838
   }
 }
