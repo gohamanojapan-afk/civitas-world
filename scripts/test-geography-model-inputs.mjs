@@ -148,3 +148,16 @@ assert.equal(prototype.earth.tiles.length,29136);
 for(const t of advanced.world.tiles)assert(prototype.runtime.tile(t.id).climate);
 await assert.rejects(()=>loadGeographyRuntime(async p=>p==="bad-candidate"?{earthSha256:"0".repeat(64)}:read(p),{local:{regionCandidate:"bad-candidate"}}),/SHA256/);
 console.log(JSON.stringify({prototypeGeographyBridge:true,activeTiles:4,years:3,permanentTiles:29136}));
+
+const {settlementMarkers}=await import("../world/settlement-observer.mjs");
+const t0=earth.tiles[0];
+const settlementFixture={tiles:[t0],entities:{settlements:[{id:"fixture-settlement",tileId:t0.id,level:"settlement",name:"Fixture"}]}};
+const marker=settlementMarkers(settlementFixture)[0];
+assert.equal(marker.stage,0);
+const grown=settlementMarkers({tiles:[{...t0,regionId:"new-region"}],entities:{settlements:[{...settlementFixture.entities.settlements[0],level:"large-city"}]}})[0];
+assert.equal(grown.stage,6);
+assert.equal(grown.regionId,"new-region");
+for(const k of ["id","tileId","lon","lat"])assert.equal(grown[k],marker[k]);
+assert.deepEqual(settlementMarkers({tiles:[t0],entities:{}}),[]);
+assert.deepEqual(settlementMarkers({...settlementFixture,entities:{settlements:[{...settlementFixture.entities.settlements[0],status:"abandoned"}]}}),[]);
+console.log(JSON.stringify({settlementObserver:true,stableSettlementLocation:true,fixtureOnly:true}));
