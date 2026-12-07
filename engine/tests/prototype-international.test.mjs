@@ -141,3 +141,15 @@ test('negotiated boundary transfer preserves both states and physical tile stock
  assert.deepEqual(result.tiles.map(t=>t.environment),w.tiles.map(t=>t.environment))
  validatePrototypeRegions(result);validatePrototypePoliticalState(result)
 })
+
+import {projectSavedWorld} from '../../controller/browser-observer-bridge.mjs'
+test('main observer reads saved historical tile state without mutating fixed geography or simulation',()=>{
+ const s=advanceScenarioState(initializeScenarioState(geo,{international:true,genesis:true,activeTiles:12}),geo,2)
+ const before=structuredClone(s),snapshot=projectSavedWorld(s,geo.earth)
+ assert.equal(snapshot.year,2);assert.equal(snapshot.tiles.size,12)
+ assert.equal(snapshot.nationCount,s.world.entities.nations.filter(n=>n.status==='active').length)
+ for(const t of s.world.tiles){const r=snapshot.tiles.get(t.id);assert.equal(r.population,s.ledgerCheckpoint.state.population.get(t.id));assert.equal(r.ownerId,t.legalOwnerId);assert.equal(r.regionId,t.regionId)}
+ assert.deepEqual(s,before);assert.equal(geo.earth.year,0)
+ assert.equal(projectSavedWorld(null,geo.earth),null)
+ assert.throws(()=>projectSavedWorld(s,{...geo.earth,source:'different'}))
+})
