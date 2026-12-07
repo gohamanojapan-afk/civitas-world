@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25F",
-  "previousVerifiedCommit": "720e08feccb09c732a39fd17de65d83cfd418a53",
-  "addedFunctions": 539,
-  "addedTests": 703,
-  "previousVerifiedAddedTests": 699,
+  "phase": "ME-25G",
+  "previousVerifiedCommit": "5527d816c6ed08759567de58cdfe85090a03974f",
+  "addedFunctions": 544,
+  "addedTests": 709,
+  "previousVerifiedAddedTests": 703,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25G verify integrated economy CI and connect residual source coefficients",
+  "next": "ME-25H verify SM06 CI; review residual SM07 onward coefficients and extend combined checkpoint persistence and world-state integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -16,13 +16,14 @@
     "SM05 urban thresholds registered, metropolitan pair persistence and industrial eligibility calculated; linkage weights/minimum and industrial changes supplied explicitly; all-five sustained improvement is provisional; no group formation or history mutation",
     "C-008 SM04 0.02 superseded; SM16 fertility 0.01 applied once to active tiles in scoped controller; forest and infrastructure stock integration pending",
     "SM05 configured urban productivity factors, depreciation, tier persistence, investment horizon and metropolitan/industrial eligibility remain pure calculations",
-    "Annual controller now previews food, population, soil, industrial recipes and bank-settled trades then commits one journal transaction; production-before-trade order provisional, funding and identity externally authorized"
+    "Annual controller now previews food, population, soil, industrial recipes and bank-settled trades then commits one journal transaction; production-before-trade order provisional, funding and identity externally authorized",
+    "SM06 eight international currency weights and trust/adoption half-lives, valuation horizon, candidate transmission delay and financial hegemony persistence connected; institutional eligibility and thresholds external; no automatic policy adoption"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "5527d816c6ed08759567de58cdfe85090a03974f",
+  "pendingVerificationCommit": "3b8b2b25e1e7d665f0e751444621d799201047cb",
   "lastConfirmedCI": {
-    "runId": 47757466279,
-    "tests": 737,
-    "passed": 737
+    "runId": 47757595189,
+    "tests": 741,
+    "passed": 741
   }
 }
