@@ -1,4 +1,4 @@
-import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance} from './prototype-finance.mjs'
+import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances} from './prototype-finance.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {regionalAnnualProposal} from '../engine/src/engine/regional-annual-proposal.mjs'
 import {configuredSoilFertility} from '../engine/src/models/configured-environment.mjs'
@@ -109,7 +109,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
  applyPrototypeFinance(nextWorld,financial)
- validatePrototypeFinance(nextWorld,ledger.snapshot())
+ if(nextWorld.entities?.banks?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
