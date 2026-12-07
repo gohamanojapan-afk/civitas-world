@@ -12,17 +12,17 @@ import {selectGenesisTiles,initializeGenesisCities} from './prototype-genesis.mj
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false,warEffects:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
- if(p.activeTiles<2||p.activeTiles>512||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
+ if(p.activeTiles<2||p.activeTiles>29136||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
  for(const k of ['cultivatedFraction','forestFraction','fertility'])fraction(p[k],k)
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
  if(!p.dailyEnergy||!p.forestCapacity)throw new RangeError('positive energy and forest capacity')
- if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||typeof p.warEffects!=='boolean'||p.warEffects&&!p.international||p.genesis&&(!p.international||p.activeTiles<6))throw new RangeError('explicit eligibility')
+ if(typeof p.peaceVerified!=='boolean'||typeof p.currencyEligible!=='boolean'||typeof p.stateFormationReview!=='boolean'||typeof p.majorEvents!=='boolean'||typeof p.international!=='boolean'||typeof p.genesis!=='boolean'||typeof p.globalSpread!=='boolean'||typeof p.warEffects!=='boolean'||typeof p.allHabitable!=='boolean'||p.warEffects&&!p.international||p.genesis&&(!p.international||!p.allHabitable&&p.activeTiles<6))throw new RangeError('explicit eligibility')
  return p
 }
 export function createFixedScenarioGeography(earth,climate,surface){
@@ -37,19 +37,20 @@ export function initializeScenarioState(geography,settings={}){
  if(!region)throw new RangeError('no eligible scenario region')
  const origins=p.genesis?selectGenesisTiles(geography,p).origins:[]
  const ids=p.genesis?[...origins]:region.tileIds.slice(0,2),chosen=new Set(ids)
- const add=id=>{if(ids.length<p.activeTiles&&!chosen.has(id)&&valid(id)){ids.push(id);chosen.add(id)}}
+ const target=p.allHabitable?earth.tiles.filter(t=>valid(t.id)).length:p.activeTiles
+ const add=id=>{if(ids.length<target&&!chosen.has(id)&&valid(id)){ids.push(id);chosen.add(id)}}
  // Preserve the legacy local fixture. For a global sample select complete
  // region clusters spread over the fixed world's longitude/latitude extent.
  const regions=p.globalSpread?[...earth.regions].sort((a,b)=>{const x=by.get(a.tileIds[0]),y=by.get(b.tileIds[0]);return x.lon-y.lon||x.lat-y.lat||a.id.localeCompare(b.id)}):earth.regions
- if(p.globalSpread){
+ if(p.globalSpread&&!p.allHabitable){
   const eligible=regions.map(r=>r.tileIds.filter(valid)).filter(ids=>ids.length)
-  const n=Math.min(eligible.length,Math.max(1,Math.ceil((p.activeTiles-ids.length)/4))),step=eligible.length/n
+  const n=Math.min(eligible.length,Math.max(1,Math.ceil((target-ids.length)/4))),step=eligible.length/n
   const samples=Array.from({length:n},(_,k)=>eligible[Math.floor((k+.5)*step)])
   // Round-robin clusters: never fill the quota in the westernmost samples.
-  for(let i=0;i<12&&ids.length<p.activeTiles;i++)for(const sample of samples)if(sample[i]!==undefined)add(sample[i])
+  for(let i=0;i<12&&ids.length<target;i++)for(const sample of samples)if(sample[i]!==undefined)add(sample[i])
  }
  for(const r of regions)for(const id of r.tileIds)add(id)
- if(ids.length!==p.activeTiles)throw new RangeError('insufficient active tiles')
+ if(ids.length!==target)throw new RangeError('insufficient active tiles')
  const tiles=ids.map(id=>{
   const t=structuredClone(by.get(id)),g=runtime.tile(id)
   // Modern land fraction is used solely as a provisional scenario assumption.
