@@ -44,7 +44,7 @@ const adjust=(current,target)=>({current,target})
 // Currency, authority, diplomacy and social profiles here are illustrative
 // indices, not bank balances, legal offices or diplomatic treaties.
 export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
- if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international'].includes(k)))throw new RangeError('invalid social policy')
+ if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international','warEffects'].includes(k)))throw new RangeError('invalid social policy')
  if(policy.enabled===undefined||policy.enabled===false)return
  if(policy.enabled!==true||typeof policy.peaceVerified!=='boolean'||typeof policy.currencyEligible!=='boolean')throw new RangeError('explicit prototype policy required')
  if(policy.stateFormationReview!==undefined&&typeof policy.stateFormationReview!=='boolean')throw new RangeError('invalid review policy')
@@ -62,11 +62,12 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
   const authority=configuredAuthorityAfter({kind:'historical',current:p.authority,achievement:food,loss:0,gainMultiplier:1,lossMultiplier:1,titleAbuse:0,years:1})
   const identity=configuredNationalIdentity({current:p.identity,economicContact:food,socialContact:p.social[0],trust:p.government.institutionTrust,discrimination:0,lossRate:0,years:1})
   const diplomacy=configuredDiplomaticProjection({drivers:{threatsA:[0],threatsB:[0],ideology:0,religion:0,economicDependency:0,grievance:0,gratitude:p.identity},weights:{commonThreat:0,ideology:0,religion:0,economicDependency:0,grievance:0,gratitude:1},baseline:0,min:-1,max:1,current:p.diplomacy,eventRate:0,years:1}).value
-  const fatigue=configuredWarFatigue({current:p.fatigue,accumulation:0,recovery:policy.peaceVerified?.1:0,years:1})
+  const atWar=policy.warEffects===true&&(opening.entities.wars??[]).some(w=>w.status==='active'&&w.parties.includes(t.legalOwnerId))
+  const fatigue=configuredWarFatigue({current:p.fatigue,accumulation:atWar?.1:0,recovery:!atWar&&policy.peaceVerified?.1:0,years:1})
   const c=configuredCulturalAdjustment({preference:adjust(p.culture,food),authority:adjust(p.culturalAuthority,p.authority),ethnicMemory:{current:p.memory,reactivation:0},years:1})
   const capital=configuredAnnualCapital({capital:p.capital,completedInvestment:policy.completedInvestment??0}).capital
   const currency=configuredCurrencyTrust({eligible:policy.currencyEligible,current:p.currencyTrust,scores:[food,food,p.government.institutionTrust,p.government.institutionTrust,p.identity,p.social[0],p.culture,p.authority],weights:Array(8).fill(.125),years:1})
-  const peace=configuredPeaceDuration({previous:p.peace,satisfied:policy.peaceVerified,years:1}).duration
+  const peace=configuredPeaceDuration({previous:p.peace,satisfied:policy.peaceVerified&&!atWar,years:1}).duration
   const axes=[food,Math.min(1,capital/100),food,government.institutionTrust,social[1],food,social[2],c.preference]
   const prosperity=civilizationProsperity(axes,Array(8).fill(.125))
   const golden=configuredHistoricalLegacy({kind:'golden',active:p.golden.active,duration:p.golden.duration,score:prosperity,enter:policy.goldenEntry??.8,years:1})
