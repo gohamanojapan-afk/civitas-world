@@ -229,3 +229,21 @@ test('original city residents remain a subset and tier changes require five cons
  assert.throws(()=>validatePrototypeSettlements(bad,new Map([...s.ledgerCheckpoint.state.population,...pop])),/exceed/)
  assert.equal(w.annualChronicle.filter(e=>e.kind==='settlement-tier-changed'&&e.subjectIds.includes(identity)).length,2)
 })
+
+import {planPrototypeMigration} from '../../controller/prototype-migration.mjs'
+test('voluntary adjacent migration uses actual cohorts and keeps global population exact',()=>{
+ const s=initializeScenarioState(geo,{activeTiles:12,initialPopulation:1000,populationMobility:true,birthRate:0,baseMortality:0,shortageMortality:0,majorEvents:false,stateFormationReview:false}),w=s.world,a=w.tiles[0],b=w.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
+ assert.ok(b)
+ for(const t of w.tiles){t.annualSocial.foodDisrupted=true;t.annualSocial.prosperity=0}
+ b.annualSocial.foodDisrupted=false;b.annualSocial.prosperity=1
+ let plan
+ for(let seed=0;seed<100;seed++){w.seed=seed;s.scenario.settings.seed=seed;plan=planScenarioYear(s,geo);if(plan.transfers.some(op=>op.from===a.id&&op.to===b.id))break}
+ assert.ok(plan.transfers.some(op=>op.from===a.id&&op.to===b.id))
+ const next=advanceScenarioState(s,geo,1)
+ assert.equal([...next.ledgerCheckpoint.state.population.values()].reduce((a,b)=>a+b,0),12000)
+ assert.ok(next.world.annualChronicle.some(e=>e.kind==='voluntary-migration'))
+ assert.ok(next.ledgerCheckpoint.state.population.get(b.id)>1000)
+ for(const g of next.world.entities.populationGroups)assert.equal(g.population,g.cohorts.reduce((a,b)=>a+b,0))
+ assert.equal(s.ledgerCheckpoint.state.population.get(a.id),1000)
+ assert.throws(()=>commitAnnualTileAgriculture(s,0,plan.requests,[],plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy),/unverified/)
+})
