@@ -11,6 +11,8 @@ on:
       - 'world/load-geography-runtime.mjs'
       - 'world/geography-runtime.mjs'
       - 'scripts/test-geography-model-inputs.mjs'
+      - 'scripts/prepare-local-geography.py'
+      - 'scripts/build-local-geography-bundle.mjs'
       - 'world/integrated-geography-reference.mjs'
       - 'world/basin-reference.mjs'
       - 'scripts/test-geography-reference.mjs'
@@ -38,6 +40,16 @@ jobs:
       - run: node scripts/test-geography-reference.mjs
       - run: node scripts/test-integrated-geography-reference.mjs
       - run: node scripts/test-geography-model-inputs.mjs
+      - run: python scripts/prepare-local-geography.py --output /tmp/civitas-local-bundle.json
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFile} from 'node:fs/promises';
+          import {loadPrototypeGeography} from './world/load-geography-runtime.mjs';
+          const geo=await loadPrototypeGeography(async p=>JSON.parse(await readFile(p,'utf8')),{localBundle:'/tmp/civitas-local-bundle.json'});
+          assert.equal(geo.earth.tiles.length,29136);
+          console.log('Local preparation command and runtime verified');
+          JS
 
       - run: node --expose-gc scripts/benchmark-geography-reference.mjs
 
