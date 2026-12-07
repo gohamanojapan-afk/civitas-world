@@ -52,3 +52,5 @@ test('existing annual demographic commit reconciles affiliation with exact tile 
  assert.equal(affiliationStocks(closing.entities.populationGroups[1]).get('r'),18);
  assert.equal(a.population,100);
 });
+
+test('unaffiliated default is exact at zero and positive population',()=>{assert.equal(affiliationStocks(group('g','t',0)).size,0);assert.equal(affiliationStocks(group('g','t',10)).get('unaffiliated'),10)});
