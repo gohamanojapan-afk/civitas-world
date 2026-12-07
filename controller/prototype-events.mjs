@@ -6,10 +6,10 @@ import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 // The owning Codex supplies eligibility/effects; event selection uses the
 // numerical hazard and a deterministic draw, never a mandatory score cutoff.
 // This limited adapter creates a selected REVIEW proposal, not sovereignty.
-export function selectPrototypeStateReview({world,tile,profile,food,residents,seed,year}){
- const existing=(world.stateFormationReviews??[]).some(r=>r.tileId===tile.id&&r.status==='pending')
+export function selectPrototypeStateReview({world,tile,profile,food,residents,seed,year,index}){
+ const existing=index?index.pending.has(tile.id):(world.stateFormationReviews??[]).some(r=>r.tileId===tile.id&&r.status==='pending')
  if(existing)return null
- const organization=(world.entities?.institutions??[]).some(r=>r.tileId===tile.id&&r.kind==='prototype-community')
+ const organization=index?index.community.has(tile.id):(world.entities?.institutions??[]).some(r=>r.tileId===tile.id&&r.kind==='prototype-community')
  const required={organization,residents:residents>0,resources:food>=1}
  const conditions=[{id:'unowned-tile',met:tile.legalOwnerId===null&&tile.effectiveControllerId===null}]
  const axes=[Math.min(1,residents/100),food,profile.government.institutionTrust,1-profile.fatigue,profile.social[0],profile.government.performanceLegitimacy]
