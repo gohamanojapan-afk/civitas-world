@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25K",
+  "phase": "ME-25L",
   "previousVerifiedCommit": "e3f304337b262ba049f02bd6f132f83df3133733",
-  "addedFunctions": 566,
-  "addedTests": 733,
+  "addedFunctions": 571,
+  "addedTests": 739,
   "previousVerifiedAddedTests": 733,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25L review SM10–18 residual source coefficients; expand atomic world-state integration beyond existing agricultural/industrial/financial flows",
+  "next": "ME-25M review SM11 source and coefficients",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -21,10 +21,11 @@
     "SM07 formation six weights and reference accumulation range, normalized administrative demand/reach and independent governance half-lives connected; targets and eligibility external; historical maintenance target provisional",
     "Combined checkpoint supports JSON world and metadata plus exact ledger maps/BigInt; cooperative POSIX lock and sync; stale lock manual recovery, no distributed concurrency; unoccupied tile evolution and full controller pending",
     "SM08 all ten source parameters connected; generational support and class reference-rate scaling are provisional; historical revolution threshold diagnostic only; no political event mutation",
-    "SM09 fixed no automatic secularization; remaining source candidate multipliers and half-lives connected; diversity prevalence penalty provisional, fusion rate and eligibility external; no faith events or historical mutations"
+    "SM09 fixed no automatic secularization; remaining source candidate multipliers and half-lives connected; diversity prevalence penalty provisional, fusion rate and eligibility external; no faith events or historical mutations",
+    "SM10 coefficients connected; authority rate scaling and title-abuse loss coupling provisional; restoration/recovery rates and eligibility external; fixed lineage and liberation criteria diagnostic"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": null,
+  "pendingVerificationCommit": "1c960876e826aa0373dda10f55d8607e86cc5f51",
   "lastConfirmedCI": {
     "runId": 47759362890,
     "tests": 771,
