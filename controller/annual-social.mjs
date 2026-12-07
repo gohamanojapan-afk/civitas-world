@@ -46,7 +46,7 @@ const adjust=(current,target)=>({current,target})
 // No event probability is treated as an automatic change of sovereignty.
 // Currency, authority, diplomacy and social profiles here are illustrative
 // indices, not bank balances, legal offices or diplomatic treaties.
-export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
+export function applyAnnualSocialProfiles(opening,closing,proposals,policy={},exchanges=[]){
  if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international','warEffects','religiousTransitions'].includes(k)))throw new RangeError('invalid social policy')
  if(policy.enabled===undefined||policy.enabled===false)return
  if(policy.enabled!==true||typeof policy.peaceVerified!=='boolean'||typeof policy.currencyEligible!=='boolean')throw new RangeError('explicit prototype policy required')
@@ -96,6 +96,6 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
   if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:residentsByTile.get(id)??0,profile:next.annualSocial,index})
  }
  if(policy.religiousTransitions!==undefined)applyPrototypeReligiousTransitions(closing,policy.religiousTransitions)
- else if(policy.majorEvents){applyPrototypeAffiliation(closing);applyPrototypeReligiousTransitions(closing,planPrototypeReligiousTransitions(closing))}
+ else if(policy.majorEvents){applyPrototypeAffiliation(closing,exchanges);applyPrototypeReligiousTransitions(closing,planPrototypeReligiousTransitions(closing))}
  validateAnnualSocialProfiles(closing)
 }
