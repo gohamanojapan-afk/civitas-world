@@ -15,6 +15,7 @@ import {civilizationProsperity} from '../engine/src/models/sm18.mjs'
 import {fraction,count,nonnegative} from '../engine/src/models/numeric.mjs'
 import {assessFoodDisruption} from '../codex/src/firm-food.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
+import {validateGenesisCities} from './prototype-genesis.mjs'
 import {applyPrototypeMajorEvents,validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {selectPrototypeStateReview} from './prototype-events.mjs'
 import {describeEventEvidence} from '../codex/src/history-evidence.mjs'
@@ -26,6 +27,7 @@ export function createAnnualSocialProfile(){
 }
 export function validateAnnualSocialProfiles(world){
  validatePrototypePoliticalState(world)
+ validateGenesisCities(world)
  for(const t of world.tiles){const p=t.annualSocial;if(p===undefined)continue
  for(const k of ['faith','religiousTrust','religiousRelations','authority','identity','fatigue','culture','culturalAuthority','currencyTrust','prosperity','significance','formationProbability'])fraction(p[k],k)
  for(const k of ['religiousMemory','memory','capital','peace'])nonnegative(p[k],k)
