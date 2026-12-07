@@ -6,6 +6,7 @@ import {encodeConservationCheckpoint,decodeConservationCheckpoint} from '../engi
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 import {validateAnnualResources} from './annual-resources.mjs'
 import {validateAnnualPopulationGroups} from './annual-population-groups.mjs'
+import {validateAnnualSocialProfiles} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex')
 // The world and additional state fields use a lossless JSON subset.
@@ -35,6 +36,7 @@ function validateState(state){
  const snap=ledger.snapshot(),active=new Set([...snap.population.keys(),...snap.food.keys()])
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
+ validateAnnualSocialProfiles(world)
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
  for(const id of active){if(!tiles.has(id)||!snap.population.has(id)||!snap.food.has(id))throw new RangeError('inconsistent tile ledger');fraction(tiles.get(id).environment?.fertility,'historical fertility')}
  let prior=null
@@ -89,10 +91,10 @@ export async function initializeAnnualCheckpoint(path,state){
   await replace(path,state)
  })
 }
-export async function commitStoredAnnualTick(path,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined){
+export async function commitStoredAnnualTick(path,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}){
  return locked(path,async()=>{
   const state=await loadAnnualCheckpoint(path)
-  const result=commitAnnualTileAgriculture(state,expectedYear,requests,transfers,economy,environment,dynamics,populationPlan)
+  const result=commitAnnualTileAgriculture(state,expectedYear,requests,transfers,economy,environment,dynamics,populationPlan,socialPolicy)
   await replace(path,result.state)
   return result
  })
