@@ -143,7 +143,8 @@
     "GEO-08/09 standard runtime and international region integration verified: numerical CI 47779622531 success, 12 active tiles for 100 years including six lineages, six regions, 13 relations, 11 treaties; browser CI 47779622312 and 47779825829 success, 110 years and reload at desktop/mobile viewports. Successor Pages 47779928389 success.",
     "GEO-01/09 integrated prototype uses existing Natural Earth north-pole-centered map, actual tile coordinates, current nation colors and population-dependent markers, and shows current computational region and modern reference names. No settlement entity or territory extent inferred. Browser CI pending.",
     "GEO-01/09 real Earth prototype map CI 47780090015 success at desktop and mobile viewports, 110 years plus reload; Pages 47780133944 success.",
-    "GEO-09 approved R02G seven cached settlement sprites shared across observers; integrated prototype displays explicit committed settlement registry markers and labels by permanent tile, never infers settlements from tile population. Observer fixture and browser checks pending; actual settlement creation/urban progression belongs to owning controller/model line."
+    "GEO-09 approved R02G seven cached settlement sprites shared across observers; integrated prototype displays explicit committed settlement registry markers and labels by permanent tile, never infers settlements from tile population. Observer fixture and browser checks pending; actual settlement creation/urban progression belongs to owning controller/model line.",
+    "GEO-09 settlement marker fixture and permanent position CI 47780738031 and 47780737989 success, browser CI 47780644919/47780635805/47780695089 success, successor Pages 47782210831 success. ME-26F now creates six original city entities. GEO-09 observers recognize all committed cities including unclassified original cities, with distinct diamond marker rather than invented stage, and show actual names and classification in root observer; genesis fixture and updated browser CI pending."
   ],
   "unverified": [
     "semantic classification",
@@ -164,7 +165,7 @@
     "full concept definitions",
     "full save validation",
     "settlement growth visualization",
-    "GEO: confirm shared settlement observer CI and Pages; actual settlement creation/urban transitions, full-world historical initialization and active transport/resource policies remain cross-line integration; restricted data redistribution clearance outstanding."
+    "GEO: updated original city marker verification and Pages; cross-line urban stage transitions, historical environmental baseline and active transport/resource policy; source redistribution clearance. Geographic reference, partitions and model interfaces already implemented."
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
