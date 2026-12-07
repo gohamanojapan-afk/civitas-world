@@ -1,4 +1,4 @@
-import {considerPrototypeOccupation,endPrototypeOccupations} from './prototype-occupation.mjs'
+import {considerPrototypeOccupation,endPrototypeOccupations,updatePrototypeOccupationAdministration} from './prototype-occupation.mjs'
 import {prototypeTransportCapacity} from './prototype-investment.mjs'
 import {createRegionPartition,reconcileRegionSovereignty,mergeCompatibleSmallRegions,applyTileOwnedPartition} from '../world/region-partition.mjs'
 import {configuredOriginalLineageAssessment} from '../engine/src/models/configured-persons.mjs'
@@ -183,4 +183,5 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
   record(w,'state-separated',[n.id,id,t.id],law,{movementId:m.id},index)
  }
  reconcilePrototypeRegions(w)
+ updatePrototypeOccupationAdministration(w)
 }
