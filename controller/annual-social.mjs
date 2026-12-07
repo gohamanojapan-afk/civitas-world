@@ -15,6 +15,7 @@ import {civilizationProsperity} from '../engine/src/models/sm18.mjs'
 import {fraction,count,nonnegative} from '../engine/src/models/numeric.mjs'
 import {assessFoodDisruption} from '../codex/src/firm-food.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
+import {applyPrototypeMajorEvents} from './prototype-effects.mjs'
 import {selectPrototypeStateReview} from './prototype-events.mjs'
 import {describeEventEvidence} from '../codex/src/history-evidence.mjs'
 // Provisional scoped prototype profile. This is not a nation, religion or
@@ -40,10 +41,11 @@ const adjust=(current,target)=>({current,target})
 // Currency, authority, diplomacy and social profiles here are illustrative
 // indices, not bank balances, legal offices or diplomatic treaties.
 export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
- if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview'].includes(k)))throw new RangeError('invalid social policy')
+ if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents'].includes(k)))throw new RangeError('invalid social policy')
  if(policy.enabled===undefined||policy.enabled===false)return
  if(policy.enabled!==true||typeof policy.peaceVerified!=='boolean'||typeof policy.currencyEligible!=='boolean')throw new RangeError('explicit prototype policy required')
  if(policy.stateFormationReview!==undefined&&typeof policy.stateFormationReview!=='boolean')throw new RangeError('invalid review policy')
+ if(policy.majorEvents!==undefined&&typeof policy.majorEvents!=='boolean')throw new RangeError('invalid major events policy')
  validateAnnualSocialProfiles(opening)
  const before=new Map(opening.tiles.map(t=>[t.id,t])),after=new Map(closing.tiles.map(t=>[t.id,t]))
  if(!closing.annualChronicle)closing.annualChronicle=[]
@@ -78,9 +80,10 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
    const evidence=describeEventEvidence({eventId,participants:[{subjectId:id,role:'affected',kind:'tile'}],changes:[{subjectId:id,metricId:'food-disruption',unit:'boolean-as-number',before:Number(p.foodDisrupted),after:Number(disrupted)}]})
    closing.annualChronicle.push({...event,kind:disrupted?'food-disruption-start':'food-disruption-end',assessmentLawId:law.lawId,evidence,shortage:law.shortage})
   }
-  const selected=policy.stateFormationReview?selectPrototypeStateReview({world:closing,tile:next,profile:{government,fatigue,social},food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),seed:closing.seed,year:closing.year}):null
+  const selected=(policy.stateFormationReview||policy.majorEvents)?selectPrototypeStateReview({world:closing,tile:next,profile:{government,fatigue,social},food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),seed:closing.seed,year:closing.year}):null
   if(selected?.review){(closing.stateFormationReviews??=[]).push(selected.review);closing.annualChronicle.push(selected.event)}
   next.annualSocial={government,social,support,faith:religion.faith,religiousTrust:religion.trust,religiousRelations:religion.relations,religiousMemory:religion.memory,authority,identity,diplomacy,fatigue,culture:c.preference,culturalAuthority:c.authority,memory:c.ethnicMemory,capital,currencyTrust:currency?.value??p.currencyTrust,peace,golden:{active:golden.active,duration:golden.duration},foodDisrupted:disrupted,prosperity,significance,formationProbability:selected?.probability??formation.probability}
+  if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),profile:next.annualSocial})
  }
  validateAnnualSocialProfiles(closing)
 }
