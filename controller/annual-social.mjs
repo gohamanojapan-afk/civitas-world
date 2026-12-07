@@ -18,6 +18,7 @@ import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 import {validateGenesisCities} from './prototype-genesis.mjs'
 import {applyPrototypeMajorEvents,validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {selectPrototypeStateReview} from './prototype-events.mjs'
+import {applyPrototypeReligiousTransitions} from './prototype-religious-transitions.mjs'
 import {describeEventEvidence} from '../codex/src/history-evidence.mjs'
 // Provisional scoped prototype profile. This is not a nation, religion or
 // ethnic registry. No legal rights, affiliation, ownership or events of
@@ -44,7 +45,7 @@ const adjust=(current,target)=>({current,target})
 // Currency, authority, diplomacy and social profiles here are illustrative
 // indices, not bank balances, legal offices or diplomatic treaties.
 export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
- if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international','warEffects'].includes(k)))throw new RangeError('invalid social policy')
+ if(!policy||typeof policy!=='object'||Array.isArray(policy)||Object.keys(policy).some(k=>!['enabled','peaceVerified','currencyEligible','completedInvestment','goldenEntry','stateFormationReview','majorEvents','international','warEffects','religiousTransitions'].includes(k)))throw new RangeError('invalid social policy')
  if(policy.enabled===undefined||policy.enabled===false)return
  if(policy.enabled!==true||typeof policy.peaceVerified!=='boolean'||typeof policy.currencyEligible!=='boolean')throw new RangeError('explicit prototype policy required')
  if(policy.stateFormationReview!==undefined&&typeof policy.stateFormationReview!=='boolean')throw new RangeError('invalid review policy')
@@ -89,5 +90,6 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={}){
   next.annualSocial={government,social,support,faith:religion.faith,religiousTrust:religion.trust,religiousRelations:religion.relations,religiousMemory:religion.memory,authority,identity,diplomacy,fatigue,culture:c.preference,culturalAuthority:c.authority,memory:c.ethnicMemory,capital,currencyTrust:currency?.value??p.currencyTrust,peace,golden:{active:golden.active,duration:golden.duration},foodDisrupted:disrupted,prosperity,significance,formationProbability:selected?.probability??formation.probability}
   if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:closing.entities.populationGroups.filter(g=>g.tileId===id).reduce((s,g)=>s+g.population,0),profile:next.annualSocial})
  }
+ if(policy.religiousTransitions!==undefined)applyPrototypeReligiousTransitions(closing,policy.religiousTransitions)
  validateAnnualSocialProfiles(closing)
 }
