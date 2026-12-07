@@ -67,5 +67,30 @@ export function createGeographyModelInputs(world,runtime){
    });
    return {...path,steps,capacity,time,status:"permanent-mesh-route-model-policy"};
  }
- return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute});
+ // Explicit local inflows and demands for every basin in one common volume unit
+ // and interval. No rainfall-to-runoff coefficient, reservoir or historical
+ // discharge is inferred from the modern topology.
+ function basinWaterBalance(read,solveReach){
+   const order=runtime.reference.basinOrder();
+   if(order===null)throw Error("Basin reference unavailable");
+   if(typeof read!=="function"||typeof solveReach!=="function")throw Error("Explicit water inputs and reach model required");
+   const incoming=new Map(),rows=[];
+   let localTotal=0,consumedTotal=0,terminalTotal=0;
+   for(const id of order){
+     const data=read(id);
+     if(!data||!["localInflow","demand"].every(k=>Number.isFinite(data[k])&&data[k]>=0))throw Error("Missing or invalid basin water input "+id);
+     const upstreamInflow=incoming.get(id)??0,inflow=upstreamInflow+data.localInflow;
+     if(!Number.isFinite(inflow))throw Error("Water inflow overflow");
+     const result=solveReach(inflow,[data.demand]),reach=result?.reaches?.[0];
+     if(result?.reaches?.length!==1||!reach||![reach.inflow,reach.consumed,reach.outflow,reach.unmet,result.outflow].every(x=>Number.isFinite(x)&&x>=0)||reach.inflow!==inflow||reach.consumed>data.demand||reach.consumed>inflow||result.outflow!==reach.outflow||Math.abs(inflow-reach.consumed-reach.outflow)>1e-10*Math.max(1,inflow)||Math.abs(data.demand-reach.consumed-reach.unmet)>1e-10*Math.max(1,data.demand))throw Error("Invalid reach balance");
+     const nextDown=runtime.reference.basin(id).nextDown;
+     if(nextDown)incoming.set(nextDown,(incoming.get(nextDown)??0)+reach.outflow);
+     else terminalTotal+=reach.outflow;
+     localTotal+=data.localInflow;consumedTotal+=reach.consumed;
+     rows.push({id,nextDown,localInflow:data.localInflow,upstreamInflow,demand:data.demand,...reach});
+   }
+   if(![localTotal,consumedTotal,terminalTotal].every(Number.isFinite)||Math.abs(localTotal-consumedTotal-terminalTotal)>1e-9*Math.max(1,localTotal))throw Error("Basin network conservation failure");
+   return {rows,localTotal,consumedTotal,terminalTotal,status:"explicit-input-basin-water-balance-no-storage"};
+ }
+ return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute,basinWaterBalance});
 }
