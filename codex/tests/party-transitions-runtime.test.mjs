@@ -9,7 +9,7 @@ test('autonomous merger and faction split preserve support, original parties and
  const [a,b,m]=w.entities.parties;assert.ok(m);assert.equal(a.status,'merged');assert.equal(b.status,'merged');assert.equal(m.supporters,60);assert.deepEqual(m.parentPartyIds,['a','b']);assert.equal(m.factions.length,2);
  w.tiles[0].annualSocial.government.institutionTrust=0;
  for(let y=w.year+1;y<3000;y++){w.year=y;applyPrototypePartyTransitions(w);if(m.status==='split')break}
- assert.equal(m.status,'split');const children=w.entities.parties.slice(3);assert.equal(children.length,2);
+ assert.equal(m.status,'split');const children=w.entities.parties.slice(3);assert.equal(children.length,2);assert.ok(children.every(p=>p.id.length<100));assert.ok(m.id.length<100);
  assert.equal(children.reduce((s,p)=>s+p.supporters,0),60);assert.equal(children.reduce((s,p)=>s+p.supportShare,0),.6);assert.equal(w.entities.populationGroups[0].population,100);
  assert.deepEqual(children.map(p=>p.factionAncestorId),['a','b']);assert.equal(m.supporters,0);
  w.year++;applyPrototypePartySupport(w);assert.equal(a.status,'merged');assert.equal(m.status,'split');assert.equal(a.supporters,0);
