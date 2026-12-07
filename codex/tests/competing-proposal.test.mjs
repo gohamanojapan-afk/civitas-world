@@ -24,3 +24,18 @@ test('canonical selector rejects incompatible execution effects before any draw'
  assert.throws(()=>selectCompetingProposal({...x,candidates:[{...a,expectedEffect:'propose-b'}]}),/effect mismatch/);
  assert.equal(selectCompetingProposal({...x,candidates:[{...a,eligible:false,effects:[],expectedEffect:'propose-a'}]}).selected,null);
 });
+
+import {evaluateDiplomacy} from '../src/diplomacy.mjs';
+import {evaluateIntegrationDynasty} from '../src/integration-dynasty.mjs';
+import {evaluateIndependenceMovement} from '../src/independence-laws.mjs';
+test('international execution preserves consent and canonical law identity',()=>{
+ const conditions=[{id:'external',met:true}],hazardPerYear:.2;
+ const treaty=evaluateDiplomacy('TREATY',{conditions,factors:{benefit:1,cost:0,risk:0},hazardPerYear});
+ const integration=evaluateIntegrationDynasty('INTEGRATION',{conditions,factors:{integrationUtility:1},required:{qualification:true,memberApproval:false,domesticRatification:true},routes:['economic'],hazardPerYear});
+ const c=[{...treaty,subjectId:'pair',expectedEffect:'propose-treaty'},{...integration,subjectId:'pair',expectedEffect:'propose-integration'}];
+ const r=selectCompetingProposal({candidates:c,years:1,uniform:.99});
+ assert.equal(r.selected.lawId,treaty.lawId);assert.equal(r.candidates.find(v=>v.lawId===integration.lawId).probability,0);
+ const m=evaluateIndependenceMovement({conditions,parentStateId:'p',regionId:'r',movementAssessmentRef:'a',coefficientRef:'c',baseHazardPerYear:.4,drivers:Array(6).fill(0),weights:Array(6).fill(1)});
+ const other=evaluateIntegrationDynasty('INDEPENDENCE-MOVEMENT',{conditions,factors:{grievance:0,identity:0,organization:0,opportunity:0,satisfaction:0,mediation:0},hazardPerYear});
+ assert.throws(()=>selectCompetingProposal({candidates:[m,other].map(l=>({...l,subjectId:'region',expectedEffect:'propose-independence-movement'})),years:1,uniform:.99}),/duplicate/);
+});
