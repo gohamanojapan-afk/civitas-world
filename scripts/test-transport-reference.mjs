@@ -29,7 +29,12 @@ console.log(JSON.stringify({counts:ref.counts(),landOnlyDisconnected:true,geomet
 const {createGeographyRuntime}=await import("../world/geography-runtime.mjs");
 const datasets=Object.fromEntries(["terrain","climate","soil-vegetation","landcover","hydro-links"].map(n=>[n,read("world/data/"+n+"-v1.json")]));
 if(existsSync("land-water-fractions-local.json"))datasets["surface-fractions"]=read("land-water-fractions-local.json");
-const runtime=createGeographyRuntime(earth,{datasets,physical,water});
+const modernLabels=existsSync("world/data/modern-labels-v1.json")?read("world/data/modern-labels-v1.json"):null;
+const runtime=createGeographyRuntime(earth,{datasets,physical,water,modernLabels});
+if(modernLabels){
+ assert.equal(runtime.tile(a).modernGeography.id,a);
+ assert(runtime.searchModernGeography("日本").length>0);
+}
 if(datasets["surface-fractions"]){
  assert.equal(datasets["surface-fractions"].earthSha256,physical.earthSha256);
  for(const t of earth.tiles){
