@@ -6,7 +6,8 @@ from shapely import make_valid
 from shapely.ops import unary_union
 from shapely.validation import explain_validity
 from shapely.strtree import STRtree
-p=Path("/tmp/mrds.zip")
+import sys
+p=Path(sys.argv[1] if len(sys.argv)>1 else "/tmp/mrds.zip")
 assert hashlib.sha256(p.read_bytes()).hexdigest()=="31be4baaa86b082787bc74989146183db21badf7157db39b3f0a6fe0b38a5477"
 earth=Path("world/data/earth-v1.json")
 tiles=json.loads(earth.read_text())["tiles"]
