@@ -43,6 +43,16 @@ export function applyPrototypePartySupport(w){
 }
 export function validatePrototypePartySupport(w){
  const pop=new Map(),totals=new Map(),shares=new Map()
+ const parties=w.entities?.parties??[],byId=new Map(parties.map(p=>[p.id,p]))
+ for(const p of parties){
+  if(p.parentPartyIds!==undefined){
+   if(!Array.isArray(p.parentPartyIds)||!p.parentPartyIds.length||new Set(p.parentPartyIds).size!==p.parentPartyIds.length||p.parentPartyIds.some(id=>{const parent=byId.get(id);return !parent||parent.formedYear>=p.formedYear||!parent.successorPartyIds?.includes(p.id)}))throw RangeError('invalid party lineage')
+  }
+  if(['merged','split'].includes(p.status)){
+   if(p.supporters!==0||p.supportShare!==0||!Number.isSafeInteger(p.endedYear)||p.endedYear<=p.formedYear||p.endedYear>w.year||!Array.isArray(p.successorPartyIds)||!p.successorPartyIds.length||p.successorPartyIds.some(id=>{const child=byId.get(id);return !child||child.formedYear!==p.endedYear||!child.parentPartyIds?.includes(p.id)}))throw RangeError('invalid archived party')
+  }
+  if(p.factions!==undefined&&(!Array.isArray(p.factions)||p.factions.length<2||new Set(p.factions.map(f=>f.parentPartyId)).size!==p.factions.length||p.factions.some(f=>!p.parentPartyIds?.includes(f.parentPartyId)||!Number.isSafeInteger(f.foundingSupporters)||f.foundingSupporters<=0)))throw RangeError('invalid party factions')
+ }
  for(const g of w.entities?.populationGroups??[])pop.set(g.tileId,(pop.get(g.tileId)??0)+g.population)
  for(const p of w.entities?.parties??[]){
   if(p.supporters===undefined&&p.supportShare===undefined)continue
