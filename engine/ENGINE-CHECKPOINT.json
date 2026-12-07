@@ -1,31 +1,32 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-25I",
-  "previousVerifiedCommit": "0928e02245eaccc7fb513517afa75ea7f77bf86c",
-  "addedFunctions": 552,
-  "addedTests": 721,
-  "previousVerifiedAddedTests": 714,
+  "phase": "ME-25J",
+  "previousVerifiedCommit": "bb51cd12152db58f3386eefa303c1ad80a7ec8f2",
+  "addedFunctions": 559,
+  "addedTests": 727,
+  "previousVerifiedAddedTests": 721,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-25J verify persistence CI and connect SM08 onward source coefficients",
+  "next": "ME-25K verify SM08 CI; connect SM09 onward residual coefficients and expand atomic world-state integration",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
     "SM04 profit forecast equal weighting and rolling baseline are provisional numerical conventions; productivity index and other-axis/multi-technology evidence supplied externally; no LEGACY mutation",
-    "Scoped controller for tile-keyed population/food and historical fertility; all active tiles must participate; authorization, durable combined checkpoint persistence, general tick, and unoccupied tile evolution remain separate",
+    "Scoped controller for tile-keyed population/food and historical fertility; all active tiles must participate; authorization, general tick, and unoccupied tile evolution remain separate",
     "SM05 urban thresholds registered, metropolitan pair persistence and industrial eligibility calculated; linkage weights/minimum and industrial changes supplied explicitly; all-five sustained improvement is provisional; no group formation or history mutation",
     "C-008 SM04 0.02 superseded; SM16 fertility 0.01 applied once to active tiles in scoped controller; forest and infrastructure stock integration pending",
     "SM05 configured urban productivity factors, depreciation, tier persistence, investment horizon and metropolitan/industrial eligibility remain pure calculations",
     "Annual controller now previews food, population, soil, industrial recipes and bank-settled trades then commits one journal transaction; production-before-trade order provisional, funding and identity externally authorized",
     "SM06 eight international currency weights and trust/adoption half-lives, valuation horizon, candidate transmission delay and financial hegemony persistence connected; institutional eligibility and thresholds external; no automatic policy adoption",
     "SM07 formation six weights and reference accumulation range, normalized administrative demand/reach and independent governance half-lives connected; targets and eligibility external; historical maintenance target provisional",
-    "Combined checkpoint supports JSON world and metadata plus exact ledger maps/BigInt; cooperative POSIX lock and sync; stale lock manual recovery, no distributed concurrency; unoccupied tile evolution and full controller pending"
+    "Combined checkpoint supports JSON world and metadata plus exact ledger maps/BigInt; cooperative POSIX lock and sync; stale lock manual recovery, no distributed concurrency; unoccupied tile evolution and full controller pending",
+    "SM08 all ten source parameters connected; generational support and class reference-rate scaling are provisional; historical revolution threshold diagnostic only; no political event mutation"
   ],
   "checklistIdentityMatched": 1767,
-  "pendingVerificationCommit": "bb51cd12152db58f3386eefa303c1ad80a7ec8f2",
+  "pendingVerificationCommit": "5a87152f933eabbe1c56ef576fe8e69cc2cfa4f3",
   "lastConfirmedCI": {
-    "runId": 47758906969,
-    "tests": 752,
-    "passed": 752
+    "runId": 47759093907,
+    "tests": 759,
+    "passed": 759
   }
 }
