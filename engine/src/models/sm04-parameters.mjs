@@ -66,6 +66,8 @@ export const SM04_PARAMETERS=[
   },
   {
     "id": "SM04.soilRecovery",
+    "supersededBy": "SM16.soilRecovery",
+    "supersessionReason": "C-008: SM-16 owns fertility; retain SM-04 source candidate for historical trace only",
     "meaning": "soilRecovery",
     "unit": "1/year",
     "scope": "SM04",
@@ -129,4 +131,4 @@ export const SM04_PARAMETERS=[
     ]
   }
 ]
-export function sm04ParameterValues(overrides={}){validateParameterRegistry(SM04_PARAMETERS);const out=Object.fromEntries(SM04_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){if(!Object.hasOwn(out,k)||!Number.isFinite(v)||v<0)throw new RangeError('invalid override');out[k]=v}return out}
+export function sm04ParameterValues(overrides={}){validateParameterRegistry(SM04_PARAMETERS);const out=Object.fromEntries(SM04_PARAMETERS.filter(p=>!p.supersededBy).map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){if(!Object.hasOwn(out,k)||!Number.isFinite(v)||v<0)throw new RangeError('invalid override');out[k]=v}return out}
