@@ -51,22 +51,54 @@ export function convertPrimaryAffiliation(g,from,to,probability,assessmentRef){
  for(let i=0;i<ids.length;i++)m.set(ids[i],result.proposedPopulation[i])
  store(g,m);return (m.get(to)??0)-b
 }
-export function applyPrototypeAffiliation(world){
- const byTile=new Map(),tiles=new Map(world.tiles.map(t=>[t.id,t]))
- for(const r of world.entities?.religions??[])if(r.status==='active'&&r.formedYear<world.year){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
- for(const rows of byTile.values())rows.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)
+// Snapshot opening-of-phase stocks so new converts do not propagate again
+// within the same year. Realized bilateral exchanges are supplied by the
+// existing verified barter planner, never inferred from a treaty or border.
+export function applyPrototypeAffiliation(world,exchanges=[]){
+ if(!Array.isArray(exchanges))throw RangeError('religious contact exchanges')
+ const tiles=new Map(world.tiles.map(t=>[t.id,t])),religions=new Map(),local=new Map(),resident=new Map(),totals=new Map(),contacts=new Map()
+ const add=(map,tile,id)=>{if(!map.has(tile))map.set(tile,new Set());map.get(tile).add(id)}
+ for(const r of world.entities?.religions??[])if(r.status==='active'&&r.formedYear<world.year){religions.set(r.id,r);add(local,r.originTileId,r.id)}
  for(const g of world.entities?.populationGroups??[]){
-  const p=tiles.get(g.tileId)?.annualSocial,rows=byTile.get(g.tileId)??[]
+  totals.set(g.tileId,count((totals.get(g.tileId)??0)+g.population))
+  for(const [id,n] of affiliationStocks(g))if(n>0&&religions.has(id)){
+   add(local,g.tileId,id)
+   if(!resident.has(g.tileId))resident.set(g.tileId,new Map())
+   const m=resident.get(g.tileId);m.set(id,count((m.get(id)??0)+n))
+  }
+ }
+ for(const x of exchanges){
+  if(!x||!tiles.has(x.donor)||!tiles.has(x.recipient)||x.donor===x.recipient||!Number.isFinite(x.food)||x.food<=0||!Number.isFinite(x.goods)||x.goods<=0)throw RangeError('invalid religious trade contact')
+  add(contacts,x.donor,x.recipient);add(contacts,x.recipient,x.donor)
+ }
+ // One sampled trading partner per destination/year; no all-pairs expansion.
+ // Contact is scaled by the actual source believer share, not trade volume.
+ const remote=new Map()
+ for(const [id,neighbors] of contacts){
+  const sources=[...neighbors].filter(k=>resident.has(k)).sort()
+  if(!sources.length)continue
+  const source=sources[Math.floor(seededScenarioDraw(world.seed,world.year,id,'religious-contact-source')*sources.length)]
+  const m=resident.get(source),rows=[...m.keys()].sort()
+  const target=rows[Math.floor(seededScenarioDraw(world.seed,world.year,id,'religious-contact-faith')*rows.length)]
+  remote.set(id,{id:target,share:m.get(target)/totals.get(source),source})
+ }
+ const candidates=new Map()
+ for(const id of new Set([...local.keys(),...remote.keys()])){
+  const rows=[...(local.get(id)??[])].sort().map(religionId=>({id:religionId,share:1,source:id}))
+  const r=remote.get(id);if(r&&!rows.some(v=>v.id===r.id))rows.push(r)
+  rows.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);candidates.set(id,rows)
+ }
+ for(const g of world.entities?.populationGroups??[]){
+  const p=tiles.get(g.tileId)?.annualSocial,rows=candidates.get(g.tileId)??[]
   if(!p||!rows.length||!g.population)continue
-  const target=rows[Math.floor(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-target')*rows.length)]
+  const exposure=rows[Math.floor(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-target')*rows.length)]
+  const target=religions.get(exposure.id)
   const m=affiliationStocks(g),source=(m.get(UNAFFILIATED)??0)>0?UNAFFILIATED:target.parentReligionId
   const n=source&&source!==target.id?(m.get(source)??0):0
   if(!n)continue
-  // Existing faith-propagation model; local social indices and neutral scale
-  // are provisional. Stochastic rounding avoids permanent small-group lockout.
-  const probability=configuredFaithPropagation({current:0,mission:p.faith,trust:p.religiousTrust,contact:p.social[0],compatibility:.5,years:1,compatibilityScale:1,trustScale:1})
+  const probability=configuredFaithPropagation({current:0,mission:p.faith,trust:p.religiousTrust,contact:p.social[0]*exposure.share,compatibility:.5,years:1,compatibilityScale:1,trustScale:1})
   const expected=n*probability,whole=Math.floor(expected),amount=whole+Number(seededScenarioDraw(world.seed,world.year,g.id,'affiliation-rounding')<expected-whole)
-  if(amount)convertPrimaryAffiliation(g,source,target.id,amount/n,JSON.stringify(['affiliation',g.id,world.year]))
+  if(amount)convertPrimaryAffiliation(g,source,target.id,amount/n,JSON.stringify(['affiliation',g.id,world.year,exposure.source]))
  }
  validateReligiousPopulation(world)
 }
