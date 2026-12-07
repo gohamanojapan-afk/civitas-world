@@ -16,12 +16,17 @@ export function applyPrototypeReligiousTransitions(world,proposals){
  const religions=world.entities.religions??[],institutions=world.entities.institutions??[],groups=new Map()
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))
  const existingIds=new Set(Object.values(world.entities).filter(Array.isArray).flatMap(a=>a.map(e=>e.id))),religionById=new Map(religions.map(r=>[r.id,r])),institutionById=new Map(institutions.map(i=>[i.id,i])),eventIds=new Set((world.annualChronicle??[]).map(e=>e.eventId))
+ const diaspora=new Set(),communityTiles=new Set(institutions.filter(i=>i.kind==='prototype-community').map(i=>i.tileId))
+ for(const g of world.entities.populationGroups??[])if(g.religiousAffiliations!==undefined)for(const [id,n] of affiliationStocks(g))if(n>0&&id!==UNAFFILIATED) diaspora.add(JSON.stringify([g.tileId,id]))
  for(const p of proposals){
   if(!p||!Object.hasOwn(specs,p.kind)||!p.input)throw TypeError('religious proposal')
   const x=p.input,kind=p.kind,parentId=kind==='schism'?x.parentReligionId:x.religionId
   const p0=religionById.get(parentId),parent=p0?.status==='active'&&p0.formedYear<world.year?p0:null
   const tile=tiles.get(p.tileId)
-  if(!tile||!parent||parent.originTileId!==tile.id)throw RangeError('religion must predate transition in its origin tile')
+  if(!tile||!parent)throw RangeError('religion must predate transition')
+  const outside=parent.originTileId!==tile.id
+  if(outside&&(kind!=='organization'||!communityTiles.has(tile.id)||!diaspora.has(JSON.stringify([tile.id,parentId]))))throw RangeError('local religious community required')
+  const groupKey=outside?JSON.stringify(['diaspora',parentId,tile.id]):parentId
   const o=institutionById.get(x.organizationId),org=o?.kind==='religious-organization'&&o.religionId===parentId&&o.status==='active'&&o.formedYear<world.year?o:null
   if(kind!=='organization'&&!org)throw RangeError('existing religious organization required')
   const newId=kind==='organization'?x.organizationId:kind==='schism'?x.candidateReligionId:null
@@ -30,8 +35,8 @@ export function applyPrototypeReligiousTransitions(world,proposals){
   const doctrine=kind==='organization'?null:doctrineProfile(x.proposedDoctrine)
   const law=specs[kind].evaluate(x)
   const candidate={...law,kind,subjectId:parentId,expectedEffect:specs[kind].effect,tileId:tile.id,newId,organizationId:x.organizationId,doctrine}
-  if(!groups.has(parentId))groups.set(parentId,[])
-  groups.get(parentId).push(candidate)
+  if(!groups.has(groupKey))groups.set(groupKey,[])
+  groups.get(groupKey).push(candidate)
  }
  // Select all before mutation; reject competing new identities before posting.
  const selected=[]
@@ -63,7 +68,7 @@ export function applyPrototypeReligiousTransitions(world,proposals){
 
 // Provisional autonomous scenario mapping. The existing religion birth base
 // (.03/year) is reused as a shared local event-rate scale, not an approved
-// organization/reform rate. Faith is a local proxy, NOT a count of believers.
+// organization/reform rate. Organization capacity uses actual believer stocks.
 // Divide the local rate budget among active religions without a fixed cap.
 import {religiousOrganizationCapacity,religiousReformPressure} from '../engine/src/models/sm09.mjs'
 import {affiliationStocks,UNAFFILIATED} from './religious-population.mjs'
@@ -71,27 +76,29 @@ import {sm09ParameterValues} from '../engine/src/models/sm09-parameters.mjs'
 const unit=v=>Math.max(0,Math.min(1,v))
 export function planPrototypeReligiousTransitions(world){
  const religions=(world.entities.religions??[]).filter(r=>r.status==='active'&&r.formedYear<world.year)
- const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map(),believers=new Map(),orgsByReligion=new Map(),community=new Set()
- for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){if(!orgsByReligion.has(i.religionId))orgsByReligion.set(i.religionId,[]);orgsByReligion.get(i.religionId).push(i)}}
- for(const r of religions){if(!byTile.has(r.originTileId))byTile.set(r.originTileId,[]);byTile.get(r.originTileId).push(r)}
- for(const g of world.entities.populationGroups??[]){population.set(g.tileId,(population.get(g.tileId)??0)+g.population);for(const [id,n] of affiliationStocks(g))if(id!==UNAFFILIATED){const key=JSON.stringify([g.tileId,id]);believers.set(key,(believers.get(key)??0)+n)}}
+ const institutions=world.entities.institutions??[],byTile=new Map(),population=new Map(),believers=new Map(),orgsByReligion=new Map(),community=new Set(),religionById=new Map(religions.map(r=>[r.id,r]))
+ for(const i of institutions){if(i.kind==='prototype-community')community.add(i.tileId);if(i.kind==='religious-organization'&&i.status==='active'){const key=JSON.stringify([i.tileId,i.religionId]);if(!orgsByReligion.has(key))orgsByReligion.set(key,[]);orgsByReligion.get(key).push(i)}}
+ const addLocal=(tile,id)=>{if(!byTile.has(tile))byTile.set(tile,new Set());byTile.get(tile).add(id)}
+ for(const r of religions)addLocal(r.originTileId,r.id)
+ for(const g of world.entities.populationGroups??[]){population.set(g.tileId,(population.get(g.tileId)??0)+g.population);for(const [id,n] of affiliationStocks(g))if(id!==UNAFFILIATED){const key=JSON.stringify([g.tileId,id]);believers.set(key,(believers.get(key)??0)+n);if(n>0&&religionById.has(id))addLocal(g.tileId,id)}}
  const proposals=[],params=sm09ParameterValues()
  for(const tile of world.tiles){
-  const p=tile.annualSocial,local=byTile.get(tile.id)??[]
-  if(!p||!(population.get(tile.id)>0)||!local.length||!community.has(tile.id))continue
-  const base=.03/local.length
-  for(const r of local){
+  const p=tile.annualSocial,local=byTile.get(tile.id)??new Set()
+  if(!p||!(population.get(tile.id)>0)||!local.size||!community.has(tile.id))continue
+  const base=.03/local.size
+  for(const religionId of [...local].sort()){
+   const r=religionById.get(religionId),outside=r.originTileId!==tile.id
    const common={religionId:r.id,coefficientRef:'prototype-religious-proxy-v1',conditions:[{id:'resident-community',met:true}]}
    const members=believers.get(JSON.stringify([tile.id,r.id]))??0
    if(!members)continue
-   const orgs=orgsByReligion.get(r.id)??[]
+   const orgs=orgsByReligion.get(JSON.stringify([tile.id,r.id]))??[]
    const org=orgs.find(i=>i.formedYear<world.year)
    if(!orgs.length){
     const values=[members/population.get(tile.id),p.authority,unit(p.capital/100),p.social[0]],exponents=[1,1,1,1]
-    proposals.push({kind:'organization',tileId:tile.id,input:{...common,organizationId:JSON.stringify(['religious-organization',r.id,world.year]),communityRef:tile.id,financeRef:tile.id,values,exponents,hazardPerYear:base*religiousOrganizationCapacity(values,exponents)}})
+    proposals.push({kind:'organization',tileId:tile.id,input:{...common,organizationId:JSON.stringify(outside?['religious-organization',r.id,tile.id,world.year]:['religious-organization',r.id,world.year]),communityRef:tile.id,financeRef:tile.id,values,exponents,hazardPerYear:base*religiousOrganizationCapacity(values,exponents)}})
     continue
    }
-   if(!org)continue
+   if(!org||outside)continue
    const draw=(label)=>seededScenarioDraw(world.seed,world.year,r.id,label)
    const axis=Math.floor(draw('doctrine-axis')*12),target=100*draw('doctrine-target')
    const difference=Math.abs(target-r.doctrine[axis])/100
