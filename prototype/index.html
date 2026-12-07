@@ -4,7 +4,7 @@
 <style>
 :root{color-scheme:dark}body{font:15px system-ui;background:#131b24;color:#e5eaf0;margin:0;padding:20px;max-width:1100px;margin:auto}h1{color:#dcc69b;font-size:1.6rem}button,input{font:inherit;padding:10px;border:1px solid #65798e;border-radius:6px;background:#273849;color:white}button:disabled{opacity:.5}button{cursor:pointer}label{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}input{width:100px}section{background:#1c2834;padding:14px;border-radius:10px;margin:12px 0}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#metrics{display:flex;flex-wrap:wrap;gap:24px;font-size:1.15rem}canvas{width:100%;max-width:720px;height:auto;background:#101923;display:block;margin:auto}table{border-collapse:collapse;width:100%}td,th{padding:8px;text-align:left;border-bottom:1px solid #394858}.scroll{overflow:auto}#events{max-height:330px;overflow:auto}small{color:#b9c6d4}#status{min-height:1.5em}
 </style>
-<h1>CIVITAS — 統合シミュレーション</h1>
+<h1>CIVITAS — 統合シミュレーション</h1><p><a href="../" style="color:#ddc69e">本体の地理観測画面へ戻る</a></p>
 <p><small>原初六都市は地理的適性に基づき確率配置（6タイル以上）。暫定初期条件による試作。固定地球・実地理参照を使用し、現代参照値を歴史の実測値とはみなしません。保存先はこのブラウザのIndexedDBです。</small></p>
 <p id="status" role="status">地理データを読み込んでいます</p>
 <section class="controls"><label>Seed <input id="seed" type="number" min="0" max="4294967295" value="42"></label><label>活動タイル <input id="tiles" type="number" min="2" max="512" value="12"></label><button id="new" disabled>新規世界</button><button id="step" disabled>1年進む</button><button id="ten" disabled>10年進む</button><button id="hundred" disabled>100年進む</button></section>
