@@ -1,7 +1,7 @@
 // Explicitly authorized financial actions, using the existing annual transaction.
 // No automatic capital creation, arbitrary balance-sheet replacement or fiat issuance.
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
-import {bankFormation} from '../codex/src/finance-laws.mjs'
+import {bankFormation,bankCrisis} from '../codex/src/finance-laws.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 const id=v=>{if(typeof v!=='string'||!v.trim())throw TypeError('financial identity');return v}
 const amount=v=>{if(typeof v!=='bigint'||v<0n)throw RangeError('nonnegative financial amount');return v}
@@ -43,12 +43,14 @@ export function planPrototypeFinance(w,snapshot,requests=[],eligible=false){
    if(issued+repaid===0n||issued>limit)throw RangeError('credit exceeds approval')
    if(issued>0n){
     const accounts=preview.snapshot().accounts,capital=accounts.get(bank.capitalAccount)
+    const balance=aggregateBankBalance(bank,pairs,accounts)
+    if(balance.equity<=0n)throw RangeError('bank lacks positive consolidated equity')
     const ratio=x.minimumCapitalRatioBps
     if(!Number.isSafeInteger(ratio)||ratio<=0||ratio>10000||!capital||capital.equity<=0n)throw RangeError('positive verified bank capital required')
     const loans=pairs.filter(q=>q.bankId===bank.id).reduce((n,q)=>n+accounts.get(q.bankAccount).assets,0n)
     // Conservative 100% risk weight for all modeled loans, no credit against
     // nonexistent reserves. Approved issue limit is external liquidity/borrower authorization.
-    if((loans+issued)*BigInt(ratio)>capital.equity*10000n)throw RangeError('credit exceeds capital headroom')
+    if((loans+issued)*BigInt(ratio)>(balance.equity<capital.equity?balance.equity:capital.equity)*10000n)throw RangeError('credit exceeds capital headroom')
    }
    ops=[{kind:'bilateralCredit',bank:p.bankAccount,borrower:p.borrowerAccount,issued,repaid}]
    kind='credit-settled';subjectIds=[bank.id,p.borrowerId,p.id];lawId='WL-SM06-BANK-FORMATION'
@@ -77,5 +79,29 @@ export function validatePrototypeFinance(w,snapshot){
   const b=banks.get(p.bankId),a=snapshot.accounts.get(p.bankAccount),q=snapshot.accounts.get(p.borrowerAccount),relationship=JSON.stringify([p.bankId,p.borrowerId])
   if(!b||b.currencyId!==p.currencyId||pairIds.has(p.id)||relationships.has(relationship)||p.bankAccount===p.borrowerAccount||used.has(p.bankAccount)||used.has(p.borrowerAccount)||!a||!q||a.assets!==q.liabilities||a.liabilities!==q.assets)throw RangeError('invalid bilateral credit ledger')
   pairIds.add(p.id);relationships.add(relationship);used.add(p.bankAccount);used.add(p.borrowerAccount)
+ }
+}
+
+// Actual ledger totals, not capital adequacy, reserve or liquidity estimates.
+// Settlement subaccounts may have individual negative equity; consolidate
+// all subaccounts before evaluating insolvency.
+function aggregateBankBalance(bank,pairs,accounts){
+ const ids=[bank.capitalAccount,...pairs.filter(p=>p.bankId===bank.id).map(p=>p.bankAccount)]
+ let assets=0n,liabilities=0n
+ for(const key of ids){const a=accounts.get(key);if(!a)throw RangeError('missing bank account');assets+=a.assets;liabilities+=a.liabilities}
+ return {assets,liabilities,equity:assets-liabilities}
+}
+export function updatePrototypeBankBalances(w,snapshot){
+ const pairs=w.entities.creditPairs??[]
+ for(const bank of w.entities.banks??[]){
+  const b=aggregateBankBalance(bank,pairs,snapshot.accounts),insolvent=b.equity<0n
+  const prior=bank.balance?.insolvent
+  bank.balance={year:w.year,assets:b.assets.toString(),liabilities:b.liabilities.toString(),equity:b.equity.toString(),insolvent,liquidityStatus:null}
+  if(insolvent&&prior!==true){
+   // Only the observed insolvency dimension is assessed; no run or liquidity claim.
+   const law=bankCrisis({insolvent,liquidityShortage:false,run:false,contagion:false})
+   if(!law.eligible)throw Error('bank insolvency assessment')
+   w.annualChronicle.push({...describeHistoricalEvent({eventId:JSON.stringify(['bank-insolvency',bank.id,w.year]),start:w.year,end:w.year,fields:['finance'],regionIds:[],affectedRegionIds:[],subjectIds:[bank.id]}),kind:'bank-insolvency',assessmentLawId:law.lawId,automaticLiquidation:false})
+  }
  }
 }
