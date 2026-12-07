@@ -23,3 +23,13 @@ test('international order does not prescribe the number of centers',()=>{
  const x={...base,...fixtures[2][1]};for(const proposedCenters of [[],['a'],['a','b','c','d']])assert.deepEqual(m.evaluateInternationalOrderChange({...x,proposedCenters}).proposedCenters,proposedCenters);
 });
 test('crisis spillover must concern a distinct third party',()=>{const x={...base,...fixtures[4][1]};assert.throws(()=>m.evaluateCrisisSpillover({...x,thirdPartyId:'a'}));});
+
+test('cold war requires long-term rivalry without direct war',()=>{
+ const x={...base,firstPartyId:'a',secondPartyId:'b',rivalryAssessmentRef:'r',durationAssessmentRef:'d',directConflictAssessmentRef:'c',longTermRivalry:true,directWar:false};
+ assert.equal(m.evaluateColdWarEligibility(x).hazard,.1);
+ for(const y of [{...x,directWar:true},{...x,longTermRivalry:false}]){
+  const r=m.evaluateColdWarEligibility(y);assert.equal(r.hazard,0);assert.deepEqual(r.effects,[]);
+ }
+ assert.throws(()=>m.evaluateColdWarEligibility({...x,directWar:null}));
+ assert.throws(()=>m.evaluateColdWarEligibility({...x,secondPartyId:'a'}));
+});
