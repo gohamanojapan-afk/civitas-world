@@ -88,3 +88,30 @@ for(const t of earth.tiles){
 const sampleTile=earth.tiles[0];
 assert.throws(()=>adapter.agriculturalInput(sampleTile.id,{id:sampleTile.id,total:sampleTile.areaKm2,land:0,cultivatedKm2:1,fertility:.5},()=>({potentialYieldPerKm2:1,temperatureSuitability:1})),/historical/);
 console.log(JSON.stringify({agriculturalChecks,historicalFixtureOnly:true}));
+
+const {loadGeographyRuntime}=await import("../world/load-geography-runtime.mjs");
+const {commitAnnualTileAgriculture}=await import("../controller/annual-tile-agriculture.mjs");
+const {ConservationLedger}=await import("../engine/src/engine/conservation.mjs");
+const loaded=await loadGeographyRuntime(async p=>read(p),{local:{climate:"world/data/climate-v1.json"}});
+const chosen=earth.tiles.filter(t=>loaded.runtime.tile(t.id).climate?.annualTemperatureC!==null).slice(0,2);
+assert.equal(chosen.length,2);
+const ids=chosen.map(t=>t.id);
+let state={world:{...earth,year:0,tiles:earth.tiles.map(t=>ids.includes(t.id)?{...t,historicalLandKm2:t.areaKm2*.5,environment:{...t.environment,fertility:.5}}:t)},ledgerCheckpoint:new ConservationLedger({population:new Map(ids.map(id=>[id,1])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map(),reserves:new Map(),accounts:new Map()}).checkpoint()};
+const request=(id,t,ref)=>{
+ assert.equal(ref.id,id);assert(ref.climate&&ref.soil&&ref.surfaceFractions);
+ return {cultivatedKm2:1,potentialYieldPerKm2:1000,temperatureSuitability:1,input:{waterAvailable:1,waterDemand:1,inputs:{labor:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,dailyEnergy:1},soil:{improvement:0,degradation:0},realized:{births:0,deaths:0,discarded:0}};
+};
+for(let year=0;year<2;year++){
+ const requests=loaded.models.annualAgricultureRequests(state.world,ids,request);
+ const previous=state;
+ const result=commitAnnualTileAgriculture(state,year,requests);
+ state=result.state;
+ assert.equal(previous.world.year,year);
+ assert.equal(state.world.year,year+1);
+ assert.equal(state.ledgerCheckpoint.journal.length,year+1);
+ assert.equal(state.world.tiles.length,29136);
+ assert.equal(state.ledgerCheckpoint.state.population.get(ids[0]),1);
+ assert(state.ledgerCheckpoint.state.food.get(ids[0])>=140);
+}
+assert.throws(()=>loaded.models.annualAgricultureRequests(state.world,ids,(id,t,r)=>({...request(id,t,r),cultivatedKm2:t.areaKm2})),/historical/);
+console.log(JSON.stringify({actualGeographyAnnualController:true,activeTiles:ids.length,years:state.world.year,permanentTiles:state.world.tiles.length,historicalFixtureOnly:true}));
