@@ -1,0 +1,56 @@
+name: GEO-01 modern geographic labels
+on:
+  push:
+    paths:
+      - 'scripts/build-modern-labels.py'
+      - 'world/geography-labels.mjs'
+      - '.github/workflows/geo-01-labels.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: geo-01-labels
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install geopandas scipy shapely numpy
+      - run: |
+          curl --fail --location --retry 3 https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip -o /tmp/countries.zip
+          curl --fail --location --retry 3 https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_populated_places.zip -o /tmp/cities.zip
+          python scripts/build-modern-labels.py /tmp/countries.zip /tmp/cities.zip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createGeographyLabels} from './world/geography-labels.mjs';
+          const read=p=>JSON.parse(readFileSync('world/data/'+p+'-v1.json','utf8'));
+          const earth=read('earth'), labels=createGeographyLabels(earth,read('modern-labels'));
+          assert(labels.search('Japan').some(t=>t.modernAdminCandidates.some(a=>a.name==='Japan')));
+          assert(labels.search('Tokyo').some(t=>t.nearestReferenceCity.name.toLowerCase().includes('tokyo')));
+          assert(labels.search('日本').length>0);
+          for(const t of earth.tiles)assert.equal(labels.get(t.id).id,t.id);
+          console.log('All permanent modern labels and Japanese/English search verified');
+          JS
+      - run: |
+          git config user.name "civitas-geo-builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add world/data/modern-labels-v1.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Generate modern geographic label reference"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 3
+          done
+          exit 1
