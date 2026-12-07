@@ -36,5 +36,36 @@ export function createGeographyModelInputs(world,runtime){
    if(new Set(edges.map(e=>e.id)).size!==edges.length)throw Error("Duplicate model transport edge");
    return {nodes,edges,status:"boundary-link-network-not-end-to-end-throughput"};
  }
- return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput});
+ // Exact mesh route: boundary aggregation alone cannot prove a continuous path.
+ // Use one consistent metric snapshot per directed connection per search.
+ function permanentRoute(start,end,evaluate){
+   if(typeof evaluate!=="function")throw Error("Explicit transport metric policy required");
+   const metrics=new Map();
+   const key=(mode,id,from,to)=>JSON.stringify([mode,id??null,from,to]);
+   const path=runtime.route(start,end,(edge,from,to,context)=>{
+     const k=key(edge.mode,edge.mode==="infrastructure"?edge.id:null,from,to);
+     if(!metrics.has(k)){
+       const m=evaluate(edge,from,to,context);
+       if(m===null)metrics.set(k,null);
+       else{
+         for(const field of ["capacity","cost","time"])if(!Number.isFinite(m[field])||m[field]<0)throw Error("Invalid permanent transport metric "+field);
+         metrics.set(k,{capacity:m.capacity,cost:m.cost,time:m.time});
+       }
+     }
+     const m=metrics.get(k);
+     return m&&m.capacity>0?m.cost:null;
+   });
+   if(path===null)return null;
+   let capacity=null,time=0;
+   const steps=path.steps.map(e=>{
+     const m=metrics.get(key(e.mode,e.infrastructureId,e.from,e.to));
+     if(!m||m.capacity<=0)throw Error("Inconsistent route snapshot");
+     capacity=capacity===null?m.capacity:Math.min(capacity,m.capacity);
+     time+=m.time;
+     if(!Number.isFinite(time))throw Error("Route time overflow");
+     return {...e,capacity:m.capacity,time:m.time,fromRegion:runtime.partition.regionOf(e.from),toRegion:runtime.partition.regionOf(e.to)};
+   });
+   return {...path,steps,capacity,time,status:"permanent-mesh-route-model-policy"};
+ }
+ return Object.freeze({modernSurfaceLayer,historicalAreaInput,regionalRouteInput,permanentRoute});
 }
