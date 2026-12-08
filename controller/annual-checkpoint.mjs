@@ -12,6 +12,7 @@ import {validatePrototypeCivilizationHistory} from './prototype-civilization-his
 import {validatePrototypeScience} from './prototype-science.mjs'
 import {validatePrototypeSettlements} from './prototype-settlements.mjs'
 import {validatePrototypePartySupport} from './prototype-party-support.mjs'
+import {validatePrototypeEnterprises} from './prototype-enterprises.mjs'
 import {validatePrototypeFinance} from './prototype-finance.mjs'
 import {validateAnnualSocialProfiles} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
@@ -45,6 +46,7 @@ function validateState(state){
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
  validatePrototypeFinance(world,snap)
+ validatePrototypeEnterprises(world,snap)
  validatePrototypePartySupport(world)
  validatePrototypeSettlements(world,snap.population)
  validatePrototypeScience(world)
