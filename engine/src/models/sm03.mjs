@@ -2,10 +2,11 @@
 import { count } from './numeric.mjs'
 
 export function populationAfterFlows({ population, births, deaths, arrivals, departures }) {
-  const next = BigInt(count(population, 'population')) + BigInt(count(births, 'births')) +
-    BigInt(count(arrivals, 'arrivals')) - BigInt(count(deaths, 'deaths')) -
-    BigInt(count(departures, 'departures'))
-  return count(Number(next), 'resulting population')
+  const p=count(population,'population'),b=count(births,'births'),a=count(arrivals,'arrivals'),d=count(deaths,'deaths'),e=count(departures,'departures')
+  const incoming=p+b+a,outgoing=d+e
+  // Exact safe integer sums; BigInt fallback for large cancelling flows.
+  if(Number.isSafeInteger(incoming)&&Number.isSafeInteger(outgoing))return count(incoming-outgoing,'resulting population')
+  return count(Number(BigInt(p)+BigInt(b)+BigInt(a)-BigInt(d)-BigInt(e)),'resulting population')
 }
 
 import {competingHazardProbabilities, weightedGeometricMean} from './sm01.mjs'

@@ -14,11 +14,15 @@ export function diminishingInputEfficiency(input, rate) {
 
 // SM-04 §21. Quantities use the same integer unit for one commodity.
 export function foodAfterFlows({ stock, produced, imported, exported, consumed, discarded }) {
-  const quantities = [stock, produced, imported, exported, consumed, discarded]
-  if (quantities.some(value => !Number.isSafeInteger(value) || value < 0)) {
-    throw new RangeError('food quantities must be nonnegative safe integers')
+  const valid=v=>Number.isSafeInteger(v)&&v>=0
+  if(!valid(stock)||!valid(produced)||!valid(imported)||!valid(exported)||!valid(consumed)||!valid(discarded))throw new RangeError('food quantities must be nonnegative safe integers')
+  const incoming=stock+produced+imported,outgoing=exported+consumed+discarded
+  if(Number.isSafeInteger(incoming)&&Number.isSafeInteger(outgoing)){
+    const result=incoming-outgoing
+    if(result<0)throw new RangeError('resulting food stock outside representable range')
+    return result
   }
-  const [s, q, i, e, c, w] = quantities.map(BigInt)
+  const s=BigInt(stock),q=BigInt(produced),i=BigInt(imported),e=BigInt(exported),c=BigInt(consumed),w=BigInt(discarded)
   const result = s + q + i - e - c - w
   if (result < 0n || result > BigInt(Number.MAX_SAFE_INTEGER)) {
     throw new RangeError('resulting food stock outside representable range')

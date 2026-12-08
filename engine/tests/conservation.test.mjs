@@ -105,3 +105,19 @@ test('harvest credits on-hand stock once and can fund dispatch in one transactio
     { kind: 'recordHarvest', source: 'a', amount: 0.5 },
   ]), RangeError)
 })
+
+test('optimized snapshots isolate physical maps and financial records',()=>{
+ const l=newLedger(),a=l.snapshot(),b=l.snapshot()
+ a.population.set('a',0);a.food.clear();a.inTransit.clear();a.reserves.clear();a.accounts.get('bank').assets=0n;a.accounts.clear()
+ assert.deepEqual(l.snapshot(),b)
+})
+import {populationAfterFlows} from '../src/models/sm03.mjs'
+import {foodAfterFlows} from '../src/models/sm04.mjs'
+test('integer fast paths preserve large cancelling flows and reject overflow',()=>{
+ const m=Number.MAX_SAFE_INTEGER
+ assert.equal(populationAfterFlows({population:m,births:2,arrivals:1,deaths:2,departures:1}),m)
+ assert.equal(foodAfterFlows({stock:m,produced:2,imported:1,exported:1,consumed:2,discarded:0}),m)
+ assert.throws(()=>populationAfterFlows({population:m,births:1,arrivals:0,deaths:0,departures:0}))
+ assert.throws(()=>foodAfterFlows({stock:m,produced:1,imported:0,exported:0,consumed:0,discarded:0}))
+ assert.throws(()=>foodAfterFlows({stock:0,produced:0,imported:0,exported:1,consumed:0,discarded:0}))
+})

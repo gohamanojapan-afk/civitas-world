@@ -7,7 +7,9 @@ import { reserveAfterExtraction } from '../models/sm16.mjs'
 
 function amounts(values, name) {
   if (!(values instanceof Map)) throw new TypeError(`${name} must be a Map`)
-  return new Map([...values].map(([id, value]) => [identifier(id), count(value, name)]))
+  const result=new Map()
+  for(const [id,value] of values)result.set(identifier(id),count(value,name))
+  return result
 }
 
 function identifier(value) {
@@ -236,7 +238,9 @@ export class ConservationLedger {
   }
 
   snapshot() {
-    return structuredClone(this.#state)
+    // Physical maps hold primitive integers and account records only BigInts.
+    const s=this.#state
+    return {population:new Map(s.population),food:new Map(s.food),inTransit:new Map(s.inTransit),reserves:new Map(s.reserves),...(s.industrialInventory===undefined?{}:{industrialInventory:new Map(s.industrialInventory)}),accounts:new Map(Array.from(s.accounts,([id,a])=>[id,{...a}]))}
   }
 
   checkpoint() {

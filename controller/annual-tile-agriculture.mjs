@@ -31,7 +31,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(!Array.isArray(inactiveSoil))throw new RangeError('invalid inactive soil requests')
  if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades','finance','enterprises'].includes(k)))throw new RangeError('invalid economy request')
  const {recipes=[],trades=[],finance=[],enterprises=[]}=economy
- if(!Array.isArray(recipes)||!Array.isArray(trades))throw new RangeError('invalid economic operations')
+ if(!Array.isArray(recipes)||!Array.isArray(trades)||!Array.isArray(enterprises))throw new RangeError('invalid economic operations')
  count(expectedYear,'expected year')
  if(!world||world.year!==expectedYear||!Array.isArray(world.tiles))throw new RangeError('stale or invalid world')
  const nextYear=count(expectedYear+1,'next year')
@@ -110,7 +110,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
  applyPrototypeFinance(nextWorld,financial)
- if(enterprises.length||(nextWorld.entities.firms??[]).some(f=>f.industryId)){const snapshot=ledger.snapshot();applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
+ if(enterprises.length&&!nextWorld.entities)throw new RangeError('enterprise registry required')
+ if(enterprises.length||(nextWorld.entities?.firms??[]).some(f=>f.industryId)){const snapshot=ledger.snapshot();applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
  if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)

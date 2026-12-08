@@ -8,6 +8,9 @@ const sum=a=>a.reduce((s,v)=>count(s+count(v,'population'),'population sum'),0)
 function groups(world){const rows=world.entities?.populationGroups;if(rows===undefined)return null;if(!Array.isArray(rows))throw new RangeError('invalid group registry');if(!rows.length)return null;const m=new Map(),tiles=new Set(world.tiles.map(t=>t.id));for(const g of rows){if(typeof g.id!=='string'||!g.id||m.has(g.id)||!tiles.has(g.tileId))throw new RangeError('invalid group identity');count(g.population,'group population');if(g.cohorts!==undefined&&(!Array.isArray(g.cohorts)||g.cohorts.length<76||sum(g.cohorts)!==g.population))throw new RangeError('invalid cohorts');m.set(g.id,g)}return m}
 export function validateAnnualPopulationGroups(world,ledger){
  const m=groups(world);if(!m)return
+ validateGroupTotals(m,ledger)
+}
+function validateGroupTotals(m,ledger){
  const totals=new Map()
  for(const g of m.values()){if(!ledger.population.has(g.tileId))throw new RangeError('group outside ledger');totals.set(g.tileId,count((totals.get(g.tileId)??0)+g.population,'tile population'))}
  for(const [id,n] of ledger.population)if((totals.get(id)??0)!==n)throw new RangeError('group/ledger population mismatch')
@@ -15,7 +18,7 @@ export function validateAnnualPopulationGroups(world,ledger){
 export function updateAnnualPopulationGroups(openingWorld,closingWorld,openingLedger,closingLedger,requests,transfers,plan){
  const m=groups(openingWorld)
  if(!m){if(plan!==undefined)throw new RangeError('no existing group registry');return}
- validateAnnualPopulationGroups(openingWorld,openingLedger)
+ validateGroupTotals(m,openingLedger)
  validateReligiousPopulation(openingWorld)
  if(!plan||!Array.isArray(plan.vital)||!Array.isArray(plan.moves)||Object.keys(plan).some(k=>!['vital','moves'].includes(k)))throw new RangeError('explicit group allocation required')
  const closing=groups(closingWorld),vitals=new Map(),tiles=new Map()
