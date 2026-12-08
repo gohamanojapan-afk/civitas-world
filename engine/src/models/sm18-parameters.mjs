@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM18_PARAMETERS=[
   {
     "id": "SM18.contemporaryWeight",
@@ -177,4 +177,5 @@ export const SM18_PARAMETERS=[
     ]
   }
 ]
-export function sm18ParameterValues(overrides={}){validateParameterRegistry(SM18_PARAMETERS);const out=Object.fromEntries(SM18_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM18_PARAMETERS.find(p=>p.id==='SM18.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||((k.endsWith('HalfLife')||k==='evaluationInterval'||k==='eraWindow')&&v===0))throw new RangeError('invalid override');out[k]=v}if(Math.abs(Object.entries(out).filter(([k])=>k.endsWith('Weight')).reduce((s,[k,v])=>s+v,0)-1)>1e-12)throw new RangeError('weights must sum to one');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM18_PARAMETERS)
+export function sm18ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM18_PARAMETERS.find(p=>p.id==='SM18.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||((k.endsWith('HalfLife')||k==='evaluationInterval'||k==='eraWindow')&&v===0))throw new RangeError('invalid override');out[k]=v}if(Math.abs(Object.entries(out).filter(([k])=>k.endsWith('Weight')).reduce((s,[k,v])=>s+v,0)-1)>1e-12)throw new RangeError('weights must sum to one');return out}

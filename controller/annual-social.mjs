@@ -1,4 +1,4 @@
-import {configuredGovernanceAdjustment,configuredStateFormation} from '../engine/src/models/configured-government.mjs'
+import {configuredGovernanceAdjustment} from '../engine/src/models/configured-government.mjs'
 import {configuredPoliticalSupport} from '../engine/src/models/configured-ideology.mjs'
 import {configuredReligiousAdjustment} from '../engine/src/models/configured-religion.mjs'
 import {configuredAuthorityAfter} from '../engine/src/models/configured-persons.mjs'
@@ -79,7 +79,6 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={},ex
   const axes=[food,Math.min(1,capital/100),food,government.institutionTrust,social[1],food,social[2],c.preference]
   const prosperity=civilizationProsperity(axes,Array(8).fill(.125))
   const golden=configuredHistoricalLegacy({kind:'golden',active:p.golden.active,duration:p.golden.duration,score:prosperity,enter:policy.goldenEntry??.8,years:1})
-  const formation=configuredStateFormation({axes:[food,food,government.institutionTrust,1-fatigue,social[0],government.performanceLegitimacy],accumulatedYears:closing.year,base:.1,sensitivity:5,years:1,eligible:false})
   const significance=configuredHistoricalSignificance([food,authority,identity,Math.min(1,c.ethnicMemory),c.preference])
   // Law assessment reads realized supply, not potential harvest. Only an
   // observed change in shortage status is recorded. No automatic death,
@@ -94,7 +93,7 @@ export function applyAnnualSocialProfiles(opening,closing,proposals,policy={},ex
   }
   const selected=(policy.stateFormationReview||policy.majorEvents)?selectPrototypeStateReview({world:closing,tile:next,profile:{government,fatigue,social},food,residents:residentsByTile.get(id)??0,seed:closing.seed,year:closing.year,index}):null
   if(selected?.review){(closing.stateFormationReviews??=[]).push(selected.review);closing.annualChronicle.push(selected.event);index.pending.set(id,selected.review);index.eventIds.add(selected.event.eventId)}
-  next.annualSocial={government,social,support,faith:religion.faith,religiousTrust:religion.trust,religiousRelations:religion.relations,religiousMemory:religion.memory,authority,identity,diplomacy,fatigue,culture:c.preference,culturalAuthority:c.authority,memory:c.ethnicMemory,capital,currencyTrust:currency?.value??p.currencyTrust,peace,golden:{active:golden.active,duration:golden.duration},foodDisrupted:disrupted,prosperity,significance,formationProbability:selected?.probability??formation.probability}
+  next.annualSocial={government,social,support,faith:religion.faith,religiousTrust:religion.trust,religiousRelations:religion.relations,religiousMemory:religion.memory,authority,identity,diplomacy,fatigue,culture:c.preference,culturalAuthority:c.authority,memory:c.ethnicMemory,capital,currencyTrust:currency?.value??p.currencyTrust,peace,golden:{active:golden.active,duration:golden.duration},foodDisrupted:disrupted,prosperity,significance,formationProbability:selected?.probability??0}
   if(policy.majorEvents)applyPrototypeMajorEvents(closing,next,{selected,food,residents:residentsByTile.get(id)??0,profile:next.annualSocial,index})
  }
  if(policy.religiousTransitions!==undefined)applyPrototypeReligiousTransitions(closing,policy.religiousTransitions)

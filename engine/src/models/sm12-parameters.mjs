@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM12_PARAMETERS=[
   {
     "id": "SM12.relationRate",
@@ -145,4 +145,5 @@ export const SM12_PARAMETERS=[
     ]
   }
 ]
-export function sm12ParameterValues(overrides={}){validateParameterRegistry(SM12_PARAMETERS);const out=Object.fromEntries(SM12_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM12_PARAMETERS.find(p=>p.id==='SM12.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}for(const k of Object.keys(out).filter(k=>k.endsWith('YearsLow')))if(out[k]>out[k.replace(/Low$/,'High')])throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM12_PARAMETERS)
+export function sm12ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM12_PARAMETERS.find(p=>p.id==='SM12.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}for(const k of Object.keys(out).filter(k=>k.endsWith('YearsLow')))if(out[k]>out[k.replace(/Low$/,'High')])throw new RangeError('reversed range');return out}

@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM07_PARAMETERS=[
   {
     "id": "SM07.formationReference",
@@ -273,4 +273,5 @@ export const SM07_PARAMETERS=[
   ]
 }
 ]
-export function sm07ParameterValues(overrides={}){validateParameterRegistry(SM07_PARAMETERS);const out=Object.fromEntries(SM07_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM07_PARAMETERS.find(p=>p.id==='SM07.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM07_PARAMETERS)
+export function sm07ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM07_PARAMETERS.find(p=>p.id==='SM07.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}

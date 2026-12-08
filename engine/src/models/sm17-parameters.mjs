@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM17_PARAMETERS=[
   {
     "id": "SM17.creationMultiplier",
@@ -161,4 +161,5 @@ export const SM17_PARAMETERS=[
     ]
   }
 ]
-export function sm17ParameterValues(overrides={}){validateParameterRegistry(SM17_PARAMETERS);const out=Object.fromEntries(SM17_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM17_PARAMETERS.find(p=>p.id==='SM17.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||((k.endsWith('HalfLife')||k==='evaluationInterval'||k==='eraWindow')&&v===0))throw new RangeError('invalid override');out[k]=v}return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM17_PARAMETERS)
+export function sm17ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM17_PARAMETERS.find(p=>p.id==='SM17.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||((k.endsWith('HalfLife')||k==='evaluationInterval'||k==='eraWindow')&&v===0))throw new RangeError('invalid override');out[k]=v}return out}

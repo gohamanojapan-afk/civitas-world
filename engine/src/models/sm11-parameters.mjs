@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM11_PARAMETERS=[
   {
     "id": "SM11.integrationMultiplier",
@@ -161,4 +161,5 @@ export const SM11_PARAMETERS=[
     ]
   }
 ]
-export function sm11ParameterValues(overrides={}){validateParameterRegistry(SM11_PARAMETERS);const out=Object.fromEntries(SM11_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM11_PARAMETERS.find(p=>p.id==='SM11.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}for(const k of Object.keys(out).filter(k=>k.endsWith('YearsLow')))if(out[k]>out[k.replace(/Low$/,'High')])throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM11_PARAMETERS)
+export function sm11ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM11_PARAMETERS.find(p=>p.id==='SM11.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}for(const k of Object.keys(out).filter(k=>k.endsWith('YearsLow')))if(out[k]>out[k.replace(/Low$/,'High')])throw new RangeError('reversed range');return out}

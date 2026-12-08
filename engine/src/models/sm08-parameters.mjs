@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM08_PARAMETERS=[
   {
     "id": "SM08.affinityDistance",
@@ -161,4 +161,5 @@ export const SM08_PARAMETERS=[
     ]
   }
 ]
-export function sm08ParameterValues(overrides={}){validateParameterRegistry(SM08_PARAMETERS);const out=Object.fromEntries(SM08_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM08_PARAMETERS.find(p=>p.id==='SM08.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM08_PARAMETERS)
+export function sm08ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM08_PARAMETERS.find(p=>p.id==='SM08.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}

@@ -9,3 +9,13 @@ export function validateParameter(p){
 export function validateParameterRegistry(entries){
  const ids=new Set();for(const p of entries){validateParameter(p);if(ids.has(p.id))throw new RangeError('duplicate parameter');ids.add(p.id)}return true
 }
+
+// Static model reference data are validated once; each consumer receives
+// a fresh values object and retains its model-specific override checks.
+export function prepareParameterDefaults(entries,include=()=>true){
+ validateParameterRegistry(entries)
+ const defaults=Object.fromEntries(entries.filter(include).map(p=>[p.id.slice(5),p.value]))
+ for(const p of entries){for(const row of p.history)Object.freeze(row);Object.freeze(p.history);Object.freeze(p)}
+ Object.freeze(entries)
+ return Object.freeze(defaults)
+}

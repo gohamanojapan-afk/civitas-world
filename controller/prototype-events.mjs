@@ -14,6 +14,8 @@ export function selectPrototypeStateReview({world,tile,profile,food,residents,se
  const conditions=[{id:'unowned-tile',met:tile.legalOwnerId===null&&tile.effectiveControllerId===null}]
  const axes=[Math.min(1,residents/100),food,profile.government.institutionTrust,1-profile.fatigue,profile.social[0],profile.government.performanceLegitimacy]
  const eligibility=Object.values(required).every(Boolean)&&conditions.every(c=>c.met)
+ // Ineligible reviews always have zero hazard and cannot select an event.
+ if(!eligibility)return {probability:0,review:null}
  const result=configuredStateFormation({axes,accumulatedYears:year,base:.1,sensitivity:5,years:1,eligible:eligibility})
  const factors=Object.fromEntries(['population','economy','administration','security','cohesion','legitimacy'].map((k,i)=>[k,axes[i]]))
  const law=evaluateStateReligion('STATE-FORMATION',{factors,conditions,required,route:'indigenous-unification',hazardPerYear:-Math.log1p(-result.probability)})

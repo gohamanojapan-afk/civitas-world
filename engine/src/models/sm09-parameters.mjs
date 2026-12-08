@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM09_PARAMETERS=[
   {
     "id": "SM09.automaticSecularization",
@@ -177,4 +177,5 @@ export const SM09_PARAMETERS=[
     ]
   }
 ]
-export function sm09ParameterValues(overrides={}){validateParameterRegistry(SM09_PARAMETERS);const out=Object.fromEntries(SM09_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM09_PARAMETERS.find(p=>p.id==='SM09.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM09_PARAMETERS)
+export function sm09ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM09_PARAMETERS.find(p=>p.id==='SM09.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||k.endsWith('HalfLife')&&v===0)throw new RangeError('invalid override');out[k]=v}if(out.formationYearsLow>out.formationYearsHigh)throw new RangeError('reversed range');return out}

@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM03_PARAMETERS=[
   {
     "id": "SM03.premodernBirthLow",
@@ -321,4 +321,5 @@ export const SM03_PARAMETERS=[
   ]
 }
 ]
-export function sm03ParameterValues(overrides={}){validateParameterRegistry(SM03_PARAMETERS);const out=Object.fromEntries(SM03_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM03_PARAMETERS.find(p=>p.id==='SM03.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}for(const [a,b] of [['premodernBirthLow','premodernBirthHigh'],['premodernDeathLow','premodernDeathHigh'],['lowMortalityLow','lowMortalityHigh']])if(out[a]>out[b])throw new RangeError('reversed candidate range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM03_PARAMETERS)
+export function sm03ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM03_PARAMETERS.find(p=>p.id==='SM03.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}for(const [a,b] of [['premodernBirthLow','premodernBirthHigh'],['premodernDeathLow','premodernDeathHigh'],['lowMortalityLow','lowMortalityHigh']])if(out[a]>out[b])throw new RangeError('reversed candidate range');return out}

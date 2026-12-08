@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM13_PARAMETERS=[
   {
     "id": "SM13.fatigueMultiplier",
@@ -177,4 +177,5 @@ export const SM13_PARAMETERS=[
   ]
 }
 ]
-export function sm13ParameterValues(overrides={}){validateParameterRegistry(SM13_PARAMETERS);const out=Object.fromEntries(SM13_PARAMETERS.filter(p=>p.status!=='EXPERIMENTAL').map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM13_PARAMETERS.find(p=>p.id==='SM13.'+k);if(!p||p.status==='EXPERIMENTAL'||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.earlyResearchLow>out.earlyResearchHigh)throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM13_PARAMETERS,p=>p.status!=='EXPERIMENTAL')
+export function sm13ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM13_PARAMETERS.find(p=>p.id==='SM13.'+k);if(!p||p.status==='EXPERIMENTAL'||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.earlyResearchLow>out.earlyResearchHigh)throw new RangeError('reversed range');return out}
