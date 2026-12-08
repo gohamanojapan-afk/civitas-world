@@ -49,7 +49,7 @@ export function considerPrototypeOccupation(w,war,a,b,ta,tb,fa,fb){
  if(t.legalOwnerId!==loser.id||t.effectiveControllerId!==loser.id||draw(w.seed,w.year,war.id,'occupation-outcome')>=.05*Math.abs(fa-fb))return null
  return applyPrototypeOccupation(w,war,t,winner.id)
 }
-export function endPrototypeOccupations(w,war){
+export function endPrototypeOccupations(w,war,cededTileId=null){
  const tiles=new Map(w.tiles.map(t=>[t.id,t]))
  for(const r of w.entities.occupations??[])if(r.warId===war.id&&r.status==='active'){
   const t=tiles.get(r.tileId)
@@ -57,7 +57,7 @@ export function endPrototypeOccupations(w,war){
   t.effectiveControllerId=r.ownerId;r.status='ended';r.endedYear=w.year
   record(w,t,r,'occupation-ended')
   if(r.authorityContinuity)r.authorityContinuity.occupationEndedYear=w.year
-  if(r.restorationMovement?.status==='active'){r.restorationMovement.status='objective-achieved';r.restorationMovement.endedYear=w.year;recordRestoration(w,t,r,'occupation-restoration-achieved')}
+  if(r.restorationMovement?.status==='active'){const achieved=t.id!==cededTileId;r.restorationMovement.status=achieved?'objective-achieved':'objective-unresolved';r.restorationMovement.endedYear=w.year;recordRestoration(w,t,r,achieved?'occupation-restoration-achieved':'occupation-restoration-unresolved')}
  }
 }
 
