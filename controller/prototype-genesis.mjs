@@ -50,5 +50,6 @@ export function validateGenesisCities(world){
  const cities=new Map((world.entities.settlements??[]).map(s=>[s.id,s])),tiles=new Map(world.tiles.map(t=>[t.id,t])),authorities=new Map((world.entities.authorities??[]).map(a=>[a.id,a]))
  for(const c of rows){const city=cities.get(c.originalCityId),a=authorities.get(c.authorityId)
   if(!city||city.civilizationId!==c.id||city.tileId!==c.originTileId||!tiles.get(city.tileId)?.settlementIds?.includes(city.id)||!a||a.civilizationId!==c.id||!cities.has(a.seatSettlementId)||!Array.isArray(a.attributes)||a.attributes.length!==8||a.attributes.some(x=>!Number.isFinite(x)||x<0||x>100))throw Error('invalid genesis reference')
+  if(a.seatHistory!==undefined){let prior=c.originalCityId,year=-1;const decisions=new Set();if(!Array.isArray(a.seatHistory))throw Error('invalid authority seat history');for(const row of a.seatHistory){if(!Number.isSafeInteger(row.year)||row.year<=year||row.year>world.year||row.from!==prior||!cities.has(row.to)||row.from===row.to||!['relocate','return'].includes(row.kind)||typeof row.decisionId!=='string'||!row.decisionId||decisions.has(row.decisionId))throw Error('invalid authority seat history');prior=row.to;year=row.year;decisions.add(row.decisionId)}if(prior!==a.seatSettlementId)throw Error('authority seat history mismatch')}
  }
 }

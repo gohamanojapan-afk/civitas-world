@@ -39,3 +39,15 @@ test('return permits peaceful route without exclusive recognition',()=>{
  assert.equal(m.evaluateAuthorityReturn({...x,approved:false}).hazard,0);
  assert.throws(()=>m.evaluateAuthorityReturn({...x,originalCityId:'a'}));
 });
+
+import {applyPrototypeAuthorityDecisions} from '../../controller/prototype-civilization-history.mjs'
+test('approved authority relocation and return change seat without transferring sovereignty',()=>{
+ const profile={government:{institutionTrust:.8},foodDisrupted:false}
+ const w={year:4,tiles:[{id:'o',regionId:'r1',legalOwnerId:'n',effectiveControllerId:'n',annualSocial:profile},{id:'h',regionId:'r2',legalOwnerId:'host',effectiveControllerId:'host',annualSocial:profile}],entities:{civilizations:[{id:'c',originalCityId:'origin',authorityId:'a'}],authorities:[{id:'a',seatSettlementId:'origin'}],settlements:[{id:'origin',tileId:'o',population:10},{id:'hostcity',tileId:'h',population:10}],nations:[{id:'n',status:'active',originalCivilizationId:'c'},{id:'host',status:'active'}],wars:['1','2','3'].map(id=>({id,status:'ended',parties:['n','host']})),liberationRecords:['1','2','3'].map(warId=>({warId,civilizationId:'c',movementId:'m',status:'ended',outcome:'failure'}))},annualChronicle:[]}
+ const req={id:'decision',kind:'relocate',civilizationId:'c',targetSettlementId:'hostcity',movementId:'m',approved:true,hostApproved:true}
+ const insufficient=structuredClone(w);insufficient.entities.liberationRecords.pop();assert.throws(()=>applyPrototypeAuthorityDecisions(insufficient,[req]),/not eligible/)
+ assert.throws(()=>applyPrototypeAuthorityDecisions(w,[{...req,hostApproved:false}]),/conditions/)
+ const original=structuredClone(w.entities.civilizations)
+ applyPrototypeAuthorityDecisions(w,[req]);assert.equal(w.entities.authorities[0].seatSettlementId,'hostcity');assert.deepEqual(w.entities.civilizations,original);assert.equal(w.tiles[0].legalOwnerId,'n')
+ w.year++;applyPrototypeAuthorityDecisions(w,[{...req,id:'return',kind:'return',targetSettlementId:'origin'}]);assert.equal(w.entities.authorities[0].seatSettlementId,'origin');assert.equal(w.entities.authorities[0].seatHistory.length,2);assert.equal(w.annualChronicle.at(-1).automaticSovereigntyChange,false)
+})
