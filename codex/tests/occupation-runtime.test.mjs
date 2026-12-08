@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {applyPrototypeOccupation,considerPrototypeOccupation,validatePrototypeOccupation,updatePrototypeOccupationAdministration} from '../../controller/prototype-occupation.mjs';
+import {applyPrototypeOccupation,considerPrototypeOccupation,validatePrototypeOccupation,updatePrototypeOccupationAdministration,endPrototypeOccupations} from '../../controller/prototype-occupation.mjs';
 import {applyPrototypeInternational} from '../../controller/prototype-international.mjs';
 import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs';
 import {createAnnualSocialProfile} from '../../controller/annual-social.mjs';
@@ -41,4 +41,13 @@ test('original city can be occupied while lineage and authority remain distinct'
  const capacity=o.administration.capacity;w.year++;ta.annualSocial.foodDisrupted=true;updatePrototypeOccupationAdministration(w);
  assert.ok(o.administration.capacity>capacity);assert.equal(o.administration.serviceCapacity,0);
  applyPrototypeInternational(w,[],{warEffects:true});assert.equal(o.status,'ended');assert.equal(o.authorityContinuity.occupationEndedYear,w.year);assert.deepEqual(w.entities.authorities,before);
+});
+test('civic restoration arises separately and cession does not falsely mark success',()=>{
+ const w=fixture(),t=w.tiles[0],war=w.entities.wars[0];t.annualSocial.foodDisrupted=true;t.annualSocial.social=Array(6).fill(1);t.annualSocial.identity=1;
+ const o=applyPrototypeOccupation(w,war,t,'b');
+ for(let y=3;y<2000;y++){w.year=y;updatePrototypeOccupationAdministration(w);if(o.restorationMovement)break}
+ assert.ok(o.restorationMovement);assert.equal(o.restorationMovement.status,'active');assert.equal(t.legalOwnerId,'a');assert.equal(t.effectiveControllerId,'b');
+ const copy=structuredClone(w);endPrototypeOccupations(copy,copy.entities.wars[0],'a');
+ assert.equal(copy.entities.occupations[0].restorationMovement.status,'objective-unresolved');
+ endPrototypeOccupations(w,war);assert.equal(o.restorationMovement.status,'objective-achieved');assert.equal(t.effectiveControllerId,'a');
 });
