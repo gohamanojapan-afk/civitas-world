@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM06_PARAMETERS=[
   {
     "id": "SM06.currencyTrustHalfLife",
@@ -289,4 +289,5 @@ export const SM06_PARAMETERS=[
   ]
 }
 ]
-export function sm06ParameterValues(overrides={}){validateParameterRegistry(SM06_PARAMETERS);const out=Object.fromEntries(SM06_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM06_PARAMETERS.find(p=>p.id==='SM06.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.policyDelayLow>out.policyDelayHigh||out.currencyTrustHalfLife<=0||out.internationalCurrencyHalfLife<=0)throw new RangeError('invalid duration');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM06_PARAMETERS)
+export function sm06ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM06_PARAMETERS.find(p=>p.id==='SM06.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.policyDelayLow>out.policyDelayHigh||out.currencyTrustHalfLife<=0||out.internationalCurrencyHalfLife<=0)throw new RangeError('invalid duration');return out}

@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM15_PARAMETERS=[
   {
     "id": "SM15.earlyResearchLow",
@@ -161,4 +161,5 @@ export const SM15_PARAMETERS=[
     ]
   }
 ]
-export function sm15ParameterValues(overrides={}){validateParameterRegistry(SM15_PARAMETERS);const out=Object.fromEntries(SM15_PARAMETERS.filter(p=>p.status!=='EXPERIMENTAL').map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM15_PARAMETERS.find(p=>p.id==='SM15.'+k);if(!p||p.status==='EXPERIMENTAL'||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.earlyResearchLow>out.earlyResearchHigh)throw new RangeError('reversed range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM15_PARAMETERS,p=>p.status!=='EXPERIMENTAL')
+export function sm15ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM15_PARAMETERS.find(p=>p.id==='SM15.'+k);if(!p||p.status==='EXPERIMENTAL'||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.earlyResearchLow>out.earlyResearchHigh)throw new RangeError('reversed range');return out}

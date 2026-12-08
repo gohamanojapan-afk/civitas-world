@@ -1,5 +1,5 @@
 // SM05 §67: original provisional values; bounds are provisional engineering constraints.
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM05_PARAMETERS = [
   {
     "id": "SM05.agglomeration",
@@ -258,4 +258,5 @@ export const SM05_PARAMETERS = [
   ]
 }
 ]
-export function sm05ParameterValues(overrides={}){validateParameterRegistry(SM05_PARAMETERS);const out=Object.fromEntries(SM05_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM05_PARAMETERS.find(p=>p.id==='SM05.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM05_PARAMETERS)
+export function sm05ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM05_PARAMETERS.find(p=>p.id==='SM05.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}return out}

@@ -218,3 +218,5 @@ Integrated 223: preserve original-state identity on peaceful absorption of ordin
 223 final CI 48182403788 (882/882), 48182403735 (952/952), browser 48182403654 and Pages 48182403364 passed. Ten-year natural emergence: 784 markets, 4743 industries, 4 commodity currencies, zero firms/banks. 224 starts 100-year full world integration with periodic validation and save/restart at 50/100; no new laws. Pending.
 
 224 regular regression and Pages all passed (numerical 882/882, Codex 952/952); 100-year run remains in progress, live log API unavailable. 225 large disk checkpoint streamed encoding prevents nested whole-history JSON strings, retains exact journal and existing checksum/atomicity; old saves still readable. No additional world law. CI pending.
+
+226: remaining seven static parameter registries reuse validated defaults; exact population cohort summation and oldest cohort addition, closing ID index reused with all closing cohort/ledger totals checked. No altered laws or stochastic rates. CI pending.

@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM02_PARAMETERS=[
   {
     "id": "SM02.earthRadius",
@@ -129,4 +129,5 @@ export const SM02_PARAMETERS=[
     ]
   }
 ]
-export function sm02ParameterValues(overrides={}){validateParameterRegistry(SM02_PARAMETERS);const out=Object.fromEntries(SM02_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM02_PARAMETERS.find(p=>p.id==='SM02.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.landConversionLow>out.landConversionHigh||out.infrastructureDecayLow>out.infrastructureDecayHigh)throw new RangeError('reversed candidate range');return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM02_PARAMETERS)
+export function sm02ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM02_PARAMETERS.find(p=>p.id==='SM02.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max)throw new RangeError('invalid override');out[k]=v}if(out.landConversionLow>out.landConversionHigh||out.infrastructureDecayLow>out.infrastructureDecayHigh)throw new RangeError('reversed candidate range');return out}

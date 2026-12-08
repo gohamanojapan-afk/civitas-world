@@ -4,7 +4,10 @@ import {populationAfterFlows,ageOneYear} from '../engine/src/models/sm03.mjs'
 // SM03 §§1–6,15–25. Existing mutually exclusive groups, optional single-year
 // cohorts (oldest open-ended). Group allocation is explicit and authorized.
 // Group totals are subordinate to the permanent-tile population ledger.
-const sum=a=>a.reduce((s,v)=>count(s+count(v,'population'),'population sum'),0)
+// All terms are nonnegative safe integers. A single final sum check
+// detects overflow; no cancellation or intermediate unsafe value can
+// return to the valid range. Preserve per-term validation.
+function sum(a){let n=0;for(let i=0;i<a.length;i++)if(i in a)n+=count(a[i],'population');return count(n,'population sum')}
 function groups(world){const rows=world.entities?.populationGroups;if(rows===undefined)return null;if(!Array.isArray(rows))throw new RangeError('invalid group registry');if(!rows.length)return null;const m=new Map(),tiles=new Set(world.tiles.map(t=>t.id));for(const g of rows){if(typeof g.id!=='string'||!g.id||m.has(g.id)||!tiles.has(g.tileId))throw new RangeError('invalid group identity');count(g.population,'group population');if(g.cohorts!==undefined&&(!Array.isArray(g.cohorts)||g.cohorts.length<76||sum(g.cohorts)!==g.population))throw new RangeError('invalid cohorts');m.set(g.id,g)}return m}
 export function validateAnnualPopulationGroups(world,ledger){
  const m=groups(world);if(!m)return
@@ -42,6 +45,9 @@ export function updateAnnualPopulationGroups(openingWorld,closingWorld,openingLe
  }
  for(const k of new Set([...expected.keys(),...actual.keys()]))if((expected.get(k)??0)!==(actual.get(k)??0))throw new RangeError('group migration totals mismatch')
  for(const [id,r] of vitals){const g=closing.get(id);applyReligiousVitalFlows(g,r.births,r.deaths);g.population=populationAfterFlows({population:g.population,births:r.births,deaths:r.deaths,arrivals:0,departures:0});if(g.cohorts!==undefined){if(!Array.isArray(r.cohortDeaths)||r.cohortDeaths.length!==g.cohorts.length||sum(r.cohortDeaths)!==r.deaths)throw new RangeError('cohort death mismatch');g.cohorts=ageOneYear(g.cohorts.map((v,i)=>count(v-r.cohortDeaths[i],'survivors')),r.births)}else if(r.cohortDeaths!==undefined)throw new RangeError('unexpected cohort deaths')}
- validateAnnualPopulationGroups(closingWorld,closingLedger)
+ // The registry has not changed membership; reuse the validated ID index,
+ // but still check all closing cohort totals and the physical ledger.
+ for(const g of closing.values()){count(g.population,'group population');if(g.cohorts!==undefined&&sum(g.cohorts)!==g.population)throw new RangeError('invalid cohorts')}
+ validateGroupTotals(closing,closingLedger)
  validateReligiousPopulation(closingWorld)
 }

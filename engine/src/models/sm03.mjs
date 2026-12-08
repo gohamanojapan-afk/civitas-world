@@ -65,7 +65,7 @@ export function socialIntegration(axes,years){if(axes.length!==6)throw new Range
 export function ethnicFormationScore(values,weights){if(values.length!==5||weights.length!==5||values.some(v=>!Number.isFinite(v)||v<0||v>100))throw new RangeError('invalid formation inputs');return weightedMean(values,weights)}
 
 // §3: annual single-year cohorts, final bin is open-ended; survivors supplied externally.
-export function ageOneYear(survivors,births){if(survivors.length<76)throw new RangeError('single-year cohorts through at least age 75 required');count(births,'births');survivors.forEach(v=>count(v,'survivors'));const next=[births,...survivors.slice(0,-1)];const last=next.length-1;next[last]=count(Number(BigInt(next[last])+BigInt(survivors[last])),'oldest cohort');return next}
+export function ageOneYear(survivors,births){if(survivors.length<76)throw new RangeError('single-year cohorts through at least age 75 required');count(births,'births');survivors.forEach(v=>count(v,'survivors'));const next=[births,...survivors.slice(0,-1)];const last=next.length-1;next[last]=count(next[last]+survivors[last],'oldest cohort');return next}
 export function ageBandTotals(cohorts){if(cohorts.length<76)throw new RangeError('insufficient age resolution');const sums=Array(6).fill(0n);cohorts.forEach((v,i)=>{sums[Math.min(5,Math.floor(i/15))]+=BigInt(count(v,'cohort'))});return sums.map(v=>count(Number(v),'age band'))}
 // §5: baseline hazard multiplied by health modifier plus additional hazards.
 export function mortalityHazards(baseline,healthModifier,additional){return [nn(nn(baseline)*nn(healthModifier)),...additional.map(nn)]}

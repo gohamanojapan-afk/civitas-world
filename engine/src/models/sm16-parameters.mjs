@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM16_PARAMETERS=[
   {
     "id": "SM16.forestRegeneration",
@@ -49,4 +49,5 @@ export const SM16_PARAMETERS=[
     ]
   }
 ]
-export function sm16ParameterValues(overrides={}){validateParameterRegistry(SM16_PARAMETERS);const out=Object.fromEntries(SM16_PARAMETERS.map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){const p=SM16_PARAMETERS.find(p=>p.id==='SM16.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||((k.endsWith('HalfLife')||k==='evaluationInterval'||k==='eraWindow')&&v===0))throw new RangeError('invalid override');out[k]=v}return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM16_PARAMETERS)
+export function sm16ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){const p=SM16_PARAMETERS.find(p=>p.id==='SM16.'+k);if(!p||!Number.isFinite(v)||v<p.min||v>p.max||((k.endsWith('HalfLife')||k==='evaluationInterval'||k==='eraWindow')&&v===0))throw new RangeError('invalid override');out[k]=v}return out}

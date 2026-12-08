@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "Integrated 225",
+  "phase": "Integrated 226",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Obtain 224 long-run logs when available; verify 225 streamed save/restart on full world before rerun if necessary.",
+  "next": "Verify 225–226, inspect 224 100-year run and controlled clone results; use failure evidence rather than new features.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -76,7 +76,8 @@
     "220 final six CI passed; social stage 6.390s baseline to 2.061/1.887/3.058s and global 10.578/10.008/15.783s/year, CI runner variance; no firms/banks/currencies in ten years. 221 detached plain world copier with native fallback, preserves aliases/cycles and mutable isolation. 222 actual distinct counterparty circulation over provisional five-year window for opt-in early economies, community banking allowed among unowned/unoccupied communities, one-good retained firm circulation threshold; no stock creation. Market/industry/circulation counts logged. CI pending.",
     "223: original-state peaceful integration can absorb ordinary state while preserving original identity; negotiated loss of original-state territory requires actual occupation, consent and connected remainder (no two-original-state cession). Wars register liberation objective only when actual original city held by opposing party at opening; ended peace assesses final legal/effective control as success/failure/unresolved, no ordinary war fabricated into failure. CI pending. Autonomous recovery of original city depends on territorial transitions; no combat simulation.",
     "223 final all six requested CI success; Codex 952/952, numerical 882/882, browser and Pages passed. Full world 10-year markets 784, industries 4743, currencies 4, firms/banks zero. Native worldClone mean 2048ms at 220; dedicated 1479/1641/1731ms at 221–223 (different runners; not controlled). 224 adds independent 100-year all-policy stress workflow, validates every ten years, restarts at 50 and 100, logs institutions and stage timing per year, same-runner alternating clone comparison at year10. Long run not yet verified.",
-    "224 short CI all successful; 100-year run 48186228187 in progress, job log API 404 BlobNotFound (not a test failure). 10-year 10.063s/year, clone 1.247s, social 1.861s; 784 markets, 4743 industries, 4 currencies, no firms/banks. 225 addresses foreseeable v1 nested JSON string size/memory limit: large disk checkpoints stream bounded root/entity arrays and individual full journal fingerprints, ordered SHA256, verified temporary file, atomic rename, old v1 compatibility. Browser IndexedDB and public in-memory v1 codecs unchanged. CI pending; long run remains on 224."
+    "224 short CI all successful; 100-year run 48186228187 in progress, job log API 404 BlobNotFound (not a test failure). 10-year 10.063s/year, clone 1.247s, social 1.861s; 784 markets, 4743 industries, 4 currencies, no firms/banks. 225 addresses foreseeable v1 nested JSON string size/memory limit: large disk checkpoints stream bounded root/entity arrays and individual full journal fingerprints, ordered SHA256, verified temporary file, atomic rename, old v1 compatibility. Browser IndexedDB and public in-memory v1 codecs unchanged. CI pending; long run remains on 224.",
+    "226 reuses already validated immutable parameter defaults for the remaining seven SM02–18 registries, preserves override checks; exact safe-integer age75+ sum, cohort sum single final overflow check, reuse closing group ID index after unchanged membership. No numerical approximation or altered event probability. CI pending."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,

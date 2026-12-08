@@ -1,4 +1,4 @@
-import {validateParameterRegistry} from './parameter-contract.mjs'
+import {prepareParameterDefaults} from './parameter-contract.mjs'
 export const SM04_PARAMETERS=[
   {
     "id": "SM04.adultEnergy",
@@ -131,4 +131,5 @@ export const SM04_PARAMETERS=[
     ]
   }
 ]
-export function sm04ParameterValues(overrides={}){validateParameterRegistry(SM04_PARAMETERS);const out=Object.fromEntries(SM04_PARAMETERS.filter(p=>!p.supersededBy).map(p=>[p.id.slice(5),p.value]));for(const [k,v] of Object.entries(overrides)){if(!Object.hasOwn(out,k)||!Number.isFinite(v)||v<0)throw new RangeError('invalid override');out[k]=v}return out}
+const DEFAULT_VALUES=prepareParameterDefaults(SM04_PARAMETERS,p=>!p.supersededBy)
+export function sm04ParameterValues(overrides={}){const out={...DEFAULT_VALUES};for(const [k,v] of Object.entries(overrides)){if(!Object.hasOwn(out,k)||!Number.isFinite(v)||v<0)throw new RangeError('invalid override');out[k]=v}return out}
