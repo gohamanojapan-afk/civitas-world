@@ -139,7 +139,7 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
    }
    const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'},...(concession?[{id:'mutual-boundary-adjustment',domain:'territory'}]:[])],conditions:gate('mutual-acceptance',accepted)})
    if(law.eligible&&law.effects.includes('propose-peace-terms')){
-    endPrototypeOccupations(w,war)
+    endPrototypeOccupations(w,war,concession?.border.id??null)
     war.status='ended';war.endedYear=w.year
     if(concession){const {loser,winner,border}=concession;loser.tileIds=loser.tileIds.filter(id=>id!==border.id);winner.tileIds=[...winner.tileIds,border.id].sort();border.legalOwnerId=winner.id;border.effectiveControllerId=winner.id;used.add(loser.id);used.add(winner.id);record(w,'peace-boundary-changed',[loser.id,winner.id,border.id],law,{warId:war.id},index)}
     record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:!!concession},index)
