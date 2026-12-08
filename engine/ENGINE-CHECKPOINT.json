@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "Integrated 222",
+  "phase": "Integrated 223",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Verify 221–222 CI and phase timings, actual emergence counts, liberation outcomes and longer runtime.",
+  "next": "Verify 221–223 latest numerical/Codex/browser/Pages and clone timings; improve full-world long-run and observed economic/authority emergence.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -73,7 +73,8 @@
     "217 follow-up: controller phase timings collected by existing global 10-year benchmark, no extra full-world run. Benchmark now explicitly enables domestic trade, commodity money, community firms and commodity banking; logs realized institution counts. This changes scenario conditions relative to previous baseline, so do not attribute timing difference solely to optimization. CI pending.",
     "217 final six requested CI successful; full economic-policy world 10 years 18.833s/year, firms/banks/currencies zero; mean controller 13.181s, social 6.390s, clone 1.944s. 218 validates/freezes ten static social parameter registries at module initialization and reuses scalar defaults while preserving fresh return objects and override validation. Skip mathematically zero ineligible formation reviews and duplicate diagnostic. 219 adds opt-in reciprocal pre-state community barter and provisional 1.25-year reserve demand, existing institutions and trust required, no occupation or sovereign title inferred. Browser/new global test enabled. No guaranteed institution count. CI pending.",
     "220 adds provisional seeded autonomous authority relocation and return decisions using viable own-lineage state hosts, existing verified three-failure liberation records and separate consent draws; explicit annual decisions take precedence. No automatically generated liberation records or external-state consent. CI pending.",
-    "220 final six CI passed; social stage 6.390s baseline to 2.061/1.887/3.058s and global 10.578/10.008/15.783s/year, CI runner variance; no firms/banks/currencies in ten years. 221 detached plain world copier with native fallback, preserves aliases/cycles and mutable isolation. 222 actual distinct counterparty circulation over provisional five-year window for opt-in early economies, community banking allowed among unowned/unoccupied communities, one-good retained firm circulation threshold; no stock creation. Market/industry/circulation counts logged. CI pending."
+    "220 final six CI passed; social stage 6.390s baseline to 2.061/1.887/3.058s and global 10.578/10.008/15.783s/year, CI runner variance; no firms/banks/currencies in ten years. 221 detached plain world copier with native fallback, preserves aliases/cycles and mutable isolation. 222 actual distinct counterparty circulation over provisional five-year window for opt-in early economies, community banking allowed among unowned/unoccupied communities, one-good retained firm circulation threshold; no stock creation. Market/industry/circulation counts logged. CI pending.",
+    "223: original-state peaceful integration can absorb ordinary state while preserving original identity; negotiated loss of original-state territory requires actual occupation, consent and connected remainder (no two-original-state cession). Wars register liberation objective only when actual original city held by opposing party at opening; ended peace assesses final legal/effective control as success/failure/unresolved, no ordinary war fabricated into failure. CI pending. Autonomous recovery of original city depends on territorial transitions; no combat simulation."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,

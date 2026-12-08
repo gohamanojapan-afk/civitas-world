@@ -1,4 +1,4 @@
-import {considerPrototypeOccupation,endPrototypeOccupations,updatePrototypeOccupationAdministration} from './prototype-occupation.mjs'
+import {considerPrototypeOccupation,endPrototypeOccupations,updatePrototypeOccupationAdministration,registerPrototypeLiberationObjectives,recordPrototypeLiberationOutcomes} from './prototype-occupation.mjs'
 import {prototypeTransportCapacity} from './prototype-investment.mjs'
 import {createRegionPartition,reconcileRegionSovereignty,mergeCompatibleSmallRegions,applyTileOwnedPartition} from '../world/region-partition.mjs'
 import {configuredOriginalLineageAssessment} from '../engine/src/models/configured-persons.mjs'
@@ -212,19 +212,20 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
    const fatigue=avg([...aa,...bb],t=>t.annualSocial.fatigue)
    const accepted=draw(w.seed,w.year,key,'peace-a')<fatigue&&draw(w.seed,w.year,key,'peace-b')<fatigue
    // An independently accepted negotiated boundary adjustment, not a battle
-   // outcome or automatic annexation. Protect original cities and keep the
-   // losing state's remainder connected. Provisional decision mapping.
+   // outcome or automatic annexation. Original-state losses require actual
+   // occupation and a connected surviving state. No two-original-state cession.
    let concession=null
-   if(warEffects&&accepted&&!a.originalCivilizationId&&!b.originalCivilizationId&&!used.has(a.id)&&!used.has(b.id)){
+   if(warEffects&&accepted&&!used.has(a.id)&&!used.has(b.id)){
     const fa=avg(aa,t=>t.annualSocial.fatigue),fb=avg(bb,t=>t.annualSocial.fatigue)
     const [loser,winner,border]=fa>fb?[a,b,ta]:[b,a,tb]
-    if((border.effectiveControllerId===loser.id||border.effectiveControllerId===winner.id&&(w.entities.occupations??[]).some(o=>o.status==='active'&&o.warId===war.id&&o.tileId===border.id))&&Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(tileById,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
+    if((!loser.originalCivilizationId||border.effectiveControllerId===winner.id)&&(!winner.originalCivilizationId||!loser.originalCivilizationId)&&(border.effectiveControllerId===loser.id||border.effectiveControllerId===winner.id&&(w.entities.occupations??[]).some(o=>o.status==='active'&&o.warId===war.id&&o.tileId===border.id))&&Math.abs(fa-fb)>.2&&loser.tileIds.length>1&&connected(tileById,loser.tileIds.filter(id=>id!==border.id))&&draw(w.seed,w.year,key,'boundary-consent')<.25)concession={loser,winner,border}
    }
    const law=evaluatePeaceTerms({warId:war.id,terms:[{id:'ceasefire',domain:'military'},...(concession?[{id:'mutual-boundary-adjustment',domain:'territory'}]:[])],conditions:gate('mutual-acceptance',accepted)})
    if(law.eligible&&law.effects.includes('propose-peace-terms')){
     endPrototypeOccupations(w,war,concession?.border.id??null)
     war.status='ended';war.endedYear=w.year
     if(concession){const {loser,winner,border}=concession;loser.tileIds=loser.tileIds.filter(id=>id!==border.id);winner.tileIds=[...winner.tileIds,border.id].sort();border.legalOwnerId=winner.id;border.effectiveControllerId=winner.id;used.add(loser.id);used.add(winner.id);record(w,'peace-boundary-changed',[loser.id,winner.id,border.id],law,{warId:war.id},index)}
+    recordPrototypeLiberationOutcomes(w,war)
     record(w,'peace-concluded',[a.id,b.id],law,{warId:war.id,territoryChanged:!!concession},index)
    }else if(warEffects&&!used.has(a.id)&&!used.has(b.id)){
     if(considerPrototypeOccupation(w,war,a,b,ta,tb,avg(aa,t=>t.annualSocial.fatigue),avg(bb,t=>t.annualSocial.fatigue))){used.add(a.id);used.add(b.id)}
@@ -235,12 +236,12 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
   const utility=treatyUtility(benefit,cost,risk)
   const acceptA=draw(w.seed,w.year,key,'accept-a')<bounded((utility+1)/2),acceptB=draw(w.seed,w.year,key,'accept-b')<bounded((utility+1)/2)
   const treaty=evaluateDiplomacy('TREATY',{factors:{benefit,cost,risk},conditions:gate('mutual-consent',!r.treatyId&&acceptA&&acceptB&&utility>0),hazardPerYear:.1})
-  const integration=evaluateIntegrationDynasty('INTEGRATION',{factors:{integrationUtility:utility},conditions:gate('peaceful-neighbors',!a.originalCivilizationId&&!b.originalCivilizationId&&r.value>0&&!!r.treatyId&&!wars.some(x=>x.status==='active'&&(x.parties.includes(a.id)||x.parties.includes(b.id)))),required:{qualification:true,memberApproval:acceptB,domesticRatification:acceptA},routes:['economic'],hazardPerYear:rate(configuredIntegrationProbability({eligible:true,utility,base:.025,years:1}))})
+  const integration=evaluateIntegrationDynasty('INTEGRATION',{factors:{integrationUtility:utility},conditions:gate('peaceful-neighbors',!(a.originalCivilizationId&&b.originalCivilizationId)&&r.value>0&&!!r.treatyId&&!wars.some(x=>x.status==='active'&&(x.parties.includes(a.id)||x.parties.includes(b.id)))),required:{qualification:true,memberApproval:acceptB,domesticRatification:acceptA},routes:['economic'],hazardPerYear:rate(configuredIntegrationProbability({eligible:true,utility,base:.025,years:1}))})
   const crisis=bounded(1-leg),warLaw=evaluateDiplomacy('WAR',{factors:{diplomaticCrisis:risk,politicalDemand:crisis,negotiationFailure:Number(!acceptA&&!acceptB),warCost:cost,domesticSupport:crisis,leaderJudgment:risk},conditions:gate('unresolved-crisis',r.value<0&&crisis>.5&&!acceptA&&!acceptB),hazardPerYear:.05*crisis})
   const chosen=select(w,key,[treaty,integration,warLaw]);if(!chosen)continue
   if(chosen.lawId===treaty.lawId){const id=uid('treaty',key,w.year);treaties.push({id,parties:r.parties,kind:'barter',formedYear:w.year,status:'active'});r.treatyId=id;record(w,'treaty-formed',[a.id,b.id],treaty,{treatyId:id},index)}
-  else if(chosen.lawId===integration.lawId){if(merge(w,a,b,integration,index)){used.add(a.id);used.add(b.id);for(const t of treaties)if(t.status==='active'&&t.parties.includes(b.id)){t.status='ended';t.endedYear=w.year}for(const rel of relations)if(rel.parties.includes(b.id))rel.treatyId=null}}
-  else{const id=uid('war',key,w.year);wars.push({id,pairId:key,parties:r.parties,startYear:w.year,status:'active'});if(r.treatyId){const t=treaties.find(t=>t.id===r.treatyId);if(t){t.status='ended';t.endedYear=w.year}r.treatyId=null}for(const t of [...aa,...bb])t.annualSocial.peace=0;record(w,'war-started',[a.id,b.id],warLaw,{warId:id},index)}
+  else if(chosen.lawId===integration.lawId){const [survivor,absorbed]=b.originalCivilizationId?[b,a]:[a,b];if(merge(w,survivor,absorbed,integration,index)){used.add(a.id);used.add(b.id);for(const t of treaties)if(t.status==='active'&&t.parties.includes(absorbed.id)){t.status='ended';t.endedYear=w.year}for(const rel of relations)if(rel.parties.includes(absorbed.id))rel.treatyId=null}}
+  else{const id=uid('war',key,w.year);const newWar={id,pairId:key,parties:r.parties,startYear:w.year,status:'active'};registerPrototypeLiberationObjectives(w,newWar);wars.push(newWar);if(r.treatyId){const t=treaties.find(t=>t.id===r.treatyId);if(t){t.status='ended';t.endedYear=w.year}r.treatyId=null}for(const t of [...aa,...bb])t.annualSocial.peace=0;record(w,'war-started',[a.id,b.id],warLaw,{warId:id},index)}
  }
  // A movement must predate establishment; only connected residual states.
  for(const n of active(w)){

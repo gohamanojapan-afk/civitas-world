@@ -112,3 +112,32 @@ function recordRestoration(w,t,r,kind){
  const regionIds=t.regionId?[t.regionId]:[]
  w.annualChronicle.push({...describeHistoricalEvent({eventId:uid(kind,t.id,w.year),start:w.year,end:w.year,fields:['politics'],regionIds,affectedRegionIds:regionIds,subjectIds:[r.restorationMovement.id,r.ownerId,r.controllerId,t.id]}),kind,assessmentLawId:r.restorationMovement.assessmentLawId,occupationId:r.id,automaticSovereigntyChange:false})
 }
+
+// A liberation objective exists only if an original state's historic city
+// is actually controlled by its opponent at war opening. Ordinary wars
+// and ordinary occupation endings do not count as failed liberation.
+export function registerPrototypeLiberationObjectives(w,war){
+ if(war.status!=='active'||war.startYear!==w.year)throw RangeError('liberation objective requires new war')
+ const tiles=new Map(w.tiles.map(t=>[t.id,t]))
+ const objectives=[]
+ for(const lineage of w.entities.civilizations??[]){
+  const t=tiles.get(lineage.originTileId),state=(w.entities.nations??[]).find(n=>n.status==='active'&&n.originalCivilizationId===lineage.id&&war.parties.includes(n.id))
+  if(!t||!state||!war.parties.includes(t.effectiveControllerId)||t.effectiveControllerId===state.id)continue
+  objectives.push({civilizationId:lineage.id,movementId:uid('original-city-liberation',lineage.id),tileId:t.id,claimantStateId:state.id,opponentStateId:t.effectiveControllerId})
+ }
+ if(objectives.length)war.liberationObjectives=objectives
+}
+export function recordPrototypeLiberationOutcomes(w,war){
+ if(war.status!=='ended'||war.endedYear!==w.year)throw RangeError('liberation outcome requires ended war')
+ const tiles=new Map(w.tiles.map(t=>[t.id,t]))
+ for(const o of war.liberationObjectives??[]){
+  const t=tiles.get(o.tileId)
+  if(!t||!war.parties.includes(o.claimantStateId)||!war.parties.includes(o.opponentStateId)||o.claimantStateId===o.opponentStateId)throw RangeError('invalid liberation objective')
+  const outcome=t.effectiveControllerId===o.claimantStateId&&t.legalOwnerId===o.claimantStateId?'success':t.effectiveControllerId===o.opponentStateId&&t.legalOwnerId===o.opponentStateId?'failure':'unresolved'
+  const records=w.entities.liberationRecords??=[]
+  if(records.some(r=>r.warId===war.id&&r.movementId===o.movementId))throw RangeError('duplicate liberation outcome')
+  records.push({warId:war.id,movementId:o.movementId,civilizationId:o.civilizationId,status:'ended',outcome,endedYear:w.year,objectiveTileId:o.tileId})
+  const regionIds=t.regionId?[t.regionId]:[]
+  w.annualChronicle.push({...describeHistoricalEvent({eventId:uid('liberation-outcome',war.id,o.movementId),start:w.year,end:w.year,fields:['state','politics'],regionIds,affectedRegionIds:regionIds,subjectIds:[o.civilizationId,o.claimantStateId,o.opponentStateId,t.id]}),kind:'liberation-outcome',assessmentLawId:'prototype-observed-liberation-outcome',warId:war.id,outcome,automaticAuthorityTransfer:false})
+ }
+}

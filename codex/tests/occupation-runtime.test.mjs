@@ -59,3 +59,20 @@ test('old legal-owner barter does not automatically authorize occupied-territory
  assert.equal(planPrototypeBarter(w,ledger,1).exchanges.length,0);
  assert.equal(ledger.food.get('a'),1000);
 });
+
+import {registerPrototypeLiberationObjectives,recordPrototypeLiberationOutcomes} from '../../controller/prototype-occupation.mjs'
+test('only actual original-city liberation objectives generate ended outcomes',()=>{
+ const w=fixture();w.entities.civilizations=[{id:'c',originTileId:'b',originalCityId:'original',authorityId:'authority'}];w.entities.nations[0].originalCivilizationId='c'
+ const war=w.entities.wars[0];war.startYear=w.year;registerPrototypeLiberationObjectives(w,war)
+ assert.equal(war.liberationObjectives.length,1);assert.equal(war.liberationObjectives[0].claimantStateId,'a')
+ assert.throws(()=>recordPrototypeLiberationOutcomes(w,war),/ended/)
+ w.year++;war.status='ended';war.endedYear=w.year;recordPrototypeLiberationOutcomes(w,war)
+ assert.equal(w.entities.liberationRecords[0].outcome,'failure');assert.equal(w.entities.liberationRecords[0].warId,'war')
+ assert.throws(()=>recordPrototypeLiberationOutcomes(w,war),/duplicate/)
+ const next={id:'next',parties:['a','b'],status:'active',startYear:w.year};registerPrototypeLiberationObjectives(w,next)
+ w.year++;next.status='ended';next.endedYear=w.year;w.tiles[1].legalOwnerId='a';w.tiles[1].effectiveControllerId='a'
+ recordPrototypeLiberationOutcomes(w,next);assert.equal(w.entities.liberationRecords[1].outcome,'success')
+ const ordinary={id:'ordinary',parties:['a','b'],status:'active',startYear:w.year};registerPrototypeLiberationObjectives(w,ordinary)
+ assert.equal(ordinary.liberationObjectives,undefined)
+ ordinary.status='ended';ordinary.endedYear=w.year;recordPrototypeLiberationOutcomes(w,ordinary);assert.equal(w.entities.liberationRecords.length,2)
+})
