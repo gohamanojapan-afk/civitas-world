@@ -109,8 +109,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
- if(enterprises.length||(nextWorld.entities.firms??[]).some(f=>f.industryId)){const snapshot=ledger.snapshot();applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
  applyPrototypeFinance(nextWorld,financial)
+ if(enterprises.length||(nextWorld.entities.firms??[]).some(f=>f.industryId)){const snapshot=ledger.snapshot();applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
  if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
