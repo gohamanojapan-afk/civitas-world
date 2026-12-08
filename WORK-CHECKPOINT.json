@@ -180,11 +180,11 @@
   "designDecisions": "world/DESIGN-DECISIONS.md",
   "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate",
   "integratedVerification": {
-    "revision": "8f0e4955eac2fadbd957aa6aa27978aa9796ee01",
-    "numericalCI": 48182403788,
-    "codexCI": 48182403735,
-    "browserCI": 48182403654,
-    "pagesCI": 48182403364,
+    "revision": "48273ea12d55522acba9555c37c66535f0d932f6",
+    "numericalCI": 48186228224,
+    "codexCI": 48186228138,
+    "browserCI": 48186228179,
+    "pagesCI": 48186226879,
     "activeTiles": 28566,
     "years": 10,
     "markets": 784,
@@ -192,6 +192,10 @@
     "currencies": 4,
     "firms": 0,
     "banks": 0,
-    "longWorld100": "workflow added; unverified"
+    "longWorld100": {
+      "runId": 48186228187,
+      "status": "in_progress",
+      "liveLog": "unavailable"
+    }
   }
 }

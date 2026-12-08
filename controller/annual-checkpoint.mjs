@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto'
+import {createReadStream} from 'node:fs'
+import {createInterface} from 'node:readline'
 import {open,readFile,rename,rm,mkdtemp} from 'node:fs/promises'
 import {dirname,join} from 'node:path'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
@@ -78,7 +80,76 @@ export function decodeAnnualCheckpoint(serialized){
  validateState(state)
  return state
 }
-export async function loadAnnualCheckpoint(path){return decodeAnnualCheckpoint(await readFile(path,'utf8'))}
+// Disk-only version 2. Keep v1 string codecs and old saves compatible.
+// Each record is checksummed in order; no single string contains the entire
+// world and all annual fingerprints. Chunk root and entity arrays separately.
+const STREAM_MAGIC='CIVITAS-ANNUAL-2\n'
+async function writeStreamCheckpoint(file,state){
+ const {world,metadata,ledger}=validateState(state)
+ const cp=ledger.checkpoint(),hash=createHash('sha256')
+ await file.writeFile(STREAM_MAGIC,'utf8')
+ const emit=async row=>{const line=JSON.stringify(row)+'\n';hash.update(line,'utf8');await file.writeFile(line,'utf8')}
+ const root={},arrays=[],entities={}
+ for(const [k,v] of Object.entries(world)){
+  if(k==='entities'&&v&&typeof v==='object'&&!Array.isArray(v)){
+   for(const [name,value] of Object.entries(v))if(Array.isArray(value))arrays.push(['entity',name,value]);else entities[name]=value
+   root.entities=entities
+  }else if(Array.isArray(v))arrays.push(['world',k,v])
+  else root[k]=v
+ }
+ await emit(['header',root,metadata,encodeConservationCheckpoint({checkpoint:()=>({...cp,journal:[]})}),cp.journal.length,arrays.map(([scope,k,v])=>[scope,k,v.length])])
+ for(const [scope,k,rows] of arrays)for(let i=0;i<rows.length;i+=256)await emit(['rows',scope,k,rows.slice(i,i+256)])
+ for(const entry of cp.journal)await emit(['journal',entry])
+ await file.writeFile(JSON.stringify(['sha256',hash.digest('hex')])+'\n','utf8')
+}
+async function readStreamCheckpoint(path){
+ const input=createReadStream(path,{encoding:'utf8'}),lines=createInterface({input,crlfDelay:Infinity})
+ const hash=createHash('sha256'),arrays=new Map(),journal=[]
+ let header=null,footer=false,first=true
+ try{
+  for await(const line of lines){
+   if(first){first=false;if(line!==STREAM_MAGIC.trimEnd())throw Error('invalid stream header');continue}
+   if(footer)throw Error('trailing checkpoint record')
+   const row=JSON.parse(line)
+   if(!Array.isArray(row))throw Error('invalid checkpoint record')
+   if(row[0]==='sha256'){
+    if(row.length!==2||row[1]!==hash.digest('hex'))throw RangeError('combined checkpoint checksum mismatch')
+    footer=true;continue
+   }
+   hash.update(line+'\n','utf8')
+   if(!header){
+    if(row[0]!=='header'||row.length!==6||!row[1]||!row[2]||Object.hasOwn(row[2],'world')||Object.hasOwn(row[2],'ledgerCheckpoint')||!Number.isSafeInteger(row[4])||row[4]<0||!Array.isArray(row[5]))throw Error('invalid stream checkpoint header')
+    header=row
+    for(const spec of row[5]){
+     if(!Array.isArray(spec)||spec.length!==3)throw Error('invalid array declaration')
+     const [scope,k,n]=spec,obj=scope==='world'?row[1]:scope==='entity'?row[1].entities:null,key=JSON.stringify([scope,k])
+     if(!obj||typeof k!=='string'||['__proto__','constructor','prototype'].includes(k)||Object.hasOwn(obj,k)||arrays.has(key)||!Number.isSafeInteger(n)||n<0)throw Error('invalid array declaration')
+     obj[k]=[];arrays.set(key,{rows:obj[k],n})
+    }
+   }else if(row[0]==='rows'){
+    const a=arrays.get(JSON.stringify(row.slice(1,3))),v=row[3]
+    if(row.length!==4||!a||!Array.isArray(v)||!v.length||v.length>256||a.rows.length+v.length>a.n)throw Error('invalid checkpoint array chunk')
+    a.rows.push(...v)
+   }else if(row[0]==='journal'){
+    if(row.length!==2||journal.length>=header[4])throw Error('invalid checkpoint journal length')
+    journal.push(row[1])
+   }else throw Error('unknown checkpoint record')
+  }
+  if(!header||!footer||journal.length!==header[4]||[...arrays.values()].some(a=>a.rows.length!==a.n))throw Error('incomplete stream checkpoint')
+  const base=decodeConservationCheckpoint(header[3]).checkpoint()
+  if(base.journal.length)throw Error('unexpected header journal')
+  const ledger=ConservationLedger.restore({...base,journal})
+  const state={...header[2],world:header[1],ledgerCheckpoint:ledger.checkpoint()}
+  validateState(state)
+  return state
+ }finally{lines.close();input.destroy()}
+}
+export async function loadAnnualCheckpoint(path){
+ const fd=await open(path,'r');const prefix=Buffer.alloc(STREAM_MAGIC.length)
+ let bytesRead
+ try{({bytesRead}=await fd.read(prefix,0,prefix.length,0))}finally{await fd.close()}
+ return bytesRead===prefix.length&&prefix.toString('utf8')===STREAM_MAGIC?readStreamCheckpoint(path):decodeAnnualCheckpoint(await readFile(path,'utf8'))
+}
 // A cooperating single-writer lock protects read/check/compute/write against
 // concurrent commits. A stale lock after process death requires explicit recovery.
 // POSIX same-directory rename plus file/directory sync; after a sync error
@@ -89,12 +160,13 @@ async function locked(path,fn){
  try{return await fn()}finally{try{await fd.close()}finally{await rm(lock)}}
 }
 async function replace(path,state){
- const serialized=encodeAnnualCheckpoint(state)
+ const stream=state.world?.tiles?.length>512||state.ledgerCheckpoint?.journal?.length>200
+ const serialized=stream?null:encodeAnnualCheckpoint(state)
  const staging=await mkdtemp(join(dirname(path),'.annual-state-'))
  const temp=join(staging,'checkpoint.json')
  try{
   const file=await open(temp,'wx',0o600)
-  try{await file.writeFile(serialized,'utf8');await file.sync()}finally{await file.close()}
+  try{if(stream)await writeStreamCheckpoint(file,state);else await file.writeFile(serialized,'utf8');await file.sync()}finally{await file.close()}
   await loadAnnualCheckpoint(temp)
   await rename(temp,path)
   const directory=await open(dirname(path),'r')

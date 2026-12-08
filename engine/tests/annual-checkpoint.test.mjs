@@ -50,3 +50,18 @@ const socialPolicy={enabled:true,peaceVerified:true,currencyEligible:false}
 test('social and political trajectories persist with physical annual transition',async t=>{const p=await path(t);await initialize(p,socialState());const a=await tick(p,0,requests(),[],{},{},{},undefined,socialPolicy);assert.deepEqual(await load(p),a.state);const profile=a.state.world.tiles[0].annualSocial;assert.equal(profile.peace,1);assert.equal(profile.capital,96);assert.equal(profile.currencyTrust,.5);assert.ok(profile.government.institutionTrust>.5);assert.equal(profile.formationProbability,0);const b=await tick(p,1,requests(),[],{},{},{},undefined,socialPolicy);assert.equal(b.state.world.tiles[0].annualSocial.peace,2);assert.equal(b.state.world.tiles[0].annualSocial.capital,92.16)})
 test('food disruption law records only observed onset and end, no forced death',async t=>{const p=await path(t);await initialize(p,socialState());const r=requests();r[0].input.potentialYield=0;const a=await tick(p,0,r,[],{},{},{},undefined,socialPolicy);assert.equal(a.state.world.annualChronicle.length,1);assert.equal(a.state.world.annualChronicle[0].kind,'food-disruption-start');assert.equal(a.state.ledgerCheckpoint.state.population.get('a'),1);const b=await tick(p,1,r,[],{},{},{},undefined,socialPolicy);assert.equal(b.state.world.annualChronicle.length,1);const c=await tick(p,2,requests(),[],{},{},{},undefined,socialPolicy);assert.equal(c.state.world.annualChronicle.length,2);assert.equal(c.state.world.annualChronicle[1].kind,'food-disruption-end');assert.deepEqual(await load(p),c.state)})
 test('invalid social policy rolls back already calculated physical flows',async t=>{const p=await path(t);await initialize(p,socialState());const before=await readFile(p,'utf8');await assert.rejects(tick(p,0,requests(),[],{},{},{},undefined,{enabled:true}));assert.equal(await readFile(p,'utf8'),before)})
+
+test('large disk checkpoint streams complete history, restores exact balances, and rejects truncation',async t=>{
+ const p=await path(t),s=make()
+ for(let i=0;i<513;i++)s.world.tiles.push({id:'inactive:'+i,environment:{fertility:.5}})
+ const ledger=ConservationLedger.restore(s.ledgerCheckpoint)
+ for(let y=0;y<3;y++)ledger.commit('tile-agriculture:'+y,[{kind:'recordBirths',source:'a',amount:0}])
+ s.world.year=3;s.ledgerCheckpoint=ledger.checkpoint()
+ s.world.entities={technologies:[{id:'t'}]};s.world.annualChronicle=[]
+ await initialize(p,s)
+ const bytes=await readFile(p,'utf8');assert.ok(bytes.startsWith('CIVITAS-ANNUAL-2\n'))
+ assert.deepEqual(await load(p),s)
+ await writeFile(p,bytes.replace('inactive:20','inactive:xx'));await assert.rejects(load(p),/checksum/)
+ await writeFile(p,bytes.split('\n').slice(0,-2).join('\n')+'\n');await assert.rejects(load(p),/incomplete/)
+ await writeFile(p,encode(s));assert.deepEqual(await load(p),s)
+})
