@@ -70,7 +70,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  const physical=world.prototypeTransportLinks===undefined?null:new Map(world.prototypeTransportLinks.map(x=>[x.id,x.capacity]))
  const relations=new Map((world.internationalRelations??[]).map(r=>[r.id,r])),warPairs=new Set((world.entities.wars??[]).filter(w=>w.status==='active').map(w=>w.pairId))
  const tileById=new Map(world.tiles.map(t=>[t.id,t]))
- const borders=physical===null?neighbors(world):world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
+ const borders=physical===null?[...neighbors(world)]:world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
  // Domestic exchange is a separate opt-in policy: only reciprocal adjacent
  // links inside the same effective sovereign, with the same physical capacity
  // and conserved settlement. International treaty routes retain priority.
