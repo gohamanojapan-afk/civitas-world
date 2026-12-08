@@ -347,3 +347,18 @@ test('domestic two-edge shipment uses residual physical capacity without minting
  const next=ledger.snapshot();assert.deepEqual([...next.food.values()],[395,360,25,360]);assert.equal(next.industrialInventory.get('goods:a'),2);assert.equal(next.industrialInventory.get('goods:c'),0);assert.ok([...next.inTransit.values()].every(n=>n===0))
  tiles[1].effectiveControllerId='other';assert.equal(planPrototypeBarter(w,snap,1).exchanges.length,0)
 })
+
+test('commodity-money setting permits actual settlement without enabling fabricated bank lending',()=>{
+ const {s,w,a,b,key}=fixture();treaty(w,key)
+ const snap=s.ledgerCheckpoint.state,demand=100*2200*360
+ snap.food.set(a.id,demand+2000000);snap.food.set(b.id,0)
+ s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ w.prototypeCommodityMoney=true;s.scenario.settings.commodityMoney=true;s.scenario.settings.majorEvents=true
+ const c=t=>({id:'currency:'+t.id,originTileId:t.id,kind:'commodity-goods',unit:'existing-goods-item',status:'active',formedYear:0})
+ w.entities.currencies=[c(a),c(b)]
+ const p=planScenarioYear(s,geo);assert.equal(p.socialPolicy.currencyEligible,false)
+ const result=commitAnnualTileAgriculture(s,0,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy).state
+ const m=result.world.entities.markets.find(m=>m.tileIds.includes(a.id)&&m.tileIds.includes(b.id))
+ assert.ok(m.commoditySettlement);assert.equal(m.commoditySettlement.food,m.annualFood);assert.equal(m.commoditySettlement.goods,1)
+ assert.equal(result.ledgerCheckpoint.state.accounts.size,0);assert.equal((result.world.entities.banks??[]).length,0)
+})
