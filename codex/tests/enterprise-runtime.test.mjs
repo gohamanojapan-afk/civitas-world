@@ -24,3 +24,13 @@ test('actual negative equity records distress separately from production stoppag
  s.accounts.set('capital',{assets:0n,liabilities:10n,equity:-10n});
  applyPrototypeEnterprises(w,s);const f=w.entities.firms[0];assert.equal(f.operatingCondition.insolvent,true);assert.equal(f.operatingCondition.productionStopped,false);assert.equal(f.status,'active');assert.equal(w.annualChronicle.at(-1).automaticLiquidation,false);
 });
+
+test('firm and bank cannot assign the same capital; firm debt contributes to equity',()=>{
+ const w=fixture(),s=stock();w.entities.banks=[{capitalAccount:'capital'}];
+ assert.throws(()=>applyPrototypeEnterprises(w,s,[form]),/formation requires/);
+ w.entities.banks=[];applyPrototypeEnterprises(w,s,[form]);w.year++;
+ w.entities.creditPairs=[{borrowerId:'f',bankAccount:'bank',borrowerAccount:'borrower'}];
+ s.accounts.set('borrower',{assets:0n,liabilities:110n,equity:-110n});
+ applyPrototypeEnterprises(w,s);assert.equal(w.entities.firms[0].operatingCondition.insolvent,true);
+ validatePrototypeEnterprises(w,s);
+});
