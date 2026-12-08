@@ -14,7 +14,8 @@ function record(w,t,firm,kind,law,extra={}){
 export function applyPrototypeEnterprises(w,snapshot,requests=[]){
  if(!Array.isArray(requests))throw TypeError('enterprise requests')
  const industries=new Map((w.entities.industries??[]).map(r=>[r.id,r])),tiles=new Map(w.tiles.map(t=>[t.id,t])),firms=w.entities.firms??=[],byId=new Map(firms.map(f=>[f.id,f])),operators=new Set(firms.filter(f=>f.industryId&&f.status!=='ended').map(f=>f.industryId))
- const assigned=new Set(firms.filter(f=>f.accountId).map(f=>f.accountId)),seen=new Set()
+ const reservedFinanceAccounts=[...(w.entities.banks??[]).map(b=>b.capitalAccount),...(w.entities.creditPairs??[]).flatMap(p=>[p.bankAccount,p.borrowerAccount])]
+ const assigned=new Set([...firms.filter(f=>f.accountId).map(f=>f.accountId),...reservedFinanceAccounts]),seen=new Set()
  for(const x of requests){
   if(x?.approved!==true||seen.has(id(x.id)))throw RangeError('enterprise approval or duplicate request')
   seen.add(x.id)
@@ -30,7 +31,8 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
   if(!f.industryId||f.status==='ended')continue
   const industry=industries.get(f.industryId),t=tiles.get(f.tileId),account=snapshot.accounts.get(f.accountId)
   if(!industry||!t||!account)throw RangeError('missing enterprise references')
-  const stopped=industry.annualBatches===0,insolvent=account.equity<0n,prior=f.operatingCondition
+  const creditEquity=(w.entities.creditPairs??[]).filter(p=>p.borrowerId===f.id).reduce((sum,p)=>{const a=snapshot.accounts.get(p.borrowerAccount);if(!a)throw RangeError('missing enterprise credit account');return sum+a.equity},0n)
+  const stopped=industry.annualBatches===0,insolvent=account.equity+creditEquity<0n,prior=f.operatingCondition
   // Cash and due amounts are not inferred from aggregate assets or debt.
   f.annualBatches=industry.annualBatches;f.operatingCondition={year:w.year,productionStopped:stopped,insolvent,liquidityStatus:null}
   f.status=stopped?'dormant':'active'
@@ -42,7 +44,7 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
  if(firms.length)w.entities.firms=firms
 }
 export function validatePrototypeEnterprises(w,snapshot){
- const industries=new Map((w.entities?.industries??[]).map(r=>[r.id,r])),ids=new Set(),accounts=new Set(),operators=new Set()
+ const industries=new Map((w.entities?.industries??[]).map(r=>[r.id,r])),ids=new Set(),accounts=new Set([...(w.entities?.banks??[]).map(b=>b.capitalAccount),...(w.entities?.creditPairs??[]).flatMap(p=>[p.bankAccount,p.borrowerAccount])]),operators=new Set()
  for(const f of w.entities?.firms??[]){
   if(!f.industryId)continue
   const r=industries.get(f.industryId)
