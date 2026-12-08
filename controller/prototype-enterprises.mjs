@@ -25,6 +25,17 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
  const operated=new Set((w.entities.firms??[]).filter(f=>f.status!=='ended').map(f=>f.industryId))
  const receipts=new Map(),available=new Map()
  for(const x of exchanges)receipts.set(x.recipient,(receipts.get(x.recipient)??0)+x.food)
+ const industryById=new Map(industries.map(r=>[r.id,r]))
+ // Retain real goods as capital, not newly issued currency.
+ for(const firm of w.entities.firms??[]){
+  if(firm.status!=='active'||!firm.capitalReserveId)continue
+  const industry=industryById.get(firm.industryId),t=tiles.get(firm.tileId),source='goods:'+firm.tileId
+  const held=snapshot.industrialInventory?.get(firm.capitalReserveId),stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
+  if(!industry||!t||communities.get(t.id)!==firm.communityOwnerId||!(actual.get(industry.recipeId)>0)||!(receipts.get(t.id)>=4)||stock<4||!Number.isSafeInteger(held)||held<1||held>=10||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
+  validateInKind(firm,snapshot)
+  operations.push({kind:'moveIndustrialStock',from:source,to:firm.capitalReserveId,amount:1},{kind:'postBalanceSheet',account:firm.accountId,assets:BigInt(held+1),liabilities:0n,equity:BigInt(held+1)})
+  available.set(source,stock-1)
+ }
  for(const industry of industries){
   const t=tiles.get(industry.tileId),source='goods:'+industry.tileId,owner=communities.get(industry.tileId),revenue=receipts.get(industry.tileId)??0
   if(!t||!owner||industry.status!=='active'||operated.has(industry.id)||!(actual.get(industry.recipeId)>0)||!Number.isSafeInteger(revenue)||revenue<4||!snapshot.population.get(t.id)||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
@@ -68,6 +79,11 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
   const industry=industries.get(f.industryId),t=tiles.get(f.tileId),account=snapshot.accounts.get(f.accountId)
   if(!industry||!t||!account)throw RangeError('missing enterprise references')
   validateInKind(f,snapshot)
+  if(f.capitalReserveId!==undefined){
+   const capital=snapshot.industrialInventory.get(f.capitalReserveId),prior=f.capitalGoods??1
+   f.capitalGoods=capital
+   if(capital>prior)record(w,t,f,'firm-capital-expanded',{lawId:'prototype-retained-in-kind-capital'},{capitalGoods:capital,contributedGoods:capital-prior})
+  }
   const creditEquity=(w.entities.creditPairs??[]).filter(p=>p.borrowerId===f.id).reduce((sum,p)=>{const a=snapshot.accounts.get(p.borrowerAccount);if(!a)throw RangeError('missing enterprise credit account');return sum+a.equity},0n)
   const stopped=industry.annualBatches===0,insolvent=account.equity+creditEquity<0n,prior=f.operatingCondition
   // Cash and due amounts are not inferred from aggregate assets or debt.

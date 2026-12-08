@@ -35,9 +35,34 @@ export function initializePrototypeRegions(world){
  world.regions=[...groups].map(([id,tileIds])=>({id,tileIds}))
  reconcilePrototypeRegions(world)
 }
+// A valid already compact partition need not be rebuilt every year.
+function alreadyCompact(world,by){
+ const groups=new Map(world.regions.map(r=>[r.id,r]))
+ if(groups.size!==world.regions.length)return false
+ for(const r of world.regions){
+  if(Object.keys(r).some(k=>!['id','tileIds'].includes(k))||!Array.isArray(r.tileIds)||r.tileIds.some((id,i)=>i>0&&r.tileIds[i-1]>id))return false
+ }
+ let partition
+ try{partition=createRegionPartition(world.tiles,world.regions)}catch(e){if(['Mixed sovereignty','Disconnected region'].includes(e.message))return false;throw e}
+ for(const t of world.tiles){
+  if(partition.regionOf(t.id)!==t.regionId)return false
+  const a=groups.get(t.regionId),x=by.get(a.tileIds[0])
+  for(const id of t.neighbors){
+   const u=by.get(id);if(!u||t.id>=id)continue
+   if(!u.neighbors.includes(t.id))throw Error('Asymmetric permanent adjacency')
+   const other=partition.regionOf(id);if(other===t.regionId)continue
+   const b=groups.get(other)
+   if(!b||a.tileIds.length+b.tileIds.length>9)continue
+   const y=by.get(b.tileIds[0])
+   if(x.legalOwnerId===y.legalOwnerId&&x.effectiveControllerId===y.effectiveControllerId&&x.referenceRegionId===y.referenceRegionId)return false
+  }
+ }
+ return true
+}
 export function reconcilePrototypeRegions(world){
  if(!world.regions)return
  const by=new Map(world.tiles.map(t=>[t.id,t]))
+ if(alreadyCompact(world,by))return
  const split=reconcileRegionSovereignty(world.tiles,world.regions)
  const {partition}=mergeCompatibleSmallRegions(world.tiles,split,(a,b)=>by.get(a.tileIds[0]).referenceRegionId===by.get(b.tileIds[0]).referenceRegionId)
  const next=applyTileOwnedPartition(world,partition,{regionOwnedStateAbsent:true})

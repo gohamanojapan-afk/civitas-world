@@ -401,3 +401,9 @@ test('physical commodity bank forms and settles in the annual controller journal
  assert.ok(JSON.parse(next.ledgerCheckpoint.journal[0][1]).some(op=>op[0]==='capitalizeIndustrialGoods'))
  assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(next)),next)
 })
+
+test('already compact regions keep their membership and tile identity without rebuilding',()=>{
+ const {w}=fixture(),before=w.regions,tiles=w.tiles
+ reconcilePrototypeRegions(w)
+ assert.equal(w.regions,before);assert.equal(w.tiles,tiles);validatePrototypeRegions(w)
+})

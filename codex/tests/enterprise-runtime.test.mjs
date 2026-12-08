@@ -53,3 +53,16 @@ test('community firm is funded by real earmarked goods and preserves physical st
  assert.equal(planPrototypeCommunityEnterprises(w,plan.next,result,exchanges).requests.length,0)
  const bad=structuredClone(plan.next);bad.industrialInventory.set(req.capitalReserveId,0);assert.throws(()=>validatePrototypeEnterprises(w,bad),/in-kind/)
 })
+
+test('existing community firm accumulates additional real goods as retained equity',()=>{
+ const w=fixture(),t=w.tiles[0];w.prototypeCommunityEnterprise=true;t.legalOwnerId='n';t.effectiveControllerId='n';t.annualSocial={government:{institutionTrust:.8}}
+ w.entities.industries[0].recipeId='recipe';w.entities.institutions=[{id:'community:t',tileId:'t',kind:'prototype-community'}]
+ const s={population:new Map([['t',10]]),food:new Map(),inTransit:new Map(),reserves:new Map(),accounts:new Map(),industrialInventory:new Map([['goods:t',6]])}
+ const result=[{id:'recipe',batches:1}],exchanges=[{donor:'other',recipient:'t',food:100,goods:1}]
+ const first=planPrototypeCommunityEnterprises(w,s,result,exchanges);w.year++;applyPrototypeEnterprises(w,first.next,first.requests)
+ const f=w.entities.firms[0],next=planPrototypeCommunityEnterprises(w,first.next,result,exchanges)
+ assert.equal(next.requests.length,0);assert.equal(next.next.industrialInventory.get(f.capitalReserveId),2)
+ assert.equal(next.next.accounts.get(f.accountId).equity,2n);assert.equal(next.next.industrialInventory.get('goods:t'),4)
+ w.year++;applyPrototypeEnterprises(w,next.next);validatePrototypeEnterprises(w,next.next)
+ assert.equal(f.capitalGoods,2);assert.equal(w.annualChronicle.at(-1).kind,'firm-capital-expanded')
+})
