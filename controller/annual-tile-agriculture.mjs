@@ -1,4 +1,5 @@
 import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances} from './prototype-finance.mjs'
+import {applyPrototypeEnterprises,validatePrototypeEnterprises} from './prototype-enterprises.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {regionalAnnualProposal} from '../engine/src/engine/regional-annual-proposal.mjs'
 import {configuredSoilFertility} from '../engine/src/models/configured-environment.mjs'
@@ -28,8 +29,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil','resources','farmWater'].includes(k)))throw new RangeError('invalid environment request')
  const {inactiveSoil=[]}=environment
  if(!Array.isArray(inactiveSoil))throw new RangeError('invalid inactive soil requests')
- if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades','finance'].includes(k)))throw new RangeError('invalid economy request')
- const {recipes=[],trades=[],finance=[]}=economy
+ if(!economy||typeof economy!=='object'||Array.isArray(economy)||Object.keys(economy).some(k=>!['recipes','trades','finance','enterprises'].includes(k)))throw new RangeError('invalid economy request')
+ const {recipes=[],trades=[],finance=[],enterprises=[]}=economy
  if(!Array.isArray(recipes)||!Array.isArray(trades))throw new RangeError('invalid economic operations')
  count(expectedYear,'expected year')
  if(!world||world.year!==expectedYear||!Array.isArray(world.tiles))throw new RangeError('stale or invalid world')
@@ -108,6 +109,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
+ if(enterprises.length||(nextWorld.entities.firms??[]).some(f=>f.industryId)){const snapshot=ledger.snapshot();applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
  applyPrototypeFinance(nextWorld,financial)
  if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
