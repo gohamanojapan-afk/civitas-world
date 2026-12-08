@@ -155,7 +155,7 @@ test('main observer reads saved historical tile state without mutating fixed geo
 })
 
 test('all eligible land tiles advance ten years with checkpoint restart and settlement development',async t=>{
- const start=performance.now();let s=initializeScenarioState(geo,{international:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true})
+ const start=performance.now();let s=initializeScenarioState(geo,{international:true,domesticTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true})
  const expected=geo.earth.tiles.filter(t=>{const q=geo.runtime.tile(t.id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}).map(t=>t.id).sort()
  assert.ok(expected.length>512)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
@@ -169,7 +169,8 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  const next=advanceScenarioState(s,geo,5,{onProfile})
  assert.deepEqual(profiles.map(p=>p.year),Array.from({length:10},(_,i)=>i+1))
  for(const p of profiles)for(const k of ['planMs','commitMs'])assert.ok(Number.isFinite(p[k])&&p[k]>=0)
- console.log(JSON.stringify({fullWorldProfile:true,activeTiles:expected.length,years:10,meanPlanMs:Math.round(profiles.reduce((sum,p)=>sum+p.planMs,0)/10),meanCommitMs:Math.round(profiles.reduce((sum,p)=>sum+p.commitMs,0)/10),saveMs:Math.round(saveMs),loadMs:Math.round(loadMs),annual:profiles.map(p=>({year:p.year,planMs:Math.round(p.planMs),commitMs:Math.round(p.commitMs)}))}))
+ const meanCommitStages=Object.fromEntries(Object.keys(profiles[0].commitStages).map(k=>[k,Math.round(profiles.reduce((n,p)=>n+p.commitStages[k],0)/profiles.length)]));assert.ok(Object.values(meanCommitStages).every(n=>Number.isFinite(n)&&n>=0))
+ console.log(JSON.stringify({fullWorldProfile:true,economicPoliciesEnabled:true,meanCommitStages,activeTiles:expected.length,years:10,meanPlanMs:Math.round(profiles.reduce((sum,p)=>sum+p.planMs,0)/10),meanCommitMs:Math.round(profiles.reduce((sum,p)=>sum+p.commitMs,0)/10),saveMs:Math.round(saveMs),loadMs:Math.round(loadMs),annual:profiles.map(p=>({year:p.year,planMs:Math.round(p.planMs),commitMs:Math.round(p.commitMs)}))}))
  assert.equal(next.world.year,10);assert.equal(next.ledgerCheckpoint.journal.length,10);assert.deepEqual(next.world.tiles.map(t=>t.id).sort(),expected)
  validatePrototypeSettlements(next.world,next.ledgerCheckpoint.state.population)
  assert.ok(next.world.entities.settlements.length>6)
@@ -182,7 +183,7 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  assert.equal(next.world.civilizationHistory.length,10)
  validatePrototypeScience(next.world);validatePrototypeCivilizationHistory(next.world)
  for(const [,fingerprint] of next.ledgerCheckpoint.journal)assert.ok(JSON.parse(fingerprint).every(op=>!['recordBirths','recordDeaths','recordHarvest','discardFood','consumeFood','extractResource','movePopulation','dispatchFood','deliverFood','loseFoodInTransit','moveIndustrialStock'].includes(op[0])||op.at(-1)>0))
- console.log(JSON.stringify({allHabitable:true,mobility:true,science:true,investment:true,civilizationHistory:true,technologies:next.world.entities.technologies.length,journalBytes:next.ledgerCheckpoint.journal.reduce((sum,x)=>sum+x[1].length,0),activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
+ console.log(JSON.stringify({allHabitable:true,mobility:true,science:true,investment:true,civilizationHistory:true,economicPoliciesEnabled:true,firms:(next.world.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(next.world.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,currencies:(next.world.entities.currencies??[]).length,technologies:next.world.entities.technologies.length,journalBytes:next.ledgerCheckpoint.journal.reduce((sum,x)=>sum+x[1].length,0),activeTiles:expected.length,referenceTiles:geo.earth.tiles.length,years:10,restartYear:5,settlements:next.world.entities.settlements.length,initMs:Math.round(initialized-start),annualMsIncludingCheckpoint:Math.round((performance.now()-initialized)/10)}))
 })
 
 import {createGeographyRuntime} from '../../world/geography-runtime.mjs'

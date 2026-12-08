@@ -149,8 +149,9 @@ export function advanceScenarioState(state,geography,years=1,{onProfile}={}){
   const start=onProfile?performance.now():0
   const p=planScenarioYear(next,geography)
   const planned=onProfile?performance.now():0
-  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy).state
-  if(onProfile)onProfile({year:next.world.year,planMs:planned-start,commitMs:performance.now()-planned})
+  let commitStages
+  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,onProfile?{onProfile:s=>{commitStages=s}}:{}).state
+  if(onProfile)onProfile({year:next.world.year,planMs:planned-start,commitMs:performance.now()-planned,commitStages})
  }
  return next
 }

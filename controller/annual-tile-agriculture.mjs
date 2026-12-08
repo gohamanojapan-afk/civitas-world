@@ -24,7 +24,9 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile}={}){
+ if(onProfile!==undefined&&typeof onProfile!=='function')throw TypeError('controller profile callback')
+ const stages={},mark=onProfile?(()=>{let prior=performance.now();return key=>{const now=performance.now();stages[key]=now-prior;prior=now}})():()=>{}
  const {world,ledgerCheckpoint}=state
  if(!environment||typeof environment!=='object'||Array.isArray(environment)||Object.keys(environment).some(k=>!['inactiveSoil','resources','farmWater'].includes(k)))throw new RangeError('invalid environment request')
  const {inactiveSoil=[]}=environment
@@ -79,7 +81,9 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
+ mark('openingValidationAndTransfers')
  const proposal=regionalAnnualProposal(before,regions,transfers,{allowBarter:socialPolicy.international===true})
+ mark('localPhysicalProposal')
  // Provisional deterministic ordering: transfers/harvest, production, then sales.
  // All subproposals see the preceding preview, and one journal entry commits all.
  const resources=annualResourceProposal(world,proposal.next,environment.resources??{})
@@ -98,9 +102,12 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  // even when all physical flows are zero. Small/legacy contracts unchanged.
  const zeroKinds=new Set(['recordBirths','recordDeaths','recordHarvest','discardFood','consumeFood','extractResource','movePopulation','dispatchFood','deliverFood','loseFoodInTransit','moveIndustrialStock'])
  const compact=active.size>512&&state.scenario?.kind==='provisional-fixed-earth-demo-v1'?operations.filter(op=>!(zeroKinds.has(op.kind)&&op.amount===0||op.kind==='industrialStockFlow'&&op.produced===0&&op.consumed===0&&op.discarded===0)):operations
+ mark('resourceIndustryFinanceProposal')
  const result=ledger.commit('tile-agriculture:'+expectedYear,compact.length?compact:[operations[0]])
  if(result.duplicate)throw new RangeError('annual transaction already recorded')
+ mark('atomicLedgerCommit')
  const nextWorld=structuredClone(world)
+ mark('worldClone')
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
  applyAnnualResources(nextWorld,resources.updates)
@@ -109,8 +116,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  // for read-only consumers instead of cloning each physical map repeatedly.
  const finalSnapshot=ledger.snapshot(),tileProposals=proposal.proposals.map((p,i)=>({...p,id:regions[i].id}))
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
+ mark('physicalAndPopulationUpdate')
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
+ mark('socialUpdate')
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
+ mark('internationalAndPartition')
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);const commodityEnabled=socialPolicy.currencyEligible===true||nextWorld.prototypeCommodityMoney===true;applyPrototypeCommodityMoney(nextWorld,exchanges,commodityEnabled);applyPrototypeCommoditySettlement(nextWorld,exchanges,commodityEnabled)}
  applyPrototypeFinance(nextWorld,financial)
@@ -118,12 +128,16 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(enterprises.length&&!nextWorld.entities)throw new RangeError('enterprise registry required')
  if(enterprises.length||community.requests.length||(nextWorld.entities?.firms??[]).some(f=>f.industryId)){const snapshot=finalSnapshot;applyPrototypeEnterprises(nextWorld,snapshot,[...enterprises,...community.requests]);validatePrototypeEnterprises(nextWorld,snapshot)}
  if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=finalSnapshot;validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
+ mark('politicalEconomicAndFinanceEffects')
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
  if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,tileProposals,finalSnapshot.population)
  applyPrototypeAuthorityDecisions(nextWorld,socialPolicy.authorityDecisions)
  updatePrototypeCivilizationHistory(nextWorld)
+ mark('investmentScienceSettlementHistory')
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
- return {state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
+ const output={state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
+ mark('closingCheckpoint');if(onProfile)onProfile(stages)
+ return output
 }
