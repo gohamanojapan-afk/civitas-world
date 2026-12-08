@@ -13,7 +13,7 @@ export function planPrototypeFinance(w,snapshot,requests=[],eligible=false){
  const byBank=new Map(banks.map(b=>[b.id,b])),byPair=new Map(pairs.map(p=>[p.id,p]))
  const currencies=new Set((w.entities.currencies??[]).filter(c=>c.status==='active'&&c.formedYear<=w.year).map(c=>c.id))
  const borrowers=new Set(['nations','firms','populationGroups','industries'].flatMap(k=>(w.entities[k]??[]).filter(r=>r.status===undefined||r.status==='active').map(r=>r.id)))
- const reserved=new Set([...banks.map(b=>b.capitalAccount),...pairs.flatMap(p=>[p.bankAccount,p.borrowerAccount])])
+ const reserved=new Set([...(w.entities.firms??[]).filter(f=>f.accountId).map(f=>f.accountId),...banks.map(b=>b.capitalAccount),...pairs.flatMap(p=>[p.bankAccount,p.borrowerAccount])])
  const preview=new ConservationLedger(snapshot),operations=[],events=[]
  const seen=new Set()
  for(const x of requests){
