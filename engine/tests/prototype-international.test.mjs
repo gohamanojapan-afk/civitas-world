@@ -161,10 +161,15 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
  const initialized=performance.now()
  const dir=await mkdtemp(join(tmpdir(),'civitas-global-'));t.after(()=>rm(dir,{recursive:true,force:true}));const path=join(dir,'year5.json')
- s=advanceScenarioState(s,geo,5)
- await initializeAnnualCheckpoint(path,s);s=await loadAnnualCheckpoint(path)
+ const profiles=[],onProfile=p=>profiles.push(p)
+ s=advanceScenarioState(s,geo,5,{onProfile})
+ const saveStart=performance.now();await initializeAnnualCheckpoint(path,s);const saveMs=performance.now()-saveStart
+ const loadStart=performance.now();s=await loadAnnualCheckpoint(path);const loadMs=performance.now()-loadStart
  assert.equal(s.world.year,5);assert.equal(s.ledgerCheckpoint.journal.length,5)
- const next=advanceScenarioState(s,geo,5)
+ const next=advanceScenarioState(s,geo,5,{onProfile})
+ assert.deepEqual(profiles.map(p=>p.year),Array.from({length:10},(_,i)=>i+1))
+ for(const p of profiles)for(const k of ['planMs','commitMs'])assert.ok(Number.isFinite(p[k])&&p[k]>=0)
+ console.log(JSON.stringify({fullWorldProfile:true,activeTiles:expected.length,years:10,meanPlanMs:Math.round(profiles.reduce((sum,p)=>sum+p.planMs,0)/10),meanCommitMs:Math.round(profiles.reduce((sum,p)=>sum+p.commitMs,0)/10),saveMs:Math.round(saveMs),loadMs:Math.round(loadMs),annual:profiles.map(p=>({year:p.year,planMs:Math.round(p.planMs),commitMs:Math.round(p.commitMs)}))}))
  assert.equal(next.world.year,10);assert.equal(next.ledgerCheckpoint.journal.length,10);assert.deepEqual(next.world.tiles.map(t=>t.id).sort(),expected)
  validatePrototypeSettlements(next.world,next.ledgerCheckpoint.state.population)
  assert.ok(next.world.entities.settlements.length>6)
