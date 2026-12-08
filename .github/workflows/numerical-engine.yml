@@ -1,7 +1,7 @@
 name: Numerical engine tests
 on:
   push:
-    paths: ['engine/**', '.github/workflows/numerical-engine.yml']
+    paths: ['engine/**', 'controller/**', 'codex/src/**', 'world/*.mjs', '.github/workflows/numerical-engine.yml']
   workflow_dispatch:
 jobs:
   test:
