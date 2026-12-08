@@ -83,9 +83,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  // Provisional deterministic ordering: transfers/harvest, production, then sales.
  // All subproposals see the preceding preview, and one journal entry commits all.
  const resources=annualResourceProposal(world,proposal.next,environment.resources??{})
- const resourcePreview=new ConservationLedger(proposal.next)
- if(resources.operations.length)resourcePreview.commit('resource-preview',resources.operations)
- const resourceNext=resourcePreview.snapshot()
+ let resourceNext=proposal.next
+ if(resources.operations.length){const resourcePreview=new ConservationLedger(resourceNext);resourcePreview.commit('resource-preview',resources.operations);resourceNext=resourcePreview.snapshot()}
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  const financial=planPrototypeFinance(world,production.next,finance,socialPolicy.currencyEligible===true)
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
@@ -104,19 +103,22 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
  applyAnnualResources(nextWorld,resources.updates)
  applyAnnualTileDynamics(world,nextWorld,dynamics)
- updateAnnualPopulationGroups(world,nextWorld,before,ledger.snapshot(),requests,transfers,populationPlan)
- applyAnnualSocialProfiles(world,nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),socialPolicy,exchanges,investment.investment)
+ // All ledger operations are finished. Reuse one isolated closing snapshot
+ // for read-only consumers instead of cloning each physical map repeatedly.
+ const finalSnapshot=ledger.snapshot(),tileProposals=proposal.proposals.map((p,i)=>({...p,id:regions[i].id}))
+ updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
+ applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}
  if(socialPolicy.majorEvents===true){applyPrototypePartySupport(nextWorld);applyPrototypePartyTransitions(nextWorld)}
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);applyPrototypeCommodityMoney(nextWorld,exchanges,socialPolicy.currencyEligible===true);applyPrototypeCommoditySettlement(nextWorld,exchanges,socialPolicy.currencyEligible===true)}
  applyPrototypeFinance(nextWorld,financial)
  if(enterprises.length&&!nextWorld.entities)throw new RangeError('enterprise registry required')
- if(enterprises.length||(nextWorld.entities?.firms??[]).some(f=>f.industryId)){const snapshot=ledger.snapshot();applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
- if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=ledger.snapshot();validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
+ if(enterprises.length||(nextWorld.entities?.firms??[]).some(f=>f.industryId)){const snapshot=finalSnapshot;applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
+ if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=finalSnapshot;validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
- if(world.prototypeScience)applyPrototypeScience(world,nextWorld,ledger.snapshot().population)
+ if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
- if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,proposal.proposals.map((p,i)=>({...p,id:regions[i].id})),ledger.snapshot().population)
+ if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,tileProposals,finalSnapshot.population)
  updatePrototypeCivilizationHistory(nextWorld)
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
  return {state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}

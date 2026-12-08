@@ -336,3 +336,14 @@ test('domestic neighboring trade requires shared effective sovereign and conserv
  const occupied=structuredClone(w);occupied.tiles.find(t=>t.id===recipient.id).effectiveControllerId='other'
  assert.equal(planPrototypeBarter(occupied,s.ledgerCheckpoint.state,2200).exchanges.length,0)
 })
+
+test('domestic two-edge shipment uses residual physical capacity without minting intermediate stocks',()=>{
+ const tiles=['a','b','c','d'].map((id,i)=>({id,neighbors:[...(i?['abcd'[i-1]]:[]),...(i<3?['abcd'[i+1]]:[])],legalOwnerId:'n',effectiveControllerId:'n'}))
+ const w={tiles,entities:{nations:[{id:'n',status:'active'}]},prototypeDomesticTrade:true,prototypeTransportLinks:[{id:JSON.stringify(['a','b']),a:'a',b:'b',capacity:40},{id:JSON.stringify(['b','c']),a:'b',b:'c',capacity:25},{id:JSON.stringify(['c','d']),a:'c',b:'d',capacity:10}]}
+ const snap={population:new Map(tiles.map(t=>[t.id,1])),food:new Map([['a',420],['b',360],['c',0],['d',360]]),inTransit:new Map(tiles.map(t=>['barter:'+t.id,0])),reserves:new Map(),accounts:new Map(),industrialInventory:new Map(tiles.map(t=>['goods:'+t.id,1]))}
+ const ledger=new ConservationLedger(snap),plan=planPrototypeBarter(w,ledger.snapshot(),1)
+ assert.equal(plan.exchanges.length,1);assert.deepEqual(plan.exchanges[0].routeTileIds,['a','b','c']);assert.equal(plan.exchanges[0].food,25)
+ ledger.commit('routes',plan.operations)
+ const next=ledger.snapshot();assert.deepEqual([...next.food.values()],[395,360,25,360]);assert.equal(next.industrialInventory.get('goods:a'),2);assert.equal(next.industrialInventory.get('goods:c'),0);assert.ok([...next.inTransit.values()].every(n=>n===0))
+ tiles[1].effectiveControllerId='other';assert.equal(planPrototypeBarter(w,snap,1).exchanges.length,0)
+})

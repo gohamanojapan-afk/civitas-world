@@ -3,10 +3,11 @@ import {createGeographyRuntime} from '../world/geography-runtime.mjs'
 import {createGeographyModelInputs} from '../world/geography-model-inputs.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
-import {expectedBirths,integerMortality,stochasticPopulationRound} from '../engine/src/models/sm03.mjs'
+import {expectedBirths,allocatePopulation,stochasticPopulationRound} from '../engine/src/models/sm03.mjs'
 import {configuredIndustrialOutput,configuredRoadTime,configuredLending} from '../engine/src/models/configured-economy.mjs'
 import {createAnnualSocialProfile} from './annual-social.mjs'
 import {commitAnnualTileAgriculture} from './annual-tile-agriculture.mjs'
+import {competingHazardProbabilities} from '../engine/src/models/sm01.mjs'
 import {initializePrototypeLineages,initializePrototypeRegions,planPrototypeBarter} from './prototype-international.mjs'
 import {selectGenesisTiles,initializeGenesisCities} from './prototype-genesis.mjs'
 import {initializeGeographicEconomy,planGeographicWater,validateGeographicEconomy} from './prototype-geographic-economy.mjs'
@@ -85,6 +86,7 @@ export function planScenarioYear(state,geography){
  const exposure=t=>p.warEffects&&wartime.has(t.legalOwnerId)
  const vital=[],requests=[],frontiers=[],technologyAdoption=[],forests=[],warImpacts=[]
  const groups=migration.groups,groupsByTile=new Map(),woodRecipes=[]
+ const fertilityRatesByLength=new Map()
  for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
  for(const tile of state.world.tiles){
   const id=tile.id,q=geography.runtime.tile(id),local=groupsByTile.get(id)??[],f=local.find(g=>g.sex==='female'),m=local.find(g=>g.sex==='male')
@@ -95,11 +97,15 @@ export function planScenarioYear(state,geography){
   Object.assign(input,{waterDemand,waterAvailable,inputs:{labor:exposure(tile)?.8:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:p.dailyEnergy})
   const projection=annualFoodPopulationProjection({...input,fertility,population:migration.population.get(id)})
   const food=projection.demand===0?1:Math.min(1,(barter.food.get(id)+projection.produced)/projection.demand)
-  const births=stochasticPopulationRound(expectedBirths(f.cohorts,f.cohorts.map((_,i)=>i>=15&&i<45?p.birthRate:0),1),draw(p.seed,year,id,'birth'))
+  let fertilityRates=fertilityRatesByLength.get(f.cohorts.length)
+  if(!fertilityRates){fertilityRates=f.cohorts.map((_,i)=>i>=15&&i<45?p.birthRate:0);fertilityRatesByLength.set(f.cohorts.length,fertilityRates)}
+  const births=stochasticPopulationRound(expectedBirths(f.cohorts,fertilityRates,1),draw(p.seed,year,id,'birth'))
   const femaleBirths=stochasticPopulationRound(births/2,draw(p.seed,year,id,'sex'))
   let deaths=0,warDeaths=0
+  const atWar=exposure(tile),mortality=[]
+  const probabilities=i=>{const band=Number(i>=75);if(!mortality[band]){const rates=[p.baseMortality*(band?5:1),p.shortageMortality*(1-food)];if(atWar)rates.push(.015);const q=competingHazardProbabilities(rates,1);mortality[band]=[q.none,...q.events]}return mortality[band]}
   for(const g of [f,m]){
-   const cohortDeaths=g.cohorts.map((n,i)=>{if(n===0)return 0;const rate=p.baseMortality*(i>=75?5:1);const rates=[rate,p.shortageMortality*(1-food)];if(exposure(tile))rates.push(.015);const d=integerMortality(n,rates,1,draw(p.seed,year,g.id,'death:'+i)).deaths;if(exposure(tile))warDeaths+=d[2];return d.reduce((a,b)=>a+b,0)})
+   const cohortDeaths=g.cohorts.map((n,i)=>{if(n===0)return 0;const a=allocatePopulation(n,probabilities(i),draw(p.seed,year,g.id,'death:'+i));if(atWar)warDeaths+=a[3];return n-a[0]})
    const total=cohortDeaths.reduce((a,b)=>a+b,0);deaths+=total
    vital.push({id:g.id,births:g===f?femaleBirths:births-femaleBirths,deaths:total,cohortDeaths})
   }

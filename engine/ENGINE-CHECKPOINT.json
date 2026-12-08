@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "Integrated 210",
+  "phase": "Integrated 211",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Verify 209–210 CI/profile and deployment; prioritize dominant measured hot paths and actual multi-hop logistics/economic funding without invented assets.",
+  "next": "Confirm integrated 211 regression and timing; add autonomous physical capital ownership/funding and financial institutions based on actual transfers, not manufactured balances.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -62,14 +62,15 @@
     "ME-26S timber-inclusive full integrated all-land 10-year save/restart success: CI 47827346144, 868/868, 13681 ms/year including checkpoint, journalBytes 39985753; subsequent sparse cache guard CI completed/success. Different CI runs, not a controlled speed benchmark.",
     "Integrated development takeover after Codex 208: optional 25-year CLI run-fast groups durable checkpoints while executing exact annual controller transactions; separate load/plan/commit/save timings. Default checkpoint interval remains one year. Failed batch discards unpersisted years. CI and performance gains not yet verified.",
     "CI 47994577758: full-world 10-year run and batch equivalence/rollback passed; total suite 854/870, 16 failures from missing optional entities.firms on legacy states. Profile mean plan 4072ms, commit 13192ms, one checkpoint save 12115ms/load 5321ms. Browser 47994577691 and Pages 47994577031 success. Fix optional enterprise registry, exact direct Map copying and safe-integer arithmetic with BigInt fallback, remove duplicate opening cohort validation. Speed and full regression pending.",
-    "Integrated 210 domestic neighboring barter in new browser worlds, existing saves unaffected. Exact physical stocks, reciprocal links and same effective sovereign, with real route capacity when present. No multi-hop shipment or prices. CI pending."
+    "Integrated 210 domestic neighboring barter in new browser worlds, existing saves unaffected. Exact physical stocks, reciprocal links and same effective sovereign, with real route capacity when present. No multi-hop shipment or prices. CI pending.",
+    "Integrated 209–210: numerical CI 47995385230 872/872, 47995584743 873/873, browser 47995523896 and Pages 47995583764 success. Full-world 10-year mean annual 12.564s and 15.063s respectively vs 19.050s baseline; uncontrolled runner variation. Integrated 211 shares closing ledger snapshots and tile proposals, skips empty resource preview, caches exact age-band mortality probabilities and fertility vectors per plan, and adds bounded domestic two-edge routes with residual capacity. No new approximate coefficients or financial assets. CI pending."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47827464078,
-    "tests": 868,
-    "passed": 868
+    "runId": 47995584743,
+    "tests": 873,
+    "passed": 873
   },
   "lastBrowserCI": {
     "runId": 47827463966,

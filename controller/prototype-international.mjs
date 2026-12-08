@@ -70,6 +70,21 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  const physical=world.prototypeTransportLinks===undefined?null:new Map(world.prototypeTransportLinks.map(x=>[x.id,x.capacity]))
  const relations=new Map((world.internationalRelations??[]).map(r=>[r.id,r])),warPairs=new Set((world.entities.wars??[]).filter(w=>w.status==='active').map(w=>w.pairId))
  const tileById=new Map(world.tiles.map(t=>[t.id,t]))
+ const usedCapacity=new Map(),domesticLinks=new Map(),exchangedPairs=new Set()
+ const remainingCapacity=(a,b)=>Math.max(0,prototypeTransportCapacity(a,b,physical===null?1000000:physical.get(pair(a.id,b.id))??0)-(usedCapacity.get(pair(a.id,b.id))??0))
+ const reserveFor=t=>Math.ceil(ledger.population.get(t.id)*dailyEnergy*360)
+ const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
+ const exchange=(donor,recipient,capacity,details,route)=>{
+  const amount=Math.min(Math.max(0,food.get(donor.id)-reserveFor(donor)),Math.max(0,reserveFor(recipient)-food.get(recipient.id)),capacity)
+  const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
+  if(!amount||!(goods.get(from)>0)||!goods.has(to)||!ledger.inTransit.has(transit))return false
+  operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
+  food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-1);goods.set(to,goods.get(to)+1)
+  for(let i=1;i<route.length;i++){const key=pair(route[i-1],route[i]);usedCapacity.set(key,(usedCapacity.get(key)??0)+amount)}
+  exchangedPairs.add(pair(donor.id,recipient.id))
+  exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:1,...details,...(route.length>2?{routeTileIds:route}: {})})
+  return true
+ }
  const borders=physical===null?[...neighbors(world)]:world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
  // Domestic exchange is a separate opt-in policy: only reciprocal adjacent
  // links inside the same effective sovereign, with the same physical capacity
@@ -82,24 +97,35 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
    const key=pair(a.id,b.id)
    if(seen.has(key)||physical!==null&&!physical.has(key))continue
    seen.add(key);borders.push([null,[a,b]])
+   if(controlled(a)&&controlled(b)){if(!domesticLinks.has(a.id))domesticLinks.set(a.id,[]);if(!domesticLinks.has(b.id))domesticLinks.set(b.id,[]);domesticLinks.get(a.id).push(b);domesticLinks.get(b.id).push(a)}
   }
  }
  for(const [k,[a,b]] of borders){
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
   if(warPairs.has(k)||[a,b].some(t=>t.effectiveControllerId!==undefined&&t.effectiveControllerId!==t.legalOwnerId))continue
-  const capacity=prototypeTransportCapacity(a,b,physical===null?1000000:physical.get(pair(a.id,b.id))??0)
-  if(!capacity)continue
   const domestic=k===null,relation=domestic?null:relations.get(k)
   if(!domestic&&!relation?.treatyId)continue
-  for(const [donor,recipient] of [[a,b],[b,a]]){
-   const reserve=Math.ceil(ledger.population.get(donor.id)*dailyEnergy*360),need=Math.ceil(ledger.population.get(recipient.id)*dailyEnergy*360)
-   const amount=Math.min(Math.max(0,food.get(donor.id)-reserve),Math.max(0,need-food.get(recipient.id)),capacity)
-   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
-   if(!amount||!(goods.get(from)>0)||!goods.has(to)||!ledger.inTransit.has(transit))continue
-   operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
-   food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-1);goods.set(to,goods.get(to)+1)
-   exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:1,treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:{})})
+  const details={treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:{})}
+  for(const [donor,recipient] of [[a,b],[b,a]])exchange(donor,recipient,remainingCapacity(a,b),details,[donor.id,recipient.id])
+ }
+ // Bounded two-edge routing: no global shortest-path search. Direct exchanges
+ // take priority; only same-sovereign, controlled links can carry transit.
+ // Each leg consumes its residual annual food capacity, without intermediate
+ // stock creation. The existing atomic dispatch/delivery settles endpoints.
+ for(const [id,links] of domesticLinks){
+  const donor=tileById.get(id)
+  if(food.get(id)<=reserveFor(donor))continue
+  const adjacent=new Set(links.map(t=>t.id))
+  for(const middle of links){
+   if(food.get(id)<=reserveFor(donor))break
+   if(!remainingCapacity(donor,middle))continue
+   for(const recipient of domesticLinks.get(middle.id)??[]){
+    if(recipient===donor||adjacent.has(recipient.id)||exchangedPairs.has(pair(id,recipient.id))||food.get(recipient.id)>=reserveFor(recipient))continue
+    const capacity=Math.min(remainingCapacity(donor,middle),remainingCapacity(middle,recipient))
+    if(capacity)exchange(donor,recipient,capacity,{treatyId:null,domestic:true,sovereignId:donor.legalOwnerId},[id,middle.id,recipient.id])
+    if(food.get(id)<=reserveFor(donor)||!remainingCapacity(donor,middle))break
+   }
   }
  }
  return {operations,exchanges,food}
