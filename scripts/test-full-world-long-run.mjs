@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict'
+import {mkdtemp,rm} from 'node:fs/promises'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {loadFixedScenarioGeography} from '../controller/prototype-simulation.mjs'
+import {initializeScenarioState,advanceScenarioState} from '../controller/prototype-core.mjs'
+import {initializeAnnualCheckpoint,loadAnnualCheckpoint} from '../controller/annual-checkpoint.mjs'
+import {cloneScenarioWorld} from '../controller/clone-world.mjs'
+import {validatePrototypePoliticalState} from '../controller/prototype-effects.mjs'
+import {validatePrototypeRegions} from '../controller/prototype-international.mjs'
+import {validateAnnualPopulationGroups} from '../controller/annual-population-groups.mjs'
+import {validatePrototypeFinance} from '../controller/prototype-finance.mjs'
+import {validatePrototypeEnterprises} from '../controller/prototype-enterprises.mjs'
+import {validatePrototypeCivilizationHistory} from '../controller/prototype-civilization-history.mjs'
+const geo=await loadFixedScenarioGeography()
+const settings={international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+let s=initializeScenarioState(geo,settings)
+const ids=s.world.tiles.map(t=>t.id).sort(),years=100
+assert.equal(ids.length,28566)
+const dir=await mkdtemp(join(tmpdir(),'civitas-long-'))
+const start=performance.now(),ms=n=>Math.round(n)
+function counts(w){return {markets:(w.entities.markets??[]).length,industries:(w.entities.industries??[]).length,currencies:(w.entities.currencies??[]).length,firms:(w.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(w.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,states:(w.entities.nations??[]).filter(n=>n.status==='active').length,settlements:(w.entities.settlements??[]).length,liberationRecords:(w.entities.liberationRecords??[]).length,authorityMoves:(w.entities.authorities??[]).reduce((n,a)=>n+(a.seatHistory??[]).length,0),events:w.annualChronicle.length}}
+function validate(s,y){
+ assert.equal(s.world.year,y);assert.equal(s.ledgerCheckpoint.journal.length,y)
+ assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),ids)
+ validatePrototypePoliticalState(s.world);validatePrototypeRegions(s.world)
+ validateAnnualPopulationGroups(s.world,s.ledgerCheckpoint.state)
+ validatePrototypeFinance(s.world,s.ledgerCheckpoint.state);validatePrototypeEnterprises(s.world,s.ledgerCheckpoint.state)
+ validatePrototypeCivilizationHistory(s.world)
+}
+try{
+ for(let y=1;y<=years;y++){
+  let profile
+  s=advanceScenarioState(s,geo,1,{onProfile:p=>{profile=p}})
+  assert.equal(s.world.year,y)
+  console.log(JSON.stringify({longWorldYear:y,...counts(s.world),planMs:ms(profile.planMs),commitMs:ms(profile.commitMs),cloneMs:ms(profile.commitStages.worldClone),socialMs:ms(profile.commitStages.socialUpdate),rssMiB:ms(process.memoryUsage().rss/1048576),heapMiB:ms(process.memoryUsage().heapUsed/1048576)}))
+  if(y%10===0)validate(s,y)
+  if(y===10){
+   // Same runner, same world, alternating order. Only three samples each.
+   const samples={native:[],dedicated:[]}
+   for(let i=0;i<3;i++)for(const k of i%2?['dedicated','native']:['native','dedicated']){
+    global.gc?.();const at=performance.now();let copy=k==='native'?structuredClone(s.world):cloneScenarioWorld(s.world);samples[k].push(ms(performance.now()-at));assert.equal(copy.year,y);copy=null
+   }
+   console.log(JSON.stringify({sameWorldCloneComparison:true,year:y,...samples}))
+  }
+  if(y===50||y===100){
+   const path=join(dir,'year-'+y+'.json'),before=counts(s.world),at=performance.now()
+   await initializeAnnualCheckpoint(path,s);s=null;global.gc?.()
+   s=await loadAnnualCheckpoint(path);validate(s,y);assert.deepEqual(counts(s.world),before)
+   console.log(JSON.stringify({longWorldRestart:y,elapsedMs:ms(performance.now()-at),...before}))
+   await rm(path,{force:true})
+  }
+ }
+ console.log(JSON.stringify({longWorldComplete:true,years,activeTiles:ids.length,elapsedMs:ms(performance.now()-start),...counts(s.world)}))
+}finally{await rm(dir,{recursive:true,force:true})}

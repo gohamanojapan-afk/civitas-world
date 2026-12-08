@@ -1,0 +1,15 @@
+name: Full world 100-year integration
+on:
+  push:
+    paths: ['scripts/test-full-world-long-run.mjs', '.github/workflows/full-world-long-run.yml']
+  workflow_dispatch:
+jobs:
+  long-world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --max-old-space-size=5120 --expose-gc scripts/test-full-world-long-run.mjs

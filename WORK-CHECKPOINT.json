@@ -178,5 +178,20 @@
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
   "designDecisions": "world/DESIGN-DECISIONS.md",
-  "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate"
+  "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate",
+  "integratedVerification": {
+    "revision": "8f0e4955eac2fadbd957aa6aa27978aa9796ee01",
+    "numericalCI": 48182403788,
+    "codexCI": 48182403735,
+    "browserCI": 48182403654,
+    "pagesCI": 48182403364,
+    "activeTiles": 28566,
+    "years": 10,
+    "markets": 784,
+    "industries": 4743,
+    "currencies": 4,
+    "firms": 0,
+    "banks": 0,
+    "longWorld100": "workflow added; unverified"
+  }
 }
