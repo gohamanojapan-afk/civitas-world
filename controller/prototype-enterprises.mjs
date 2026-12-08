@@ -27,7 +27,7 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
  for(const x of exchanges)receipts.set(x.recipient,(receipts.get(x.recipient)??0)+x.food)
  for(const industry of industries){
   const t=tiles.get(industry.tileId),source='goods:'+industry.tileId,owner=communities.get(industry.tileId),revenue=receipts.get(industry.tileId)??0
-  if(!t||!owner||industry.status!=='active'||operated.has(industry.id)||!(actual.get(industry.recipeId)>0)||!Number.isSafeInteger(revenue)||revenue<4||!snapshot.population.get(t.id)||t.annualSocial?.government.institutionTrust<.5||t.effectiveControllerId!==t.legalOwnerId)continue
+  if(!t||!owner||industry.status!=='active'||operated.has(industry.id)||!(actual.get(industry.recipeId)>0)||!Number.isSafeInteger(revenue)||revenue<4||!snapshot.population.get(t.id)||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
   const stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
   if(stock<3)continue // keep two goods available for ordinary circulation
   const firmId=uid('community-firm',industry.id,w.year+1),accountId=uid('in-kind-capital',firmId),reserve=uid('capital-goods',firmId)
@@ -81,12 +81,14 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
  if(firms.length)w.entities.firms=firms
 }
 export function validatePrototypeEnterprises(w,snapshot){
+ const reserves=new Set((w.entities?.banks??[]).map(b=>b.reserveId).filter(Boolean))
  const industries=new Map((w.entities?.industries??[]).map(r=>[r.id,r])),ids=new Set(),accounts=new Set([...(w.entities?.banks??[]).map(b=>b.capitalAccount),...(w.entities?.creditPairs??[]).flatMap(p=>[p.bankAccount,p.borrowerAccount])]),operators=new Set()
  for(const f of w.entities?.firms??[]){
   if(!f.industryId)continue
   const r=industries.get(f.industryId)
   if(!r||r.tileId!==f.tileId||ids.has(f.id)||accounts.has(f.accountId)||!snapshot.accounts.has(f.accountId)||f.ownsIndustryAssets!==false||!Number.isSafeInteger(f.formedYear)||f.formedYear>w.year||f.status!=='ended'&&operators.has(f.industryId))throw RangeError('invalid enterprise reference')
   validateInKind(f,snapshot)
+  if(f.capitalReserveId!==undefined){if(reserves.has(f.capitalReserveId))throw RangeError('duplicate in-kind reserve');reserves.add(f.capitalReserveId)}
   ids.add(f.id);accounts.add(f.accountId);if(f.status!=='ended')operators.add(f.industryId)
  }
 }
