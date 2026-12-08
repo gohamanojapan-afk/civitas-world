@@ -87,3 +87,21 @@ test('commodity bank forms from actual custody and loan, then repays and withdra
  assert.deepEqual(settled.next.accounts.get(b.capitalAccount),{assets:1n,liabilities:0n,equity:1n})
  const corrupted=structuredClone(settled.next);corrupted.industrialInventory.set(b.reserveId,0);assert.throws(()=>validatePrototypeFinance(w,corrupted),/backing/)
 })
+
+test('established commodity bank scales lending with additional real capital and repays full quantities',()=>{
+ const tiles=['host','saver','borrower'].map(id=>({id,legalOwnerId:'n',effectiveControllerId:'n',annualSocial:{government:{institutionTrust:.8}}}))
+ const bank={id:'b',currencyId:'c',capitalAccount:'capital',reserveId:'reserve',originTileId:'host',kind:'commodity-savings-bank',formedYear:1,status:'active',deposit:null,loan:null,interestRate:0}
+ const w={year:3,tiles,prototypeCommodityBanking:true,entities:{banks:[bank],currencies:[{id:'c',originTileId:'host',kind:'commodity-goods',unit:'existing-goods-item',status:'active',formedYear:1}]},annualChronicle:[]}
+ const s={population:new Map(tiles.map(t=>[t.id,10])),food:new Map(),inTransit:new Map(),reserves:new Map(),accounts:new Map([['capital',{assets:1n,liabilities:0n,equity:1n}]]),industrialInventory:new Map([['goods:host',5],['goods:saver',6],['goods:borrower',0],['reserve',1]])}
+ const trades=[{donor:'host',recipient:'saver',food:10,goods:1},{donor:'borrower',recipient:'host',food:10,goods:1}]
+ const plan=planPrototypeCommodityBanks(w,s,trades);w.year++;applyPrototypeCommodityBanks(w,plan);validatePrototypeFinance(w,plan.next)
+ const b=w.entities.banks[0];assert.equal(b.capitalGoods,2);assert.equal(b.loan.goods,2);assert.equal(b.deposit.goods,2)
+ assert.deepEqual(plan.next.accounts.get('capital'),{assets:4n,liabilities:2n,equity:2n})
+ assert.equal([...plan.next.industrialInventory.values()].reduce((a,b)=>a+b,0),12)
+ assert.ok(w.annualChronicle.some(e=>e.kind==='commodity-loan-issued'&&e.commodityUnits===2))
+ const later=structuredClone(plan.next);later.industrialInventory.set('goods:borrower',4)
+ const settlement=planPrototypeCommodityBanks(w,later,[]);w.year++;applyPrototypeCommodityBanks(w,settlement);validatePrototypeFinance(w,settlement.next)
+ assert.equal(w.entities.banks[0].loan,null);assert.equal(w.entities.banks[0].deposit,null)
+ assert.deepEqual(settlement.next.accounts.get('capital'),{assets:2n,liabilities:0n,equity:2n})
+ assert.equal(settlement.next.industrialInventory.get('goods:saver'),6)
+})
