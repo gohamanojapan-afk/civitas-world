@@ -313,3 +313,26 @@ test('renewable local timber feeds industry and conserves biomass and goods',()=
  assert.throws(()=>commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,bad,plan.dynamics,plan.populationPlan,plan.socialPolicy),/matching timber/)
  assert.equal(s.world.year,0)
 })
+
+test('domestic neighboring trade requires shared effective sovereign and conserves both legs without treaty',()=>{
+ const {s,w,a,b}=fixture()
+ const donor=w.tiles.find(t=>t.id===a.id),recipient=w.tiles.find(t=>t.id===b.id)
+ w.entities.nations[0].tileIds=[donor.id,recipient.id];w.entities.nations.splice(1,1);w.entities.governments.splice(1,1)
+ recipient.legalOwnerId='n0';recipient.effectiveControllerId='n0'
+ reconcilePrototypeRegions(w)
+ const snap=s.ledgerCheckpoint.state,demand=100*2200*360
+ snap.food.set(donor.id,demand+2000000);snap.food.set(recipient.id,0)
+ s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ assert.equal(planPrototypeBarter(w,s.ledgerCheckpoint.state,2200).exchanges.length,0)
+ w.prototypeDomesticTrade=true
+ const p=planScenarioYear(s,geo),barter=planPrototypeBarter(w,s.ledgerCheckpoint.state,2200)
+ assert.equal(barter.exchanges.length,1);assert.equal(barter.exchanges[0].domestic,true);assert.equal(barter.exchanges[0].treatyId,null)
+ assert.deepEqual(p.transfers,barter.operations)
+ const result=commitAnnualTileAgriculture(s,0,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy).state
+ assert.equal(result.ledgerCheckpoint.state.industrialInventory.get('goods:'+donor.id),2)
+ assert.equal(result.ledgerCheckpoint.state.industrialInventory.get('goods:'+recipient.id),0)
+ assert.equal(result.ledgerCheckpoint.state.inTransit.get('barter:'+donor.id),0)
+ assert.ok(result.world.annualChronicle.some(e=>e.kind==='barter-exchange'&&e.domestic===true&&e.assessmentLawId==='prototype-domestic-barter'))
+ const occupied=structuredClone(w);occupied.tiles.find(t=>t.id===recipient.id).effectiveControllerId='other'
+ assert.equal(planPrototypeBarter(occupied,s.ledgerCheckpoint.state,2200).exchanges.length,0)
+})

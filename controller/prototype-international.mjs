@@ -71,14 +71,27 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  const relations=new Map((world.internationalRelations??[]).map(r=>[r.id,r])),warPairs=new Set((world.entities.wars??[]).filter(w=>w.status==='active').map(w=>w.pairId))
  const tileById=new Map(world.tiles.map(t=>[t.id,t]))
  const borders=physical===null?neighbors(world):world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
+ // Domestic exchange is a separate opt-in policy: only reciprocal adjacent
+ // links inside the same effective sovereign, with the same physical capacity
+ // and conserved settlement. International treaty routes retain priority.
+ if(world.prototypeDomesticTrade===true){
+  const activeIds=new Set(active(world).map(n=>n.id)),seen=new Set()
+  for(const a of world.tiles)for(const id of a.neighbors){
+   const b=tileById.get(id)
+   if(!b||!b.neighbors.includes(a.id)||!a.legalOwnerId||a.legalOwnerId!==b.legalOwnerId||!activeIds.has(a.legalOwnerId))continue
+   const key=pair(a.id,b.id)
+   if(seen.has(key)||physical!==null&&!physical.has(key))continue
+   seen.add(key);borders.push([null,[a,b]])
+  }
+ }
  for(const [k,[a,b]] of borders){
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
   if(warPairs.has(k)||[a,b].some(t=>t.effectiveControllerId!==undefined&&t.effectiveControllerId!==t.legalOwnerId))continue
   const capacity=prototypeTransportCapacity(a,b,physical===null?1000000:physical.get(pair(a.id,b.id))??0)
   if(!capacity)continue
-  const relation=relations.get(k)
-  if(!relation?.treatyId)continue
+  const domestic=k===null,relation=domestic?null:relations.get(k)
+  if(!domestic&&!relation?.treatyId)continue
   for(const [donor,recipient] of [[a,b],[b,a]]){
    const reserve=Math.ceil(ledger.population.get(donor.id)*dailyEnergy*360),need=Math.ceil(ledger.population.get(recipient.id)*dailyEnergy*360)
    const amount=Math.min(Math.max(0,food.get(donor.id)-reserve),Math.max(0,need-food.get(recipient.id)),capacity)
@@ -86,7 +99,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
    if(!amount||!(goods.get(from)>0)||!goods.has(to)||!ledger.inTransit.has(transit))continue
    operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
    food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-1);goods.set(to,goods.get(to)+1)
-   exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:1,treatyId:relation.treatyId})
+   exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:1,treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:{})})
   }
  }
  return {operations,exchanges,food}
@@ -114,7 +127,7 @@ function merge(w,a,b,law,index){
 export function applyPrototypeInternational(world,exchanges=[],{warEffects=false}={}){
  const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
  const index={tiles:new Map(w.tiles.map(t=>[t.id,t])),order:new Map(w.tiles.map((t,i)=>[t.id,i])),nations:new Map((w.entities.nations??[]).map(n=>[n.id,n])),governments:new Map((w.entities.governments??[]).map(g=>[g.id,g])),eventIds:new Set(w.annualChronicle.map(e=>e.eventId))}
- for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:'WL-SM-12-TREATY'},x,index)
+ for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
  const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=index.tiles,tileOrder=index.order,relationById=new Map(relations.map(r=>[r.id,r]))
