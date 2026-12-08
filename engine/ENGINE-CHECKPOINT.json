@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "ME-26S",
+  "phase": "ME-26T / integrated development",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "ME-26T verify latest timber and cache CI/browser/Pages, prioritize practical completion: autonomous regional trade/transport beyond direct borders, production-capital and scientific/cultural/financial model links using existing kernels, extended global save/restart and optimize remaining bottlenecks; avoid redundant audits. Explicitly separate usable prototype from all approved semantics.",
+  "next": "Verify batched checkpoint equivalence and rollback, profile full-world annual plan/commit/storage, prioritize measured bottlenecks and practical world-law/model integration; preserve annual conservation and historical identity.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -59,7 +59,8 @@
     "ME-26Q six original authority profiles change separately from permanent lineage IDs; annual city/authority/prosperity/capital/knowledge snapshots, ideological .03/year provisional; no office appointment, directional recognition or exile execution. CI 47826865927 866/866.",
     "ME-26R unchanged emitted checkpoint fingerprint cache, edited/reloaded journals fully validated; 867/867 CI 47827087731. Full 28566-land 10 years, restart year5, mobility/science/investment/civilizationHistory all enabled; three new practical categories discovered, 5155 settlements, 17947 ms/year incl checkpoint, journalBytes 35832058. Not a speedup of overall runtime versus simpler ME-26N.",
     "ME-26S renewable timber industry with bounded forest removal and tile-specific matching inventory, goods available for trade and investment. Sparse journal cache mutation guard. Exact Pages 47827462996 and browser 47827463966 passed; numerical CI 47827464078 pending. Full restricted geographic reference data not tested; knowledge/production/authority mappings remain provisional.",
-    "ME-26S timber-inclusive full integrated all-land 10-year save/restart success: CI 47827346144, 868/868, 13681 ms/year including checkpoint, journalBytes 39985753; subsequent sparse cache guard CI completed/success. Different CI runs, not a controlled speed benchmark."
+    "ME-26S timber-inclusive full integrated all-land 10-year save/restart success: CI 47827346144, 868/868, 13681 ms/year including checkpoint, journalBytes 39985753; subsequent sparse cache guard CI completed/success. Different CI runs, not a controlled speed benchmark.",
+    "Integrated development takeover after Codex 208: optional 25-year CLI run-fast groups durable checkpoints while executing exact annual controller transactions; separate load/plan/commit/save timings. Default checkpoint interval remains one year. Failed batch discards unpersisted years. CI and performance gains not yet verified."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,

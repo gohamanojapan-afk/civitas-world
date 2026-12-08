@@ -115,3 +115,27 @@ export async function commitStoredAnnualTick(path,expectedYear,requests,transfer
   return result
  })
 }
+
+/** Commit a consecutive batch under one writer lock, with exact yearly
+ * controller transactions and one durable checkpoint at the end.
+ * A failed year leaves the opening disk checkpoint intact. */
+export async function commitStoredAnnualBatch(path,years,planYear){
+ count(years,'years')
+ if(years<1||typeof planYear!=='function')throw new RangeError('positive batch and planner required')
+ return locked(path,async()=>{
+  let started=performance.now(),state=await loadAnnualCheckpoint(path)
+  const profile={years,loadMs:performance.now()-started,planMs:0,commitMs:0,saveMs:0}
+  for(let i=0;i<years;i++){
+   started=performance.now()
+   const p=planYear(state)
+   profile.planMs+=performance.now()-started
+   started=performance.now()
+   state=commitAnnualTileAgriculture(state,state.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy).state
+   profile.commitMs+=performance.now()-started
+  }
+  started=performance.now()
+  await replace(path,state)
+  profile.saveMs=performance.now()-started
+  return {state,profile}
+ })
+}

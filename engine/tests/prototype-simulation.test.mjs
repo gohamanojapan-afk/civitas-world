@@ -130,3 +130,24 @@ test('political change retains state identity and old government history',async 
  }
  console.log(JSON.stringify({governmentTransition:'success and failure verified through stored annual controller',preservedStateIdentity:true}))
 })
+
+test('batched checkpoint runner preserves annual results and reports separated timings',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'civitas-batch-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const a=join(dir,'annual.json'),b=join(dir,'batch.json'),profiles=[]
+ await startScenario(a,geo,{activeTiles:12,seed:42})
+ await startScenario(b,geo,{activeTiles:12,seed:42})
+ const yearly=await runScenarioYears(a,geo,7)
+ const batched=await runScenarioYears(b,geo,7,{checkpointEvery:3,onProfile:p=>profiles.push(p)})
+ assert.deepEqual(batched,yearly);assert.deepEqual(await loadAnnualCheckpoint(b),yearly)
+ assert.deepEqual(profiles.map(p=>p.years),[3,3,1])
+ for(const p of profiles)for(const k of ['loadMs','planMs','commitMs','saveMs'])assert.ok(Number.isFinite(p[k])&&p[k]>=0)
+ await assert.rejects(runScenarioYears(b,geo,1,{checkpointEvery:0}),/positive checkpoint/)
+})
+test('failed late year in a batch leaves the durable opening checkpoint intact',async t=>{
+ const dir=await mkdtemp(join(tmpdir(),'civitas-batch-rollback-'));t.after(()=>rm(dir,{recursive:true,force:true}))
+ const p=join(dir,'world.json'),initial=await startScenario(p,geo)
+ const {commitStoredAnnualBatch}=await import('../../controller/annual-checkpoint.mjs')
+ const {planScenarioYear}=await import('../../controller/prototype-core.mjs')
+ await assert.rejects(commitStoredAnnualBatch(p,3,s=>{if(s.world.year===2)throw Error('late failure');return planScenarioYear(s,geo)}),/late failure/)
+ assert.deepEqual(await loadAnnualCheckpoint(p),initial)
+})

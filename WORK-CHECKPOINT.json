@@ -152,7 +152,8 @@
     "GEO-09 climate-only local preparation command and integrated loader verified in CI 47784559466; subsequent controller test stopped at cross-line ReferenceError members. Latest numerical CI 47785061864 logged 28566 eligible active tiles, two years, 8228ms/year; three unrelated social/political tests failed. Browser CI 47785061785 success including 28566 tiles, year advance and reload; Pages 47785060006 success.",
     "GEO-03/09 reuse existing real archive acquisition and GEO builders in one isolated complete bundle preparation in existing geo-03 workflow, then load all references and activate initial partition; no restricted bundle publication. Full archive CI pending (c7d39e968c36a562f6bf6216355dade4dde897dc).",
     "GEO-01–09 complete real-source local bundle preparation and load verified CI 47800113263: 29136 tiles, 3405 regions, 16397 basins, 100002 nodes, 300000 edges, 130373 mineral associations, no restricted publication. Two-year basin controller and 56-tile initial partition changes verified. Numerical CI 47801791764 success with 28566 active tiles, ten years, year-five restart, mobility and 5155 settlements; browser 47801791644 and Pages 47801787367 success. Prior cross-line errors resolved.",
-    "GEO-09 final combined actual-reference autonomous year added to existing GEO-03 workflow (0a8759ea531c30d478a48a4a9f211aa19db70693), using already implemented geographic economy/settlement/mobility, no new model policies. Pending result."
+    "GEO-09 final combined actual-reference autonomous year added to existing GEO-03 workflow (0a8759ea531c30d478a48a4a9f211aa19db70693), using already implemented geographic economy/settlement/mobility, no new model policies. Pending result.",
+    "GEO-09 final actual-reference autonomous year CI 47826232880 completed/success: 28566 active tiles, 16397 basins, 4621 scenario deposits, 81214 transport links, 1187 settlements, 28549 ms. Exact revision Pages 47826230014 superseded/cancelled; subsequent integrated Pages 47993185173 success on 454c4d6. GEO-01–09 practical local personal-use implementation accepted for integrated development; restricted data not published, historical amounts provisional; latest combined regression remains integrated scope."
   ],
   "unverified": [
     "semantic classification",
@@ -172,10 +173,10 @@
     "full entity schemas",
     "full concept definitions",
     "full save validation",
-    "settlement growth visualization",
-    "GEO: final complete-reference autonomous-year CI and corresponding Pages confirmation; distribution clearance remains separate from individual local use. Historical quantities and policy coefficients are provisional, not geography defects."
+    "settlement growth visualization"
   ],
   "modelsConnected": 0,
   "prototypeRunnable": "unverified",
-  "designDecisions": "world/DESIGN-DECISIONS.md"
+  "designDecisions": "world/DESIGN-DECISIONS.md",
+  "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate"
 }
