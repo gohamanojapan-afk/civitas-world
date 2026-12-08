@@ -1,7 +1,10 @@
 // SM07/SM13: abstract territorial control is distinct from legal sovereignty.
 // No combat implementation, forced cultural integration, or legal annexation.
 import {evaluateCivilizationOccupation} from '../codex/src/authority-restoration-laws.mjs'
-import {describeCivilAdministration} from '../codex/src/war-civilian-governance.mjs'
+import {configuredSeparationHazard} from '../engine/src/models/configured-integration.mjs'
+import {evaluateIntegrationDynasty} from '../codex/src/integration-dynasty.mjs'
+import {selectRuntimeProposal} from '../codex/src/contract.mjs'
+import {describeCivilAdministration,describeAutonomyMovements} from '../codex/src/war-civilian-governance.mjs'
 import {assessTerritorialControl} from '../codex/src/governance-laws.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 import {seededScenarioDraw as draw} from './seeded-draw.mjs'
@@ -54,6 +57,7 @@ export function endPrototypeOccupations(w,war){
   t.effectiveControllerId=r.ownerId;r.status='ended';r.endedYear=w.year
   record(w,t,r,'occupation-ended')
   if(r.authorityContinuity)r.authorityContinuity.occupationEndedYear=w.year
+  if(r.restorationMovement?.status==='active'){r.restorationMovement.status='objective-achieved';r.restorationMovement.endedYear=w.year;recordRestoration(w,t,r,'occupation-restoration-achieved')}
  }
 }
 
@@ -85,5 +89,26 @@ export function updatePrototypeOccupationAdministration(w){
   const next=prior+(capacity-prior)*(-Math.expm1(-.1))
   const assessment=describeCivilAdministration({regionId:t.regionId??t.id,taxRef:r.id,justiceRef:r.id,servicesRef:r.id})
   r.administration={year:w.year,capacity:next,serviceCapacity:next*Number(!p.foodDisrupted),legalAdministration:'unassigned',taxRevenue:null,judicialCapacity:null,assessmentLawId:assessment.lawId}
+  considerRestorationMovement(w,t,r,p)
  }
+}
+
+// An occupied locality may organize a civic restoration movement, distinct
+// from secession from the legal owner. No military mobilization is implied.
+// Rates and local grievances reuse the provisional independence model.
+function considerRestorationMovement(w,t,r,p){
+ if(r.restorationMovement||r.startYear>=w.year)return
+ const grievance=1-r.administration.serviceCapacity
+ const factors={grievance,identity:p.identity,organization:p.social[0],opportunity:.5,satisfaction:1-grievance,mediation:p.government.institutionTrust}
+ const eligible=grievance>.5&&factors.organization>0
+ const law=evaluateIntegrationDynasty('INDEPENDENCE-MOVEMENT',{factors,conditions:[{id:'ongoing-occupation-and-local-grievance',met:eligible}],hazardPerYear:configuredSeparationHazard({eligible,base:.06,drivers:Object.values(factors),weights:Array(6).fill(1)})})
+ if(!selectRuntimeProposal({candidates:[{kind:'restoration',law,effect:'propose-independence-movement'}],years:1,uniform:draw(w.seed,w.year,t.id,'occupation-restoration')}).selected)return
+ const id=uid('restoration-movement',t.id,w.year)
+ const review=describeAutonomyMovements({regionId:t.regionId??t.id,autonomyRef:id,independenceRef:id,restorationRef:id})
+ r.restorationMovement={id,formedYear:w.year,status:'active',objective:'restore-legal-owner-control',ownerId:r.ownerId,assessmentLawId:review.lawId}
+ recordRestoration(w,t,r,'occupation-restoration-movement')
+}
+function recordRestoration(w,t,r,kind){
+ const regionIds=t.regionId?[t.regionId]:[]
+ w.annualChronicle.push({...describeHistoricalEvent({eventId:uid(kind,t.id,w.year),start:w.year,end:w.year,fields:['politics'],regionIds,affectedRegionIds:regionIds,subjectIds:[r.restorationMovement.id,r.ownerId,r.controllerId,t.id]}),kind,assessmentLawId:r.restorationMovement.assessmentLawId,occupationId:r.id,automaticSovereigntyChange:false})
 }
