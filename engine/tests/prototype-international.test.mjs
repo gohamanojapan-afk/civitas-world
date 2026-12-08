@@ -362,3 +362,42 @@ test('commodity-money setting permits actual settlement without enabling fabrica
  assert.ok(m.commoditySettlement);assert.equal(m.commoditySettlement.food,m.annualFood);assert.equal(m.commoditySettlement.goods,1)
  assert.equal(result.ledgerCheckpoint.state.accounts.size,0);assert.equal((result.world.entities.banks??[]).length,0)
 })
+
+import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
+test('community capital and firm registration commit together through annual controller and restart',()=>{
+ const {s,w,a,b,key}=fixture();treaty(w,key)
+ w.prototypeCommunityEnterprise=true;s.scenario.settings.communityEnterprise=true;s.scenario.settings.majorEvents=true
+ w.entities.industries=[{id:JSON.stringify(['industry','goods']),recipeId:'goods',tileId:a.id,formedYear:0,status:'active',annualBatches:1,totalBatches:1}]
+ const snap=s.ledgerCheckpoint.state,demand=100*2200*360
+ snap.food.set(a.id,0);snap.food.set(b.id,demand+2000000);snap.industrialInventory.set('goods:'+a.id,4)
+ s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ const plan=planScenarioYear(s,geo),next=commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy).state
+ const f=next.world.entities.firms.find(f=>f.capitalReserveId)
+ assert.ok(f);assert.equal(next.ledgerCheckpoint.state.industrialInventory.get(f.capitalReserveId),1)
+ assert.equal(next.ledgerCheckpoint.state.accounts.get(f.accountId).equity,1n)
+ assert.equal(next.ledgerCheckpoint.state.industrialInventory.get('goods:'+a.id),2)
+ assert.equal(s.ledgerCheckpoint.state.accounts.size,0)
+ assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(next)),next)
+})
+test('physical commodity bank forms and settles in the annual controller journal',()=>{
+ const s=initializeScenarioState(geo,{international:true,domesticTrade:true,commodityMoney:true,commodityBanking:true,activeTiles:56,majorEvents:true}),w=s.world
+ const by=new Map(w.tiles.map(t=>[t.id,t])),adj=t=>t.neighbors.map(id=>by.get(id)).filter(u=>u&&u.neighbors.includes(t.id))
+ const host=w.tiles.find(t=>adj(t).length>=2);assert.ok(host)
+ const [saver,borrower]=adj(host)
+ w.entities.nations=[{id:'n',tileIds:[host.id,saver.id,borrower.id],governmentId:'g',structure:'local-state',status:'active',foundingYear:0}]
+ w.entities.governments=[{id:'g',stateId:'n',formedYear:0,status:'active',regime:'unspecified'}]
+ for(const t of [host,saver,borrower]){t.legalOwnerId='n';t.effectiveControllerId='n'}
+ reconcilePrototypeRegions(w)
+ w.entities.currencies=[{id:'c',originTileId:host.id,kind:'commodity-goods',unit:'existing-goods-item',status:'active',formedYear:0}]
+ const snap=s.ledgerCheckpoint.state,demand=100*2200*360
+ snap.food.set(host.id,demand+10000000);snap.industrialInventory.set('goods:'+host.id,3);snap.industrialInventory.set('goods:'+saver.id,4);snap.industrialInventory.set('goods:'+borrower.id,1)
+ s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ const plan=planScenarioYear(s,geo),next=commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy).state
+ const bank=next.world.entities.banks.find(b=>b.kind==='commodity-savings-bank');assert.ok(bank)
+ assert.equal(bank.deposit.tileId,saver.id);assert.equal(bank.loan.tileId,borrower.id)
+ assert.equal(next.ledgerCheckpoint.state.industrialInventory.get(bank.reserveId),1)
+ assert.deepEqual(next.ledgerCheckpoint.state.accounts.get(bank.capitalAccount),{assets:2n,liabilities:1n,equity:1n})
+ assert.equal(next.ledgerCheckpoint.journal.length,1)
+ assert.ok(JSON.parse(next.ledgerCheckpoint.journal[0][1]).some(op=>op[0]==='capitalizeIndustrialGoods'))
+ assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(next)),next)
+})
