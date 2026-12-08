@@ -72,7 +72,9 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  const tileById=new Map(world.tiles.map(t=>[t.id,t]))
  const borders=physical===null?neighbors(world):world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
  for(const [k,[a,b]] of borders){
-  if(warPairs.has(k))continue
+  // The legal owner's existing barter agreement does not authorize trade through occupied territory.
+  // Separate humanitarian or controller-authorized routes are not represented here.
+  if(warPairs.has(k)||[a,b].some(t=>t.effectiveControllerId!==undefined&&t.effectiveControllerId!==t.legalOwnerId))continue
   const capacity=prototypeTransportCapacity(a,b,physical===null?1000000:physical.get(pair(a.id,b.id))??0)
   if(!capacity)continue
   const relation=relations.get(k)
