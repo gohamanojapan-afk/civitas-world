@@ -1,5 +1,5 @@
 import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances} from './prototype-finance.mjs'
-import {applyPrototypeEnterprises,validatePrototypeEnterprises} from './prototype-enterprises.mjs'
+import {planPrototypeCommunityEnterprises,applyPrototypeEnterprises,validatePrototypeEnterprises} from './prototype-enterprises.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {regionalAnnualProposal} from '../engine/src/engine/regional-annual-proposal.mjs'
 import {configuredSoilFertility} from '../engine/src/models/configured-environment.mjs'
@@ -88,8 +88,9 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  const financial=planPrototypeFinance(world,production.next,finance,socialPolicy.currencyEligible===true)
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
- const investment=planPrototypeInvestment(world,trade.next)
- const operations=[...proposal.operations,...resources.operations,...production.operations,...financial.operations,...trade.operations,...investment.operations]
+ const community=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommunityEnterprises(world,trade.next,production.results,exchanges):{operations:[],requests:[],next:trade.next}
+ const investment=planPrototypeInvestment(world,community.next)
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...financial.operations,...trade.operations,...community.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -113,7 +114,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true){applyPrototypeEconomicTransitions(nextWorld,recipes,production.results,exchanges);const commodityEnabled=socialPolicy.currencyEligible===true||nextWorld.prototypeCommodityMoney===true;applyPrototypeCommodityMoney(nextWorld,exchanges,commodityEnabled);applyPrototypeCommoditySettlement(nextWorld,exchanges,commodityEnabled)}
  applyPrototypeFinance(nextWorld,financial)
  if(enterprises.length&&!nextWorld.entities)throw new RangeError('enterprise registry required')
- if(enterprises.length||(nextWorld.entities?.firms??[]).some(f=>f.industryId)){const snapshot=finalSnapshot;applyPrototypeEnterprises(nextWorld,snapshot,enterprises);validatePrototypeEnterprises(nextWorld,snapshot)}
+ if(enterprises.length||community.requests.length||(nextWorld.entities?.firms??[]).some(f=>f.industryId)){const snapshot=finalSnapshot;applyPrototypeEnterprises(nextWorld,snapshot,[...enterprises,...community.requests]);validatePrototypeEnterprises(nextWorld,snapshot)}
  if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=finalSnapshot;validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  applyPrototypeInvestment(nextWorld,investment)
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)

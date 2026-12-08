@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "Integrated 212",
+  "phase": "Integrated 213",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Verify 211–212 numerical/browser/Pages and timings; continue measured controller hot paths, real capital ownership and autonomous institutions.",
+  "next": "Verify 213 and profile; integrate actual commodity deposits/loans and financial institution emergence, and remaining political/civilizational functionality.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -64,14 +64,15 @@
     "CI 47994577758: full-world 10-year run and batch equivalence/rollback passed; total suite 854/870, 16 failures from missing optional entities.firms on legacy states. Profile mean plan 4072ms, commit 13192ms, one checkpoint save 12115ms/load 5321ms. Browser 47994577691 and Pages 47994577031 success. Fix optional enterprise registry, exact direct Map copying and safe-integer arithmetic with BigInt fallback, remove duplicate opening cohort validation. Speed and full regression pending.",
     "Integrated 210 domestic neighboring barter in new browser worlds, existing saves unaffected. Exact physical stocks, reciprocal links and same effective sovereign, with real route capacity when present. No multi-hop shipment or prices. CI pending.",
     "Integrated 209–210: numerical CI 47995385230 872/872, 47995584743 873/873, browser 47995523896 and Pages 47995583764 success. Full-world 10-year mean annual 12.564s and 15.063s respectively vs 19.050s baseline; uncontrolled runner variation. Integrated 211 shares closing ledger snapshots and tile proposals, skips empty resource preview, caches exact age-band mortality probabilities and fertility vectors per plan, and adds bounded domestic two-edge routes with residual capacity. No new approximate coefficients or financial assets. CI pending.",
-    "Integrated 212: separate opt-in commodity-money convention from financial credit eligibility; new browser worlds enable commodity money without activating provisional bank lending. Existing physical exchange, formation hazard and settlement reused; no invented cash/capital or autonomous banks. Browser displays commodity-money and bank counts. Integration regression pending."
+    "Integrated 212: separate opt-in commodity-money convention from financial credit eligibility; new browser worlds enable commodity money without activating provisional bank lending. Existing physical exchange, formation hazard and settlement reused; no invented cash/capital or autonomous banks. Browser displays commodity-money and bank counts. Integration regression pending.",
+    "211–212 numerical 874/874 and 875/875, Codex 48017161949, browser 48017161960, Pages 48017161572 success. Full world 10-year 18.089/14.727s annual incl checkpoint; uncontrolled runner differences. 213 introduces opt-in community enterprises using real observed market receipts, active industry and one earmarked finished-good contribution (one book unit), provisional 75% costs, no monetary stock minting. Existing financial enterprise path reused; banks not yet autonomous. Also safe-integer exact inventory flow fast path. CI pending."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,
   "lastConfirmedCI": {
-    "runId": 47995584743,
-    "tests": 873,
-    "passed": 873
+    "runId": 48017161921,
+    "tests": 875,
+    "passed": 875
   },
   "lastBrowserCI": {
     "runId": 47827463966,

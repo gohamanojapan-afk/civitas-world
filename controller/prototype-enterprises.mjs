@@ -1,6 +1,7 @@
 // SM05 enterprise operating rights, distinct from the physical stock ledger.
 // Explicitly authorized formations; do not fabricate a financial forecast.
 // A firm is an operator, not necessarily the owner of its plant or inventory.
+import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {evaluateFirmFormation} from '../codex/src/industrial-transition-laws.mjs'
 import {assessFirmDistress} from '../codex/src/firm-food.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
@@ -10,6 +11,40 @@ const numeric=v=>{if(!Number.isSafeInteger(v)||v<0)throw RangeError('enterprise 
 function record(w,t,firm,kind,law,extra={}){
  const regionIds=t.regionId?[t.regionId]:[]
  w.annualChronicle.push({...describeHistoricalEvent({eventId:uid(kind,firm.id,w.year),start:w.year,end:w.year,fields:['economy'],regionIds,affectedRegionIds:regionIds,subjectIds:[firm.id,firm.industryId]}),kind,assessmentLawId:law.lawId,...extra})
+}
+// An opt-in community enterprise uses real retained goods as equity in
+// kind. The local community is a provisional collective owner, not an
+// inferred private owner. Market receipts are observed food-energy units;
+// the 75% cost share is a deliberately simple forecast, not measured costs.
+export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
+ const operations=[],requests=[]
+ if(!w.prototypeCommunityEnterprise)return {operations,requests,next:snapshot}
+ const industries=w.entities.industries??[]
+ if(!industries.length||!exchanges.length)return {operations,requests,next:snapshot}
+ const tiles=new Map(w.tiles.map(t=>[t.id,t])),actual=new Map(results.map(r=>[r.id,r.batches])),communities=new Map((w.entities.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>[x.tileId,x.id]))
+ const operated=new Set((w.entities.firms??[]).filter(f=>f.status!=='ended').map(f=>f.industryId))
+ const receipts=new Map(),available=new Map()
+ for(const x of exchanges)receipts.set(x.recipient,(receipts.get(x.recipient)??0)+x.food)
+ for(const industry of industries){
+  const t=tiles.get(industry.tileId),source='goods:'+industry.tileId,owner=communities.get(industry.tileId),revenue=receipts.get(industry.tileId)??0
+  if(!t||!owner||industry.status!=='active'||operated.has(industry.id)||!(actual.get(industry.recipeId)>0)||!Number.isSafeInteger(revenue)||revenue<4||!snapshot.population.get(t.id)||t.annualSocial?.government.institutionTrust<.5||t.effectiveControllerId!==t.legalOwnerId)continue
+  const stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
+  if(stock<3)continue // keep two goods available for ordinary circulation
+  const firmId=uid('community-firm',industry.id,w.year+1),accountId=uid('in-kind-capital',firmId),reserve=uid('capital-goods',firmId)
+  if(snapshot.accounts.has(accountId)||snapshot.industrialInventory.has(reserve))continue
+  const cost=Math.floor(revenue*.75)
+  operations.push({kind:'capitalizeIndustrialGoods',from:source,reserve,amount:1,account:accountId})
+  available.set(source,stock-1);operated.add(industry.id)
+  requests.push({id:uid('community-firm-decision',firmId),kind:'form',approved:true,industryId:industry.id,firmId,accountId,demandRef:uid('observed-exchange',t.id,w.year),skillsRef:industry.id,institutionPermits:true,revenue,materials:cost,wages:0,other:0,depreciation:0,capitalReserveId:reserve,communityOwnerId:owner,forecastUnit:'food-energy-equivalent',forecastCostShare:.75})
+ }
+ if(!operations.length)return {operations,requests,next:snapshot}
+ const preview=new ConservationLedger(snapshot);preview.commit('community-capital:'+w.year,operations)
+ return {operations,requests,next:preview.snapshot()}
+}
+function validateInKind(f,snapshot){
+ if(f.capitalReserveId===undefined)return
+ const n=snapshot.industrialInventory?.get(f.capitalReserveId),a=snapshot.accounts.get(f.accountId)
+ if(!Number.isSafeInteger(n)||n<1||!a||a.assets!==BigInt(n)||a.liabilities!==0n||a.equity!==BigInt(n)||typeof f.communityOwnerId!=='string'||f.forecastUnit!=='food-energy-equivalent')throw RangeError('invalid in-kind enterprise capital')
 }
 export function applyPrototypeEnterprises(w,snapshot,requests=[]){
  if(!Array.isArray(requests))throw TypeError('enterprise requests')
@@ -24,6 +59,7 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
   const law=evaluateFirmFormation({candidateFirmId:x.firmId,industryId:industry.id,demandRef:id(x.demandRef),skillsRef:id(x.skillsRef),fundingRef:x.accountId,decisionRef:x.id,revenue:numeric(x.revenue),materials:numeric(x.materials),wages:numeric(x.wages),other:numeric(x.other),depreciation:numeric(x.depreciation),conditionsMet:x.institutionPermits===true,conditions:[{id:'explicit-owner-agreement',met:true}],hazardPerYear:0})
   if(!law.eligible||law.expectedProfit<=0)throw RangeError('enterprise formation conditions or expected profit')
   const f={id:x.firmId,industryId:industry.id,tileId:t.id,accountId:x.accountId,formedYear:w.year,status:'active',expectedProfit:law.expectedProfit,forecastRef:x.id,annualBatches:industry.annualBatches,ownsIndustryAssets:false}
+  if(x.capitalReserveId!==undefined){Object.assign(f,{capitalReserveId:x.capitalReserveId,communityOwnerId:x.communityOwnerId,forecastUnit:x.forecastUnit,forecastCostShare:x.forecastCostShare});validateInKind(f,snapshot)}
   firms.push(f);byId.set(f.id,f);operators.add(industry.id);assigned.add(f.accountId)
   record(w,t,f,'firm-formed',law,{expectedProfit:f.expectedProfit,physicalAssetsTransferred:false})
  }
@@ -31,6 +67,7 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
   if(!f.industryId||f.status==='ended')continue
   const industry=industries.get(f.industryId),t=tiles.get(f.tileId),account=snapshot.accounts.get(f.accountId)
   if(!industry||!t||!account)throw RangeError('missing enterprise references')
+  validateInKind(f,snapshot)
   const creditEquity=(w.entities.creditPairs??[]).filter(p=>p.borrowerId===f.id).reduce((sum,p)=>{const a=snapshot.accounts.get(p.borrowerAccount);if(!a)throw RangeError('missing enterprise credit account');return sum+a.equity},0n)
   const stopped=industry.annualBatches===0,insolvent=account.equity+creditEquity<0n,prior=f.operatingCondition
   // Cash and due amounts are not inferred from aggregate assets or debt.
@@ -49,6 +86,7 @@ export function validatePrototypeEnterprises(w,snapshot){
   if(!f.industryId)continue
   const r=industries.get(f.industryId)
   if(!r||r.tileId!==f.tileId||ids.has(f.id)||accounts.has(f.accountId)||!snapshot.accounts.has(f.accountId)||f.ownsIndustryAssets!==false||!Number.isSafeInteger(f.formedYear)||f.formedYear>w.year||f.status!=='ended'&&operators.has(f.industryId))throw RangeError('invalid enterprise reference')
+  validateInKind(f,snapshot)
   ids.add(f.id);accounts.add(f.accountId);if(f.status!=='ended')operators.add(f.industryId)
  }
 }

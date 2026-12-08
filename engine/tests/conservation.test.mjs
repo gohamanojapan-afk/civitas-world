@@ -121,3 +121,14 @@ test('integer fast paths preserve large cancelling flows and reject overflow',()
  assert.throws(()=>foodAfterFlows({stock:m,produced:1,imported:0,exported:0,consumed:0,discarded:0}))
  assert.throws(()=>foodAfterFlows({stock:0,produced:0,imported:0,exported:1,consumed:0,discarded:0}))
 })
+
+test('capitalization atomically earmarks physical stock with exact book equity and rejects duplication',()=>{
+ const s=newLedger().snapshot();s.industrialInventory=new Map([['goods:t',3]])
+ const l=new ConservationLedger(s),op={kind:'capitalizeIndustrialGoods',from:'goods:t',reserve:'reserved:t',account:'capital:t',amount:2}
+ assert.throws(()=>l.commit('bad',[{...op,amount:4}]))
+ assert.deepEqual(l.snapshot(),s)
+ l.commit('fund',[op]);const a=l.snapshot()
+ assert.equal(a.industrialInventory.get('goods:t'),1);assert.equal(a.industrialInventory.get('reserved:t'),2);assert.equal(a.accounts.get('capital:t').equity,2n)
+ assert.throws(()=>l.commit('duplicate',[op]));assert.deepEqual(l.snapshot(),a)
+ assert.deepEqual(ConservationLedger.restore(structuredClone(l.checkpoint())).snapshot(),a)
+})

@@ -34,3 +34,22 @@ test('firm and bank cannot assign the same capital; firm debt contributes to equ
  applyPrototypeEnterprises(w,s);assert.equal(w.entities.firms[0].operatingCondition.insolvent,true);
  validatePrototypeEnterprises(w,s);
 });
+
+import {planPrototypeCommunityEnterprises} from '../../controller/prototype-enterprises.mjs'
+import {ConservationLedger} from '../../engine/src/engine/conservation.mjs'
+test('community firm is funded by real earmarked goods and preserves physical stock',()=>{
+ const w=fixture(),t=w.tiles[0];w.prototypeCommunityEnterprise=true;t.legalOwnerId='n';t.effectiveControllerId='n';t.annualSocial={government:{institutionTrust:.8}}
+ w.entities.industries[0].recipeId='recipe';w.entities.institutions=[{id:'community:t',tileId:'t',kind:'prototype-community'}]
+ const s={population:new Map([['t',10]]),food:new Map(),inTransit:new Map(),reserves:new Map(),accounts:new Map(),industrialInventory:new Map([['goods:t',3]])}
+ const result=[{id:'recipe',batches:1}],exchanges=[{donor:'other',recipient:'t',food:100,goods:1}]
+ const plan=planPrototypeCommunityEnterprises(w,s,result,exchanges)
+ assert.equal(plan.requests.length,1);assert.equal(plan.next.industrialInventory.get('goods:t'),2)
+ const req=plan.requests[0];assert.equal(plan.next.industrialInventory.get(req.capitalReserveId),1);assert.equal(plan.next.accounts.get(req.accountId).equity,1n)
+ assert.equal(s.industrialInventory.get('goods:t'),3);assert.equal(s.accounts.size,0)
+ const ledger=new ConservationLedger(s);ledger.commit('fund',plan.operations);assert.deepEqual(ledger.snapshot(),plan.next)
+ assert.deepEqual(ConservationLedger.restore(structuredClone(ledger.checkpoint())).snapshot(),plan.next)
+ w.year++;applyPrototypeEnterprises(w,plan.next,plan.requests);validatePrototypeEnterprises(w,plan.next)
+ assert.equal(w.entities.firms[0].communityOwnerId,'community:t');assert.equal(w.entities.firms[0].expectedProfit,25)
+ assert.equal(planPrototypeCommunityEnterprises(w,plan.next,result,exchanges).requests.length,0)
+ const bad=structuredClone(plan.next);bad.industrialInventory.set(req.capitalReserveId,0);assert.throws(()=>validatePrototypeEnterprises(w,bad),/in-kind/)
+})

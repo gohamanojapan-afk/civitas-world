@@ -40,6 +40,9 @@ function balancedSheet(assets, liabilities, equity) {
 function normalize(operation) {
   const { kind } = operation
   switch (kind) {
+    case 'capitalizeIndustrialGoods':
+      if(!Number.isSafeInteger(operation.amount)||operation.amount<1||operation.from===operation.reserve)throw new RangeError('positive distinct capital contribution required')
+      return [kind,identifier(operation.from),identifier(operation.reserve),operation.amount,identifier(operation.account)]
     case 'moveIndustrialStock':
     case 'movePopulation':
     case 'dispatchFood':
@@ -86,6 +89,8 @@ function storedOperation(operation) {
   if (!Array.isArray(operation)) throw new TypeError('invalid journal operation')
   const [kind, from, to, amount, equity] = operation
   switch (kind) {
+    case 'capitalizeIndustrialGoods':
+      return normalize({kind,from,reserve:to,amount,account:equity})
     case 'moveIndustrialStock':
     case 'movePopulation':
     case 'dispatchFood':
@@ -135,6 +140,15 @@ function transfer(donor, receiver, from, to, amount, change) {
 
 function apply(draft, [kind, from, to, amount, equity, extra, reserveFrom, centralTo, reserveTo, paymentAmount]) {
   switch (kind) {
+    case 'capitalizeIndustrialGoods': {
+      // Earmark existing finished goods, not a newly minted monetary stock.
+      if(!draft.industrialInventory||draft.industrialInventory.has(to)||draft.accounts.has(equity))throw new RangeError('capital reserve or account already exists')
+      const left=industrialInventoryAfter(recorded(draft.industrialInventory,from),0,0,0,amount,0)
+      draft.industrialInventory.set(from,left)
+      draft.industrialInventory.set(to,amount)
+      draft.accounts.set(equity,balancedSheet(BigInt(amount),0n,BigInt(amount)))
+      break
+    }
     case 'moveIndustrialStock':
       if(!draft.industrialInventory)throw new RangeError('industrial inventory not configured')
       transfer(draft.industrialInventory,draft.industrialInventory,from,to,amount,(stock,receipts,sales)=>industrialInventoryAfter(stock,0,receipts,0,sales,0))
