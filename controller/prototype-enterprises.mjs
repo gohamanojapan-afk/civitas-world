@@ -40,7 +40,7 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
   const t=tiles.get(industry.tileId),source='goods:'+industry.tileId,owner=communities.get(industry.tileId),revenue=receipts.get(industry.tileId)??0
   if(!t||!owner||industry.status!=='active'||operated.has(industry.id)||!(actual.get(industry.recipeId)>0)||!Number.isSafeInteger(revenue)||revenue<4||!snapshot.population.get(t.id)||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
   const stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
-  if(stock<3)continue // keep two goods available for ordinary circulation
+  if(stock<(w.prototypeCommunityTrade===true?2:3))continue // retain at least one actual good for circulation
   const firmId=uid('community-firm',industry.id,w.year+1),accountId=uid('in-kind-capital',firmId),reserve=uid('capital-goods',firmId)
   if(snapshot.accounts.has(accountId)||snapshot.industrialInventory.has(reserve))continue
   const cost=Math.floor(revenue*.75)

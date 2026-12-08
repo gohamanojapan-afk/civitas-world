@@ -62,3 +62,12 @@ test('compatible prior commodity conventions account for real settlement once',(
  applyPrototypeCommoditySettlement(world,[x],true);assert.equal(m.commoditySettlement,null);
  world.entities.currencies[1].formedYear=1;applyPrototypeCommoditySettlement(world,[x],false);assert.equal(m.commoditySettlement,null);
 });
+
+test('early commodity circulation uses actual distinct partners over several years',()=>{
+ const world=w();world.tiles.push({id:'c'});world.tiles.forEach(t=>t.annualSocial=createAnnualSocialProfile());world.prototypeCommunityTrade=true;world.seed=42
+ const receipt={donor:'a',recipient:'b',food:10,goods:1},spending={donor:'c',recipient:'a',food:10,goods:1}
+ for(let y=1;y<2000;y++){world.year=y;applyPrototypeCommodityMoney(world,y%2?[receipt]:[spending],true);if(world.entities.currencies?.length)break}
+ assert.equal(world.entities.currencies[0].originTileId,'a');assert.equal(world.entities.currencies[0].createsNewStock,false)
+ assert.ok(world.commodityCirculation.every(r=>r.year>world.year-5))
+ world.year+=6;applyPrototypeCommodityMoney(world,[],true);assert.deepEqual(world.commodityCirculation,[])
+})

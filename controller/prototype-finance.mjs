@@ -127,7 +127,8 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
  const banks=structuredClone(existing),byOrigin=new Map(banks.filter(b=>b.kind==='commodity-savings-bank').map(b=>[b.originTileId,b])),tiles=new Map(w.tiles.map(t=>[t.id,t])),partners=new Map(),goods=new Map(snapshot.industrialInventory)
  const stock=t=>'goods:'+t,amount=t=>goods.get(stock(t))??0
  const move=(from,to,n=1)=>{if(!Number.isSafeInteger(n)||n<1||!goods.has(from)||!goods.has(to)||goods.get(from)<n)throw RangeError('commodity bank goods shortage');operations.push({kind:'moveIndustrialStock',from,to,amount:n});goods.set(from,goods.get(from)-n);goods.set(to,goods.get(to)+n)}
- const controlled=t=>t&&t.legalOwnerId&&t.legalOwnerId===t.effectiveControllerId&&snapshot.population.get(t.id)>0
+ const communities=w.prototypeCommunityTrade===true?new Set((w.entities.institutions??[]).filter(i=>i.kind==='prototype-community').map(i=>i.tileId)):null
+ const controlled=t=>t&&t.legalOwnerId===t.effectiveControllerId&&snapshot.population.get(t.id)>0&&(!!t.legalOwnerId||t.legalOwnerId===null&&communities?.has(t.id))
  const permits=(a,b)=>controlled(a)&&controlled(b)&&a.legalOwnerId===b.legalOwnerId&&b.annualSocial?.government?.institutionTrust>=.5
  const record=(bank,kind,subjects,units=1)=>events.push({bankId:bank.id,kind,subjectIds:[bank.id,...subjects],units})
  const post=bank=>{const assets=BigInt(goods.get(bank.reserveId)+(bank.loan?.goods??0)),liabilities=BigInt(bank.deposit?.goods??0),equity=BigInt(bank.capitalGoods??1);if(assets-liabilities!==equity)throw RangeError('commodity bank equity changed');operations.push({kind:'postBalanceSheet',account:bank.capitalAccount,assets,liabilities,equity})}

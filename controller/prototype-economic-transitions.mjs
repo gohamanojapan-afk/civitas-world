@@ -68,6 +68,18 @@ export function applyPrototypeCommodityMoney(w,exchanges,enabled){
   if(!tiles.has(x.donor)||!tiles.has(x.recipient)||x.donor===x.recipient||!Number.isSafeInteger(x.goods)||x.goods<=0||!Number.isSafeInteger(x.food)||x.food<=0)throw RangeError('money exchange evidence')
   add(received,x.donor,x.recipient);add(spent,x.recipient,x.donor)
  }
+ // Early economies may circulate goods over several years, not just
+ // within one annual tick. Record actual directions, with a five-year
+ // provisional window; never manufacture a partner or transfer.
+ if(w.prototypeCommunityTrade===true){
+  const history=new Map((w.commodityCirculation??[]).filter(x=>x.year>w.year-5).map(x=>[uid(x.tileId,x.partnerId,x.direction),x]))
+  for(const [direction,map] of [['receive',received],['spend',spent]])for(const [tileId,partners] of map)for(const partnerId of partners){
+   const row={tileId,partnerId,direction,year:w.year};history.set(uid(tileId,partnerId,direction),row)
+  }
+  w.commodityCirculation=[...history.values()]
+  const touched=new Set([...received.keys(),...spent.keys()])
+  for(const row of history.values())if(touched.has(row.tileId))add(row.direction==='receive'?received:spent,row.tileId,row.partnerId)
+ }
  const rows=w.entities.currencies??=[],byTile=new Map(rows.filter(r=>r.kind==='commodity-goods').map(r=>[r.originTileId,r]))
  for(const [id,from] of received){
   const to=spent.get(id);if(!to||![...from].some(a=>[...to].some(b=>a!==b)))continue
