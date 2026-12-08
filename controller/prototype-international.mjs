@@ -100,7 +100,10 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
  const reserveFor=t=>Math.ceil(ledger.population.get(t.id)*dailyEnergy*360)
  const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
  const exchange=(donor,recipient,capacity,details,route)=>{
-  const amount=Math.min(Math.max(0,food.get(donor.id)-reserveFor(donor)),Math.max(0,reserveFor(recipient)-food.get(recipient.id)),capacity)
+  // Early communities may build a small food buffer instead of waiting
+  // until acute shortage. Existing treaty/domestic rules remain unchanged.
+  const buffer=t=>details.communityTrade?Math.ceil(reserveFor(t)*1.25):reserveFor(t)
+  const amount=Math.min(Math.max(0,food.get(donor.id)-buffer(donor)),Math.max(0,buffer(recipient)-food.get(recipient.id)),capacity)
   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
   if(!amount||!(goods.get(from)>0)||!goods.has(to)||!ledger.inTransit.has(transit))return false
   operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
@@ -125,13 +128,27 @@ export function planPrototypeBarter(world,ledger,dailyEnergy){
    if(controlled(a)&&controlled(b)){if(!domesticLinks.has(a.id))domesticLinks.set(a.id,[]);if(!domesticLinks.has(b.id))domesticLinks.set(b.id,[]);domesticLinks.get(a.id).push(b);domesticLinks.get(b.id).push(a)}
   }
  }
+ // Before formal sovereignty, reciprocal neighbors may exchange through
+ // existing local institutions. No territorial authority is inferred.
+ if(world.prototypeCommunityTrade===true){
+  const communities=new Set((world.entities.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId))
+  const eligible=t=>t.legalOwnerId===null&&t.effectiveControllerId===null&&communities.has(t.id)&&ledger.population.get(t.id)>0&&t.annualSocial?.government?.institutionTrust>=.5
+  for(const a of world.tiles){
+   if(!eligible(a))continue
+   for(const id of a.neighbors){
+    const b=tileById.get(id)
+    if(!b||a.id>=id||!b.neighbors.includes(a.id)||!eligible(b)||physical!==null&&!physical.has(pair(a.id,b.id)))continue
+    borders.push(['community-exchange',[a,b]])
+   }
+  }
+ }
  for(const [k,[a,b]] of borders){
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
   if(warPairs.has(k)||[a,b].some(t=>t.effectiveControllerId!==undefined&&t.effectiveControllerId!==t.legalOwnerId))continue
-  const domestic=k===null,relation=domestic?null:relations.get(k)
-  if(!domestic&&!relation?.treatyId)continue
-  const details={treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:{})}
+  const domestic=k===null,community=k==='community-exchange',relation=domestic||community?null:relations.get(k)
+  if(!domestic&&!community&&!relation?.treatyId)continue
+  const details={treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:community?{communityTrade:true}:{})}
   for(const [donor,recipient] of [[a,b],[b,a]])exchange(donor,recipient,remainingCapacity(a,b),details,[donor.id,recipient.id])
  }
  // Bounded two-edge routing: no global shortest-path search. Direct exchanges
@@ -178,7 +195,7 @@ function merge(w,a,b,law,index){
 export function applyPrototypeInternational(world,exchanges=[],{warEffects=false}={}){
  const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
  const index={tiles:new Map(w.tiles.map(t=>[t.id,t])),order:new Map(w.tiles.map((t,i)=>[t.id,i])),nations:new Map((w.entities.nations??[]).map(n=>[n.id,n])),governments:new Map((w.entities.governments??[]).map(g=>[g.id,g])),eventIds:new Set(w.annualChronicle.map(e=>e.eventId))}
- for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
+ for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
  const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=index.tiles,tileOrder=index.order,relationById=new Map(relations.map(r=>[r.id,r]))

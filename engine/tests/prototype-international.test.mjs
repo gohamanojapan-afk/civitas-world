@@ -155,7 +155,7 @@ test('main observer reads saved historical tile state without mutating fixed geo
 })
 
 test('all eligible land tiles advance ten years with checkpoint restart and settlement development',async t=>{
- const start=performance.now();let s=initializeScenarioState(geo,{international:true,domesticTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true})
+ const start=performance.now();let s=initializeScenarioState(geo,{international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true})
  const expected=geo.earth.tiles.filter(t=>{const q=geo.runtime.tile(t.id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}).map(t=>t.id).sort()
  assert.ok(expected.length>512)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
@@ -407,4 +407,16 @@ test('already compact regions keep their membership and tile identity without re
  const {w}=fixture(),before=w.regions,tiles=w.tiles
  reconcilePrototypeRegions(w)
  assert.equal(w.regions,before);assert.equal(w.tiles,tiles);validatePrototypeRegions(w)
+})
+
+test('pre-state communities trade existing goods for food buffer without asserting sovereignty',()=>{
+ const tiles=['a','b'].map((id,i)=>({id,neighbors:[i?'a':'b'],legalOwnerId:null,effectiveControllerId:null,annualSocial:{government:{institutionTrust:.8}}}))
+ const w={tiles,entities:{institutions:tiles.map(t=>({tileId:t.id,kind:'prototype-community'}))},prototypeCommunityTrade:true}
+ const snap={population:new Map([['a',1],['b',1]]),food:new Map([['a',800],['b',360]]),industrialInventory:new Map([['goods:a',1],['goods:b',1]]),inTransit:new Map([['barter:a',0],['barter:b',0]]),accounts:new Map(),reserves:new Map()}
+ const l=new ConservationLedger(snap),p=planPrototypeBarter(w,l.snapshot(),1)
+ assert.equal(p.exchanges.length,1);assert.equal(p.exchanges[0].communityTrade,true);assert.equal(p.exchanges[0].food,90)
+ l.commit('community-trade',p.operations);assert.deepEqual([...l.snapshot().food.values()],[710,450]);assert.deepEqual([...l.snapshot().industrialInventory.values()],[2,0])
+ assert.ok(w.tiles.every(t=>t.legalOwnerId===null))
+ w.prototypeCommunityTrade=false;assert.equal(planPrototypeBarter(w,snap,1).exchanges.length,0)
+ w.prototypeCommunityTrade=true;tiles[1].effectiveControllerId='occupied';assert.equal(planPrototypeBarter(w,snap,1).exchanges.length,0)
 })
