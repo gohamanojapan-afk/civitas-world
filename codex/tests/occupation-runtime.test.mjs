@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {applyPrototypeOccupation,considerPrototypeOccupation,validatePrototypeOccupation,updatePrototypeOccupationAdministration,endPrototypeOccupations} from '../../controller/prototype-occupation.mjs';
-import {applyPrototypeInternational} from '../../controller/prototype-international.mjs';
+import {applyPrototypeInternational,planPrototypeBarter} from '../../controller/prototype-international.mjs';
 import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs';
 import {createAnnualSocialProfile} from '../../controller/annual-social.mjs';
 const fixture=()=>({year:2,seed:42,tiles:['a','b'].map((id,i)=>({id,neighbors:[i?'a':'b'],regionId:'r'+id,legalOwnerId:id,effectiveControllerId:id,annualSocial:{...createAnnualSocialProfile(),fatigue:1}})),entities:{nations:['a','b'].map(id=>({id,tileIds:[id],governmentId:'g'+id,structure:'local-state',status:'active'})),governments:['a','b'].map(id=>({id:'g'+id,stateId:id,status:'active',formedYear:1})),wars:[{id:'war',pairId:JSON.stringify(['a','b']),parties:['a','b'],status:'active',startYear:1}]},annualChronicle:[]});
@@ -50,4 +50,12 @@ test('civic restoration arises separately and cession does not falsely mark succ
  const copy=structuredClone(w);endPrototypeOccupations(copy,copy.entities.wars[0],'a');
  assert.equal(copy.entities.occupations[0].restorationMovement.status,'objective-unresolved');
  endPrototypeOccupations(w,war);assert.equal(o.restorationMovement.status,'objective-achieved');assert.equal(t.effectiveControllerId,'a');
+});
+test('old legal-owner barter does not automatically authorize occupied-territory commerce',()=>{
+ const w=fixture();w.entities.wars=[];w.internationalRelations=[{id:JSON.stringify(['a','b']),treatyId:'trade'}];
+ const ledger={population:new Map([['a',1],['b',1]]),food:new Map([['a',1000],['b',0]]),industrialInventory:new Map([['goods:a',0],['goods:b',1]]),inTransit:new Map([['barter:a',0],['barter:b',0]])};
+ assert.equal(planPrototypeBarter(w,ledger,1).exchanges.length,1);
+ w.tiles[0].effectiveControllerId='third-state';
+ assert.equal(planPrototypeBarter(w,ledger,1).exchanges.length,0);
+ assert.equal(ledger.food.get('a'),1000);
 });
