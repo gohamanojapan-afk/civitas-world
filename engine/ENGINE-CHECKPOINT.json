@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "Integrated 219",
+  "phase": "Integrated 220",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Verify 218–219 CI and stage timings; inspect realized markets and institution emergence, implement autonomous authority decisions and extended stress runs.",
+  "next": "Verify 218–220 CI/profile and market formation counts; improve remaining liberation-record and economic emergence paths, then long-run stress testing.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -71,7 +71,8 @@
     "216: explicit host-approved authority relocation after three verified distinct ended liberation failures in existing records, and return to a viable restored original city; preserves lineage, authority identity, seat history and sovereign ownership; connected to annual controller. No fabricated liberation failures or automatic rival authority transfer. Autonomous generation of failure records and host decisions remains unimplemented. CI pending.",
     "217: existing commodity banks can contribute additional real surplus goods, increase capital to ten units and size one deposit/loan within actual contributed equity and saver surplus. Full repayment/withdrawal preserves all goods and liabilities. No interest, credit multiplication or concurrent multi-loan portfolios. Legacy one-unit balances remain valid. CI pending.",
     "217 follow-up: controller phase timings collected by existing global 10-year benchmark, no extra full-world run. Benchmark now explicitly enables domestic trade, commodity money, community firms and commodity banking; logs realized institution counts. This changes scenario conditions relative to previous baseline, so do not attribute timing difference solely to optimization. CI pending.",
-    "217 final six requested CI successful; full economic-policy world 10 years 18.833s/year, firms/banks/currencies zero; mean controller 13.181s, social 6.390s, clone 1.944s. 218 validates/freezes ten static social parameter registries at module initialization and reuses scalar defaults while preserving fresh return objects and override validation. Skip mathematically zero ineligible formation reviews and duplicate diagnostic. 219 adds opt-in reciprocal pre-state community barter and provisional 1.25-year reserve demand, existing institutions and trust required, no occupation or sovereign title inferred. Browser/new global test enabled. No guaranteed institution count. CI pending."
+    "217 final six requested CI successful; full economic-policy world 10 years 18.833s/year, firms/banks/currencies zero; mean controller 13.181s, social 6.390s, clone 1.944s. 218 validates/freezes ten static social parameter registries at module initialization and reuses scalar defaults while preserving fresh return objects and override validation. Skip mathematically zero ineligible formation reviews and duplicate diagnostic. 219 adds opt-in reciprocal pre-state community barter and provisional 1.25-year reserve demand, existing institutions and trust required, no occupation or sovereign title inferred. Browser/new global test enabled. No guaranteed institution count. CI pending.",
+    "220 adds provisional seeded autonomous authority relocation and return decisions using viable own-lineage state hosts, existing verified three-failure liberation records and separate consent draws; explicit annual decisions take precedence. No automatically generated liberation records or external-state consent. CI pending."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,

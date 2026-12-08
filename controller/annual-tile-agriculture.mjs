@@ -18,7 +18,7 @@ import {applyPrototypeSettlements} from './prototype-settlements.mjs'
 import {planPrototypeMigration,recordPrototypeMigration} from './prototype-migration.mjs'
 import {applyPrototypeScience} from './prototype-science.mjs'
 import {planPrototypeInvestment,applyPrototypeInvestment} from './prototype-investment.mjs'
-import {updatePrototypeCivilizationHistory,applyPrototypeAuthorityDecisions} from './prototype-civilization-history.mjs'
+import {updatePrototypeCivilizationHistory,applyPrototypeAuthorityDecisions,planPrototypeAuthorityDecisions} from './prototype-civilization-history.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 // C-008 / SM04 / SM16: a scoped annual controller, not the general world tick.
 // Historical fertility is owned by permanent tiles; all participating stocks
@@ -133,7 +133,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
  if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,tileProposals,finalSnapshot.population)
- applyPrototypeAuthorityDecisions(nextWorld,socialPolicy.authorityDecisions)
+ applyPrototypeAuthorityDecisions(nextWorld,socialPolicy.authorityDecisions??planPrototypeAuthorityDecisions(nextWorld))
  updatePrototypeCivilizationHistory(nextWorld)
  mark('investmentScienceSettlementHistory')
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state

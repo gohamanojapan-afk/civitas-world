@@ -5,6 +5,8 @@ import {authorityAfter} from '../engine/src/models/sm10.mjs'
 import {fraction} from '../engine/src/models/numeric.mjs'
 import {evaluateAuthorityRelocation,evaluateAuthorityReturn} from '../codex/src/authority-restoration-laws.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
+import {reviewHistoricalMovement} from '../codex/src/war-civilian-governance.mjs'
+import {seededScenarioDraw as draw} from './seeded-draw.mjs'
 const clamp=x=>Math.max(0,Math.min(1,x))
 // Explicit approved decisions apply on the detached annual state. Three
 // distinct ended liberation failures must be recorded before relocation.
@@ -32,11 +34,54 @@ export function applyPrototypeAuthorityDecisions(world,requests=[]){
   if(!law.eligible)throw RangeError('authority law not eligible')
   const history=a.seatHistory??=[]
   if(history.length&&history.at(-1).year>=world.year)throw RangeError('one authority move per year')
-  history.push({year:world.year,from:current.id,to:target.id,kind:x.kind,decisionId:x.id,assessmentLawId:law.lawId})
+  history.push({year:world.year,from:current.id,to:target.id,kind:x.kind,decisionId:x.id,assessmentLawId:law.lawId,...(x.decisionMode?{decisionMode:x.decisionMode}:{})})
   a.seatSettlementId=target.id;used.add(a.id);decisions.add(x.id)
   const regionIds=[...new Set([tiles.get(current.tileId)?.regionId,host.regionId].filter(Boolean))]
   world.annualChronicle.push({...describeHistoricalEvent({eventId:JSON.stringify(['authority-'+x.kind,a.id,world.year]),start:world.year,end:world.year,fields:['politics','state'],regionIds,affectedRegionIds:regionIds,subjectIds:[a.id,lineage.id,current.id,target.id]}),kind:'authority-'+x.kind,assessmentLawId:law.lawId,decisionId:x.id,preserveOriginalLineage:true,automaticSovereigntyChange:false})
  }
+}
+// Provisional autonomous decisions: a viable home or host within the
+// lineage's own active state, independent consent draws, and existing
+// verified liberation records. No failed wars, external consent, or
+// territorial changes are manufactured.
+export function planPrototypeAuthorityDecisions(world){
+ if(!world.prototypeCivilizationHistory)return []
+ const e=world.entities??{},records=e.liberationRecords??[],authorities=e.authorities??[]
+ if(!records.length&&!authorities.some(a=>a.seatHistory?.length))return []
+ const tiles=new Map(world.tiles.map(t=>[t.id,t])),cities=new Map((e.settlements??[]).map(s=>[s.id,s])),byAuthority=new Map(authorities.map(a=>[a.id,a])),states=new Map((e.nations??[]).map(n=>[n.id,n])),wars=new Map((e.wars??[]).map(w=>[w.id,w])),requests=[]
+ const viable=(c,t,lineage)=>c&&t&&c.population>0&&!['ended','abandoned','destroyed'].includes(c.status)&&t.legalOwnerId===t.effectiveControllerId&&states.get(t.legalOwnerId)?.status==='active'&&states.get(t.legalOwnerId)?.originalCivilizationId===lineage.id&&!t.annualSocial?.foodDisrupted&&t.annualSocial?.government?.institutionTrust>=.5
+ for(const lineage of e.civilizations??[]){
+  const a=byAuthority.get(lineage.authorityId),home=cities.get(lineage.originalCityId),t=tiles.get(home?.tileId)
+  if(!a||!home||!t||a.seatHistory?.at(-1)?.year>=world.year)continue
+  let kind,target,movementId
+  if(a.seatSettlementId!==home.id){
+   if(!viable(home,t,lineage))continue
+   kind='return';target=home
+  }else{
+   if(viable(home,t,lineage))continue
+   const own=new Set((e.nations??[]).filter(n=>n.originalCivilizationId===lineage.id).map(n=>n.id))
+   const relevant=records.filter(r=>r.civilizationId===lineage.id)
+   for(const id of new Set(relevant.map(r=>r.movementId))){
+    const rows=relevant.filter(r=>r.movementId===id)
+    if(typeof id!=='string'||!id||rows.some(r=>r.status==='ended'&&(wars.get(r.warId)?.status!=='ended'||!wars.get(r.warId)?.parties?.some(n=>own.has(n)))))continue
+    if(reviewHistoricalMovement({movementId:id,civilizationId:lineage.id,records:rows}).reviewRequired){movementId=id;break}
+   }
+   if(!movementId)continue
+   for(const c of cities.values()){
+    const host=tiles.get(c.tileId)
+    if(c.id===home.id||!viable(c,host,lineage))continue
+    if(!target||c.population>target.population||c.population===target.population&&c.id<target.id)target=c
+   }
+   if(!target)continue
+   kind='relocate'
+  }
+  const host=tiles.get(target.tileId),trust=host.annualSocial.government.institutionTrust
+  // Provisional annual willingness: 10% times trust, with independent
+  // institutional and host decisions rather than an automatic move.
+  if(draw(world.seed,world.year,a.id,'authority-'+kind)>=.1*trust||draw(world.seed,world.year,target.id,'host-'+kind)>=trust)continue
+  requests.push({id:JSON.stringify(['autonomous-authority',a.id,world.year]),kind,civilizationId:lineage.id,targetSettlementId:target.id,...(movementId?{movementId}:{}),approved:true,hostApproved:true,decisionMode:'provisional-autonomous'})
+ }
+ return requests
 }
 export function updatePrototypeCivilizationHistory(world){
  if(!world.prototypeCivilizationHistory)return

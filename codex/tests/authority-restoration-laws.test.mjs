@@ -51,3 +51,20 @@ test('approved authority relocation and return change seat without transferring 
  applyPrototypeAuthorityDecisions(w,[req]);assert.equal(w.entities.authorities[0].seatSettlementId,'hostcity');assert.deepEqual(w.entities.civilizations,original);assert.equal(w.tiles[0].legalOwnerId,'n')
  w.year++;applyPrototypeAuthorityDecisions(w,[{...req,id:'return',kind:'return',targetSettlementId:'origin'}]);assert.equal(w.entities.authorities[0].seatSettlementId,'origin');assert.equal(w.entities.authorities[0].seatHistory.length,2);assert.equal(w.annualChronicle.at(-1).automaticSovereigntyChange,false)
 })
+
+import {planPrototypeAuthorityDecisions} from '../../controller/prototype-civilization-history.mjs'
+test('autonomous authority decisions require actual failed liberation history and viable own-state host',()=>{
+ const profile={government:{institutionTrust:1},foodDisrupted:false}
+ const w={year:4,seed:42,prototypeCivilizationHistory:true,tiles:[{id:'o',regionId:'r1',legalOwnerId:'n',effectiveControllerId:'enemy',annualSocial:profile},{id:'h',regionId:'r2',legalOwnerId:'n',effectiveControllerId:'n',annualSocial:profile}],entities:{civilizations:[{id:'c',originalCityId:'origin',authorityId:'a'}],authorities:[{id:'a',seatSettlementId:'origin'}],settlements:[{id:'origin',tileId:'o',population:10},{id:'hostcity',tileId:'h',population:10}],nations:[{id:'n',status:'active',originalCivilizationId:'c'},{id:'enemy',status:'active'}],wars:['1','2','3'].map(id=>({id,status:'ended',parties:['n','enemy']})),liberationRecords:[]},annualChronicle:[]}
+ for(let y=4;y<30;y++){w.year=y;assert.deepEqual(planPrototypeAuthorityDecisions(w),[])}
+ w.entities.liberationRecords=['1','2','3'].map(warId=>({warId,civilizationId:'c',movementId:'m',status:'ended',outcome:'failure'}))
+ let p=[]
+ for(let y=30;y<1000&&!p.length;y++){w.year=y;p=planPrototypeAuthorityDecisions(w)}
+ assert.equal(p[0].kind,'relocate');assert.equal(p[0].targetSettlementId,'hostcity');applyPrototypeAuthorityDecisions(w,p)
+ assert.equal(w.entities.authorities[0].seatSettlementId,'hostcity')
+ w.tiles[0].effectiveControllerId='n';p=[]
+ for(let y=w.year+1;y<2000&&!p.length;y++){w.year=y;p=planPrototypeAuthorityDecisions(w)}
+ assert.equal(p[0].kind,'return');applyPrototypeAuthorityDecisions(w,p)
+ assert.equal(w.entities.authorities[0].seatSettlementId,'origin')
+ assert.equal(w.entities.authorities[0].seatHistory.length,2);assert.equal(w.tiles[0].legalOwnerId,'n')
+})
