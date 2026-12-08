@@ -1,3 +1,4 @@
+import {cloneScenarioWorld} from './clone-world.mjs'
 import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances,planPrototypeCommodityBanks,applyPrototypeCommodityBanks} from './prototype-finance.mjs'
 import {planPrototypeCommunityEnterprises,applyPrototypeEnterprises,validatePrototypeEnterprises} from './prototype-enterprises.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
@@ -106,7 +107,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const result=ledger.commit('tile-agriculture:'+expectedYear,compact.length?compact:[operations[0]])
  if(result.duplicate)throw new RangeError('annual transaction already recorded')
  mark('atomicLedgerCommit')
- const nextWorld=structuredClone(world)
+ const nextWorld=state.scenario?.kind==='provisional-fixed-earth-demo-v1'?cloneScenarioWorld(world):structuredClone(world)
  mark('worldClone')
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
