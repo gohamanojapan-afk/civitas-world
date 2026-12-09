@@ -100,7 +100,28 @@ async function writeStreamCheckpoint(file,state){
  await emit(['header',root,metadata,encodeConservationCheckpoint({checkpoint:()=>({...cp,journal:[]})}),cp.journal.length,arrays.map(([scope,k,v])=>[scope,k,v.length])])
  for(const [scope,k,rows] of arrays)for(let i=0;i<rows.length;i+=256)await emit(['rows',scope,k,rows.slice(i,i+256)])
  for(const entry of cp.journal)await emit(['journal',entry])
- await file.writeFile(JSON.stringify(['sha256',hash.digest('hex')])+'\n','utf8')
+ const checksum=hash.digest('hex')
+ await file.writeFile(JSON.stringify(['sha256',checksum])+'\n','utf8')
+ return checksum
+}
+// The state was semantically validated before writing. Verify the entire
+// staged stream against the independently retained writer digest without
+// constructing a second full world while the opening state is resident.
+async function verifyWrittenStream(path,expected){
+ const input=createReadStream(path,{encoding:'utf8'}),lines=createInterface({input,crlfDelay:Infinity})
+ const hash=createHash('sha256');let first=true,footer=false
+ try{
+  for await(const line of lines){
+   if(first){first=false;if(line!==STREAM_MAGIC.trimEnd())throw Error('invalid stream header');continue}
+   if(footer)throw Error('trailing checkpoint record')
+   if(line.startsWith('["sha256",')){
+    const row=JSON.parse(line)
+    if(row.length!==2||row[1]!==expected||hash.digest('hex')!==expected)throw RangeError('combined checkpoint checksum mismatch')
+    footer=true
+   }else hash.update(line+'\n','utf8')
+  }
+  if(!footer)throw Error('incomplete stream checkpoint')
+ }finally{lines.close();input.destroy()}
 }
 async function readStreamCheckpoint(path){
  const input=createReadStream(path,{encoding:'utf8'}),lines=createInterface({input,crlfDelay:Infinity})
@@ -166,8 +187,9 @@ async function replace(path,state){
  const temp=join(staging,'checkpoint.json')
  try{
   const file=await open(temp,'wx',0o600)
-  try{if(stream)await writeStreamCheckpoint(file,state);else await file.writeFile(serialized,'utf8');await file.sync()}finally{await file.close()}
-  await loadAnnualCheckpoint(temp)
+  let checksum
+  try{if(stream)checksum=await writeStreamCheckpoint(file,state);else await file.writeFile(serialized,'utf8');await file.sync()}finally{await file.close()}
+  if(stream)await verifyWrittenStream(temp,checksum);else await loadAnnualCheckpoint(temp)
   await rename(temp,path)
   const directory=await open(dirname(path),'r')
   try{await directory.sync()}finally{await directory.close()}

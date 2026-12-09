@@ -220,3 +220,5 @@ Integrated 223: preserve original-state identity on peaceful absorption of ordin
 224 regular regression and Pages all passed (numerical 882/882, Codex 952/952); 100-year run remains in progress, live log API unavailable. 225 large disk checkpoint streamed encoding prevents nested whole-history JSON strings, retains exact journal and existing checksum/atomicity; old saves still readable. No additional world law. CI pending.
 
 226: remaining seven static parameter registries reuse validated defaults; exact population cohort summation and oldest cohort addition, closing ID index reused with all closing cohort/ledger totals checked. No altered laws or stochastic rates. CI pending.
+
+224 100-year integration reached year50, failed only at legacy JSON.stringify Invalid string length. 225/226 regression successful (883 numerical,952 Codex). 227 immutable append-only history sharing opt-in and low-memory stream staging digest verification; no new law. Full read validation retained. CI pending.

@@ -1,13 +1,29 @@
 // Fast detached copy for the scenario's plain JSON-like world.
 // Preserve aliases and cycles, undefined, -0, and sparse arrays; fall back
 // to the native structured clone for other shapes. No shared mutable rows.
-export function cloneScenarioWorld(world){
+const immutableEvents=new WeakSet()
+function freezeEvent(v){
+ if(v===null||typeof v!=='object'||Object.isFrozen(v))return v
+ for(const x of Object.values(v))freezeEvent(x)
+ return Object.freeze(v)
+}
+// Opt-in append-only chronicle. Detach new event rows from other live
+// objects before freezing; historical rows can then be shared safely.
+export function sealScenarioChronicle(world){
+ const rows=world.annualChronicle??[]
+ for(let i=0;i<rows.length;i++)if(!immutableEvents.has(rows[i])){
+  const event=freezeEvent(structuredClone(rows[i]))
+  immutableEvents.add(event);rows[i]=event
+ }
+}
+export function cloneScenarioWorld(world,{shareImmutableHistory=false}={}){
  const seen=new WeakMap(),unsupported={}
  function copy(v){
   if(v===null||typeof v!=='object'){
    if(typeof v==='function'||typeof v==='symbol')throw unsupported
    return v
   }
+  if(shareImmutableHistory&&immutableEvents.has(v))return v
   if(seen.has(v))return seen.get(v)
   if(Array.isArray(v)){
    if(Object.getPrototypeOf(v)!==Array.prototype)throw unsupported

@@ -1,4 +1,4 @@
-import {cloneScenarioWorld} from './clone-world.mjs'
+import {cloneScenarioWorld,sealScenarioChronicle} from './clone-world.mjs'
 import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances,planPrototypeCommodityBanks,applyPrototypeCommodityBanks} from './prototype-finance.mjs'
 import {planPrototypeCommunityEnterprises,applyPrototypeEnterprises,validatePrototypeEnterprises} from './prototype-enterprises.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
@@ -25,7 +25,7 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile}={}){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile,shareImmutableHistory=false}={}){
  if(onProfile!==undefined&&typeof onProfile!=='function')throw TypeError('controller profile callback')
  const stages={},mark=onProfile?(()=>{let prior=performance.now();return key=>{const now=performance.now();stages[key]=now-prior;prior=now}})():()=>{}
  const {world,ledgerCheckpoint}=state
@@ -107,7 +107,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const result=ledger.commit('tile-agriculture:'+expectedYear,compact.length?compact:[operations[0]])
  if(result.duplicate)throw new RangeError('annual transaction already recorded')
  mark('atomicLedgerCommit')
- const nextWorld=state.scenario?.kind==='provisional-fixed-earth-demo-v1'?cloneScenarioWorld(world):structuredClone(world)
+ const nextWorld=state.scenario?.kind==='provisional-fixed-earth-demo-v1'?cloneScenarioWorld(world,{shareImmutableHistory}):structuredClone(world)
  mark('worldClone')
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
@@ -136,6 +136,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(nextWorld.prototypeSettlementDevelopment)applyPrototypeSettlements(nextWorld,tileProposals,finalSnapshot.population)
  applyPrototypeAuthorityDecisions(nextWorld,socialPolicy.authorityDecisions??planPrototypeAuthorityDecisions(nextWorld))
  updatePrototypeCivilizationHistory(nextWorld)
+ if(shareImmutableHistory&&state.scenario?.kind==='provisional-fixed-earth-demo-v1')sealScenarioChronicle(nextWorld)
  mark('investmentScienceSettlementHistory')
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
  const output={state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}

@@ -10,3 +10,21 @@ test('scenario copy matches native clone and detaches all mutable records',()=>{
  assert.equal(world.tiles[0].cohorts[2],7);assert.equal(world.history[0].year,1)
  const special={map:new Map([['a',1n]]),sparse:[,2]};assert.deepEqual(cloneScenarioWorld(special),structuredClone(special))
 })
+
+import {sealScenarioChronicle} from '../../controller/clone-world.mjs'
+test('opt-in history shares only deeply immutable detached event rows',()=>{
+ const shared={ids:['a']},w={year:1,tiles:[shared],annualChronicle:[{eventId:'one',details:shared}]}
+ sealScenarioChronicle(w)
+ const next=cloneScenarioWorld(w,{shareImmutableHistory:true})
+ assert.equal(next.annualChronicle[0],w.annualChronicle[0])
+ assert.notEqual(next.annualChronicle,w.annualChronicle)
+ assert.notEqual(next.tiles[0],w.tiles[0])
+ assert.throws(()=>next.annualChronicle[0].details.ids.push('x'),TypeError)
+ next.tiles[0].ids.push('b');next.annualChronicle.push({eventId:'two',details:next.tiles[0]})
+ sealScenarioChronicle(next)
+ assert.deepEqual(w.annualChronicle[0].details.ids,['a'])
+ assert.equal(w.annualChronicle.length,1)
+ assert.deepEqual(next.annualChronicle[1].details.ids,['a','b'])
+ const ordinary=cloneScenarioWorld(w);ordinary.annualChronicle[0].details.ids.push('c')
+ assert.deepEqual(w.annualChronicle[0].details.ids,['a'])
+})

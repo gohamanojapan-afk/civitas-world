@@ -180,11 +180,11 @@
   "designDecisions": "world/DESIGN-DECISIONS.md",
   "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate",
   "integratedVerification": {
-    "revision": "48273ea12d55522acba9555c37c66535f0d932f6",
-    "numericalCI": 48186228224,
-    "codexCI": 48186228138,
-    "browserCI": 48186228179,
-    "pagesCI": 48186226879,
+    "revision": "ef1847b357c3ed23b888ab7bfdfc3fa226351214",
+    "numericalCI": 48187481051,
+    "codexCI": 48187481075,
+    "browserCI": 48187480946,
+    "pagesCI": 48187478888,
     "activeTiles": 28566,
     "years": 10,
     "markets": 784,
@@ -194,8 +194,25 @@
     "banks": 0,
     "longWorld100": {
       "runId": 48186228187,
-      "status": "in_progress",
-      "liveLog": "unavailable"
+      "status": "failure",
+      "reachedYear": 50,
+      "reason": "legacy JSON.stringify Invalid string length",
+      "rssMiB": 3765,
+      "heapMiB": 2792,
+      "states": 13093,
+      "markets": 1038,
+      "industries": 12675,
+      "settlements": 12742,
+      "currencies": 4,
+      "firms": 0,
+      "banks": 0,
+      "liberationRecords": 0,
+      "authorityMoves": 0,
+      "events": 579039,
+      "cloneMedianMs": {
+        "native": 2499,
+        "dedicated": 2107
+      }
     }
   }
 }
