@@ -222,3 +222,5 @@ Integrated 223: preserve original-state identity on peaceful absorption of ordin
 226: remaining seven static parameter registries reuse validated defaults; exact population cohort summation and oldest cohort addition, closing ID index reused with all closing cohort/ledger totals checked. No altered laws or stochastic rates. CI pending.
 
 224 100-year integration reached year50, failed only at legacy JSON.stringify Invalid string length. 225/226 regression successful (883 numerical,952 Codex). 227 immutable append-only history sharing opt-in and low-memory stream staging digest verification; no new law. Full read validation retained. CI pending.
+
+228: reuse recent actual trade amounts for enterprise demand and recent partners for commodity banks; one-good reserve thresholds only in early economy, all actual capital and conservation rules retained. Rerun full-world 100 years with streamed restart and opt-in immutable chronicle; CI pending.

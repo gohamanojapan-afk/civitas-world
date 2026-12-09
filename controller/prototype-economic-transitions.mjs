@@ -73,8 +73,11 @@ export function applyPrototypeCommodityMoney(w,exchanges,enabled){
  // provisional window; never manufacture a partner or transfer.
  if(w.prototypeCommunityTrade===true){
   const history=new Map((w.commodityCirculation??[]).filter(x=>x.year>w.year-5).map(x=>[uid(x.tileId,x.partnerId,x.direction),x]))
-  for(const [direction,map] of [['receive',received],['spend',spent]])for(const [tileId,partners] of map)for(const partnerId of partners){
-   const row={tileId,partnerId,direction,year:w.year};history.set(uid(tileId,partnerId,direction),row)
+  for(const x of exchanges)for(const [tileId,partnerId,direction] of [[x.donor,x.recipient,'receive'],[x.recipient,x.donor,'spend']]){
+   const key=uid(tileId,partnerId,direction),prior=history.get(key)
+   const food=x.food+(prior?.year===w.year?(prior.food??0):0)
+   if(!Number.isSafeInteger(food))throw RangeError('circulation food volume')
+   history.set(key,{tileId,partnerId,direction,year:w.year,food})
   }
   w.commodityCirculation=[...history.values()]
   const touched=new Set([...received.keys(),...spent.keys()])

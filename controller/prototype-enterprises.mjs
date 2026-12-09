@@ -20,11 +20,14 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
  const operations=[],requests=[]
  if(!w.prototypeCommunityEnterprise)return {operations,requests,next:snapshot}
  const industries=w.entities.industries??[]
- if(!industries.length||!exchanges.length)return {operations,requests,next:snapshot}
+ if(!industries.length||!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length))return {operations,requests,next:snapshot}
  const tiles=new Map(w.tiles.map(t=>[t.id,t])),actual=new Map(results.map(r=>[r.id,r.batches])),communities=new Map((w.entities.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>[x.tileId,x.id]))
  const operated=new Set((w.entities.firms??[]).filter(f=>f.status!=='ended').map(f=>f.industryId))
  const receipts=new Map(),available=new Map()
  for(const x of exchanges)receipts.set(x.recipient,(receipts.get(x.recipient)??0)+x.food)
+ // Recent actual goods-for-food receipts provide a conservative demand
+ // forecast when trade is intermittent; current-year sales take priority.
+ if(w.prototypeCommunityTrade===true)for(const row of w.commodityCirculation??[])if(row.direction==='spend'&&row.year>w.year-5&&row.year<=w.year&&Number.isSafeInteger(row.food)&&row.food>0&&!receipts.has(row.tileId))receipts.set(row.tileId,row.food)
  const industryById=new Map(industries.map(r=>[r.id,r]))
  // Retain real goods as capital, not newly issued currency.
  for(const firm of w.entities.firms??[]){

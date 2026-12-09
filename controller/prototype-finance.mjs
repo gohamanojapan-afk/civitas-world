@@ -123,7 +123,7 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
  const operations=[],events=[]
  if(w.prototypeCommodityBanking!==true)return {operations,events,next:snapshot,changed:false}
  const existing=w.entities.banks??[],currencies=(w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit==='existing-goods-item'&&c.status==='active'&&c.formedYear<=w.year)
- if(!existing.some(b=>b.kind==='commodity-savings-bank')&&(!currencies.length||!exchanges.length))return {operations,events,next:snapshot,changed:false}
+ if(!existing.some(b=>b.kind==='commodity-savings-bank')&&(!currencies.length||!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length)))return {operations,events,next:snapshot,changed:false}
  const banks=structuredClone(existing),byOrigin=new Map(banks.filter(b=>b.kind==='commodity-savings-bank').map(b=>[b.originTileId,b])),tiles=new Map(w.tiles.map(t=>[t.id,t])),partners=new Map(),goods=new Map(snapshot.industrialInventory)
  const stock=t=>'goods:'+t,amount=t=>goods.get(stock(t))??0
  const move=(from,to,n=1)=>{if(!Number.isSafeInteger(n)||n<1||!goods.has(from)||!goods.has(to)||goods.get(from)<n)throw RangeError('commodity bank goods shortage');operations.push({kind:'moveIndustrialStock',from,to,amount:n});goods.set(from,goods.get(from)-n);goods.set(to,goods.get(to)+n)}
@@ -133,6 +133,12 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
  const record=(bank,kind,subjects,units=1)=>events.push({bankId:bank.id,kind,subjectIds:[bank.id,...subjects],units})
  const post=bank=>{const assets=BigInt(goods.get(bank.reserveId)+(bank.loan?.goods??0)),liabilities=BigInt(bank.deposit?.goods??0),equity=BigInt(bank.capitalGoods??1);if(assets-liabilities!==equity)throw RangeError('commodity bank equity changed');operations.push({kind:'postBalanceSheet',account:bank.capitalAccount,assets,liabilities,equity})}
  for(const x of exchanges){if(!(x.food>0&&x.goods>0))continue;for(const [a,b] of [[x.donor,x.recipient],[x.recipient,x.donor]]){if(!partners.has(a))partners.set(a,new Set());partners.get(a).add(b)}}
+ // Use actual recent trade partners, not solely current-year transfers.
+ // Same-control and existing-stock restrictions still apply.
+ if(communities)for(const row of w.commodityCirculation??[])if(row.year>w.year-5&&row.year<=w.year&&tiles.has(row.tileId)&&tiles.has(row.partnerId)&&row.tileId!==row.partnerId){
+  if(!partners.has(row.tileId))partners.set(row.tileId,new Set())
+  partners.get(row.tileId).add(row.partnerId)
+ }
  // Settle opening claims before attempting new business. An occupied or
  // disconnected customer keeps its claim/debt; never erase it by default.
  for(const bank of byOrigin.values()){
@@ -147,11 +153,12 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
   }
   if(changed)post(bank)
  }
+ const retained=communities?1:2
  for(const currency of currencies){
   const host=tiles.get(currency.originTileId),previous=byOrigin.get(currency.originTileId)
-  if(!controlled(host)||host.annualSocial?.government?.institutionTrust<.5||previous&&(previous.status!=='active'||previous.currencyId!==currency.id||previous.deposit||previous.loan)||!previous&&amount(host.id)<3)continue
+  if(!controlled(host)||!(host.annualSocial?.government?.institutionTrust>=.5)||previous&&(previous.status!=='active'||previous.currencyId!==currency.id||previous.deposit||previous.loan)||!previous&&amount(host.id)<retained+1)continue
   const candidates=[...(partners.get(host.id)??[])].filter(id=>permits(host,tiles.get(id))&&goods.has(stock(id)))
-  const depositor=candidates.find(id=>amount(id)>=3),borrower=candidates.find(id=>id!==depositor&&amount(id)<=1)
+  const depositor=candidates.find(id=>amount(id)>=retained+1),borrower=candidates.find(id=>id!==depositor&&amount(id)<=1)
   if(!depositor||!borrower)continue
   let bank=previous
   if(!bank){
@@ -170,7 +177,7 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
    move(stock(host.id),bank.reserveId);bank.capitalGoods=(bank.capitalGoods??1)+1
    record(bank,'bank-capital-expanded',[host.id])
   }
-  const n=Math.min(bank.capitalGoods??1,amount(depositor)-2)
+  const n=Math.min(bank.capitalGoods??1,amount(depositor)-retained)
   move(stock(depositor),bank.reserveId,n);bank.deposit={tileId:depositor,goods:n};record(bank,'commodity-deposit-received',[depositor],n)
   move(bank.reserveId,stock(borrower),n);bank.loan={tileId:borrower,goods:n};record(bank,'commodity-loan-issued',[borrower],n)
   post(bank)

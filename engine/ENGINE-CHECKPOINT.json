@@ -1,13 +1,13 @@
 {
   "scope": "numerical engine only",
-  "phase": "Integrated 227",
+  "phase": "Integrated 228",
   "previousVerifiedCommit": "e4a2c275d21114d65568cfae146f08fe4d5ae220",
   "addedFunctions": 652,
   "addedTests": 830,
   "previousVerifiedAddedTests": 830,
   "completeModels": 0,
   "expandedModels": 18,
-  "next": "Rerun 100-year using streamed storage and immutable history; address actual emergence constraints and monitor RSS.",
+  "next": "Inspect 228 long world and regressions; resolve save/restart or actual emergent-economy failures, no added feature scope.",
   "limitations": [
     "Dedicated matched subaccounts and externally verified bank/central bank/currency/commodity/ownership identity; no FX or interbank credit; residual coefficient review and all-model integration pending",
     "SM03 eight embedded source weights registered and family inheritance, social integration and ethnic formation eligibility connected; historical uninterrupted duration externally supplied and no ethnic event mutation",
@@ -78,7 +78,8 @@
     "223 final all six requested CI success; Codex 952/952, numerical 882/882, browser and Pages passed. Full world 10-year markets 784, industries 4743, currencies 4, firms/banks zero. Native worldClone mean 2048ms at 220; dedicated 1479/1641/1731ms at 221–223 (different runners; not controlled). 224 adds independent 100-year all-policy stress workflow, validates every ten years, restarts at 50 and 100, logs institutions and stage timing per year, same-runner alternating clone comparison at year10. Long run not yet verified.",
     "224 short CI all successful; 100-year run 48186228187 in progress, job log API 404 BlobNotFound (not a test failure). 10-year 10.063s/year, clone 1.247s, social 1.861s; 784 markets, 4743 industries, 4 currencies, no firms/banks. 225 addresses foreseeable v1 nested JSON string size/memory limit: large disk checkpoints stream bounded root/entity arrays and individual full journal fingerprints, ordered SHA256, verified temporary file, atomic rename, old v1 compatibility. Browser IndexedDB and public in-memory v1 codecs unchanged. CI pending; long run remains on 224.",
     "226 reuses already validated immutable parameter defaults for the remaining seven SM02–18 registries, preserves override checks; exact safe-integer age75+ sum, cohort sum single final overflow check, reuse closing group ID index after unchanged membership. No numerical approximation or altered event probability. CI pending.",
-    "224 100-year CI 48186228187 reached year50 with 579039 events, RSS3765MiB/heap2792MiB; failed at legacy encodeAnnualCheckpoint JSON.stringify Invalid string length, no restart. Year50 states13093 industries12675 markets1038 settlements12742 currencies4 firms/banks/liberation/authority moves0. Same-world native [2497,2499,2563]ms dedicated [2049,2109,2107]ms, retain dedicated copy. 225/226 numerical 883/883, codex952/952/browser/Pages success. 227 adds opt-in deeply immutable detached append-only chronicle sharing, ordinary API unchanged; stream staging verification compares writer digest and all written bytes without building another full world; full decode still validates on reload. CI pending."
+    "224 100-year CI 48186228187 reached year50 with 579039 events, RSS3765MiB/heap2792MiB; failed at legacy encodeAnnualCheckpoint JSON.stringify Invalid string length, no restart. Year50 states13093 industries12675 markets1038 settlements12742 currencies4 firms/banks/liberation/authority moves0. Same-world native [2497,2499,2563]ms dedicated [2049,2109,2107]ms, retain dedicated copy. 225/226 numerical 883/883, codex952/952/browser/Pages success. 227 adds opt-in deeply immutable detached append-only chronicle sharing, ordinary API unchanged; stream staging verification compares writer digest and all written bytes without building another full world; full decode still validates on reload. CI pending.",
+    "228 uses prior verified five-year commodity trade evidence with actual food quantities for intermittent enterprise demand and bank partners. Early bank equity/depositor thresholds retain one physical good (legacy rules unchanged); actual capital/loans and same-control constraints remain. No fabricated transactions. 100-year workflow reruns on this revision with immutable history and streamed restart, three-way same-runner clone comparison and civilization counts. CI pending."
   ],
   "checklistIdentityMatched": 1767,
   "pendingVerificationCommit": null,

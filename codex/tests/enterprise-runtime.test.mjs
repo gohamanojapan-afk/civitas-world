@@ -66,3 +66,13 @@ test('existing community firm accumulates additional real goods as retained equi
  w.year++;applyPrototypeEnterprises(w,next.next);validatePrototypeEnterprises(w,next.next)
  assert.equal(f.capitalGoods,2);assert.equal(w.annualChronicle.at(-1).kind,'firm-capital-expanded')
 })
+
+test('intermittent actual market receipts permit productive enterprise without same-year sale',()=>{
+ const w=fixture(),t=w.tiles[0];w.prototypeCommunityEnterprise=true;w.prototypeCommunityTrade=true;t.legalOwnerId='n';t.effectiveControllerId='n';t.annualSocial={government:{institutionTrust:.8}}
+ w.entities.industries[0].recipeId='recipe';w.entities.institutions=[{id:'community:t',tileId:'t',kind:'prototype-community'}]
+ w.commodityCirculation=[{tileId:'t',partnerId:'other',direction:'spend',year:w.year-1,food:100}]
+ const s={population:new Map([['t',10]]),food:new Map(),inTransit:new Map(),reserves:new Map(),accounts:new Map(),industrialInventory:new Map([['goods:t',2]])}
+ const result=[{id:'recipe',batches:1}],plan=planPrototypeCommunityEnterprises(w,s,result,[])
+ assert.equal(plan.requests.length,1);assert.equal(plan.next.industrialInventory.get('goods:t'),1)
+ w.year+=5;assert.equal(planPrototypeCommunityEnterprises(w,s,result,[]).requests.length,0)
+})

@@ -105,3 +105,12 @@ test('established commodity bank scales lending with additional real capital and
  assert.deepEqual(settlement.next.accounts.get('capital'),{assets:2n,liabilities:0n,equity:2n})
  assert.equal(settlement.next.industrialInventory.get('goods:saver'),6)
 })
+
+test('commodity savings bank uses recent real trade partners and retains one good in early economy',()=>{
+ const tiles=['host','saver','borrower'].map(id=>({id,legalOwnerId:'n',effectiveControllerId:'n',annualSocial:{government:{institutionTrust:.8}}}))
+ const w={year:4,tiles,prototypeCommodityBanking:true,prototypeCommunityTrade:true,entities:{currencies:[{id:'c',originTileId:'host',kind:'commodity-goods',unit:'existing-goods-item',status:'active',formedYear:2}]},commodityCirculation:['saver','borrower'].map(partnerId=>({tileId:'host',partnerId,direction:'receive',year:3,food:10})),annualChronicle:[]}
+ const s={population:new Map(tiles.map(t=>[t.id,10])),food:new Map(),inTransit:new Map(),reserves:new Map(),accounts:new Map(),industrialInventory:new Map([['goods:host',2],['goods:saver',2],['goods:borrower',0]])}
+ const plan=planPrototypeCommodityBanks(w,s,[]);assert.equal(plan.changed,true)
+ w.year++;applyPrototypeCommodityBanks(w,plan);validatePrototypeFinance(w,plan.next)
+ assert.equal(plan.next.industrialInventory.get('goods:host'),1);assert.equal(plan.next.industrialInventory.get('goods:saver'),1);assert.equal([...plan.next.industrialInventory.values()].reduce((a,b)=>a+b,0),4)
+})
