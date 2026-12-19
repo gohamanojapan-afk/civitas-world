@@ -119,11 +119,13 @@ export function updatePrototypeBankBalances(w,snapshot){
 // loan sized within that equity. Claims identify their actual counterparties;
 // the bank balance values the reserve and loan at one book unit per good.
 // No digital credit, fractional reserve multiplication or currency issuance.
-export function planPrototypeCommodityBanks(w,snapshot,exchanges){
+export function planPrototypeCommodityBanks(w,snapshot,exchanges,audit){
  const operations=[],events=[]
- if(w.prototypeCommodityBanking!==true)return {operations,events,next:snapshot,changed:false}
+ if(w.prototypeCommodityBanking!==true){if(audit)audit.status='disabled';return {operations,events,next:snapshot,changed:false}}
  const existing=w.entities.banks??[],currencies=(w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit==='existing-goods-item'&&c.status==='active'&&c.formedYear<=w.year)
- if(!existing.some(b=>b.kind==='commodity-savings-bank')&&(!currencies.length||!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length)))return {operations,events,next:snapshot,changed:false}
+ if(audit)audit.eligibleCurrencies=currencies.length
+ if(!existing.some(b=>b.kind==='commodity-savings-bank')&&(!currencies.length||!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length))){if(audit)audit.status=currencies.length?'no-trade-evidence':'no-eligible-currencies';return {operations,events,next:snapshot,changed:false}}
+ if(audit)audit.status='evaluated'
  const banks=structuredClone(existing),byOrigin=new Map(banks.filter(b=>b.kind==='commodity-savings-bank').map(b=>[b.originTileId,b])),tiles=new Map(w.tiles.map(t=>[t.id,t])),partners=new Map(),goods=new Map(snapshot.industrialInventory)
  const stock=t=>'goods:'+t,amount=t=>goods.get(stock(t))??0
  const move=(from,to,n=1)=>{if(!Number.isSafeInteger(n)||n<1||!goods.has(from)||!goods.has(to)||goods.get(from)<n)throw RangeError('commodity bank goods shortage');operations.push({kind:'moveIndustrialStock',from,to,amount:n});goods.set(from,goods.get(from)-n);goods.set(to,goods.get(to)+n)}
@@ -156,16 +158,20 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
  const retained=communities?1:2
  for(const currency of currencies){
   const host=tiles.get(currency.originTileId),previous=byOrigin.get(currency.originTileId)
-  if(!controlled(host)||!(host.annualSocial?.government?.institutionTrust>=.5)||previous&&(previous.status!=='active'||previous.currencyId!==currency.id||previous.deposit||previous.loan)||!previous&&amount(host.id)<retained+1)continue
+  const review=audit&&(previous?audit.renewal:audit.formation)
+  if(!controlled(host)){review?.record('host-control-or-population');continue}
+  if(!(host.annualSocial?.government?.institutionTrust>=.5)){review?.record('host-institutional-trust');continue}
+  if(previous&&(previous.status!=='active'||previous.currencyId!==currency.id||previous.deposit||previous.loan)){review?.record('existing-bank-ineligible-or-open-claims');continue}
+  if(!previous&&amount(host.id)<retained+1){review?.record('insufficient-host-goods');continue}
   const candidates=[...(partners.get(host.id)??[])].filter(id=>permits(host,tiles.get(id))&&goods.has(stock(id)))
   const depositor=candidates.find(id=>amount(id)>=retained+1),borrower=candidates.find(id=>id!==depositor&&amount(id)<=1)
-  if(!depositor||!borrower)continue
+  if(!depositor||!borrower){review?.record(!candidates.length?'no-permitted-partner':!depositor?'no-surplus-depositor':'no-distinct-low-stock-borrower');continue}
   let bank=previous
   if(!bank){
    const id=JSON.stringify(['commodity-bank',host.id,w.year+1]),capitalAccount=JSON.stringify(['commodity-bank-capital',id]),reserveId=JSON.stringify(['commodity-bank-reserve',id])
-   if(snapshot.accounts.has(capitalAccount)||goods.has(reserveId))continue
+   if(snapshot.accounts.has(capitalAccount)||goods.has(reserveId)){review?.record('capital-identity-collision');continue}
    const law=bankFormation({depositActivity:true,transferActivity:true,lendingActivity:true,assessmentMet:true})
-   if(!law.eligible)continue
+   if(!law.eligible){review?.record('bank-law-ineligible');continue}
    bank={id,currencyId:currency.id,capitalAccount,reserveId,originTileId:host.id,kind:'commodity-savings-bank',formedYear:w.year+1,status:'active',deposit:null,loan:null,interestRate:0}
    operations.push({kind:'capitalizeIndustrialGoods',from:stock(host.id),reserve:reserveId,account:capitalAccount,amount:1})
    goods.set(stock(host.id),amount(host.id)-1);goods.set(reserveId,1)
@@ -181,6 +187,7 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges){
   move(stock(depositor),bank.reserveId,n);bank.deposit={tileId:depositor,goods:n};record(bank,'commodity-deposit-received',[depositor],n)
   move(bank.reserveId,stock(borrower),n);bank.loan={tileId:borrower,goods:n};record(bank,'commodity-loan-issued',[borrower],n)
   post(bank)
+  review?.record('proposed')
  }
  if(!operations.length)return {operations,events,next:snapshot,changed:false}
  const preview=new ConservationLedger(snapshot);preview.commit('commodity-banks:'+w.year,operations)

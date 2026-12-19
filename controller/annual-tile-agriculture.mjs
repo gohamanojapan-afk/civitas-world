@@ -1,3 +1,4 @@
+import {createEmergenceAudit,summarizeEmergence} from './emergence-diagnostics.mjs'
 import {cloneScenarioWorld,sealScenarioChronicle} from './clone-world.mjs'
 import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances,planPrototypeCommodityBanks,applyPrototypeCommodityBanks} from './prototype-finance.mjs'
 import {planPrototypeCommunityEnterprises,applyPrototypeEnterprises,validatePrototypeEnterprises} from './prototype-enterprises.mjs'
@@ -25,7 +26,9 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile,shareImmutableHistory=false}={}){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile,shareImmutableHistory=false,onEmergence}={}){
+ if(onEmergence!==undefined&&typeof onEmergence!=='function')throw TypeError('emergence callback')
+ const emergence=onEmergence?createEmergenceAudit():undefined
  if(onProfile!==undefined&&typeof onProfile!=='function')throw TypeError('controller profile callback')
  const stages={},mark=onProfile?(()=>{let prior=performance.now();return key=>{const now=performance.now();stages[key]=now-prior;prior=now}})():()=>{}
  const {world,ledgerCheckpoint}=state
@@ -93,8 +96,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  const financial=planPrototypeFinance(world,production.next,finance,socialPolicy.currencyEligible===true)
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
- const community=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommunityEnterprises(world,trade.next,production.results,exchanges):{operations:[],requests:[],next:trade.next}
- const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges):{operations:[],next:community.next,changed:false}
+ const community=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommunityEnterprises(world,trade.next,production.results,exchanges,emergence?.enterprise):{operations:[],requests:[],next:trade.next}
+ const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investment=planPrototypeInvestment(world,commodityBanks.next)
  const operations=[...proposal.operations,...resources.operations,...production.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
@@ -141,5 +144,6 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
  const output={state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
  mark('closingCheckpoint');if(onProfile)onProfile(stages)
+ if(onEmergence)onEmergence(summarizeEmergence(emergence,world,nextWorld,finalSnapshot,requests,exchanges))
  return output
 }

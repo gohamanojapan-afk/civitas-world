@@ -161,12 +161,14 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),expected)
  const initialized=performance.now()
  const dir=await mkdtemp(join(tmpdir(),'civitas-global-'));t.after(()=>rm(dir,{recursive:true,force:true}));const path=join(dir,'year5.json')
- const profiles=[],onProfile=p=>profiles.push(p)
- s=advanceScenarioState(s,geo,5,{onProfile})
+ const profiles=[],onProfile=p=>profiles.push(p),diagnostics=[],onEmergence=d=>diagnostics.push(d)
+ s=advanceScenarioState(s,geo,5,{onProfile,onEmergence})
  const saveStart=performance.now();await initializeAnnualCheckpoint(path,s);const saveMs=performance.now()-saveStart
  const loadStart=performance.now();s=await loadAnnualCheckpoint(path);const loadMs=performance.now()-loadStart
  assert.equal(s.world.year,5);assert.equal(s.ledgerCheckpoint.journal.length,5)
- const next=advanceScenarioState(s,geo,5,{onProfile})
+ const next=advanceScenarioState(s,geo,5,{onProfile,onEmergence})
+ assert.deepEqual(diagnostics.map(d=>d.year),Array.from({length:10},(_,i)=>i+1))
+ for(const d of diagnostics)console.log(JSON.stringify({emergenceDiagnostics:d}))
  assert.deepEqual(profiles.map(p=>p.year),Array.from({length:10},(_,i)=>i+1))
  for(const p of profiles)for(const k of ['planMs','commitMs'])assert.ok(Number.isFinite(p[k])&&p[k]>=0)
  const meanCommitStages=Object.fromEntries(Object.keys(profiles[0].commitStages).map(k=>[k,Math.round(profiles.reduce((n,p)=>n+p.commitStages[k],0)/profiles.length)]));assert.ok(Object.values(meanCommitStages).every(n=>Number.isFinite(n)&&n>=0))

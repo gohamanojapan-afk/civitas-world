@@ -30,8 +30,10 @@ function validate(s,y){
 }
 try{
  for(let y=1;y<=years;y++){
-  let profile
-  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p}})
+  let profile,emergence
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
+  assert.equal(emergence.year,y)
+  console.log(JSON.stringify({emergenceDiagnostics:emergence}))
   assert.equal(s.world.year,y)
   console.log(JSON.stringify({longWorldYear:y,...counts(s.world),planMs:ms(profile.planMs),commitMs:ms(profile.commitMs),cloneMs:ms(profile.commitStages.worldClone),socialMs:ms(profile.commitStages.socialUpdate),rssMiB:ms(process.memoryUsage().rss/1048576),heapMiB:ms(process.memoryUsage().heapUsed/1048576)}))
   if(y%10===0)validate(s,y)

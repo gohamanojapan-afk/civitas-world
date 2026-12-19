@@ -180,11 +180,11 @@
   "designDecisions": "world/DESIGN-DECISIONS.md",
   "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate",
   "integratedVerification": {
-    "revision": "ef1847b357c3ed23b888ab7bfdfc3fa226351214",
-    "numericalCI": 48187481051,
-    "codexCI": 48187481075,
-    "browserCI": 48187480946,
-    "pagesCI": 48187478888,
+    "revision": "561f5190f793face235145403c0b492085f03230",
+    "numericalCI": 48220547094,
+    "codexCI": 48220547066,
+    "browserCI": 48220547040,
+    "pagesCI": 48220546492,
     "activeTiles": 28566,
     "years": 10,
     "markets": 784,
@@ -193,26 +193,34 @@
     "firms": 0,
     "banks": 0,
     "longWorld100": {
-      "runId": 48186228187,
-      "status": "failure",
-      "reachedYear": 50,
-      "reason": "legacy JSON.stringify Invalid string length",
-      "rssMiB": 3765,
-      "heapMiB": 2792,
-      "states": 13093,
-      "markets": 1038,
-      "industries": 12675,
-      "settlements": 12742,
-      "currencies": 4,
+      "runId": 48220547021,
+      "status": "success",
+      "reachedYear": 100,
+      "restarts": [
+        50,
+        100
+      ],
+      "elapsedMs": 1887991,
+      "rssMiB": 4380,
+      "heapMiB": 3705,
+      "states": 3825,
+      "markets": 1586,
+      "industries": 14105,
+      "settlements": 14111,
+      "currencies": 5,
       "firms": 0,
       "banks": 0,
+      "civilizations": 6,
       "liberationRecords": 0,
       "authorityMoves": 0,
-      "events": 579039,
-      "cloneMedianMs": {
-        "native": 2499,
-        "dedicated": 2107
-      }
+      "events": 1055406
     }
+  },
+  "emergenceDiagnostics": {
+    "batch": 229,
+    "status": "implemented; 18 focused local tests passed; main CI, 100-year diagnostic run and deployment pending",
+    "baseline": "561f5190f793face235145403c0b492085f03230",
+    "scope": "Optional first-exit reason counts at actual community enterprise and commodity bank planners; closing annual observation, no thresholds or state/RNG/ledger changes",
+    "next": "Inspect actual logs, separate overlapping first-exit conditions from absent prerequisites; compare same-seed outcome against 228 before any model change"
   }
 }

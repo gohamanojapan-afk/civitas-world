@@ -151,3 +151,14 @@ test('failed late year in a batch leaves the durable opening checkpoint intact',
  await assert.rejects(commitStoredAnnualBatch(p,3,s=>{if(s.world.year===2)throw Error('late failure');return planScenarioYear(s,geo)}),/late failure/)
  assert.deepEqual(await loadAnnualCheckpoint(p),initial)
 })
+
+test('opt-in emergence diagnostics leave fixed-seed committed state exactly unchanged across ticks',()=>{
+ const s=initializeScenarioState(geo,{seed:42,activeTiles:12,international:true,domesticTrade:true,communityTrade:true,communityEnterprise:true,commodityMoney:true,commodityBanking:true})
+ const reports=[],ordinary=advanceScenarioState(s,geo,4)
+ const observed=advanceScenarioState(s,geo,4,{onEmergence:d=>reports.push(d)})
+ assert.deepEqual(observed,ordinary)
+ assert.deepEqual(reports.map(d=>d.year),[1,2,3,4])
+ for(const d of reports)for(const c of [d.finance.enterprise,d.finance.bank.formation,d.finance.bank.renewal])assert.equal(c.evaluated,Object.values(c.outcomes).reduce((a,b)=>a+b,0))
+ assert.equal(reports.at(-1).committed.population,[...observed.ledgerCheckpoint.state.population.values()].reduce((a,b)=>a+BigInt(b),0n).toString())
+ assert.equal(s.world.year,0)
+})

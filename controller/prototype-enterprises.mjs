@@ -16,11 +16,13 @@ function record(w,t,firm,kind,law,extra={}){
 // kind. The local community is a provisional collective owner, not an
 // inferred private owner. Market receipts are observed food-energy units;
 // the 75% cost share is a deliberately simple forecast, not measured costs.
-export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
+export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges,audit){
  const operations=[],requests=[]
- if(!w.prototypeCommunityEnterprise)return {operations,requests,next:snapshot}
+ if(!w.prototypeCommunityEnterprise){if(audit)audit.status='disabled';return {operations,requests,next:snapshot}}
  const industries=w.entities.industries??[]
- if(!industries.length||!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length))return {operations,requests,next:snapshot}
+ if(!industries.length){if(audit)audit.status='no-industries';return {operations,requests,next:snapshot}}
+ if(!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length)){if(audit)audit.status='no-trade-evidence';return {operations,requests,next:snapshot}}
+ if(audit)audit.status='evaluated'
  const tiles=new Map(w.tiles.map(t=>[t.id,t])),actual=new Map(results.map(r=>[r.id,r.batches])),communities=new Map((w.entities.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>[x.tileId,x.id]))
  const operated=new Set((w.entities.firms??[]).filter(f=>f.status!=='ended').map(f=>f.industryId))
  const receipts=new Map(),available=new Map()
@@ -41,15 +43,23 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges){
  }
  for(const industry of industries){
   const t=tiles.get(industry.tileId),source='goods:'+industry.tileId,owner=communities.get(industry.tileId),revenue=receipts.get(industry.tileId)??0
-  if(!t||!owner||industry.status!=='active'||operated.has(industry.id)||!(actual.get(industry.recipeId)>0)||!Number.isSafeInteger(revenue)||revenue<4||!snapshot.population.get(t.id)||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
+  if(!t||!owner){audit?.record('missing-tile-or-community');continue}
+  if(industry.status!=='active'){audit?.record('opening-industry-not-active');continue}
+  if(operated.has(industry.id)){audit?.record('already-operated');continue}
+  if(!(actual.get(industry.recipeId)>0)){audit?.record('no-current-production');continue}
+  if(!Number.isSafeInteger(revenue)||revenue<4){audit?.record('insufficient-observed-receipts');continue}
+  if(!snapshot.population.get(t.id)){audit?.record('no-population');continue}
+  if(!(t.annualSocial?.government?.institutionTrust>=.5)){audit?.record('institutional-trust');continue}
+  if(t.effectiveControllerId!==t.legalOwnerId){audit?.record('control-mismatch');continue}
   const stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
-  if(stock<(w.prototypeCommunityTrade===true?2:3))continue // retain at least one actual good for circulation
+  if(stock<(w.prototypeCommunityTrade===true?2:3)){audit?.record('insufficient-retained-goods');continue} // retain at least one actual good for circulation
   const firmId=uid('community-firm',industry.id,w.year+1),accountId=uid('in-kind-capital',firmId),reserve=uid('capital-goods',firmId)
-  if(snapshot.accounts.has(accountId)||snapshot.industrialInventory.has(reserve))continue
+  if(snapshot.accounts.has(accountId)||snapshot.industrialInventory.has(reserve)){audit?.record('capital-identity-collision');continue}
   const cost=Math.floor(revenue*.75)
   operations.push({kind:'capitalizeIndustrialGoods',from:source,reserve,amount:1,account:accountId})
   available.set(source,stock-1);operated.add(industry.id)
   requests.push({id:uid('community-firm-decision',firmId),kind:'form',approved:true,industryId:industry.id,firmId,accountId,demandRef:uid('observed-exchange',t.id,w.year),skillsRef:industry.id,institutionPermits:true,revenue,materials:cost,wages:0,other:0,depreciation:0,capitalReserveId:reserve,communityOwnerId:owner,forecastUnit:'food-energy-equivalent',forecastCostShare:.75})
+  audit?.record('proposed')
  }
  if(!operations.length)return {operations,requests,next:snapshot}
  const preview=new ConservationLedger(snapshot);preview.commit('community-capital:'+w.year,operations)

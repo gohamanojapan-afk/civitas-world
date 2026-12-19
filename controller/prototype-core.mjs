@@ -142,8 +142,9 @@ export function planScenarioYear(state,geography){
  return {requests,warImpacts,transfers:[...barter.operations,...migration.operations],economy:{recipes:[...recipes,...woodRecipes]},environment:{farmWater:basin.farmWater,resources:{water:basin.water,forests,minerals}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:migration.moves},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international,warEffects:p.warEffects}}
 }
 
-export function advanceScenarioState(state,geography,years=1,{onProfile,shareImmutableHistory=false}={}){
+export function advanceScenarioState(state,geography,years=1,{onProfile,shareImmutableHistory=false,onEmergence}={}){
  count(years,'years')
+ if(onEmergence!==undefined&&typeof onEmergence!=='function')throw new TypeError('emergence callback required')
  if(onProfile!==undefined&&typeof onProfile!=='function')throw new TypeError('profile callback required')
  let next=state
  for(let i=0;i<years;i++){
@@ -151,7 +152,7 @@ export function advanceScenarioState(state,geography,years=1,{onProfile,shareImm
   const p=planScenarioYear(next,geography)
   const planned=onProfile?performance.now():0
   let commitStages
-  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,{shareImmutableHistory,...(onProfile?{onProfile:s=>{commitStages=s}}:{})}).state
+  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,{shareImmutableHistory,onEmergence,...(onProfile?{onProfile:s=>{commitStages=s}}:{})}).state
   if(onProfile)onProfile({year:next.world.year,planMs:planned-start,commitMs:performance.now()-planned,commitStages})
  }
  return next
