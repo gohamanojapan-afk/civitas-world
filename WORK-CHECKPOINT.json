@@ -783,9 +783,178 @@
   },
   "localCommerce": {
     "batch": 236,
-    "status": "implementation and matched local geographic test source; validation pending; legacy remains default until comparison and full world review",
+    "status": "Focused 4/4 passed (3 synthetic + matched 203-tile comparison). Legacy unchanged; local compacts generated 19 exchanges incl. 7 frontier, 18.474678M kcal; Nile received 3M kcal on shortage tiles. 20-year world population +4, one fewer shortage death. Paid 3-edge carriers conserved and validated in synthetic case but no natural merchant shipment in 203-tile comparison. New experiment remains opt-in; global 100-year caravan run started.",
     "baseline": "d24cefc30e9c445b3d98bad4202e19f386eb9320",
     "scope": "Local spot trade requires reciprocal active physical links, existing community institutions, population and verified control; unowned trade trust >=0.25 and state-controlled mixed frontier opt-in requires active state and trust >=0.5. Two sovereigns retain treaty rules; paid caravans use only authorized local/domestic routes and at most one sovereign, max 3 hops, preserve 1.25-year community sale reserve and shared handling budgets. Buyer pays actual seller goods plus one existing goods per intermediate local carrier. No free aid, credit, new assets, automatic sovereignty or fictitious firms. Gross receipt history is not net profit; no new labor group or character. Opt-in legacy/local/caravan; provisional parameters.",
-    "verification": "Synthetic political, control, payment, physical capacity, preservation and persistent carrier tests; connected 203-tile 20-year matched comparison; full regression and Pages; full-world experimental run after review."
+    "verification": {
+      "codeRevision": "ed7e2ee6462574603a62de1e4ce125394eecddf9",
+      "focused": 50618946022,
+      "priorFoodAccess": 50618946056,
+      "priorFoodCommerce": 50618946015,
+      "priorDemography": 50618946290,
+      "numerical": 50618946062,
+      "browser": 50618946071,
+      "pages": 50618945193,
+      "results": [
+        {
+          "arm": "legacy",
+          "scope": "connected-203",
+          "tiles": 203,
+          "years": 20,
+          "population": "5965",
+          "regionPopulation": {
+            "region:873": 551,
+            "region:3086": 176
+          },
+          "totals": {
+            "unmet": "125150028412",
+            "demand": "177712128000",
+            "foodDeaths": "12079",
+            "trade": "1000000",
+            "compactFood": "0",
+            "merchantFood": "0",
+            "carrierGoods": "0",
+            "compactExchanges": "0",
+            "frontierExchanges": "0",
+            "merchantExchanges": "0"
+          },
+          "regions": {
+            "Nile": {
+              "unmet": "3936186721",
+              "importsOnShortageTiles": "0",
+              "foodDeaths": "364"
+            },
+            "Sahara": {
+              "unmet": "6275316521",
+              "importsOnShortageTiles": "0",
+              "foodDeaths": "594"
+            }
+          },
+          "gates": {
+            "Nile:permitted": "131",
+            "Nile:local-trust-gate": "2"
+          },
+          "entities": {
+            "nations": 17,
+            "settlements": 17,
+            "industries": 18,
+            "markets": 1,
+            "currencies": 0,
+            "firms": 0,
+            "banks": 0,
+            "religions": 460,
+            "technologies": 4,
+            "civilizations": 6
+          }
+        },
+        {
+          "arm": "local",
+          "scope": "connected-203",
+          "tiles": 203,
+          "years": 20,
+          "population": "5969",
+          "regionPopulation": {
+            "region:873": 551,
+            "region:3086": 176
+          },
+          "totals": {
+            "unmet": "125136083244",
+            "demand": "177742224000",
+            "foodDeaths": "12078",
+            "trade": "18474678",
+            "compactFood": "18474678",
+            "merchantFood": "0",
+            "carrierGoods": "0",
+            "compactExchanges": "19",
+            "frontierExchanges": "7",
+            "merchantExchanges": "0"
+          },
+          "regions": {
+            "Nile": {
+              "unmet": "3933486107",
+              "importsOnShortageTiles": "3000000",
+              "foodDeaths": "364"
+            },
+            "Sahara": {
+              "unmet": "6275316521",
+              "importsOnShortageTiles": "0",
+              "foodDeaths": "594"
+            }
+          },
+          "gates": {
+            "Nile:permitted": "131",
+            "Nile:local-trust-gate": "2"
+          },
+          "entities": {
+            "nations": 17,
+            "settlements": 17,
+            "industries": 18,
+            "markets": 19,
+            "currencies": 0,
+            "firms": 0,
+            "banks": 0,
+            "religions": 460,
+            "technologies": 4,
+            "civilizations": 6,
+            "merchantCarriers": 0,
+            "merchantRoutes": 0
+          }
+        },
+        {
+          "arm": "caravan",
+          "scope": "connected-203",
+          "tiles": 203,
+          "years": 20,
+          "population": "5969",
+          "regionPopulation": {
+            "region:873": 551,
+            "region:3086": 176
+          },
+          "totals": {
+            "unmet": "125136083244",
+            "demand": "177742224000",
+            "foodDeaths": "12078",
+            "trade": "18474678",
+            "compactFood": "18474678",
+            "merchantFood": "0",
+            "carrierGoods": "0",
+            "compactExchanges": "19",
+            "frontierExchanges": "7",
+            "merchantExchanges": "0"
+          },
+          "regions": {
+            "Nile": {
+              "unmet": "3933486107",
+              "importsOnShortageTiles": "3000000",
+              "foodDeaths": "364"
+            },
+            "Sahara": {
+              "unmet": "6275316521",
+              "importsOnShortageTiles": "0",
+              "foodDeaths": "594"
+            }
+          },
+          "gates": {
+            "Nile:permitted": "131",
+            "Nile:local-trust-gate": "2"
+          },
+          "entities": {
+            "nations": 17,
+            "settlements": 17,
+            "industries": 18,
+            "markets": 19,
+            "currencies": 0,
+            "firms": 0,
+            "banks": 0,
+            "religions": 460,
+            "technologies": 4,
+            "civilizations": 6,
+            "merchantCarriers": 0,
+            "merchantRoutes": 0
+          }
+        }
+      ],
+      "finding": "Nile prospective local gate permits 131 of 133 observed adjacent donor opportunities in legacy arm; after local and caravan access, 10-year Nile shortage classified as no-payment on capable route in caravan arm. Trade access reveals affordability constraint; synthetic merchant service exists but no spontaneous fees. Next inspect commodity production, service settlement and payment constraints before changing coefficients."
+    }
   }
 }

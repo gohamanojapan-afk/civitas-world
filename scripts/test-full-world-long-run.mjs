@@ -9,25 +9,27 @@ import {cloneScenarioWorld,sealScenarioChronicle} from '../controller/clone-worl
 import {validatePrototypePoliticalState} from '../controller/prototype-effects.mjs'
 import {validatePrototypeRegions} from '../controller/prototype-international.mjs'
 import {validateAnnualPopulationGroups} from '../controller/annual-population-groups.mjs'
+import {validatePrototypeCarrierHistory} from '../controller/prototype-local-commerce.mjs'
 import {validatePrototypeFinance} from '../controller/prototype-finance.mjs'
 import {validatePrototypeEnterprises} from '../controller/prototype-enterprises.mjs'
 import {validatePrototypeCivilizationHistory} from '../controller/prototype-civilization-history.mjs'
 import {selectPopulationRegions,observePopulationRegions} from '../controller/population-region-observation.mjs'
 const geo=await loadFixedScenarioGeography()
-const settings={international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
 let s=initializeScenarioState(geo,settings)
 const ids=s.world.tiles.map(t=>t.id).sort(),years=100
 assert.equal(ids.length,28566)
-assert.equal(s.scenario.settings.initialAgeProfile,'distributed');assert.equal(s.scenario.settings.foodStoragePolicy,'bounded');assert.equal(s.scenario.settings.farmAreaPolicy,'labor-limited');assert.equal(s.scenario.settings.vitalRatesPolicy,'age-specific');assert.equal(s.scenario.settings.waterSupplyPolicy,'river-proxy');assert.equal(s.scenario.settings.foodCommercePolicy,'network')
-console.log(JSON.stringify({demographyFoodPolicies:{initialAgeProfile:s.scenario.settings.initialAgeProfile,foodStoragePolicy:s.scenario.settings.foodStoragePolicy,foodStorageYears:s.scenario.settings.foodStorageYears,foodSpoilageRate:s.scenario.settings.foodSpoilageRate,farmAreaPolicy:s.scenario.settings.farmAreaPolicy,farmAreaPerWorkingAgeKm2:s.scenario.settings.farmAreaPerWorkingAgeKm2,vitalRatesPolicy:s.scenario.settings.vitalRatesPolicy,waterSupplyPolicy:s.scenario.settings.waterSupplyPolicy,riverRunoffShare:s.scenario.settings.riverRunoffShare,riverWithdrawableShare:s.scenario.settings.riverWithdrawableShare,riverPrimitiveAccess:s.scenario.settings.riverPrimitiveAccess,foodCommercePolicy:s.scenario.settings.foodCommercePolicy,commerceForecastShare:s.scenario.settings.commerceForecastShare,commercePerWorkingAgeKcal:s.scenario.settings.commercePerWorkingAgeKcal,commerceMaxKcalPerGoods:s.scenario.settings.commerceMaxKcalPerGoods,commerceDistanceKmScale:s.scenario.settings.commerceDistanceKmScale}}))
+assert.equal(s.scenario.settings.initialAgeProfile,'distributed');assert.equal(s.scenario.settings.foodStoragePolicy,'bounded');assert.equal(s.scenario.settings.farmAreaPolicy,'labor-limited');assert.equal(s.scenario.settings.vitalRatesPolicy,'age-specific');assert.equal(s.scenario.settings.waterSupplyPolicy,'river-proxy');assert.equal(s.scenario.settings.foodCommercePolicy,'network');assert.equal(s.scenario.settings.localCommercePolicy,'caravan')
+console.log(JSON.stringify({demographyFoodPolicies:{initialAgeProfile:s.scenario.settings.initialAgeProfile,foodStoragePolicy:s.scenario.settings.foodStoragePolicy,foodStorageYears:s.scenario.settings.foodStorageYears,foodSpoilageRate:s.scenario.settings.foodSpoilageRate,farmAreaPolicy:s.scenario.settings.farmAreaPolicy,farmAreaPerWorkingAgeKm2:s.scenario.settings.farmAreaPerWorkingAgeKm2,vitalRatesPolicy:s.scenario.settings.vitalRatesPolicy,waterSupplyPolicy:s.scenario.settings.waterSupplyPolicy,riverRunoffShare:s.scenario.settings.riverRunoffShare,riverWithdrawableShare:s.scenario.settings.riverWithdrawableShare,riverPrimitiveAccess:s.scenario.settings.riverPrimitiveAccess,foodCommercePolicy:s.scenario.settings.foodCommercePolicy,commerceForecastShare:s.scenario.settings.commerceForecastShare,commercePerWorkingAgeKcal:s.scenario.settings.commercePerWorkingAgeKcal,commerceMaxKcalPerGoods:s.scenario.settings.commerceMaxKcalPerGoods,commerceDistanceKmScale:s.scenario.settings.commerceDistanceKmScale,localCommercePolicy:s.scenario.settings.localCommercePolicy,localCommerceTrust:s.scenario.settings.localCommerceTrust,frontierCommerceTrust:s.scenario.settings.frontierCommerceTrust,merchantMaxHops:s.scenario.settings.merchantMaxHops}}))
 const dir=await mkdtemp(join(tmpdir(),'civitas-long-'))
 const start=performance.now(),ms=n=>Math.round(n)
-function counts(w){return {markets:(w.entities.markets??[]).length,industries:(w.entities.industries??[]).length,currencies:(w.entities.currencies??[]).length,firms:(w.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(w.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,states:(w.entities.nations??[]).filter(n=>n.status==='active').length,settlements:(w.entities.settlements??[]).length,liberationRecords:(w.entities.liberationRecords??[]).length,civilizations:(w.entities.civilizations??[]).length,authorityMoves:(w.entities.authorities??[]).reduce((n,a)=>n+(a.seatHistory??[]).length,0),events:w.annualChronicle.length}}
+function counts(w){return {merchantCarriers:(w.entities.merchantCarriers??[]).length,merchantRoutes:(w.entities.merchantRoutes??[]).length,markets:(w.entities.markets??[]).length,industries:(w.entities.industries??[]).length,currencies:(w.entities.currencies??[]).length,firms:(w.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(w.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,states:(w.entities.nations??[]).filter(n=>n.status==='active').length,settlements:(w.entities.settlements??[]).length,liberationRecords:(w.entities.liberationRecords??[]).length,civilizations:(w.entities.civilizations??[]).length,authorityMoves:(w.entities.authorities??[]).reduce((n,a)=>n+(a.seatHistory??[]).length,0),events:w.annualChronicle.length}}
 const pSettings=s=>s.scenario.settings
 function validate(s,y){
  assert.equal(s.world.year,y);assert.equal(s.ledgerCheckpoint.journal.length,y)
  assert.equal(s.world.prototypeFoodCommerce.mode,'network');assert.equal(s.world.prototypeFoodCommerce.forecastShare,pSettings(s).commerceForecastShare);assert.equal(s.world.prototypeFoodCommerce.perWorkingAgeKcal,pSettings(s).commercePerWorkingAgeKcal)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),ids)
+ assert.equal(s.world.prototypeLocalCommerce.mode,'caravan');validatePrototypeCarrierHistory(s.world)
  validatePrototypePoliticalState(s.world);validatePrototypeRegions(s.world)
  validateAnnualPopulationGroups(s.world,s.ledgerCheckpoint.state)
  const {population,food}=s.ledgerCheckpoint.state,p=s.scenario.settings
@@ -38,12 +40,15 @@ function validate(s,y){
  validatePrototypeCivilizationHistory(s.world)
 }
 const samples=selectPopulationRegions(s.world),observe=x=>console.log(JSON.stringify({populationSample:{scope:'full-world',...observePopulationRegions(x,samples)}}))
+let priorFee=0n,priorMerchantFood=0n
 try{
  observe(s)
  for(let y=1;y<=years;y++){
   let profile,emergence
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
+  const routeFees=(s.world.entities.merchantRoutes??[]).reduce((n,r)=>n+BigInt(r.totalFeeGoods),0n),routeFood=(s.world.entities.merchantRoutes??[]).reduce((n,r)=>n+BigInt(r.totalFood),0n)
+  assert.equal(routeFees-priorFee,BigInt(emergence.committed.localCommerce.carrierGoods));assert.equal(routeFood-priorMerchantFood,BigInt(emergence.committed.localCommerce.merchantFood));priorFee=routeFees;priorMerchantFood=routeFood
   assert.equal(emergence.schema,'civitas-emergence-v2')
   const access=emergence.foodAccess;assert.ok(access);assert.equal(access.unmet,emergence.committed.annualFood.unmet);assert.equal(access.tiles,emergence.committed.annualFood.shortageTiles);assert.equal(Object.values(access.reasons).reduce((n,r)=>n+BigInt(r.unmet),0n),BigInt(access.unmet));assert.ok(BigInt(access.actualImports)<=BigInt(emergence.committed.tradeFood))
   // Verify the actual committed exchange total, not a forecast or reserve gap.
