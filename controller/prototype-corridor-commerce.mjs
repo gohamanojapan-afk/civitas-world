@@ -49,7 +49,7 @@ export function corridorSettlement({surplus,demand,capacity,availableGoods,baseL
 // Bounded recipient-rooted price discovery. Only eligible links, one
 // sovereign context, one simple shortest path per origin/context, no
 // speculative long-distance routing. Sort by surplus bid minus delivered ask.
-export function corridorCandidates({world,by,links,quotes,settings,remainingCapacity,hasSupply,hasDemand,goodsAvailable,distanceScale}){
+export function corridorCandidates({world,by,links,quotes,settings,remainingCapacity,hasSupply,hasDemand,goodsAvailable,distanceScale,stats={}}){
  // Restrict the expensive bounded path search to buyers reachable from
  // currently sellable origin stock. A forecast alone never becomes stock.
  const near=new Map(),queue=[]
@@ -57,17 +57,21 @@ export function corridorCandidates({world,by,links,quotes,settings,remainingCapa
  for(let i=0;i<queue.length;i++){const id=queue[i],d=near.get(id);if(d>=settings.maxHops)continue
   for(const next of links.get(id)??[])if(!near.has(next)&&remainingCapacity(by.get(id),by.get(next))>0){near.set(next,d+1);queue.push(next)}
  }
+ Object.assign(stats,{sellableTiles:queue.filter(id=>near.get(id)===0).length,needyTiles:0,fundedNeedyTiles:0,nearFundedNeedyTiles:0,eligiblePaths:0,priceRejectedPaths:0})
+ for(const t of world.tiles)if(hasDemand(t)>0){stats.needyTiles++;if(goodsAvailable(t)>=2){stats.fundedNeedyTiles++;if(near.has(t.id))stats.nearFundedNeedyTiles++}}
  const candidates=[],seen=new Set()
  const consider=path=>{
   const key=JSON.stringify(path);if(seen.has(key))return;seen.add(key)
   const donor=by.get(path[0]),buyer=by.get(path.at(-1));if(!hasSupply(donor)||!hasDemand(buyer)||goodsAvailable(buyer)<2)return
   const sourcePrice=quotes.get(donor.id).foodQuote,bid=quotes.get(buyer.id).foodQuote,freight=corridorFreightQuotes(path,by,quotes,settings,distanceScale)
   const acquisition=sourcePrice+freight.reduce((n,f)=>n+f.quote,0),margin=bid-acquisition
+  stats.eligiblePaths++;if(margin<=0)stats.priceRejectedPaths++
   if(margin>0)candidates.push({path,freight,sourcePrice,buyerPrice:bid,acquisition,margin})
  }
  // Enumerate every two-edge local match, including alternate middle
  // communities. A local broker can choose cheapest acquisition / best net bid.
  for(const mid of world.tiles){
+  if(!near.has(mid.id)||near.get(mid.id)>1)continue
   const adjacent=[...(links.get(mid.id)??[])].filter(id=>remainingCapacity(mid,by.get(id))>0)
   const sellers=adjacent.filter(id=>hasSupply(by.get(id))>0),buyers=adjacent.filter(id=>hasDemand(by.get(id))>0&&goodsAvailable(by.get(id))>=2)
   for(const a of sellers)for(const b of buyers){

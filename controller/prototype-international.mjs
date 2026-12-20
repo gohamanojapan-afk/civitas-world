@@ -259,15 +259,16 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   for(const {a,b,gate} of informalBorders)if(!gate.reason){link(a,b);link(b,a)}
   const lifetime=new Map(),priorLifetime=id=>lifetime.get(id)??tileById.get(id).regionalPriceEvidence?.lifetimeCorridorFreightGoods??0
   const hasDemand=t=>predictedNeed(t,reserveFor(t)),goodsAvailable=t=>goods.get('goods:'+t.id)??0
-  const candidates=corridorCandidates({world,by:tileById,links,quotes:priceQuotes,settings:corridor,remainingCapacity,hasSupply:informalSurplus,hasDemand,goodsAvailable,distanceScale:policy.distanceKmScale})
-  let settled=0,attempts=0
+  const stats={},candidates=corridorCandidates({world,by:tileById,links,quotes:priceQuotes,settings:corridor,remainingCapacity,hasSupply:informalSurplus,hasDemand,goodsAvailable,distanceScale:policy.distanceKmScale,stats})
+  let settled=0,attempts=0,paymentRejected=0,capacityRejected=0,stockRejected=0
   for(const c of candidates){
    const {path}=c,donor=tileById.get(path[0]),buyer=tileById.get(path.at(-1))
    const key=pair(donor.id,buyer.id);if(exchangedPairs.has(key))continue
    let capacity=handling.routeLimit(path)
    for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
    const payment=corridorSettlement({surplus:informalSurplus(donor),demand:hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:c.sourcePrice,buyerPrice:c.buyerPrice,freight:c.freight})
-   attempts++;if(!payment||!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId))))continue
+   attempts++;if(!payment){if(!capacity)capacityRejected++;else if(!informalSurplus(donor)||!hasDemand(buyer))stockRejected++;else paymentRejected++;continue}
+   if(!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId))))continue
    const quantity=payment.food,from='goods:'+buyer.id
    const pay=(to,amount)=>{if(!amount)return;operations.push({kind:'moveIndustrialStock',from,to,amount});goods.set(from,goods.get(from)-amount);goods.set(to,goods.get(to)+amount)}
    // Sequential, fully funded physical forwarding; intermediate food stock
@@ -288,7 +289,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    exchangedPairs.add(key);settled++;audit?.attempt('transit','exchanged')
    exchanges.push({donor:donor.id,recipient:buyer.id,food:quantity,goods:payment.goods,corridorTrade:true,buyerGoods:payment.buyerGoods,corridorReceipts:receipts,routeTileIds:path,treatyId:null,communityTrade:true})
   }
-  if(audit)audit.corridor={candidates:candidates.length,attempts,settled}
+  if(audit)audit.corridor={...stats,candidates:candidates.length,attempts,settled,paymentRejected,capacityRejected,stockRejected}
  }
  // Corridors can finance household purchases in the same year, not merely
  // next year. Only newly earning intermediate buyers, unused pairs and

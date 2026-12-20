@@ -16,7 +16,7 @@ import {validatePrototypeEnterprises} from '../controller/prototype-enterprises.
 import {validatePrototypeCivilizationHistory} from '../controller/prototype-civilization-history.mjs'
 import {selectPopulationRegions,observePopulationRegions} from '../controller/population-region-observation.mjs'
 const geo=await loadFixedScenarioGeography()
-const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',corridorTradePolicy:'relay',commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
 let s=initializeScenarioState(geo,settings)
 const ids=s.world.tiles.map(t=>t.id).sort(),years=100
 assert.equal(ids.length,28566)
@@ -49,7 +49,8 @@ try{
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
   const informal=emergence.committed.informalCommerce;assert.ok(informal)
-  const prices=emergence.regionalPrices;assert.ok(prices);assert.equal(prices.foodBought,emergence.committed.tradeFood);assert.equal(prices.foodBought,prices.foodSold);assert.equal(prices.informalFoodBought,prices.informalFoodSold);assert.equal(prices.informalFoodBought,informal.food);assert.equal(prices.informalGoodsSpent,informal.goods);assert.equal(prices.informalGoodsSpent,prices.informalGoodsReceived);assert.equal(BigInt(prices.goodsSpentOnFood),BigInt(prices.goodsFromSales)+BigInt(prices.carrierGoods))
+  const corridor=emergence.committed.corridorCommerce;assert.ok(corridor)
+  const prices=emergence.regionalPrices;assert.ok(prices);assert.equal(prices.foodBought,emergence.committed.tradeFood);assert.equal(prices.foodBought,prices.foodSold);assert.equal(prices.informalFoodBought,prices.informalFoodSold);assert.equal(prices.informalFoodBought,informal.food);assert.equal(prices.informalGoodsSpent,informal.goods);assert.equal(prices.informalGoodsSpent,prices.informalGoodsReceived);assert.equal(prices.corridorFoodBought,prices.corridorFoodSold);assert.equal(prices.corridorFoodBought,corridor.food);assert.equal(prices.corridorRoadInvestmentGoods,corridor.roadInvestmentGoods);assert.equal(prices.corridorRoadFundsAdded,corridor.roadGoods);assert.equal(BigInt(prices.goodsSpentOnFood),BigInt(prices.goodsFromSales)+BigInt(prices.carrierGoods)+BigInt(prices.corridorFreightGoods)+BigInt(prices.corridorMarginGoods))
   const routeFees=(s.world.entities.merchantRoutes??[]).reduce((n,r)=>n+BigInt(r.totalFeeGoods),0n),routeFood=(s.world.entities.merchantRoutes??[]).reduce((n,r)=>n+BigInt(r.totalFood),0n)
   assert.equal(routeFees-priorFee,BigInt(emergence.committed.localCommerce.carrierGoods));assert.equal(routeFood-priorMerchantFood,BigInt(emergence.committed.localCommerce.merchantFood));priorFee=routeFees;priorMerchantFood=routeFood
   assert.equal(emergence.schema,'civitas-emergence-v2')
