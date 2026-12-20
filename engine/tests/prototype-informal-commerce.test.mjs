@@ -41,7 +41,7 @@ test('unregistered neighbors pay landed food price, move physical goods, share h
  assert.equal(after.food.get('b'),x.food);assert.equal(after.food.get('c'),0);assert.equal(after.industrialInventory.get('goods:a'),x.goods)
  assert.ok(after.food.get('a')>=reserve/4)
  world.year=2;commitRegionalPriceEvidence(world,p.priceQuotes,p.exchanges,[],[],after);applyPrototypeCarrierHistory(world,p.exchanges)
- assert.equal(world.entities.merchantCarriers,undefined)
+ assert.equal((world.entities.merchantCarriers??[]).length,0);assert.equal((world.entities.merchantRoutes??[]).length,0)
  assert.equal(world.tiles[0].regionalPriceEvidence.informalFoodSold,x.food)
  assert.equal(world.tiles[1].regionalPriceEvidence.informalGoodsSpent,x.goods)
  validateRegionalPriceEvidence(world,after)

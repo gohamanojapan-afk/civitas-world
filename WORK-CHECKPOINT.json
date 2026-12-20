@@ -1188,6 +1188,274 @@
     "policy": "opt-in adjacent; adaptive price policy and community trade required; default legacy",
     "origin": "SM04 foodPriceAfter and foodTradeMargin; Integrated 234 shared transport budget; Integrated 237 regional price settlement. No new rights, money, food, agents or merchant carriages.",
     "details": "Neighbor reciprocal physical links, actual residents, control verified. Pre-state traders do not need registered institution; domestic policy and treaty still required for state borders, frontier trust threshold .25. Existing authorized direct routes first, remaining informal opportunities before organized transit; each edge at most one settled trade. Actual goods paid to self-carrying seller. Landed quote = regional food quote + rate .1 * (1+distance/100 km) * geometric mean of quotes. Shared transport capacity capped at 50% per edge; protect 25% physical annual food need and projected annual food balance using previous harvest (forecast not inventory). Export/import feedback coefficient .3 on prior committed net informal shipments relative to annual nutritional need; price bounds unchanged. All coefficients provisional. Anonymous aggregate, no registration required, not modeling individual or daily transactions.",
-    "verification": "controlled fixture, 203-tile 20-year paired test, prior numerical/browser; Pages and longer run pending."
+    "verification": "controlled fixture, 203-tile 20-year paired test, prior numerical/browser; Pages and longer run pending.",
+    "firstScenario": [
+      {
+        "arm": "control",
+        "scope": "connected-203",
+        "tiles": 203,
+        "years": 20,
+        "population": "5964",
+        "regionPopulation": {
+          "region:873": 551,
+          "region:3086": 176
+        },
+        "totals": {
+          "goodsFromSales": "19",
+          "goodsSpentOnFood": "19",
+          "goodsProduced": "265",
+          "mineralGoodsProduced": "40",
+          "craftGoodsProduced": "225",
+          "informalFood": "0",
+          "informalGoods": "0",
+          "informalExchanges": "0",
+          "unmet": "125130647671",
+          "demand": "177715296000",
+          "foodDeaths": "12078",
+          "trade": "28989151",
+          "compactFood": "28989151",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "19",
+          "frontierExchanges": "5",
+          "merchantExchanges": "0"
+        },
+        "prices": {
+          "unit": "existing-goods per base food lot",
+          "baseLotKcal": 1000000,
+          "tiles": 203,
+          "population": 5964,
+          "meanFoodQuote": 4.584066901408451,
+          "minFoodQuote": 0.125,
+          "maxFoodQuote": 8,
+          "foodSold": "0",
+          "foodBought": "0",
+          "goodsFromSales": "0",
+          "goodsSpentOnFood": "0",
+          "realizedSellerPrice": null,
+          "realizedBuyerPrice": null,
+          "carrierGoods": "0",
+          "goodsProduced": "19",
+          "mineralGoodsProduced": "2",
+          "craftGoodsProduced": "17",
+          "closingGoods": "206",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "population": 551,
+              "meanFoodQuote": 1.7543103448275863,
+              "minFoodQuote": 0.125,
+              "maxFoodQuote": 8,
+              "foodSold": "0",
+              "foodBought": "0",
+              "goodsFromSales": "0",
+              "goodsSpentOnFood": "0",
+              "realizedSellerPrice": null,
+              "realizedBuyerPrice": null,
+              "carrierGoods": "0",
+              "goodsProduced": "3",
+              "mineralGoodsProduced": "0",
+              "craftGoodsProduced": "3",
+              "closingGoods": "9"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "population": 176,
+              "meanFoodQuote": 8,
+              "minFoodQuote": 8,
+              "maxFoodQuote": 8,
+              "foodSold": "0",
+              "foodBought": "0",
+              "goodsFromSales": "0",
+              "goodsSpentOnFood": "0",
+              "realizedSellerPrice": null,
+              "realizedBuyerPrice": null,
+              "carrierGoods": "0",
+              "goodsProduced": "0",
+              "mineralGoodsProduced": "0",
+              "craftGoodsProduced": "0",
+              "closingGoods": "9"
+            }
+          ]
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3932382666",
+            "importsOnShortageTiles": "4225760",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        },
+        "gates": {
+          "Nile:permitted": "131",
+          "Nile:local-trust-gate": "2"
+        },
+        "entities": {
+          "nations": 17,
+          "settlements": 17,
+          "industries": 18,
+          "markets": 19,
+          "currencies": 0,
+          "firms": 0,
+          "banks": 0,
+          "religions": 460,
+          "technologies": 4,
+          "civilizations": 6,
+          "merchantCarriers": 0,
+          "merchantRoutes": 0
+        }
+      },
+      {
+        "arm": "informal",
+        "scope": "connected-203",
+        "tiles": 203,
+        "years": 20,
+        "population": "5964",
+        "regionPopulation": {
+          "region:873": 551,
+          "region:3086": 176
+        },
+        "totals": {
+          "goodsFromSales": "19",
+          "goodsSpentOnFood": "19",
+          "goodsProduced": "265",
+          "mineralGoodsProduced": "40",
+          "craftGoodsProduced": "225",
+          "informalFood": "4156342",
+          "informalGoods": "4",
+          "informalExchanges": "4",
+          "unmet": "125131036622",
+          "demand": "177712128000",
+          "foodDeaths": "12078",
+          "trade": "25114198",
+          "compactFood": "20957856",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "15",
+          "frontierExchanges": "3",
+          "merchantExchanges": "0"
+        },
+        "prices": {
+          "unit": "existing-goods per base food lot",
+          "baseLotKcal": 1000000,
+          "tiles": 203,
+          "population": 5964,
+          "informalFoodSold": "0",
+          "informalFoodBought": "0",
+          "informalGoodsReceived": "0",
+          "informalGoodsSpent": "0",
+          "meanInformalFreightQuote": null,
+          "meanFoodQuote": 4.584066901408451,
+          "minFoodQuote": 0.125,
+          "maxFoodQuote": 8,
+          "foodSold": "0",
+          "foodBought": "0",
+          "goodsFromSales": "0",
+          "goodsSpentOnFood": "0",
+          "realizedSellerPrice": null,
+          "realizedBuyerPrice": null,
+          "carrierGoods": "0",
+          "goodsProduced": "19",
+          "mineralGoodsProduced": "2",
+          "craftGoodsProduced": "17",
+          "closingGoods": "206",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "population": 551,
+              "informalFoodSold": "0",
+              "informalFoodBought": "0",
+              "informalGoodsReceived": "0",
+              "informalGoodsSpent": "0",
+              "meanInformalFreightQuote": null,
+              "meanFoodQuote": 1.7543103448275863,
+              "minFoodQuote": 0.125,
+              "maxFoodQuote": 8,
+              "foodSold": "0",
+              "foodBought": "0",
+              "goodsFromSales": "0",
+              "goodsSpentOnFood": "0",
+              "realizedSellerPrice": null,
+              "realizedBuyerPrice": null,
+              "carrierGoods": "0",
+              "goodsProduced": "3",
+              "mineralGoodsProduced": "0",
+              "craftGoodsProduced": "3",
+              "closingGoods": "9"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "population": 176,
+              "informalFoodSold": "0",
+              "informalFoodBought": "0",
+              "informalGoodsReceived": "0",
+              "informalGoodsSpent": "0",
+              "meanInformalFreightQuote": null,
+              "meanFoodQuote": 8,
+              "minFoodQuote": 8,
+              "maxFoodQuote": 8,
+              "foodSold": "0",
+              "foodBought": "0",
+              "goodsFromSales": "0",
+              "goodsSpentOnFood": "0",
+              "realizedSellerPrice": null,
+              "realizedBuyerPrice": null,
+              "carrierGoods": "0",
+              "goodsProduced": "0",
+              "mineralGoodsProduced": "0",
+              "craftGoodsProduced": "0",
+              "closingGoods": "9"
+            }
+          ]
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3932382666",
+            "importsOnShortageTiles": "4225760",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        },
+        "gates": {
+          "Nile:permitted": "131",
+          "Nile:local-trust-gate": "2"
+        },
+        "entities": {
+          "nations": 17,
+          "settlements": 17,
+          "industries": 18,
+          "markets": 19,
+          "currencies": 0,
+          "firms": 0,
+          "banks": 0,
+          "religions": 460,
+          "technologies": 4,
+          "civilizations": 6,
+          "merchantCarriers": 0,
+          "merchantRoutes": 0
+        }
+      }
+    ],
+    "firstCI": {
+      "run": 50622650816,
+      "scenario": "passed both 20-year arms; synthetic carrier existence assertion expected undefined but existing registry is empty array; corrected assertion and extended four-arm test",
+      "result": "4 informal shipments, 4156342 kcal; overall trade 25114198 versus control 28989151; shortage deaths and final population equal. No benefit to Sahara in this geographic run."
+    }
   }
 }
