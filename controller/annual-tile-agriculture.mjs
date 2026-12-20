@@ -14,6 +14,7 @@ import {updateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {applyAnnualSocialProfiles} from './annual-social.mjs'
 import {applyPrototypePartyTransitions} from './prototype-party-transitions.mjs'
 import {applyPrototypePartySupport} from './prototype-party-support.mjs'
+import {commitRegionalPriceEvidence} from './prototype-regional-prices.mjs'
 import {applyPrototypeCarrierHistory} from './prototype-local-commerce.mjs'
 import {applyPrototypeEconomicTransitions,applyPrototypeCommodityMoney,applyPrototypeCommoditySettlement} from './prototype-economic-transitions.mjs'
 import {planPrototypeBarter,applyPrototypeInternational,validatePrototypeRegions} from './prototype-international.mjs'
@@ -81,14 +82,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[]
+ let exchanges=[],authorized=[],priceQuotes=null
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
   const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy,emergence?.barter)
   authorized=plan.operations
-  exchanges=plan.exchanges
+  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
@@ -140,6 +141,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  mark('physicalAndPopulationUpdate')
+ commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot)
  applyPrototypeCarrierHistory(nextWorld,exchanges)
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  mark('socialUpdate')

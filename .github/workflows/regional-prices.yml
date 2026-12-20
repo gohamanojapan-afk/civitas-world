@@ -1,0 +1,14 @@
+name: Regional pricing and resource purchasing power
+on:
+  push:
+    paths: ['controller/prototype-regional-prices.mjs','controller/prototype-international.mjs','controller/prototype-core.mjs','controller/annual-tile-agriculture.mjs','controller/prototype-local-commerce.mjs','controller/emergence-diagnostics.mjs','engine/tests/prototype-regional-prices.test.mjs','engine/tests/regional-price-scenario.test.mjs','.github/workflows/regional-prices.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/prototype-regional-prices.test.mjs engine/tests/regional-price-scenario.test.mjs

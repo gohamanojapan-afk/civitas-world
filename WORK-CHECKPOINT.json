@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "partial",
-  "sourceCommit": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "status": "Integrated 237: experimental regional quotes, conserved resource purchasing power and variable transport receipts; verification pending",
+  "sourceCommit": "d20cc716c95059b66e4aed74de4a70fcb783f4be",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -956,5 +956,15 @@
       ],
       "finding": "Nile prospective local gate permits 131 of 133 observed adjacent donor opportunities in legacy arm; after local and caravan access, 10-year Nile shortage classified as no-payment on capable route in caravan arm. Trade access reveals affordability constraint; synthetic merchant service exists but no spontaneous fees. Next inspect commodity production, service settlement and payment constraints before changing coefficients."
     }
+  },
+  "regionalPricing": {
+    "batch": 237,
+    "status": "implemented; CI verification pending",
+    "policy": "opt-in adaptive; default legacy",
+    "unit": "existing finished goods per 1,000,000 kcal lot",
+    "pricing": "SM04 price adjustment and landed trade margin; prior committed harvest, opening stock, nutritional needs and prior observed settlement; bounded .125–8, provisional coefficients .5/.2/.15",
+    "settlement": "real paid goods only, opening balances before annual production; variable goods per intermediary based on local price; all stock flows atomic; no credit, no new commodity produced by trade",
+    "scope": "food quotes and transport services; existing mineral/craft production becomes food purchasing power in subsequent year. Raw oil and distinct commodities, lodging, service expenses, and independent credit markets not implemented.",
+    "verification": "controlled resource and transit test, 20-year matched connected Nile/Sahara scenario; numerical/browser regressions and Pages pending"
   }
 }

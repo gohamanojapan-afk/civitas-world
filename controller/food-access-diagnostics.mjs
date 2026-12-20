@@ -17,11 +17,11 @@ const nearest=(tiles,donors)=>{
 // Physical distance is topological (reciprocal geographic adjacency), NOT
 // permission or feasible transport. An opening opportunity ignores competing
 // routes and later migration/harvest; it is an upper bound, not a transaction.
-export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess,localGate,merchantPaths,carrierDetails,merchantNeed,maxHops=2}){
+export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess,localGate,merchantPaths,carrierDetails,merchantNeed,pricedDomesticCarrier=false,maxHops=2}){
  const by=new Map(world.tiles.map(t=>[t.id,t])),surplus=new Map(world.tiles.map(t=>[t.id,Math.max(0,ledger.food.get(t.id)-reserveFor(t))]))
  const steps=nearest(world.tiles,[...surplus].filter(([,n])=>n>0).map(([id])=>id))
  const rows=new Map(),row=id=>{
-  if(!rows.has(id))rows.set(id,{permittedDonorRoutes:0,demandRoutes:0,capacityRoutes:0,paymentRoutes:0,feasibleRoutes:0,maxFeasibleKcal:0,excluded:{},localGateOutcomes:{}})
+  if(!rows.has(id))rows.set(id,{permittedDonorRoutes:0,demandRoutes:0,capacityRoutes:0,paymentRoutes:0,priceRejected:0,feasibleRoutes:0,maxFeasibleKcal:0,excluded:{},localGateOutcomes:{}})
   return rows.get(id)
  }
  const inspect=(donor,recipient,details,reason,route)=>{
@@ -41,6 +41,7 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
   r.capacityRoutes++
   if(check.reason==='no-payment-goods')return
   r.paymentRoutes++
+  if(check.reason==='no-price-margin'){r.priceRejected++;return}
   if(check.reason||!check.amount)return
   r.feasibleRoutes++;r.maxFeasibleKcal=Math.max(r.maxFeasibleKcal,check.amount)
  }
@@ -53,7 +54,7 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
   const donor=by.get(id),adjacent=new Set(links.map(t=>t.id))
   for(const middle of links)for(const recipient of domesticLinks.get(middle.id)??[]){
    if(recipient===donor||adjacent.has(recipient.id))continue
-   inspect(donor,recipient,{domestic:true,sovereignId:donor.legalOwnerId,treatyId:null},null,[id,middle.id,recipient.id])
+   inspect(donor,recipient,{domestic:true,sovereignId:donor.legalOwnerId,treatyId:null,...(pricedDomesticCarrier?{carrierFeeTiles:[middle.id]}:{})},null,[id,middle.id,recipient.id])
   }
  }
  // Report prospective local gate results on physically adjacent reserve gaps;
@@ -67,6 +68,7 @@ const reasonFor=(r,steps,reserveSatisfied,maxHops)=>{
  if(r?.demandRoutes){
   if(!r.capacityRoutes)return 'no-opening-transport-capacity'
   if(!r.paymentRoutes)return 'no-payment-goods-on-capable-route'
+  if(r.priceRejected)return 'no-price-margin'
   return 'no-settlement-account'
  }
  if(r?.permittedDonorRoutes)return 'no-opening-route-demand'

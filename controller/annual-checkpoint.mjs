@@ -8,6 +8,7 @@ import {encodeConservationCheckpoint,decodeConservationCheckpoint} from '../engi
 import {count,fraction} from '../engine/src/models/numeric.mjs'
 import {validateAnnualResources} from './annual-resources.mjs'
 import {validateAnnualPopulationGroups} from './annual-population-groups.mjs'
+import {validateRegionalPriceEvidence} from './prototype-regional-prices.mjs'
 import {validatePrototypeCarrierHistory} from './prototype-local-commerce.mjs'
 import {validatePrototypeRegions} from './prototype-international.mjs'
 import {validatePrototypeInvestment} from './prototype-investment.mjs'
@@ -55,6 +56,7 @@ function validateState(state){
  validatePrototypeScience(world)
  validatePrototypeCivilizationHistory(world)
  validatePrototypeInvestment(world)
+ validateRegionalPriceEvidence(world)
  validatePrototypeCarrierHistory(world)
  validatePrototypeRegions(world)
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))

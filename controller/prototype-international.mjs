@@ -1,4 +1,5 @@
 import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
+import {createRegionalPriceQuotes,pricedFoodSettlement} from './prototype-regional-prices.mjs'
 import {createLocalCommerceGate,localCaravanPaths} from './prototype-local-commerce.mjs'
 import {observeOpeningFoodAccess} from './food-access-diagnostics.mjs'
 import {observeBarterOpening} from './barter-diagnostics.mjs'
@@ -104,6 +105,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  const policy=world.prototypeFoodCommerce,network=policy?.mode==='network'
  if(policy&&!['need-aware','network'].includes(policy.mode))throw new RangeError('invalid food commerce policy')
  const handling=network?createCommerceHandling(world,policy):null,edgeCaps=new Map()
+ const priceQuotes=world.prototypeRegionalPrices?createRegionalPriceQuotes(world,ledger,dailyEnergy):null
  const local=world.prototypeLocalCommerce,caravan=local?.mode==='caravan',localGate=network&&world.prototypeCommunityTrade===true&&(local||audit)?createLocalCommerceGate(world,ledger,physical,local??{localTrust:.25,stateTrust:.5}):null
  if(local&&(!localGate||!['local','caravan'].includes(local.mode)))throw new RangeError('invalid local commerce policy')
  const carrierLinks=new Map(),linkCarrier=(a,b)=>{for(const [x,y] of [[a,b],[b,a]]){if(!carrierLinks.has(x.id))carrierLinks.set(x.id,new Set());carrierLinks.get(x.id).add(y.id)}}
@@ -126,18 +128,19 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   return network?Math.min(left,handling.routeLimit([a.id,b.id])):left
  }
  const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
+ const feeFor=id=>priceQuotes?.get(id)?.serviceQuote??1
  const assess=(donor,recipient,capacity,details)=>{
   // Early communities may build a small food buffer instead of waiting
   // until acute shortage. Existing treaty/domestic rules remain unchanged.
   const buffer=t=>details.communityTrade?Math.ceil(reserveFor(t)*1.25):reserveFor(t)
   const surplus=Math.max(0,food.get(donor.id)-buffer(donor)),demand=demandFor(recipient,buffer(recipient))
-  const feeTiles=details.carrierFeeTiles??[],feeGoods=feeTiles.length
+  const feeTiles=details.carrierFeeTiles??[],feeGoods=feeTiles.reduce((n,id)=>n+feeFor(id),0)
   const possible=Math.min(surplus,demand,capacity)
   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
   // Identical guard order; the first-exit label is only an observation.
   const reason=!possible?(!surplus?'no-donor-food-surplus':!demand?'no-recipient-food-demand':!capacity?'no-transport-capacity':'invalid-food-flow'):!((goods.get(from)??0)>feeGoods)?'no-payment-goods':!goods.has(to)||feeTiles.some(id=>!goods.has('goods:'+id))?'missing-goods-destination':!ledger.inTransit.has(transit)?'missing-transit-account':null
-  const payment=reason?{amount:0,goods:0}:network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from)-feeGoods,policy.maxKcalPerGoods):{amount:possible,goods:1}
-  return {...payment,from,to,transit,reason}
+  const payment=reason?{amount:0,goods:0}:priceQuotes?pricedFoodSettlement({surplus,demand,capacity,availableGoods:goods.get(from),feeGoods,baseLot:policy.maxKcalPerGoods,sellerPrice:priceQuotes.get(donor.id).foodQuote,buyerPrice:priceQuotes.get(recipient.id).foodQuote}):network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from)-feeGoods,policy.maxKcalPerGoods):{amount:possible,goods:1}
+  return {...payment,from,to,transit,reason:reason??payment.reason??null}
  }
  const exchange=(donor,recipient,capacity,details,route)=>{
   const mode=route.length>2?'transit':details.communityTrade?'community':details.domestic?'domestic':'international'
@@ -146,7 +149,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   audit?.attempt(mode,'exchanged')
   operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:payment})
   food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-payment);goods.set(to,goods.get(to)+payment)
-  const carrierFees=(details.carrierFeeTiles??[]).map(tileId=>({tileId,goods:1}))
+  const carrierFees=(details.carrierFeeTiles??[]).map(tileId=>({tileId,goods:feeFor(tileId)}))
   for(const fee of carrierFees){const destination='goods:'+fee.tileId;operations.push({kind:'moveIndustrialStock',from,to:destination,amount:fee.goods});goods.set(from,goods.get(from)-fee.goods);goods.set(destination,goods.get(destination)+fee.goods)}
   if(network)handling.spend(route,amount)
   for(let i=1;i<route.length;i++){const key=pair(route[i-1],route[i]);usedCapacity.set(key,(usedCapacity.get(key)??0)+amount)}
@@ -195,7 +198,8 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  // Sort once using opening forecasts; no fictional purchases are inserted.
  if(policy){const severity=t=>{const reserve=reserveFor(t);return reserve?predictedNeed(t,reserve)/reserve:0},scores=new Map(world.tiles.map(t=>[t.id,severity(t)]))
   const priority=k=>k===null?1:(k==='community-exchange'||k==='local-compact')?2:0
-  borders.sort((x,y)=>priority(x[0])-priority(y[0])||Math.max(scores.get(y[1][0].id),scores.get(y[1][1].id))-Math.max(scores.get(x[1][0].id),scores.get(x[1][1].id))||pair(...x[1].map(t=>t.id)).localeCompare(pair(...y[1].map(t=>t.id))))}
+  const spread=([, [a,b]])=>priceQuotes?Math.abs(priceQuotes.get(a.id).foodQuote-priceQuotes.get(b.id).foodQuote):0
+  borders.sort((x,y)=>priority(x[0])-priority(y[0])||spread(y)-spread(x)||Math.max(scores.get(y[1][0].id),scores.get(y[1][1].id))-Math.max(scores.get(x[1][0].id),scores.get(x[1][1].id))||pair(...x[1].map(t=>t.id)).localeCompare(pair(...y[1].map(t=>t.id))))}
  const describeBorder=(k,a,b)=>{
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
@@ -208,7 +212,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  if(caravan)for(const [k,[a,b]] of borders){const d=describeBorder(k,a,b);if(!d.reason&&(d.details.domestic||d.details.communityTrade))linkCarrier(a,b)}
  const merchantPaths=t=>caravan?localCaravanPaths(t,carrierLinks,tileById,local.maxHops,remainingCapacity):[]
  const carrierDetails=path=>({treatyId:null,communityTrade:true,merchantTransit:true,carrierFeeTiles:path.slice(1,-1)})
- if(audit&&network)audit.openingAccess=observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit:handling.routeLimit,assess,localGate,merchantPaths:caravan?merchantPaths:null,carrierDetails,merchantNeed:t=>predictedNeed(t,reserveFor(t)),maxHops:caravan?local.maxHops:2})
+ if(audit&&network)audit.openingAccess=observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit:handling.routeLimit,assess,localGate,merchantPaths:caravan?merchantPaths:null,carrierDetails,merchantNeed:t=>predictedNeed(t,reserveFor(t)),pricedDomesticCarrier:!!priceQuotes&&caravan,maxHops:caravan?local.maxHops:2})
  for(const [k,[a,b]] of borders){
   const {mode,reason,details}=describeBorder(k,a,b)
   if(reason){
@@ -236,7 +240,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    for(const recipient of domesticLinks.get(middle.id)??[]){
     if(recipient===donor||adjacent.has(recipient.id)||exchangedPairs.has(pair(id,recipient.id))||demandFor(recipient,reserveFor(recipient))===0)continue
     const capacity=Math.min(remainingCapacity(donor,middle),remainingCapacity(middle,recipient))
-    if(capacity)exchange(donor,recipient,capacity,{treatyId:null,domestic:true,sovereignId:donor.legalOwnerId},[id,middle.id,recipient.id])
+    if(capacity)exchange(donor,recipient,capacity,{treatyId:null,domestic:true,sovereignId:donor.legalOwnerId,...(priceQuotes&&caravan?{merchantTransit:true,carrierFeeTiles:[middle.id]}:{})},[id,middle.id,recipient.id])
     if(food.get(id)<=reserveFor(donor)||!remainingCapacity(donor,middle))break
    }
   }
@@ -245,7 +249,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  // legacy domestic two-edge exchange retain priority. Restrict the search
  // to needy buyers that can pay at least one seller and a carrier.
  if(caravan){
-  const deficit=t=>predictedNeed(t,reserveFor(t)),buyers=world.tiles.filter(t=>deficit(t)>0&&(goods.get('goods:'+t.id)??0)>1).sort((a,b)=>deficit(b)-deficit(a)||a.id.localeCompare(b.id))
+  const deficit=t=>predictedNeed(t,reserveFor(t)),buyers=world.tiles.filter(t=>deficit(t)>0&&(goods.get('goods:'+t.id)??0)>1).sort((a,b)=>(priceQuotes?priceQuotes.get(b.id).foodQuote-priceQuotes.get(a.id).foodQuote:0)||deficit(b)-deficit(a)||a.id.localeCompare(b.id))
   for(const recipient of buyers){
    if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<2)continue
    for(const path of merchantPaths(recipient)){
@@ -259,7 +263,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   }
  }
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
- return {operations,exchanges,food}
+ return {operations,exchanges,food,...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{
