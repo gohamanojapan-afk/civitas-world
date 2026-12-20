@@ -115,6 +115,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  mark('worldClone')
  nextWorld.year=nextYear
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
+ // Record utilized surface for observation, only in newly configured scenarios.
+ if(state.scenario?.settings?.farmAreaPolicy!==undefined){const areas=new Map(regions.map(r=>[r.id,r.input.area]));for(const tile of nextWorld.tiles)if(areas.has(tile.id))tile.environment.cultivatedKm2=areas.get(tile.id)}
  applyAnnualResources(nextWorld,resources.updates)
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  // All ledger operations are finished. Reuse one isolated closing snapshot

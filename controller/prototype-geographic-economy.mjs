@@ -33,7 +33,7 @@ export function initializeGeographicEconomy(world,geography,settings){
  }
  world.geographicEconomy=mode
 }
-export function planGeographicWater(world,geography,settings){
+export function planGeographicWater(world,geography,settings,farmAreas){
  if(!world.geographicEconomy?.basins)return {water:[],farmWater:[],volumes:new Map()}
  const {adapter,runtime}=geography
  if(runtime.reference.basinOrder()===null)throw Error('same local basin reference required to resume')
@@ -42,7 +42,7 @@ export function planGeographicWater(world,geography,settings){
   if(!t.waterBasinId)continue
   const q=runtime.tile(t.id)
   if(q.basin?.status!=='matched'||'hybas:'+q.basin.basinIds[0]!==t.waterBasinId)throw Error('basin membership changed')
-  const area=t.historicalLandKm2*settings.cultivatedFraction
+  const area=farmAreas?.get(t.id)??t.historicalLandKm2*settings.cultivatedFraction
   const demand=Math.ceil(Math.max(1,area*1000)),rain=Math.floor(Math.max(0,q.climate.annualPrecipitationMm*t.historicalLandKm2*1000*.1))
   demands.set(t.waterBasinId,(demands.get(t.waterBasinId)??0)+demand)
   precip.set(t.waterBasinId,(precip.get(t.waterBasinId)??0)+rain)

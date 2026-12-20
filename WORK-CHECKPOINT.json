@@ -243,7 +243,7 @@
   },
   "populationDiagnostics": {
     "batch": 231,
-    "status": "read-only fixed reference-region sample code and tests added; CI results pending",
+    "status": "Batch 231 completed, numerical 887/887, browser and Pages success; full world 100-year CI passed at exact revision",
     "founderCohort": "All founders age 20. Fertility ages 15–44; mortality multiplier 5 at ages 75+. Baseline 229 observed abrupt birth decline year 26 and death increase year 56; food and migration can contribute locally.",
     "baseline": {
       "run": 50483264891,
@@ -253,6 +253,32 @@
       "deaths56": 68694
     },
     "scope": "Geographically fixed reference regions, population, age bands, exact annual journal births/deaths/external moves, closing food inventory/harvest/consumption. Full-world 0–10 and 0–100; separate 128 active tiles 0–100 is not equivalent to full world. No coefficient or age initialization change.",
-    "next": "Review sampled actual output before deciding any changes to demographic model."
+    "next": "Review sampled actual output before deciding any changes to demographic model.",
+    "verification": {
+      "revision": "5d9e7b3792fd2a329f161754779158ab4b5da2ae",
+      "numerical": 50561164999,
+      "browser": 50561164993,
+      "pages": 50561163809,
+      "longWorld": 50561164965,
+      "samplesAt100": [
+        583,
+        652,
+        636,
+        583
+      ],
+      "fullWorldYears": 100,
+      "regions": [
+        "region:181",
+        "region:2761",
+        "region:873",
+        "region:3086"
+      ]
+    }
+  },
+  "populationFoodCorrection": {
+    "batch": 232,
+    "status": "implemented; 3 focused local tests pass and syntax checks pass; remote verification pending",
+    "changes": "Synthetic distributed founding cohorts (36% age 0–14, 44% 15–44, 18% 45–74, 2% 75+), exact SM03 allocation. Existing fertility/mortality unchanged. Food cap 24 months (SM04 approved reserve target reused provisionally as a cap), 10% annual loss on post-transfer opening inventory, excess discarded after annual consumption. Effective cultivated area = min(existing land-fraction ceiling, 0.005 km2 per 15–64 resident), including basin demand. Record actual utilized area; annual food discard ledger flows. All provisional, not historical estimates. Pre-policy saves retain legacy food/farm semantics; explicit comparison arms.",
+    "next": "Run same seed/geography 100-year four arms and full-world, review population fertility adequacy and food supply/industry emergence before adjusting further."
   }
 }

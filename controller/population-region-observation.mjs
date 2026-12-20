@@ -23,17 +23,18 @@ export function observePopulationRegions(state,samples){
  const {world,ledgerCheckpoint}=state,ledger=ledgerCheckpoint.state,byTile=new Map()
  const rows=samples.map(s=>{
   const {tileIds,...metadata}=s
-  const row={...metadata,tiles:tileIds.length,population:0,ages:[0,0,0,0],births:0,deaths:0,incoming:0,outgoing:0,foodStock:0,harvest:0,consumed:0}
+  const row={...metadata,tiles:tileIds.length,population:0,ages:[0,0,0,0],births:0,deaths:0,incoming:0,outgoing:0,foodStock:0,harvest:0,consumed:0,discarded:0,cultivatedKm2:null}
   for(const id of tileIds){if(byTile.has(id)||!ledger.population.has(id)||!ledger.food.has(id))throw new RangeError('invalid sample tile');byTile.set(id,row);row.population+=ledger.population.get(id);row.foodStock+=ledger.food.get(id)}
   return row
  })
+ for(const t of world.tiles){const r=byTile.get(t.id);if(r&&Number.isFinite(t.environment?.cultivatedKm2))r.cultivatedKm2=(r.cultivatedKm2??0)+t.environment.cultivatedKm2}
  for(const g of world.entities.populationGroups){const r=byTile.get(g.tileId);if(!r)continue;if(!Array.isArray(g.cohorts))throw new RangeError('missing age cohorts');for(let i=0;i<g.cohorts.length;i++)r.ages[i<15?0:i<45?1:i<75?2:3]+=g.cohorts[i]}
  if(world.year>0){
   const entry=ledgerCheckpoint.journal.at(-1);if(!entry)throw new RangeError('missing annual population journal')
   for(const [kind,from,to,amount] of JSON.parse(entry[1])){
    const a=byTile.get(from)
    if(kind==='movePopulation'){const b=byTile.get(to);if(a!==b){if(a)a.outgoing+=amount;if(b)b.incoming+=amount}}
-   else if(a){if(kind==='recordBirths')a.births+=to;else if(kind==='recordDeaths')a.deaths+=to;else if(kind==='recordHarvest')a.harvest+=to;else if(kind==='consumeFood')a.consumed+=to}
+   else if(a){if(kind==='recordBirths')a.births+=to;else if(kind==='recordDeaths')a.deaths+=to;else if(kind==='recordHarvest')a.harvest+=to;else if(kind==='consumeFood')a.consumed+=to;else if(kind==='discardFood')a.discarded+=to}
   }
  }
  for(const r of rows){if(r.ages.reduce((a,b)=>a+b,0)!==r.population)throw new RangeError('sample population/cohort mismatch');r.foodStockYears=r.population?Math.round(r.foodStock/(r.population*state.scenario.settings.dailyEnergy*360)*100)/100:null}

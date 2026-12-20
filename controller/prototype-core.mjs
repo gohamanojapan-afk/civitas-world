@@ -13,15 +13,19 @@ import {selectGenesisTiles,initializeGenesisCities} from './prototype-genesis.mj
 import {initializeGeographicEconomy,planGeographicWater,validateGeographicEconomy} from './prototype-geographic-economy.mjs'
 import {planPrototypeMigration} from './prototype-migration.mjs'
 import {prototypeTechnologyEffect} from './prototype-science.mjs'
+import {initialScenarioCohorts,effectiveFarmArea,openingStorageLoss,annualFoodDiscard} from './prototype-demography-food-policy.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
  if(p.activeTiles<2||p.activeTiles>29136||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
+ if(!['distributed','founders20'].includes(p.initialAgeProfile)||!['bounded','legacy'].includes(p.foodStoragePolicy)||!['labor-limited','fixed'].includes(p.farmAreaPolicy))throw new RangeError('scenario demographic/food policy')
+ for(const k of ['foodStorageYears','farmAreaPerWorkingAgeKm2'])nonnegative(p[k],k)
+ fraction(p.foodSpoilageRate,'opening inventory spoilage rate')
  for(const k of ['cultivatedFraction','forestFraction','fertility'])fraction(p[k],k)
  if(p.cultivatedFraction+p.forestFraction>1)throw new RangeError('land allocation')
  for(const k of ['potentialYieldPerKm2','dailyEnergy','birthRate','baseMortality','shortageMortality','forestCapacity'])nonnegative(p[k],k)
@@ -62,7 +66,7 @@ export function initializeScenarioState(geography,settings={}){
   t.historicalLandKm2=land;t.environment={fertility:p.fertility,forest:{area:land*p.forestFraction,biomass:p.forestFraction>0?p.forestCapacity/2:0,capacity:p.forestCapacity}}
   t.politicalFrontier=.5;t.technologyAdoption={tool:.1};t.annualSocial=createAnnualSocialProfile();return t
  })
- const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=Array(76).fill(0);cohorts[20]=population;return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
+ const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=initialScenarioCohorts(population,p.initialAgeProfile,draw(p.seed,0,id,sex,'initial-cohort'));return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
  if(p.domesticTrade)world.prototypeDomesticTrade=true
  if(p.communityTrade)world.prototypeCommunityTrade=true
@@ -81,9 +85,10 @@ export function initializeScenarioState(geography,settings={}){
 }
 export function planScenarioYear(state,geography){
  if(state.scenario?.kind!=='provisional-fixed-earth-demo-v1'||state.scenario.referenceSource!==geography.earth.source)throw new RangeError('scenario geography mismatch')
- const p=config(state.scenario.settings),year=state.world.year,ledger=state.ledgerCheckpoint.state
+ // Pre-policy checkpoints retain historical food/farm semantics on resume;
+ // founder cohorts already stored in the save are never reinitialized.
+ const p=config({foodStoragePolicy:'legacy',farmAreaPolicy:'fixed',...state.scenario.settings}),year=state.world.year,ledger=state.ledgerCheckpoint.state
  validateGeographicEconomy(state.world,geography)
- const basin=planGeographicWater(state.world,geography,p)
  const barter=p.international?planPrototypeBarter(state.world,ledger,p.dailyEnergy):{operations:[],food:ledger.food}
  const migration=state.world.prototypePopulationMobility?planPrototypeMigration(state.world,ledger):{operations:[],moves:[],population:ledger.population,groups:state.world.entities.populationGroups}
  const wartime=new Set((state.world.entities.wars??[]).filter(w=>w.status==='active').flatMap(w=>w.parties))
@@ -92,15 +97,19 @@ export function planScenarioYear(state,geography){
  const groups=migration.groups,groupsByTile=new Map(),woodRecipes=[]
  const fertilityRatesByLength=new Map()
  for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
+ const farmAreas=new Map(state.world.tiles.map(t=>[t.id,effectiveFarmArea(t.historicalLandKm2,p.cultivatedFraction,groupsByTile.get(t.id)??[],p.farmAreaPolicy,p.farmAreaPerWorkingAgeKm2)]))
+ const basin=planGeographicWater(state.world,geography,p,farmAreas)
  for(const tile of state.world.tiles){
   const id=tile.id,q=geography.runtime.tile(id),local=groupsByTile.get(id)??[],f=local.find(g=>g.sex==='female'),m=local.find(g=>g.sex==='male')
   if(local.length!==2||!f||!m)throw new RangeError('scenario groups')
-  const ag=geography.adapter.agriculturalInput(id,{id,total:tile.areaKm2,land:tile.historicalLandKm2,cultivatedKm2:tile.historicalLandKm2*p.cultivatedFraction,fertility:tile.environment.fertility},(h,g)=>({potentialYieldPerKm2:p.potentialYieldPerKm2*(1+.25*prototypeTechnologyEffect(tile,'irrigation')),temperatureSuitability:Math.max(.1,1-Math.abs(g.climate.annualTemperatureC-20)/60)}))
+  const ag=geography.adapter.agriculturalInput(id,{id,total:tile.areaKm2,land:tile.historicalLandKm2,cultivatedKm2:farmAreas.get(id),fertility:tile.environment.fertility},(h,g)=>({potentialYieldPerKm2:p.potentialYieldPerKm2*(1+.25*prototypeTechnologyEffect(tile,'irrigation')),temperatureSuitability:Math.max(.1,1-Math.abs(g.climate.annualTemperatureC-20)/60)}))
   const {fertility,...input}=ag
   const waterDemand=Math.max(1,ag.area*1000),waterAvailable=basin.volumes.get(id)??Math.max(0,q.climate.annualPrecipitationMm*ag.area)
   Object.assign(input,{waterDemand,waterAvailable,inputs:{labor:exposure(tile)?.8:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:p.dailyEnergy})
   const projection=annualFoodPopulationProjection({...input,fertility,population:migration.population.get(id)})
-  const food=projection.demand===0?1:Math.min(1,(barter.food.get(id)+projection.produced)/projection.demand)
+  const openingStock=barter.food.get(id),bounded=p.foodStoragePolicy==='bounded',spoilage=bounded?openingStorageLoss(openingStock,p.foodSpoilageRate):0
+  const foodHarvest=bounded?count(Math.floor(projection.produced),'harvest'):projection.produced
+  const food=projection.demand===0?1:Math.min(1,(openingStock-spoilage+foodHarvest)/projection.demand)
   let fertilityRates=fertilityRatesByLength.get(f.cohorts.length)
   if(!fertilityRates){fertilityRates=f.cohorts.map((_,i)=>i>=15&&i<45?p.birthRate:0);fertilityRatesByLength.set(f.cohorts.length,fertilityRates)}
   const births=stochasticPopulationRound(expectedBirths(f.cohorts,fertilityRates,1),draw(p.seed,year,id,'birth'))
@@ -115,7 +124,9 @@ export function planScenarioYear(state,geography){
   }
   if(exposure(tile))warImpacts.push({tileId:id,warDeaths,laborFactor:.8})
   if(basin.volumes.has(id))delete input.waterAvailable
-  requests.push({id,input,soil:{improvement:0,degradation:0},realized:{births,deaths,discarded:0}})
+  const closingPopulation=migration.population.get(id)+births-deaths
+  const discarded=bounded?annualFoodDiscard({openingStock,harvest:foodHarvest,demand:Math.ceil(projection.demand),spoilage,closingPopulation,dailyEnergy:p.dailyEnergy,storageYears:p.foodStorageYears}):0
+  requests.push({id,input,soil:{improvement:0,degradation:0},realized:{births,deaths,discarded}})
   frontiers.push({id,governance:tile.annualSocial.government.institutionTrust})
   technologyAdoption.push({id,technologyId:'tool',conditions:food,capacity:1})
   const forest=tile.environment.forest,woodId='wood:'+id
