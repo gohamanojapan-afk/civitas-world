@@ -104,8 +104,11 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  const handling=network?createCommerceHandling(world,policy):null,edgeCaps=new Map()
  const reserveFor=t=>Math.ceil(ledger.population.get(t.id)*dailyEnergy*360)
  const forecast=new Map(policy?world.tiles.map(t=>[t.id,foodCommerceForecast(t,ledger.population.get(t.id),world.year,policy.forecastShare)]):[])
- const demandFor=(t,buffer)=>policy?foodCommerceNeed(buffer,food.get(t.id),forecast.get(t.id)):Math.max(0,buffer-food.get(t.id))
- const totalForecastNeed=()=>world.tiles.reduce((n,t)=>n+BigInt(demandFor(t,reserveFor(t))),0n)
+ const predictedNeed=(t,buffer)=>policy?foodCommerceNeed(buffer,food.get(t.id),forecast.get(t.id)):Math.max(0,buffer-food.get(t.id))
+ // The need-only experiment suppresses buffer replenishment. The network
+ // orders urgent needs first, but still permits ordinary reserve purchases.
+ const demandFor=(t,buffer)=>policy?.mode==='need-aware'?predictedNeed(t,buffer):Math.max(0,buffer-food.get(t.id))
+ const totalForecastNeed=()=>world.tiles.reduce((n,t)=>n+BigInt(predictedNeed(t,reserveFor(t))),0n)
  const initialForecastNeed=audit&&policy?totalForecastNeed():null
  const remainingCapacity=(a,b)=>{
   const k=pair(a.id,b.id)
@@ -179,7 +182,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  }
  // Within the authorized route queue, acute predicted need takes precedence.
  // Sort once using opening forecasts; no fictional purchases are inserted.
- if(policy){const severity=t=>{const reserve=reserveFor(t);return reserve?demandFor(t,reserve)/reserve:0},scores=new Map(world.tiles.map(t=>[t.id,severity(t)]))
+ if(policy){const severity=t=>{const reserve=reserveFor(t);return reserve?predictedNeed(t,reserve)/reserve:0},scores=new Map(world.tiles.map(t=>[t.id,severity(t)]))
   const priority=k=>k===null?1:k==='community-exchange'?2:0
   borders.sort((x,y)=>priority(x[0])-priority(y[0])||Math.max(scores.get(y[1][0].id),scores.get(y[1][1].id))-Math.max(scores.get(x[1][0].id),scores.get(x[1][1].id))||pair(...x[1].map(t=>t.id)).localeCompare(pair(...y[1].map(t=>t.id))))}
  for(const [k,[a,b]] of borders){

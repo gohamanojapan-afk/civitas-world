@@ -336,10 +336,28 @@
   },
   "foodCommerce": {
     "batch": 234,
-    "status": "source and matched comparison added; remote validation pending",
+    "status": "First focused implementation 6/6 but need-only allocation suppressed all food barter (legacy 4352565 kcal, both forecast variants zero) in a 64-tile 100-year comparison; population and unmet food unchanged. Revised network uses prediction for priority, not a ban on normal reserve purchases; verification pending.",
     "baseline": "82ebaff7968f20cb12ae6e646e01db85043cce08",
-    "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, reduces forecasted reserve need (not stock). Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
+    "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, estimates acute reserve need (not stock), for ordering within permission class; network allows ordinary reserve purchases, unlike forecast-only experimental arm. Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
     "observation": "Annual actual consumption and unmet demand, crop output, spoilage, imports/exports, regional settlements and residents; reserve gap is not hunger. Compare matched actual reference regions, full-world 10/100 separately.",
-    "remaining": "Review observed actual hunger, deprivation deaths, trade volumes, and population; no assumed improvement; preserve political barriers and assess further food storage, payment and market constraints."
+    "remaining": "Review observed actual hunger, deprivation deaths, trade volumes, and population; no assumed improvement; preserve political barriers and assess further food storage, payment and market constraints.",
+    "firstExperiment": {
+      "revision": "03d144bf5daafae8eafb742c54c8a0c55fd20320",
+      "focusedRun": 50581383818,
+      "legacyTradeKcal": 4352565,
+      "forecastOnlyTradeKcal": 0,
+      "firstNetworkTradeKcal": 0,
+      "allArms": {
+        "unmetKcal": 16759724695,
+        "shortageDeaths": 1629,
+        "regionPopulation100": [
+          2403,
+          2326,
+          794,
+          0
+        ],
+        "population": 11156
+      }
+    }
   }
 }
