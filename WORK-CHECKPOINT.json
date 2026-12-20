@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 237: experimental regional quotes, conserved resource purchasing power and variable transport receipts; verification pending",
-  "sourceCommit": "d20cc716c95059b66e4aed74de4a70fcb783f4be",
+  "status": "Integrated 237: adaptive regional pricing verified in focused conservation, 20-year matched scenarios and browser; full numerical and world-100 regressions pending",
+  "sourceCommit": "b4b758bc7eff0089576c80e5e110d22fd773e11a",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -959,7 +959,7 @@
   },
   "regionalPricing": {
     "batch": 237,
-    "status": "implemented; CI verification pending",
+    "status": "focused and browser verified; experimental, not default",
     "policy": "opt-in adaptive; default legacy",
     "unit": "existing finished goods per 1,000,000 kcal lot",
     "pricing": "SM04 price adjustment and landed trade margin; prior committed harvest, opening stock, nutritional needs and prior observed settlement; bounded .125–8, provisional coefficients .5/.2/.15",
@@ -1145,6 +1145,40 @@
       "commit": "1c82fce99a598a81c387a338213b877c0524941c",
       "scenario": "20-year comparison passed; legacy control matches prior; synthetic failed missing lookup map, browser failed obsolete column count. Fixes now applied; rechecking."
     },
-    "finding": "Actual trade 28,989,151 kcal vs 18,474,678; Nile imports on shortage tiles 4,225,760 vs 3,000,000; Sahara zero imports, no production or fees. Year 20 population-weighted Nile quote 1.754, Sahara 8. Synthetic test needed for commerce with service proceeds."
+    "finding": "Actual trade 28,989,151 kcal vs 18,474,678; Nile imports on shortage tiles 4,225,760 vs 3,000,000; Sahara zero imports, no production or fees. Year 20 population-weighted Nile quote 1.754, Sahara 8. Synthetic test needed for commerce with service proceeds.",
+    "verified": {
+      "commit": "b4b758bc7eff0089576c80e5e110d22fd773e11a",
+      "focused": {
+        "run": 50621349621,
+        "passed": 3,
+        "failed": 0
+      },
+      "legacyLocalCommerce": {
+        "run": 50621349569,
+        "conclusion": "success"
+      },
+      "browser": {
+        "run": 50621349557,
+        "conclusion": "success",
+        "adaptiveYear10Quote": "0.125",
+        "indexedDBReload": true,
+        "legacyFullWorldOneYear": 28566
+      },
+      "pages": {
+        "run": 50621348654,
+        "conclusion": "success"
+      },
+      "numerical": {
+        "run": 50621349597,
+        "conclusion": "pending"
+      },
+      "longWorld": {
+        "run": 50621349610,
+        "conclusion": "pending",
+        "tiles": 28566,
+        "years": 100
+      }
+    },
+    "provisionalLimits": "Quote floor .125 and ceiling 8 intentionally provisional; no cleared market price without actual trade, food and transport only. No oil extraction or raw commodity-specific prices or caravan lodging at this stage. No spontaneous merchant income in 20-year geographic test, synthetic receipts verified. Production uses existing annual order: opening inventory funds trade, new production funds subsequent years."
   }
 }
