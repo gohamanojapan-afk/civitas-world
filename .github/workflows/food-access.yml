@@ -1,0 +1,15 @@
+name: Food access and banking focused verification
+on:
+  push:
+    paths: ['controller/food-access-diagnostics.mjs','controller/prototype-international.mjs','controller/emergence-diagnostics.mjs','engine/tests/food-access-diagnostics.test.mjs','engine/tests/prototype-food-access.test.mjs','engine/tests/food-access-scenario.test.mjs','engine/tests/prototype-international.test.mjs','.github/workflows/food-access.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/food-access-diagnostics.test.mjs engine/tests/prototype-food-access.test.mjs engine/tests/food-access-scenario.test.mjs
+      - run: node --test --test-name-pattern="physical commodity bank forms" engine/tests/prototype-international.test.mjs

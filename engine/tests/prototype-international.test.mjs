@@ -398,7 +398,11 @@ test('physical commodity bank forms and settles in the annual controller journal
  reconcilePrototypeRegions(w)
  w.entities.currencies=[{id:'c',originTileId:host.id,kind:'commodity-goods',unit:'existing-goods-item',status:'active',formedYear:0}]
  const snap=s.ledgerCheckpoint.state,demand=100*2200*360
- snap.food.set(host.id,demand+10000000);snap.industrialInventory.set('goods:'+host.id,3);snap.industrialInventory.set('goods:'+saver.id,4);snap.industrialInventory.set('goods:'+borrower.id,1)
+ // Give both customers a 1M-kcal reserve gap so the new network's larger
+ // shipments do not exhaust the depositor's goods before banking occurs.
+ // The previous all-empty fixture spent those savings on subsistence.
+ snap.food.set(host.id,demand+10000000);snap.food.set(saver.id,demand-1000000);snap.food.set(borrower.id,demand-1000000)
+ snap.industrialInventory.set('goods:'+host.id,3);snap.industrialInventory.set('goods:'+saver.id,4);snap.industrialInventory.set('goods:'+borrower.id,1)
  s.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
  const plan=planScenarioYear(s,geo),next=commitAnnualTileAgriculture(s,0,plan.requests,plan.transfers,plan.economy,plan.environment,plan.dynamics,plan.populationPlan,plan.socialPolicy).state
  const bank=next.world.entities.banks.find(b=>b.kind==='commodity-savings-bank');assert.ok(bank)

@@ -1,4 +1,5 @@
 import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
+import {observeOpeningFoodAccess} from './food-access-diagnostics.mjs'
 import {observeBarterOpening} from './barter-diagnostics.mjs'
 import {considerPrototypeOccupation,endPrototypeOccupations,updatePrototypeOccupationAdministration,registerPrototypeLiberationObjectives,recordPrototypeLiberationOutcomes} from './prototype-occupation.mjs'
 import {prototypeTransportCapacity} from './prototype-investment.mjs'
@@ -185,13 +186,18 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  if(policy){const severity=t=>{const reserve=reserveFor(t);return reserve?predictedNeed(t,reserve)/reserve:0},scores=new Map(world.tiles.map(t=>[t.id,severity(t)]))
   const priority=k=>k===null?1:k==='community-exchange'?2:0
   borders.sort((x,y)=>priority(x[0])-priority(y[0])||Math.max(scores.get(y[1][0].id),scores.get(y[1][1].id))-Math.max(scores.get(x[1][0].id),scores.get(x[1][1].id))||pair(...x[1].map(t=>t.id)).localeCompare(pair(...y[1].map(t=>t.id))))}
- for(const [k,[a,b]] of borders){
+ const describeBorder=(k,a,b)=>{
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
   const domestic=k===null,community=k==='community-exchange',relation=domestic||community?null:relations.get(k)
   const mode=domestic?'domestic':community?'community':'international'
   const reason=warPairs.has(k)?'active-war':[a,b].some(t=>t.effectiveControllerId!==undefined&&t.effectiveControllerId!==t.legalOwnerId)?'control-mismatch':!domestic&&!community&&!relation?.treatyId?'no-treaty':null
   const details={treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:community?{communityTrade:true}:{})}
+  return {mode,reason,details}
+ }
+ if(audit&&network)audit.openingAccess=observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit:handling.routeLimit,assess})
+ for(const [k,[a,b]] of borders){
+  const {mode,reason,details}=describeBorder(k,a,b)
   if(reason){
    audit?.route(mode,reason)
    // Counterfactual observation at this instant only. Never execute or

@@ -45,6 +45,7 @@ try{
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
   assert.equal(emergence.schema,'civitas-emergence-v2')
+  const access=emergence.foodAccess;assert.ok(access);assert.equal(access.unmet,emergence.committed.annualFood.unmet);assert.equal(access.tiles,emergence.committed.annualFood.shortageTiles);assert.equal(Object.values(access.reasons).reduce((n,r)=>n+BigInt(r.unmet),0n),BigInt(access.unmet));assert.ok(BigInt(access.actualImports)<=BigInt(emergence.committed.tradeFood))
   // Verify the actual committed exchange total, not a forecast or reserve gap.
   const traded=s.world.tiles.reduce((n,t)=>n+BigInt(t.annualFoodEvidence.imports),0n);assert.equal(traded,BigInt(emergence.committed.tradeFood))
   const e=emergence.committed.annualFood,c=emergence.barter.commerce;assert.ok(e&&c);assert.equal(BigInt(e.demand),BigInt(e.consumed)+BigInt(e.unmet));assert.ok(BigInt(c.handlingUsed)<=BigInt(c.handlingBudget));assert.ok(BigInt(c.forecastDeficitAfter)<=BigInt(c.forecastDeficitBefore))

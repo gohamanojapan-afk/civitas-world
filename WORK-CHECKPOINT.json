@@ -154,7 +154,8 @@
     "GEO-01–09 complete real-source local bundle preparation and load verified CI 47800113263: 29136 tiles, 3405 regions, 16397 basins, 100002 nodes, 300000 edges, 130373 mineral associations, no restricted publication. Two-year basin controller and 56-tile initial partition changes verified. Numerical CI 47801791764 success with 28566 active tiles, ten years, year-five restart, mobility and 5155 settlements; browser 47801791644 and Pages 47801787367 success. Prior cross-line errors resolved.",
     "GEO-09 final combined actual-reference autonomous year added to existing GEO-03 workflow (0a8759ea531c30d478a48a4a9f211aa19db70693), using already implemented geographic economy/settlement/mobility, no new model policies. Pending result.",
     "GEO-09 final actual-reference autonomous year CI 47826232880 completed/success: 28566 active tiles, 16397 basins, 4621 scenario deposits, 81214 transport links, 1187 settlements, 28549 ms. Exact revision Pages 47826230014 superseded/cancelled; subsequent integrated Pages 47993185173 success on 454c4d6. GEO-01–09 practical local personal-use implementation accepted for integrated development; restricted data not published, historical amounts provisional; latest combined regression remains integrated scope.",
-    "Integrated 234: actual annual hunger/harvest/import/export evidence; need-aware and capacity-limited food commerce, preserving political permissions, payment and ledger conservation; matched three-arm 64-tile 100-year verification."
+    "Integrated 234: actual annual hunger/harvest/import/export evidence; need-aware and capacity-limited food commerce, preserving political permissions, payment and ledger conservation; matched three-arm 64-tile 100-year verification.",
+    "Integrated 235: opening food access diagnostic joined to actual committed shortages; exclusive weighted reasons, reciprocal nearest-surplus distance, exact existing route permissions and opening constraints; matched and geographically connected small evaluation scopes; correct controlled banking fixture."
   ],
   "unverified": [
     "semantic classification",
@@ -303,7 +304,7 @@
   },
   "vitalAndIrrigation": {
     "batch": 233,
-    "status": "233 numerical 894/894, focused 7/7, browser and Pages passed; full-world 100-year run still in progress when 234 started",
+    "status": "233 numerical, focused, browser, Pages and full-world 100-year success",
     "scope": "New-world age-specific fertility and natural mortality, famine fertility reduction, actual cause accounting, public river-contact proxy with shared annual rainfall runoff budgets; sample the same four actual fixed regions in matched 64-tile scenarios. Legacy saves retain previous vital and water modes. Local basin topology takes priority and new water mode fixes rainfall/demand unit consistency.",
     "vitalParameters": "Default profile is synthetic: annual per-woman ages 15-19 .10,20-24 .22,25-29 .24,30-34 .208,35-39 .14,40-44 .052 (sum 4.8); hazards age0 .18,1-4 .060,5-14 .009,15-39 .008,40-49 .015,50-59 .030,60-69 .054,70-74 .096,75+ .18. SM03 §49 candidate crude rates guide initial calibration, not target population. Births scaled by actual projected annual food adequacy. Natural/shortage/war competing hazard events preserved separately.",
     "waterPolicy": "Natural Earth 1:50m hydro-links intersection only (not discharge/topology), each feature gets 5% runoff × 10% withdrawable fraction of non-farm reference-tile precip; duplicate contacts do not duplicate rainfall; proportional shared water allocation capped by own unmet demand and 65% primitive access, rising with irrigation adoption. No unconditional water boost, no lake/saline inference, no double allocation with local basins; mm·km². Not a measured hydrologic model.",
@@ -331,12 +332,26 @@
         2326,
         794,
         0
-      ]
+      ],
+      "fullWorldComplete": {
+        "population": 5326481,
+        "markets": 7589,
+        "industries": 15442,
+        "firms": 640,
+        "banks": 6,
+        "settlements": 15450,
+        "samplesAt100": [
+          2327,
+          2241,
+          916,
+          0
+        ]
+      }
     }
   },
   "foodCommerce": {
     "batch": 234,
-    "status": "Revised network focused 7/7 passed. Priority by predicted need but normal reserve purchases preserved. Matched 64-tile comparison: trade +60.8%, no change in actual hunger/deprivation mortality/population. Full world validation pending.",
+    "status": "234 revised focus 7/7 and browser/Pages success; full-world 100 years completed, exact revision 112fa7e. Numerical 900/901: controlled bank fixture exhausted depositor's goods under larger shipments; corrected in 235 to provide two explicit 1M kcal reserve gaps, preserving genuine depositor surplus. Regression pending.",
     "baseline": "82ebaff7968f20cb12ae6e646e01db85043cce08",
     "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, estimates acute reserve need (not stock), for ordering within permission class; network allows ordinary reserve purchases, unlike forecast-only experimental arm. Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
     "observation": "Annual actual consumption and unmet demand, crop output, spoilage, imports/exports, regional settlements and residents; reserve gap is not hunger. Compare matched actual reference regions, full-world 10/100 separately.",
@@ -545,6 +560,40 @@
         }
       ],
       "conclusion": "Trade occurred in productive regions, not the Nile or Sahara samples; transport alone did not solve unmet need. Inspect global actual unmet demand, local donor access and ability to pay before further policy changes."
+    },
+    "fullWorld100": {
+      "revision": "112fa7e557427ebadee07996152bf84ea5581fa8",
+      "runId": 50581635134,
+      "status": "success",
+      "numericalRun": 50581531226,
+      "numericalResult": "900/901",
+      "year100": {
+        "population": 5326418,
+        "settlements": 15449,
+        "markets": 7546,
+        "industries": 15441,
+        "firms": 627,
+        "banks": 5,
+        "currencies": 17
+      },
+      "totalTradeKcal": "8183838910",
+      "previousTotalTradeKcal": "5040443779",
+      "actualUnmetKcal": "6790545386453",
+      "foodShortageDeaths": 659740,
+      "samplesAt100": [
+        2327,
+        2241,
+        916,
+        0
+      ]
     }
+  },
+  "foodAccessDiagnostics": {
+    "batch": 235,
+    "status": "implementation and tests added; validation pending",
+    "baseline": "112fa7e557427ebadee07996152bf84ea5581fa8",
+    "scope": "Read-only diagnostic only when onEmergence supplied and network mode. Use actual opening queue, original assess and opening capacities; reciprocal geographic graph gives distance to stored surplus, independent of political rights or available goods; exact eligible direct and domestic two-edge candidates, no new flows. Join actual committed shortage tiles. Reason order: opening feasible, demand/capacity/payment/accounts, no opening route demand or reserve gap, no connected surplus, beyond 2 edges, nearby surplus with no eligible route. Separate excluded direct route reasons (counts of attempts). Single-route max per recipient is non-additive upper bound, not feasible shipment or causal proof. Report exact weighted unmet at fixed reference regions and worldwide.",
+    "verification": "synthetic constrained cases, no mutation/transaction difference, matched 64 tiles ×100 y exact previous results and connected Nile/Sahara 3-layer geographic sample ×20 y, full-world 10/100 with weighted partition assertions.",
+    "next": "Use observed bottleneck distributions to select next model addition; do not equate opportunity with actual causality. No aid or monetary creation."
   }
 }
