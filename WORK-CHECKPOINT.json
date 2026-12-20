@@ -277,12 +277,35 @@
   },
   "populationFoodCorrection": {
     "batch": 232,
-    "status": "implemented; 3 focused local tests pass and syntax checks pass; remote verification pending",
+    "status": "Batch 232 numerical 890/890, browser, Pages and full-world 100-year success",
     "changes": "Synthetic distributed founding cohorts (36% age 0–14, 44% 15–44, 18% 45–74, 2% 75+), exact SM03 allocation. Existing fertility/mortality unchanged. Food cap 24 months (SM04 approved reserve target reused provisionally as a cap), 10% annual loss on post-transfer opening inventory, excess discarded after annual consumption. Effective cultivated area = min(existing land-fraction ceiling, 0.005 km2 per 15–64 resident), including basin demand. Record actual utilized area; annual food discard ledger flows. All provisional, not historical estimates. Pre-policy saves retain legacy food/farm semantics; explicit comparison arms.",
     "next": "Run same seed/geography 100-year four arms and full-world, review population fertility adequacy and food supply/industry emergence before adjusting further.",
     "implementationRevision": "3b3b466e5ef808caf9a3c65e1957d2da9dbbe85b",
     "numericalRun": 50566223587,
     "browserRun": 50566223617,
-    "longWorldVerification": "updated long-run integration script to assert actual default policies, per-tile reserve capacity and cultivated-area ceiling at each validation checkpoint; pending"
+    "longWorldVerification": "updated long-run integration script to assert actual default policies, per-tile reserve capacity and cultivated-area ceiling at each validation checkpoint; pending",
+    "verification": {
+      "revision": "e515feebd82f2d3c6a2ab39e380b67bbf56ccce6",
+      "numerical": 50566223587,
+      "browser": 50566223617,
+      "pages": 50566290648,
+      "longWorld": 50566292042,
+      "fullWorldSamples100": [
+        516,
+        537,
+        1,
+        0
+      ],
+      "activeTiles": 28566,
+      "years": 100
+    }
+  },
+  "vitalAndIrrigation": {
+    "batch": 233,
+    "status": "implemented; 6 focused local tests and syntax checks passed; remote verification pending",
+    "scope": "New-world age-specific fertility and natural mortality, famine fertility reduction, actual cause accounting, public river-contact proxy with shared annual rainfall runoff budgets; sample the same four actual fixed regions in matched 64-tile scenarios. Legacy saves retain previous vital and water modes. Local basin topology takes priority and new water mode fixes rainfall/demand unit consistency.",
+    "vitalParameters": "Default profile is synthetic: annual per-woman ages 15-19 .10,20-24 .22,25-29 .24,30-34 .208,35-39 .14,40-44 .052 (sum 4.8); hazards age0 .18,1-4 .060,5-14 .009,15-39 .008,40-49 .015,50-59 .030,60-69 .054,70-74 .096,75+ .18. SM03 §49 candidate crude rates guide initial calibration, not target population. Births scaled by actual projected annual food adequacy. Natural/shortage/war competing hazard events preserved separately.",
+    "waterPolicy": "Natural Earth 1:50m hydro-links intersection only (not discharge/topology), each feature gets 5% runoff × 10% withdrawable fraction of non-farm reference-tile precip; duplicate contacts do not duplicate rainfall; proportional shared water allocation capped by own unmet demand and 65% primitive access, rising with irrigation adoption. No unconditional water boost, no lake/saline inference, no double allocation with local basins; mm·km². Not a measured hydrologic model.",
+    "verification": "Paired targeted 64-tile test and full-world long run; numerical and browser regression; legacy 231/232 controls kept."
   }
 }

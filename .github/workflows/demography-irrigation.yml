@@ -1,0 +1,14 @@
+name: Demography and river irrigation focused verification
+on:
+  push:
+    paths: ['controller/prototype-core.mjs', 'controller/prototype-demography-food-policy.mjs', 'controller/prototype-river-irrigation.mjs', 'controller/prototype-geographic-economy.mjs', 'controller/annual-tile-agriculture.mjs', 'engine/tests/age-irrigation-scenario.test.mjs', 'engine/tests/prototype-demography-food-policy.test.mjs', 'engine/tests/prototype-river-irrigation.test.mjs', '.github/workflows/demography-irrigation.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/prototype-demography-food-policy.test.mjs engine/tests/prototype-river-irrigation.test.mjs engine/tests/age-irrigation-scenario.test.mjs

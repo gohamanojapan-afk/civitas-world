@@ -43,7 +43,9 @@ export function planGeographicWater(world,geography,settings,farmAreas){
   const q=runtime.tile(t.id)
   if(q.basin?.status!=='matched'||'hybas:'+q.basin.basinIds[0]!==t.waterBasinId)throw Error('basin membership changed')
   const area=farmAreas?.get(t.id)??t.historicalLandKm2*settings.cultivatedFraction
-  const demand=Math.ceil(Math.max(1,area*1000)),rain=Math.floor(Math.max(0,q.climate.annualPrecipitationMm*t.historicalLandKm2*1000*.1))
+  // New water policy uses the same mm·km² unit for precipitation and farm demand.
+  // Older saved scenarios retain their previous numerical interpretation.
+  const demand=Math.ceil(Math.max(1,area*1000)),rain=Math.floor(Math.max(0,q.climate.annualPrecipitationMm*t.historicalLandKm2*(settings.waterSupplyPolicy==='river-proxy'?1:1000)*.1))
   demands.set(t.waterBasinId,(demands.get(t.waterBasinId)??0)+demand)
   precip.set(t.waterBasinId,(precip.get(t.waterBasinId)??0)+rain)
   if(!byBasin.has(t.waterBasinId))byBasin.set(t.waterBasinId,[])

@@ -5,7 +5,7 @@ import {initializeScenarioState,advanceScenarioState} from '../../controller/pro
 import {selectPopulationRegions,observePopulationRegions} from '../../controller/population-region-observation.mjs'
 test('same geography and seed: legacy, age only, storage and labor-limited correction, 100 years',async()=>{
  const geo=await loadFixedScenarioGeography()
- const settings={international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,globalSpread:true,activeTiles:128,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+ const settings={vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,globalSpread:true,activeTiles:128,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
  const arms=[['legacy',{initialAgeProfile:'founders20',foodStoragePolicy:'legacy',farmAreaPolicy:'fixed'}],['age-only',{foodStoragePolicy:'legacy',farmAreaPolicy:'fixed'}],['age-and-storage',{farmAreaPolicy:'fixed'}],['corrected',{}]]
  for(const [arm,overrides] of arms){
  let s=initializeScenarioState(geo,{...settings,...overrides})
@@ -21,5 +21,6 @@ test('same geography and seed: legacy, age only, storage and labor-limited corre
   previous=current
  }
  if(arm==='legacy')assert.deepEqual(previous.regions.map(r=>r.population),[266,285,241,254]) // exact Batch 231 same-seed control
+ if(arm==='corrected')assert.deepEqual(previous.regions.map(r=>r.population),[190,206,2,0]) // exact Batch 232 same-seed control
  }
 })

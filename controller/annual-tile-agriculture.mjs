@@ -49,9 +49,9 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
  const water=annualFarmWaterAllocations(world,environment.resources?.water,environment.farmWater??[])
  if([...water.keys()].some(id=>!active.has(id)))throw new RangeError('farm water requires active tile')
- const closing=new Map(),regions=[]
+ const closing=new Map(),regions=[],vitalEvidenceByTile=new Map()
  for(const request of requests){
-  const {id,input,soil,realized,overrides={}}=request
+  const {id,input,soil,realized,overrides={},vitalEvidence}=request
   if(!active.has(id)||closing.has(id)||!before.population.has(id)||!before.food.has(id)||!tiles.has(id))throw new RangeError('invalid active tile')
   if(Object.hasOwn(input,'fertility')||Object.hasOwn(input,'population')||Object.hasOwn(soil,'current')||Object.hasOwn(soil,'years'))throw new RangeError('controller owns opening state and annual duration')
   if(input.days!==360)throw new RangeError('360-day calendar required')
@@ -61,6 +61,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   if(Object.hasOwn(tiles.get(id),'historicalLandKm2')){
    const land=tiles.get(id).historicalLandKm2,forest=tiles.get(id).environment?.forest?.area??0
    if(!Number.isFinite(land)||land<0||land>tiles.get(id).areaKm2||!Number.isFinite(input.area)||input.area<0||input.area+forest>land)throw new RangeError('historical land use overallocated')
+  }
+  if(vitalEvidence!==undefined){
+   const e=vitalEvidence
+   if(!e||!['rain-only','river-proxy','basin'].includes(e.waterMode)||['naturalDeaths','shortageDeaths','warDeaths','foodDemand','riverContacts'].some(k=>!Number.isSafeInteger(e[k])||e[k]<0)||['waterDemand','waterAvailable','irrigationWater'].some(k=>!Number.isFinite(e[k])||e[k]<0)||e.naturalDeaths+e.shortageDeaths+e.warDeaths!==realized.deaths||e.waterDemand!==input.waterDemand||e.waterAvailable!==(water.has(id)?water.get(id):input.waterAvailable)||e.irrigationWater>e.waterAvailable||e.waterMode!=='river-proxy'&&e.irrigationWater!==0)throw new RangeError('invalid vital evidence')
+   vitalEvidenceByTile.set(id,structuredClone(e))
   }
   regions.push({id,input:{...input,...(water.has(id)?{waterAvailable:water.get(id)}:{}),fertility},realized,overrides:overrides.sm04??{}})
  }
@@ -88,6 +93,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
  mark('openingValidationAndTransfers')
  const proposal=regionalAnnualProposal(before,regions,transfers,{allowBarter:socialPolicy.international===true})
+ for(const [i,r] of regions.entries()){const e=vitalEvidenceByTile.get(r.id);if(e&&e.foodDemand!==Math.ceil(proposal.proposals[i].projection.demand))throw new RangeError('vital evidence demand mismatch')}
  mark('localPhysicalProposal')
  // Provisional deterministic ordering: transfers/harvest, production, then sales.
  // All subproposals see the preceding preview, and one journal entry commits all.
@@ -117,6 +123,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  for(const tile of nextWorld.tiles)if(closing.has(tile.id))tile.environment.fertility=closing.get(tile.id)
  // Record utilized surface for observation, only in newly configured scenarios.
  if(state.scenario?.settings?.farmAreaPolicy!==undefined){const areas=new Map(regions.map(r=>[r.id,r.input.area]));for(const tile of nextWorld.tiles)if(areas.has(tile.id))tile.environment.cultivatedKm2=areas.get(tile.id)}
+ for(const tile of nextWorld.tiles)if(vitalEvidenceByTile.has(tile.id))tile.annualVitalEvidence=vitalEvidenceByTile.get(tile.id);else if(closing.has(tile.id)&&Object.hasOwn(tile,'annualVitalEvidence'))delete tile.annualVitalEvidence
  applyAnnualResources(nextWorld,resources.updates)
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  // All ledger operations are finished. Reuse one isolated closing snapshot

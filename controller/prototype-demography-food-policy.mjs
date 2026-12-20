@@ -38,3 +38,29 @@ export function annualFoodDiscard({openingStock,harvest,demand,spoilage,closingP
  const excess=Math.max(0,available-demand-capacity)
  return count(spoilage+excess,'annual discarded food')
 }
+
+// Provisional, synthetic age schedules for the premodern prototype.
+// The old per-woman annual birthRate and person-year baseMortality are
+// reference scales: 0.04 and 0.006 give the schedules below. Zero overrides
+// still mean zero births / natural deaths. No population target is imposed.
+// Compare crude rates against approved SM03 §49 candidate ranges, not limits.
+const ageFertilityFactors=Object.freeze([2.5,5.5,6,5.2,3.5,1.3])
+export function scenarioFertilityRates(length,policy,birthRate){
+ count(length,'age bins');if(length<76)throw new RangeError('age bins');nonnegative(birthRate,'birth rate')
+ if(!['legacy','age-specific'].includes(policy))throw new RangeError('vital rates policy')
+ return Array.from({length},(_,age)=>age<15||age>=45?0:birthRate*(policy==='legacy'?1:ageFertilityFactors[Math.floor((age-15)/5)]))
+}
+// Annual hazard, not a percentage probability. 75+ remains open-ended.
+const mortalityFactors=Object.freeze([30,10,1.5,4/3,2.5,5,9,16,30])
+export function scenarioMortalityBand(age,policy){
+ count(age,'age')
+ if(policy==='legacy')return age>=75?1:0
+ if(policy!=='age-specific')throw new RangeError('vital rates policy')
+ return age===0?0:age<5?1:age<15?2:age<40?3:age<50?4:age<60?5:age<70?6:age<75?7:8
+}
+export function scenarioNaturalHazard(band,policy,baseMortality){
+ count(band,'mortality band');nonnegative(baseMortality,'base mortality')
+ const factors=policy==='legacy'?[1,5]:policy==='age-specific'?mortalityFactors:[]
+ if(band>=factors.length)throw new RangeError('mortality band')
+ return baseMortality*factors[band]
+}

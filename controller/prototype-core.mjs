@@ -13,16 +13,19 @@ import {selectGenesisTiles,initializeGenesisCities} from './prototype-genesis.mj
 import {initializeGeographicEconomy,planGeographicWater,validateGeographicEconomy} from './prototype-geographic-economy.mjs'
 import {planPrototypeMigration} from './prototype-migration.mjs'
 import {prototypeTechnologyEffect} from './prototype-science.mjs'
-import {initialScenarioCohorts,effectiveFarmArea,openingStorageLoss,annualFoodDiscard} from './prototype-demography-food-policy.mjs'
+import {initialScenarioCohorts,effectiveFarmArea,openingStorageLoss,annualFoodDiscard,scenarioFertilityRates,scenarioMortalityBand,scenarioNaturalHazard} from './prototype-demography-food-policy.mjs'
+import {planPublicRiverIrrigation} from './prototype-river-irrigation.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',vitalRatesPolicy:'age-specific',waterSupplyPolicy:'river-proxy',riverRunoffShare:.05,riverWithdrawableShare:.1,riverPrimitiveAccess:.65,foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
  if(p.activeTiles<2||p.activeTiles>29136||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
+ if(!['age-specific','legacy'].includes(p.vitalRatesPolicy)||!['river-proxy','rain-only'].includes(p.waterSupplyPolicy))throw new RangeError('scenario vital/water policy')
+ for(const k of ['riverRunoffShare','riverWithdrawableShare','riverPrimitiveAccess'])fraction(p[k],k)
  if(!['distributed','founders20'].includes(p.initialAgeProfile)||!['bounded','legacy'].includes(p.foodStoragePolicy)||!['labor-limited','fixed'].includes(p.farmAreaPolicy))throw new RangeError('scenario demographic/food policy')
  for(const k of ['foodStorageYears','farmAreaPerWorkingAgeKm2'])nonnegative(p[k],k)
  fraction(p.foodSpoilageRate,'opening inventory spoilage rate')
@@ -37,7 +40,7 @@ export function createFixedScenarioGeography(earth,climate,surface){
  const runtime=createGeographyRuntime(earth,{datasets:{climate,'surface-fractions':surface}})
  return {earth,runtime,adapter:createGeographyModelInputs(earth,runtime)}
 }
-export function initializeScenarioState(geography,settings={}){
+export function initializeScenarioState(geography,settings={}, {sampleReferenceRegions=[]}={}){
  const p=config(settings),{earth,runtime}=geography
  const by=new Map(earth.tiles.map(t=>[t.id,t]))
  const valid=id=>{const q=runtime.tile(id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}
@@ -47,6 +50,10 @@ export function initializeScenarioState(geography,settings={}){
  const ids=p.genesis?[...origins]:region.tileIds.slice(0,2),chosen=new Set(ids)
  const target=p.allHabitable?earth.tiles.filter(t=>valid(t.id)).length:p.activeTiles
  const add=id=>{if(ids.length<target&&!chosen.has(id)&&valid(id)){ids.push(id);chosen.add(id)}}
+ // Explicit small evaluation scope. It selects permanent reference regions,
+ // not sovereign borders. Full-world and existing selection remain unchanged.
+ if(!Array.isArray(sampleReferenceRegions)||new Set(sampleReferenceRegions).size!==sampleReferenceRegions.length)throw new RangeError('invalid sample reference regions')
+ for(const id of sampleReferenceRegions){const r=earth.regions.find(x=>x.id===id);if(!r)throw new RangeError('unknown sample reference region');for(const t of r.tileIds)if(valid(t)){add(t);if(!chosen.has(t))throw new RangeError('sample region exceeds active tile budget')}}
  // Preserve the legacy local fixture. For a global sample select complete
  // region clusters spread over the fixed world's longitude/latitude extent.
  const regions=p.globalSpread?[...earth.regions].sort((a,b)=>{const x=by.get(a.tileIds[0]),y=by.get(b.tileIds[0]);return x.lon-y.lon||x.lat-y.lat||a.id.localeCompare(b.id)}):earth.regions
@@ -87,7 +94,7 @@ export function planScenarioYear(state,geography){
  if(state.scenario?.kind!=='provisional-fixed-earth-demo-v1'||state.scenario.referenceSource!==geography.earth.source)throw new RangeError('scenario geography mismatch')
  // Pre-policy checkpoints retain historical food/farm semantics on resume;
  // founder cohorts already stored in the save are never reinitialized.
- const p=config({foodStoragePolicy:'legacy',farmAreaPolicy:'fixed',...state.scenario.settings}),year=state.world.year,ledger=state.ledgerCheckpoint.state
+ const p=config({foodStoragePolicy:'legacy',farmAreaPolicy:'fixed',vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',...state.scenario.settings}),year=state.world.year,ledger=state.ledgerCheckpoint.state
  validateGeographicEconomy(state.world,geography)
  const barter=p.international?planPrototypeBarter(state.world,ledger,p.dailyEnergy):{operations:[],food:ledger.food}
  const migration=state.world.prototypePopulationMobility?planPrototypeMigration(state.world,ledger):{operations:[],moves:[],population:ledger.population,groups:state.world.entities.populationGroups}
@@ -99,26 +106,29 @@ export function planScenarioYear(state,geography){
  for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
  const farmAreas=new Map(state.world.tiles.map(t=>[t.id,effectiveFarmArea(t.historicalLandKm2,p.cultivatedFraction,groupsByTile.get(t.id)??[],p.farmAreaPolicy,p.farmAreaPerWorkingAgeKm2)]))
  const basin=planGeographicWater(state.world,geography,p,farmAreas)
+ const river=planPublicRiverIrrigation(state.world,geography,p,farmAreas,basin.volumes,t=>prototypeTechnologyEffect(t,'irrigation'))
  for(const tile of state.world.tiles){
   const id=tile.id,q=geography.runtime.tile(id),local=groupsByTile.get(id)??[],f=local.find(g=>g.sex==='female'),m=local.find(g=>g.sex==='male')
   if(local.length!==2||!f||!m)throw new RangeError('scenario groups')
   const ag=geography.adapter.agriculturalInput(id,{id,total:tile.areaKm2,land:tile.historicalLandKm2,cultivatedKm2:farmAreas.get(id),fertility:tile.environment.fertility},(h,g)=>({potentialYieldPerKm2:p.potentialYieldPerKm2*(1+.25*prototypeTechnologyEffect(tile,'irrigation')),temperatureSuitability:Math.max(.1,1-Math.abs(g.climate.annualTemperatureC-20)/60)}))
   const {fertility,...input}=ag
-  const waterDemand=Math.max(1,ag.area*1000),waterAvailable=basin.volumes.get(id)??Math.max(0,q.climate.annualPrecipitationMm*ag.area)
+  const waterDemand=Math.max(1,ag.area*1000),rainfallWater=Math.max(0,q.climate.annualPrecipitationMm*ag.area),irrigationWater=river.water.get(id)??0,waterAvailable=basin.volumes.get(id)??(rainfallWater+irrigationWater)
   Object.assign(input,{waterDemand,waterAvailable,inputs:{labor:exposure(tile)?.8:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:p.dailyEnergy})
   const projection=annualFoodPopulationProjection({...input,fertility,population:migration.population.get(id)})
   const openingStock=barter.food.get(id),bounded=p.foodStoragePolicy==='bounded',spoilage=bounded?openingStorageLoss(openingStock,p.foodSpoilageRate):0
   const foodHarvest=bounded?count(Math.floor(projection.produced),'harvest'):projection.produced
   const food=projection.demand===0?1:Math.min(1,(openingStock-spoilage+foodHarvest)/projection.demand)
   let fertilityRates=fertilityRatesByLength.get(f.cohorts.length)
-  if(!fertilityRates){fertilityRates=f.cohorts.map((_,i)=>i>=15&&i<45?p.birthRate:0);fertilityRatesByLength.set(f.cohorts.length,fertilityRates)}
-  const births=stochasticPopulationRound(expectedBirths(f.cohorts,fertilityRates,1),draw(p.seed,year,id,'birth'))
+  if(!fertilityRates){fertilityRates=scenarioFertilityRates(f.cohorts.length,p.vitalRatesPolicy,p.birthRate);fertilityRatesByLength.set(f.cohorts.length,fertilityRates)}
+  // In the new annual approximation severe food shortage suppresses fertility.
+  // No adjustment to the legacy control or to actual conservation accounting.
+  const births=stochasticPopulationRound(expectedBirths(f.cohorts,fertilityRates,1)*(p.vitalRatesPolicy==='age-specific'?food:1),draw(p.seed,year,id,'birth'))
   const femaleBirths=stochasticPopulationRound(births/2,draw(p.seed,year,id,'sex'))
-  let deaths=0,warDeaths=0
+  let deaths=0,warDeaths=0,naturalDeaths=0,shortageDeaths=0
   const atWar=exposure(tile),mortality=[]
-  const probabilities=i=>{const band=Number(i>=75);if(!mortality[band]){const rates=[p.baseMortality*(band?5:1),p.shortageMortality*(1-food)];if(atWar)rates.push(.015);const q=competingHazardProbabilities(rates,1);mortality[band]=[q.none,...q.events]}return mortality[band]}
+  const probabilities=i=>{const band=scenarioMortalityBand(i,p.vitalRatesPolicy);if(!mortality[band]){const rates=[scenarioNaturalHazard(band,p.vitalRatesPolicy,p.baseMortality),p.shortageMortality*(1-food)];if(atWar)rates.push(.015);const q=competingHazardProbabilities(rates,1);mortality[band]=[q.none,...q.events]}return mortality[band]}
   for(const g of [f,m]){
-   const cohortDeaths=g.cohorts.map((n,i)=>{if(n===0)return 0;const a=allocatePopulation(n,probabilities(i),draw(p.seed,year,g.id,'death:'+i));if(atWar)warDeaths+=a[3];return n-a[0]})
+   const cohortDeaths=g.cohorts.map((n,i)=>{if(n===0)return 0;const a=allocatePopulation(n,probabilities(i),draw(p.seed,year,g.id,'death:'+i));naturalDeaths+=a[1];shortageDeaths+=a[2];if(atWar)warDeaths+=a[3];return n-a[0]})
    const total=cohortDeaths.reduce((a,b)=>a+b,0);deaths+=total
    vital.push({id:g.id,births:g===f?femaleBirths:births-femaleBirths,deaths:total,cohortDeaths})
   }
@@ -126,7 +136,8 @@ export function planScenarioYear(state,geography){
   if(basin.volumes.has(id))delete input.waterAvailable
   const closingPopulation=migration.population.get(id)+births-deaths
   const discarded=bounded?annualFoodDiscard({openingStock,harvest:foodHarvest,demand:Math.ceil(projection.demand),spoilage,closingPopulation,dailyEnergy:p.dailyEnergy,storageYears:p.foodStorageYears}):0
-  requests.push({id,input,soil:{improvement:0,degradation:0},realized:{births,deaths,discarded}})
+  const vitalEvidence={naturalDeaths,shortageDeaths,warDeaths,foodDemand:Math.ceil(projection.demand),waterDemand,waterAvailable,irrigationWater,riverContacts:river.contacts.get(id)??0,waterMode:basin.volumes.has(id)?'basin':river.contacts.has(id)?'river-proxy':'rain-only'}
+  requests.push({id,input,soil:{improvement:0,degradation:0},realized:{births,deaths,discarded},...(state.scenario.settings.vitalRatesPolicy!==undefined||state.scenario.settings.waterSupplyPolicy!==undefined?{vitalEvidence}:{})})
   frontiers.push({id,governance:tile.annualSocial.government.institutionTrust})
   technologyAdoption.push({id,technologyId:'tool',conditions:food,capacity:1})
   const forest=tile.environment.forest,woodId='wood:'+id
