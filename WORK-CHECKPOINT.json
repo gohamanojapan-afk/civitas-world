@@ -180,11 +180,11 @@
   "designDecisions": "world/DESIGN-DECISIONS.md",
   "geographyStatus": "practical implementation verified at tested revision; integrated regression and restricted redistribution clearance remain separate",
   "integratedVerification": {
-    "revision": "561f5190f793face235145403c0b492085f03230",
-    "numericalCI": 48220547094,
-    "codexCI": 48220547066,
-    "browserCI": 48220547040,
-    "pagesCI": 48220546492,
+    "revision": "4e553cb48c4b789bf3a7c08dd21c47cf4ac74763",
+    "numericalCI": 50483264832,
+    "codexCI": 50483264864,
+    "browserCI": 50483264866,
+    "pagesCI": 50483264057,
     "activeTiles": 28566,
     "years": 10,
     "markets": 784,
@@ -193,16 +193,14 @@
     "firms": 0,
     "banks": 0,
     "longWorld100": {
-      "runId": 48220547021,
+      "runId": 50483264891,
       "status": "success",
       "reachedYear": 100,
       "restarts": [
         50,
         100
       ],
-      "elapsedMs": 1887991,
-      "rssMiB": 4380,
-      "heapMiB": 3705,
+      "elapsedMs": 2452255,
       "states": 3825,
       "markets": 1586,
       "industries": 14105,
@@ -217,10 +215,22 @@
     }
   },
   "emergenceDiagnostics": {
-    "batch": 229,
-    "status": "implemented; 18 focused local tests passed; main CI, 100-year diagnostic run and deployment pending",
-    "baseline": "561f5190f793face235145403c0b492085f03230",
-    "scope": "Optional first-exit reason counts at actual community enterprise and commodity bank planners; closing annual observation, no thresholds or state/RNG/ledger changes",
-    "next": "Inspect actual logs, separate overlapping first-exit conditions from absent prerequisites; compare same-seed outcome against 228 before any model change"
+    "batch": 230,
+    "status": "barter instrumentation implemented; 23 focused local tests pass; remote verification pending",
+    "baseline": "4e553cb48c4b789bf3a7c08dd21c47cf4ac74763",
+    "baseline229": {
+      "fullWorld100": 50483264891,
+      "enterpriseCandidateYears": 797736,
+      "insufficientObservedReceipts": 606988,
+      "noCurrentProduction": 95847,
+      "openingIndustryNotActive": 94901,
+      "bankCandidateYears": 309,
+      "insufficientHostGoods": 309,
+      "marketsAt100": 1586,
+      "activeMarketsAt100": 0,
+      "populationAt100": 1915794
+    },
+    "scope": "Actual direct route permissions, directed attempt first exits, hypothetical otherwise-viable excluded directions, bounded transit successes, opening food need/payment cross-section and actual tile goods snapshots/investment consumption; no rule or seed changes",
+    "next": "Review full-world diagnostic logs and same-seed counts, identify upstream constraints before revising any approved policy."
   }
 }

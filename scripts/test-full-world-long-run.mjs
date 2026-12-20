@@ -33,6 +33,8 @@ try{
   let profile,emergence
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
+  assert.equal(emergence.schema,'civitas-emergence-v2')
+  assert.equal(Object.values(emergence.barter.direct).reduce((n,r)=>n+(r.outcomes.exchanged??0),0)+(emergence.barter.transit.outcomes.exchanged??0),emergence.committed.tradeExchanges)
   console.log(JSON.stringify({emergenceDiagnostics:emergence}))
   assert.equal(s.world.year,y)
   console.log(JSON.stringify({longWorldYear:y,...counts(s.world),planMs:ms(profile.planMs),commitMs:ms(profile.commitMs),cloneMs:ms(profile.commitStages.worldClone),socialMs:ms(profile.commitStages.socialUpdate),rssMiB:ms(process.memoryUsage().rss/1048576),heapMiB:ms(process.memoryUsage().heapUsed/1048576)}))

@@ -159,6 +159,11 @@ test('opt-in emergence diagnostics leave fixed-seed committed state exactly unch
  assert.deepEqual(observed,ordinary)
  assert.deepEqual(reports.map(d=>d.year),[1,2,3,4])
  for(const d of reports)for(const c of [d.finance.enterprise,d.finance.bank.formation,d.finance.bank.renewal])assert.equal(c.evaluated,Object.values(c.outcomes).reduce((a,b)=>a+b,0))
+ for(const d of reports){
+  assert.equal(d.schema,'civitas-emergence-v2')
+  assert.equal(Object.values(d.barter.direct).reduce((n,r)=>n+(r.outcomes.exchanged??0),0)+(d.barter.transit.outcomes.exchanged??0),d.committed.tradeExchanges)
+  assert.equal(Object.values(d.barter.goods.closing.distribution).reduce((a,b)=>a+b,0),observed.world.tiles.length)
+ }
  assert.equal(reports.at(-1).committed.population,[...observed.ledgerCheckpoint.state.population.values()].reduce((a,b)=>a+BigInt(b),0n).toString())
  assert.equal(s.world.year,0)
 })

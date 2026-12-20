@@ -1,13 +1,14 @@
 // Integrated 229: optional, read-only observation of the actual annual planners.
 // A candidate receives exactly one first-exit reason (not every overlapping
 // unmet condition). Counts are candidate-years, not unique entities.
+import {createBarterAudit,summarizeBarter} from './barter-diagnostics.mjs'
 function counter(){
  const outcomes={}
  let evaluated=0
  return {record(reason){evaluated++;outcomes[reason]=(outcomes[reason]??0)+1},summary(){return {evaluated,outcomes:{...outcomes}}}}
 }
 export function createEmergenceAudit(){
- return {enterprise:{...counter(),status:'not-called'},bank:{status:'not-called',eligibleCurrencies:null,formation:counter(),renewal:counter()}}
+ return {barter:createBarterAudit(),enterprise:{...counter(),status:'not-called'},bank:{status:'not-called',eligibleCurrencies:null,formation:counter(),renewal:counter()}}
 }
 const sum=values=>{let n=0n;for(const v of values)n+=BigInt(v);return n.toString()}
 const registry=(world,key)=>world.entities?.[key]??[]
@@ -21,7 +22,8 @@ export function summarizeEmergence(audit,opening,closing,snapshot,requests,excha
  const entityCounts=Object.fromEntries(['nations','settlements','industries','markets','currencies','firms','banks','religions','technologies','civilizations'].map(k=>[k,registry(closing,k).length]))
  const activeCounts=Object.fromEntries(['nations','industries','markets','currencies','firms','banks'].map(k=>[k,registry(closing,k).filter(r=>r.status==='active').length]))
  return {
-  schema:'civitas-emergence-v1',openingYear:opening.year,year:closing.year,
+  schema:'civitas-emergence-v2',openingYear:opening.year,year:closing.year,
+  barter:summarizeBarter(audit.barter),
   finance:{enterprise:{status:audit.enterprise.status,...audit.enterprise.summary()},bank:{status:audit.bank.status,eligibleCurrencies:audit.bank.eligibleCurrencies,formation:audit.bank.formation.summary(),renewal:audit.bank.renewal.summary()}},
   opening:{industries:registry(opening,'industries').length,currencies:registry(opening,'currencies').length,circulationRows:(opening.commodityCirculation??[]).length},
   committed:{entityCounts,activeCounts,population:sum(snapshot.population.values()),births:sum(requests.map(r=>r.realized?.births??0)),deaths:sum(requests.map(r=>r.realized?.deaths??0)),tradeExchanges:exchanges.length,tradeFood:sum(exchanges.map(x=>x.food)),tradeGoods:sum(exchanges.map(x=>x.goods)),eventKinds:kinds}

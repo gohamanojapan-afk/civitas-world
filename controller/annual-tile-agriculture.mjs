@@ -1,3 +1,4 @@
+import {observeFinishedGoods} from './barter-diagnostics.mjs'
 import {createEmergenceAudit,summarizeEmergence} from './emergence-diagnostics.mjs'
 import {cloneScenarioWorld,sealScenarioChronicle} from './clone-world.mjs'
 import {planPrototypeFinance,applyPrototypeFinance,validatePrototypeFinance,updatePrototypeBankBalances,planPrototypeCommodityBanks,applyPrototypeCommodityBanks} from './prototype-finance.mjs'
@@ -79,7 +80,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
-  const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy)
+  const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy,emergence?.barter)
   authorized=plan.operations
   exchanges=plan.exchanges
  }
@@ -144,6 +145,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
  const output={state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
  mark('closingCheckpoint');if(onProfile)onProfile(stages)
- if(onEmergence)onEmergence(summarizeEmergence(emergence,world,nextWorld,finalSnapshot,requests,exchanges))
+ if(onEmergence){
+  let investmentGoods=0n
+  for(const op of investment.operations)if(op.kind==='industrialStockFlow'&&op.source.startsWith('goods:'))investmentGoods+=BigInt(op.consumed)
+  emergence.barter.goods={opening:observeFinishedGoods(world,before),afterProduction:observeFinishedGoods(world,production.next),beforeInvestment:observeFinishedGoods(world,commodityBanks.next),closing:observeFinishedGoods(nextWorld,finalSnapshot),investmentConsumed:investmentGoods.toString()}
+  onEmergence(summarizeEmergence(emergence,world,nextWorld,finalSnapshot,requests,exchanges))
+ }
  return output
 }
