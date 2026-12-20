@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 239: experimental funded corridor orders, transport income and road fund; verification pending",
-  "sourceCommit": "2767ba4a631168125dd7082119b102674f1f8600",
+  "status": "Integrated 239: funded corridor commerce/road investment focused and functional publication verified; full regression ongoing",
+  "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -2018,7 +2018,7 @@
   },
   "corridorCommerce": {
     "batch": 239,
-    "status": "implemented; verification pending",
+    "status": "experimental, verified controlled settlement and 20-year comparison",
     "policy": "opt-in relay, requires adjacent informal and productive investment; default legacy",
     "source": "SM04 landed trade margin and price adjustment, SM05 physical handling, SM16 configuredInfrastructureRecovery; reuses Integrated 234–238 bilateral gate, capacity, actual food/goods settlement and prior-year forecast",
     "design": "Matched buyer-funded orders, no unsecured credit. Enumerates all eligible 2-edge broker opportunities; bounded 3–4 edge BFS with one shortest path per origin/context and deterministic margin ranking, not global cheapest path. One sovereign context; actual food forwarded every edge, residual shared capacity and existing stocks. Seller receives source price, each middle receives goods for distance, local price, terrain and infra dependent freight and equal share of remaining actual bid spread. Actual buyer payment caps integer settlements, no new goods. Each intermediate gets spendable receipts and a dedicated road fund; cumulative 20% of freight only earmarked, cap 10 goods/yr consumed for existing recovery. Terrain difficulty 1+aridity proxy (below 250 mm) + bounded relief /1000, missing relief fallback 0; freight rate .1, hop limit 4. Same-year household purchase from new receipts on remaining unused pairs. No speculation or automatic business registry; no empty tile carrier, no cross-sovereign transit.",
@@ -2150,6 +2150,132 @@
         }
       ],
       "finding": "controlled 3-leg order includes distinct fees and margin, same-year local household purchase and physical road investment. Natural 203-tile run identical to control, zero corridor orders; diagnostics added for residual supply, proximity, funding, margin and integer settlement."
-    }
+    },
+    "verified": {
+      "commit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
+      "focused": {
+        "run": 50625521502,
+        "pass": 4,
+        "fail": 0
+      },
+      "browser": {
+        "run": 50625244424,
+        "conclusion": "success",
+        "testedCommit": "72d81b4b0497e66b072f5b516bee38a7c7951844"
+      },
+      "pages": {
+        "run": 50625519892,
+        "conclusion": "success"
+      },
+      "numerical": {
+        "run": 50625521491,
+        "conclusion": "pending"
+      },
+      "longWorld": {
+        "run": 50625521435,
+        "conclusion": "pending",
+        "tiles": 28566,
+        "years": 100
+      }
+    },
+    "scenario": [
+      {
+        "arm": "control",
+        "population": "5964",
+        "totals": {
+          "goodsFromSales": "19",
+          "goodsSpentOnFood": "19",
+          "goodsProduced": "265",
+          "mineralGoodsProduced": "40",
+          "craftGoodsProduced": "225",
+          "corridorFood": "0",
+          "corridorFreightGoods": "0",
+          "corridorMarginGoods": "0",
+          "corridorRoadGoods": "0",
+          "corridorInvestment": "0",
+          "corridorExchanges": "0",
+          "informalFood": "19059328",
+          "informalGoods": "18",
+          "informalExchanges": "18",
+          "unmet": "125135242148",
+          "demand": "177712128000",
+          "foodDeaths": "12078",
+          "trade": "20428756",
+          "compactFood": "0",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "0",
+          "frontierExchanges": "0",
+          "merchantExchanges": "0"
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3933284644",
+            "importsOnShortageTiles": "3223787",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        }
+      },
+      {
+        "arm": "corridor",
+        "population": "5964",
+        "totals": {
+          "audit:sellableTiles": "361",
+          "audit:needyTiles": "3699",
+          "audit:fundedNeedyTiles": "0",
+          "audit:nearFundedNeedyTiles": "0",
+          "audit:eligiblePaths": "0",
+          "audit:priceRejectedPaths": "0",
+          "audit:candidates": "0",
+          "audit:attempts": "0",
+          "audit:settled": "0",
+          "audit:paymentRejected": "0",
+          "audit:capacityRejected": "0",
+          "audit:stockRejected": "0",
+          "goodsFromSales": "19",
+          "goodsSpentOnFood": "19",
+          "goodsProduced": "265",
+          "mineralGoodsProduced": "40",
+          "craftGoodsProduced": "225",
+          "corridorFood": "0",
+          "corridorFreightGoods": "0",
+          "corridorMarginGoods": "0",
+          "corridorRoadGoods": "0",
+          "corridorInvestment": "0",
+          "corridorExchanges": "0",
+          "informalFood": "19059328",
+          "informalGoods": "18",
+          "informalExchanges": "18",
+          "unmet": "125135242148",
+          "demand": "177712128000",
+          "foodDeaths": "12078",
+          "trade": "20428756",
+          "compactFood": "0",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "0",
+          "frontierExchanges": "0",
+          "merchantExchanges": "0"
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3933284644",
+            "importsOnShortageTiles": "3223787",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        }
+      }
+    ],
+    "finding": "Artificial 3-leg chain: 3,125,000 kcal, buyer 25 goods, origin 1, middle B 9 (freight 1, margin 8), middle C 15 (freight 8, margin 7, 1 freight good dedicated road fund); B purchased 3,374,745 kcal in same year. C road condition .5434968 vs .5324082 without dedicated fund. Geographic 203 tiles over 20 years: 3699 predicted needy tile-years after direct settlement, 361 residual sellable tile-years, zero needy tile-years with >=2 goods; therefore no route-price evaluation and no spontaneous corridor. This is a payment/denomination bottleneck, not proof it could not thrive in a funded economy."
   }
 }
