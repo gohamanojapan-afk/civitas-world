@@ -351,7 +351,7 @@
   },
   "foodCommerce": {
     "batch": 234,
-    "status": "234 revised focus 7/7 and browser/Pages success; full-world 100 years completed, exact revision 112fa7e. Numerical 900/901: controlled bank fixture exhausted depositor's goods under larger shipments; corrected in 235 to provide two explicit 1M kcal reserve gaps, preserving genuine depositor surplus. Regression pending.",
+    "status": "234 revised focus 7/7 and browser/Pages success; full-world 100 years completed, exact revision 112fa7e. Numerical 900/901: controlled bank fixture exhausted depositor's goods under larger shipments; corrected in 235 to provide two explicit 1M kcal reserve gaps, preserving genuine depositor surplus. Focused bank regression passed in 235 without banking-law changes; full suite pending.",
     "baseline": "82ebaff7968f20cb12ae6e646e01db85043cce08",
     "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, estimates acute reserve need (not stock), for ordering within permission class; network allows ordinary reserve purchases, unlike forecast-only experimental arm. Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
     "observation": "Annual actual consumption and unmet demand, crop output, spoilage, imports/exports, regional settlements and residents; reserve gap is not hunger. Compare matched actual reference regions, full-world 10/100 separately.",
@@ -590,10 +590,124 @@
   },
   "foodAccessDiagnostics": {
     "batch": 235,
-    "status": "implementation and tests added; validation pending",
+    "status": "Focused 4/4 (unit, exact planner, 64-tile 100 years, connected 203-tile 20 years) plus physical bank 1/1; commerce focused and browser success; Pages success; full numerical and full world 100-year in progress.",
     "baseline": "112fa7e557427ebadee07996152bf84ea5581fa8",
     "scope": "Read-only diagnostic only when onEmergence supplied and network mode. Use actual opening queue, original assess and opening capacities; reciprocal geographic graph gives distance to stored surplus, independent of political rights or available goods; exact eligible direct and domestic two-edge candidates, no new flows. Join actual committed shortage tiles. Reason order: opening feasible, demand/capacity/payment/accounts, no opening route demand or reserve gap, no connected surplus, beyond 2 edges, nearby surplus with no eligible route. Separate excluded direct route reasons (counts of attempts). Single-route max per recipient is non-additive upper bound, not feasible shipment or causal proof. Report exact weighted unmet at fixed reference regions and worldwide.",
-    "verification": "synthetic constrained cases, no mutation/transaction difference, matched 64 tiles ×100 y exact previous results and connected Nile/Sahara 3-layer geographic sample ×20 y, full-world 10/100 with weighted partition assertions.",
-    "next": "Use observed bottleneck distributions to select next model addition; do not equate opportunity with actual causality. No aid or monetary creation."
+    "verification": {
+      "revision": "9f724428c8f7109dfdc27c30aee8d0a695bab2c0",
+      "focusedRun": 50596916088,
+      "commerceFocused": 50596916051,
+      "browser": 50596916007,
+      "pages": 50596914556,
+      "numerical": 50596916019,
+      "longWorld": 50596916058,
+      "results": [
+        {
+          "scope": "64-matched",
+          "years": 100,
+          "tiles": 64,
+          "reasons": {
+            "no-surplus-in-connected-component": {
+              "tiles": 758,
+              "unmet": "11771644111",
+              "deaths": "1176"
+            },
+            "nearby-surplus-no-eligible-route": {
+              "tiles": 494,
+              "unmet": "4984155074",
+              "deaths": "453"
+            },
+            "no-opening-reserve-gap": {
+              "tiles": 6,
+              "unmet": "3925510",
+              "deaths": "0"
+            }
+          },
+          "regions": {
+            "Japan": {},
+            "France": {},
+            "Nile": {
+              "no-surplus-in-connected-component": {
+                "tiles": 6,
+                "unmet": "423867634",
+                "deaths": "39"
+              },
+              "nearby-surplus-no-eligible-route": {
+                "tiles": 345,
+                "unmet": "4539529266",
+                "deaths": "411"
+              },
+              "no-opening-reserve-gap": {
+                "tiles": 3,
+                "unmet": "1843057",
+                "deaths": "0"
+              }
+            },
+            "Sahara": {
+              "no-surplus-in-connected-component": {
+                "tiles": 518,
+                "unmet": "7315543812",
+                "deaths": "709"
+              },
+              "no-opening-reserve-gap": {
+                "tiles": 2,
+                "unmet": "1337685",
+                "deaths": "0"
+              }
+            }
+          },
+          "totalTrade": "7000000",
+          "totalUnmet": "16759724695"
+        },
+        {
+          "scope": "connected-nile-sahara",
+          "years": 20,
+          "tiles": 203,
+          "referenceRegions": 23,
+          "reasons": {
+            "no-surplus-in-connected-component": {
+              "tiles": 2407,
+              "unmet": "84956417182",
+              "deaths": "8242"
+            },
+            "nearest-surplus-beyond-two-edges": {
+              "tiles": 589,
+              "unmet": "18700076501",
+              "deaths": "1826"
+            },
+            "nearby-surplus-no-eligible-route": {
+              "tiles": 684,
+              "unmet": "21493534729",
+              "deaths": "2011"
+            }
+          },
+          "regions": {
+            "Nile": {
+              "no-surplus-in-connected-component": {
+                "tiles": 6,
+                "unmet": "423867634",
+                "deaths": "44"
+              },
+              "nearby-surplus-no-eligible-route": {
+                "tiles": 114,
+                "unmet": "3512319087",
+                "deaths": "320"
+              }
+            },
+            "Sahara": {
+              "no-surplus-in-connected-component": {
+                "tiles": 180,
+                "unmet": "6275316521",
+                "deaths": "594"
+              }
+            }
+          },
+          "totalTrade": "1000000",
+          "totalUnmet": "125150028412"
+        }
+      ]
+    },
+    "next": "Use observed bottleneck distributions to select next model addition; do not equate opportunity with actual causality. No aid or monetary creation.",
+    "finding": "203-tile connected neighborhoods: unmet 125150028412 kcal, no opening surplus in connected sample component 67.9%, nearby surplus without eligible route 17.2%, nearest surplus beyond 2 edges 14.9%. Nile 89.2% nearby surplus but no eligible route, Sahara all no surplus in its sampled component. No primary payment/capacity blocker in these limited tests; no proof of exact political reason and sample boundaries can hide donors. Next inspect owner/unowned and route eligibility gates of absent adjacent and two-edge routes before expanding trade permissions. 64-tile matched outcomes exactly unchanged."
   }
 }
