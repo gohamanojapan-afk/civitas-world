@@ -18,6 +18,8 @@ const settings={international:true,domesticTrade:true,communityTrade:true,commod
 let s=initializeScenarioState(geo,settings)
 const ids=s.world.tiles.map(t=>t.id).sort(),years=100
 assert.equal(ids.length,28566)
+assert.equal(s.scenario.settings.initialAgeProfile,'distributed');assert.equal(s.scenario.settings.foodStoragePolicy,'bounded');assert.equal(s.scenario.settings.farmAreaPolicy,'labor-limited')
+console.log(JSON.stringify({demographyFoodPolicies:{initialAgeProfile:s.scenario.settings.initialAgeProfile,foodStoragePolicy:s.scenario.settings.foodStoragePolicy,foodStorageYears:s.scenario.settings.foodStorageYears,foodSpoilageRate:s.scenario.settings.foodSpoilageRate,farmAreaPolicy:s.scenario.settings.farmAreaPolicy,farmAreaPerWorkingAgeKm2:s.scenario.settings.farmAreaPerWorkingAgeKm2}}))
 const dir=await mkdtemp(join(tmpdir(),'civitas-long-'))
 const start=performance.now(),ms=n=>Math.round(n)
 function counts(w){return {markets:(w.entities.markets??[]).length,industries:(w.entities.industries??[]).length,currencies:(w.entities.currencies??[]).length,firms:(w.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(w.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,states:(w.entities.nations??[]).filter(n=>n.status==='active').length,settlements:(w.entities.settlements??[]).length,liberationRecords:(w.entities.liberationRecords??[]).length,civilizations:(w.entities.civilizations??[]).length,authorityMoves:(w.entities.authorities??[]).reduce((n,a)=>n+(a.seatHistory??[]).length,0),events:w.annualChronicle.length}}
@@ -26,6 +28,8 @@ function validate(s,y){
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),ids)
  validatePrototypePoliticalState(s.world);validatePrototypeRegions(s.world)
  validateAnnualPopulationGroups(s.world,s.ledgerCheckpoint.state)
+ const {population,food}=s.ledgerCheckpoint.state,p=s.scenario.settings
+ for(const t of s.world.tiles){assert.ok(food.get(t.id)<=Math.floor(population.get(t.id)*p.dailyEnergy*360*p.foodStorageYears));assert.ok(Number.isFinite(t.environment.cultivatedKm2)&&t.environment.cultivatedKm2>=0&&t.environment.cultivatedKm2<=t.historicalLandKm2*p.cultivatedFraction)}
  validatePrototypeFinance(s.world,s.ledgerCheckpoint.state);validatePrototypeEnterprises(s.world,s.ledgerCheckpoint.state)
  validatePrototypeCivilizationHistory(s.world)
 }
