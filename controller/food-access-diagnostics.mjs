@@ -98,5 +98,5 @@ export function summarizeFoodAccess(openingAccess,closing){
   const r=openingAccess.rows.get(t.id),dist=openingAccess.steps.get(t.id),reason=reasonFor(r,dist,openingAccess.openingReserveSatisfied.has(t.id),openingAccess.maxHops??2),deaths=t.annualVitalEvidence?.shortageDeaths??0
   add(global,e,deaths,reason,dist,r);if(group)add(group.data,e,deaths,reason,dist,r)
  }
- return {schema:'civitas-food-access-v1',scope:'actual-shortage-tiles / opening opportunity, not causal proof',maxHops:openingAccess.maxHops??2,...serialize(global),sampleRegions:[...sample.values()].filter(r=>r.observedTiles).map(({data,...r})=>({...r,...serialize(data)}))}
+ return {schema:'civitas-food-access-v1',scope:closing.prototypeCorridorTrade?'actual-shortage-tiles / opening conventional and informal opportunity; corridor orders reported separately':'actual-shortage-tiles / opening opportunity, not causal proof',maxHops:openingAccess.maxHops??2,...serialize(global),sampleRegions:[...sample.values()].filter(r=>r.observedTiles).map(({data,...r})=>({...r,...serialize(data)}))}
 }

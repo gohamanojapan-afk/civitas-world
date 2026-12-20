@@ -141,7 +141,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  mark('physicalAndPopulationUpdate')
- commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot)
+ commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend)
  applyPrototypeCarrierHistory(nextWorld,exchanges)
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  mark('socialUpdate')

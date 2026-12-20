@@ -38,6 +38,6 @@ export function observeFinishedGoods(world,snapshot){
  return {distribution,total:toDecimal(total),currencyOrigins}
 }
 export function summarizeBarter(audit){
- const {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,opening,goods,commerce}=audit
- return {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,...(opening?{opening}:{}),...(goods?{goods}:{}),...(commerce?{commerce}:{})}
+ const {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,opening,goods,commerce,corridor}=audit
+ return {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,...(opening?{opening}:{}),...(goods?{goods}:{}),...(commerce?{commerce}:{}),...(corridor?{corridor}:{})}
 }

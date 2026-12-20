@@ -1,3 +1,4 @@
+import {corridorCandidates,corridorSettlement,freightFundAllocation,roadFundId} from './prototype-corridor-commerce.mjs'
 import {informalSellable,informalTransportQuote,createInformalTradeGate} from './prototype-informal-commerce.mjs'
 import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
 import {createRegionalPriceQuotes,pricedFoodSettlement} from './prototype-regional-prices.mjs'
@@ -109,6 +110,8 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  const priceQuotes=world.prototypeRegionalPrices?createRegionalPriceQuotes(world,ledger,dailyEnergy):null
  const informal=world.prototypeInformalTrade,informalGate=informal?createInformalTradeGate(world,ledger,physical):null
  if(informal&&(!priceQuotes||!network||world.prototypeCommunityTrade!==true))throw new RangeError('informal trade requires adaptive network')
+ const corridor=world.prototypeCorridorTrade
+ if(corridor&&(!informal||!world.prototypeInvestment))throw new RangeError('corridor requires informal trade and investment')
  const local=world.prototypeLocalCommerce,caravan=local?.mode==='caravan',localGate=network&&world.prototypeCommunityTrade===true&&(local||audit)?createLocalCommerceGate(world,ledger,physical,local??{localTrust:.25,stateTrust:.5}):null
  if(local&&(!localGate||!['local','caravan'].includes(local.mode)))throw new RangeError('invalid local commerce policy')
  const carrierLinks=new Map(),linkCarrier=(a,b)=>{for(const [x,y] of [[a,b],[b,a]]){if(!carrierLinks.has(x.id))carrierLinks.set(x.id,new Set());carrierLinks.get(x.id).add(y.id)}}
@@ -248,6 +251,55 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    exchange(donor,recipient,informalCapacity(a,b),informalDetails(donor,recipient,gate),[donor.id,recipient.id])
   }
  }
+ // Buyer-funded corridor orders compete for the same residual edge and
+ // handling budgets. No separate registered carrier or unsecured loan.
+ const corridorEarners=new Set()
+ if(corridor){
+  const links=new Map(),link=(a,b)=>{if(!links.has(a.id))links.set(a.id,new Set());links.get(a.id).add(b.id)}
+  for(const {a,b,gate} of informalBorders)if(!gate.reason){link(a,b);link(b,a)}
+  const lifetime=new Map(),priorLifetime=id=>lifetime.get(id)??tileById.get(id).regionalPriceEvidence?.lifetimeCorridorFreightGoods??0
+  const hasDemand=t=>predictedNeed(t,reserveFor(t)),goodsAvailable=t=>goods.get('goods:'+t.id)??0
+  const candidates=corridorCandidates({world,by:tileById,links,quotes:priceQuotes,settings:corridor,remainingCapacity,hasSupply:informalSurplus,hasDemand,goodsAvailable,distanceScale:policy.distanceKmScale})
+  let settled=0,attempts=0
+  for(const c of candidates){
+   const {path}=c,donor=tileById.get(path[0]),buyer=tileById.get(path.at(-1))
+   const key=pair(donor.id,buyer.id);if(exchangedPairs.has(key))continue
+   let capacity=handling.routeLimit(path)
+   for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
+   const payment=corridorSettlement({surplus:informalSurplus(donor),demand:hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:c.sourcePrice,buyerPrice:c.buyerPrice,freight:c.freight})
+   attempts++;if(!payment||!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId))))continue
+   const quantity=payment.food,from='goods:'+buyer.id
+   const pay=(to,amount)=>{if(!amount)return;operations.push({kind:'moveIndustrialStock',from,to,amount});goods.set(from,goods.get(from)-amount);goods.set(to,goods.get(to)+amount)}
+   // Sequential, fully funded physical forwarding; intermediate food stock
+   // nets to zero, but both incident handling budgets are spent.
+   for(let i=1;i<path.length;i++){
+    const a=path[i-1],b=path[i],transit='barter:'+a
+    operations.push({kind:'dispatchFood',from:a,to:transit,amount:quantity},{kind:'deliverFood',from:transit,to:b,amount:quantity})
+    const k=pair(a,b);usedCapacity.set(k,(usedCapacity.get(k)??0)+quantity)
+   }
+   food.set(donor.id,food.get(donor.id)-quantity);food.set(buyer.id,food.get(buyer.id)+quantity)
+   handling.spend(path,quantity);pay('goods:'+donor.id,payment.goods)
+   const receipts=payment.receipts.map(r=>{
+    const a=freightFundAllocation(priorLifetime(r.tileId),r.freightGoods,corridor.roadShare);lifetime.set(r.tileId,a.lifetime)
+    pay(roadFundId(r.tileId),a.roadGoods);pay('goods:'+r.tileId,r.freightGoods-a.roadGoods+r.marginGoods)
+    corridorEarners.add(r.tileId);return {...r,roadGoods:a.roadGoods,lifetimeFreightGoods:a.lifetime}
+   })
+   if(goods.get(from)<0)throw RangeError('unfunded corridor order')
+   exchangedPairs.add(key);settled++;audit?.attempt('transit','exchanged')
+   exchanges.push({donor:donor.id,recipient:buyer.id,food:quantity,goods:payment.goods,corridorTrade:true,buyerGoods:payment.buyerGoods,corridorReceipts:receipts,routeTileIds:path,treatyId:null,communityTrade:true})
+  }
+  if(audit)audit.corridor={candidates:candidates.length,attempts,settled}
+ }
+ // Corridors can finance household purchases in the same year, not merely
+ // next year. Only newly earning intermediate buyers, unused pairs and
+ // residual handling capacity; a second shipment never repeats a pair.
+ if(corridorEarners.size)for(const {a,b,gate} of informalBorders){
+  if(gate.reason||exchangedPairs.has(pair(a.id,b.id)))continue
+  for(const [donor,recipient] of [[a,b],[b,a]]){
+   if(exchangedPairs.has(pair(a.id,b.id)))break
+   if(corridorEarners.has(recipient.id))exchange(donor,recipient,informalCapacity(a,b),informalDetails(donor,recipient,gate),[donor.id,recipient.id])
+  }
+ }
  // Bounded two-edge routing: no global shortest-path search. Direct exchanges
  // take priority; only same-sovereign, controlled links can carry transit.
  // Each leg consumes its residual annual food capacity, without intermediate
@@ -311,7 +363,7 @@ function merge(w,a,b,law,index){
 export function applyPrototypeInternational(world,exchanges=[],{warEffects=false}={}){
  const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
  const index={tiles:new Map(w.tiles.map(t=>[t.id,t])),order:new Map(w.tiles.map((t,i)=>[t.id,i])),nations:new Map((w.entities.nations??[]).map(n=>[n.id,n])),governments:new Map((w.entities.governments??[]).map(g=>[g.id,g])),eventIds:new Set(w.annualChronicle.map(e=>e.eventId))}
- for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.informalTrade?'prototype-adjacent-household-delivery':x.merchantTransit?'prototype-paid-carrier-barter':x.localCompact?'prototype-local-compact-barter':x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
+ for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.corridorTrade?'prototype-funded-corridor-order':x.informalTrade?'prototype-adjacent-household-delivery':x.merchantTransit?'prototype-paid-carrier-barter':x.localCompact?'prototype-local-compact-barter':x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
  const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=index.tiles,tileOrder=index.order,relationById=new Map(relations.map(r=>[r.id,r]))

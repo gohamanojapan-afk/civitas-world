@@ -1,0 +1,14 @@
+name: Funded corridor commerce and transport investment
+on:
+  push:
+    paths: ['controller/prototype-corridor-commerce.mjs','controller/prototype-international.mjs','controller/prototype-core.mjs','controller/prototype-investment.mjs','controller/prototype-regional-prices.mjs','controller/annual-tile-agriculture.mjs','controller/emergence-diagnostics.mjs','engine/tests/prototype-corridor-commerce.test.mjs','engine/tests/corridor-commerce-scenario.test.mjs','.github/workflows/corridor-commerce.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/prototype-corridor-commerce.test.mjs engine/tests/corridor-commerce-scenario.test.mjs

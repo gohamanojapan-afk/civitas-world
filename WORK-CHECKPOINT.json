@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 238: informal adjacent household commerce, conserved landed price and signed local price feedback; focused tests and functional Pages/browser verified, numerical and full-world pending",
-  "sourceCommit": "d3a15b963196b69c3a91c185b034d59b0ac0f31c",
+  "status": "Integrated 239: experimental funded corridor orders, transport income and road fund; verification pending",
+  "sourceCommit": "2767ba4a631168125dd7082119b102674f1f8600",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -2015,5 +2015,14 @@
       }
     },
     "finding": "With adaptive prices but local compacts and caravans disabled (existing sovereign/domestic/community rules retained), informal mode adds 18 shipments, 19,059,328 kcal, raising all trade 1,369,428 to 20,428,756; Nile shortage-tile imports 3,223,787 from zero; Sahara remains no imports. When compacts/caravans enabled, 4 informal trades substitute for some institutional trade; total 25,114,198 vs 28,989,151, no population or shortage-death benefit. Controlled actual payment 4 existing goods for 5,268,320 kcal; next seller quote .865 vs .848 neutral, buyer 4.998 vs 5.099 neutral (still absolute increase, dampened scarcity). No registration, direct receipt only, freight reference not separately settled."
+  },
+  "corridorCommerce": {
+    "batch": 239,
+    "status": "implemented; verification pending",
+    "policy": "opt-in relay, requires adjacent informal and productive investment; default legacy",
+    "source": "SM04 landed trade margin and price adjustment, SM05 physical handling, SM16 configuredInfrastructureRecovery; reuses Integrated 234–238 bilateral gate, capacity, actual food/goods settlement and prior-year forecast",
+    "design": "Matched buyer-funded orders, no unsecured credit. Enumerates all eligible 2-edge broker opportunities; bounded 3–4 edge BFS with one shortest path per origin/context and deterministic margin ranking, not global cheapest path. One sovereign context; actual food forwarded every edge, residual shared capacity and existing stocks. Seller receives source price, each middle receives goods for distance, local price, terrain and infra dependent freight and equal share of remaining actual bid spread. Actual buyer payment caps integer settlements, no new goods. Each intermediate gets spendable receipts and a dedicated road fund; cumulative 20% of freight only earmarked, cap 10 goods/yr consumed for existing recovery. Terrain difficulty 1+aridity proxy (below 250 mm) + bounded relief /1000, missing relief fallback 0; freight rate .1, hop limit 4. Same-year household purchase from new receipts on remaining unused pairs. No speculation or automatic business registry; no empty tile carrier, no cross-sovereign transit.",
+    "limits": "Existing adjacent informal and institutional direct delivery precede corridors; prior household trading still bundles its quoted freight into seller receipts. This stage only allocates explicit corridor transport fees. Existing reserve, annual harvest order and coarse integer good units constrain trade; geographic scenario may not spontaneously develop corridors. Opening conventional food-access diagnostic excludes corridor, separate audit recorded.",
+    "verification": "controlled chain and 20-year connected comparison, numerical/browser and Pages pending."
   }
 }
