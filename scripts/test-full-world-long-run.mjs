@@ -23,8 +23,10 @@ console.log(JSON.stringify({demographyFoodPolicies:{initialAgeProfile:s.scenario
 const dir=await mkdtemp(join(tmpdir(),'civitas-long-'))
 const start=performance.now(),ms=n=>Math.round(n)
 function counts(w){return {markets:(w.entities.markets??[]).length,industries:(w.entities.industries??[]).length,currencies:(w.entities.currencies??[]).length,firms:(w.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(w.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,states:(w.entities.nations??[]).filter(n=>n.status==='active').length,settlements:(w.entities.settlements??[]).length,liberationRecords:(w.entities.liberationRecords??[]).length,civilizations:(w.entities.civilizations??[]).length,authorityMoves:(w.entities.authorities??[]).reduce((n,a)=>n+(a.seatHistory??[]).length,0),events:w.annualChronicle.length}}
+const pSettings=s=>s.scenario.settings
 function validate(s,y){
  assert.equal(s.world.year,y);assert.equal(s.ledgerCheckpoint.journal.length,y)
+ assert.equal(s.world.prototypeFoodCommerce.mode,'network');assert.equal(s.world.prototypeFoodCommerce.forecastShare,pSettings(s).commerceForecastShare);assert.equal(s.world.prototypeFoodCommerce.perWorkingAgeKcal,pSettings(s).commercePerWorkingAgeKcal)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),ids)
  validatePrototypePoliticalState(s.world);validatePrototypeRegions(s.world)
  validateAnnualPopulationGroups(s.world,s.ledgerCheckpoint.state)
@@ -43,6 +45,8 @@ try{
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
   assert.equal(emergence.schema,'civitas-emergence-v2')
+  // Verify the actual committed exchange total, not a forecast or reserve gap.
+  const traded=s.world.tiles.reduce((n,t)=>n+BigInt(t.annualFoodEvidence.imports),0n);assert.equal(traded,BigInt(emergence.committed.tradeFood))
   const e=emergence.committed.annualFood,c=emergence.barter.commerce;assert.ok(e&&c);assert.equal(BigInt(e.demand),BigInt(e.consumed)+BigInt(e.unmet));assert.ok(BigInt(c.handlingUsed)<=BigInt(c.handlingBudget));assert.ok(BigInt(c.forecastDeficitAfter)<=BigInt(c.forecastDeficitBefore))
   assert.equal(Object.values(emergence.barter.direct).reduce((n,r)=>n+(r.outcomes.exchanged??0),0)+(emergence.barter.transit.outcomes.exchanged??0),emergence.committed.tradeExchanges)
   console.log(JSON.stringify({emergenceDiagnostics:emergence}))

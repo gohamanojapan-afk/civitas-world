@@ -336,7 +336,7 @@
   },
   "foodCommerce": {
     "batch": 234,
-    "status": "First focused implementation 6/6 but need-only allocation suppressed all food barter (legacy 4352565 kcal, both forecast variants zero) in a 64-tile 100-year comparison; population and unmet food unchanged. Revised network uses prediction for priority, not a ban on normal reserve purchases; verification pending.",
+    "status": "Revised network focused 7/7 passed. Priority by predicted need but normal reserve purchases preserved. Matched 64-tile comparison: trade +60.8%, no change in actual hunger/deprivation mortality/population. Full world validation pending.",
     "baseline": "82ebaff7968f20cb12ae6e646e01db85043cce08",
     "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, estimates acute reserve need (not stock), for ordering within permission class; network allows ordinary reserve purchases, unlike forecast-only experimental arm. Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
     "observation": "Annual actual consumption and unmet demand, crop output, spoilage, imports/exports, regional settlements and residents; reserve gap is not hunger. Compare matched actual reference regions, full-world 10/100 separately.",
@@ -358,6 +358,193 @@
         ],
         "population": 11156
       }
+    },
+    "revisedExperiment": {
+      "revision": "f34637e3d0f8bee95f490ff8517f61c860912f6c",
+      "focusedRun": 50581531218,
+      "results": [
+        {
+          "arm": "legacy",
+          "tiles": 64,
+          "totals": {
+            "unmet": "16759724695",
+            "demand": "592879320000",
+            "trade": "4352565",
+            "foodDeaths": "1629"
+          },
+          "regions": [
+            {
+              "label": "Japan",
+              "population": 2403,
+              "unmet": "0",
+              "demand": "123877512000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "0"
+            },
+            {
+              "label": "France",
+              "population": 2326,
+              "unmet": "0",
+              "demand": "116670312000",
+              "imports": "2492500",
+              "exports": "2492500",
+              "foodDeaths": "0"
+            },
+            {
+              "label": "Nile",
+              "population": 794,
+              "unmet": "4965239957",
+              "demand": "47573064000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "450"
+            },
+            {
+              "label": "Sahara",
+              "population": 0,
+              "unmet": "7316881497",
+              "demand": "8537760000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "709"
+            }
+          ],
+          "entities": {
+            "nations": 43,
+            "settlements": 37,
+            "industries": 38,
+            "markets": 7,
+            "currencies": 0,
+            "firms": 1,
+            "banks": 0,
+            "religions": 369,
+            "technologies": 4,
+            "civilizations": 6
+          }
+        },
+        {
+          "arm": "need-aware",
+          "tiles": 64,
+          "totals": {
+            "unmet": "16759724695",
+            "demand": "592879320000",
+            "trade": "0",
+            "foodDeaths": "1629"
+          },
+          "regions": [
+            {
+              "label": "Japan",
+              "population": 2403,
+              "unmet": "0",
+              "demand": "123877512000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "0"
+            },
+            {
+              "label": "France",
+              "population": 2326,
+              "unmet": "0",
+              "demand": "116670312000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "0"
+            },
+            {
+              "label": "Nile",
+              "population": 794,
+              "unmet": "4965239957",
+              "demand": "47573064000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "450"
+            },
+            {
+              "label": "Sahara",
+              "population": 0,
+              "unmet": "7316881497",
+              "demand": "8537760000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "709"
+            }
+          ],
+          "entities": {
+            "nations": 43,
+            "settlements": 37,
+            "industries": 38,
+            "markets": 0,
+            "currencies": 0,
+            "firms": 0,
+            "banks": 0,
+            "religions": 369,
+            "technologies": 4,
+            "civilizations": 6
+          }
+        },
+        {
+          "arm": "network",
+          "tiles": 64,
+          "totals": {
+            "unmet": "16759724695",
+            "demand": "592879320000",
+            "trade": "7000000",
+            "foodDeaths": "1629"
+          },
+          "regions": [
+            {
+              "label": "Japan",
+              "population": 2403,
+              "unmet": "0",
+              "demand": "123877512000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "0"
+            },
+            {
+              "label": "France",
+              "population": 2326,
+              "unmet": "0",
+              "demand": "116670312000",
+              "imports": "4000000",
+              "exports": "4000000",
+              "foodDeaths": "0"
+            },
+            {
+              "label": "Nile",
+              "population": 794,
+              "unmet": "4965239957",
+              "demand": "47573064000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "450"
+            },
+            {
+              "label": "Sahara",
+              "population": 0,
+              "unmet": "7316881497",
+              "demand": "8537760000",
+              "imports": "0",
+              "exports": "0",
+              "foodDeaths": "709"
+            }
+          ],
+          "entities": {
+            "nations": 43,
+            "settlements": 37,
+            "industries": 38,
+            "markets": 7,
+            "currencies": 0,
+            "firms": 1,
+            "banks": 0,
+            "religions": 369,
+            "technologies": 4,
+            "civilizations": 6
+          }
+        }
+      ],
+      "conclusion": "Trade occurred in productive regions, not the Nile or Sahara samples; transport alone did not solve unmet need. Inspect global actual unmet demand, local donor access and ability to pay before further policy changes."
     }
   }
 }
