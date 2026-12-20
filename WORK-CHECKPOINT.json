@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 241: optional local household market, common labor budget, material consumption, sector life cycle and real service income migration signal; local tests passed; CI and publication pending",
+  "status": "Integrated 241: local market focused CI and 203-tile comparison passed; browser assertion adjusted for 27 columns; Pages and broader verification pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -2568,6 +2568,333 @@
       "fail": 0,
       "controlled": "100 initial working-age residents, year 1 farm 100, year 5 farm 32 of 94 working-age; retail 11 allocated workers, service 1, industry 2, service days 274, year 5 retail income 1.29 goods; population 137. Synthetic geography, not evidence of geographic city growth."
     },
-    "pending": "203 tiles 20 years comparison, full numerical tests, browser, Pages, full-world 100 years"
+    "pending": "203 tiles 20 years comparison, full numerical tests, browser, Pages, full-world 100 years",
+    "verified": {
+      "commit": "d4fcaa25c78a4bb3a4dd6d387bdafb74eba60c5e",
+      "focused": {
+        "run": 50629639970,
+        "pass": 6,
+        "fail": 0
+      },
+      "browserInitial": {
+        "run": 50629640014,
+        "conclusion": "failure",
+        "cause": "expected old 20 columns, new table has 27; fixed test"
+      },
+      "numerical": {
+        "run": 50629639961,
+        "conclusion": "pending"
+      },
+      "longWorld": {
+        "run": 50629639967,
+        "conclusion": "pending"
+      },
+      "pages": {
+        "run": 50629638794,
+        "conclusion": "pending"
+      }
+    },
+    "scenario": [
+      {
+        "arm": "control",
+        "tiles": 203,
+        "years": 20,
+        "population": "5968",
+        "totals": {
+          "foodDemand": "177824592000",
+          "foodHarvest": "128695707890",
+          "foodUnmet": "125173308997",
+          "foodDeaths": "12080",
+          "tradeFood": "67905025",
+          "corridorOrders": "48",
+          "goodsProduced": "26500"
+        },
+        "regions": {}
+      },
+      {
+        "arm": "household",
+        "tiles": 203,
+        "years": 20,
+        "population": "5963",
+        "totals": {
+          "foodDemand": "177657480000",
+          "foodHarvest": "65433696245",
+          "foodUnmet": "125179791328",
+          "foodDeaths": "12082",
+          "tradeFood": "63351316",
+          "corridorOrders": "45",
+          "goodsProduced": "26300",
+          "workforce": "153585",
+          "transport": "1517",
+          "farm": "138886",
+          "extraction": "263",
+          "industry": "263",
+          "retail": "3299",
+          "services": "258",
+          "remaining": "9099",
+          "foodMarketed": "625078597",
+          "retailFoodHandled": "31243687879",
+          "retailWorkDays": "1124927",
+          "serviceDays": "33805",
+          "goodsUse": "16979",
+          "externalGoodsReceived": "7452",
+          "externalGoodsPaid": "7452",
+          "farmPay": "285902",
+          "retailPay": "49294",
+          "servicePay": "33817",
+          "householdIncome": "369013",
+          "householdNetSpending": "16979",
+          "retailTiles": "349",
+          "serviceTiles": "258"
+        },
+        "regions": {
+          "Sahara": {
+            "farm": "6526",
+            "retail": "0",
+            "services": "0",
+            "retailWorkDays": "0",
+            "serviceDays": "0",
+            "foodMarketed": "35843281",
+            "retailPay": "0",
+            "servicePay": "0",
+            "externalGoodsReceived": "0",
+            "externalGoodsPaid": "0",
+            "goodsUse": "0"
+          },
+          "Nile": {
+            "farm": "6056",
+            "retail": "543",
+            "services": "33",
+            "retailWorkDays": "185502",
+            "serviceDays": "3082",
+            "foodMarketed": "10959877",
+            "retailPay": "8082",
+            "servicePay": "3083",
+            "externalGoodsReceived": "1641",
+            "externalGoodsPaid": "1302",
+            "goodsUse": "2216"
+          }
+        }
+      }
+    ],
+    "samples": [
+      {
+        "arm": "control",
+        "year": 1,
+        "population": "18599",
+        "food": {
+          "demand": "16077600000",
+          "harvest": "5129747002",
+          "consumed": "2767080645",
+          "unmet": "13310519355",
+          "discarded": "125996665",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "1315"
+        }
+      },
+      {
+        "arm": "control",
+        "year": 5,
+        "population": "13652",
+        "food": {
+          "demand": "11628936000",
+          "harvest": "5256860594",
+          "consumed": "2704543973",
+          "unmet": "8924392027",
+          "discarded": "2496876621",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "877"
+        }
+      },
+      {
+        "arm": "control",
+        "year": 10,
+        "population": "9846",
+        "food": {
+          "demand": "8275608000",
+          "harvest": "5940730770",
+          "consumed": "2624038288",
+          "unmet": "5651569712",
+          "discarded": "3251748482",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "521"
+        }
+      },
+      {
+        "arm": "control",
+        "year": 20,
+        "population": "5968",
+        "food": {
+          "demand": "4919112000",
+          "harvest": "8832710672",
+          "consumed": "2524309322",
+          "unmet": "2394802678",
+          "discarded": "6248209350",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "231"
+        }
+      },
+      {
+        "arm": "household",
+        "year": 1,
+        "population": "18599",
+        "food": {
+          "demand": "16077600000",
+          "harvest": "5129747002",
+          "consumed": "2767080645",
+          "unmet": "13310519355",
+          "discarded": "125996665",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "1315"
+        },
+        "local": {
+          "goodsScale": 100,
+          "workforce": "11774",
+          "transport": "0",
+          "farm": "11774",
+          "extraction": "0",
+          "industry": "0",
+          "retail": "0",
+          "services": "0",
+          "remaining": "0",
+          "foodMarketed": "193142244",
+          "retailFoodHandled": "0",
+          "retailWorkDays": "0",
+          "serviceDays": "0",
+          "goodsUse": "0",
+          "externalGoodsReceived": "0",
+          "externalGoodsPaid": "0",
+          "goodsProduced": "0",
+          "farmPay": "19321",
+          "retailPay": "0",
+          "servicePay": "0",
+          "householdIncome": "19321",
+          "householdNetSpending": "0",
+          "retailTiles": 0,
+          "serviceTiles": 0
+        }
+      },
+      {
+        "arm": "household",
+        "year": 5,
+        "population": "13639",
+        "food": {
+          "demand": "11617848000",
+          "harvest": "3131000258",
+          "consumed": "2689979153",
+          "unmet": "8927868847",
+          "discarded": "329385656",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "875"
+        },
+        "local": {
+          "goodsScale": 100,
+          "workforce": "9470",
+          "transport": "181",
+          "farm": "8833",
+          "extraction": "6",
+          "industry": "6",
+          "retail": "162",
+          "services": "14",
+          "remaining": "268",
+          "foodMarketed": "17630752",
+          "retailFoodHandled": "1522202751",
+          "retailWorkDays": "54807",
+          "serviceDays": "1070",
+          "goodsUse": "757",
+          "externalGoodsReceived": "863",
+          "externalGoodsPaid": "863",
+          "goodsProduced": "600",
+          "farmPay": "14001",
+          "retailPay": "3599",
+          "servicePay": "1071",
+          "householdIncome": "18671",
+          "householdNetSpending": "757",
+          "retailTiles": 19,
+          "serviceTiles": 14
+        }
+      },
+      {
+        "arm": "household",
+        "year": 10,
+        "population": "9829",
+        "food": {
+          "demand": "8262936000",
+          "harvest": "3109812727",
+          "consumed": "2619107800",
+          "unmet": "5643828200",
+          "discarded": "401610178",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "520"
+        },
+        "local": {
+          "goodsScale": 100,
+          "workforce": "7530",
+          "transport": "0",
+          "farm": "6851",
+          "extraction": "17",
+          "industry": "17",
+          "retail": "188",
+          "services": "15",
+          "remaining": "442",
+          "foodMarketed": "17250000",
+          "retailFoodHandled": "1759664000",
+          "retailWorkDays": "63356",
+          "serviceDays": "1886",
+          "goodsUse": "880",
+          "externalGoodsReceived": "0",
+          "externalGoodsPaid": "0",
+          "goodsProduced": "1700",
+          "farmPay": "13800",
+          "retailPay": "2202",
+          "servicePay": "1887",
+          "householdIncome": "17889",
+          "householdNetSpending": "880",
+          "retailTiles": 19,
+          "serviceTiles": 15
+        }
+      },
+      {
+        "arm": "household",
+        "year": 20,
+        "population": "5963",
+        "food": {
+          "demand": "4913568000",
+          "harvest": "3081055372",
+          "consumed": "2521154611",
+          "unmet": "2392413389",
+          "discarded": "498154544",
+          "shortageTiles": 184,
+          "foodShortageDeaths": "231"
+        },
+        "local": {
+          "goodsScale": 100,
+          "workforce": "4651",
+          "transport": "0",
+          "farm": "3611",
+          "extraction": "19",
+          "industry": "19",
+          "retail": "207",
+          "services": "17",
+          "remaining": "778",
+          "foodMarketed": "17250000",
+          "retailFoodHandled": "1981912000",
+          "retailWorkDays": "71357",
+          "serviceDays": "2638",
+          "goodsUse": "1146",
+          "externalGoodsReceived": "0",
+          "externalGoodsPaid": "0",
+          "goodsProduced": "1900",
+          "farmPay": "13800",
+          "retailPay": "2483",
+          "servicePay": "2638",
+          "householdIncome": "18921",
+          "householdNetSpending": "1146",
+          "retailTiles": 19,
+          "serviceTiles": 17
+        }
+      }
+    ],
+    "finding": "20-year 203-tile controlled comparison: local policy produced 19 retail-active and 17 nonfood-service-active tiles at year 20, total 31,243,687,879 kcal retail handling (already consumed, no extra kcal), 33,805 paid nonfood service days, 492.94 retail receipts and 338.17 service receipts in good-equivalent units, actual nonfood material usage 169.79. Population 5963 vs 5968, deaths 12082 vs 12080, trade 63,351,316 vs 67,905,025 kcal; Sahara had no paid retail/services; local farm sales did occur. Harvest was approximately halved (65.4B vs 128.7B), primarily reduced surplus production, while final-year consumption was close; food shortages persisted (184 tiles). No claim of improved population. Next: better labor allocation based on comparative returns, specific goods/services and external resource-derived income; reserve household budgets and productive assets."
   }
 }

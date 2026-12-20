@@ -15,7 +15,7 @@ try{
   assert.equal(await page.locator('#map').getAttribute('width'),'720')
   assert.equal(await page.locator('#map').getAttribute('height'),'720')
   assert.match(await page.locator('#rows tr').first().innerText(),/region:/)
-  assert.equal(await page.locator('#rows tr').first().locator('td').count(),20)
+  assert.equal(await page.locator('#rows tr').first().locator('td').count(),27)
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.endsWith('/world/maps/natural-earth-v1.png')&&r.responseEnd>0)),true)
   assert.match(await page.locator('#metrics').innerText(),/国家 [1-9]/)
   assert.match(await page.locator('#metrics').innerText(),/宗教 [1-9]/)
