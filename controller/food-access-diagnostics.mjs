@@ -17,9 +17,9 @@ const nearest=(tiles,donors)=>{
 // Physical distance is topological (reciprocal geographic adjacency), NOT
 // permission or feasible transport. An opening opportunity ignores competing
 // routes and later migration/harvest; it is an upper bound, not a transaction.
-export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess,localGate,merchantPaths,carrierDetails,merchantNeed,pricedDomesticCarrier=false,maxHops=2}){
+export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess,localGate,merchantPaths,carrierDetails,merchantNeed,pricedDomesticCarrier=false,informalBorders=[],informalDetails,informalSurplus,maxHops=2}){
  const by=new Map(world.tiles.map(t=>[t.id,t])),surplus=new Map(world.tiles.map(t=>[t.id,Math.max(0,ledger.food.get(t.id)-reserveFor(t))]))
- const steps=nearest(world.tiles,[...surplus].filter(([,n])=>n>0).map(([id])=>id))
+ const steps=nearest(world.tiles,[...surplus].filter(([id,n])=>n>0||informalSurplus?.(by.get(id))>0).map(([id])=>id))
  const rows=new Map(),row=id=>{
   if(!rows.has(id))rows.set(id,{permittedDonorRoutes:0,demandRoutes:0,capacityRoutes:0,paymentRoutes:0,priceRejected:0,feasibleRoutes:0,maxFeasibleKcal:0,excluded:{},localGateOutcomes:{}})
   return rows.get(id)
@@ -28,7 +28,7 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
   // Match the actual community buffer; a generic geometric surplus alone
   // does not establish that a community donor may sell it.
   const buffer=details.communityTrade?Math.ceil(reserveFor(donor)*1.25):reserveFor(donor)
-  if(ledger.food.get(donor.id)<=buffer)return
+  if(details.informalTrade?!informalSurplus(donor):ledger.food.get(donor.id)<=buffer)return
   const r=row(recipient.id)
   if(reason){r.excluded[reason]=(r.excluded[reason]??0)+1;return}
   r.permittedDonorRoutes++
@@ -37,7 +37,7 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
   const check=assess(donor,recipient,capacity,details)
   if(check.reason==='no-recipient-food-demand'||check.reason==='no-donor-food-surplus')return
   r.demandRoutes++
-  if(!capacity)return
+  if(!capacity||check.reason==='no-transport-capacity')return
   r.capacityRoutes++
   if(check.reason==='no-payment-goods')return
   r.paymentRoutes++
@@ -48,6 +48,7 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
  for(const [k,[a,b]] of borders){const {reason,details}=describeBorder(k,a,b)
   inspect(a,b,details,reason,[a.id,b.id]);inspect(b,a,details,reason,[b.id,a.id])
  }
+ for(const {a,b,gate} of informalBorders)for(const [donor,recipient] of [[a,b],[b,a]])inspect(donor,recipient,informalDetails(donor,recipient,gate),gate.reason,[donor.id,recipient.id])
  // Exact two-edge candidate shape of the existing domestic-only transit
  // planner, without its sequential stock/capacity depletion.
  for(const [id,links] of domesticLinks){if(!surplus.get(id))continue

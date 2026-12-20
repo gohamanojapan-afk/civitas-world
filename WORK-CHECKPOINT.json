@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 237: adaptive regional pricing verified in focused conservation, 20-year matched scenarios and browser; full numerical and world-100 regressions pending",
-  "sourceCommit": "b4b758bc7eff0089576c80e5e110d22fd773e11a",
+  "status": "Integrated 238: adjacent household and peddler commerce, landed food prices, local feedback; verification pending",
+  "sourceCommit": "e2d383e58db65b2078173f1df1446349fc5d6b05",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -1166,11 +1166,12 @@
       },
       "pages": {
         "run": 50621348654,
-        "conclusion": "success"
+        "conclusion": "success",
+        "checkpointRun": 50621623816
       },
       "numerical": {
         "run": 50621349597,
-        "conclusion": "pending"
+        "conclusion": "success"
       },
       "longWorld": {
         "run": 50621349610,
@@ -1180,5 +1181,13 @@
       }
     },
     "provisionalLimits": "Quote floor .125 and ceiling 8 intentionally provisional; no cleared market price without actual trade, food and transport only. No oil extraction or raw commodity-specific prices or caravan lodging at this stage. No spontaneous merchant income in 20-year geographic test, synthetic receipts verified. Production uses existing annual order: opening inventory funds trade, new production funds subsequent years."
+  },
+  "informalCommerce": {
+    "batch": 238,
+    "status": "implemented; focused verification pending",
+    "policy": "opt-in adjacent; adaptive price policy and community trade required; default legacy",
+    "origin": "SM04 foodPriceAfter and foodTradeMargin; Integrated 234 shared transport budget; Integrated 237 regional price settlement. No new rights, money, food, agents or merchant carriages.",
+    "details": "Neighbor reciprocal physical links, actual residents, control verified. Pre-state traders do not need registered institution; domestic policy and treaty still required for state borders, frontier trust threshold .25. Existing authorized direct routes first, remaining informal opportunities before organized transit; each edge at most one settled trade. Actual goods paid to self-carrying seller. Landed quote = regional food quote + rate .1 * (1+distance/100 km) * geometric mean of quotes. Shared transport capacity capped at 50% per edge; protect 25% physical annual food need and projected annual food balance using previous harvest (forecast not inventory). Export/import feedback coefficient .3 on prior committed net informal shipments relative to annual nutritional need; price bounds unchanged. All coefficients provisional. Anonymous aggregate, no registration required, not modeling individual or daily transactions.",
+    "verification": "controlled fixture, 203-tile 20-year paired test, prior numerical/browser; Pages and longer run pending."
   }
 }

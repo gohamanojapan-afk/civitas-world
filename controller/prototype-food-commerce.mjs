@@ -28,7 +28,7 @@ export function buildHandlingBudgets(world,perWorkingAgeKcal){
  }
  return result
 }
-function distanceKm(a,b){
+export function commerceDistanceKm(a,b){
  if(![a.lat,a.lon,b.lat,b.lon].every(Number.isFinite))throw new RangeError('trade requires permanent geographic coordinates')
  const r=Math.PI/180,dlat=(b.lat-a.lat)*r,dlon=(b.lon-a.lon)*r,v=Math.sin(dlat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlon/2)**2
  return 6371*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,v))))
@@ -40,7 +40,7 @@ export function createCommerceHandling(world,settings){
  const budgets=buildHandlingBudgets(world,settings.perWorkingAgeKcal),used=new Map()
  const scale=nonnegative(settings.distanceKmScale,'distance scale');if(!scale)throw new RangeError('positive distance scale')
  const remaining=id=>Math.max(0,(budgets.get(id)??0)-(used.get(id)??0))
- const edgeBase=(a,b,physicalLimit)=>Math.min(physicalLimit,Math.floor(Math.min(budgets.get(a.id)??0,budgets.get(b.id)??0)/(1+distanceKm(a,b)/scale)))
+ const edgeBase=(a,b,physicalLimit)=>Math.min(physicalLimit,Math.floor(Math.min(budgets.get(a.id)??0,budgets.get(b.id)??0)/(1+commerceDistanceKm(a,b)/scale)))
  const routeLimit=route=>{const occurrences=new Map();for(let i=1;i<route.length;i++)for(const id of [route[i-1],route[i]])occurrences.set(id,(occurrences.get(id)??0)+1)
   return Math.min(...[...occurrences].map(([id,n])=>Math.floor(remaining(id)/n)))
  }

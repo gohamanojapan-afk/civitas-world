@@ -1,0 +1,14 @@
+name: Informal adjacent food commerce verification
+on:
+  push:
+    paths: ['controller/prototype-informal-commerce.mjs','controller/prototype-regional-prices.mjs','controller/prototype-international.mjs','controller/prototype-core.mjs','controller/food-access-diagnostics.mjs','controller/emergence-diagnostics.mjs','engine/tests/prototype-informal-commerce.test.mjs','engine/tests/informal-commerce-scenario.test.mjs','.github/workflows/informal-commerce.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/prototype-informal-commerce.test.mjs engine/tests/informal-commerce-scenario.test.mjs

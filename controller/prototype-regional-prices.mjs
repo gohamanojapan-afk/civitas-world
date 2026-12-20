@@ -7,11 +7,11 @@ import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 import {foodPriceAfter,foodTradeMargin} from '../engine/src/models/sm04.mjs'
 import {foodCommerceForecast,foodGoodsSettlement} from './prototype-food-commerce.mjs'
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x))
-export function regionalPriceAfter({prior,demand,supply,inventorySignal,transactionPrice=null},{speed,inventoryWeight,transactionWeight,minPrice,maxPrice}){
+export function regionalPriceAfter({prior,demand,supply,inventorySignal,transactionPrice=null,tradeSignal=0},{speed,inventoryWeight,transactionWeight,minPrice,maxPrice,tradeWeight=0}){
  nonnegative(demand,'price demand');nonnegative(supply,'price supply')
  if(!(minPrice>0)||maxPrice<minPrice||!Number.isFinite(maxPrice)||!(prior>0)||!Number.isFinite(prior))throw RangeError('positive reference price')
  const anchor=transactionPrice===null?0:clamp(Math.log(transactionPrice/prior),-2,2)
- return clamp(foodPriceAfter(prior,demand,supply,1,[clamp(inventorySignal,-1,1),anchor,0],[speed,inventoryWeight,transactionWeight,0],1),minPrice,maxPrice)
+ return clamp(foodPriceAfter(prior,demand,supply,1,[clamp(inventorySignal,-1,1),anchor,clamp(tradeSignal,-1,1)],[speed,inventoryWeight,transactionWeight,tradeWeight],1),minPrice,maxPrice)
 }
 export function createRegionalPriceQuotes(world,ledger,dailyEnergy){
  const p=world.prototypeRegionalPrices;if(!p)return null
@@ -23,7 +23,9 @@ export function createRegionalPriceQuotes(world,ledger,dailyEnergy){
   const observed=volume>0&&value>0?value*base/volume:null
   // At year zero no actual harvest is known. Empty tiles have no active
   // household market; their old indicative quote is retained, not a bid.
-  const foodQuote=world.year===0?1:!demand?prior:regionalPriceAfter({prior,demand,supply:stock+forecast,inventorySignal:1-stock/demand,transactionPrice:observed},p)
+  const feedback=world.prototypeInformalTrade?.priceFeedback??0
+  const tradeSignal=feedback&&demand?((last?.informalFoodSold??0)-(last?.informalFoodBought??0))/demand:0
+  const foodQuote=world.year===0?1:!demand?prior:regionalPriceAfter({prior,demand,supply:stock+forecast,inventorySignal:1-stock/demand,transactionPrice:observed,tradeSignal},{...p,tradeWeight:feedback})
   // A local carrier prices one completed passage in goods. Food costs
   // affect the quote, and the actual buyer must accept and finance all legs.
   const serviceQuote=clamp(Math.ceil(foodQuote*p.serviceCostFactor),1,p.maxServiceGoods)
@@ -47,12 +49,19 @@ export function pricedFoodSettlement({surplus,demand,capacity,availableGoods,fee
  if(accept(rounded))return {...rounded,reason:null}
  return {amount:0,goods:0,reason:'no-price-margin'}
 }
-const fresh=q=>({...q,foodSold:0,foodBought:0,goodsFromFoodSales:0,goodsSpentOnFood:0,goodsFromCarrierServices:0,goodsProduced:0,mineralGoodsProduced:0,craftGoodsProduced:0})
+const fresh=(q,informal)=>({...q,...(informal?{informalFoodSold:0,informalFoodBought:0,informalGoodsReceived:0,informalGoodsSpent:0,informalFreightQuoteWeighted:0}:{}),foodSold:0,foodBought:0,goodsFromFoodSales:0,goodsSpentOnFood:0,goodsFromCarrierServices:0,goodsProduced:0,mineralGoodsProduced:0,craftGoodsProduced:0})
 export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,results,closingStock){
  if(!quotes)return
- const rows=new Map([...quotes].map(([id,q])=>[id,fresh(q)])),add=(id,k,n)=>{const r=rows.get(id);if(!r)throw RangeError('unknown regional price tile');r[k]=count(r[k]+n,k)}
+ const rows=new Map([...quotes].map(([id,q])=>[id,fresh(q,world.prototypeInformalTrade)])),add=(id,k,n)=>{const r=rows.get(id);if(!r)throw RangeError('unknown regional price tile');r[k]=count(r[k]+n,k)}
  for(const x of exchanges){
   add(x.donor,'foodSold',x.food);add(x.recipient,'foodBought',x.food);add(x.donor,'goodsFromFoodSales',x.goods);add(x.recipient,'goodsSpentOnFood',x.goods)
+  if(x.informalTrade){
+   if(!world.prototypeInformalTrade||x.carrierFees?.length||!Number.isFinite(x.informalTransportQuote)||x.informalTransportQuote<0)throw RangeError('unverified informal delivery')
+   add(x.donor,'informalFoodSold',x.food);add(x.recipient,'informalFoodBought',x.food);add(x.donor,'informalGoodsReceived',x.goods);add(x.recipient,'informalGoodsSpent',x.goods)
+   // Quote decomposition only; the seller/peddler receives the actual total
+   // integer goods transfer. Do not invent a second fee transfer.
+   const r=rows.get(x.recipient);r.informalFreightQuoteWeighted=nonnegative(r.informalFreightQuoteWeighted+x.informalTransportQuote*x.food,'weighted freight quote')
+  }
   for(const fee of x.carrierFees??[]){add(fee.tileId,'goodsFromCarrierServices',fee.goods);add(x.recipient,'goodsSpentOnFood',fee.goods)}
  }
  const batches=new Map(results.map(r=>[r.id,r.batches]))
@@ -68,14 +77,21 @@ export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,resul
 }
 export function validateRegionalPriceEvidence(world,snapshot){
  if(!world.prototypeRegionalPrices||world.year===0)return
- const p=world.prototypeRegionalPrices;let buyers=0n,sellers=0n,foodBought=0n,foodSold=0n
+ const p=world.prototypeRegionalPrices;let buyers=0n,sellers=0n,foodBought=0n,foodSold=0n,informalBought=0n,informalSold=0n,informalPaid=0n,informalReceived=0n
  for(const t of world.tiles){
   const x=t.regionalPriceEvidence;if(!x||x.year!==world.year||!Number.isFinite(x.foodQuote)||x.foodQuote<p.minPrice||x.foodQuote>p.maxPrice||!count(x.serviceQuote,'service quote')||x.serviceQuote>p.maxServiceGoods)throw RangeError('invalid regional quote evidence')
   for(const k of ['demand','forecast','openingGoods','closingGoods','foodSold','foodBought','goodsFromFoodSales','goodsSpentOnFood','goodsFromCarrierServices','goodsProduced','mineralGoodsProduced','craftGoodsProduced'])count(x[k],k)
+  if(world.prototypeInformalTrade){
+   for(const k of ['informalFoodSold','informalFoodBought','informalGoodsReceived','informalGoodsSpent'])count(x[k],k)
+   nonnegative(x.informalFreightQuoteWeighted,'informal freight reference')
+   if(x.informalFoodSold>x.foodSold||x.informalFoodBought>x.foodBought||x.informalGoodsReceived>x.goodsFromFoodSales||x.informalGoodsSpent>x.goodsSpentOnFood)throw RangeError('informal subset mismatch')
+   informalBought+=BigInt(x.informalFoodBought);informalSold+=BigInt(x.informalFoodSold);informalPaid+=BigInt(x.informalGoodsSpent);informalReceived+=BigInt(x.informalGoodsReceived)
+  }
   if(snapshot&&x.closingGoods!==(snapshot.industrialInventory.get('goods:'+t.id)??0))throw RangeError('regional goods inventory mismatch')
   if(t.annualFoodEvidence?.year===world.year&&(x.foodSold!==t.annualFoodEvidence.exports||x.foodBought!==t.annualFoodEvidence.imports))throw RangeError('regional food journal mismatch')
   if(x.mineralGoodsProduced+x.craftGoodsProduced>x.goodsProduced)throw RangeError('production income mismatch')
   buyers+=BigInt(x.goodsSpentOnFood);sellers+=BigInt(x.goodsFromFoodSales)+BigInt(x.goodsFromCarrierServices);foodBought+=BigInt(x.foodBought);foodSold+=BigInt(x.foodSold)
  }
+ if(informalBought!==informalSold||informalPaid!==informalReceived)throw RangeError('informal settlement evidence mismatch')
  if(buyers!==sellers||foodBought!==foodSold)throw RangeError('regional settlement evidence mismatch')
 }
