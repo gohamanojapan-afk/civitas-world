@@ -22,6 +22,7 @@ import {validatePrototypePoliticalState} from './prototype-effects.mjs'
 import {applyPrototypeSettlements} from './prototype-settlements.mjs'
 import {planPrototypeMigration,recordPrototypeMigration} from './prototype-migration.mjs'
 import {applyPrototypeScience} from './prototype-science.mjs'
+import {localLaborBudget,takeLocalLabor,farmLaborRequirement,recipeLocalTile,planLocalHouseholdEconomy,applyLocalHouseholdEvidence,validateLocalHouseholdEconomy} from './prototype-household-economy.mjs'
 import {planPrototypeInvestment,applyPrototypeInvestment} from './prototype-investment.mjs'
 import {updatePrototypeCivilizationHistory,applyPrototypeAuthorityDecisions,planPrototypeAuthorityDecisions} from './prototype-civilization-history.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
@@ -103,13 +104,37 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  let resourceNext=proposal.next
  if(resources.operations.length){const resourcePreview=new ConservationLedger(resourceNext);resourcePreview.commit('resource-preview',resources.operations);resourceNext=resourcePreview.snapshot()}
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
- const financial=planPrototypeFinance(world,production.next,finance,socialPolicy.currencyEligible===true)
+ let household={operations:[],rows:new Map(),next:production.next}
+ if(world.prototypeHouseholdEconomy){
+  const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,exchanges),food=new Map()
+  for(const [i,r] of regions.entries()){
+   const p=proposal.proposals[i],harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed,demand=Math.ceil(p.projection.demand)
+   takeLocalLabor(labor.get(r.id),'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
+   food.set(r.id,{harvest,consumed,unmet:demand-consumed,openingFood:p.next.food-harvest+consumed+r.realized.discarded,openingPopulation:p.next.population-r.realized.births+r.realized.deaths})
+  }
+  const deposits=new Map(world.mineralDeposits.map(d=>[d.id,d.tileId]))
+  for(const r of environment.resources?.minerals??[])takeLocalLabor(labor.get(deposits.get(r.id)),'extraction',r.extracted)
+  for(const r of environment.resources?.forests??[])takeLocalLabor(labor.get(r.id),'extraction',r.harvest)
+  const byRecipe=new Map(recipes.map(r=>[r.id,r]))
+  for(const r of production.results)takeLocalLabor(labor.get(recipeLocalTile(byRecipe.get(r.id))),'industry',r.batches)
+  const external=new Map(world.tiles.map(t=>[t.id,{externalGoodsReceived:0,externalGoodsPaid:0,goodsProduced:0}]))
+  const add=(id,k,n)=>{const row=external.get(id);row[k]=count(row[k]+n,k)}
+  for(const x of exchanges){
+   add(x.donor,'externalGoodsReceived',x.goods)
+   add(x.recipient,'externalGoodsPaid',x.corridorTrade?x.buyerGoods:x.goods+(x.carrierFees??[]).reduce((n,f)=>n+f.goods,0))
+   for(const f of x.carrierFees??[])add(f.tileId,'externalGoodsReceived',f.goods)
+   for(const f of x.corridorReceipts??[])add(f.tileId,'externalGoodsReceived',f.freightGoods+f.marginGoods)
+  }
+  for(const r of production.results)for(const output of byRecipe.get(r.id).outputs)if(output.id.startsWith('goods:'))add(output.id.slice(6),'goodsProduced',r.batches*output.perBatch)
+  household=planLocalHouseholdEconomy(world,production.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external})
+ }
+ const financial=planPrototypeFinance(world,household.next,finance,socialPolicy.currencyEligible===true)
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
  const community=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommunityEnterprises(world,trade.next,production.results,exchanges,emergence?.enterprise):{operations:[],requests:[],next:trade.next}
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
- const operations=[...proposal.operations,...resources.operations,...production.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -141,8 +166,10 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   for(const t of nextWorld.tiles)if(evidence.has(t.id))t.annualFoodEvidence=evidence.get(t.id)
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
+ applyLocalHouseholdEvidence(nextWorld,household.rows)
  mark('physicalAndPopulationUpdate')
  commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend,investment.corridorRoadAllocation)
+ validateLocalHouseholdEconomy(nextWorld,finalSnapshot)
  applyPrototypeCarrierHistory(nextWorld,exchanges)
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  mark('socialUpdate')

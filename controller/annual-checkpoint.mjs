@@ -11,6 +11,7 @@ import {validateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {validateRegionalPriceEvidence} from './prototype-regional-prices.mjs'
 import {validatePrototypeCarrierHistory} from './prototype-local-commerce.mjs'
 import {validatePrototypeRegions} from './prototype-international.mjs'
+import {validateLocalHouseholdEconomy} from './prototype-household-economy.mjs'
 import {validatePrototypeInvestment} from './prototype-investment.mjs'
 import {validatePrototypeCivilizationHistory} from './prototype-civilization-history.mjs'
 import {validatePrototypeScience} from './prototype-science.mjs'
@@ -56,6 +57,7 @@ function validateState(state){
  validatePrototypeScience(world)
  validatePrototypeCivilizationHistory(world)
  validatePrototypeInvestment(world)
+ validateLocalHouseholdEconomy(world,snap)
  validateRegionalPriceEvidence(world,snap)
  validatePrototypeCarrierHistory(world)
  validatePrototypeRegions(world)

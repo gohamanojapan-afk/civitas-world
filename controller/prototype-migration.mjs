@@ -1,6 +1,7 @@
 // SM03 §§16–19: voluntary, adjacent-tile moves, completed within the annual
 // step. Admission is conservative: same sovereign or both unowned, not an
 // inferred immigration right from a trade treaty. No forced evacuation.
+import {localMarketAttraction} from './prototype-household-economy.mjs'
 import {migrationPush,migrationDestinationUtility,constrainedMigration,stochasticPopulationRound} from '../engine/src/models/sm03.mjs'
 import {proportionalIntegerAllocation} from '../engine/src/models/sm08.mjs'
 import {seededScenarioDraw as draw} from './seeded-draw.mjs'
@@ -12,7 +13,7 @@ export function planPrototypeMigration(world,ledger){
  const physical=world.prototypeTransportLinks===undefined?null:new Map(world.prototypeTransportLinks.map(r=>[r.id,r.capacity]))
  const war=new Set((world.entities.wars??[]).filter(x=>x.status==='active').flatMap(x=>x.parties)),usedCapacity=new Map()
  const values=t=>[t.annualSocial.prosperity,Number(!t.annualSocial.foodDisrupted),war.has(t.legalOwnerId)?0:1,t.annualSocial.government.institutionTrust]
- const utility=(t,cost)=>migrationDestinationUtility(values(t),[.35,.35,.20,.10],cost)
+ const utility=(t,cost)=>world.prototypeHouseholdEconomy&&world.year>0?migrationDestinationUtility([...values(t),localMarketAttraction(world,t)],[.30,.30,.20,.10,.10],cost):migrationDestinationUtility(values(t),[.35,.35,.20,.10],cost)
  const copy=g=>{if(!copies.has(g.id))copies.set(g.id,{...g,cohorts:[...g.cohorts]});return copies.get(g.id)}
  for(const t of world.tiles){
   const n=ledger.population.get(t.id),p=t.annualSocial
