@@ -19,6 +19,8 @@ export function summarizeEmergence(audit,opening,closing,snapshot,requests,excha
   const key=closing.annualChronicle[i].kind??'unspecified'
   kinds[key]=(kinds[key]??0)+1
  }
+ const foodEvidence=closing.tiles.map(t=>t.annualFoodEvidence).filter(e=>e?.year===closing.year)
+ const annualFood=foodEvidence.length===closing.tiles.length&&foodEvidence.length?{demand:sum(foodEvidence.map(e=>e.demand)),harvest:sum(foodEvidence.map(e=>e.harvest)),consumed:sum(foodEvidence.map(e=>e.consumed)),unmet:sum(foodEvidence.map(e=>e.unmet)),discarded:sum(foodEvidence.map(e=>e.discarded)),shortageTiles:foodEvidence.filter(e=>e.unmet>0).length,foodShortageDeaths:sum(closing.tiles.map(t=>t.annualVitalEvidence?.shortageDeaths??0))}:null
  const entityCounts=Object.fromEntries(['nations','settlements','industries','markets','currencies','firms','banks','religions','technologies','civilizations'].map(k=>[k,registry(closing,k).length]))
  const activeCounts=Object.fromEntries(['nations','industries','markets','currencies','firms','banks'].map(k=>[k,registry(closing,k).filter(r=>r.status==='active').length]))
  return {
@@ -26,6 +28,6 @@ export function summarizeEmergence(audit,opening,closing,snapshot,requests,excha
   barter:summarizeBarter(audit.barter),
   finance:{enterprise:{status:audit.enterprise.status,...audit.enterprise.summary()},bank:{status:audit.bank.status,eligibleCurrencies:audit.bank.eligibleCurrencies,formation:audit.bank.formation.summary(),renewal:audit.bank.renewal.summary()}},
   opening:{industries:registry(opening,'industries').length,currencies:registry(opening,'currencies').length,circulationRows:(opening.commodityCirculation??[]).length},
-  committed:{entityCounts,activeCounts,population:sum(snapshot.population.values()),births:sum(requests.map(r=>r.realized?.births??0)),deaths:sum(requests.map(r=>r.realized?.deaths??0)),tradeExchanges:exchanges.length,tradeFood:sum(exchanges.map(x=>x.food)),tradeGoods:sum(exchanges.map(x=>x.goods)),eventKinds:kinds}
+  committed:{entityCounts,activeCounts,population:sum(snapshot.population.values()),births:sum(requests.map(r=>r.realized?.births??0)),deaths:sum(requests.map(r=>r.realized?.deaths??0)),tradeExchanges:exchanges.length,tradeFood:sum(exchanges.map(x=>x.food)),tradeGoods:sum(exchanges.map(x=>x.goods)),...(annualFood?{annualFood}:{}),eventKinds:kinds}
  }
 }

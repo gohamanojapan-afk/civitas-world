@@ -153,7 +153,8 @@
     "GEO-03/09 reuse existing real archive acquisition and GEO builders in one isolated complete bundle preparation in existing geo-03 workflow, then load all references and activate initial partition; no restricted bundle publication. Full archive CI pending (c7d39e968c36a562f6bf6216355dade4dde897dc).",
     "GEO-01–09 complete real-source local bundle preparation and load verified CI 47800113263: 29136 tiles, 3405 regions, 16397 basins, 100002 nodes, 300000 edges, 130373 mineral associations, no restricted publication. Two-year basin controller and 56-tile initial partition changes verified. Numerical CI 47801791764 success with 28566 active tiles, ten years, year-five restart, mobility and 5155 settlements; browser 47801791644 and Pages 47801787367 success. Prior cross-line errors resolved.",
     "GEO-09 final combined actual-reference autonomous year added to existing GEO-03 workflow (0a8759ea531c30d478a48a4a9f211aa19db70693), using already implemented geographic economy/settlement/mobility, no new model policies. Pending result.",
-    "GEO-09 final actual-reference autonomous year CI 47826232880 completed/success: 28566 active tiles, 16397 basins, 4621 scenario deposits, 81214 transport links, 1187 settlements, 28549 ms. Exact revision Pages 47826230014 superseded/cancelled; subsequent integrated Pages 47993185173 success on 454c4d6. GEO-01–09 practical local personal-use implementation accepted for integrated development; restricted data not published, historical amounts provisional; latest combined regression remains integrated scope."
+    "GEO-09 final actual-reference autonomous year CI 47826232880 completed/success: 28566 active tiles, 16397 basins, 4621 scenario deposits, 81214 transport links, 1187 settlements, 28549 ms. Exact revision Pages 47826230014 superseded/cancelled; subsequent integrated Pages 47993185173 success on 454c4d6. GEO-01–09 practical local personal-use implementation accepted for integrated development; restricted data not published, historical amounts provisional; latest combined regression remains integrated scope.",
+    "Integrated 234: actual annual hunger/harvest/import/export evidence; need-aware and capacity-limited food commerce, preserving political permissions, payment and ledger conservation; matched three-arm 64-tile 100-year verification."
   ],
   "unverified": [
     "semantic classification",
@@ -302,10 +303,43 @@
   },
   "vitalAndIrrigation": {
     "batch": 233,
-    "status": "implemented; 6 focused local tests and syntax checks passed; remote verification pending",
+    "status": "233 numerical 894/894, focused 7/7, browser and Pages passed; full-world 100-year run still in progress when 234 started",
     "scope": "New-world age-specific fertility and natural mortality, famine fertility reduction, actual cause accounting, public river-contact proxy with shared annual rainfall runoff budgets; sample the same four actual fixed regions in matched 64-tile scenarios. Legacy saves retain previous vital and water modes. Local basin topology takes priority and new water mode fixes rainfall/demand unit consistency.",
     "vitalParameters": "Default profile is synthetic: annual per-woman ages 15-19 .10,20-24 .22,25-29 .24,30-34 .208,35-39 .14,40-44 .052 (sum 4.8); hazards age0 .18,1-4 .060,5-14 .009,15-39 .008,40-49 .015,50-59 .030,60-69 .054,70-74 .096,75+ .18. SM03 §49 candidate crude rates guide initial calibration, not target population. Births scaled by actual projected annual food adequacy. Natural/shortage/war competing hazard events preserved separately.",
     "waterPolicy": "Natural Earth 1:50m hydro-links intersection only (not discharge/topology), each feature gets 5% runoff × 10% withdrawable fraction of non-farm reference-tile precip; duplicate contacts do not duplicate rainfall; proportional shared water allocation capped by own unmet demand and 65% primitive access, rising with irrigation adoption. No unconditional water boost, no lake/saline inference, no double allocation with local basins; mm·km². Not a measured hydrologic model.",
-    "verification": "Paired targeted 64-tile test and full-world long run; numerical and browser regression; legacy 231/232 controls kept."
+    "verification": {
+      "revision": "82ebaff7968f20cb12ae6e646e01db85043cce08",
+      "numerical": 50578341984,
+      "focused": 50578342182,
+      "browser": 50578341956,
+      "pages": 50578340488,
+      "longWorld": 50578341946,
+      "year10": {
+        "population": 2655612,
+        "births": 89612,
+        "deaths": 91051,
+        "settlements": 5624,
+        "firms": 526,
+        "banks": 6,
+        "currencies": 15,
+        "foodTradeKcal": 73909172,
+        "openingStockDeficitKcal": 583690904319,
+        "openingStockSurplusKcal": 1409000714744
+      },
+      "targetedYear100": [
+        2403,
+        2326,
+        794,
+        0
+      ]
+    }
+  },
+  "foodCommerce": {
+    "batch": 234,
+    "status": "source and matched comparison added; remote validation pending",
+    "baseline": "82ebaff7968f20cb12ae6e646e01db85043cce08",
+    "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, reduces forecasted reserve need (not stock). Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
+    "observation": "Annual actual consumption and unmet demand, crop output, spoilage, imports/exports, regional settlements and residents; reserve gap is not hunger. Compare matched actual reference regions, full-world 10/100 separately.",
+    "remaining": "Review observed actual hunger, deprivation deaths, trade volumes, and population; no assumed improvement; preserve political barriers and assess further food storage, payment and market constraints."
   }
 }

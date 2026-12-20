@@ -23,13 +23,15 @@ export function observePopulationRegions(state,samples){
  const {world,ledgerCheckpoint}=state,ledger=ledgerCheckpoint.state,byTile=new Map()
  const rows=samples.map(s=>{
   const {tileIds,...metadata}=s
-  const row={...metadata,tiles:tileIds.length,population:0,ages:[0,0,0,0],births:0,deaths:0,incoming:0,outgoing:0,foodStock:0,harvest:0,consumed:0,discarded:0,cultivatedKm2:null,naturalDeaths:null,shortageDeaths:null,warDeaths:null,waterDemand:null,waterAvailable:null,irrigationWater:null,riverContactTiles:null,foodDemand:null}
+  const row={...metadata,tiles:tileIds.length,population:0,ages:[0,0,0,0],births:0,deaths:0,incoming:0,outgoing:0,foodStock:0,harvest:0,consumed:0,discarded:0,cultivatedKm2:null,naturalDeaths:null,shortageDeaths:null,warDeaths:null,waterDemand:null,waterAvailable:null,irrigationWater:null,riverContactTiles:null,foodDemand:null,foodUnmet:null,foodImports:null,foodExports:null,settlements:0,settlementPopulation:0}
   for(const id of tileIds){if(byTile.has(id)||!ledger.population.has(id)||!ledger.food.has(id))throw new RangeError('invalid sample tile');byTile.set(id,row);row.population+=ledger.population.get(id);row.foodStock+=ledger.food.get(id)}
   return row
  })
  for(const t of world.tiles){const r=byTile.get(t.id);if(!r)continue;if(Number.isFinite(t.environment?.cultivatedKm2))r.cultivatedKm2=(r.cultivatedKm2??0)+t.environment.cultivatedKm2
+  const food=t.annualFoodEvidence;if(food?.year===world.year){r.foodUnmet=(r.foodUnmet??0)+food.unmet;r.foodImports=(r.foodImports??0)+food.imports;r.foodExports=(r.foodExports??0)+food.exports}
   const e=t.annualVitalEvidence;if(e){for(const k of ['naturalDeaths','shortageDeaths','warDeaths','waterDemand','waterAvailable','irrigationWater','foodDemand'])r[k]=(r[k]??0)+e[k];r.riverContactTiles=(r.riverContactTiles??0)+Number(e.riverContacts>0)}
  }
+ for(const c of world.entities.settlements??[]){const r=byTile.get(c.tileId);if(r&&!['ended','abandoned','destroyed'].includes(c.status)){r.settlements++;r.settlementPopulation+=c.population??0}}
  for(const g of world.entities.populationGroups){const r=byTile.get(g.tileId);if(!r)continue;if(!Array.isArray(g.cohorts))throw new RangeError('missing age cohorts');for(let i=0;i<g.cohorts.length;i++)r.ages[i<15?0:i<45?1:i<75?2:3]+=g.cohorts[i]}
  if(world.year>0){
   const entry=ledgerCheckpoint.journal.at(-1);if(!entry)throw new RangeError('missing annual population journal')

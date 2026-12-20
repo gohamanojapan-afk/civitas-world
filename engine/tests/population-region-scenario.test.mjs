@@ -5,7 +5,7 @@ import {initializeScenarioState,advanceScenarioState} from '../../controller/pro
 import {selectPopulationRegions,observePopulationRegions} from '../../controller/population-region-observation.mjs'
 test('same geography and seed: legacy, age only, storage and labor-limited correction, 100 years',async()=>{
  const geo=await loadFixedScenarioGeography()
- const settings={vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,globalSpread:true,activeTiles:128,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+ const settings={foodCommercePolicy:'legacy',vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,globalSpread:true,activeTiles:128,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
  const arms=[['legacy',{initialAgeProfile:'founders20',foodStoragePolicy:'legacy',farmAreaPolicy:'fixed'}],['age-only',{foodStoragePolicy:'legacy',farmAreaPolicy:'fixed'}],['age-and-storage',{farmAreaPolicy:'fixed'}],['corrected',{}]]
  for(const [arm,overrides] of arms){
  let s=initializeScenarioState(geo,{...settings,...overrides})

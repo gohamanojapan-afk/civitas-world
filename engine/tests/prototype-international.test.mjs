@@ -10,7 +10,7 @@ import {selectPopulationRegions,observePopulationRegions} from '../../controller
 import {seededScenarioDraw as draw} from '../../controller/seeded-draw.mjs'
 const geo=await loadFixedScenarioGeography()
 function fixture(){
- const s=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false})
+ const s=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false,foodCommercePolicy:'legacy'})
  const w=s.world,a=w.tiles[0],b=w.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
  assert.ok(b)
  w.entities.nations=[a,b].map((t,i)=>({id:'n'+i,tileIds:[t.id],governmentId:'g'+i,structure:'local-state',status:'active',foundingYear:0}))
@@ -201,14 +201,14 @@ test('local geographic bundle interfaces drive basin allocation, evidence-linked
  // datasets are small controlled topology/evidence fixtures, not real reserves.
  const earth=geo.earth,load=n=>JSON.parse(readFileSync(new URL('../../world/data/'+n+'-v1.json',import.meta.url),'utf8'))
  const climate=load('climate'),surface=load('surface-fractions'),hash=surface.earthSha256
- const initial=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false})
+ const initial=initializeScenarioState(geo,{international:true,activeTiles:12,majorEvents:false,foodCommercePolicy:'legacy'})
  const a=initial.world.tiles[0],b=initial.world.tiles.find(t=>a.neighbors.includes(t.id)&&t.neighbors.includes(a.id))
  assert.ok(b)
  const basins={source:'HydroBASINS v1c standard level 6',earthSha256:hash,basins:[{id:1,nextDown:2,areaKm2:1,upstreamAreaKm2:1},{id:2,nextDown:0,areaKm2:2,upstreamAreaKm2:3}],tiles:earth.tiles.map(t=>({id:t.id,basinIds:t.id===a.id?[1]:t.id===b.id?[2]:[]}))}
  const resources={earthSha256:hash,tiles:earth.tiles.map(t=>({id:t.id,coverage:'unknown',mineralOccurrenceIds:t.id===b.id?['fixture:ore']:t.id===initial.world.tiles[2].id?['fixture:second']:[],coalMineIds:[],petroleumAssessmentProvinceIds:[]}))}
  const physical={earthSha256:hash,edges:[{a:a.id,b:b.id,distanceKm:100}]},water={earthSha256:hash,nodes:[],edges:[],shore:[],permanentLandSurfaceReference:earth.tiles.map(t=>({id:t.id,surfaceReference:'land'}))}
  const runtime=createGeographyRuntime(earth,{datasets:{climate,'surface-fractions':surface,resources},basins,physical,water}),local={earth,runtime,adapter:createGeographyModelInputs(earth,runtime)}
- const s=initializeScenarioState(local,{international:true,activeTiles:12,majorEvents:false,geographicEconomy:true}),w=s.world
+ const s=initializeScenarioState(local,{international:true,activeTiles:12,majorEvents:false,foodCommercePolicy:'legacy',geographicEconomy:true}),w=s.world
  assert.equal(w.mineralDeposits.length,2);assert.ok(w.mineralDeposits.some(d=>d.tileId===b.id&&d.evidenceId==='fixture:ore'));assert.equal(new Set(w.mineralDeposits.map(d=>d.inventoryId)).size,2)
  assert.equal(w.waterBasins.length,2);assert.equal(w.prototypeTransportLinks.length,1);assert.equal(w.prototypeTransportLinks[0].capacity,500000)
  const ta=w.tiles.find(t=>t.id===a.id),tb=w.tiles.find(t=>t.id===b.id)

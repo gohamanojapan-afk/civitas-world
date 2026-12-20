@@ -1,3 +1,4 @@
+import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
 import {observeBarterOpening} from './barter-diagnostics.mjs'
 import {considerPrototypeOccupation,endPrototypeOccupations,updatePrototypeOccupationAdministration,registerPrototypeLiberationObjectives,recordPrototypeLiberationOutcomes} from './prototype-occupation.mjs'
 import {prototypeTransportCapacity} from './prototype-investment.mjs'
@@ -98,33 +99,55 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  const relations=new Map((world.internationalRelations??[]).map(r=>[r.id,r])),warPairs=new Set((world.entities.wars??[]).filter(w=>w.status==='active').map(w=>w.pairId))
  const tileById=new Map(world.tiles.map(t=>[t.id,t]))
  const usedCapacity=new Map(),domesticLinks=new Map(),exchangedPairs=new Set()
- const remainingCapacity=(a,b)=>Math.max(0,prototypeTransportCapacity(a,b,physical===null?1000000:physical.get(pair(a.id,b.id))??0)-(usedCapacity.get(pair(a.id,b.id))??0))
+ const policy=world.prototypeFoodCommerce,network=policy?.mode==='network'
+ if(policy&&!['need-aware','network'].includes(policy.mode))throw new RangeError('invalid food commerce policy')
+ const handling=network?createCommerceHandling(world,policy):null,edgeCaps=new Map()
  const reserveFor=t=>Math.ceil(ledger.population.get(t.id)*dailyEnergy*360)
+ const forecast=new Map(policy?world.tiles.map(t=>[t.id,foodCommerceForecast(t,ledger.population.get(t.id),world.year,policy.forecastShare)]):[])
+ const demandFor=(t,buffer)=>policy?foodCommerceNeed(buffer,food.get(t.id),forecast.get(t.id)):Math.max(0,buffer-food.get(t.id))
+ const totalForecastNeed=()=>world.tiles.reduce((n,t)=>n+BigInt(demandFor(t,reserveFor(t))),0n)
+ const initialForecastNeed=audit&&policy?totalForecastNeed():null
+ const remainingCapacity=(a,b)=>{
+  const k=pair(a.id,b.id)
+  if(!edgeCaps.has(k)){
+   const base=network?handling.edgeBase(a,b,physical===null?Number.MAX_SAFE_INTEGER:physical.get(k)??0):physical===null?1000000:physical.get(k)??0
+   const computed=prototypeTransportCapacity(a,b,base)
+   edgeCaps.set(k,network&&physical!==null?Math.min(computed,physical.get(k)??0):computed)
+  }
+  const left=Math.max(0,edgeCaps.get(k)-(usedCapacity.get(k)??0))
+  return network?Math.min(left,handling.routeLimit([a.id,b.id])):left
+ }
  const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
  const assess=(donor,recipient,capacity,details)=>{
   // Early communities may build a small food buffer instead of waiting
   // until acute shortage. Existing treaty/domestic rules remain unchanged.
   const buffer=t=>details.communityTrade?Math.ceil(reserveFor(t)*1.25):reserveFor(t)
-  const surplus=Math.max(0,food.get(donor.id)-buffer(donor)),demand=Math.max(0,buffer(recipient)-food.get(recipient.id))
-  const amount=Math.min(surplus,demand,capacity)
+  const surplus=Math.max(0,food.get(donor.id)-buffer(donor)),demand=demandFor(recipient,buffer(recipient))
+  const possible=Math.min(surplus,demand,capacity)
   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
   // Identical guard order; the first-exit label is only an observation.
-  const reason=!amount?(!surplus?'no-donor-food-surplus':!demand?'no-recipient-food-demand':!capacity?'no-transport-capacity':'invalid-food-flow'):!(goods.get(from)>0)?'no-payment-goods':!goods.has(to)?'missing-goods-destination':!ledger.inTransit.has(transit)?'missing-transit-account':null
-  return {amount,from,to,transit,reason}
+  const reason=!possible?(!surplus?'no-donor-food-surplus':!demand?'no-recipient-food-demand':!capacity?'no-transport-capacity':'invalid-food-flow'):!(goods.get(from)>0)?'no-payment-goods':!goods.has(to)?'missing-goods-destination':!ledger.inTransit.has(transit)?'missing-transit-account':null
+  const payment=reason?{amount:0,goods:0}:network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from),policy.maxKcalPerGoods):{amount:possible,goods:1}
+  return {...payment,from,to,transit,reason}
  }
  const exchange=(donor,recipient,capacity,details,route)=>{
   const mode=route.length>2?'transit':details.communityTrade?'community':details.domestic?'domestic':'international'
-  const {amount,from,to,transit,reason}=assess(donor,recipient,capacity,details)
+  const {amount,goods:payment,from,to,transit,reason}=assess(donor,recipient,network?Math.min(capacity,handling.routeLimit(route)):capacity,details)
   if(reason){audit?.attempt(mode,reason);return false}
   audit?.attempt(mode,'exchanged')
-  operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:1})
-  food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-1);goods.set(to,goods.get(to)+1)
+  operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:payment})
+  food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-payment);goods.set(to,goods.get(to)+payment)
+  if(network)handling.spend(route,amount)
   for(let i=1;i<route.length;i++){const key=pair(route[i-1],route[i]);usedCapacity.set(key,(usedCapacity.get(key)??0)+amount)}
   exchangedPairs.add(pair(donor.id,recipient.id))
-  exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:1,...details,...(route.length>2?{routeTileIds:route}: {})})
+  exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:payment,...details,...(route.length>2?{routeTileIds:route}: {})})
   return true
  }
- const borders=physical===null?[...neighbors(world)]:world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
+ // A treaty permits eligible reciprocal boundary edges, not only the first
+ // representative edge between two sovereigns. Preserve legacy selection.
+ const fullBorders=[]
+ if(network&&physical===null)for(const a of world.tiles)for(const id of a.neighbors){const b=tileById.get(id);if(b&&a.id<id&&b.neighbors.includes(a.id)&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId)fullBorders.push([pair(a.legalOwnerId,b.legalOwnerId),[a,b]])}
+ const borders=physical===null?(network?fullBorders:[...neighbors(world)]):world.prototypeTransportLinks.map(link=>{const a=tileById.get(link.a),b=tileById.get(link.b);return a&&b&&a.legalOwnerId&&b.legalOwnerId&&a.legalOwnerId!==b.legalOwnerId?[pair(a.legalOwnerId,b.legalOwnerId),[a,b]]:null}).filter(Boolean)
  // Domestic exchange is a separate opt-in policy: only reciprocal adjacent
  // links inside the same effective sovereign, with the same physical capacity
  // and conserved settlement. International treaty routes retain priority.
@@ -154,6 +177,11 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    }
   }
  }
+ // Within the authorized route queue, acute predicted need takes precedence.
+ // Sort once using opening forecasts; no fictional purchases are inserted.
+ if(policy){const severity=t=>{const reserve=reserveFor(t);return reserve?demandFor(t,reserve)/reserve:0},scores=new Map(world.tiles.map(t=>[t.id,severity(t)]))
+  const priority=k=>k===null?1:k==='community-exchange'?2:0
+  borders.sort((x,y)=>priority(x[0])-priority(y[0])||Math.max(scores.get(y[1][0].id),scores.get(y[1][1].id))-Math.max(scores.get(x[1][0].id),scores.get(x[1][1].id))||pair(...x[1].map(t=>t.id)).localeCompare(pair(...y[1].map(t=>t.id))))}
  for(const [k,[a,b]] of borders){
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
@@ -184,13 +212,14 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    if(food.get(id)<=reserveFor(donor))break
    if(!remainingCapacity(donor,middle))continue
    for(const recipient of domesticLinks.get(middle.id)??[]){
-    if(recipient===donor||adjacent.has(recipient.id)||exchangedPairs.has(pair(id,recipient.id))||food.get(recipient.id)>=reserveFor(recipient))continue
+    if(recipient===donor||adjacent.has(recipient.id)||exchangedPairs.has(pair(id,recipient.id))||demandFor(recipient,reserveFor(recipient))===0)continue
     const capacity=Math.min(remainingCapacity(donor,middle),remainingCapacity(middle,recipient))
     if(capacity)exchange(donor,recipient,capacity,{treatyId:null,domestic:true,sovereignId:donor.legalOwnerId},[id,middle.id,recipient.id])
     if(food.get(id)<=reserveFor(donor)||!remainingCapacity(donor,middle))break
    }
   }
  }
+ if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
  return {operations,exchanges,food}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})

@@ -18,8 +18,8 @@ const settings={international:true,domesticTrade:true,communityTrade:true,commod
 let s=initializeScenarioState(geo,settings)
 const ids=s.world.tiles.map(t=>t.id).sort(),years=100
 assert.equal(ids.length,28566)
-assert.equal(s.scenario.settings.initialAgeProfile,'distributed');assert.equal(s.scenario.settings.foodStoragePolicy,'bounded');assert.equal(s.scenario.settings.farmAreaPolicy,'labor-limited');assert.equal(s.scenario.settings.vitalRatesPolicy,'age-specific');assert.equal(s.scenario.settings.waterSupplyPolicy,'river-proxy')
-console.log(JSON.stringify({demographyFoodPolicies:{initialAgeProfile:s.scenario.settings.initialAgeProfile,foodStoragePolicy:s.scenario.settings.foodStoragePolicy,foodStorageYears:s.scenario.settings.foodStorageYears,foodSpoilageRate:s.scenario.settings.foodSpoilageRate,farmAreaPolicy:s.scenario.settings.farmAreaPolicy,farmAreaPerWorkingAgeKm2:s.scenario.settings.farmAreaPerWorkingAgeKm2,vitalRatesPolicy:s.scenario.settings.vitalRatesPolicy,waterSupplyPolicy:s.scenario.settings.waterSupplyPolicy,riverRunoffShare:s.scenario.settings.riverRunoffShare,riverWithdrawableShare:s.scenario.settings.riverWithdrawableShare,riverPrimitiveAccess:s.scenario.settings.riverPrimitiveAccess}}))
+assert.equal(s.scenario.settings.initialAgeProfile,'distributed');assert.equal(s.scenario.settings.foodStoragePolicy,'bounded');assert.equal(s.scenario.settings.farmAreaPolicy,'labor-limited');assert.equal(s.scenario.settings.vitalRatesPolicy,'age-specific');assert.equal(s.scenario.settings.waterSupplyPolicy,'river-proxy');assert.equal(s.scenario.settings.foodCommercePolicy,'network')
+console.log(JSON.stringify({demographyFoodPolicies:{initialAgeProfile:s.scenario.settings.initialAgeProfile,foodStoragePolicy:s.scenario.settings.foodStoragePolicy,foodStorageYears:s.scenario.settings.foodStorageYears,foodSpoilageRate:s.scenario.settings.foodSpoilageRate,farmAreaPolicy:s.scenario.settings.farmAreaPolicy,farmAreaPerWorkingAgeKm2:s.scenario.settings.farmAreaPerWorkingAgeKm2,vitalRatesPolicy:s.scenario.settings.vitalRatesPolicy,waterSupplyPolicy:s.scenario.settings.waterSupplyPolicy,riverRunoffShare:s.scenario.settings.riverRunoffShare,riverWithdrawableShare:s.scenario.settings.riverWithdrawableShare,riverPrimitiveAccess:s.scenario.settings.riverPrimitiveAccess,foodCommercePolicy:s.scenario.settings.foodCommercePolicy,commerceForecastShare:s.scenario.settings.commerceForecastShare,commercePerWorkingAgeKcal:s.scenario.settings.commercePerWorkingAgeKcal,commerceMaxKcalPerGoods:s.scenario.settings.commerceMaxKcalPerGoods,commerceDistanceKmScale:s.scenario.settings.commerceDistanceKmScale}}))
 const dir=await mkdtemp(join(tmpdir(),'civitas-long-'))
 const start=performance.now(),ms=n=>Math.round(n)
 function counts(w){return {markets:(w.entities.markets??[]).length,industries:(w.entities.industries??[]).length,currencies:(w.entities.currencies??[]).length,firms:(w.entities.firms??[]).filter(f=>f.capitalReserveId).length,banks:(w.entities.banks??[]).filter(b=>b.kind==='commodity-savings-bank').length,states:(w.entities.nations??[]).filter(n=>n.status==='active').length,settlements:(w.entities.settlements??[]).length,liberationRecords:(w.entities.liberationRecords??[]).length,civilizations:(w.entities.civilizations??[]).length,authorityMoves:(w.entities.authorities??[]).reduce((n,a)=>n+(a.seatHistory??[]).length,0),events:w.annualChronicle.length}}
@@ -29,7 +29,9 @@ function validate(s,y){
  validatePrototypePoliticalState(s.world);validatePrototypeRegions(s.world)
  validateAnnualPopulationGroups(s.world,s.ledgerCheckpoint.state)
  const {population,food}=s.ledgerCheckpoint.state,p=s.scenario.settings
- for(const t of s.world.tiles){assert.ok(t.annualVitalEvidence&&Number.isSafeInteger(t.annualVitalEvidence.naturalDeaths)&&Number.isSafeInteger(t.annualVitalEvidence.shortageDeaths));assert.ok(food.get(t.id)<=Math.floor(population.get(t.id)*p.dailyEnergy*360*p.foodStorageYears));assert.ok(Number.isFinite(t.environment.cultivatedKm2)&&t.environment.cultivatedKm2>=0&&t.environment.cultivatedKm2<=t.historicalLandKm2*p.cultivatedFraction)}
+ let imports=0n,exports=0n
+ for(const t of s.world.tiles){const e=t.annualFoodEvidence;assert.equal(e.year,y);assert.ok(Object.values(e).every(v=>Number.isSafeInteger(v)&&v>=0));assert.equal(e.demand,e.consumed+e.unmet);imports+=BigInt(e.imports);exports+=BigInt(e.exports);assert.ok(t.annualVitalEvidence&&Number.isSafeInteger(t.annualVitalEvidence.naturalDeaths)&&Number.isSafeInteger(t.annualVitalEvidence.shortageDeaths));assert.ok(food.get(t.id)<=Math.floor(population.get(t.id)*p.dailyEnergy*360*p.foodStorageYears));assert.ok(Number.isFinite(t.environment.cultivatedKm2)&&t.environment.cultivatedKm2>=0&&t.environment.cultivatedKm2<=t.historicalLandKm2*p.cultivatedFraction)}
+ assert.equal(imports,exports)
  validatePrototypeFinance(s.world,s.ledgerCheckpoint.state);validatePrototypeEnterprises(s.world,s.ledgerCheckpoint.state)
  validatePrototypeCivilizationHistory(s.world)
 }
@@ -41,6 +43,7 @@ try{
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
   assert.equal(emergence.schema,'civitas-emergence-v2')
+  const e=emergence.committed.annualFood,c=emergence.barter.commerce;assert.ok(e&&c);assert.equal(BigInt(e.demand),BigInt(e.consumed)+BigInt(e.unmet));assert.ok(BigInt(c.handlingUsed)<=BigInt(c.handlingBudget));assert.ok(BigInt(c.forecastDeficitAfter)<=BigInt(c.forecastDeficitBefore))
   assert.equal(Object.values(emergence.barter.direct).reduce((n,r)=>n+(r.outcomes.exchanged??0),0)+(emergence.barter.transit.outcomes.exchanged??0),emergence.committed.tradeExchanges)
   console.log(JSON.stringify({emergenceDiagnostics:emergence}))
   assert.equal(s.world.year,y)

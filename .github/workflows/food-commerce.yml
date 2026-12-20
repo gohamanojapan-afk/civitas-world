@@ -1,0 +1,14 @@
+name: Food commerce focused verification
+on:
+  push:
+    paths: ['controller/prototype-core.mjs', 'controller/prototype-food-commerce.mjs', 'controller/prototype-international.mjs', 'controller/annual-tile-agriculture.mjs', 'controller/emergence-diagnostics.mjs', 'controller/population-region-observation.mjs', 'engine/tests/prototype-food-commerce*.test.mjs', 'engine/tests/food-commerce-scenario.test.mjs', '.github/workflows/food-commerce.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/prototype-food-commerce-policy.test.mjs engine/tests/prototype-food-commerce.test.mjs engine/tests/food-commerce-scenario.test.mjs

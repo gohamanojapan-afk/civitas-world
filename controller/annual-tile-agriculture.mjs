@@ -129,6 +129,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  // All ledger operations are finished. Reuse one isolated closing snapshot
  // for read-only consumers instead of cloning each physical map repeatedly.
  const finalSnapshot=ledger.snapshot(),tileProposals=proposal.proposals.map((p,i)=>({...p,id:regions[i].id}))
+ // Last committed harvest, consumption, realized shipment and opening population
+ // are the only inputs used for next year's forecast. It never creates stock.
+ if(state.scenario?.settings?.foodCommercePolicy!==undefined){
+  const amounts=new Map(),add=(id,k,n)=>{const r=amounts.get(id)??{imports:0,exports:0};r[k]=count(r[k]+n,k);amounts.set(id,r)}
+  for(const x of exchanges){add(x.donor,'exports',x.food);add(x.recipient,'imports',x.food)}
+  const evidence=new Map(tileProposals.map((p,i)=>{const r=regions[i],demand=Math.ceil(p.projection.demand),harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed;return [p.id,{year:nextYear,openingPopulation:p.next.population-r.realized.births+r.realized.deaths,harvest,demand,consumed,unmet:demand-consumed,discarded:r.realized.discarded,...(amounts.get(p.id)??{imports:0,exports:0})}]}))
+  for(const t of nextWorld.tiles)if(evidence.has(t.id))t.annualFoodEvidence=evidence.get(t.id)
+ }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  mark('physicalAndPopulationUpdate')
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)

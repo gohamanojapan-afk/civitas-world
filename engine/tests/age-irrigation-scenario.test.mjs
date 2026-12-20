@@ -9,7 +9,7 @@ import {planPublicRiverIrrigation} from '../../controller/prototype-river-irriga
 // This is a separate bounded scenario, not a checkpoint of the full world.
 test('actual reference-region 100-year matched controls: batch 232, age rates, age rates plus river irrigation',async()=>{
  const geo=await loadFixedScenarioGeography(),sampleReferenceRegions=['region:181','region:2761','region:873','region:3086']
- const settings={international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,globalSpread:true,activeTiles:64,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+ const settings={foodCommercePolicy:'legacy',international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,globalSpread:true,activeTiles:64,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
  const arms=[['batch232',{vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only'}],['vital-rates',{waterSupplyPolicy:'rain-only'}],['vital-and-irrigation',{}]]
  for(const [arm,overrides] of arms){
   let s=initializeScenarioState(geo,{...settings,...overrides},{sampleReferenceRegions})

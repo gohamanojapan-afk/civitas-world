@@ -18,12 +18,16 @@ import {planPublicRiverIrrigation} from './prototype-river-irrigation.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',vitalRatesPolicy:'age-specific',waterSupplyPolicy:'river-proxy',riverRunoffShare:.05,riverWithdrawableShare:.1,riverPrimitiveAccess:.65,foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',foodCommercePolicy:'network',commerceForecastShare:.85,commercePerWorkingAgeKcal:120000,commerceMaxKcalPerGoods:1000000,commerceDistanceKmScale:100,vitalRatesPolicy:'age-specific',waterSupplyPolicy:'river-proxy',riverRunoffShare:.05,riverWithdrawableShare:.1,riverPrimitiveAccess:.65,foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
  if(p.activeTiles<2||p.activeTiles>29136||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
+ if(!['legacy','need-aware','network'].includes(p.foodCommercePolicy))throw new RangeError('food commerce policy')
+ fraction(p.commerceForecastShare,'commerce harvest forecast share')
+ for(const k of ['commercePerWorkingAgeKcal','commerceMaxKcalPerGoods'])count(p[k],k)
+ if(!p.commerceMaxKcalPerGoods||!(nonnegative(p.commerceDistanceKmScale,'commerce distance scale')>0))throw new RangeError('commerce capacity policy')
  if(!['age-specific','legacy'].includes(p.vitalRatesPolicy)||!['river-proxy','rain-only'].includes(p.waterSupplyPolicy))throw new RangeError('scenario vital/water policy')
  for(const k of ['riverRunoffShare','riverWithdrawableShare','riverPrimitiveAccess'])fraction(p[k],k)
  if(!['distributed','founders20'].includes(p.initialAgeProfile)||!['bounded','legacy'].includes(p.foodStoragePolicy)||!['labor-limited','fixed'].includes(p.farmAreaPolicy))throw new RangeError('scenario demographic/food policy')
@@ -75,6 +79,7 @@ export function initializeScenarioState(geography,settings={}, {sampleReferenceR
  })
  const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=initialScenarioCohorts(population,p.initialAgeProfile,draw(p.seed,0,id,sex,'initial-cohort'));return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
+ if(p.international&&p.foodCommercePolicy!=='legacy')world.prototypeFoodCommerce={mode:p.foodCommercePolicy,forecastShare:p.commerceForecastShare,perWorkingAgeKcal:p.commercePerWorkingAgeKcal,maxKcalPerGoods:p.commerceMaxKcalPerGoods,distanceKmScale:p.commerceDistanceKmScale}
  if(p.domesticTrade)world.prototypeDomesticTrade=true
  if(p.communityTrade)world.prototypeCommunityTrade=true
  if(p.commodityMoney)world.prototypeCommodityMoney=true
@@ -94,7 +99,7 @@ export function planScenarioYear(state,geography){
  if(state.scenario?.kind!=='provisional-fixed-earth-demo-v1'||state.scenario.referenceSource!==geography.earth.source)throw new RangeError('scenario geography mismatch')
  // Pre-policy checkpoints retain historical food/farm semantics on resume;
  // founder cohorts already stored in the save are never reinitialized.
- const p=config({foodStoragePolicy:'legacy',farmAreaPolicy:'fixed',vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',...state.scenario.settings}),year=state.world.year,ledger=state.ledgerCheckpoint.state
+ const p=config({foodStoragePolicy:'legacy',farmAreaPolicy:'fixed',vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',foodCommercePolicy:'legacy',...state.scenario.settings}),year=state.world.year,ledger=state.ledgerCheckpoint.state
  validateGeographicEconomy(state.world,geography)
  const barter=p.international?planPrototypeBarter(state.world,ledger,p.dailyEnergy):{operations:[],food:ledger.food}
  const migration=state.world.prototypePopulationMobility?planPrototypeMigration(state.world,ledger):{operations:[],moves:[],population:ledger.population,groups:state.world.entities.populationGroups}
