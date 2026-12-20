@@ -1,6 +1,7 @@
 // SM05 enterprise operating rights, distinct from the physical stock ledger.
 // Explicitly authorized formations; do not fabricate a financial forecast.
 // A firm is an operator, not necessarily the owner of its plant or inventory.
+import {goodsScale} from './prototype-goods-units.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {evaluateFirmFormation} from '../codex/src/industrial-transition-laws.mjs'
 import {assessFirmDistress} from '../codex/src/firm-food.mjs'
@@ -17,6 +18,7 @@ function record(w,t,firm,kind,law,extra={}){
 // inferred private owner. Market receipts are observed food-energy units;
 // the 75% cost share is a deliberately simple forecast, not measured costs.
 export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges,audit){
+ const scale=goodsScale(w)
  const operations=[],requests=[]
  if(!w.prototypeCommunityEnterprise){if(audit)audit.status='disabled';return {operations,requests,next:snapshot}}
  const industries=w.entities.industries??[]
@@ -36,10 +38,10 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges,a
   if(firm.status!=='active'||!firm.capitalReserveId)continue
   const industry=industryById.get(firm.industryId),t=tiles.get(firm.tileId),source='goods:'+firm.tileId
   const held=snapshot.industrialInventory?.get(firm.capitalReserveId),stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
-  if(!industry||!t||communities.get(t.id)!==firm.communityOwnerId||!(actual.get(industry.recipeId)>0)||!(receipts.get(t.id)>=4)||stock<4||!Number.isSafeInteger(held)||held<1||held>=10||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
+  if(!industry||!t||communities.get(t.id)!==firm.communityOwnerId||!(actual.get(industry.recipeId)>0)||!(receipts.get(t.id)>=4)||stock<4*scale||!Number.isSafeInteger(held)||held<scale||held>=10*scale||!(t.annualSocial?.government?.institutionTrust>=.5)||t.effectiveControllerId!==t.legalOwnerId)continue
   validateInKind(firm,snapshot)
-  operations.push({kind:'moveIndustrialStock',from:source,to:firm.capitalReserveId,amount:1},{kind:'postBalanceSheet',account:firm.accountId,assets:BigInt(held+1),liabilities:0n,equity:BigInt(held+1)})
-  available.set(source,stock-1)
+  operations.push({kind:'moveIndustrialStock',from:source,to:firm.capitalReserveId,amount:scale},{kind:'postBalanceSheet',account:firm.accountId,assets:BigInt(held+scale),liabilities:0n,equity:BigInt(held+scale)})
+  available.set(source,stock-scale)
  }
  for(const industry of industries){
   const t=tiles.get(industry.tileId),source='goods:'+industry.tileId,owner=communities.get(industry.tileId),revenue=receipts.get(industry.tileId)??0
@@ -52,12 +54,12 @@ export function planPrototypeCommunityEnterprises(w,snapshot,results,exchanges,a
   if(!(t.annualSocial?.government?.institutionTrust>=.5)){audit?.record('institutional-trust');continue}
   if(t.effectiveControllerId!==t.legalOwnerId){audit?.record('control-mismatch');continue}
   const stock=available.get(source)??snapshot.industrialInventory?.get(source)??0
-  if(stock<(w.prototypeCommunityTrade===true?2:3)){audit?.record('insufficient-retained-goods');continue} // retain at least one actual good for circulation
+  if(stock<(w.prototypeCommunityTrade===true?2:3)*scale){audit?.record('insufficient-retained-goods');continue} // retain at least one actual good for circulation
   const firmId=uid('community-firm',industry.id,w.year+1),accountId=uid('in-kind-capital',firmId),reserve=uid('capital-goods',firmId)
   if(snapshot.accounts.has(accountId)||snapshot.industrialInventory.has(reserve)){audit?.record('capital-identity-collision');continue}
   const cost=Math.floor(revenue*.75)
-  operations.push({kind:'capitalizeIndustrialGoods',from:source,reserve,amount:1,account:accountId})
-  available.set(source,stock-1);operated.add(industry.id)
+  operations.push({kind:'capitalizeIndustrialGoods',from:source,reserve,amount:scale,account:accountId})
+  available.set(source,stock-scale);operated.add(industry.id)
   requests.push({id:uid('community-firm-decision',firmId),kind:'form',approved:true,industryId:industry.id,firmId,accountId,demandRef:uid('observed-exchange',t.id,w.year),skillsRef:industry.id,institutionPermits:true,revenue,materials:cost,wages:0,other:0,depreciation:0,capitalReserveId:reserve,communityOwnerId:owner,forecastUnit:'food-energy-equivalent',forecastCostShare:.75})
   audit?.record('proposed')
  }
@@ -93,7 +95,7 @@ export function applyPrototypeEnterprises(w,snapshot,requests=[]){
   if(!industry||!t||!account)throw RangeError('missing enterprise references')
   validateInKind(f,snapshot)
   if(f.capitalReserveId!==undefined){
-   const capital=snapshot.industrialInventory.get(f.capitalReserveId),prior=f.capitalGoods??1
+   const capital=snapshot.industrialInventory.get(f.capitalReserveId),prior=f.capitalGoods??goodsScale(w)
    f.capitalGoods=capital
    if(capital>prior)record(w,t,f,'firm-capital-expanded',{lawId:'prototype-retained-in-kind-capital'},{capitalGoods:capital,contributedGoods:capital-prior})
   }

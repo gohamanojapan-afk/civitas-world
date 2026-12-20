@@ -1,6 +1,7 @@
 // SM05: persistent productive activity and markets derived from realized flows.
 // Does not create firms, financial assets, money, or additional stock.
 // Called only after the existing annual ledger has accepted all operations.
+import {goodsCurrencyUnit} from './prototype-goods-units.mjs'
 import {evaluateIndustrialTransition} from '../codex/src/industrial-transition-laws.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
 const uid=(...parts)=>JSON.stringify(parts)
@@ -94,7 +95,7 @@ export function applyPrototypeCommodityMoney(w,exchanges,enabled){
   // Existing annual event scale reused provisionally; eligibility is explicit.
   const law=assessMoneyFormation({candidateCurrencyId,assessmentRef:uid('commodity-circulation',id,w.year),coefficientRef:'prototype-commodity-money-v1',base:.03,utility,sensitivity:1,threshold:.5,trade:1,barterInefficiency:1,trust,fiscalDemand:0,storeOfValue:1,settlementTechnology:p.social[0],conditions:[{id:'observed-onward-commodity-circulation',met:true}]})
   if(!selectRuntimeProposal({candidates:[{kind:'money',law,effect:'propose-money-formation'}],years:1,uniform:draw(w.seed,w.year,id,'commodity-money')}).selected)continue
-  currency={id:candidateCurrencyId,originTileId:id,kind:'commodity-goods',unit:'existing-goods-item',formedYear:w.year,lastCirculationYear:w.year,status:'active',createsNewStock:false}
+  currency={id:candidateCurrencyId,originTileId:id,kind:'commodity-goods',unit:goodsCurrencyUnit(w),formedYear:w.year,lastCirculationYear:w.year,status:'active',createsNewStock:false}
   rows.push(currency);byTile.set(id,currency)
   record(w,tile,'commodity-money-formed',currency.id,law,{physicalStockCreated:0})
  }
@@ -108,14 +109,14 @@ export function applyPrototypeCommoditySettlement(w,exchanges,enabled){
  const markets=w.entities.markets??[]
  for(const m of markets)if(m.commoditySettlement!==undefined)m.commoditySettlement=null
  if(!enabled)return
- const currencies=new Map((w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit==='existing-goods-item'&&c.status==='active'&&c.formedYear<w.year).map(c=>[c.originTileId,c]))
+ const currencies=new Map((w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit===goodsCurrencyUnit(w)&&c.status==='active'&&c.formedYear<w.year).map(c=>[c.originTileId,c]))
  const byId=new Map(markets.map(m=>[m.id,m]))
  for(const x of exchanges){
   const a=currencies.get(x.donor),b=currencies.get(x.recipient)
   if(!a||!b)continue
   const m=byId.get(uid('barter-market',...[x.donor,x.recipient].sort()))
   if(!m||m.lastExchangeYear!==w.year||!Number.isSafeInteger(x.goods)||x.goods<=0||!Number.isSafeInteger(x.food)||x.food<=0)throw RangeError('unverified commodity settlement')
-  const s=m.commoditySettlement??={year:w.year,unit:'existing-goods-item',currencyIds:[a.id,b.id].sort(),goods:0,food:0}
+  const s=m.commoditySettlement??={year:w.year,unit:goodsCurrencyUnit(w),currencyIds:[a.id,b.id].sort(),goods:0,food:0}
   s.goods+=x.goods;s.food+=x.food
   if(!Number.isSafeInteger(s.goods)||!Number.isSafeInteger(s.food)||s.goods>m.annualGoods||s.food>m.annualFood)throw RangeError('commodity settlement exceeds verified exchange')
  }

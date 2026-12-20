@@ -3,7 +3,8 @@
 // SM04 §§27,31,32: reuse foodPriceAfter, foodTradeMargin; use physical opening
 // supply and previous committed harvest only. Nutritional need is distinct
 // from affordable purchase. Quotes never mint goods or food.
-import {roadFundId} from './prototype-corridor-commerce.mjs'
+import {goodsScale} from './prototype-goods-units.mjs'
+import {roadFundId,foodFirstRoadAllocation} from './prototype-corridor-commerce.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 import {foodPriceAfter,foodTradeMargin} from '../engine/src/models/sm04.mjs'
 import {foodCommerceForecast,foodGoodsSettlement} from './prototype-food-commerce.mjs'
@@ -21,7 +22,7 @@ export function createRegionalPriceQuotes(world,ledger,dailyEnergy){
   const pop=ledger.population.get(t.id),demand=count(Math.ceil(pop*dailyEnergy*360),'annual price demand'),stock=ledger.food.get(t.id),prior=t.regionalPriceEvidence?.foodQuote??1
   const forecast=foodCommerceForecast(t,pop,world.year,world.prototypeFoodCommerce.forecastShare)
   const last=t.regionalPriceEvidence,volume=(last?.foodSold??0)+(last?.foodBought??0),value=(last?.goodsFromFoodSales??0)+(last?.goodsSpentOnFood??0)
-  const observed=volume>0&&value>0?value*base/volume:null
+  const observed=volume>0&&value>0?value*base/(volume*goodsScale(world)):null
   // At year zero no actual harvest is known. Empty tiles have no active
   // household market; their old indicative quote is retained, not a bid.
   const feedback=world.prototypeInformalTrade?.priceFeedback??0
@@ -51,7 +52,7 @@ export function pricedFoodSettlement({surplus,demand,capacity,availableGoods,fee
  return {amount:0,goods:0,reason:'no-price-margin'}
 }
 const fresh=(q,informal,corridor)=>({...q,...(corridor?{corridorFoodBought:0,corridorFoodSold:0,corridorFoodHandled:0,corridorSourceGoods:0,corridorGoodsSpent:0,corridorFreightGoods:0,corridorMarginGoods:0,corridorRoadFundsAdded:0,corridorPurchasingGoods:0,lifetimeCorridorFreightGoods:q.priorLifetimeCorridorFreightGoods}:{}),...(informal?{informalFoodSold:0,informalFoodBought:0,informalGoodsReceived:0,informalGoodsSpent:0,informalFreightQuoteWeighted:0}:{}),foodSold:0,foodBought:0,goodsFromFoodSales:0,goodsSpentOnFood:0,goodsFromCarrierServices:0,goodsProduced:0,mineralGoodsProduced:0,craftGoodsProduced:0})
-export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,results,closingStock,roadSpend=new Map()){
+export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,results,closingStock,roadSpend=new Map(),roadAllocation=new Map()){
  if(!quotes)return
  const rows=new Map([...quotes].map(([id,q])=>[id,fresh(q,world.prototypeInformalTrade,world.prototypeCorridorTrade)])),add=(id,k,n)=>{const r=rows.get(id);if(!r)throw RangeError('unknown regional price tile');r[k]=count(r[k]+n,k)}
  for(const x of exchanges){
@@ -68,7 +69,7 @@ export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,resul
    const path=x.routeTileIds,base=x.goods;let paid=base
    add(x.donor,'corridorFoodSold',x.food);add(x.donor,'corridorSourceGoods',base);add(x.recipient,'corridorFoodBought',x.food);add(x.recipient,'corridorGoodsSpent',x.buyerGoods)
    for(const [i,r] of x.corridorReceipts.entries()){
-    if(r.tileId!==path[i+1]||r.roadGoods>r.freightGoods)throw RangeError('corridor receipt mismatch')
+    if(r.tileId!==path[i+1]||r.roadGoods>r.freightGoods||world.prototypeCorridorTrade.allocation==='food-first'&&r.roadGoods!==0)throw RangeError('corridor receipt mismatch')
     const row=rows.get(r.tileId)
     add(r.tileId,'corridorFoodHandled',x.food);add(r.tileId,'corridorFreightGoods',r.freightGoods);add(r.tileId,'corridorMarginGoods',r.marginGoods);add(r.tileId,'corridorRoadFundsAdded',r.roadGoods);add(r.tileId,'corridorPurchasingGoods',r.freightGoods-r.roadGoods+r.marginGoods)
     row.lifetimeCorridorFreightGoods=count(row.lifetimeCorridorFreightGoods+r.freightGoods,'lifetime corridor receipts');if(row.lifetimeCorridorFreightGoods!==r.lifetimeFreightGoods)throw RangeError('corridor lifetime mismatch')
@@ -87,7 +88,12 @@ export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,resul
   if(recipe.inputs.some(x=>x.id.startsWith('ore-stock')))add(id,'mineralGoodsProduced',n)
   if(recipe.inputs.some(x=>x.id.startsWith('wood:')))add(id,'craftGoodsProduced',n)
  }
- for(const t of world.tiles){const r=rows.get(t.id);t.regionalPriceEvidence={year:world.year,...r,closingGoods:closingStock.industrialInventory.get('goods:'+t.id)??0,...(world.prototypeCorridorTrade?{corridorRoadInvestmentGoods:roadSpend.get(t.id)??0,closingRoadFundGoods:closingStock.industrialInventory.get(roadFundId(t.id))??0}: {})}}
+ for(const t of world.tiles){const r=rows.get(t.id)
+  if(world.prototypeCorridorTrade?.allocation==='food-first'){
+   const a=roadAllocation.get(t.id);if(!a)throw RangeError('missing food-first allocation')
+   r.corridorRoadFundsAdded=a.roadGoods;r.corridorPurchasingGoods-=a.roadGoods;r.corridorFoodPriority=a
+  }
+  t.regionalPriceEvidence={year:world.year,...r,closingGoods:closingStock.industrialInventory.get('goods:'+t.id)??0,...(world.prototypeCorridorTrade?{corridorRoadInvestmentGoods:roadSpend.get(t.id)??0,closingRoadFundGoods:closingStock.industrialInventory.get(roadFundId(t.id))??0}: {})}}
  validateRegionalPriceEvidence(world,closingStock)
 }
 export function validateRegionalPriceEvidence(world,snapshot){
@@ -104,7 +110,11 @@ export function validateRegionalPriceEvidence(world,snapshot){
   }
   if(world.prototypeCorridorTrade){
    for(const k of ['corridorFoodBought','corridorFoodSold','corridorFoodHandled','corridorSourceGoods','corridorGoodsSpent','corridorFreightGoods','corridorMarginGoods','corridorRoadFundsAdded','corridorPurchasingGoods','lifetimeCorridorFreightGoods','priorLifetimeCorridorFreightGoods','openingRoadFundGoods','corridorRoadInvestmentGoods','closingRoadFundGoods'])count(x[k],k)
-   if(x.corridorFoodSold>x.foodSold||x.corridorFoodBought>x.foodBought||x.corridorSourceGoods>x.goodsFromFoodSales||x.corridorGoodsSpent>x.goodsSpentOnFood||x.lifetimeCorridorFreightGoods!==x.priorLifetimeCorridorFreightGoods+x.corridorFreightGoods||x.corridorRoadFundsAdded!==Math.floor(x.lifetimeCorridorFreightGoods*world.prototypeCorridorTrade.roadShare)-Math.floor(x.priorLifetimeCorridorFreightGoods*world.prototypeCorridorTrade.roadShare)||x.corridorPurchasingGoods+x.corridorRoadFundsAdded!==x.corridorFreightGoods+x.corridorMarginGoods||x.openingRoadFundGoods+x.corridorRoadFundsAdded!==x.corridorRoadInvestmentGoods+x.closingRoadFundGoods)throw RangeError('corridor allocation mismatch')
+   if(x.corridorFoodSold>x.foodSold||x.corridorFoodBought>x.foodBought||x.corridorSourceGoods>x.goodsFromFoodSales||x.corridorGoodsSpent>x.goodsSpentOnFood||x.lifetimeCorridorFreightGoods!==x.priorLifetimeCorridorFreightGoods+x.corridorFreightGoods||(world.prototypeCorridorTrade.allocation==='food-first'?(!x.corridorFoodPriority||x.corridorRoadFundsAdded!==foodFirstRoadAllocation({...x.corridorFoodPriority,freight:x.corridorFreightGoods,margin:x.corridorMarginGoods,foodSpent:x.goodsSpentOnFood,scale:goodsScale(world)})||x.corridorFoodPriority.roadGoods!==x.corridorRoadFundsAdded):x.corridorRoadFundsAdded!==Math.floor(x.lifetimeCorridorFreightGoods*world.prototypeCorridorTrade.roadShare)-Math.floor(x.priorLifetimeCorridorFreightGoods*world.prototypeCorridorTrade.roadShare))||x.corridorPurchasingGoods+x.corridorRoadFundsAdded!==x.corridorFreightGoods+x.corridorMarginGoods||x.openingRoadFundGoods+x.corridorRoadFundsAdded!==x.corridorRoadInvestmentGoods+x.closingRoadFundGoods)throw RangeError('corridor allocation mismatch')
+   if(world.prototypeCorridorTrade.allocation==='food-first'){
+    const a=x.corridorFoodPriority
+    if(a.scale!==goodsScale(world)||a.freight!==x.corridorFreightGoods||a.margin!==x.corridorMarginGoods||a.foodSpent!==x.goodsSpentOnFood||t.annualFoodEvidence?.year===world.year&&a.unmet!==t.annualFoodEvidence.unmet)throw RangeError('food-first allocation evidence mismatch')
+   }
    if(snapshot&&x.closingRoadFundGoods!==snapshot.industrialInventory.get(roadFundId(t.id)))throw RangeError('road fund inventory mismatch')
    corridorBought+=BigInt(x.corridorFoodBought);corridorSold+=BigInt(x.corridorFoodSold);corridorPaid+=BigInt(x.corridorGoodsSpent);corridorReceived+=BigInt(x.corridorSourceGoods)+BigInt(x.corridorFreightGoods)+BigInt(x.corridorMarginGoods)
   }

@@ -24,18 +24,20 @@ export function observeBarterOpening(world,ledger,dailyEnergy){
  }
  return {surplus,deficit,balanced,unclassified,deficitWithGoods,deficitWithoutGoods,surplusFood:toDecimal(surplusFood),deficitFood:toDecimal(deficitFood)}
 }
+import {goodsScale,goodsCurrencyUnit} from './prototype-goods-units.mjs'
 export function observeFinishedGoods(world,snapshot){
+ const scale=goodsScale(world)
  const inv=snapshot.industrialInventory,distribution={zero:0,one:0,twoOrMore:0,missing:0}
  let total=0n
  for(const t of world.tiles){
   const n=inv.get('goods:'+t.id)
   if(!Number.isSafeInteger(n)||n<0){distribution.missing++;continue}
-  total+=BigInt(n);if(n===0)distribution.zero++;else if(n===1)distribution.one++;else distribution.twoOrMore++
+  total+=BigInt(n);if(n===0)distribution.zero++;else if(n<=scale)distribution.one++;else distribution.twoOrMore++
  }
- const origins=new Set((world.entities?.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit==='existing-goods-item'&&c.status==='active'&&c.formedYear<=world.year).map(c=>c.originTileId))
+ const origins=new Set((world.entities?.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit===goodsCurrencyUnit(world)&&c.status==='active'&&c.formedYear<=world.year).map(c=>c.originTileId))
  const currencyOrigins={zero:0,one:0,twoOrMore:0,missing:0}
- for(const id of origins){const n=inv.get('goods:'+id);if(!Number.isSafeInteger(n)||n<0)currencyOrigins.missing++;else if(n===0)currencyOrigins.zero++;else if(n===1)currencyOrigins.one++;else currencyOrigins.twoOrMore++}
- return {distribution,total:toDecimal(total),currencyOrigins}
+ for(const id of origins){const n=inv.get('goods:'+id);if(!Number.isSafeInteger(n)||n<0)currencyOrigins.missing++;else if(n===0)currencyOrigins.zero++;else if(n<=scale)currencyOrigins.one++;else currencyOrigins.twoOrMore++}
+ return {distribution,total:toDecimal(total),currencyOrigins,...(scale!==1?{goodsScale:scale}: {})}
 }
 export function summarizeBarter(audit){
  const {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,opening,goods,commerce,corridor}=audit

@@ -107,7 +107,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
  const community=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommunityEnterprises(world,trade.next,production.results,exchanges,emergence?.enterprise):{operations:[],requests:[],next:trade.next}
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
- const investment=planPrototypeInvestment(world,commodityBanks.next)
+ const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
+ const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
  const operations=[...proposal.operations,...resources.operations,...production.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
@@ -141,7 +142,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  mark('physicalAndPopulationUpdate')
- commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend)
+ commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend,investment.corridorRoadAllocation)
  applyPrototypeCarrierHistory(nextWorld,exchanges)
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  mark('socialUpdate')

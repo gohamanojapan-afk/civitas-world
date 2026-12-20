@@ -58,7 +58,7 @@ export function applyPrototypeCarrierHistory(world,exchanges){
   if(world.prototypeRegionalPrices&&!r.feeGoodsByCarrier){if(r.totalFeeGoods%(path.length-2))throw RangeError('legacy fee history');r.feeGoodsByCarrier=Object.fromEntries(path.slice(1,-1).map(id=>[id,r.totalFeeGoods/(path.length-2)]))}
   r.lastServiceYear=world.year;r.status='active';r.totalFood=count(r.totalFood+x.food,'route food');activeRoutes.add(rid)
   for(const [i,fee] of x.carrierFees.entries()){
-   if(fee.tileId!==path[i+1]||!count(fee.goods,'fee')||!world.prototypeRegionalPrices&&fee.goods!==1||world.prototypeRegionalPrices&&fee.goods!==priceTiles.get(fee.tileId)?.regionalPriceEvidence?.serviceQuote)throw RangeError('unverified carrier receipt')
+   if(fee.tileId!==path[i+1]||!count(fee.goods,'fee')||!world.prototypeRegionalPrices&&fee.goods!==1||world.prototypeRegionalPrices&&fee.goods!==(world.prototypeGoodsScale??1)*priceTiles.get(fee.tileId)?.regionalPriceEvidence?.serviceQuote)throw RangeError('unverified carrier receipt')
    let c=byCarrier.get(fee.tileId)
    if(!c){c={id:JSON.stringify(['merchant-carrier',fee.tileId]),tileId:fee.tileId,formedYear:world.year,lastServiceYear:world.year,status:'active',grossGoodsReceipts:0,totalFoodHandled:0};carriers.push(c);byCarrier.set(fee.tileId,c)}
    c.lastServiceYear=world.year;c.status='active';c.grossGoodsReceipts=count(c.grossGoodsReceipts+fee.goods,'carrier gross receipts');c.totalFoodHandled=count(c.totalFoodHandled+x.food,'carrier handled food');r.totalFeeGoods=count(r.totalFeeGoods+fee.goods,'route fees');if(r.feeGoodsByCarrier)r.feeGoodsByCarrier[fee.tileId]=count(r.feeGoodsByCarrier[fee.tileId]+fee.goods,'route carrier fees');activeCarriers.add(c.tileId)

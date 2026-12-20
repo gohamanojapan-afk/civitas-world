@@ -60,3 +60,45 @@ test('no corridor may use absent capacity, unattached land or multiple sovereign
  const unpaid=ledger.snapshot();unpaid.industrialInventory.set('goods:d',0)
  assert.ok(!planPrototypeBarter(world,unpaid,2200).exchanges.some(x=>x.corridorTrade))
 })
+
+test('one whole good bought in 0.01-good units opens a real corridor without increasing total wealth',()=>{
+ const {world,ledger}=fixture(),stock=ledger.snapshot()
+ world.prototypeGoodsScale=100;world.prototypeCorridorTrade={maxHops:4,freightRate:.1,allocation:'food-first'}
+ stock.industrialInventory.set('goods:d',100)
+ const small=new ConservationLedger(stock),opening=small.snapshot(),audit=createBarterAudit(),plan=planPrototypeBarter(world,opening,2200,audit)
+ const x=plan.exchanges.find(e=>e.corridorTrade);assert.ok(x,'one good can now fund all legs')
+ assert.ok(x.buyerGoods<=100&&x.goods<100&&x.corridorReceipts.every(r=>r.freightGoods<100&&r.roadGoods===0))
+ assert.equal(x.buyerGoods,x.goods+x.corridorReceipts.reduce((n,r)=>n+r.freightGoods+r.marginGoods,0))
+ small.commit('centiunit-payment',plan.operations);const after=small.snapshot()
+ assert.equal(total(after.industrialInventory),100);assert.equal(total(after.food),total(opening.food))
+ assert.equal(total(after.inTransit),0);assert.equal(after.industrialInventory.get(roadFundId('c')),0)
+ console.log(JSON.stringify({smallPayment:{food:x.food,buyer:x.buyerGoods/100,seller:x.goods/100,receipts:x.corridorReceipts.map(r=>({tile:r.tileId,freight:r.freightGoods/100,margin:r.marginGoods/100})),totalAfter:total(after.industrialInventory)/100}}))
+})
+test('food-first road funding spends no transport revenue during actual hunger and protects future food costs',()=>{
+ const {world,ledger}=fixture(),stock=ledger.snapshot()
+ world.prototypeGoodsScale=100;world.prototypeCorridorTrade={maxHops:4,freightRate:.1,allocation:'food-first'}
+ stock.industrialInventory.set('goods:d',6000)
+ const actual=new ConservationLedger(stock),trade=planPrototypeBarter(world,actual.snapshot(),2200),x=trade.exchanges.find(e=>e.corridorTrade)
+ assert.ok(x&&x.corridorReceipts.every(r=>r.roadGoods===0))
+ actual.commit('trade',trade.operations);const after=actual.snapshot()
+ const evidence=new Map(world.tiles.map(t=>[t.id,{unmet:t.id==='a'?0:reserve,harvest:0,openingPopulation:100}]))
+ const make=()=>planPrototypeInvestment(world,after,{exchanges:trade.exchanges,foodEvidence:evidence,priceQuotes:trade.priceQuotes})
+ const hungry=make();assert.equal(hungry.corridorRoadSpend.get('c'),0);assert.ok(!hungry.operations.some(op=>op.source==='goods:c'))
+ // Actual current sufficiency alone is not enough: next year's forecast
+ // food gap is too costly for this small community's remaining goods.
+ evidence.get('c').unmet=0
+ const insecure=make();assert.equal(insecure.corridorRoadSpend.get('c'),0);assert.ok(insecure.corridorRoadAllocation.get('c').reserve>after.industrialInventory.get('goods:c'))
+ // A realized harvest that meets both today's nutrition and the next
+ // forecast need removes the food spending constraint.
+ evidence.get('c').harvest=reserve*2
+ const secure=make(),allocation=secure.corridorRoadAllocation.get('c')
+ assert.equal(allocation.reserve,0);assert.ok(allocation.roadGoods>0);assert.ok(allocation.roadGoods<=allocation.freight)
+ assert.equal(secure.corridorRoadSpend.get('c'),allocation.roadGoods);assert.ok(secure.infrastructure.get('c')>hungry.infrastructure.get('c'))
+ actual.commit('food-first-investment',secure.operations);const closed=actual.snapshot()
+ assert.equal(total(after.industrialInventory)-total(closed.industrialInventory),secure.operations.filter(o=>o.kind==='industrialStockFlow').reduce((n,o)=>n+o.consumed,0))
+ world.year=2;commitRegionalPriceEvidence(world,trade.priceQuotes,trade.exchanges,[],[],closed,secure.corridorRoadSpend,secure.corridorRoadAllocation)
+ validateRegionalPriceEvidence(world,closed)
+ const r=world.tiles[2].regionalPriceEvidence;assert.equal(r.corridorRoadFundsAdded,allocation.roadGoods);assert.equal(r.closingRoadFundGoods,0)
+ assert.throws(()=>{const w=structuredClone(world);w.tiles[2].regionalPriceEvidence.corridorFoodPriority.unmet=1;validateRegionalPriceEvidence(w,closed)},/corridor allocation/)
+ console.log(JSON.stringify({foodFirst:{freight:allocation.freight/100,margin:allocation.margin/100,foodSpent:allocation.foodSpent/100,unmetRoad:hungry.corridorRoadSpend.get('c')/100,insecureRoad:insecure.corridorRoadSpend.get('c')/100,secureRoad:allocation.roadGoods/100,roadBefore:hungry.infrastructure.get('c'),roadAfter:secure.infrastructure.get('c')}}))
+})

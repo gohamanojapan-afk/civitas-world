@@ -1,3 +1,4 @@
+import {goodsScale} from './prototype-goods-units.mjs'
 import {corridorCandidates,corridorSettlement,freightFundAllocation,roadFundId} from './prototype-corridor-commerce.mjs'
 import {informalSellable,informalTransportQuote,createInformalTradeGate} from './prototype-informal-commerce.mjs'
 import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
@@ -99,6 +100,7 @@ function neighbors(w){
 // No price, loan, or currency is invented; both legs use the existing ledger.
 export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  if(audit){audit.status='evaluated';audit.opening=observeBarterOpening(world,ledger,dailyEnergy)}
+ const scale=goodsScale(world)
  const food=new Map(ledger.food),goods=new Map(ledger.industrialInventory),operations=[],exchanges=[]
  const physical=world.prototypeTransportLinks===undefined?null:new Map(world.prototypeTransportLinks.map(x=>[x.id,x.capacity]))
  const relations=new Map((world.internationalRelations??[]).map(r=>[r.id,r])),warPairs=new Set((world.entities.wars??[]).filter(w=>w.status==='active').map(w=>w.pairId))
@@ -134,7 +136,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   return network?Math.min(left,handling.routeLimit([a.id,b.id])):left
  }
  const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
- const feeFor=id=>priceQuotes?.get(id)?.serviceQuote??1
+ const feeFor=id=>(priceQuotes?.get(id)?.serviceQuote??1)*scale
  const informalSurplus=t=>informalSellable(food.get(t.id),forecast.get(t.id)??0,reserveFor(t),informal.protectedShare)
  const informalCapacity=(a,b)=>Math.min(remainingCapacity(a,b),Math.floor(edgeCaps.get(pair(a.id,b.id))*informal.handlingShare))
  const assess=(donor,recipient,capacity,details)=>{
@@ -148,7 +150,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
   // Identical guard order; the first-exit label is only an observation.
   const reason=!possible?(!surplus?'no-donor-food-surplus':!demand?'no-recipient-food-demand':!capacity?'no-transport-capacity':'invalid-food-flow'):!((goods.get(from)??0)>feeGoods)?'no-payment-goods':!goods.has(to)||feeTiles.some(id=>!goods.has('goods:'+id))?'missing-goods-destination':!ledger.inTransit.has(transit)?'missing-transit-account':null
-  const payment=reason?{amount:0,goods:0}:priceQuotes?pricedFoodSettlement({surplus,demand,capacity,availableGoods:goods.get(from),feeGoods,baseLot:policy.maxKcalPerGoods,sellerPrice:priceQuotes.get(donor.id).foodQuote+(details.informalTransportQuote??0),buyerPrice:priceQuotes.get(recipient.id).foodQuote}):network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from)-feeGoods,policy.maxKcalPerGoods):{amount:possible,goods:1}
+  const payment=reason?{amount:0,goods:0}:priceQuotes?pricedFoodSettlement({surplus,demand,capacity,availableGoods:goods.get(from),feeGoods,baseLot:policy.maxKcalPerGoods,sellerPrice:(priceQuotes.get(donor.id).foodQuote+(details.informalTransportQuote??0))*scale,buyerPrice:priceQuotes.get(recipient.id).foodQuote*scale}):network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from)-feeGoods,policy.maxKcalPerGoods):{amount:possible,goods:1}
   return {...payment,from,to,transit,reason:reason??payment.reason??null}
  }
  const exchange=(donor,recipient,capacity,details,route)=>{
@@ -266,7 +268,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    const key=pair(donor.id,buyer.id);if(exchangedPairs.has(key))continue
    let capacity=handling.routeLimit(path)
    for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
-   const payment=corridorSettlement({surplus:informalSurplus(donor),demand:hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:c.sourcePrice,buyerPrice:c.buyerPrice,freight:c.freight})
+   const payment=corridorSettlement({surplus:informalSurplus(donor),demand:hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:c.sourcePrice*scale,buyerPrice:c.buyerPrice*scale,freight:c.freight.map(f=>({...f,quote:f.quote*scale}))})
    attempts++;if(!payment){if(!capacity)capacityRejected++;else if(!informalSurplus(donor)||!hasDemand(buyer))stockRejected++;else paymentRejected++;continue}
    if(!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId))))continue
    const quantity=payment.food,from='goods:'+buyer.id
@@ -281,9 +283,9 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    food.set(donor.id,food.get(donor.id)-quantity);food.set(buyer.id,food.get(buyer.id)+quantity)
    handling.spend(path,quantity);pay('goods:'+donor.id,payment.goods)
    const receipts=payment.receipts.map(r=>{
-    const a=freightFundAllocation(priorLifetime(r.tileId),r.freightGoods,corridor.roadShare);lifetime.set(r.tileId,a.lifetime)
+    const a=corridor.allocation==='food-first'?{lifetime:priorLifetime(r.tileId)+r.freightGoods,roadGoods:0}:freightFundAllocation(priorLifetime(r.tileId),r.freightGoods,corridor.roadShare);lifetime.set(r.tileId,a.lifetime)
     pay(roadFundId(r.tileId),a.roadGoods);pay('goods:'+r.tileId,r.freightGoods-a.roadGoods+r.marginGoods)
-    corridorEarners.add(r.tileId);return {...r,roadGoods:a.roadGoods,lifetimeFreightGoods:a.lifetime}
+    corridorEarners.add(r.tileId);return {...r,freightQuote:r.freightQuote/scale,roadGoods:a.roadGoods,lifetimeFreightGoods:a.lifetime}
    })
    if(goods.get(from)<0)throw RangeError('unfunded corridor order')
    exchangedPairs.add(key);settled++;audit?.attempt('transit','exchanged')
@@ -325,16 +327,16 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  // legacy domestic two-edge exchange retain priority. Restrict the search
  // to needy buyers that can pay at least one seller and a carrier.
  if(caravan){
-  const deficit=t=>predictedNeed(t,reserveFor(t)),buyers=world.tiles.filter(t=>deficit(t)>0&&(goods.get('goods:'+t.id)??0)>1).sort((a,b)=>(priceQuotes?priceQuotes.get(b.id).foodQuote-priceQuotes.get(a.id).foodQuote:0)||deficit(b)-deficit(a)||a.id.localeCompare(b.id))
+  const deficit=t=>predictedNeed(t,reserveFor(t)),buyers=world.tiles.filter(t=>deficit(t)>0&&(goods.get('goods:'+t.id)??0)>scale).sort((a,b)=>(priceQuotes?priceQuotes.get(b.id).foodQuote-priceQuotes.get(a.id).foodQuote:0)||deficit(b)-deficit(a)||a.id.localeCompare(b.id))
   for(const recipient of buyers){
-   if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<2)continue
+   if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<=scale)continue
    for(const path of merchantPaths(recipient)){
     const donor=tileById.get(path[0]),details=carrierDetails(path)
     if(exchangedPairs.has(pair(donor.id,recipient.id))||food.get(donor.id)<=Math.ceil(reserveFor(donor)*1.25))continue
     let capacity=Math.min(handling.routeLimit(path),deficit(recipient))
     for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
     if(capacity)exchange(donor,recipient,capacity,details,path)
-    if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<2)break
+    if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<=scale)break
    }
   }
  }

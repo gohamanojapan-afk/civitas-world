@@ -16,7 +16,7 @@ import {validatePrototypeEnterprises} from '../controller/prototype-enterprises.
 import {validatePrototypeCivilizationHistory} from '../controller/prototype-civilization-history.mjs'
 import {selectPopulationRegions,observePopulationRegions} from '../controller/population-region-observation.mjs'
 const geo=await loadFixedScenarioGeography()
-const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',corridorTradePolicy:'relay',commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',corridorTradePolicy:'relay',settlementGoodsScale:100,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
 let s=initializeScenarioState(geo,settings)
 const ids=s.world.tiles.map(t=>t.id).sort(),years=100
 assert.equal(ids.length,28566)

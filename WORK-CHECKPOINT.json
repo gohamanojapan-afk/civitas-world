@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 239: funded corridor commerce/road investment focused and functional publication verified; full regression ongoing",
+  "status": "Integrated 240: food-first corridor allocation and 1/100 finished goods denomination; local tests passed; geographic, browser, numerical, long-world and Pages verification pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -156,7 +156,8 @@
     "GEO-09 final actual-reference autonomous year CI 47826232880 completed/success: 28566 active tiles, 16397 basins, 4621 scenario deposits, 81214 transport links, 1187 settlements, 28549 ms. Exact revision Pages 47826230014 superseded/cancelled; subsequent integrated Pages 47993185173 success on 454c4d6. GEO-01–09 practical local personal-use implementation accepted for integrated development; restricted data not published, historical amounts provisional; latest combined regression remains integrated scope.",
     "Integrated 234: actual annual hunger/harvest/import/export evidence; need-aware and capacity-limited food commerce, preserving political permissions, payment and ledger conservation; matched three-arm 64-tile 100-year verification.",
     "Integrated 235: opening food access diagnostic joined to actual committed shortages; exclusive weighted reasons, reciprocal nearest-surplus distance, exact existing route permissions and opening constraints; matched and geographically connected small evaluation scopes; correct controlled banking fixture.",
-    "Integrated 236 experimental local spot compacts and paid bounded merchant carrier routes with physical stock/handling conservation; actual gross-receipt history, geographic gate diagnostics and controlled comparison."
+    "Integrated 236 experimental local spot compacts and paid bounded merchant carrier routes with physical stock/handling conservation; actual gross-receipt history, geographic gate diagnostics and controlled comparison.",
+    "Integrated 240: actual annual nutrition first, preserve forecast food purchase budget; allocate only unspent corridor freight to roads; optional 100 fixed-point subunits per existing good, with no new wealth, scaled production, investment, enterprise capitalization and commodity bank thresholds"
   ],
   "unverified": [
     "semantic classification",
@@ -2277,5 +2278,34 @@
       }
     ],
     "finding": "Artificial 3-leg chain: 3,125,000 kcal, buyer 25 goods, origin 1, middle B 9 (freight 1, margin 8), middle C 15 (freight 8, margin 7, 1 freight good dedicated road fund); B purchased 3,374,745 kcal in same year. C road condition .5434968 vs .5324082 without dedicated fund. Geographic 203 tiles over 20 years: 3699 predicted needy tile-years after direct settlement, 361 residual sellable tile-years, zero needy tile-years with >=2 goods; therefore no route-price evaluation and no spontaneous corridor. This is a payment/denomination bottleneck, not proof it could not thrive in a funded economy."
+  },
+  "settlementDenomination": {
+    "baseCommit": "8400ccfc45cdba02108551b5ffe0b4371b9843ab",
+    "goodsScale": 100,
+    "scope": "optional new adaptive-price scenario (UI corridor checkbox selects 100); old saved worlds retain their own denomination and historical allocation policy",
+    "reference": "SM04 price and landed margin; SM05 physical ledger and handling; SM16 actual funded recovery; batch 239 corridor and road fund implementation",
+    "allocation": "food-first: receipt enters spendable local goods; after actual annual consumption, no road spending when unmet > 0. Retain estimated next-year shortfall cost from closing stock, 85% prior/current realized harvest forecast and local reference quote; spend <= remaining freight receipts after food payments, available above reserve, and 10 actual whole goods/year physical cap. Ordinary capital/road investment also protects nutrition in new food-first corridor scenarios. Other finance unchanged apart from denomination normalization. No credit is issued by subdivision.",
+    "localVerification": {
+      "pass": 39,
+      "fail": 0,
+      "oneGoodOrder": {
+        "foodKcal": 346123,
+        "totalGoodsPaid": 1,
+        "sellerGoods": 0.11,
+        "intermediateBFreight": 0.1,
+        "intermediateCFreight": 0.79,
+        "totalGoodsAfter": 1
+      },
+      "foodPriority": {
+        "freightGoods": 7.14,
+        "marginGoods": 8.05,
+        "roadWhileHungry": 0,
+        "roadWhileNextYearUnfunded": 0,
+        "roadWhenSecure": 7.14,
+        "roadConditionWithout": 0.4975,
+        "roadConditionWith": 0.5543224805496284
+      }
+    },
+    "pending": "connected 203 tiles, 20 years, four comparison arms; regression tests; release and full world validation"
   }
 }

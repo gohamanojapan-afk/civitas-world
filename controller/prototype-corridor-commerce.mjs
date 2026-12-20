@@ -91,3 +91,13 @@ export function freightFundAllocation(previousLifetime,freightGoods,share){
  const lifetime=count(previousLifetime+freightGoods,'lifetime freight')
  return {lifetime,roadGoods:Math.floor(lifetime*share)-Math.floor(previousLifetime*share)}
 }
+
+// Integrated 240: use annual actual food sufficiency, then reserve the
+// estimated cost of the next annual food shortfall. No fixed revenue share.
+// Road funds cannot exceed this year's unspent freight receipts, available
+// stock above the reserve, or the existing physical recovery cap.
+export function foodFirstRoadAllocation({unmet,reserve,available,freight,margin,foodSpent,scale=1}){
+ for(const [v,k] of [[unmet,'unmet food'],[reserve,'next food reserve'],[available,'available goods'],[freight,'freight receipts'],[margin,'trading margin'],[foodSpent,'food payments'],[scale,'goods scale']])count(v,k)
+ if(!scale||unmet>0)return 0
+ return Math.min(10*scale,freight,Math.max(0,freight+margin-foodSpent),Math.max(0,available-reserve))
+}

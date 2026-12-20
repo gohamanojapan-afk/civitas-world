@@ -1,5 +1,6 @@
 // Explicitly authorized financial actions, using the existing annual transaction.
 // No automatic capital creation, arbitrary balance-sheet replacement or fiat issuance.
+import {goodsScale,goodsCurrencyUnit} from './prototype-goods-units.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {bankFormation,bankCrisis} from '../codex/src/finance-laws.mjs'
 import {describeHistoricalEvent} from '../codex/src/history-foundation.mjs'
@@ -76,9 +77,9 @@ export function validatePrototypeFinance(w,snapshot){
   if(banks.has(b.id)||used.has(b.capitalAccount)||!currencies.has(b.currencyId)||!snapshot.accounts.has(b.capitalAccount))throw RangeError('invalid bank ledger reference')
   if(b.kind==='commodity-savings-bank'){
    const held=snapshot.industrialInventory?.get(b.reserveId),a=snapshot.accounts.get(b.capitalAccount)
-   const capital=b.capitalGoods??1
+   const capital=b.capitalGoods??goodsScale(w)
    const validClaim=q=>q===null||q&&tileIds.has(q.tileId)&&q.tileId!==b.originTileId&&Number.isSafeInteger(q.goods)&&q.goods>0&&q.goods<=capital
-   if(!Number.isSafeInteger(capital)||capital<1||capital>10||!tileIds.has(b.originTileId)||typeof b.reserveId!=='string'||reserves.has(b.reserveId)||!Number.isSafeInteger(held)||held<0||!validClaim(b.deposit)||!validClaim(b.loan)||b.loan&&(!b.deposit||b.deposit.tileId===b.loan.tileId||b.deposit.goods!==b.loan.goods)||a.assets!==BigInt(held+(b.loan?.goods??0))||a.liabilities!==BigInt(b.deposit?.goods??0)||a.equity!==BigInt(capital))throw RangeError('invalid commodity bank backing')
+   if(!Number.isSafeInteger(capital)||capital<goodsScale(w)||capital>10*goodsScale(w)||!tileIds.has(b.originTileId)||typeof b.reserveId!=='string'||reserves.has(b.reserveId)||!Number.isSafeInteger(held)||held<0||!validClaim(b.deposit)||!validClaim(b.loan)||b.loan&&(!b.deposit||b.deposit.tileId===b.loan.tileId||b.deposit.goods!==b.loan.goods)||a.assets!==BigInt(held+(b.loan?.goods??0))||a.liabilities!==BigInt(b.deposit?.goods??0)||a.equity!==BigInt(capital))throw RangeError('invalid commodity bank backing')
    reserves.add(b.reserveId)
   }
   banks.set(b.id,b);used.add(b.capitalAccount)
@@ -120,20 +121,21 @@ export function updatePrototypeBankBalances(w,snapshot){
 // the bank balance values the reserve and loan at one book unit per good.
 // No digital credit, fractional reserve multiplication or currency issuance.
 export function planPrototypeCommodityBanks(w,snapshot,exchanges,audit){
+ const scale=goodsScale(w)
  const operations=[],events=[]
  if(w.prototypeCommodityBanking!==true){if(audit)audit.status='disabled';return {operations,events,next:snapshot,changed:false}}
- const existing=w.entities.banks??[],currencies=(w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit==='existing-goods-item'&&c.status==='active'&&c.formedYear<=w.year)
+ const existing=w.entities.banks??[],currencies=(w.entities.currencies??[]).filter(c=>c.kind==='commodity-goods'&&c.unit===goodsCurrencyUnit(w)&&c.status==='active'&&c.formedYear<=w.year)
  if(audit)audit.eligibleCurrencies=currencies.length
  if(!existing.some(b=>b.kind==='commodity-savings-bank')&&(!currencies.length||!exchanges.length&&!(w.prototypeCommunityTrade===true&&w.commodityCirculation?.length))){if(audit)audit.status=currencies.length?'no-trade-evidence':'no-eligible-currencies';return {operations,events,next:snapshot,changed:false}}
  if(audit)audit.status='evaluated'
  const banks=structuredClone(existing),byOrigin=new Map(banks.filter(b=>b.kind==='commodity-savings-bank').map(b=>[b.originTileId,b])),tiles=new Map(w.tiles.map(t=>[t.id,t])),partners=new Map(),goods=new Map(snapshot.industrialInventory)
  const stock=t=>'goods:'+t,amount=t=>goods.get(stock(t))??0
- const move=(from,to,n=1)=>{if(!Number.isSafeInteger(n)||n<1||!goods.has(from)||!goods.has(to)||goods.get(from)<n)throw RangeError('commodity bank goods shortage');operations.push({kind:'moveIndustrialStock',from,to,amount:n});goods.set(from,goods.get(from)-n);goods.set(to,goods.get(to)+n)}
+ const move=(from,to,n=scale)=>{if(!Number.isSafeInteger(n)||n<1||!goods.has(from)||!goods.has(to)||goods.get(from)<n)throw RangeError('commodity bank goods shortage');operations.push({kind:'moveIndustrialStock',from,to,amount:n});goods.set(from,goods.get(from)-n);goods.set(to,goods.get(to)+n)}
  const communities=w.prototypeCommunityTrade===true?new Set((w.entities.institutions??[]).filter(i=>i.kind==='prototype-community').map(i=>i.tileId)):null
  const controlled=t=>t&&t.legalOwnerId===t.effectiveControllerId&&snapshot.population.get(t.id)>0&&(!!t.legalOwnerId||t.legalOwnerId===null&&communities?.has(t.id))
  const permits=(a,b)=>controlled(a)&&controlled(b)&&a.legalOwnerId===b.legalOwnerId&&b.annualSocial?.government?.institutionTrust>=.5
- const record=(bank,kind,subjects,units=1)=>events.push({bankId:bank.id,kind,subjectIds:[bank.id,...subjects],units})
- const post=bank=>{const assets=BigInt(goods.get(bank.reserveId)+(bank.loan?.goods??0)),liabilities=BigInt(bank.deposit?.goods??0),equity=BigInt(bank.capitalGoods??1);if(assets-liabilities!==equity)throw RangeError('commodity bank equity changed');operations.push({kind:'postBalanceSheet',account:bank.capitalAccount,assets,liabilities,equity})}
+ const record=(bank,kind,subjects,units=scale)=>events.push({bankId:bank.id,kind,subjectIds:[bank.id,...subjects],units})
+ const post=bank=>{const assets=BigInt(goods.get(bank.reserveId)+(bank.loan?.goods??0)),liabilities=BigInt(bank.deposit?.goods??0),equity=BigInt(bank.capitalGoods??scale);if(assets-liabilities!==equity)throw RangeError('commodity bank equity changed');operations.push({kind:'postBalanceSheet',account:bank.capitalAccount,assets,liabilities,equity})}
  for(const x of exchanges){if(!(x.food>0&&x.goods>0))continue;for(const [a,b] of [[x.donor,x.recipient],[x.recipient,x.donor]]){if(!partners.has(a))partners.set(a,new Set());partners.get(a).add(b)}}
  // Use actual recent trade partners, not solely current-year transfers.
  // Same-control and existing-stock restrictions still apply.
@@ -147,24 +149,24 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges,audit){
   const host=tiles.get(bank.originTileId)
   if(!controlled(host))continue
   let changed=false
-  if(bank.loan&&permits(host,tiles.get(bank.loan.tileId))&&amount(bank.loan.tileId)>=bank.loan.goods+2){
+  if(bank.loan&&permits(host,tiles.get(bank.loan.tileId))&&amount(bank.loan.tileId)>=bank.loan.goods+2*scale){
    const {tileId:id,goods:n}=bank.loan;move(stock(id),bank.reserveId,n);bank.loan=null;record(bank,'commodity-loan-repaid',[id],n);changed=true
   }
-  if(bank.deposit&&!bank.loan&&permits(host,tiles.get(bank.deposit.tileId))&&goods.get(bank.reserveId)>=bank.deposit.goods+(bank.capitalGoods??1)){
+  if(bank.deposit&&!bank.loan&&permits(host,tiles.get(bank.deposit.tileId))&&goods.get(bank.reserveId)>=bank.deposit.goods+(bank.capitalGoods??scale)){
    const {tileId:id,goods:n}=bank.deposit;move(bank.reserveId,stock(id),n);bank.deposit=null;record(bank,'commodity-deposit-withdrawn',[id],n);changed=true
   }
   if(changed)post(bank)
  }
- const retained=communities?1:2
+ const retained=(communities?1:2)*scale
  for(const currency of currencies){
   const host=tiles.get(currency.originTileId),previous=byOrigin.get(currency.originTileId)
   const review=audit&&(previous?audit.renewal:audit.formation)
   if(!controlled(host)){review?.record('host-control-or-population');continue}
   if(!(host.annualSocial?.government?.institutionTrust>=.5)){review?.record('host-institutional-trust');continue}
   if(previous&&(previous.status!=='active'||previous.currencyId!==currency.id||previous.deposit||previous.loan)){review?.record('existing-bank-ineligible-or-open-claims');continue}
-  if(!previous&&amount(host.id)<retained+1){review?.record('insufficient-host-goods');continue}
+  if(!previous&&amount(host.id)<retained+scale){review?.record('insufficient-host-goods');continue}
   const candidates=[...(partners.get(host.id)??[])].filter(id=>permits(host,tiles.get(id))&&goods.has(stock(id)))
-  const depositor=candidates.find(id=>amount(id)>=retained+1),borrower=candidates.find(id=>id!==depositor&&amount(id)<=1)
+  const depositor=candidates.find(id=>amount(id)>=retained+scale),borrower=candidates.find(id=>id!==depositor&&amount(id)<=scale)
   if(!depositor||!borrower){review?.record(!candidates.length?'no-permitted-partner':!depositor?'no-surplus-depositor':'no-distinct-low-stock-borrower');continue}
   let bank=previous
   if(!bank){
@@ -173,17 +175,17 @@ export function planPrototypeCommodityBanks(w,snapshot,exchanges,audit){
    const law=bankFormation({depositActivity:true,transferActivity:true,lendingActivity:true,assessmentMet:true})
    if(!law.eligible){review?.record('bank-law-ineligible');continue}
    bank={id,currencyId:currency.id,capitalAccount,reserveId,originTileId:host.id,kind:'commodity-savings-bank',formedYear:w.year+1,status:'active',deposit:null,loan:null,interestRate:0}
-   operations.push({kind:'capitalizeIndustrialGoods',from:stock(host.id),reserve:reserveId,account:capitalAccount,amount:1})
-   goods.set(stock(host.id),amount(host.id)-1);goods.set(reserveId,1)
+   operations.push({kind:'capitalizeIndustrialGoods',from:stock(host.id),reserve:reserveId,account:capitalAccount,amount:scale})
+   goods.set(stock(host.id),amount(host.id)-scale);goods.set(reserveId,scale)
    banks.push(bank);byOrigin.set(host.id,bank);record(bank,'bank-formed',[currency.id,host.id])
   }
   // After actual prior banking activity, an established institution may
   // contribute one more surplus good per lending cycle (bounded at ten).
-  if(previous&&(bank.capitalGoods??1)<10&&amount(host.id)>=4){
-   move(stock(host.id),bank.reserveId);bank.capitalGoods=(bank.capitalGoods??1)+1
+  if(previous&&(bank.capitalGoods??scale)<10*scale&&amount(host.id)>=4*scale){
+   move(stock(host.id),bank.reserveId);bank.capitalGoods=(bank.capitalGoods??scale)+scale
    record(bank,'bank-capital-expanded',[host.id])
   }
-  const n=Math.min(bank.capitalGoods??1,amount(depositor)-retained)
+  const n=Math.min(bank.capitalGoods??scale,amount(depositor)-retained)
   move(stock(depositor),bank.reserveId,n);bank.deposit={tileId:depositor,goods:n};record(bank,'commodity-deposit-received',[depositor],n)
   move(bank.reserveId,stock(borrower),n);bank.loan={tileId:borrower,goods:n};record(bank,'commodity-loan-issued',[borrower],n)
   post(bank)
