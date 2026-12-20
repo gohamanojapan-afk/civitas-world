@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 240: food-first corridor allocation and 1/100 finished goods denomination; local tests passed; geographic, browser, numerical, long-world and Pages verification pending",
+  "status": "Integrated 240: food-first allocation and fractional settlement focused tests, 203-tile 20-year scenario and functional Pages verified; full regression ongoing",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -2306,6 +2306,250 @@
         "roadConditionWith": 0.5543224805496284
       }
     },
-    "pending": "connected 203 tiles, 20 years, four comparison arms; regression tests; release and full world validation"
+    "verified": {
+      "commit": "a9ca383a7e3197680916d2a1c194b2bba7f1d342",
+      "focused": {
+        "run": 50627684018,
+        "pass": 6,
+        "fail": 0
+      },
+      "pages": {
+        "run": 50627682943,
+        "conclusion": "success"
+      },
+      "browser": {
+        "run": 50627683977,
+        "conclusion": "pending"
+      },
+      "numerical": {
+        "run": 50627683981,
+        "conclusion": "pending"
+      },
+      "longWorld": {
+        "run": 50627684006,
+        "conclusion": "pending",
+        "tiles": 28566,
+        "years": 100
+      },
+      "local": {
+        "pass": 39,
+        "fail": 0
+      }
+    },
+    "scenario": [
+      {
+        "arm": "control",
+        "goodsScale": 1,
+        "population": "5964",
+        "regionPopulation": {
+          "region:873": 551,
+          "region:3086": 176
+        },
+        "totals": {
+          "goodsFromSales": "19",
+          "goodsSpentOnFood": "19",
+          "goodsProduced": "265",
+          "mineralGoodsProduced": "40",
+          "craftGoodsProduced": "225",
+          "corridorFood": "0",
+          "corridorFreightGoods": "0",
+          "corridorMarginGoods": "0",
+          "corridorRoadGoods": "0",
+          "corridorInvestment": "0",
+          "corridorExchanges": "0",
+          "informalFood": "19059328",
+          "informalGoods": "18",
+          "informalExchanges": "18",
+          "unmet": "125135242148",
+          "demand": "177712128000",
+          "foodDeaths": "12078",
+          "trade": "20428756",
+          "compactFood": "0",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "0",
+          "frontierExchanges": "0",
+          "merchantExchanges": "0"
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3933284644",
+            "importsOnShortageTiles": "3223787",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        }
+      },
+      {
+        "arm": "corridor",
+        "goodsScale": 1,
+        "population": "5964",
+        "regionPopulation": {
+          "region:873": 551,
+          "region:3086": 176
+        },
+        "totals": {
+          "audit:sellableTiles": "361",
+          "audit:needyTiles": "3699",
+          "audit:fundedNeedyTiles": "0",
+          "audit:nearFundedNeedyTiles": "0",
+          "audit:eligiblePaths": "0",
+          "audit:priceRejectedPaths": "0",
+          "audit:candidates": "0",
+          "audit:attempts": "0",
+          "audit:settled": "0",
+          "audit:paymentRejected": "0",
+          "audit:capacityRejected": "0",
+          "audit:stockRejected": "0",
+          "goodsFromSales": "19",
+          "goodsSpentOnFood": "19",
+          "goodsProduced": "265",
+          "mineralGoodsProduced": "40",
+          "craftGoodsProduced": "225",
+          "corridorFood": "0",
+          "corridorFreightGoods": "0",
+          "corridorMarginGoods": "0",
+          "corridorRoadGoods": "0",
+          "corridorInvestment": "0",
+          "corridorExchanges": "0",
+          "informalFood": "19059328",
+          "informalGoods": "18",
+          "informalExchanges": "18",
+          "unmet": "125135242148",
+          "demand": "177712128000",
+          "foodDeaths": "12078",
+          "trade": "20428756",
+          "compactFood": "0",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "0",
+          "frontierExchanges": "0",
+          "merchantExchanges": "0"
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3933284644",
+            "importsOnShortageTiles": "3223787",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        }
+      },
+      {
+        "arm": "micro-control",
+        "goodsScale": 100,
+        "population": "5964",
+        "regionPopulation": {
+          "region:873": 551,
+          "region:3086": 176
+        },
+        "totals": {
+          "goodsFromSales": "1900",
+          "goodsSpentOnFood": "1900",
+          "goodsProduced": "26500",
+          "mineralGoodsProduced": "4000",
+          "craftGoodsProduced": "22500",
+          "corridorFood": "0",
+          "corridorFreightGoods": "0",
+          "corridorMarginGoods": "0",
+          "corridorRoadGoods": "0",
+          "corridorInvestment": "0",
+          "corridorExchanges": "0",
+          "informalFood": "19320514",
+          "informalGoods": "1800",
+          "informalExchanges": "21",
+          "unmet": "125135004636",
+          "demand": "177712128000",
+          "foodDeaths": "12078",
+          "trade": "20689914",
+          "compactFood": "0",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "0",
+          "frontierExchanges": "0",
+          "merchantExchanges": "0"
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3933255644",
+            "importsOnShortageTiles": "3256001",
+            "foodDeaths": "364"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        }
+      },
+      {
+        "arm": "micro",
+        "goodsScale": 100,
+        "population": "5968",
+        "regionPopulation": {
+          "region:873": 551,
+          "region:3086": 176
+        },
+        "totals": {
+          "audit:sellableTiles": "361",
+          "audit:needyTiles": "3699",
+          "audit:fundedNeedyTiles": "2926",
+          "audit:nearFundedNeedyTiles": "215",
+          "audit:eligiblePaths": "1513",
+          "audit:priceRejectedPaths": "1167",
+          "audit:candidates": "346",
+          "audit:attempts": "324",
+          "audit:settled": "48",
+          "audit:paymentRejected": "247",
+          "audit:capacityRejected": "29",
+          "audit:stockRejected": "0",
+          "goodsFromSales": "4110",
+          "goodsSpentOnFood": "7345",
+          "goodsProduced": "26500",
+          "mineralGoodsProduced": "4000",
+          "craftGoodsProduced": "22500",
+          "corridorFood": "15781057",
+          "corridorFreightGoods": "3048",
+          "corridorMarginGoods": "187",
+          "corridorRoadGoods": "346",
+          "corridorInvestment": "346",
+          "corridorExchanges": "48",
+          "informalFood": "50754568",
+          "informalGoods": "3480",
+          "informalExchanges": "60",
+          "unmet": "125173308997",
+          "demand": "177824592000",
+          "foodDeaths": "12080",
+          "trade": "67905025",
+          "compactFood": "0",
+          "merchantFood": "0",
+          "carrierGoods": "0",
+          "compactExchanges": "0",
+          "frontierExchanges": "0",
+          "merchantExchanges": "0"
+        },
+        "regions": {
+          "Nile": {
+            "unmet": "3934800831",
+            "importsOnShortageTiles": "9045690",
+            "foodDeaths": "363"
+          },
+          "Sahara": {
+            "unmet": "6275316521",
+            "importsOnShortageTiles": "0",
+            "foodDeaths": "594"
+          }
+        }
+      }
+    ],
+    "finding": "Fractional settlement alone raises trade about 1.3%, but food-first corridors + fractional settlement yield 48 corridor orders and 67,905,025 kcal total trade (3.32x legacy). Freight 30.48 whole-good equivalents, investment 3.46. Population 5968 vs 5964, food shortage deaths 12080 vs 12078; no Sahara imports. After direct settlement 2926 funded needy tile-years vs zero old; 215 nearby, 1513 eligible paths and 1167 price-rejected, 324 attempts, 247 payment rejected and 29 capacity rejected. Next: resource income and food affordability, not arbitrary monetary expansion. Comparisons include new ordinary investment nutrition protection; no isolated causal claims beyond the four tested arms."
   }
 }
