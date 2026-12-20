@@ -56,7 +56,7 @@ function validateState(state){
  validatePrototypeScience(world)
  validatePrototypeCivilizationHistory(world)
  validatePrototypeInvestment(world)
- validateRegionalPriceEvidence(world)
+ validateRegionalPriceEvidence(world,snap)
  validatePrototypeCarrierHistory(world)
  validatePrototypeRegions(world)
  const tiles=new Map(world.tiles.map(t=>[t.id,t]))

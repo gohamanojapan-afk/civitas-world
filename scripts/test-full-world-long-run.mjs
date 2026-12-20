@@ -9,13 +9,14 @@ import {cloneScenarioWorld,sealScenarioChronicle} from '../controller/clone-worl
 import {validatePrototypePoliticalState} from '../controller/prototype-effects.mjs'
 import {validatePrototypeRegions} from '../controller/prototype-international.mjs'
 import {validateAnnualPopulationGroups} from '../controller/annual-population-groups.mjs'
+import {validateRegionalPriceEvidence} from '../controller/prototype-regional-prices.mjs'
 import {validatePrototypeCarrierHistory} from '../controller/prototype-local-commerce.mjs'
 import {validatePrototypeFinance} from '../controller/prototype-finance.mjs'
 import {validatePrototypeEnterprises} from '../controller/prototype-enterprises.mjs'
 import {validatePrototypeCivilizationHistory} from '../controller/prototype-civilization-history.mjs'
 import {selectPopulationRegions,observePopulationRegions} from '../controller/population-region-observation.mjs'
 const geo=await loadFixedScenarioGeography()
-const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
+const settings={international:true,domesticTrade:true,communityTrade:true,localCommercePolicy:'caravan',regionalPricePolicy:'adaptive',commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
 let s=initializeScenarioState(geo,settings)
 const ids=s.world.tiles.map(t=>t.id).sort(),years=100
 assert.equal(ids.length,28566)
@@ -29,7 +30,7 @@ function validate(s,y){
  assert.equal(s.world.year,y);assert.equal(s.ledgerCheckpoint.journal.length,y)
  assert.equal(s.world.prototypeFoodCommerce.mode,'network');assert.equal(s.world.prototypeFoodCommerce.forecastShare,pSettings(s).commerceForecastShare);assert.equal(s.world.prototypeFoodCommerce.perWorkingAgeKcal,pSettings(s).commercePerWorkingAgeKcal)
  assert.deepEqual(s.world.tiles.map(t=>t.id).sort(),ids)
- assert.equal(s.world.prototypeLocalCommerce.mode,'caravan');validatePrototypeCarrierHistory(s.world)
+ assert.equal(s.world.prototypeLocalCommerce.mode,'caravan');validatePrototypeCarrierHistory(s.world);validateRegionalPriceEvidence(s.world,s.ledgerCheckpoint.state)
  validatePrototypePoliticalState(s.world);validatePrototypeRegions(s.world)
  validateAnnualPopulationGroups(s.world,s.ledgerCheckpoint.state)
  const {population,food}=s.ledgerCheckpoint.state,p=s.scenario.settings
@@ -47,6 +48,7 @@ try{
   let profile,emergence
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
   assert.equal(emergence.year,y)
+  const prices=emergence.regionalPrices;assert.ok(prices);assert.equal(prices.foodBought,emergence.committed.tradeFood);assert.equal(prices.foodBought,prices.foodSold);assert.equal(BigInt(prices.goodsSpentOnFood),BigInt(prices.goodsFromSales)+BigInt(prices.carrierGoods))
   const routeFees=(s.world.entities.merchantRoutes??[]).reduce((n,r)=>n+BigInt(r.totalFeeGoods),0n),routeFood=(s.world.entities.merchantRoutes??[]).reduce((n,r)=>n+BigInt(r.totalFood),0n)
   assert.equal(routeFees-priorFee,BigInt(emergence.committed.localCommerce.carrierGoods));assert.equal(routeFood-priorMerchantFood,BigInt(emergence.committed.localCommerce.merchantFood));priorFee=routeFees;priorMerchantFood=routeFood
   assert.equal(emergence.schema,'civitas-emergence-v2')
@@ -78,3 +80,4 @@ try{
  }
  console.log(JSON.stringify({longWorldComplete:true,years,activeTiles:ids.length,elapsedMs:ms(performance.now()-start),...counts(s.world)}))
 }finally{await rm(dir,{recursive:true,force:true})}
+

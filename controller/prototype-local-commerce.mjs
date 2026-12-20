@@ -46,6 +46,7 @@ export function localCaravanPaths(recipient,links,by,maxHops,remainingCapacity){
 // fictitious firms, new balances or additional goods.
 export function applyPrototypeCarrierHistory(world,exchanges){
  if(world.prototypeLocalCommerce?.mode!=='caravan')return
+ const priceTiles=world.prototypeRegionalPrices?new Map(world.tiles.map(t=>[t.id,t])):null
  const carriers=world.entities.merchantCarriers??=[],routes=world.entities.merchantRoutes??=[]
  const byCarrier=new Map(carriers.map(c=>[c.tileId,c])),byRoute=new Map(routes.map(r=>[r.id,r])),activeCarriers=new Set(),activeRoutes=new Set()
  for(const x of exchanges){

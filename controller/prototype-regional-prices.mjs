@@ -64,14 +64,16 @@ export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,resul
   if(recipe.inputs.some(x=>x.id.startsWith('wood:')))add(id,'craftGoodsProduced',n)
  }
  for(const t of world.tiles){const r=rows.get(t.id);t.regionalPriceEvidence={year:world.year,...r,closingGoods:closingStock.industrialInventory.get('goods:'+t.id)??0}}
- validateRegionalPriceEvidence(world)
+ validateRegionalPriceEvidence(world,closingStock)
 }
-export function validateRegionalPriceEvidence(world){
+export function validateRegionalPriceEvidence(world,snapshot){
  if(!world.prototypeRegionalPrices||world.year===0)return
  const p=world.prototypeRegionalPrices;let buyers=0n,sellers=0n,foodBought=0n,foodSold=0n
  for(const t of world.tiles){
   const x=t.regionalPriceEvidence;if(!x||x.year!==world.year||!Number.isFinite(x.foodQuote)||x.foodQuote<p.minPrice||x.foodQuote>p.maxPrice||!count(x.serviceQuote,'service quote')||x.serviceQuote>p.maxServiceGoods)throw RangeError('invalid regional quote evidence')
   for(const k of ['demand','forecast','openingGoods','closingGoods','foodSold','foodBought','goodsFromFoodSales','goodsSpentOnFood','goodsFromCarrierServices','goodsProduced','mineralGoodsProduced','craftGoodsProduced'])count(x[k],k)
+  if(snapshot&&x.closingGoods!==(snapshot.industrialInventory.get('goods:'+t.id)??0))throw RangeError('regional goods inventory mismatch')
+  if(t.annualFoodEvidence?.year===world.year&&(x.foodSold!==t.annualFoodEvidence.exports||x.foodBought!==t.annualFoodEvidence.imports))throw RangeError('regional food journal mismatch')
   if(x.mineralGoodsProduced+x.craftGoodsProduced>x.goodsProduced)throw RangeError('production income mismatch')
   buyers+=BigInt(x.goodsSpentOnFood);sellers+=BigInt(x.goodsFromFoodSales)+BigInt(x.goodsFromCarrierServices);foodBought+=BigInt(x.foodBought);foodSold+=BigInt(x.foodSold)
  }
