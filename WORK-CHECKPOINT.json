@@ -216,7 +216,7 @@
   },
   "emergenceDiagnostics": {
     "batch": 230,
-    "status": "barter instrumentation implemented; 23 focused local tests pass; remote verification pending",
+    "status": "230 numerical, Codex, browser and Pages success; 100-year run pending",
     "baseline": "4e553cb48c4b789bf3a7c08dd21c47cf4ac74763",
     "baseline229": {
       "fullWorld100": 50483264891,
@@ -231,6 +231,28 @@
       "populationAt100": 1915794
     },
     "scope": "Actual direct route permissions, directed attempt first exits, hypothetical otherwise-viable excluded directions, bounded transit successes, opening food need/payment cross-section and actual tile goods snapshots/investment consumption; no rule or seed changes",
-    "next": "Review full-world diagnostic logs and same-seed counts, identify upstream constraints before revising any approved policy."
+    "next": "Review full-world diagnostic logs and same-seed counts, identify upstream constraints before revising any approved policy.",
+    "verification230": {
+      "revision": "2c3a5eccdc52b55b7acf9beaff1b8a2a8ab273cb",
+      "numerical": 50560217951,
+      "codex": 50560217889,
+      "browser": 50560217887,
+      "pages": 50560216691,
+      "longWorld": 50560217857
+    }
+  },
+  "populationDiagnostics": {
+    "batch": 231,
+    "status": "read-only fixed reference-region sample code and tests added; CI results pending",
+    "founderCohort": "All founders age 20. Fertility ages 15–44; mortality multiplier 5 at ages 75+. Baseline 229 observed abrupt birth decline year 26 and death increase year 56; food and migration can contribute locally.",
+    "baseline": {
+      "run": 50483264891,
+      "births25": 57285,
+      "births26": 9585,
+      "deaths55": 21477,
+      "deaths56": 68694
+    },
+    "scope": "Geographically fixed reference regions, population, age bands, exact annual journal births/deaths/external moves, closing food inventory/harvest/consumption. Full-world 0–10 and 0–100; separate 128 active tiles 0–100 is not equivalent to full world. No coefficient or age initialization change.",
+    "next": "Review sampled actual output before deciding any changes to demographic model."
   }
 }

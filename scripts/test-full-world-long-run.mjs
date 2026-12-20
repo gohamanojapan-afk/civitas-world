@@ -12,6 +12,7 @@ import {validateAnnualPopulationGroups} from '../controller/annual-population-gr
 import {validatePrototypeFinance} from '../controller/prototype-finance.mjs'
 import {validatePrototypeEnterprises} from '../controller/prototype-enterprises.mjs'
 import {validatePrototypeCivilizationHistory} from '../controller/prototype-civilization-history.mjs'
+import {selectPopulationRegions,observePopulationRegions} from '../controller/population-region-observation.mjs'
 const geo=await loadFixedScenarioGeography()
 const settings={international:true,domesticTrade:true,communityTrade:true,commodityMoney:true,communityEnterprise:true,commodityBanking:true,genesis:true,allHabitable:true,warEffects:true,settlementDevelopment:true,populationMobility:true,scienceDevelopment:true,productiveInvestment:true,civilizationDevelopment:true}
 let s=initializeScenarioState(geo,settings)
@@ -28,7 +29,9 @@ function validate(s,y){
  validatePrototypeFinance(s.world,s.ledgerCheckpoint.state);validatePrototypeEnterprises(s.world,s.ledgerCheckpoint.state)
  validatePrototypeCivilizationHistory(s.world)
 }
+const samples=selectPopulationRegions(s.world),observe=x=>console.log(JSON.stringify({populationSample:{scope:'full-world',...observePopulationRegions(x,samples)}}))
 try{
+ observe(s)
  for(let y=1;y<=years;y++){
   let profile,emergence
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onProfile:p=>{profile=p},onEmergence:d=>{emergence=d}})
@@ -38,6 +41,7 @@ try{
   console.log(JSON.stringify({emergenceDiagnostics:emergence}))
   assert.equal(s.world.year,y)
   console.log(JSON.stringify({longWorldYear:y,...counts(s.world),planMs:ms(profile.planMs),commitMs:ms(profile.commitMs),cloneMs:ms(profile.commitStages.worldClone),socialMs:ms(profile.commitStages.socialUpdate),rssMiB:ms(process.memoryUsage().rss/1048576),heapMiB:ms(process.memoryUsage().heapUsed/1048576)}))
+  if(y===1||y%5===0||y===26||y===56)observe(s)
   if(y%10===0)validate(s,y)
   if(y===10){
    // Same runner, same world, alternating order. Only three samples each.

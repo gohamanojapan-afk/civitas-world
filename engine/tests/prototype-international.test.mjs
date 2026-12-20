@@ -6,6 +6,7 @@ import {applyPrototypeInternational,planPrototypeBarter,validatePrototypeRegions
 import {validatePrototypePoliticalState} from '../../controller/prototype-effects.mjs'
 import {commitAnnualTileAgriculture} from '../../controller/annual-tile-agriculture.mjs'
 import {ConservationLedger} from '../src/engine/conservation.mjs'
+import {selectPopulationRegions,observePopulationRegions} from '../../controller/population-region-observation.mjs'
 import {seededScenarioDraw as draw} from '../../controller/seeded-draw.mjs'
 const geo=await loadFixedScenarioGeography()
 function fixture(){
@@ -162,11 +163,15 @@ test('all eligible land tiles advance ten years with checkpoint restart and sett
  const initialized=performance.now()
  const dir=await mkdtemp(join(tmpdir(),'civitas-global-'));t.after(()=>rm(dir,{recursive:true,force:true}));const path=join(dir,'year5.json')
  const profiles=[],onProfile=p=>profiles.push(p),diagnostics=[],onEmergence=d=>diagnostics.push(d)
- s=advanceScenarioState(s,geo,5,{onProfile,onEmergence})
+ const samples=selectPopulationRegions(s.world)
+ const observe=x=>console.log(JSON.stringify({populationSample:{scope:'full-world',...observePopulationRegions(x,samples)}}))
+ observe(s)
+ for(let y=1;y<=5;y++){s=advanceScenarioState(s,geo,1,{onProfile,onEmergence});observe(s)}
  const saveStart=performance.now();await initializeAnnualCheckpoint(path,s);const saveMs=performance.now()-saveStart
  const loadStart=performance.now();s=await loadAnnualCheckpoint(path);const loadMs=performance.now()-loadStart
  assert.equal(s.world.year,5);assert.equal(s.ledgerCheckpoint.journal.length,5)
- const next=advanceScenarioState(s,geo,5,{onProfile,onEmergence})
+ let next=s
+ for(let y=6;y<=10;y++){next=advanceScenarioState(next,geo,1,{onProfile,onEmergence});observe(next)}
  assert.deepEqual(diagnostics.map(d=>d.year),Array.from({length:10},(_,i)=>i+1))
  for(const d of diagnostics)console.log(JSON.stringify({emergenceDiagnostics:d}))
  assert.deepEqual(profiles.map(p=>p.year),Array.from({length:10},(_,i)=>i+1))
