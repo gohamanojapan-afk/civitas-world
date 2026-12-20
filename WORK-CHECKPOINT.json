@@ -155,7 +155,8 @@
     "GEO-09 final combined actual-reference autonomous year added to existing GEO-03 workflow (0a8759ea531c30d478a48a4a9f211aa19db70693), using already implemented geographic economy/settlement/mobility, no new model policies. Pending result.",
     "GEO-09 final actual-reference autonomous year CI 47826232880 completed/success: 28566 active tiles, 16397 basins, 4621 scenario deposits, 81214 transport links, 1187 settlements, 28549 ms. Exact revision Pages 47826230014 superseded/cancelled; subsequent integrated Pages 47993185173 success on 454c4d6. GEO-01–09 practical local personal-use implementation accepted for integrated development; restricted data not published, historical amounts provisional; latest combined regression remains integrated scope.",
     "Integrated 234: actual annual hunger/harvest/import/export evidence; need-aware and capacity-limited food commerce, preserving political permissions, payment and ledger conservation; matched three-arm 64-tile 100-year verification.",
-    "Integrated 235: opening food access diagnostic joined to actual committed shortages; exclusive weighted reasons, reciprocal nearest-surplus distance, exact existing route permissions and opening constraints; matched and geographically connected small evaluation scopes; correct controlled banking fixture."
+    "Integrated 235: opening food access diagnostic joined to actual committed shortages; exclusive weighted reasons, reciprocal nearest-surplus distance, exact existing route permissions and opening constraints; matched and geographically connected small evaluation scopes; correct controlled banking fixture.",
+    "Integrated 236 experimental local spot compacts and paid bounded merchant carrier routes with physical stock/handling conservation; actual gross-receipt history, geographic gate diagnostics and controlled comparison."
   ],
   "unverified": [
     "semantic classification",
@@ -351,7 +352,7 @@
   },
   "foodCommerce": {
     "batch": 234,
-    "status": "234 revised focus 7/7 and browser/Pages success; full-world 100 years completed, exact revision 112fa7e. Numerical 900/901: controlled bank fixture exhausted depositor's goods under larger shipments; corrected in 235 to provide two explicit 1M kcal reserve gaps, preserving genuine depositor surplus. Focused bank regression passed in 235 without banking-law changes; full suite pending.",
+    "status": "235 bank regression and entire numerical suite verified 905/905; 234 and 235 complete world100, no diagnostic effect on population.",
     "baseline": "82ebaff7968f20cb12ae6e646e01db85043cce08",
     "policy": "Default new-world network: previous committed harvest times 85%, scaled downward when population declines, estimates acute reserve need (not stock), for ordering within permission class; network allows ordinary reserve purchases, unlike forecast-only experimental arm. Shared annual handling 120000 kcal per resident 15–64, distance penalty 1/(1+km/100), physical link cap enforced, each transit leg consumes both endpoint budgets. Each goods item buys at most 1000000 kcal, actual goods settled atomically; no aid or credit. Every reciprocal approved treaty border, existing international/domestic/community priority and within-class forecast-need ordering; direct before bounded two-leg domestic transit. Provisional calibration, not measured historical transport capacity. Legacy and need-aware controls and pre-policy save compatibility.",
     "observation": "Annual actual consumption and unmet demand, crop output, spoilage, imports/exports, regional settlements and residents; reserve gap is not hunger. Compare matched actual reference regions, full-world 10/100 separately.",
@@ -590,7 +591,7 @@
   },
   "foodAccessDiagnostics": {
     "batch": 235,
-    "status": "Focused 4/4 (unit, exact planner, 64-tile 100 years, connected 203-tile 20 years) plus physical bank 1/1; commerce focused and browser success; Pages success; full numerical and full world 100-year in progress.",
+    "status": "235 focused 4/4, bank 1/1, numerical 905/905, browser, Pages and full-world 100-year success; validation at exact code revision.",
     "baseline": "112fa7e557427ebadee07996152bf84ea5581fa8",
     "scope": "Read-only diagnostic only when onEmergence supplied and network mode. Use actual opening queue, original assess and opening capacities; reciprocal geographic graph gives distance to stored surplus, independent of political rights or available goods; exact eligible direct and domestic two-edge candidates, no new flows. Join actual committed shortage tiles. Reason order: opening feasible, demand/capacity/payment/accounts, no opening route demand or reserve gap, no connected surplus, beyond 2 edges, nearby surplus with no eligible route. Separate excluded direct route reasons (counts of attempts). Single-route max per recipient is non-additive upper bound, not feasible shipment or causal proof. Report exact weighted unmet at fixed reference regions and worldwide.",
     "verification": {
@@ -705,9 +706,86 @@
           "totalTrade": "1000000",
           "totalUnmet": "125150028412"
         }
-      ]
+      ],
+      "fullWorldComplete": {
+        "runId": 50596916058,
+        "reachedYear": 100,
+        "population": 5326418,
+        "year10UnmetKcal": "223719303440",
+        "year10Reasons": {
+          "nearby-surplus-no-eligible-route": {
+            "tiles": 1674,
+            "unmet": "29915856952",
+            "foodShortageDeaths": "2967"
+          },
+          "no-payment-goods-on-capable-route": {
+            "tiles": 578,
+            "unmet": "5957303254",
+            "foodShortageDeaths": "590"
+          },
+          "nearest-surplus-beyond-two-edges": {
+            "tiles": 6950,
+            "unmet": "182363423075",
+            "foodShortageDeaths": "17719"
+          },
+          "opening-feasible-route": {
+            "tiles": 25,
+            "unmet": "401540563",
+            "foodShortageDeaths": "39"
+          },
+          "no-surplus-in-connected-component": {
+            "tiles": 186,
+            "unmet": "5081179596",
+            "foodShortageDeaths": "472"
+          }
+        },
+        "year100Reasons": {
+          "nearby-surplus-no-eligible-route": {
+            "tiles": 1106,
+            "unmet": "1687359108",
+            "foodShortageDeaths": "180"
+          },
+          "nearest-surplus-beyond-two-edges": {
+            "tiles": 895,
+            "unmet": "820782947",
+            "foodShortageDeaths": "83"
+          },
+          "no-payment-goods-on-capable-route": {
+            "tiles": 108,
+            "unmet": "264196082",
+            "foodShortageDeaths": "24"
+          },
+          "no-opening-reserve-gap": {
+            "tiles": 31,
+            "unmet": "20129347",
+            "foodShortageDeaths": "0"
+          },
+          "opening-feasible-route": {
+            "tiles": 4,
+            "unmet": "6781429",
+            "foodShortageDeaths": "0"
+          },
+          "no-opening-transport-capacity": {
+            "tiles": 4,
+            "unmet": "3960000",
+            "foodShortageDeaths": "0"
+          },
+          "no-surplus-in-connected-component": {
+            "tiles": 23,
+            "unmet": "20397738",
+            "foodShortageDeaths": "8"
+          }
+        }
+      }
     },
     "next": "Use observed bottleneck distributions to select next model addition; do not equate opportunity with actual causality. No aid or monetary creation.",
     "finding": "203-tile connected neighborhoods: unmet 125150028412 kcal, no opening surplus in connected sample component 67.9%, nearby surplus without eligible route 17.2%, nearest surplus beyond 2 edges 14.9%. Nile 89.2% nearby surplus but no eligible route, Sahara all no surplus in its sampled component. No primary payment/capacity blocker in these limited tests; no proof of exact political reason and sample boundaries can hide donors. Next inspect owner/unowned and route eligibility gates of absent adjacent and two-edge routes before expanding trade permissions. 64-tile matched outcomes exactly unchanged."
+  },
+  "localCommerce": {
+    "batch": 236,
+    "status": "implementation and matched local geographic test source; validation pending; legacy remains default until comparison and full world review",
+    "baseline": "d24cefc30e9c445b3d98bad4202e19f386eb9320",
+    "scope": "Local spot trade requires reciprocal active physical links, existing community institutions, population and verified control; unowned trade trust >=0.25 and state-controlled mixed frontier opt-in requires active state and trust >=0.5. Two sovereigns retain treaty rules; paid caravans use only authorized local/domestic routes and at most one sovereign, max 3 hops, preserve 1.25-year community sale reserve and shared handling budgets. Buyer pays actual seller goods plus one existing goods per intermediate local carrier. No free aid, credit, new assets, automatic sovereignty or fictitious firms. Gross receipt history is not net profit; no new labor group or character. Opt-in legacy/local/caravan; provisional parameters.",
+    "verification": "Synthetic political, control, payment, physical capacity, preservation and persistent carrier tests; connected 203-tile 20-year matched comparison; full regression and Pages; full-world experimental run after review."
   }
 }

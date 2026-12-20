@@ -14,6 +14,7 @@ import {updateAnnualPopulationGroups} from './annual-population-groups.mjs'
 import {applyAnnualSocialProfiles} from './annual-social.mjs'
 import {applyPrototypePartyTransitions} from './prototype-party-transitions.mjs'
 import {applyPrototypePartySupport} from './prototype-party-support.mjs'
+import {applyPrototypeCarrierHistory} from './prototype-local-commerce.mjs'
 import {applyPrototypeEconomicTransitions,applyPrototypeCommodityMoney,applyPrototypeCommoditySettlement} from './prototype-economic-transitions.mjs'
 import {planPrototypeBarter,applyPrototypeInternational,validatePrototypeRegions} from './prototype-international.mjs'
 import {validatePrototypePoliticalState} from './prototype-effects.mjs'
@@ -139,6 +140,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  mark('physicalAndPopulationUpdate')
+ applyPrototypeCarrierHistory(nextWorld,exchanges)
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  mark('socialUpdate')
  if(socialPolicy.international===true){applyPrototypeInternational(nextWorld,exchanges,{warEffects:socialPolicy.warEffects===true});validatePrototypeRegions(nextWorld);validatePrototypePoliticalState(nextWorld)}

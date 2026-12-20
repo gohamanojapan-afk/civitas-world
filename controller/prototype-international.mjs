@@ -1,4 +1,5 @@
 import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
+import {createLocalCommerceGate,localCaravanPaths} from './prototype-local-commerce.mjs'
 import {observeOpeningFoodAccess} from './food-access-diagnostics.mjs'
 import {observeBarterOpening} from './barter-diagnostics.mjs'
 import {considerPrototypeOccupation,endPrototypeOccupations,updatePrototypeOccupationAdministration,registerPrototypeLiberationObjectives,recordPrototypeLiberationOutcomes} from './prototype-occupation.mjs'
@@ -103,6 +104,9 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  const policy=world.prototypeFoodCommerce,network=policy?.mode==='network'
  if(policy&&!['need-aware','network'].includes(policy.mode))throw new RangeError('invalid food commerce policy')
  const handling=network?createCommerceHandling(world,policy):null,edgeCaps=new Map()
+ const local=world.prototypeLocalCommerce,caravan=local?.mode==='caravan',localGate=network&&world.prototypeCommunityTrade===true&&(local||audit)?createLocalCommerceGate(world,ledger,physical,local??{localTrust:.25,stateTrust:.5}):null
+ if(local&&(!localGate||!['local','caravan'].includes(local.mode)))throw new RangeError('invalid local commerce policy')
+ const carrierLinks=new Map(),linkCarrier=(a,b)=>{for(const [x,y] of [[a,b],[b,a]]){if(!carrierLinks.has(x.id))carrierLinks.set(x.id,new Set());carrierLinks.get(x.id).add(y.id)}}
  const reserveFor=t=>Math.ceil(ledger.population.get(t.id)*dailyEnergy*360)
  const forecast=new Map(policy?world.tiles.map(t=>[t.id,foodCommerceForecast(t,ledger.population.get(t.id),world.year,policy.forecastShare)]):[])
  const predictedNeed=(t,buffer)=>policy?foodCommerceNeed(buffer,food.get(t.id),forecast.get(t.id)):Math.max(0,buffer-food.get(t.id))
@@ -127,11 +131,12 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   // until acute shortage. Existing treaty/domestic rules remain unchanged.
   const buffer=t=>details.communityTrade?Math.ceil(reserveFor(t)*1.25):reserveFor(t)
   const surplus=Math.max(0,food.get(donor.id)-buffer(donor)),demand=demandFor(recipient,buffer(recipient))
+  const feeTiles=details.carrierFeeTiles??[],feeGoods=feeTiles.length
   const possible=Math.min(surplus,demand,capacity)
   const from='goods:'+recipient.id,to='goods:'+donor.id,transit='barter:'+donor.id
   // Identical guard order; the first-exit label is only an observation.
-  const reason=!possible?(!surplus?'no-donor-food-surplus':!demand?'no-recipient-food-demand':!capacity?'no-transport-capacity':'invalid-food-flow'):!(goods.get(from)>0)?'no-payment-goods':!goods.has(to)?'missing-goods-destination':!ledger.inTransit.has(transit)?'missing-transit-account':null
-  const payment=reason?{amount:0,goods:0}:network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from),policy.maxKcalPerGoods):{amount:possible,goods:1}
+  const reason=!possible?(!surplus?'no-donor-food-surplus':!demand?'no-recipient-food-demand':!capacity?'no-transport-capacity':'invalid-food-flow'):!((goods.get(from)??0)>feeGoods)?'no-payment-goods':!goods.has(to)||feeTiles.some(id=>!goods.has('goods:'+id))?'missing-goods-destination':!ledger.inTransit.has(transit)?'missing-transit-account':null
+  const payment=reason?{amount:0,goods:0}:network?foodGoodsSettlement(surplus,demand,capacity,goods.get(from)-feeGoods,policy.maxKcalPerGoods):{amount:possible,goods:1}
   return {...payment,from,to,transit,reason}
  }
  const exchange=(donor,recipient,capacity,details,route)=>{
@@ -141,10 +146,13 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   audit?.attempt(mode,'exchanged')
   operations.push({kind:'dispatchFood',from:donor.id,to:transit,amount},{kind:'deliverFood',from:transit,to:recipient.id,amount},{kind:'moveIndustrialStock',from,to,amount:payment})
   food.set(donor.id,food.get(donor.id)-amount);food.set(recipient.id,food.get(recipient.id)+amount);goods.set(from,goods.get(from)-payment);goods.set(to,goods.get(to)+payment)
+  const carrierFees=(details.carrierFeeTiles??[]).map(tileId=>({tileId,goods:1}))
+  for(const fee of carrierFees){const destination='goods:'+fee.tileId;operations.push({kind:'moveIndustrialStock',from,to:destination,amount:fee.goods});goods.set(from,goods.get(from)-fee.goods);goods.set(destination,goods.get(destination)+fee.goods)}
   if(network)handling.spend(route,amount)
   for(let i=1;i<route.length;i++){const key=pair(route[i-1],route[i]);usedCapacity.set(key,(usedCapacity.get(key)??0)+amount)}
   exchangedPairs.add(pair(donor.id,recipient.id))
-  exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:payment,...details,...(route.length>2?{routeTileIds:route}: {})})
+  const {carrierFeeTiles,...publicDetails}=details
+  exchanges.push({donor:donor.id,recipient:recipient.id,food:amount,goods:payment,...publicDetails,...(carrierFees.length?{carrierFees}:{}),...(route.length>2?{routeTileIds:route}: {})})
   return true
  }
  // A treaty permits eligible reciprocal boundary edges, not only the first
@@ -172,30 +180,35 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   const communities=new Set((world.entities.institutions??[]).filter(x=>x.kind==='prototype-community').map(x=>x.tileId))
   const eligible=t=>t.legalOwnerId===null&&t.effectiveControllerId===null&&communities.has(t.id)&&ledger.population.get(t.id)>0&&t.annualSocial?.government?.institutionTrust>=.5
   for(const a of world.tiles){
-   if(!eligible(a)){if(audit)audit.communityTile(a.legalOwnerId!==null?'has-sovereign':a.effectiveControllerId!==null?'control-mismatch':!communities.has(a.id)?'no-community':!(ledger.population.get(a.id)>0)?'no-population':'institutional-trust');continue}
-   audit?.communityTile('eligible')
+   const oldEligible=eligible(a)
+   if(!oldEligible){if(audit)audit.communityTile(a.legalOwnerId!==null?'has-sovereign':a.effectiveControllerId!==null?'control-mismatch':!communities.has(a.id)?'no-community':!(ledger.population.get(a.id)>0)?'no-population':'institutional-trust');if(!local)continue}
+   else audit?.communityTile('eligible')
    for(const id of a.neighbors){
     const b=tileById.get(id)
-    if(!b||a.id>=id||!b.neighbors.includes(a.id)||!eligible(b)||physical!==null&&!physical.has(pair(a.id,b.id)))continue
-    borders.push(['community-exchange',[a,b]])
+    if(!b||a.id>=id||!b.neighbors.includes(a.id)||physical!==null&&!physical.has(pair(a.id,b.id)))continue
+    if(oldEligible&&eligible(b))borders.push(['community-exchange',[a,b]])
+    else if(local&&localGate(a,b)==='permitted')borders.push(['local-compact',[a,b]])
    }
   }
  }
  // Within the authorized route queue, acute predicted need takes precedence.
  // Sort once using opening forecasts; no fictional purchases are inserted.
  if(policy){const severity=t=>{const reserve=reserveFor(t);return reserve?predictedNeed(t,reserve)/reserve:0},scores=new Map(world.tiles.map(t=>[t.id,severity(t)]))
-  const priority=k=>k===null?1:k==='community-exchange'?2:0
+  const priority=k=>k===null?1:(k==='community-exchange'||k==='local-compact')?2:0
   borders.sort((x,y)=>priority(x[0])-priority(y[0])||Math.max(scores.get(y[1][0].id),scores.get(y[1][1].id))-Math.max(scores.get(x[1][0].id),scores.get(x[1][1].id))||pair(...x[1].map(t=>t.id)).localeCompare(pair(...y[1].map(t=>t.id))))}
  const describeBorder=(k,a,b)=>{
   // The legal owner's existing barter agreement does not authorize trade through occupied territory.
   // Separate humanitarian or controller-authorized routes are not represented here.
-  const domestic=k===null,community=k==='community-exchange',relation=domestic||community?null:relations.get(k)
+  const domestic=k===null,compact=k==='local-compact',community=k==='community-exchange'||compact,relation=domestic||community?null:relations.get(k)
   const mode=domestic?'domestic':community?'community':'international'
   const reason=warPairs.has(k)?'active-war':[a,b].some(t=>t.effectiveControllerId!==undefined&&t.effectiveControllerId!==t.legalOwnerId)?'control-mismatch':!domestic&&!community&&!relation?.treatyId?'no-treaty':null
-  const details={treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:community?{communityTrade:true}:{})}
+  const details={treatyId:relation?.treatyId??null,...(domestic?{domestic:true,sovereignId:a.legalOwnerId}:community?{communityTrade:true,...(compact?{localCompact:true,frontierTrade:a.legalOwnerId!==null||b.legalOwnerId!==null}:{})}:{})}
   return {mode,reason,details}
  }
- if(audit&&network)audit.openingAccess=observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit:handling.routeLimit,assess})
+ if(caravan)for(const [k,[a,b]] of borders){const d=describeBorder(k,a,b);if(!d.reason&&(d.details.domestic||d.details.communityTrade))linkCarrier(a,b)}
+ const merchantPaths=t=>caravan?localCaravanPaths(t,carrierLinks,tileById,local.maxHops,remainingCapacity):[]
+ const carrierDetails=path=>({treatyId:null,communityTrade:true,merchantTransit:true,carrierFeeTiles:path.slice(1,-1)})
+ if(audit&&network)audit.openingAccess=observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit:handling.routeLimit,assess,localGate,merchantPaths:caravan?merchantPaths:null,carrierDetails,merchantNeed:t=>predictedNeed(t,reserveFor(t)),maxHops:caravan?local.maxHops:2})
  for(const [k,[a,b]] of borders){
   const {mode,reason,details}=describeBorder(k,a,b)
   if(reason){
@@ -228,6 +241,23 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    }
   }
  }
+ // A paid merchant service is a distinct last-resort route. Direct and
+ // legacy domestic two-edge exchange retain priority. Restrict the search
+ // to needy buyers that can pay at least one seller and a carrier.
+ if(caravan){
+  const deficit=t=>predictedNeed(t,reserveFor(t)),buyers=world.tiles.filter(t=>deficit(t)>0&&(goods.get('goods:'+t.id)??0)>1).sort((a,b)=>deficit(b)-deficit(a)||a.id.localeCompare(b.id))
+  for(const recipient of buyers){
+   if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<2)continue
+   for(const path of merchantPaths(recipient)){
+    const donor=tileById.get(path[0]),details=carrierDetails(path)
+    if(exchangedPairs.has(pair(donor.id,recipient.id))||food.get(donor.id)<=Math.ceil(reserveFor(donor)*1.25))continue
+    let capacity=Math.min(handling.routeLimit(path),deficit(recipient))
+    for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
+    if(capacity)exchange(donor,recipient,capacity,details,path)
+    if(!deficit(recipient)||(goods.get('goods:'+recipient.id)??0)<2)break
+   }
+  }
+ }
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
  return {operations,exchanges,food}
 }
@@ -254,7 +284,7 @@ function merge(w,a,b,law,index){
 export function applyPrototypeInternational(world,exchanges=[],{warEffects=false}={}){
  const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
  const index={tiles:new Map(w.tiles.map(t=>[t.id,t])),order:new Map(w.tiles.map((t,i)=>[t.id,i])),nations:new Map((w.entities.nations??[]).map(n=>[n.id,n])),governments:new Map((w.entities.governments??[]).map(g=>[g.id,g])),eventIds:new Set(w.annualChronicle.map(e=>e.eventId))}
- for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
+ for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.merchantTransit?'prototype-paid-carrier-barter':x.localCompact?'prototype-local-compact-barter':x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
  const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=index.tiles,tileOrder=index.order,relationById=new Map(relations.map(r=>[r.id,r]))

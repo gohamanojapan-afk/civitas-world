@@ -1,0 +1,14 @@
+name: Local commerce and paid carriers focused verification
+on:
+  push:
+    paths: ['controller/prototype-local-commerce.mjs','controller/prototype-international.mjs','controller/prototype-core.mjs','controller/food-access-diagnostics.mjs','engine/tests/prototype-local-commerce.test.mjs','engine/tests/local-commerce-scenario.test.mjs','.github/workflows/local-commerce.yml']
+  workflow_dispatch:
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test engine/tests/prototype-local-commerce.test.mjs engine/tests/local-commerce-scenario.test.mjs

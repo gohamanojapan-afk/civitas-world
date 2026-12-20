@@ -17,11 +17,11 @@ const nearest=(tiles,donors)=>{
 // Physical distance is topological (reciprocal geographic adjacency), NOT
 // permission or feasible transport. An opening opportunity ignores competing
 // routes and later migration/harvest; it is an upper bound, not a transaction.
-export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess}){
+export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess,localGate,merchantPaths,carrierDetails,merchantNeed,maxHops=2}){
  const by=new Map(world.tiles.map(t=>[t.id,t])),surplus=new Map(world.tiles.map(t=>[t.id,Math.max(0,ledger.food.get(t.id)-reserveFor(t))]))
  const steps=nearest(world.tiles,[...surplus].filter(([,n])=>n>0).map(([id])=>id))
  const rows=new Map(),row=id=>{
-  if(!rows.has(id))rows.set(id,{permittedDonorRoutes:0,demandRoutes:0,capacityRoutes:0,paymentRoutes:0,feasibleRoutes:0,maxFeasibleKcal:0,excluded:{}})
+  if(!rows.has(id))rows.set(id,{permittedDonorRoutes:0,demandRoutes:0,capacityRoutes:0,paymentRoutes:0,feasibleRoutes:0,maxFeasibleKcal:0,excluded:{},localGateOutcomes:{}})
   return rows.get(id)
  }
  const inspect=(donor,recipient,details,reason,route)=>{
@@ -32,7 +32,7 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
   const r=row(recipient.id)
   if(reason){r.excluded[reason]=(r.excluded[reason]??0)+1;return}
   r.permittedDonorRoutes++
-  let capacity=routeLimit(route)
+  let capacity=Math.min(routeLimit(route),details.merchantTransit?merchantNeed(recipient):Number.MAX_SAFE_INTEGER)
   for(let i=1;i<route.length;i++)capacity=Math.min(capacity,remainingCapacity(by.get(route[i-1]),by.get(route[i])))
   const check=assess(donor,recipient,capacity,details)
   if(check.reason==='no-recipient-food-demand'||check.reason==='no-donor-food-surplus')return
@@ -56,9 +56,13 @@ export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domest
    inspect(donor,recipient,{domestic:true,sovereignId:donor.legalOwnerId,treatyId:null},null,[id,middle.id,recipient.id])
   }
  }
- return {steps,rows,openingReserveSatisfied:new Set(world.tiles.filter(t=>ledger.food.get(t.id)>=reserveFor(t)).map(t=>t.id))}
+ // Report prospective local gate results on physically adjacent reserve gaps;
+ // counts are opportunities, not unique shortage years or authorizations.
+ if(localGate)for(const t of world.tiles){if(ledger.food.get(t.id)>=reserveFor(t))continue;for(const id of t.neighbors){const donor=by.get(id);if(!donor||!surplus.get(id)||!donor.neighbors.includes(t.id))continue;const r=row(t.id),k=localGate(donor,t);r.localGateOutcomes[k]=(r.localGateOutcomes[k]??0)+1}}
+ if(merchantPaths)for(const t of world.tiles){if(!merchantNeed(t)||steps.get(t.id)===undefined||steps.get(t.id)>maxHops||rows.get(t.id)?.feasibleRoutes)continue;for(const path of merchantPaths(t)){const donor=by.get(path[0]);if(!surplus.get(donor.id))continue;inspect(donor,t,carrierDetails(path),null,path)}}
+ return {maxHops,steps,rows,openingReserveSatisfied:new Set(world.tiles.filter(t=>ledger.food.get(t.id)>=reserveFor(t)).map(t=>t.id))}
 }
-const reasonFor=(r,steps,reserveSatisfied)=>{
+const reasonFor=(r,steps,reserveSatisfied,maxHops)=>{
  if(r?.feasibleRoutes)return 'opening-feasible-route'
  if(r?.demandRoutes){
   if(!r.capacityRoutes)return 'no-opening-transport-capacity'
@@ -68,18 +72,19 @@ const reasonFor=(r,steps,reserveSatisfied)=>{
  if(r?.permittedDonorRoutes)return 'no-opening-route-demand'
  if(reserveSatisfied)return 'no-opening-reserve-gap'
  if(steps===undefined)return 'no-surplus-in-connected-component'
- if(steps>2)return 'nearest-surplus-beyond-two-edges'
+ if(steps>maxHops)return maxHops===2?'nearest-surplus-beyond-two-edges':'nearest-surplus-beyond-route-limit'
  return 'nearby-surplus-no-eligible-route'
 }
 const distanceBand=n=>n===undefined?'unreachable':n<=2?String(n):n<=5?'3-5':n<=10?'6-10':'11+'
-const fresh=()=>({tiles:0,unmet:0n,foodShortageDeaths:0n,actualImports:0n,maxSingleRouteKcal:0n,reasons:{},nearestSurplusSteps:{},excludedDirectRoutes:{}})
+const fresh=()=>({tiles:0,unmet:0n,foodShortageDeaths:0n,actualImports:0n,maxSingleRouteKcal:0n,reasons:{},nearestSurplusSteps:{},excludedDirectRoutes:{},localGateOutcomes:{}})
 const bucket=(map,k)=>map[k]??={tiles:0,unmet:0n,foodShortageDeaths:0n}
 function add(b,e,deaths,reason,dist,r){
  b.tiles++;b.unmet+=BigInt(e.unmet);b.foodShortageDeaths+=BigInt(deaths);b.actualImports+=BigInt(e.imports);b.maxSingleRouteKcal+=BigInt(r?.maxFeasibleKcal??0)
  for(const [map,k] of [[b.reasons,reason],[b.nearestSurplusSteps,distanceBand(dist)]]){const row=bucket(map,k);row.tiles++;row.unmet+=BigInt(e.unmet);row.foodShortageDeaths+=BigInt(deaths)}
  for(const [k,n] of Object.entries(r?.excluded??{}))b.excludedDirectRoutes[k]=(b.excludedDirectRoutes[k]??0)+n
+ for(const [k,n] of Object.entries(r?.localGateOutcomes??{}))b.localGateOutcomes[k]=(b.localGateOutcomes[k]??0)+n
 }
-const serialize=b=>({tiles:b.tiles,unmet:b.unmet.toString(),foodShortageDeaths:b.foodShortageDeaths.toString(),actualImports:b.actualImports.toString(),maxSingleRouteKcal:b.maxSingleRouteKcal.toString(),reasons:Object.fromEntries(Object.entries(b.reasons).map(([k,v])=>[k,{tiles:v.tiles,unmet:v.unmet.toString(),foodShortageDeaths:v.foodShortageDeaths.toString()}])),nearestSurplusSteps:Object.fromEntries(Object.entries(b.nearestSurplusSteps).map(([k,v])=>[k,{tiles:v.tiles,unmet:v.unmet.toString(),foodShortageDeaths:v.foodShortageDeaths.toString()}])),excludedDirectRoutes:b.excludedDirectRoutes})
+const serialize=b=>({tiles:b.tiles,unmet:b.unmet.toString(),foodShortageDeaths:b.foodShortageDeaths.toString(),actualImports:b.actualImports.toString(),maxSingleRouteKcal:b.maxSingleRouteKcal.toString(),reasons:Object.fromEntries(Object.entries(b.reasons).map(([k,v])=>[k,{tiles:v.tiles,unmet:v.unmet.toString(),foodShortageDeaths:v.foodShortageDeaths.toString()}])),nearestSurplusSteps:Object.fromEntries(Object.entries(b.nearestSurplusSteps).map(([k,v])=>[k,{tiles:v.tiles,unmet:v.unmet.toString(),foodShortageDeaths:v.foodShortageDeaths.toString()}])),excludedDirectRoutes:b.excludedDirectRoutes,localGateOutcomes:b.localGateOutcomes})
 export function summarizeFoodAccess(openingAccess,closing){
  if(!openingAccess)return null
  const global=fresh(),sample=new Map(FOOD_ACCESS_REGIONS.map(s=>[s.referenceRegionId,{...s,observedTiles:0,data:fresh()}]))
@@ -87,8 +92,8 @@ export function summarizeFoodAccess(openingAccess,closing){
   const group=sample.get(t.referenceRegionId??t.regionId);if(group)group.observedTiles++
   const e=t.annualFoodEvidence
   if(e?.year!==closing.year||!(e.unmet>0))continue
-  const r=openingAccess.rows.get(t.id),dist=openingAccess.steps.get(t.id),reason=reasonFor(r,dist,openingAccess.openingReserveSatisfied.has(t.id)),deaths=t.annualVitalEvidence?.shortageDeaths??0
+  const r=openingAccess.rows.get(t.id),dist=openingAccess.steps.get(t.id),reason=reasonFor(r,dist,openingAccess.openingReserveSatisfied.has(t.id),openingAccess.maxHops??2),deaths=t.annualVitalEvidence?.shortageDeaths??0
   add(global,e,deaths,reason,dist,r);if(group)add(group.data,e,deaths,reason,dist,r)
  }
- return {schema:'civitas-food-access-v1',scope:'actual-shortage-tiles / opening opportunity, not causal proof',...serialize(global),sampleRegions:[...sample.values()].filter(r=>r.observedTiles).map(({data,...r})=>({...r,...serialize(data)}))}
+ return {schema:'civitas-food-access-v1',scope:'actual-shortage-tiles / opening opportunity, not causal proof',maxHops:openingAccess.maxHops??2,...serialize(global),sampleRegions:[...sample.values()].filter(r=>r.observedTiles).map(({data,...r})=>({...r,...serialize(data)}))}
 }
