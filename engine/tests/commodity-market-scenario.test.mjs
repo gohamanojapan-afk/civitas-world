@@ -1,3 +1,4 @@
+import {validateMerchantFacilities} from '../../controller/prototype-merchant-facilities.mjs'
 import {validateFacilityEconomy} from '../../controller/prototype-facility-economy.mjs'
 import {validateToolEconomy} from '../../controller/prototype-tool-economy.mjs'
 import {validateClassifiedFoodMarket} from '../../controller/prototype-classified-food-market.mjs'
@@ -268,4 +269,28 @@ test('20-year real Nile/Sahara: actual construction, equipment and funded demand
   if([1,2,5,10,20].includes(year))console.log(JSON.stringify({facilitySample:{year,population:e.committed.population,food:e.committed.annualFood,totals:strings(totals),blocks:strings(blocks),cumulative:strings(cumulative),regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
  }
  console.log(JSON.stringify({facilityComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,cumulative:strings(cumulative)}}))
+})
+
+test('20-year real Nile/Sahara: merchant-funded production concessions',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative',toolEconomyPolicy:'durable',facilityEconomyPolicy:'expandable',merchantFacilityPolicy:'merchant'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ for(let year=1;year<=20;year++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>e=x})
+  validateMerchantFacilities(s.world,s.ledgerCheckpoint.state,'merchant')
+  validateFacilityEconomy(s.world,s.ledgerCheckpoint.state,'expandable');validateToolEconomy(s.world,s.ledgerCheckpoint.state,'durable');validateCommodityMarket(s.world,s.ledgerCheckpoint.state)
+  assert.equal(e.purchasingPower.reconciled,true)
+  const totals={},regions={}
+  for(const t of s.world.tiles){
+   const l=t.localEconomyEvidence,r=t.toolEconomyEvidence
+   assert.equal(l.workforce,['farm','extraction','industry','transport','retail','services','commodityProduction','commodityTransport','toolIndustry','toolTransport','construction','facilityTransport','remaining'].reduce((n,k)=>n+l[k],0))
+   for(const k of ['sold','bought','newKits','unfilled'])add(totals,k,r[k])
+   add(totals,'merchantCapital',s.ledgerCheckpoint.state.industrialInventory.get('merchant-capital:'+t.id))
+   const label=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null
+   if(label){const a=regions[label]??={};add(a,'population',s.ledgerCheckpoint.state.population.get(t.id));add(a,'foodImports',t.annualFoodEvidence.imports);add(a,'foodUnmet',t.annualFoodEvidence.unmet)}
+  }
+  const projects=s.world.merchantFacilityProjects
+  for(const p of projects)for(const k of ['cost','wages','materials','workingCapital','lifetimeRoyalties','workingSpent'])add(totals,k,p[k])
+  if([1,2,5,10,20].includes(year))console.log(JSON.stringify({merchantFacilitySample:{year,population:e.committed.population,food:e.committed.annualFood,projects:projects.length,totals:strings(totals),blocks:s.world.merchantFacilityDiagnostics,regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
+ }
+ console.log(JSON.stringify({merchantFacilityComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,projects:s.world.merchantFacilityProjects.length}}))
 })

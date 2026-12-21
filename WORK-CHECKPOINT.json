@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 254: expandable facility slots, material/labor construction, prospective mining tool demand; local 84/84, focused remote 48/48, browser and Pages success; real 203-tile 20y sample adds one smith slot only; no population improvement; full numerical pending.",
+  "status": "Integrated 255: merchant-funded production concessions implemented; CI and Pages verification pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -21133,6 +21133,44 @@
     "conclusions": [
       "Controlled endowed identical fixed-vs-expandable test: year1 3 slots added and 6 construction workers (600 finished-goods subunits); 2-year tool constraint requires local self-provision, year3 actual mining/smelting/smithing 3 vs 2 and sales 3 vs 2; cumulative first-three-year sales both 9, no payback proven. Initial food/capital supplied to both; year3 both 94,248,000 kcal imported/required, not caused by expansion.",
       "Real same 203-tile 20y sample only one smith slot added by year10, 2 construction worker-years, 200 generic goods subunits consumed. No mine/smelter expansions, no regional tool sales, no funded neighbor backlog, 6 new kits and 17 repairs as before. Year20 population 6255, Nile 552, Sahara 176, same food unmet 2401354737 kcal. Initial 198 tool-need tiles: 179 current food-deficit, 13 food-secure but insufficient tool budget, 6 food-secure with affordable tool order; 197 tool-need tiles in year20: 179 food-deficit, 7 no budget, 11 with budget. These budget counts use tool-market opening goods reserve and 225 one-kit cost, not construction's later budget; resource and access constraints also matter. Single demo mineral deposit (not a complete geological survey). Actual expansion does not generate a solution to absent payers/resources."
+    ]
+  },
+  "merchantFacilities": {
+    "status": "implemented, local tests passed; real geography verification pending",
+    "previousHead": "123664666f5e84515202f27442a209de308b680a",
+    "policy": "merchantFacilityPolicy: merchant (opt-in)",
+    "design": [
+      "Adjacent merchant sponsor with prior actual paid tool sale, funded remaining order, fully utilized equipment, ore reserve, spare workers and merchant equity",
+      "Food-first household budget protected; merchant pays actual construction materials, construction and carrier wages, and one tool kit working advance",
+      "One integrated mine/smelter/smith expansion per site, next year activation; 20-year undiscounted forecast; 50% royalty only on incremental newly manufactured tool actually sold"
+    ],
+    "local": {
+      "passed": 86,
+      "controlled": {
+        "initialCapitalGoods": 500,
+        "initialBuyerGoods": 500,
+        "initialMineToolKits": 4,
+        "investmentGoods": 13.6,
+        "materials": 6,
+        "wages": 5.6,
+        "workingCapital": 2,
+        "constructionWorkers": 6,
+        "carrierWorkers": 1,
+        "year2FoodImportsKcal": 22553545,
+        "year2ControlImportsKcal": 14310625,
+        "year3RoyaltyGoods": 1,
+        "year4CumulativeRoyaltyGoods": 2,
+        "controlProjects": 0
+      }
+    },
+    "limitations": [
+      "Controlled initial equity and tools, not empirical claim",
+      "No full food security or guaranteed payback; pilot has only adjacent trade, one project per site, no forward contract, no multi-hop freight capacity pooling, wages in settlement goods not directly food",
+      "Real economy effectiveness unconfirmed until geographic sample"
+    ],
+    "next": [
+      "Check real funded tool demand and merchant capital availability; consider binding procurement commitments and trade links before expanding concessions",
+      "Then construction material supply chains, commercial transport and security/mercenary labor, after checking food demand and accounts"
     ]
   }
 }

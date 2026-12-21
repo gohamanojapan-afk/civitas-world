@@ -35,7 +35,7 @@ export function fundedToolBacklog(world,toolPlan){
  }
  return out
 }
-export function planFacilityEconomy(world,snapshot,{toolPlan,labor,food,priceQuotes,dailyEnergy}){
+export function planFacilityEconomy(world,snapshot,{toolPlan,labor,food,priceQuotes,dailyEnergy,merchantPlan=null}){
  const p=world.prototypeFacilityEconomy,rows=new Map(),operations=[]
  if(!p)return {rows,operations,next:snapshot}
  const scale=goodsScale(world),stock=new Map(snapshot.industrialInventory),backlog=fundedToolBacklog(world,toolPlan),deposits=new Map(world.tiles.map(t=>[t.id,[]]))
@@ -56,10 +56,13 @@ export function planFacilityEconomy(world,snapshot,{toolPlan,labor,food,priceQuo
    smelter:opening.smelter>0&&r.smelters>=opening.smelter&&(mineReserve>0||oreStock>0),
    smith:opening.smith>0&&r.smiths>=opening.smith&&(mineReserve>0||oreStock>0||metalStock>=2)
   }
-  const evidence={year:world.year+1,opening,closing,built,binding,neighborBacklog,localBacklog,demand,mineReserve,oreStock,metalStock,openingGoods,openingWood,foodReserve,foodUnmet:f.unmet,availableGoods:budget,workers:0,goodsUsed:0,woodUsed:0,blocked:{}}
+  const merchant=merchantPlan?.bySite.get(id),merchantBuilt={mine:0,smelter:0,smith:0}
+  if(merchant)for(const k of sectors){merchantBuilt[k]=built[k]=merchant.slots[k];closing[k]+=built[k]}
+  const evidence={year:world.year+1,opening,closing,built,binding,...(world.prototypeMerchantFacilities?{merchantBuilt}:{}),neighborBacklog,localBacklog,demand,mineReserve,oreStock,metalStock,openingGoods,openingWood,foodReserve,foodUnmet:f.unmet,availableGoods:budget,workers:merchant?.workers??0,goodsUsed:0,woodUsed:0,blocked:{}}
   // Extend saturated bottlenecks only. A new slot cannot be used in the
   // same year; this stage follows all production and commodity shipments.
   for(const k of sectors){
+   if(merchantBuilt[k]){evidence.blocked[k]='merchant-built';continue}
    if(!demand){evidence.blocked[k]='no-funded-or-local-demand';continue}
    if(!binding[k]){evidence.blocked[k]='not-capacity-bound';continue}
    if(f.unmet){evidence.blocked[k]='food-first';continue}
@@ -99,9 +102,10 @@ export function validateFacilityEconomy(world,snapshot,mode){
   for(const k of ['neighborBacklog','localBacklog','demand','mineReserve','oreStock','metalStock','openingGoods','openingWood','foodReserve','foodUnmet','availableGoods','workers','goodsUsed','woodUsed'])count(e[k],k)
   for(const k of sectors){
    count(e.opening[k],'opening slots');count(e.built[k],'built slots')
-   if(e.built[k]>p.maxAddedPerSectorPerYear||c[k]!==e.closing[k]||c[k]!==e.opening[k]+e.built[k]||e.built[k]&&(!e.binding[k]||!e.demand||e.foodUnmet||e.blocked[k]!=='built'))throw RangeError('facility slot conservation')
+   const external=world.prototypeMerchantFacilities?count(e.merchantBuilt[k],'merchant slots'):0
+   if(external>e.built[k]||e.built[k]>p.maxAddedPerSectorPerYear||c[k]!==e.closing[k]||c[k]!==e.opening[k]+e.built[k]||e.built[k]&&(!e.binding[k]||!e.demand||(external?e.blocked[k]!=='merchant-built':e.foodUnmet||e.blocked[k]!=='built')))throw RangeError('facility slot conservation')
   }
-  const n=sum(e.built),timberBuilds=e.woodUsed/p.timberPerSlot
-  if(!Number.isInteger(timberBuilds)||timberBuilds>n||e.woodUsed>e.openingWood||e.workers!==n*p.workersPerSlot||l.construction!==e.workers||e.demand!==e.neighborBacklog+e.localBacklog||e.availableGoods!==(e.foodUnmet?0:Math.max(0,e.openingGoods-e.foodReserve))||e.goodsUsed!==(n*p.baseGoodsPerSlot+(n-timberBuilds)*p.substituteGoodsPerSlot)*scale||e.goodsUsed>e.availableGoods||r.mineWorkers>e.opening.mine||r.smelters>e.opening.smelter||r.smiths>e.opening.smith)throw RangeError('facility material or labor conservation')
+  const n=sum(e.built),localN=n-(world.prototypeMerchantFacilities?sum(e.merchantBuilt):0),timberBuilds=e.woodUsed/p.timberPerSlot
+  if(!Number.isInteger(timberBuilds)||timberBuilds>localN||e.woodUsed>e.openingWood||e.workers!==n*p.workersPerSlot||l.construction!==e.workers||e.demand!==e.neighborBacklog+e.localBacklog||e.availableGoods!==(e.foodUnmet?0:Math.max(0,e.openingGoods-e.foodReserve))||e.goodsUsed!==(localN*p.baseGoodsPerSlot+(localN-timberBuilds)*p.substituteGoodsPerSlot)*scale||e.goodsUsed>e.availableGoods||r.mineWorkers>e.opening.mine||r.smelters>e.opening.smelter||r.smiths>e.opening.smith)throw RangeError('facility material or labor conservation')
  }
 }

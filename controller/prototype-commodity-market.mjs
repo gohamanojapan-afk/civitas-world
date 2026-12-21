@@ -223,7 +223,7 @@ export function validateCommodityMarket(world,snapshot){
   for(const k of ['openingGoods','foodReserve','foodUnmet','freightReceipts','merchantMargin','transportWorkers'])count(e[k],k)
   if(world.prototypePublicFinance){
    for(const k of ['merchantOpening','merchantWages','merchantClosing'])count(e[k],k)
-   if(e.merchantOpening+e.merchantMargin-e.merchantWages!==e.merchantClosing||e.merchantClosing!==snapshot.industrialInventory.get(merchantAccountId(t.id))||e.merchantWages&&!e.transportWorkers)throw Error('merchant balance mismatch')
+   if(e.merchantOpening+e.merchantMargin-e.merchantWages!==e.merchantClosing||(world.prototypeMerchantFacilities&&t.merchantFacilityFund?t.merchantFacilityFund.closing:e.merchantClosing)!==snapshot.industrialInventory.get(merchantAccountId(t.id))||world.prototypeMerchantFacilities&&t.merchantFacilityFund&&t.merchantFacilityFund.opening!==e.merchantClosing||e.merchantWages&&!e.transportWorkers)throw Error('merchant balance mismatch')
   }
   const j=journal.get(t.id);if(j.freight!==e.freightReceipts||j.margin!==e.merchantMargin)throw RangeError('commodity route journal mismatch')
   let workers=0,localPaid=0

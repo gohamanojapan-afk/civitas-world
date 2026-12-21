@@ -1,3 +1,4 @@
+import {validateMerchantFacilities} from './prototype-merchant-facilities.mjs'
 import {validateFacilityEconomy} from './prototype-facility-economy.mjs'
 import {validateToolEconomy} from './prototype-tool-economy.mjs'
 import {validateProductiveLaborPolicy} from './prototype-productive-labor.mjs'
@@ -63,6 +64,7 @@ function validateState(state){
  validateProductiveLaborPolicy(world,state.scenario?.settings?.productiveLaborPolicy??'legacy')
  validateToolEconomy(world,snap,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  validateFacilityEconomy(world,snap,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
+ validateMerchantFacilities(world,snap,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
