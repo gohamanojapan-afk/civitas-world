@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 262: competitive funded quarterly service wages and conserved worker-cohort savings; controlled and legacy tests pass; CI/Pages pending.",
+  "status": "Integrated 262: competitive funded quarterly service wages and conserved worker-cohort savings; 52 focused tests, desktop/mobile Lab browser and Pages verified.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22885,8 +22885,59 @@
       "Individual or wealth-tier proprietor formation: saved assets seed a real enterprise account and risk-adjusted trade proposals; actual gains/losses, equipment investment, household food reserve. Long-distance commuting routes and temporary lodging."
     ],
     "publication": {
-      "status": "pending",
-      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
+      "status": "success",
+      "revision": "090e235b826c3d5771feda3c23e76be12a7ba4d4",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50793241143",
+      "pagesRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50793239582",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "browser": "desktop and mobile tested",
+      "verifiedJobs": [
+        {
+          "id": 50793241143,
+          "jobs": [
+            {
+              "id": 156748525966,
+              "name": "browser",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156748526463,
+              "name": "controlled-experiments",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        },
+        {
+          "id": 50793239582,
+          "jobs": [
+            {
+              "id": 156748528966,
+              "name": "build",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156748816628,
+              "name": "report-build-status",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156748816789,
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        }
+      ]
     }
   }
 }
