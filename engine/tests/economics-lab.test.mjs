@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
-import {rainfedAllocation,runPopulationExperiment,runTradeExperiment,runTransportGrowthExperiment} from '../../controller/economics-lab.mjs'
+import {rainfedAllocation,runPopulationExperiment,runTradeExperiment,runTransportGrowthExperiment,runWorkerMarketExperiment} from '../../controller/economics-lab.mjs'
 import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
 const row=(r,y,id)=>r.history[y].rows.find(x=>x.id===id)
 test('rain-fed allocation preserves population and admits no unsupported desert residents',()=>{
@@ -77,5 +77,24 @@ test('economics lab and main browser module scripts parse',()=>{
   const module=html.match(/<script type="module">([\s\S]*?)<\/script>/)
   assert.ok(module,name)
   execFileSync(process.execPath,['--input-type=module','--check'],{input:module[1]})
+ }
+})
+
+test('competitive service offers move actual workers and wages, and actual wages fund conserved savings',()=>{
+ for(const seed of [1,42,314,512]){
+  const {runs}=runWorkerMarketExperiment({seed,onFinalState:s=>assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(s)),s)})
+  const [legacy,flat,competitive]=runs,year2=r=>r.history[2],b=(r,y)=>r.history[y].rows.find(x=>x.id==='B')
+  assert.equal(b(legacy,2).awayDays,0)
+  assert.equal(b(flat,2).awayDays,b(competitive,2).awayDays)
+  assert.ok(b(competitive,2).workerWages>b(flat,2).workerWages)
+  assert.equal(year2(flat).workContracts[0].employer,'A');assert.equal(year2(competitive).workContracts[0].employer,'C')
+  assert.ok(year2(competitive).workContracts[0].wageBps>year2(competitive).workContracts[1].wageBps)
+  assert.ok(b(competitive,2).workerSavings>b(flat,2).workerSavings)
+  assert.ok(b(competitive,3).workerWithdrawn>0)
+  for(const run of runs)for(const h of run.history.slice(1)){assert.equal(h.foodBalanceError,0);assert.equal(h.tradeBalanceError,0);assert.equal(h.purchasingPowerReconciled,true)}
+  for(const run of [flat,competitive])for(let i=1;i<=5;i++)for(const [j,t] of run.history[i].rows.entries()){
+   const old=run.history[i-1].rows[j];assert.ok(Math.abs((old.workerSavings??0)+(t.workerSaved??0)-(t.workerWithdrawn??0)-t.workerSavings)<1e-8)
+   assert.ok(t.workerSaved<=t.workerWages);if(t.unmet>0)assert.equal(t.workerSaved,0)
+  }
  }
 })

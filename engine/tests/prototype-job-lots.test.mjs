@@ -10,11 +10,11 @@ import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/an
 import {planQuarterlyWork,validateQuarterlyWork} from '../../controller/prototype-quarterly-work.mjs'
 import {localLaborBudget} from '../../controller/prototype-household-economy.mjs'
 const ids=['farm','mine']
-function fixture(merchantCapital=50000,policy='prepaid',initialKits=4,workPolicy='quarterly',jobLotPolicy='market'){
+function fixture(merchantCapital=50000,policy='prepaid',initialKits=4,workPolicy='quarterly',jobLotPolicy='market',workerMarketPolicy='legacy'){
  const tiles=ids.map((id,i)=>({id,areaKm2:1000,lat:0,lon:i*.01,regionId:'r',neighbors:ids.filter(x=>x!==id),legalOwnerId:null,effectiveControllerId:null}))
  const climates={farm:{annualTemperatureC:20,annualPrecipitationMm:2000},mine:{annualTemperatureC:35,annualPrecipitationMm:0}}
  const geo={earth:{source:'merchant-facility-fixture',tiles,regions:[{id:'r',tileIds:ids}]},runtime:{tile:id=>({surfaceFractions:{landFraction:1},climate:climates[id]}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>({area:s.cultivatedKm2,fertility:s.fertility,potentialYield:f(null,{climate:climates[id]}).potentialYieldPerKm2,temperatureSuitability:1})}}
- const options={activeTiles:2,international:true,domesticTrade:true,communityTrade:true,regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',settlementGoodsScale:100,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',warehouseProcurementPolicy:'warehouses',productiveInvestment:true,initialAgeProfile:'founders20',initialPopulation:100,majorEvents:false,potentialYieldPerKm2:2e9,waterSupplyPolicy:'rain-only',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative',toolEconomyPolicy:'durable',facilityEconomyPolicy:'expandable',merchantFacilityPolicy:'merchant',toolPreorderPolicy:policy,quarterlyWorkPolicy:workPolicy,jobLotPolicy}
+ const options={activeTiles:2,international:true,domesticTrade:true,communityTrade:true,regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',settlementGoodsScale:100,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',warehouseProcurementPolicy:'warehouses',productiveInvestment:true,initialAgeProfile:'founders20',initialPopulation:100,majorEvents:false,potentialYieldPerKm2:2e9,waterSupplyPolicy:'rain-only',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative',toolEconomyPolicy:'durable',facilityEconomyPolicy:'expandable',merchantFacilityPolicy:'merchant',toolPreorderPolicy:policy,quarterlyWorkPolicy:workPolicy,jobLotPolicy,workerMarketPolicy}
  const state=initializeScenarioState(geo,options)
  // Controlled deposit, initial tools and sponsor equity; site starts with
  // no food or household goods. No actual desert deposit/equity claimed.
@@ -88,4 +88,17 @@ test('public roads integrate into annual investment and checkpoint with an actua
   a=decodeAnnualCheckpoint(encodeAnnualCheckpoint(a))
  }
  assert.equal(n,30)
+})
+
+test('job lots and competitive quarterly services share the actual labor budget and savings',()=>{
+ const {geo,state}=fixture(50000,'legacy',0,'quarterly','market','competitive'),opening=structuredClone(state.ledgerCheckpoint.state)
+ for(const p of ['wool','dye'])opening.industrialInventory.set('trade-product:'+p+':farm',50)
+ state.ledgerCheckpoint=new ConservationLedger(opening).checkpoint()
+ let a=state,emergence
+ for(let year=1;year<=3;year++){
+  a=advanceScenarioState(a,geo,1,{onEmergence:x=>emergence=x});assert.equal(emergence.purchasingPower.reconciled,true)
+  validateJobLots(a.world,a.ledgerCheckpoint.state,'market');validateQuarterlyWork(a.world,a.ledgerCheckpoint.state,'quarterly')
+  for(const t of a.world.tiles){assert.equal(t.workerSavingsEvidence.wages,t.quarterlyWorkEvidence.wagesReceived+t.quarterlyWorkEvidence.jobLotWages);assert.equal(t.workerSavingsEvidence.closing,a.ledgerCheckpoint.state.industrialInventory.get('worker-savings:'+t.id))}
+  a=decodeAnnualCheckpoint(encodeAnnualCheckpoint(a))
+ }
 })

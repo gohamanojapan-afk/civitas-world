@@ -1,4 +1,5 @@
 // Shared exact semantic validation; browser and disk checkpoint codecs use the same rules.
+import {validateWorkerMarket} from './prototype-worker-market.mjs'
 import {validateJobLots} from './prototype-job-lots.mjs'
 import {validateQuarterlyWork} from './prototype-quarterly-work.mjs'
 import {validateToolPreorders} from './prototype-tool-preorders.mjs'
@@ -64,6 +65,7 @@ export function validateAnnualState(state){
  validateMerchantFacilities(world,snap,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
  validateToolPreorders(world,snap,state.scenario?.settings?.toolPreorderPolicy??'legacy')
  validateQuarterlyWork(world,snap,state.scenario?.settings?.quarterlyWorkPolicy??'legacy')
+ validateWorkerMarket(world,snap,state.scenario?.settings?.workerMarketPolicy??'legacy')
  validateJobLots(world,snap,state.scenario?.settings?.jobLotPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)

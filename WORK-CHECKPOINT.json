@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 261: endogenous food-first funded transport equipment, matched lab, 41 focused tests, desktop/mobile browser and Pages verified.",
+  "status": "Integrated 262: competitive funded quarterly service wages and conserved worker-cohort savings; controlled and legacy tests pass; CI/Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22809,6 +22809,84 @@
           ]
         }
       ]
+    }
+  },
+  "workerMarket": {
+    "previousHead": "3b25c812bbb4fe0435cbffa7c3e582b4f9b6a64e",
+    "design": [
+      "Reuse Integrated 257 quarterly temporary commuter wage transfers and shared quarter capacity/edge cap, and 258 job-lot labor pool. Optional workerMarketPolicy open-flat or competitive permits food-secure surplus labor to apply, protects observed ongoing local employment. Service employers post actual funded days after food reserve; offered wage premium = min(20000 bps, floor(10000*desired days/admitted available worker-days)); clear offers descending actual offered wage with deterministic ties; pay real goods and share quarterly capacity with job lots. Open-flat has zero premium to isolate wage effect; legacy unchanged.",
+      "Each tile has actual worker-savings:<id> inventory. Actual service and job-lot wages remain in regional goods pool during year; after annual investment and food reserve, deposit at most current wages minus aggregate external food payments and nonfood use and unspent cash beyond reserve, no deposit if actual food is unmet. No added goods. Next opening withdraw only for estimated food funding gap, before market; actual purchases still constrained by volume/price/transport. Validate savings ledger, opening liquid, closing liquidity, actual wages and local labor/food evidence. Purchasing power audit includes transfers and savings institution reserve.",
+      "Main opt-in checkbox and new 3-arm laboratory experiment. No per-person NPC asset ownership, cohort approximation only. Existing job lots still fixed wage and after service market; no global job selection across all kinds yet."
+    ],
+    "local": {
+      "focusedTestsPassed": 52,
+      "seeds": [
+        1,
+        42,
+        314,
+        512
+      ],
+      "experiment": {
+        "population": 420,
+        "initialPopulation": [
+          150,
+          20,
+          250
+        ],
+        "initialFoodPersonYears": [
+          150,
+          60,
+          250
+        ],
+        "initialCashGoods": [
+          1000,
+          0,
+          1000
+        ],
+        "dailyBaseWageGoods": 0.1,
+        "serviceDaysPerResident": 12,
+        "eachPhysicalEdgeCapKcal": 120000000,
+        "seed42": {
+          "legacy": {
+            "year2WorkDays": 0,
+            "year2Wages": 0
+          },
+          "openFlat": {
+            "year2WorkDays": 3240,
+            "year2Wages": 324,
+            "year2Savings": 303.99,
+            "year5Savings": 274.07,
+            "firstEmployer": "A"
+          },
+          "competitive": {
+            "year2WorkDays": 3240,
+            "year2Wages": 814.56,
+            "year2Savings": 794.55,
+            "year5Savings": 764.63,
+            "firstEmployer": "C",
+            "firstBidsBps": {
+              "A": 21066,
+              "C": 28400
+            },
+            "year3Withdrawal": 6.74,
+            "year4Withdrawal": 9.24,
+            "year5Withdrawal": 13.94
+          }
+        },
+        "fourSeeds": "All four have equal expanded labor days between flat/competitive, higher competitive wage income and savings; first contract C rather than A. Matched annual kcal and purchasing power reconciliation, actual disk encode/decode, closed route and zero funds rejection, forged wage/savings evidence rejected; job-lots plus worker market integrated regression."
+      }
+    },
+    "limitations": [
+      "Temporary service commuter jobs only (neighboring admitted route), not temporary cargo transport teams yet. Wage premium coefficient and 3x cap provisional; fixed-pay job lots not yet compared with service bids. Labor supply is discrete cohort headcount and conservative peak quarter workers reserved annually.",
+      "Savings are actual segregated goods but attributed to regional worker cohort, not a per-household distribution. No private startup ownership or risk-taking merchant yet. Wage-income allocation proxy conservative; food funds return to aggregate consumption pool. Synthetic lab demonstrates a favorable hiring event, not perpetual full employment or proven historical equilibrium; full real geography not verified."
+    ],
+    "next": [
+      "Add short-term cargo postings with funded purchaser, explicit extra handling crew person-days and no physical link cap override, compete with service/job lots by offered net wage, allocate wage and transport margins distinctly.",
+      "Individual or wealth-tier proprietor formation: saved assets seed a real enterprise account and risk-adjusted trade proposals; actual gains/losses, equipment investment, household food reserve. Long-distance commuting routes and temporary lodging."
+    ],
+    "publication": {
+      "status": "pending",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
     }
   }
 }
