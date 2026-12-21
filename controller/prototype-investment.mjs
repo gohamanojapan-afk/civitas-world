@@ -6,7 +6,7 @@ import {prototypeTechnologyEffect} from './prototype-science.mjs'
 import {roadFundId,foodFirstRoadAllocation} from './prototype-corridor-commerce.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 import {fraction,count} from '../engine/src/models/numeric.mjs'
-export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200}={}){
+export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map()}={}){
  const operations=[],investment=new Map(),infrastructure=new Map(),corridorRoadSpend=new Map(),corridorRoadAllocation=new Map()
  if(!world.prototypeInvestment)return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation}
  const scale=goodsScale(world),foodFirst=world.prototypeCorridorTrade?.allocation==='food-first',income=new Map(),payments=new Map()
@@ -39,7 +39,7 @@ export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=n
   const roadUnits=Math.floor(units/2)+roadFundUnits/scale,capitalUnits=units-Math.floor(units/2)
   if(units)operations.push({kind:'industrialStockFlow',source:id,produced:0,consumed:units*scale,discarded:0})
   investment.set(t.id,capitalUnits*5)
-  infrastructure.set(t.id,configuredInfrastructureRecovery({current:damaged,domesticCapacity:Math.min(1,roadUnits/5*(1+road)),aidRate:0,years:1}))
+  infrastructure.set(t.id,configuredInfrastructureRecovery({current:Math.min(1,damaged+(publicRoadGains.get(t.id)??0)),domesticCapacity:Math.min(1,roadUnits/5*(1+road)),aidRate:0,years:1}))
  }
  return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation}
 }

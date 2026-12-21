@@ -1,3 +1,4 @@
+import {createJobLotMarket,applyJobLots} from './prototype-job-lots.mjs'
 // Integrated 257: quarterly temporary commuters, paid service work.
 // 90-day quarters inside the existing annual crop/demography transaction.
 // Actual goods transfer immediately per quarter; no population relocation,
@@ -10,7 +11,7 @@ import {householdFoodReserve,takeLocalLabor} from './prototype-household-economy
 import {createInformalTradeGate} from './prototype-informal-commerce.mjs'
 const policy=Object.freeze({version:1,mode:'quarterly',quarters:4,daysPerQuarter:90,maxWorkersPerEdge:5,passengerEquivalentKcal:10000})
 export function initializeQuarterlyWork(w){w.prototypeQuarterlyWork={...policy};w.quarterlyWorkContracts=[]}
-const blank=()=>({workers:0,awayDays:0,incomingDays:0,wagesReceived:0,wagesPaid:0,quarterWorkers:[0,0,0,0]})
+const blank=w=>({workers:0,awayDays:0,incomingDays:0,wagesReceived:0,wagesPaid:0,quarterWorkers:[0,0,0,0],...(w.prototypeJobLots?{jobLotDays:0,jobLotWages:0}:{})})
 const pair=(a,b)=>JSON.stringify([a,b].sort())
 const cost=(w,n)=>Math.ceil(n*(w.prototypeHouseholdEconomy.serviceGoodsPerDay*goodsScale(w)))
 export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dailyEnergy){
@@ -22,13 +23,13 @@ export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dail
  const snapshot=ledger.snapshot(),stock=new Map(snapshot.industrialInventory),tiles=new Map(w.tiles.map(t=>[t.id,t])),physical=w.prototypeTransportLinks===undefined?null:new Map(w.prototypeTransportLinks.map(x=>[x.id,x.capacity])),gate=createInformalTradeGate(w,snapshot,physical),spare=new Map(),demand=new Map(),reserves=new Map(),remainingDays=new Map()
  const bump=k=>diagnostics[k]=(diagnostics[k]??0)+1
  for(const [id,t] of tiles){
-  const e=t.localEconomyEvidence,f=t.annualFoodEvidence,l=labor.get(id),pop=snapshot.population.get(id),row=blank();rows.set(id,row)
+  const e=t.localEconomyEvidence,f=t.annualFoodEvidence,l=labor.get(id),pop=snapshot.population.get(id),row=blank(w);rows.set(id,row)
   if(!e||!f||!pop||!l)continue
   // Protect observed local jobs and current opening trade/venture labor.
   // Previous away workers can re-apply; no farm labor is recruited blindly.
   const domestic=Math.max(0,e.workforce-e.remaining-e.transport-(e.awayWork??0))
   const available=Math.max(0,Math.min(e.remaining+(e.awayWork??0),l.remaining-domestic))
-  if(f.unmet>0&&available){spare.set(id,available);bump('eligibleOrigins')}
+  if((f.unmet>0||w.prototypeJobLots)&&available){spare.set(id,available);bump('eligibleOrigins')}
   // A food-secure, previously fully employed locality with unsatisfied paid
   // service demand may employ commuters. Household demand is not a job unless
   // it has actual purchasing power after the protected food reserve.
@@ -38,6 +39,7 @@ export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dail
    demand.set(id,unmetDays);reserves.set(id,reserve);remainingDays.set(id,unmetDays);bump('eligibleEmployers')
   }
  }
+ const jobMarket=createJobLotMarket(w,{snapshot,stock,tiles,physical,gate,spare,opening,dailyEnergy,operations,rows})
  for(let quarter=1;quarter<=p.quarters;quarter++){
   const quarterCapacity=new Map(spare),edges=new Map()
   for(const [id,total] of demand){
@@ -60,23 +62,24 @@ export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dail
     const a=rows.get(originId),b=rows.get(id);a.quarterWorkers[quarter-1]+=workers;a.awayDays+=days;a.wagesReceived+=wage;b.incomingDays+=days;b.wagesPaid+=wage
    }
   }
+  jobMarket?.runQuarter(quarter,quarterCapacity,edges)
  }
  for(const [id,r] of rows){r.workers=Math.max(...r.quarterWorkers);if(r.workers)takeLocalLabor(labor.get(id),'awayWork',r.workers)}
  if(operations.length)ledger.commit('quarterly-work-payments',operations)
- return {operations,contracts,rows,diagnostics}
+ return {operations,contracts,rows,diagnostics,...(jobMarket?{jobLots:jobMarket.finish()}:{})}
 }
 export function appendQuarterlyWork(opening,plan){
  if(!plan.operations.length)return
  opening.operations.push(...plan.operations)
- if(opening.goodsAuditStages)opening.goodsAuditStages.push({name:'quarterly-commuter-wages',end:opening.operations.length})
+ if(opening.goodsAuditStages)opening.goodsAuditStages.push({name:plan.jobLots?'quarterly-job-lot-market':'quarterly-commuter-wages',end:opening.operations.length})
 }
-export function applyQuarterlyWork(w,plan){if(!w.prototypeQuarterlyWork)return;w.quarterlyWorkContracts=plan.contracts;w.quarterlyWorkDiagnostics=plan.diagnostics;for(const t of w.tiles)t.quarterlyWorkEvidence={year:w.year,...plan.rows.get(t.id)}}
+export function applyQuarterlyWork(w,plan){if(!w.prototypeQuarterlyWork)return;w.quarterlyWorkContracts=plan.contracts;w.quarterlyWorkDiagnostics=plan.diagnostics;for(const t of w.tiles)t.quarterlyWorkEvidence={year:w.year,...plan.rows.get(t.id)};if(w.prototypeJobLots)applyJobLots(w,plan.jobLots)}
 export function validateQuarterlyWork(w,snapshot,mode){
  const p=w.prototypeQuarterlyWork
  if(mode!==undefined&&(!['legacy','quarterly'].includes(mode)||(mode==='quarterly')!==!!p))throw RangeError('quarterly work policy mismatch')
  if(!p)return
  if(Object.keys(p).length!==Object.keys(policy).length||Object.keys(policy).some(k=>p[k]!==policy[k])||!w.prototypeClassifiedFoodMarket?.seasonal||!w.prototypeHouseholdEconomy||!w.prototypeInformalTrade)throw RangeError('quarterly work settings')
- const tiles=new Map(w.tiles.map(t=>[t.id,t])),rows=new Map(w.tiles.map(t=>[t.id,blank()])),edges=new Map()
+ const tiles=new Map(w.tiles.map(t=>[t.id,t])),rows=new Map(w.tiles.map(t=>[t.id,blank(w)])),edges=new Map()
  for(const x of w.quarterlyWorkContracts){
   const a=tiles.get(x.origin),b=tiles.get(x.employer)
   for(const k of ['year','quarter','workers','days','wage','employerOpeningGoods','protectedGoods','edgeLimit'])count(x[k],k)
@@ -84,6 +87,11 @@ export function validateQuarterlyWork(w,snapshot,mode){
   const key=JSON.stringify([x.quarter,pair(a.id,b.id)]),n=(edges.get(key)??0)+x.workers;if(n>x.edgeLimit)throw RangeError('quarterly commuter route capacity');edges.set(key,n)
   const r=rows.get(a.id),s=rows.get(b.id);r.quarterWorkers[x.quarter-1]+=x.workers;r.awayDays+=x.days;r.wagesReceived+=x.wage;s.incomingDays+=x.days;s.wagesPaid+=x.wage
  }
+ if(w.prototypeJobLots)for(const x of w.jobLotContracts){
+  const r=rows.get(x.origin);if(!r||!tiles.has(x.employer)||!Number.isInteger(x.quarter)||x.quarter<1||x.quarter>4)throw RangeError('job lot labor')
+  r.quarterWorkers[x.quarter-1]++;r.jobLotDays+=x.days;r.jobLotWages+=x.wage
+  if(x.origin!==x.employer){const key=JSON.stringify([x.quarter,pair(x.origin,x.employer)]),n=(edges.get(key)??0)+1;if(n>x.edgeLimit)throw RangeError('shared quarterly route capacity');edges.set(key,n)}
+ }
  if(!w.year){if(w.quarterlyWorkContracts.length)throw RangeError('premature quarterly contracts');return}
- for(const [id,r] of rows){r.workers=Math.max(...r.quarterWorkers);const t=tiles.get(id),e=t.quarterlyWorkEvidence,l=t.localEconomyEvidence;if(!e||e.year!==w.year||Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(e[k]))||l?.awayWork!==r.workers||r.awayDays>r.workers*p.quarters*p.daysPerQuarter||r.workers>l.workforce||l.incomingWorkDays!==r.incomingDays)throw RangeError('quarterly labor reconciliation')}
+ for(const [id,r] of rows){r.workers=Math.max(...r.quarterWorkers);const t=tiles.get(id),e=t.quarterlyWorkEvidence,l=t.localEconomyEvidence;if(!e||e.year!==w.year||Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(e[k]))||l?.awayWork!==r.workers||r.awayDays+(r.jobLotDays??0)>r.workers*p.quarters*p.daysPerQuarter||r.workers>l.workforce||l.incomingWorkDays!==r.incomingDays)throw RangeError('quarterly labor reconciliation')}
 }

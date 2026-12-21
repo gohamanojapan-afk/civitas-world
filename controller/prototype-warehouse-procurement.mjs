@@ -315,7 +315,7 @@ export function validateWarehouseMarket(world,snapshot){
  for(const f of e.funds){
   if(funds.has(f.ownerTileId)||!tiles.has(f.ownerTileId))throw Error('duplicate warehouse firm evidence')
   for(const k of ['opening','equity','lease','maintenance','purchases','sales','freight','premiums','closing'])count(f[k],k)
-  if(f.opening+f.equity-f.lease-f.maintenance-f.purchases+f.sales-f.freight+f.premiums!==f.closing||f.closing!==tiles.get(f.ownerTileId).tradeProductEvidence?.merchantOpening)throw Error('warehouse firm balance mismatch')
+  if(f.opening+f.equity-f.lease-f.maintenance-f.purchases+f.sales-f.freight+f.premiums!==f.closing||f.closing!==(tiles.get(f.ownerTileId).jobLotFinance?.merchantOpening??tiles.get(f.ownerTileId).tradeProductEvidence?.merchantOpening))throw Error('warehouse firm balance mismatch')
   for(const k of ['equity','lease','maintenance','purchases','sales','freight','premiums'])if(f[k]!==(byOwner.get(f.ownerTileId)?.[k]??0))throw Error('warehouse firm transaction mismatch')
   funds.set(f.ownerTileId,f)
  }

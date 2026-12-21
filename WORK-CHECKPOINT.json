@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 257: four-quarter paid temporary work pilot implemented, local and geography tests passed, Pages and browser test succeeded. Actual geography sample had no contracts.",
+  "status": "Integrated 258: quarterly funded merchant textile commissions and public road works; controlled and local regression tests passed, geographical CI and Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22115,5 +22115,66 @@
         }
       ]
     }
+  },
+  "jobLots": {
+    "status": "implemented, controlled fixture and regression verified; natural emergence and publication pending",
+    "previousHead": "100525c4744ff64acca20f1d0ccb85aaec5357b1",
+    "policy": "jobLotPolicy: market (opt-in; requires quarterly work, governor treasury, contract commodity markets, productive investment)",
+    "design": [
+      "Shared quarterly worker supply and passenger edge caps with existing service employment; prior residual workforce with protected previous domestic labor, not restricted to food-deficit origins. No fixed job count cap beyond budgets, stock, customer demand, workers, routes, and remaining infrastructure gap.",
+      "Merchant buys wool+dye from actual local inventory, transfers raw materials to contractor, pays 90-day wage, returns manufactured textile and sells to real food-reserve-protected buyer in same quarter. Actual capital sufficient to cover cost before sale; no mint or future sales financing.",
+      "Government uses actual treasury after opening fiscal support and residual projected food reserve, consumes manufactured goods and pays 90-day wage; each lot adds .01 road condition at year end. Local work or reciprocal admitted neighboring route; private first, public residual."
+    ],
+    "provisionalCoefficients": {
+      "days": 90,
+      "wool": 1,
+      "dye": 1,
+      "textile": 1,
+      "textileSaleGoods": 2,
+      "publicMaterialGoods": 1,
+      "publicRoadGain": 0.01,
+      "peoplePerTextile": 20,
+      "wageGoodsAtDefault": 0.9
+    },
+    "local": {
+      "testsPassed": 51,
+      "merchantFixture": {
+        "year": 2,
+        "textileLots": 5,
+        "workersFromMineLots": 5,
+        "workerDays": 450,
+        "wageGoods": 4.5,
+        "rawCostGoods": 0.7,
+        "saleGoods": 10,
+        "merchantProfitGoods": 4.8,
+        "mineFoodImportsKcal": 27622285
+      },
+      "publicDirectFixture": {
+        "lots": 5,
+        "workdays": 450,
+        "wageGoods": 4.5,
+        "materialGoods": 5,
+        "roadGain": 0.05
+      },
+      "publicIntegratedFixture": {
+        "year": 3,
+        "tiles": 6,
+        "roads": 30,
+        "days": 2700,
+        "wagesGoods": 27,
+        "materialsGoods": 30,
+        "eachRoadGain": 0.05
+      },
+      "checks": [
+        "integrated ledger replay, stock and settlement reconciliation, forged contract rejection, actual treasury, checkpoint roundtrip, legacy behavior, prototype module syntax"
+      ]
+    },
+    "limitations": [
+      "Aggregate worker matching and fixed wage rate, local/adjacent only; not individual jobs or dynamic wage bids; wool+dye inventory must already exist; no quarterly raw production yet. Passenger slots shared with service work, dedicated simplified cargo allocation; freight included in work lot rather than separately priced.",
+      "All quarters settle inside existing annual transaction before harvest market; roads applied at end of year; rest of economy still annual. No forced job adoption; naturally formed funding, supply, demand may limit job counts."
+    ],
+    "next": [
+      "Verify 20-year real geography sample; diagnose employer constraints and worker availability. Expand real seasonal job markets and quarterly production, purchasing, processing, transport, consumption, maintenance."
+    ]
   }
 }

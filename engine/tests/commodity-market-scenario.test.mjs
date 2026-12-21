@@ -1,3 +1,4 @@
+import {validateJobLots} from '../../controller/prototype-job-lots.mjs'
 import {validateQuarterlyWork} from '../../controller/prototype-quarterly-work.mjs'
 import {validateToolPreorders} from '../../controller/prototype-tool-preorders.mjs'
 import {validateMerchantFacilities} from '../../controller/prototype-merchant-facilities.mjs'
@@ -333,4 +334,25 @@ test('20-year real Nile/Sahara: quarterly paid commuters and same-year food purc
   if([1,2,5,10,20].includes(year))console.log(JSON.stringify({quarterlyWorkSample:{year,population:e.committed.population,food:e.committed.annualFood,diagnostics:s.world.quarterlyWorkDiagnostics,totals:strings(totals),cumulative:strings(cumulative),regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
  }
  console.log(JSON.stringify({quarterlyWorkComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,cumulative:strings(cumulative)}}))
+})
+
+test('20-year real Nile/Sahara: quarterly employer job lots and public works',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative',toolEconomyPolicy:'durable',facilityEconomyPolicy:'expandable',merchantFacilityPolicy:'merchant',toolPreorderPolicy:'prepaid',quarterlyWorkPolicy:'quarterly',jobLotPolicy:'market'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const cumulative={}
+ for(let year=1;year<=20;year++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>e=x})
+  validateJobLots(s.world,s.ledgerCheckpoint.state,'market');validateQuarterlyWork(s.world,s.ledgerCheckpoint.state,'quarterly');validateLocalHouseholdEconomy(s.world,s.ledgerCheckpoint.state);assert.equal(e.purchasingPower.reconciled,true)
+  const totals={},regions={}
+  for(const x of s.world.quarterlyWorkContracts){add(totals,'workdays',x.days);add(totals,'wages',x.wage);add(totals,'contracts',1);add(cumulative,'workdays',x.days);add(cumulative,'wages',x.wage);add(cumulative,'contracts',1)}
+  for(const x of s.world.jobLotContracts){for(const [k,v] of [[x.kind,1],['jobWages',x.wage],['jobWorkdays',x.days]]){add(totals,k,v);add(cumulative,k,v)}}
+  for(const x of s.world.jobLotPostings){add(totals,'posted',x.posted);add(cumulative,'posted',x.posted)}
+  for(const t of s.world.tiles){const l=t.localEconomyEvidence,r=t.quarterlyWorkEvidence
+   assert.equal(l.workforce,['farm','extraction','industry','transport','retail','services','commodityProduction','commodityTransport','toolIndustry','toolTransport','construction','facilityTransport','awayWork','remaining'].reduce((n,k)=>n+l[k],0))
+   const label=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null
+   if(label){const a=regions[label]??={};add(a,'population',s.ledgerCheckpoint.state.population.get(t.id));add(a,'foodImports',t.annualFoodEvidence.imports);add(a,'foodUnmet',t.annualFoodEvidence.unmet);add(a,'wagesReceived',r.wagesReceived);add(a,'awayDays',r.awayDays);add(a,'jobWages',r.jobLotWages);add(a,'jobDays',r.jobLotDays);add(a,'unassigned',l.remaining)}
+  }
+  if([1,2,5,10,20].includes(year))console.log(JSON.stringify({jobLotSample:{year,population:e.committed.population,food:e.committed.annualFood,diagnostics:s.world.jobLotDiagnostics,totals:strings(totals),cumulative:strings(cumulative),regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
+ }
+ console.log(JSON.stringify({jobLotComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,cumulative:strings(cumulative)}}))
 })
