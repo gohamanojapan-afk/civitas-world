@@ -22,3 +22,26 @@ export function planMerchantOpeningMarket(world,ledger,dailyEnergy,handlingByTil
  }
  return {operations,rows}
 }
+
+ // Reserve actual worker-years on a detached shared labor budget.
+ // Caller publishes the returned budget only after successful settlement.
+export function planLaborLimitedMerchantOpening(world,ledger,dailyEnergy,sharedLabor,buyerReserves=new Map()){
+ const rate=world.prototypeFoodCommerce?.perWorkingAgeKcal
+ if(!Number.isSafeInteger(rate)||rate<=0)throw RangeError('invalid merchant handling productivity')
+ const labor=structuredClone(sharedLabor),handling=new Map()
+ for(const [id,row] of labor){
+  if(!Number.isSafeInteger(row.remaining)||row.remaining<0)throw RangeError('invalid remaining labor')
+  const capacity=row.remaining*rate
+  if(!Number.isSafeInteger(capacity))throw RangeError('handling capacity overflow')
+  handling.set(id,capacity)
+ }
+ const market=planMerchantOpeningMarket(world,ledger,dailyEnergy,handling,buyerReserves)
+ for(const [id,row] of market.rows){
+  const workers=Math.ceil(row.quantity/rate),budget=labor.get(id)
+  if(!budget||workers>budget.remaining)throw RangeError('merchant handling exceeds labor')
+  budget.remaining-=workers
+  budget.merchantHandling=(budget.merchantHandling??0)+workers
+  row.handlingWorkers=workers
+ }
+ return {...market,labor}
+}
