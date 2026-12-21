@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 267: residual harvest capacity experiment, 66 focused tests, 15 paired capacity sweeps, Economics Lab desktop/mobile and Pages deployment successful; default quota preserved.",
-  "sourceCommit": "7552cd93a11fff8ec988c677beb0317dc8af498d",
+  "status": "Integrated 268: privately financed grain warehouse construction and paid resident storage contracts; 68 focused tests, 9 paired 12-year sweeps passed locally; Lab/browser/Pages CI pending.",
+  "sourceCommit": "56187b2115e80de52743ed1dc5ccc84466ca38d2",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23639,6 +23639,66 @@
           "id": 50806295262
         }
       ]
+    }
+  },
+  "entrepreneurStorage": {
+    "previousHead": "56187b2115e80de52743ed1dc5ccc84466ca38d2",
+    "design": [
+      "Opt-in entrepreneurStoragePolicy lease, default legacy. Merchant capital pays real finished goods and worker-year wages; build only with funded local demand, positive cargo profits, remaining labor, food security, working capital, and projected rent payback. Resident retains ownership, fee pays for protection of actual closing grain lots; both climate opening and classified-market reconstruction use protected hazard.",
+      "Provisional 40 million kcal/unit, 2 goods/unit, 1 worker-year, .35 hazard factor, fee half avoided spoilage value, 15-year projected payback, floor(opening/20) wear."
+    ],
+    "local": {
+      "focusedTestsPassed": 68,
+      "additionalPairedSweeps": 9,
+      "yearsPerSweep": 12,
+      "seeds": [
+        1,
+        42,
+        77
+      ],
+      "capacityLimits": [
+        30000000,
+        100000000,
+        180000000
+      ],
+      "seed42": {
+        "year4": {
+          "built": 7,
+          "materialsGoods": 14,
+          "wagesGoods": 25.2,
+          "spentGoods": 39.2,
+          "feeGoods": 6.55,
+          "protectedKcal": 280000000,
+          "merchantCapitalGoods": 11.64
+        },
+        "year5": {
+          "controlSpoilageKcal": 88089528,
+          "storageSpoilageKcal": 47314034,
+          "closingUnits": 9,
+          "protectedKcal": 360000000
+        },
+        "years1to12": {
+          "controlAccumulatedUnmet": 1341797698,
+          "storageAccumulatedUnmet": 1277494575,
+          "controlSpoilage": 1023958152,
+          "storageSpoilage": 809968305,
+          "controlBuyerPopulation": 248,
+          "storageBuyerPopulation": 267,
+          "controlTemporaryCargo": 56966200,
+          "storageTemporaryCargo": 224696398,
+          "storageFeesGoods": 36.59,
+          "storageConstructionGoods": 50.4
+        }
+      }
+    },
+    "limitations": [
+      "Resident lease service first; merchant purchase and own stored grain resale not implemented. Provisional coefficients and small stock no wear. No full-world activation. Dynamic population effects, no guarantee of improved shortage every year."
+    ],
+    "next": [
+      "Merchant-owned physical inventory: post-harvest procurement and opening sale with segregated stored lots, actual capital advances, transport and worker limits, and seasonal price risk. Retain distinct resident storage service."
+    ],
+    "publication": {
+      "status": "pending"
     }
   }
 }

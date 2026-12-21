@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {entrepreneurEquipmentOrder,entrepreneurEquipmentSettings as policy} from '../../controller/prototype-entrepreneur-equipment.mjs'
-import {runMerchantEquipmentExperiment,runHarvestCapacityExperiment} from '../../controller/economics-lab.mjs'
+import {runMerchantEquipmentExperiment,runHarvestCapacityExperiment,runMerchantStorageExperiment} from '../../controller/economics-lab.mjs'
 import {validateAnnualState} from '../../controller/annual-state-validation.mjs'
 const order={opening:0,unserved:40000000,unit:800000,peakAdvance:120,nextAdvance:150,peakCrews:5,spread:7,baseLot:1000000,capital:10000,workers:20,unmet:0,foundingYear:4,profit:9000,scale:100,wagePerUnit:360,policy}
 test('investment is limited by actual usable crew slots, working capital and profit payback',()=>{
@@ -88,4 +88,26 @@ test('residual capacity cannot bypass a blocked physical route or absent buyer a
   const r=runHarvestCapacityExperiment({...opt,years:6})
   for(const h of r.runs[1].history.slice(1))assert.equal(h.harvestMarket.actualKcal,'0')
  }
+})
+
+
+test('merchant funds construction and paid real grain preservation without creating food',()=>{
+ const {runs:[control,storage]}=runMerchantStorageExperiment({years:12,onFinalState:s=>{
+  validateAnnualState(s)
+  if(!s.world.prototypeEntrepreneurStorage)return
+  const t=s.world.tiles.find(t=>t.id==='A');t.entrepreneurStorageEvidence.protectedGrain++;assert.throws(()=>validateAnnualState(s),/merchant storage accounting/);t.entrepreneurStorageEvidence.protectedGrain--
+  t.entrepreneurStorageEvidence.householdCash++;assert.throws(()=>validateAnnualState(s),/warehouse payment evidence/);t.entrepreneurStorageEvidence.householdCash--
+ }})
+ const a=storage.history[4].rows[0],e=a.merchantStorageEvidence
+ assert.equal(e.built,7);assert.equal(e.materials,1400);assert.equal(e.wages,2520);assert.equal(e.fee,655);assert.equal(e.protectedGrain,280000000);assert.equal(a.entrepreneurCapital,11.64)
+ assert.equal(storage.history[4].foodStock,control.history[4].foodStock)
+ assert.equal(control.history[5].foodAudit.rows[0].openingSpoilage,88089528)
+ assert.equal(storage.history[5].foodAudit.rows[0].openingSpoilage,47314034)
+ for(const r of [control,storage])for(const h of r.history.slice(1)){
+  assert.equal(h.foodBalanceError,0);assert.equal(h.tradeBalanceError,0);assert.equal(h.purchasingPowerReconciled,true)
+  const e=h.rows[0].merchantStorageEvidence;if(e){assert.ok(e.protectedGrain<=e.grain&&e.protectedGrain<=e.capacity);assert.ok(e.spent<=e.capital-e.reserve||e.spent===0)}
+ }
+})
+test('warehouse cannot appear without a funded merchant business',()=>{
+ for(const opts of [{linkCapacity:0},{buyerGoods:0},{wageRate:10}])for(const h of runMerchantStorageExperiment({...opts,years:6}).runs[1].history.slice(1))assert.equal(h.rows[0].merchantStorage,0)
 })

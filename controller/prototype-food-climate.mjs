@@ -52,11 +52,20 @@ export function climateFoodLossLots(kcal,c,storageFactor=1){
  if(!Array.isArray(kcal)||kcal.length!==6)throw new RangeError('food loss lots')
  return kcal.map((n,i)=>Math.floor(count(n,'opening kcal')*rates[i]))
 }
+// Paid storage protects only actual grain, allocated standard then premium.
+export function residentFoodLossLots(world,t,kcal){
+ const protectedGrain=t.entrepreneurStorageEvidence?.protectedGrain??0
+ if(!world.prototypeEntrepreneurStorage||!protectedGrain)return climateFoodLossLots(kcal,t.foodClimate)
+ if(protectedGrain>kcal[2]+kcal[3])throw RangeError('warehouse protected grain exceeds stock')
+ const covered=Array(6).fill(0);covered[2]=Math.min(kcal[2],protectedGrain);covered[3]=protectedGrain-covered[2]
+ const ordinary=climateFoodLossLots(kcal.map((n,i)=>n-covered[i]),t.foodClimate),stored=climateFoodLossLots(covered,t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor)
+ return ordinary.map((n,i)=>n+stored[i])
+}
 export function climateOpening(world,ledger){
  if(!world.prototypeFoodClimate)return {ledger,operations:[],losses:new Map()}
  const classified=new Map(world.prototypeFoodClassification.food.map(r=>[r.id,r.kcal])),food=new Map(ledger.food),operations=[],losses=new Map()
  for(const t of world.tiles){
-  const lots=climateFoodLossLots(classified.get(t.id)??Array(6).fill(0),t.foodClimate),amount=lots.reduce((a,b)=>a+b,0)
+  const lots=residentFoodLossLots(world,t,classified.get(t.id)??Array(6).fill(0)),amount=lots.reduce((a,b)=>a+b,0)
   losses.set(t.id,lots)
   if(amount){food.set(t.id,count(food.get(t.id)-amount,'post-spoilage food'));operations.push({kind:'discardFood',source:t.id,amount,foodLots:lots})}
  }
@@ -76,3 +85,4 @@ export function climateHarvestLots(total,fishing,c){
  const fresh=Math.floor((total-fishing)*(.05+.2*c.moisture))
  return [fishing+fresh,0,total-fishing-fresh,0,0,0]
 }
+

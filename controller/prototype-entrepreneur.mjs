@@ -70,6 +70,8 @@ export function validateEntrepreneur(w,snapshot,expected){
   }
   const spent=w.prototypeEntrepreneurEquipment?count(r.investmentSpent,'merchant investment spent'):0
   if(!w.prototypeEntrepreneurEquipment&&r.investmentSpent!==undefined)throw RangeError('unconfigured merchant investment')
-  if(r.purchases!==purchases||r.wages!==wages||r.sales!==sales||r.profit!==profit||r.profit!==sales-purchases-wages||r.closing!==balance-spent||r.closing!==r.opening+r.contributed+r.profit-spent)throw RangeError('entrepreneur capital reconciliation')
+  const warehouseSpent=w.prototypeEntrepreneurStorage?count(r.warehouseSpent,"warehouse spent"):0,warehouseRevenue=w.prototypeEntrepreneurStorage?count(r.warehouseRevenue,"warehouse revenue"):0
+  if(r.purchases!==purchases||r.wages!==wages||r.sales!==sales||r.profit!==profit||r.profit!==sales-purchases-wages||r.closing!==balance-spent-warehouseSpent+warehouseRevenue||r.closing!==r.opening+r.contributed+r.profit-spent-warehouseSpent+warehouseRevenue)throw RangeError('entrepreneur capital reconciliation')
  }
 }
+

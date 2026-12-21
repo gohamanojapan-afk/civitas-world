@@ -1,3 +1,4 @@
+import {validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
 import {validateEntrepreneur} from './prototype-entrepreneur.mjs'
 // Shared exact semantic validation; browser and disk checkpoint codecs use the same rules.
@@ -73,6 +74,7 @@ export function validateAnnualState(state){
  validateWorkerMarket(world,snap,state.scenario?.settings?.workerMarketPolicy??'legacy')
  validateEntrepreneur(world,snap,state.scenario?.settings?.entrepreneurPolicy??'legacy')
  validateEntrepreneurEquipment(world,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy')
+ validateEntrepreneurStorage(world,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',snap)
  validateJobLots(world,snap,state.scenario?.settings?.jobLotPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)

@@ -57,7 +57,7 @@ export function validateEntrepreneurEquipment(w,expected){
   const n=count(t.entrepreneurEquipmentUnits,'merchant equipment units'),cs=cargo.get(t.id)
   if(!w.year){if(n||t.entrepreneurEquipmentEvidence||cs.length)throw RangeError('premature merchant equipment');continue}
   const e=t.entrepreneurEquipmentEvidence,r=t.entrepreneurEvidence,l=t.localEconomyEvidence
-  if(!e||e.year!==w.year||e.closing!==n||e.foundingYear!==r.foundingYear||e.profit!==r.profit||e.capital!==r.closing+e.spent||e.spent!==r.investmentSpent||e.unmet!==t.annualFoodEvidence.unmet||e.scale!==goodsScale(w)||e.baseLot!==w.prototypeFoodCommerce.maxKcalPerGoods||e.wagePerUnit!==serviceWageCost(w,360,10000)||e.built!==l.merchantConstruction||e.workers!==l.remaining+e.built)throw RangeError('merchant equipment evidence')
+  if(!e||e.year!==w.year||e.closing!==n||e.foundingYear!==r.foundingYear||e.profit!==r.profit||e.capital!==r.closing+e.spent+(r.warehouseSpent??0)-(r.warehouseRevenue??0)||e.spent!==r.investmentSpent||e.unmet!==t.annualFoodEvidence.unmet||e.scale!==goodsScale(w)||e.baseLot!==w.prototypeFoodCommerce.maxKcalPerGoods||e.wagePerUnit!==serviceWageCost(w,360,10000)||e.built!==l.merchantConstruction||e.workers!==l.remaining+e.built+(l.warehouseConstruction??0))throw RangeError('merchant equipment evidence')
   const actual=entrepreneurEquipmentOrder({...e,policy:p})
   for(const [k,v] of Object.entries(actual))if(e[k]!==v)throw RangeError('merchant equipment accounting')
   if(e.unserved){
@@ -75,3 +75,4 @@ export function validateEntrepreneurEquipment(w,expected){
   if(peak!==e.peakAdvance||Math.max(...crews)!==e.peakCrews)throw RangeError('merchant equipment working capital')
  }
 }
+

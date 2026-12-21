@@ -1,3 +1,4 @@
+import {planEntrepreneurStorage,applyEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {planEntrepreneurEquipment,applyEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
 // Primitive investment: finished goods are explicitly consumed, not created.
 // Historical ordinary investment keeps one whole good; food-first regimes
@@ -8,7 +9,7 @@ import {roadFundId,foodFirstRoadAllocation} from './prototype-corridor-commerce.
 import {transportGrowthOrder,transportEquipmentBonus} from './prototype-transport-growth.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 import {fraction,count} from '../engine/src/models/numeric.mjs'
-export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map(),transportDemand=new Map(),householdRows=new Map(),quarterly=null}={}){
+export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map(),transportDemand=new Map(),householdRows=new Map(),quarterly=null,closingClassification=null}={}){
  const operations=[],investment=new Map(),infrastructure=new Map(),corridorRoadSpend=new Map(),corridorRoadAllocation=new Map(),transportGrowth=new Map()
  if(!world.prototypeInvestment)return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth}
  const scale=goodsScale(world),foodFirst=world.prototypeCorridorTrade?.allocation==='food-first',income=new Map(),payments=new Map()
@@ -55,12 +56,15 @@ export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=n
  }
  const entrepreneurEquipment=planEntrepreneurEquipment(world,stock,householdRows,foodEvidence,quarterly)
  operations.push(...entrepreneurEquipment.operations)
- return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth,entrepreneurEquipment}
+ const entrepreneurStorage=planEntrepreneurStorage(world,stock,operations,householdRows,foodEvidence,quarterly,entrepreneurEquipment,closingClassification,priceQuotes)
+ operations.push(...entrepreneurStorage.operations)
+ return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth,entrepreneurEquipment,entrepreneurStorage}
 }
 export function applyPrototypeInvestment(world,plan){
  if(!world.prototypeInvestment)return
  for(const t of world.tiles){t.infrastructureCondition=plan.infrastructure.get(t.id);if(world.prototypeTransportGrowth){const e=plan.transportGrowth.get(t.id);t.transportEquipmentUnits=e.closing;t.transportGrowthEvidence=e}}
  applyEntrepreneurEquipment(world,plan.entrepreneurEquipment)
+ applyEntrepreneurStorage(world,plan.entrepreneurStorage)
 }
 export function validatePrototypeInvestment(world){
  if(world.prototypeInvestment)for(const t of world.tiles)fraction(t.infrastructureCondition,'infrastructure condition')
@@ -70,3 +74,4 @@ export function prototypeTransportCapacity(a,b,base,perWorker=0){
  const road=Math.floor(base*(.25+.75*Math.min(a.infrastructureCondition,b.infrastructureCondition))*(1+.25*Math.min(prototypeTechnologyEffect(a,'roadcraft'),prototypeTechnologyEffect(b,'roadcraft'))))
  return Math.max(road,Math.min(base,road+transportEquipmentBonus(a,b,perWorker)))
 }
+
