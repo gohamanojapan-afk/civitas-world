@@ -37,3 +37,20 @@ test('20-year real Nile/Sahara climate-specific commodities and forward contract
  }
  console.log(JSON.stringify({commodityComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,contracts:s.world.tradeContracts.length,totals:strings(totals),regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
 })
+
+test('20-year real Nile/Sahara with fiscal support and transport reform',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const totals={}
+ for(let y=1;y<=20;y++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  for(const t of s.world.tiles){
+   const r=t.publicFinanceEvidence,c=t.tradeProductEvidence
+   for(const k of ['taxGoods','grantReceived','loanReceived','loanRepaid','foodTax','foodAid','unmetRequest'])add(totals,k,r[k])
+   add(totals,'merchantMargin',c.merchantMargin);add(totals,'merchantWages',c.merchantWages)
+   add(totals,'privateImports',t.annualFoodEvidence.imports)
+  }
+  if([1,5,10,20].includes(y))console.log(JSON.stringify({publicSample:{year:y,population:e.committed.population,food:e.committed.annualFood,market:e.commodityMarket,totals:strings(totals),loans:s.world.publicLoans.length}}))
+ }
+ console.log(JSON.stringify({publicComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,contracts:s.world.tradeContracts.length,totals:strings(totals),merchantCapital:s.world.tiles.reduce((n,t)=>n+t.tradeProductEvidence.merchantClosing,0),loans:s.world.publicLoans.length,shortageTiles:s.world.tiles.filter(t=>t.annualFoodEvidence.unmet>0).length}}))
+})

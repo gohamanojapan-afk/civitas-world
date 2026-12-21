@@ -21,12 +21,12 @@ export function initializeGeographicEconomy(world,geography,settings){
   world.mineralDeposits=deposits
  }
  if(mode.transport){
-  const ids=new Set(world.tiles.map(t=>t.id)),links=[]
+  const ids=new Set(world.tiles.map(t=>t.id)),byTile=new Map(world.tiles.map(t=>[t.id,t])),links=[]
   for(const t of world.tiles)for(const id of t.neighbors)if(t.id<id&&ids.has(id)){
    const edge=runtime.transport.edge(t.id,id)
    if(edge?.mode!=='land')continue
    // Explicit primitive land transport policy; no modern road network assumed.
-   const capacity=Math.floor(1000000/(1+edge.distanceKm/100))
+   const capacity=Math.floor((world.prototypePublicFinance?(t.transportRiverIds?.some(r=>byTile.get(id)?.transportRiverIds?.includes(r))?1000000000:100000000):1000000)/(1+edge.distanceKm/100))
    links.push({id:pair(t.id,id),a:t.id,b:id,distanceKm:edge.distanceKm,capacity})
   }
   world.prototypeTransportLinks=links

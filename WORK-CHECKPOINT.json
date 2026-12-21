@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 242: product-specific markets and paired 10-year contracts; focused CI and Pages succeeded; real 203-tile scenario had production but no interregional shipments or contracts",
+  "status": "Integrated 243: experimental governor fiscal transfers, treaty loans, merchant capital and river/land work capacity; local tests pass; remote real-geography CI and Pages pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3031,5 +3031,40 @@
       },
       "conclusion": "Controlled annual controller creates and fulfills forward contracts; real Nile/Sahara sample has 968 lots of domestic production and consumption total but no interregional purchases/shipments, no contracts, no trade receipts; population identical to household-only arm; 184 food-shortage tiles at year 20. Food priority, existing farm labor first and limited funds/route feasibility remain barriers. Do not claim regional economic self-sufficiency. Next prioritize comparative labor allocation and paid food access, with explicit purchase/route/worker rejection diagnostics."
     }
+  },
+  "publicFinance": {
+    "mode": "governors",
+    "previousHead": "8f465bc58278127a300a65f88de22f7f7b5bd1a4",
+    "implementation": [
+      "Tax actual household settlement goods only above protected reserve when predicted food need is zero; jurisdiction must be active and controlled",
+      "Domestic treasury grant, actual surplus grain levy and physical delivery after private trade; shared route and labor limits",
+      "Actual funded interest-free adjacent treaty advances with outstanding principal; repayments from treasury where food secure and both original authorities remain",
+      "Land handling 3,400,000 kcal per worker-year (provisional); shared river-contact proxy 10x effort advantage; explicit physical route caps raised in new policy",
+      "Reduce farm area target based on a fully fed year's realized commercial imports, preserve prior exports and actual grain levies",
+      "Separate commodity broker capital accounts, wage funded from current and retained margins using local food-equivalent work cost; remainder retained",
+      "UI opt-in with prior corridor/commodity policies, evidence table and save validation"
+    ],
+    "localVerification": {
+      "focusedTests": 69,
+      "failed": 0,
+      "followupTests": 7,
+      "controlledTwelveYear": {
+        "margin": 1405,
+        "wages": 663,
+        "capital": 742
+      },
+      "controlledFiscal": {
+        "tax": 1980,
+        "domesticGrant": 1000,
+        "grainAid": 1000,
+        "loanPrincipal": 490
+      },
+      "notes": "All finished-good amounts in 1/100 settlement units; grain kcal. Controlled tests are not actual Sahara results."
+    },
+    "pending": [
+      "Real Nile/Sahara 20-year comparison, browser and numerical workflow, Pages exact revision",
+      "Explicit aquifer/oasis water reserves, historic flood calendar and validated navigation; ownership/investment of merchant-controlled production sites and physical food wages; deeper comparative sector return model; governor personnel, central treasury and explicit loan consent or treaty aid clauses"
+    ],
+    "assumptions": "Tax 10%, grain surplus levy up to 25%, limited domestic routes at most four legs, borrowing only adjacent controlled treaty partners, at most half creditor treasury per loan, repayment up to 1/5 initial principal annually; not historical parameters. No new food or currency."
   }
 }

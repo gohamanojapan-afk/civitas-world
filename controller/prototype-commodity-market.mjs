@@ -11,6 +11,7 @@ import {goodsScale} from './prototype-goods-units.mjs'
 
 export const tradeProducts=Object.freeze({wool:{base:12},spice:{base:20},dye:{base:16}})
 const products=Object.keys(tradeProducts)
+export const merchantAccountId=id=>'merchant-capital:'+id
 export const productStockId=(id,product)=>'trade-product:'+product+':'+id
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x))
 const baseFor=p=>tradeProducts[p].base
@@ -24,7 +25,7 @@ export function initializeCommodityMarket(world,runtime){
  world.tradeContracts=[]
  for(const t of world.tiles)t.tradeProductSuitability=tradeProductSuitability(runtime.tile(t.id).climate)
 }
-export const productInventoryEntries=ids=>ids.flatMap(id=>products.map(p=>[productStockId(id,p),0]))
+export const productInventoryEntries=(ids,merchant=false)=>ids.flatMap(id=>[...products.map(p=>[productStockId(id,p),0]),...(merchant?[[merchantAccountId(id),0]]:[])])
 const pair=(a,b)=>JSON.stringify([a,b].sort())
 const contractKey=(p,path)=>JSON.stringify([p,path[0],path.at(-1)])
 function pathsTo(buyer,links,maxHops){
@@ -61,7 +62,7 @@ export function planCommodityMarket(world,snapshot,{labor,food,priceQuotes,daily
   const reserve=householdFoodReserve({population:pop,food:snapshot.food.get(id),harvest:f.harvest,openingPopulation:f.openingPopulation,dailyEnergy,forecastShare:world.prototypeFoodCommerce.forecastShare,quote,baseLot,scale})
   const cash=stock.get('goods:'+id)
   budget.set(id,f.unmet?0:Math.max(0,cash-reserve))
-  rows.set(id,{year:nextYear,openingGoods:cash,foodReserve:reserve,foodUnmet:f.unmet,freightReceipts:0,merchantMargin:0,transportWorkers:0,products:Object.fromEntries(products.map(p=>[p,blankRow(t,p,snapshot,policy)]))})
+  rows.set(id,{year:nextYear,openingGoods:cash,...(world.prototypePublicFinance?{merchantOpening:count(stock.get(merchantAccountId(id)),"merchant balance"),merchantWages:0,merchantClosing:0}:{}),foodReserve:reserve,foodUnmet:f.unmet,freightReceipts:0,merchantMargin:0,transportWorkers:0,products:Object.fromEntries(products.map(p=>[p,blankRow(t,p,snapshot,policy)]))})
   links.set(id,t.neighbors.filter(n=>{const b=by.get(n);return b&&(!physical||physical.get(pair(id,n))>0)&&!gate(t,b).reason}).sort())
  }
  const r=(id,p)=>rows.get(id).products[p],inventory=(id,p)=>stock.get(productStockId(id,p))
@@ -96,7 +97,7 @@ export function planCommodityMarket(world,snapshot,{labor,food,priceQuotes,daily
   const from='goods:'+buyer,pay=sellPrice*q
   move(from,'goods:'+source,buyPrice*q);r(source,p).sourceReceipts+=buyPrice*q
   for(const f of fees){move(from,'goods:'+f.id,f.fee*q);rows.get(f.id).freightReceipts+=f.fee*q}
-  if(margin){move(from,'goods:'+mid,margin*q);rows.get(mid).merchantMargin+=margin*q}
+  if(margin){move(from,world.prototypePublicFinance?merchantAccountId(mid):'goods:'+mid,margin*q);rows.get(mid).merchantMargin+=margin*q}
   budget.set(buyer,budget.get(buyer)-pay)
   r(source,p).sold+=q;r(buyer,p).bought+=q;r(buyer,p).paid+=pay
   shipments.push({product:p,path:[...path],quantity:q,buyPrice,sellPrice,freight:fees,merchantMargin:margin*q,contractId})
@@ -156,7 +157,19 @@ export function planCommodityMarket(world,snapshot,{labor,food,priceQuotes,daily
  for(const c of contracts)if(c.startYear<=nextYear+1&&c.endYear>=nextYear+1){
   r(c.path[0],c.product).forwardSupply+=c.quantity;r(c.path.at(-1),c.product).forwardDemand+=c.quantity
  }
- for(const [id,e] of rows)for(const p of products)e.products[p].closingStock=inventory(id,p)
+ for(const [id,e] of rows){
+  for(const p of products)e.products[p].closingStock=inventory(id,p)
+  if(world.prototypePublicFinance){
+   // Actual current-year merchant work earns wages in material settlement.
+   // Top up local food purchasing power first, then pay for actual work
+   // up to the local food-equivalent wage. Retain the residual as capital.
+   const account=merchantAccountId(id),home='goods:'+id
+   const foodGap=Math.max(0,e.foodReserve-stock.get(home))
+   const workerFoodCost=Math.ceil(e.transportWorkers*dailyEnergy*360*priceQuotes.get(id).foodQuote*scale/baseLot)
+   const wage=e.transportWorkers?Math.min(stock.get(account),Math.max(workerFoodCost,foodGap)):0
+   move(account,home,wage);e.merchantWages=wage;e.merchantClosing=stock.get(account)
+  }
+ }
  const ledger=new ConservationLedger(snapshot)
  if(operations.length)ledger.commit('products:'+world.year,operations)
  return {operations,next:ledger.snapshot(),rows,contracts,shipments}
@@ -204,9 +217,14 @@ export function validateCommodityMarket(world,snapshot){
  const totals=new Map(products.map(p=>[p,[0n,0n]]))
  for(const t of world.tiles){
   for(const p of products){fraction(t.tradeProductSuitability[p],'product suitability');count(snapshot.industrialInventory.get(productStockId(t.id,p)),'commodity physical inventory')}
+  if(world.prototypePublicFinance)count(snapshot.industrialInventory.get(merchantAccountId(t.id)),"merchant balance")
   if(!world.year)continue
   const e=t.tradeProductEvidence,l=t.localEconomyEvidence;if(!e||e.year!==world.year||!l)throw RangeError('commodity evidence year')
   for(const k of ['openingGoods','foodReserve','foodUnmet','freightReceipts','merchantMargin','transportWorkers'])count(e[k],k)
+  if(world.prototypePublicFinance){
+   for(const k of ['merchantOpening','merchantWages','merchantClosing'])count(e[k],k)
+   if(e.merchantOpening+e.merchantMargin-e.merchantWages!==e.merchantClosing||e.merchantClosing!==snapshot.industrialInventory.get(merchantAccountId(t.id))||e.merchantWages&&!e.transportWorkers)throw Error('merchant balance mismatch')
+  }
   const j=journal.get(t.id);if(j.freight!==e.freightReceipts||j.margin!==e.merchantMargin)throw RangeError('commodity route journal mismatch')
   let workers=0,localPaid=0
   for(const p of products){

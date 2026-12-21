@@ -1,3 +1,4 @@
+import {applyPublicFinance,validatePublicFinance} from './prototype-public-finance.mjs'
 import {observeFinishedGoods} from './barter-diagnostics.mjs'
 import {createEmergenceAudit,summarizeEmergence} from './emergence-diagnostics.mjs'
 import {cloneScenarioWorld,sealScenarioChronicle} from './clone-world.mjs'
@@ -84,14 +85,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[],priceQuotes=null
+ let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
   const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy,emergence?.barter)
   authorized=plan.operations
-  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null
+  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
@@ -107,7 +108,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
  let commodity={operations:[],next:production.next},household={operations:[],rows:new Map(),next:production.next}
  if(world.prototypeHouseholdEconomy){
-  const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,exchanges),food=new Map()
+  const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[])]),food=new Map()
   for(const [i,r] of regions.entries()){
    const p=proposal.proposals[i],harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed,demand=Math.ceil(p.projection.demand)
    takeLocalLabor(labor.get(r.id),'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
@@ -170,6 +171,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  applyLocalHouseholdEvidence(nextWorld,household.rows)
  applyCommodityMarket(nextWorld,commodity)
+ applyPublicFinance(nextWorld,publicPlan)
+ validatePublicFinance(nextWorld,finalSnapshot)
  mark('physicalAndPopulationUpdate')
  commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend,investment.corridorRoadAllocation)
  validateLocalHouseholdEconomy(nextWorld,finalSnapshot)

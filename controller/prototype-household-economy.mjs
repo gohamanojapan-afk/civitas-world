@@ -5,6 +5,7 @@
 // authoritative; self-provisioning continues when there is no paying market.
 import {count,nonnegative} from '../engine/src/models/numeric.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
+import {transportEffortWeight,transportEffortScale} from './prototype-food-commerce.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 
 export const localIncomeId=(id,sector)=>'local-income:'+sector+':'+id
@@ -18,21 +19,21 @@ export function workingPopulation(groups){
  return out
 }
 export function localLaborBudget(world,groups,exchanges){
- const workers=workingPopulation(groups),opening=workingPopulation(world.entities.populationGroups),loads=new Map()
+ const workers=workingPopulation(groups),opening=workingPopulation(world.entities.populationGroups),loads=new Map(),efforts=new Map(),tiles=new Map(world.tiles.map(t=>[t.id,t]))
  for(const x of exchanges){
   const path=x.routeTileIds??[x.donor,x.recipient]
-  for(let i=1;i<path.length;i++)for(const id of [path[i-1],path[i]])loads.set(id,count((loads.get(id)??0)+x.food,'transport work'))
+  for(let i=1;i<path.length;i++)for(const id of [path[i-1],path[i]]){loads.set(id,count((loads.get(id)??0)+x.food,'transport work'));efforts.set(id,count((efforts.get(id)??0)+x.food*transportEffortWeight(world,tiles.get(path[i-1]),tiles.get(path[i])),'transport effort'))}
  }
  const base=world.prototypeFoodCommerce.perWorkingAgeKcal
  if(!base)throw RangeError('local labor requires handling allowance')
  return new Map(world.tiles.map(t=>{
-  const workforce=workers.get(t.id)??0,openingWorkers=opening.get(t.id)??0,transportKcal=loads.get(t.id)??0,openingTransportWorkers=Math.ceil(transportKcal/base)
+  const workforce=workers.get(t.id)??0,openingWorkers=opening.get(t.id)??0,transportKcal=loads.get(t.id)??0,transportEffort=efforts.get(t.id)??0,openingTransportWorkers=Math.ceil(transportEffort/(base*transportEffortScale(world)))
   if(openingTransportWorkers>openingWorkers)throw RangeError('transport over opening labor budget')
   // Trade precedes migration in the old annual ordering. Reserve the full
   // workload against post-move labor as far as possible; if the workforce
   // shrank below it, leave zero for all subsequent local activities.
   const transport=Math.min(workforce,openingTransportWorkers)
-  return [t.id,{workforce,openingWorkers,openingTransportWorkers,transportKcal,transport,farm:0,extraction:0,industry:0,retail:0,services:0,...(world.prototypeCommodityMarket?{commodityProduction:0,commodityTransport:0}:{}),remaining:workforce-transport}]
+  return [t.id,{workforce,openingWorkers,openingTransportWorkers,transportKcal,...(world.prototypePublicFinance?{transportEffort}:{}),transport,farm:0,extraction:0,industry:0,retail:0,services:0,...(world.prototypeCommodityMarket?{commodityProduction:0,commodityTransport:0}:{}),remaining:workforce-transport}]
  }))
 }
 export function takeLocalLabor(row,sector,n){
@@ -46,10 +47,14 @@ export function farmLaborRequirement(area,areaPerWorker){
 // Use only previous realized yield/area to release excess farm labor.
 // Preserve 125% of annual needs and last year's food exports where possible;
 // limit annual area contraction to 25% of the previously cultivated area.
-export function householdFarmArea(tile,ceiling,workers,areaPerWorker,demand){
+export function householdFarmArea(tile,ceiling,workers,areaPerWorker,demand,tradeResponsive=false){
  const cap=Math.min(ceiling,workers*areaPerWorker),e=tile.annualFoodEvidence,previous=tile.environment?.cultivatedKm2
  if(!e||!(previous>0)||!(e.harvest>0))return cap
- const target=demand*1.25+e.exports,needed=previous*target/e.harvest
+ // Do not treat temporary aid as a durable export industry or abandon local
+ // food production based on hypothetical revenue. Only realized private
+ // imports from a fully fed prior year can release some farm labor.
+ const reliableImports=tradeResponsive&&e.unmet===0?Math.min(demand*.5,e.imports*.75):0
+ const target=demand*1.25+e.exports+(tradeResponsive?(tile.publicFinanceEvidence?.foodTax??0):0)-reliableImports,needed=previous*target/e.harvest
  return Math.min(cap,Math.max(previous*.75,needed))
 }
 export function recipeLocalTile(recipe){
@@ -146,7 +151,7 @@ export function validateLocalHouseholdEconomy(world,snapshot){
   const e=t.localEconomyEvidence
   if(!e||e.year!==world.year)throw RangeError('local economy year')
   for(const k of ['workforce','openingWorkers','openingTransportWorkers','transportKcal','transport','farm','extraction','industry','retail','services','remaining','population','liquidity','foodConsumed','localHarvestConsumed','unmet','reserve','householdIncome','householdNetSpending','goodsUse','retailWorkDays','externalGoodsReceived','externalGoodsPaid','goodsProduced','retailLocal','retailOther','directLocal','foodMarketed','retailFoodHandled','serviceDays','farmPay','retailPay','servicePay','total','retailWorkers','serviceWorkers'])count(e[k],k)
-  if(e.transport!==Math.min(e.workforce,e.openingTransportWorkers)||e.openingTransportWorkers>e.openingWorkers||e.openingTransportWorkers!==Math.ceil(e.transportKcal/world.prototypeFoodCommerce.perWorkingAgeKcal)||e.transport+e.farm+e.extraction+e.industry+e.retail+e.services+(e.commodityProduction??0)+(e.commodityTransport??0)+e.remaining!==e.workforce||e.retail!==e.retailWorkers||e.services!==e.serviceWorkers||e.householdIncome!==e.total||e.householdNetSpending!==e.goodsUse||e.total+e.goodsUse>e.liquidity||e.population!==snapshot.population.get(t.id)||e.foodConsumed!==t.annualFoodEvidence?.consumed||e.unmet!==t.annualFoodEvidence?.unmet||e.localHarvestConsumed>t.annualFoodEvidence.harvest)throw RangeError('local economy evidence mismatch')
+  if(e.transport!==Math.min(e.workforce,e.openingTransportWorkers)||e.openingTransportWorkers>e.openingWorkers||e.openingTransportWorkers!==Math.ceil((world.prototypePublicFinance?count(e.transportEffort,"transport effort"):e.transportKcal)/(world.prototypeFoodCommerce.perWorkingAgeKcal*transportEffortScale(world)))||e.transport+e.farm+e.extraction+e.industry+e.retail+e.services+(e.commodityProduction??0)+(e.commodityTransport??0)+e.remaining!==e.workforce||e.retail!==e.retailWorkers||e.services!==e.serviceWorkers||e.householdIncome!==e.total||e.householdNetSpending!==e.goodsUse||e.total+e.goodsUse>e.liquidity||e.population!==snapshot.population.get(t.id)||e.foodConsumed!==t.annualFoodEvidence?.consumed||e.unmet!==t.annualFoodEvidence?.unmet||e.localHarvestConsumed>t.annualFoodEvidence.harvest)throw RangeError('local economy evidence mismatch')
   const r=t.regionalPriceEvidence
   if(r?.year===world.year&&(e.quote!==r.foodQuote||e.externalGoodsReceived!==r.goodsFromFoodSales+r.goodsFromCarrierServices+(r.corridorPurchasingGoods??0)+(r.corridorRoadFundsAdded??0)||e.externalGoodsPaid!==r.goodsSpentOnFood||e.goodsProduced!==r.goodsProduced))throw RangeError('local and regional economic journal mismatch')
   const sectors=t.localEconomySectors??{}

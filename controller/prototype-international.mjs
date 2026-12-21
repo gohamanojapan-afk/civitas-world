@@ -1,3 +1,5 @@
+import {beginPublicFinance,finishPublicFinance} from './prototype-public-finance.mjs'
+import {transportEffortWeight,transportEffortScale} from './prototype-food-commerce.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 import {corridorCandidates,corridorSettlement,freightFundAllocation,roadFundId} from './prototype-corridor-commerce.mjs'
 import {informalSellable,informalTransportQuote,createInformalTradeGate} from './prototype-informal-commerce.mjs'
@@ -125,6 +127,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
  const demandFor=(t,buffer)=>policy?.mode==='need-aware'?predictedNeed(t,buffer):Math.max(0,buffer-food.get(t.id))
  const totalForecastNeed=()=>world.tiles.reduce((n,t)=>n+BigInt(predictedNeed(t,reserveFor(t))),0n)
  const initialForecastNeed=audit&&policy?totalForecastNeed():null
+ const publicPlan=beginPublicFinance(world,{food,goods,operations,reserveFor,predictedNeed,priceQuotes,scale})
  const remainingCapacity=(a,b)=>{
   const k=pair(a.id,b.id)
   if(!edgeCaps.has(k)){
@@ -225,7 +228,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   const b=tileById.get(id);if(!b||a.id>=id||!b.neighbors.includes(a.id)||physical!==null&&!physical.has(pair(a.id,b.id)))continue
   const gate=informalGate(a,b);informalBorders.push({a,b,gate})
  }
- const informalDetails=(donor,recipient,gate)=>({...gate.details,informalTrade:true,informalFoodQuote:priceQuotes.get(donor.id).foodQuote,informalTransportQuote:informalTransportQuote(donor,recipient,priceQuotes.get(donor.id).foodQuote,priceQuotes.get(recipient.id).foodQuote,policy.distanceKmScale,informal.transportRate)})
+ const informalDetails=(donor,recipient,gate)=>({...gate.details,informalTrade:true,informalFoodQuote:priceQuotes.get(donor.id).foodQuote,informalTransportQuote:informalTransportQuote(donor,recipient,priceQuotes.get(donor.id).foodQuote,priceQuotes.get(recipient.id).foodQuote,policy.distanceKmScale,informal.transportRate*transportEffortWeight(world,donor,recipient)/transportEffortScale(world))})
  if(informal)informalBorders.sort((x,y)=>Math.abs(priceQuotes.get(y.a.id).foodQuote-priceQuotes.get(y.b.id).foodQuote)-Math.abs(priceQuotes.get(x.a.id).foodQuote-priceQuotes.get(x.b.id).foodQuote)||pair(x.a.id,x.b.id).localeCompare(pair(y.a.id,y.b.id)))
  if(caravan)for(const [k,[a,b]] of borders){const d=describeBorder(k,a,b);if(!d.reason&&(d.details.domestic||d.details.communityTrade))linkCarrier(a,b)}
  const merchantPaths=t=>caravan?localCaravanPaths(t,carrierLinks,tileById,local.maxHops,remainingCapacity):[]
@@ -340,8 +343,9 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
    }
   }
  }
+ finishPublicFinance(world,publicPlan,{food,goods,operations,reserveFor,predictedNeed,handling,remainingCapacity,usedCapacity,domesticLinks})
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
- return {operations,exchanges,food,...(priceQuotes?{priceQuotes}:{})}
+ return {operations,exchanges,food,...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{

@@ -1,3 +1,4 @@
+import {validatePublicFinance} from './prototype-public-finance.mjs'
 import {createHash} from 'node:crypto'
 import {createReadStream} from 'node:fs'
 import {createInterface} from 'node:readline'
@@ -60,6 +61,7 @@ function validateState(state){
  validatePrototypeInvestment(world)
  validateLocalHouseholdEconomy(world,snap)
  validateCommodityMarket(world,snap)
+ validatePublicFinance(world,snap)
  validateRegionalPriceEvidence(world,snap)
  validatePrototypeCarrierHistory(world)
  validatePrototypeRegions(world)
