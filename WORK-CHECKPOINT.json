@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 264: worker-owned trading enterprises seeded from conserved savings; 71 focused tests passed; Lab browser and Pages verification pending.",
-  "sourceCommit": "f91d7de4b69363f9aba075e173dd3400a785f430",
+  "status": "Integrated 264: worker-owned merchant capital from saved wages, 71 focused tests, desktop/mobile Lab browser and Pages verified.",
+  "sourceCommit": "dfdfbda1d31794fc2786a29b2ba480f6382d32f2",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23155,7 +23155,132 @@
       "Add entrepreneur-financed real transport equipment and capacity growth using existing transport-growth model and local construction labor, financed by retained capital while preserving working capital. Expand to merchant procurement of post-harvest food and multi-hop routes with warehousing and loss risk."
     ],
     "publication": {
-      "status": "pending"
-    }
+      "status": "success",
+      "revision": "dfdfbda1d31794fc2786a29b2ba480f6382d32f2",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50799049824",
+      "pagesRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50799047969",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "verifiedJobs": [
+        {
+          "id": 50799049824,
+          "jobs": [
+            {
+              "id": 156768165439,
+              "name": "controlled-experiments",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156768165880,
+              "name": "browser",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        },
+        {
+          "id": 50799047969,
+          "jobs": [
+            {
+              "id": 156768166947,
+              "name": "build",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156768483134,
+              "name": "report-build-status",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156768483327,
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        }
+      ]
+    },
+    "additionalVerification": [
+      {
+        "id": 50799049989,
+        "name": "Integrated prototype browser test",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50799049868,
+        "name": "Numerical engine tests",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50799049975,
+        "name": "Demography and river irrigation focused verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049940,
+        "name": "Food commerce focused verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049803,
+        "name": "Local commerce and paid carriers focused verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799050005,
+        "name": "Informal adjacent food commerce verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049890,
+        "name": "Funded corridor commerce and transport investment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049934,
+        "name": "Regional pricing and resource purchasing power",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049980,
+        "name": "Local household economy and shared labor",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049850,
+        "name": "Climate products, merchant warehouses and public procurement",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799049824,
+        "name": "Civitas Economics Lab",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50799047969,
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
   }
 }
