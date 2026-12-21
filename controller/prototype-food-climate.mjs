@@ -69,6 +69,16 @@ export function climateOpening(world,ledger){
   losses.set(t.id,lots)
   if(amount){food.set(t.id,count(food.get(t.id)-amount,'post-spoilage food'));operations.push({kind:'discardFood',source:t.id,amount,foodLots:lots})}
  }
+ // Merchant-owned grain is physically separate from resident stocks.
+ // Charge its protected storage loss once, through the same annual proposal.
+ for(const t of world.tiles){
+  const id='merchant-food:'+t.id
+  if(!food.has(id))continue
+  const kcal=classified.get(id)??Array(6).fill(0)
+  if(!world.prototypeEntrepreneurStorage||kcal.some((n,i)=>n&&i!==2&&i!==3))throw RangeError('invalid merchant grain storage')
+  const lots=climateFoodLossLots(kcal,t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor),amount=lots.reduce((a,b)=>a+b,0)
+  if(amount){food.set(id,count(food.get(id)-amount,'merchant post-spoilage food'));operations.push({kind:'discardFood',source:id,amount,foodLots:lots})}
+ }
  return {ledger:{...ledger,food},operations,losses}
 }
 export function fishingWorkers(c,available){
