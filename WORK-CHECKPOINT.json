@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 252: conservative crop labor release implemented, local 100/100, controlled zero-yield mine fixture creates actual goods and next-year imports; remote 203-tile comparative test and Pages pending.",
+  "status": "Integrated 252: conservative crop labor release; local 100/100, focused remote 42/42, browser and Pages successful; real 203-tile 20-year sample retains prior population and food outcome despite releasing crop labor. Full numerical workflow pending at checkpoint.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -19081,7 +19081,7 @@
     ]
   },
   "productiveLabor": {
-    "status": "pending remote verification",
+    "status": "implemented; focused comparative real sample, browser, local regression, and Pages verified; numerical suite pending",
     "previousHead": "e6fc1aaff347d95bfec6a7416db2c8da982ca8df",
     "mode": "productiveLaborPolicy:conservative (optional seasonal market; existing saves retain original behavior)",
     "implementation": [
@@ -19107,6 +19107,935 @@
     },
     "limitations": [
       "Controlled mine deliberately placed in dry synthetic origin; no invented mines in real geography. Saturation area rule is for existing fixed-basin water only; no decrease for genuinely productive low-yield rainfed farms yet. Full actual real sample pending. Labor release not equivalent to employment."
+    ],
+    "revision": "d0009d3b0f2d27b7a278e1cf341cd6a2bcfa727a",
+    "verification": {
+      "focused": {
+        "runId": 50738173577,
+        "jobId": 156567057586,
+        "passed": 42,
+        "failed": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "runId": 50738172249,
+        "conclusion": "success",
+        "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/"
+      },
+      "relatedRuns": [
+        {
+          "id": 50738173573,
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50738173624,
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173758,
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173556,
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173572,
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173583,
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173562,
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173577,
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173588,
+          "name": "Integrated prototype browser test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738173665,
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50738172249,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "realSample": [
+        {
+          "productiveSample": {
+            "year": 1,
+            "population": "18632",
+            "food": {
+              "demand": "16077600000",
+              "harvest": "5227041788",
+              "consumed": "3036576436",
+              "unmet": "13041023564",
+              "discarded": "125996665",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1288"
+            },
+            "released": {
+              "workers": 290,
+              "zero": 290,
+              "fixedWater": 0,
+              "tiles": 5,
+              "harvestBefore": "5263294421",
+              "harvestAfter": "5263294421",
+              "regions": {
+                "region:873": 0,
+                "region:3086": 0
+              }
+            },
+            "cumulative": {
+              "releasedWorkerYears": "290",
+              "releasedZeroCropWorkerYears": "290",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "21611500",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "0"
+            },
+            "groups": {
+              "all": {
+                "tiles": 203,
+                "population": 18632,
+                "harvest": "5227041788",
+                "unmet": "13041023564",
+                "goods": "19600",
+                "goodsProduced": "0",
+                "farm": 11455,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 29,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 290,
+                "imports": "21611500"
+              },
+              "Sahara": {
+                "tiles": 9,
+                "population": 827,
+                "harvest": "71280061",
+                "unmet": "641519939",
+                "goods": "900",
+                "goodsProduced": "0",
+                "farm": 522,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "released-this-year": {
+                "tiles": 5,
+                "population": 450,
+                "harvest": "0",
+                "unmet": "396000000",
+                "goods": "500",
+                "goodsProduced": "0",
+                "farm": 0,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 290,
+                "imports": "0"
+              },
+              "adjacent-deficit": {
+                "tiles": 18,
+                "population": 1602,
+                "harvest": "95462477",
+                "unmet": "1308526023",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 1026,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 18,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "21611500"
+              },
+              "Nile": {
+                "tiles": 9,
+                "population": 847,
+                "harvest": "583665424",
+                "unmet": "420567700",
+                "goods": "800",
+                "goodsProduced": "0",
+                "farm": 517,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 5,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "3626800"
+              }
+            },
+            "adjacentOpportunities": 33,
+            "adjacentNoFunds": 0,
+            "harvestKcal": "21611500"
+          }
+        },
+        {
+          "productiveSample": {
+            "year": 2,
+            "population": "17221",
+            "food": {
+              "demand": "14756544000",
+              "harvest": "4308614402",
+              "consumed": "3029844181",
+              "unmet": "11726699819",
+              "discarded": "676681595",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1125"
+            },
+            "released": {
+              "workers": 270,
+              "zero": 270,
+              "fixedWater": 0,
+              "tiles": 5,
+              "harvestBefore": "4308614402",
+              "harvestAfter": "4308614402",
+              "regions": {
+                "region:873": 0,
+                "region:3086": 0
+              }
+            },
+            "cumulative": {
+              "releasedWorkerYears": "560",
+              "releasedZeroCropWorkerYears": "560",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "69310258",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "1000"
+            },
+            "groups": {
+              "all": {
+                "tiles": 203,
+                "population": 17221,
+                "harvest": "4308614402",
+                "unmet": "11726699819",
+                "goods": "19036",
+                "goodsProduced": "1000",
+                "farm": 10525,
+                "extraction": 10,
+                "industry": 10,
+                "transport": 85,
+                "commodityProduction": 11,
+                "commodityTransport": 0,
+                "remaining": 411,
+                "imports": "47698758"
+              },
+              "Sahara": {
+                "tiles": 9,
+                "population": 749,
+                "harvest": "68611289",
+                "unmet": "586372711",
+                "goods": "900",
+                "goodsProduced": "0",
+                "farm": 497,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "released-this-year": {
+                "tiles": 5,
+                "population": 401,
+                "harvest": "0",
+                "unmet": "354120223",
+                "goods": "43",
+                "goodsProduced": "0",
+                "farm": 0,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 5,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 269,
+                "imports": "2279777"
+              },
+              "adjacent-deficit": {
+                "tiles": 18,
+                "population": 1440,
+                "harvest": "84305188",
+                "unmet": "1129629598",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 929,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 30,
+                "commodityProduction": 1,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "31604014"
+              },
+              "Nile": {
+                "tiles": 9,
+                "population": 806,
+                "harvest": "463243541",
+                "unmet": "371588375",
+                "goods": "925",
+                "goodsProduced": "0",
+                "farm": 448,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 13,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 21,
+                "imports": "6204272"
+              }
+            },
+            "adjacentOpportunities": 33,
+            "adjacentNoFunds": 33,
+            "harvestKcal": "0"
+          }
+        },
+        {
+          "productiveSample": {
+            "year": 3,
+            "population": "15897",
+            "food": {
+              "demand": "13639032000",
+              "harvest": "3697240278",
+              "consumed": "2982489550",
+              "unmet": "10656542450",
+              "discarded": "488160232",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1038"
+            },
+            "released": {
+              "workers": 257,
+              "zero": 257,
+              "fixedWater": 0,
+              "tiles": 5,
+              "harvestBefore": "3697240278",
+              "harvestAfter": "3697240278",
+              "regions": {
+                "region:873": 0,
+                "region:3086": 0
+              }
+            },
+            "cumulative": {
+              "releasedWorkerYears": "817",
+              "releasedZeroCropWorkerYears": "817",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "81506560",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "2000"
+            },
+            "groups": {
+              "all": {
+                "tiles": 203,
+                "population": 15897,
+                "harvest": "3697240278",
+                "unmet": "10656542450",
+                "goods": "18562",
+                "goodsProduced": "1000",
+                "farm": 9848,
+                "extraction": 10,
+                "industry": 10,
+                "transport": 42,
+                "commodityProduction": 16,
+                "commodityTransport": 0,
+                "remaining": 507,
+                "imports": "12196302"
+              },
+              "Sahara": {
+                "tiles": 9,
+                "population": 703,
+                "harvest": "64585542",
+                "unmet": "528622458",
+                "goods": "900",
+                "goodsProduced": "0",
+                "farm": 464,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "released-this-year": {
+                "tiles": 5,
+                "population": 366,
+                "harvest": "0",
+                "unmet": "317415440",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 0,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 1,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 257,
+                "imports": "176560"
+              },
+              "adjacent-deficit": {
+                "tiles": 18,
+                "population": 1285,
+                "harvest": "82444525",
+                "unmet": "1028527956",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 893,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 14,
+                "commodityProduction": 3,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "9581165"
+              },
+              "Nile": {
+                "tiles": 9,
+                "population": 764,
+                "harvest": "380488744",
+                "unmet": "339342547",
+                "goods": "761",
+                "goodsProduced": "0",
+                "farm": 410,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 12,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 44,
+                "imports": "2710329"
+              }
+            },
+            "adjacentOpportunities": 33,
+            "adjacentNoFunds": 33,
+            "harvestKcal": "0"
+          }
+        },
+        {
+          "productiveSample": {
+            "year": 5,
+            "population": "13780",
+            "food": {
+              "demand": "11716056000",
+              "harvest": "3367309862",
+              "consumed": "2941984980",
+              "unmet": "8774071020",
+              "discarded": "411855461",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "866"
+            },
+            "released": {
+              "workers": 223,
+              "zero": 223,
+              "fixedWater": 0,
+              "tiles": 5,
+              "harvestBefore": "3367309862",
+              "harvestAfter": "3367309862",
+              "regions": {
+                "region:873": 0,
+                "region:3086": 0
+              }
+            },
+            "cumulative": {
+              "releasedWorkerYears": "1280",
+              "releasedZeroCropWorkerYears": "1280",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "81834363",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "3700"
+            },
+            "groups": {
+              "all": {
+                "tiles": 203,
+                "population": 13780,
+                "harvest": "3367309862",
+                "unmet": "8774071020",
+                "goods": "17447",
+                "goodsProduced": "500",
+                "farm": 8751,
+                "extraction": 5,
+                "industry": 5,
+                "transport": 34,
+                "commodityProduction": 24,
+                "commodityTransport": 0,
+                "remaining": 532,
+                "imports": "0"
+              },
+              "Sahara": {
+                "tiles": 9,
+                "population": 583,
+                "harvest": "59345622",
+                "unmet": "446742378",
+                "goods": "900",
+                "goodsProduced": "0",
+                "farm": 419,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "released-this-year": {
+                "tiles": 5,
+                "population": 285,
+                "harvest": "0",
+                "unmet": "259776000",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 0,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 223,
+                "imports": "0"
+              },
+              "adjacent-deficit": {
+                "tiles": 18,
+                "population": 1041,
+                "harvest": "75197605",
+                "unmet": "815247995",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 779,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 12,
+                "commodityProduction": 5,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "Nile": {
+                "tiles": 9,
+                "population": 716,
+                "harvest": "373884603",
+                "unmet": "275959702",
+                "goods": "601",
+                "goodsProduced": "100",
+                "farm": 368,
+                "extraction": 1,
+                "industry": 1,
+                "transport": 15,
+                "commodityProduction": 2,
+                "commodityTransport": 0,
+                "remaining": 37,
+                "imports": "0"
+              }
+            },
+            "adjacentOpportunities": 33,
+            "adjacentNoFunds": 33,
+            "harvestKcal": "0"
+          }
+        },
+        {
+          "productiveSample": {
+            "year": 10,
+            "population": "10041",
+            "food": {
+              "demand": "8422920000",
+              "harvest": "3337867023",
+              "consumed": "2862525576",
+              "unmet": "5560394424",
+              "discarded": "439507698",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "516"
+            },
+            "released": {
+              "workers": 152,
+              "zero": 152,
+              "fixedWater": 0,
+              "tiles": 5,
+              "harvestBefore": "3337867023",
+              "harvestAfter": "3337867023",
+              "regions": {
+                "region:873": 0,
+                "region:3086": 0
+              }
+            },
+            "cumulative": {
+              "releasedWorkerYears": "2153",
+              "releasedZeroCropWorkerYears": "2153",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "81834363",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "10500"
+            },
+            "groups": {
+              "all": {
+                "tiles": 203,
+                "population": 10041,
+                "harvest": "3337867023",
+                "unmet": "5560394424",
+                "goods": "17310",
+                "goodsProduced": "1700",
+                "farm": 6826,
+                "extraction": 17,
+                "industry": 17,
+                "transport": 32,
+                "commodityProduction": 24,
+                "commodityTransport": 0,
+                "remaining": 545,
+                "imports": "0"
+              },
+              "Sahara": {
+                "tiles": 9,
+                "population": 392,
+                "harvest": "49321625",
+                "unmet": "286486375",
+                "goods": "900",
+                "goodsProduced": "0",
+                "farm": 325,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "released-this-year": {
+                "tiles": 5,
+                "population": 177,
+                "harvest": "0",
+                "unmet": "149688000",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 0,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 152,
+                "imports": "0"
+              },
+              "adjacent-deficit": {
+                "tiles": 18,
+                "population": 662,
+                "harvest": "67576936",
+                "unmet": "494980664",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 581,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 11,
+                "commodityProduction": 5,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "Nile": {
+                "tiles": 9,
+                "population": 623,
+                "harvest": "404588780",
+                "unmet": "181362564",
+                "goods": "449",
+                "goodsProduced": "100",
+                "farm": 309,
+                "extraction": 1,
+                "industry": 1,
+                "transport": 15,
+                "commodityProduction": 2,
+                "commodityTransport": 0,
+                "remaining": 51,
+                "imports": "0"
+              }
+            },
+            "adjacentOpportunities": 33,
+            "adjacentNoFunds": 33,
+            "harvestKcal": "0"
+          }
+        },
+        {
+          "productiveSample": {
+            "year": 20,
+            "population": "6255",
+            "food": {
+              "demand": "5144832000",
+              "harvest": "3289307020",
+              "consumed": "2743477263",
+              "unmet": "2401354737",
+              "discarded": "504457017",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "239"
+            },
+            "released": {
+              "workers": 71,
+              "zero": 71,
+              "fixedWater": 0,
+              "tiles": 5,
+              "harvestBefore": "3289307020",
+              "harvestAfter": "3289307020",
+              "regions": {
+                "region:873": 0,
+                "region:3086": 0
+              }
+            },
+            "cumulative": {
+              "releasedWorkerYears": "3246",
+              "releasedZeroCropWorkerYears": "3246",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "81834363",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "26300"
+            },
+            "groups": {
+              "all": {
+                "tiles": 203,
+                "population": 6255,
+                "harvest": "3289307020",
+                "unmet": "2401354737",
+                "goods": "17891",
+                "goodsProduced": "1900",
+                "farm": 3769,
+                "extraction": 19,
+                "industry": 19,
+                "transport": 36,
+                "commodityProduction": 24,
+                "commodityTransport": 0,
+                "remaining": 756,
+                "imports": "0"
+              },
+              "Sahara": {
+                "tiles": 9,
+                "population": 176,
+                "harvest": "26669070",
+                "unmet": "126186930",
+                "goods": "900",
+                "goodsProduced": "0",
+                "farm": 163,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "released-this-year": {
+                "tiles": 5,
+                "population": 69,
+                "harvest": "0",
+                "unmet": "60192000",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 0,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 0,
+                "commodityProduction": 0,
+                "commodityTransport": 0,
+                "remaining": 71,
+                "imports": "0"
+              },
+              "adjacent-deficit": {
+                "tiles": 18,
+                "population": 284,
+                "harvest": "45818068",
+                "unmet": "192494732",
+                "goods": "0",
+                "goodsProduced": "0",
+                "farm": 237,
+                "extraction": 0,
+                "industry": 0,
+                "transport": 14,
+                "commodityProduction": 5,
+                "commodityTransport": 0,
+                "remaining": 0,
+                "imports": "0"
+              },
+              "Nile": {
+                "tiles": 9,
+                "population": 552,
+                "harvest": "452354794",
+                "unmet": "77013593",
+                "goods": "683",
+                "goodsProduced": "300",
+                "farm": 196,
+                "extraction": 3,
+                "industry": 3,
+                "transport": 16,
+                "commodityProduction": 2,
+                "commodityTransport": 0,
+                "remaining": 105,
+                "imports": "0"
+              }
+            },
+            "adjacentOpportunities": 33,
+            "adjacentNoFunds": 33,
+            "harvestKcal": "0"
+          }
+        },
+        {
+          "productiveComplete": {
+            "tiles": 203,
+            "years": 20,
+            "population": "6255",
+            "food": {
+              "demand": "5144832000",
+              "harvest": "3289307020",
+              "consumed": "2743477263",
+              "unmet": "2401354737",
+              "discarded": "504457017",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "239"
+            },
+            "releasedTiles": 5,
+            "cumulative": {
+              "releasedWorkerYears": "3246",
+              "releasedZeroCropWorkerYears": "3246",
+              "releasedFixedWaterWorkerYears": "0",
+              "A-standard_sold": "0",
+              "A-standard_harvestSold": "0",
+              "A-premium_sold": "0",
+              "A-premium_harvestSold": "0",
+              "B-standard_sold": "81834363",
+              "B-standard_harvestSold": "21611500",
+              "B-premium_sold": "0",
+              "B-premium_harvestSold": "0",
+              "C-standard_sold": "0",
+              "C-standard_harvestSold": "0",
+              "C-premium_sold": "0",
+              "C-premium_harvestSold": "0",
+              "goodsProduced": "26300"
+            }
+          }
+        },
+        {
+          "productiveControlled": {
+            "released": 100,
+            "harvestBefore": "460000000",
+            "harvestAfter": "460000000",
+            "control": {
+              "farm": 100,
+              "industry": 0,
+              "goodsProduced": 0,
+              "goods": 0
+            },
+            "optimized": {
+              "farm": 0,
+              "industry": 2,
+              "goodsProduced": 200,
+              "goods": 200
+            },
+            "nextYearImports": 4564600
+          }
+        }
+      ]
+    },
+    "conclusions": [
+      "Five actual active tiles with zero crop release 290 planned workers in year 1, 71 year 20, 3,246 cumulative worker-years. No fixed-water saturation release in this scenario. All recomputed initial planned harvest and fishing preserved. Released cohort has no actual industrial or extraction production in the sampled years, and has zero goods and no imports at year 20. Release does not create purchasing power.",
+      "Year 20 population 6,255, Nile 552, Sahara 176, shortage 184 tiles, harvest 3,289,307,020 kcal, unmet 2,401,354,737 kcal, and cumulative food-market sales 81,834,363 kcal identical to 251. Thus no demographic or aggregate food access improvement in this 203-tile experiment.",
+      "The next bottleneck is funded productive demand and access, not an additional arbitrary transfer or forced labor assignment. Controlled synthetic mine fixture shows the pathway when a productive opportunity actually exists."
+    ],
+    "next": [
+      "Audit physical climate commodity demand, resource availability and actual buyer budget by released/deficit/surplus groups, including geographically valid mineral and crop/animal outputs, no invented mine locations.",
+      "Test funded buy orders/forward purchases that actually create net income for otherwise food-deficit producers. Quantify affordable food imports, wages and actual production, including transport; separately evaluate low-positive-yield crop labor opportunity cost against funded net proceeds after preserving achievable food access."
     ]
   }
 }
