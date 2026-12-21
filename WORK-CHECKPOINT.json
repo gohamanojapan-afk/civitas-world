@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 265: merchant-financed cargo equipment, construction wages, demand and payback gated investment; 75 focused tests passed; Lab browser and Pages verification pending.",
-  "sourceCommit": "096b8b93ba1588a8bd84c27f79fcfa383eaac013",
+  "status": "Integrated 265: merchant-funded cargo equipment and paid local construction; 75 focused tests, desktop/mobile Lab browser and Pages verified.",
+  "sourceCommit": "92471fee3d5d078823fa1a9a0ec353d8220ae23b",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23336,7 +23336,132 @@
       "Owner-financed warehouse and food-preservation capacity, actual materials and workers; integrate post-harvest buyer procurement to replenish inventories and reduce climate spoilage. Then facility production ownership and multi-region supply contracts."
     ],
     "publication": {
-      "status": "pending"
-    }
+      "status": "success",
+      "revision": "92471fee3d5d078823fa1a9a0ec353d8220ae23b",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50800731638",
+      "pagesRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50800729388",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "verifiedJobs": [
+        {
+          "id": 50800731638,
+          "jobs": [
+            {
+              "id": 156773903349,
+              "name": "controlled-experiments",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156773903867,
+              "name": "browser",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        },
+        {
+          "id": 50800729388,
+          "jobs": [
+            {
+              "id": 156773903357,
+              "name": "build",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156774230825,
+              "name": "report-build-status",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156774230925,
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        }
+      ]
+    },
+    "additionalVerification": [
+      {
+        "id": 50800731634,
+        "name": "Integrated prototype browser test",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50800731610,
+        "name": "Climate products, merchant warehouses and public procurement",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50800731593,
+        "name": "Numerical engine tests",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 50800731677,
+        "name": "Local household economy and shared labor",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731674,
+        "name": "Local commerce and paid carriers focused verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731691,
+        "name": "Demography and river irrigation focused verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731575,
+        "name": "Informal adjacent food commerce verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731729,
+        "name": "Funded corridor commerce and transport investment",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731609,
+        "name": "Regional pricing and resource purchasing power",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731697,
+        "name": "Food commerce focused verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800731638,
+        "name": "Civitas Economics Lab",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 50800729388,
+        "name": "pages build and deployment",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
   }
 }
