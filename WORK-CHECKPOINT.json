@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 256: fully funded tool preorders and supplier advance; local tests passed, real geography CI and Pages verification pending",
+  "status": "Integrated 256: prepaid tool reservations implemented and tested; real geography confirms effective demand blocked by food and supplier reachability; Pages and browser tests succeeded.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -21451,7 +21451,7 @@
     }
   },
   "toolPreorders": {
-    "status": "implemented; CI/Pages pending",
+    "status": "implemented and validated; no natural paid reservations in default geography sample",
     "previousHead": "04832d579e475903cc724d87c41e198c7887af78",
     "policy": "toolPreorderPolicy: prepaid (opt-in, requires merchant facilities)",
     "design": [
@@ -21497,7 +21497,305 @@
       "Does not by itself generate merchant equity; controlled initial equity and tools supplied; no guaranteed food security or positive investment return"
     ],
     "next": [
-      "Use real geography blocker diagnosis to target food-first purchasing power, public procurement or actual working-capital accrual; then expand longer contracts and freight routes if feasible"
-    ]
+      "First address food-first blocker: check actual public treasury and merchant equity, productive relief in tools against real funds/physical goods and contingent repayment only from future surplus, do not strip subsistence reserve or invent credit",
+      "Diagnose reachable ore supply and discarded food, distinguish physical and funding constraints; then extend routes and longer orders"
+    ],
+    "real": {
+      "ciRun": 50747234600,
+      "passed": 55,
+      "tiles": 203,
+      "years": 20,
+      "results": [
+        {
+          "toolPreorderSample": {
+            "year": 1,
+            "population": "18632",
+            "projects": 0,
+            "food": {
+              "demand": "16077600000",
+              "harvest": "4896562622",
+              "consumed": "3036576436",
+              "unmet": "13041023564",
+              "discarded": "0",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1288"
+            },
+            "diagnostics": {
+              "unfilled": 198,
+              "no-discretionary-goods": 13,
+              "food-first": 179,
+              "no-reachable-supplier": 6
+            },
+            "totals": {
+              "sold": "0",
+              "unfilled": "2332",
+              "newKits": "0",
+              "merchantCapital": "0"
+            },
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "827",
+                "foodImports": "0",
+                "foodUnmet": "641519939"
+              },
+              "Nile": {
+                "population": "847",
+                "foodImports": "3626800",
+                "foodUnmet": "420567700"
+              }
+            }
+          }
+        },
+        {
+          "toolPreorderSample": {
+            "year": 2,
+            "population": "17221",
+            "projects": 0,
+            "food": {
+              "demand": "14756544000",
+              "harvest": "4058288785",
+              "consumed": "3029844181",
+              "unmet": "11726699819",
+              "discarded": "267004553",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1125"
+            },
+            "diagnostics": {
+              "unfilled": 198,
+              "no-discretionary-goods": 8,
+              "food-first": 179,
+              "no-reachable-supplier": 11
+            },
+            "totals": {
+              "sold": "0",
+              "unfilled": "2146",
+              "newKits": "1",
+              "merchantCapital": "12"
+            },
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "749",
+                "foodImports": "0",
+                "foodUnmet": "586372711"
+              },
+              "Nile": {
+                "population": "806",
+                "foodImports": "6204272",
+                "foodUnmet": "371588375"
+              }
+            }
+          }
+        },
+        {
+          "toolPreorderSample": {
+            "year": 5,
+            "population": "13780",
+            "projects": 0,
+            "food": {
+              "demand": "11716056000",
+              "harvest": "3372556111",
+              "consumed": "2941984980",
+              "unmet": "8774071020",
+              "discarded": "377491699",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "866"
+            },
+            "diagnostics": {
+              "unfilled": 198,
+              "no-reachable-supplier": 14,
+              "no-discretionary-goods": 5,
+              "food-first": 179
+            },
+            "totals": {
+              "sold": "0",
+              "unfilled": "1790",
+              "newKits": "0",
+              "merchantCapital": "0"
+            },
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "583",
+                "foodImports": "0",
+                "foodUnmet": "446742378"
+              },
+              "Nile": {
+                "population": "716",
+                "foodImports": "0",
+                "foodUnmet": "275959702"
+              }
+            }
+          }
+        },
+        {
+          "toolPreorderSample": {
+            "year": 10,
+            "population": "10041",
+            "projects": 0,
+            "food": {
+              "demand": "8422920000",
+              "harvest": "3337884267",
+              "consumed": "2862525576",
+              "unmet": "5560394424",
+              "discarded": "436322244",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "516"
+            },
+            "diagnostics": {
+              "unfilled": 197,
+              "no-reachable-supplier": 13,
+              "food-first": 179,
+              "no-discretionary-goods": 5
+            },
+            "totals": {
+              "sold": "0",
+              "unfilled": "1409",
+              "newKits": "0",
+              "merchantCapital": "0"
+            },
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "392",
+                "foodImports": "0",
+                "foodUnmet": "286486375"
+              },
+              "Nile": {
+                "population": "623",
+                "foodImports": "0",
+                "foodUnmet": "181362564"
+              }
+            }
+          }
+        },
+        {
+          "toolPreorderSample": {
+            "year": 20,
+            "population": "6255",
+            "projects": 0,
+            "food": {
+              "demand": "5144832000",
+              "harvest": "3269584354",
+              "consumed": "2743477263",
+              "unmet": "2401354737",
+              "discarded": "484550335",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "239"
+            },
+            "diagnostics": {
+              "unfilled": 197,
+              "no-reachable-supplier": 16,
+              "food-first": 179,
+              "no-discretionary-goods": 2
+            },
+            "totals": {
+              "sold": "0",
+              "unfilled": "791",
+              "newKits": "0",
+              "merchantCapital": "0"
+            },
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "176",
+                "foodImports": "0",
+                "foodUnmet": "126186930"
+              },
+              "Nile": {
+                "population": "552",
+                "foodImports": "0",
+                "foodUnmet": "77013593"
+              }
+            }
+          }
+        },
+        {
+          "toolPreorderComplete": {
+            "tiles": 203,
+            "years": 20,
+            "population": "6255",
+            "projects": 0,
+            "cumulative": {}
+          }
+        }
+      ],
+      "interpretation": "No orders or investment. Year20 197 tool-deficit tiles: 179 food-first, 2 no discretionary goods, 16 no reachable supplier. Population and food gap unchanged vs 255. 484550335 kcal discarded in year20 while 2401354737 kcal unmet; not all surplus is reachable or tradable."
+    },
+    "publication": {
+      "functionalRevision": "43be7c3005c974473d05dffa3f2796cc4654e856",
+      "pagesRun": 50747232524,
+      "pagesStatus": "success",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/",
+      "workflowStatus": [
+        {
+          "id": 50747234737,
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234614,
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234318,
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234315,
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50747234346,
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234307,
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234774,
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234570,
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234600,
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747234461,
+          "name": "Integrated prototype browser test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50747232524,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
   }
 }
