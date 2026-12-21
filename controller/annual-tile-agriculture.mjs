@@ -1,3 +1,4 @@
+import {validateEntrepreneur} from './prototype-entrepreneur.mjs'
 import {validateJobLots} from './prototype-job-lots.mjs'
 import {planQuarterlyWork,appendQuarterlyWork,applyQuarterlyWork,validateQuarterlyWork} from './prototype-quarterly-work.mjs'
 import {planToolPreorders,applyToolPreorders,validateToolPreorders} from './prototype-tool-preorders.mjs'
@@ -80,6 +81,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateJobLots(world,before,state.scenario?.settings?.jobLotPolicy??'legacy')
  validateTransportGrowth(world,state.scenario?.settings?.transportGrowthPolicy??'legacy')
  validateWorkerMarket(world,before,state.scenario?.settings?.workerMarketPolicy??'legacy')
+ validateEntrepreneur(world,before,state.scenario?.settings?.entrepreneurPolicy??'legacy')
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
@@ -211,6 +213,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    add(x.donor,'externalGoodsReceived',x.goods)
    add(x.recipient,'externalGoodsPaid',x.corridorTrade?x.buyerGoods:x.goods+(x.carrierFees??[]).reduce((n,f)=>n+f.goods,0))
    for(const f of x.carrierFees??[])add(f.tileId,'externalGoodsReceived',f.goods)
+   if(x.retainedMerchantGoods)add(x.donor,'externalGoodsReceived',-x.retainedMerchantGoods)
    for(const f of x.corridorReceipts??[])add(f.tileId,'externalGoodsReceived',f.freightGoods+f.marginGoods)
   }
   for(const r of production.results)for(const output of byRecipe.get(r.id).outputs)if(output.id.startsWith('goods:'))add(output.id.slice(6),'goodsProduced',r.batches*output.perBatch)
@@ -302,7 +305,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  mark('politicalEconomicAndFinanceEffects')
  applyPrototypeInvestment(nextWorld,investment)
  validateTransportGrowth(nextWorld,state.scenario?.settings?.transportGrowthPolicy??'legacy')
- applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy')
+ applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy');validateEntrepreneur(nextWorld,finalSnapshot,state.scenario?.settings?.entrepreneurPolicy??'legacy')
  validateJobLots(nextWorld,finalSnapshot,state.scenario?.settings?.jobLotPolicy??'legacy')
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)

@@ -54,7 +54,7 @@ export function pricedFoodSettlement({surplus,demand,capacity,availableGoods,fee
 const fresh=(q,informal,corridor)=>({...q,...(corridor?{corridorFoodBought:0,corridorFoodSold:0,corridorFoodHandled:0,corridorSourceGoods:0,corridorGoodsSpent:0,corridorFreightGoods:0,corridorMarginGoods:0,corridorRoadFundsAdded:0,corridorPurchasingGoods:0,lifetimeCorridorFreightGoods:q.priorLifetimeCorridorFreightGoods}:{}),...(informal?{informalFoodSold:0,informalFoodBought:0,informalGoodsReceived:0,informalGoodsSpent:0,informalFreightQuoteWeighted:0}:{}),foodSold:0,foodBought:0,goodsFromFoodSales:0,goodsSpentOnFood:0,goodsFromCarrierServices:0,goodsProduced:0,mineralGoodsProduced:0,craftGoodsProduced:0})
 export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,results,closingStock,roadSpend=new Map(),roadAllocation=new Map()){
  if(!quotes)return
- const rows=new Map([...quotes].map(([id,q])=>[id,fresh(q,world.prototypeInformalTrade,world.prototypeCorridorTrade)])),add=(id,k,n)=>{const r=rows.get(id);if(!r)throw RangeError('unknown regional price tile');r[k]=count(r[k]+n,k)}
+ const rows=new Map([...quotes].map(([id,q])=>[id,{...fresh(q,world.prototypeInformalTrade,world.prototypeCorridorTrade),...(world.prototypeEntrepreneur?{retainedEntrepreneurGoods:0}:{})}])),add=(id,k,n)=>{const r=rows.get(id);if(!r)throw RangeError('unknown regional price tile');r[k]=count(r[k]+n,k)}
  for(const x of exchanges){
   add(x.donor,'foodSold',x.food);add(x.recipient,'foodBought',x.food);add(x.donor,'goodsFromFoodSales',x.goods);add(x.recipient,'goodsSpentOnFood',x.goods)
   if(x.informalTrade){
@@ -77,6 +77,10 @@ export function commitRegionalPriceEvidence(world,quotes,exchanges,recipes,resul
    }
    if(paid!==x.buyerGoods)throw RangeError('unbalanced corridor payment')
    add(x.recipient,'goodsSpentOnFood',paid-base)
+  }
+  if(x.retainedMerchantGoods!==undefined){
+   if(!world.prototypeEntrepreneur||!x.temporaryCargo||x.entrepreneurAccount!=='entrepreneur-capital:'+x.donor||x.retainedMerchantGoods!==x.cargoProfit)throw RangeError('invalid retained entrepreneur receipt')
+   add(x.donor,'retainedEntrepreneurGoods',x.retainedMerchantGoods)
   }
   for(const fee of x.carrierFees??[]){add(fee.tileId,'goodsFromCarrierServices',fee.goods);add(x.recipient,'goodsSpentOnFood',fee.goods)}
  }
@@ -102,6 +106,8 @@ export function validateRegionalPriceEvidence(world,snapshot){
  for(const t of world.tiles){
   const x=t.regionalPriceEvidence;if(!x||x.year!==world.year||!Number.isFinite(x.foodQuote)||x.foodQuote<p.minPrice||x.foodQuote>p.maxPrice||!count(x.serviceQuote,'service quote')||x.serviceQuote>p.maxServiceGoods)throw RangeError('invalid regional quote evidence')
   for(const k of ['demand','forecast','openingGoods','closingGoods','foodSold','foodBought','goodsFromFoodSales','goodsSpentOnFood','goodsFromCarrierServices','goodsProduced','mineralGoodsProduced','craftGoodsProduced'])count(x[k],k)
+  if(world.prototypeEntrepreneur){if(count(x.retainedEntrepreneurGoods,'retained enterprise margin')>x.goodsFromCarrierServices||x.retainedEntrepreneurGoods!==t.entrepreneurEvidence?.profit)throw RangeError('retained entrepreneur receipt mismatch')}
+  else if(x.retainedEntrepreneurGoods!==undefined)throw RangeError('unconfigured retained enterprise receipt')
   if(world.prototypeInformalTrade){
    for(const k of ['informalFoodSold','informalFoodBought','informalGoodsReceived','informalGoodsSpent'])count(x[k],k)
    nonnegative(x.informalFreightQuoteWeighted,'informal freight reference')

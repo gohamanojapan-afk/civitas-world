@@ -1,3 +1,4 @@
+import {applyEntrepreneur} from './prototype-entrepreneur.mjs'
 import {createTemporaryCargoMarket,validateTemporaryCargo} from './prototype-temporary-cargo.mjs'
 import {serviceWageBid,serviceWageCost,fundedServiceDays} from './prototype-worker-market.mjs'
 import {createJobLotMarket,applyJobLots} from './prototype-job-lots.mjs'
@@ -100,7 +101,7 @@ export function appendQuarterlyWork(opening,plan){
  if(plan.cargo)opening.exchanges.push(...plan.cargo.exchanges)
  if(opening.goodsAuditStages)opening.goodsAuditStages.push({name:plan.jobLots?'quarterly-job-lot-market':'quarterly-commuter-wages',end:opening.operations.length})
 }
-export function applyQuarterlyWork(w,plan){if(!w.prototypeQuarterlyWork)return;w.quarterlyWorkContracts=plan.contracts;if(w.prototypeWorkerMarket)w.quarterlyWageOffers=plan.offers;w.quarterlyWorkDiagnostics=plan.diagnostics;if(w.prototypeTemporaryCargo){w.temporaryCargoContracts=plan.cargo.contracts;w.temporaryCargoOffers=plan.cargo.offers;}for(const t of w.tiles)t.quarterlyWorkEvidence={year:w.year,...plan.rows.get(t.id)};if(w.prototypeJobLots)applyJobLots(w,plan.jobLots)}
+export function applyQuarterlyWork(w,plan){if(!w.prototypeQuarterlyWork)return;w.quarterlyWorkContracts=plan.contracts;if(w.prototypeWorkerMarket)w.quarterlyWageOffers=plan.offers;w.quarterlyWorkDiagnostics=plan.diagnostics;if(w.prototypeTemporaryCargo){w.temporaryCargoContracts=plan.cargo.contracts;w.temporaryCargoOffers=plan.cargo.offers;applyEntrepreneur(w,plan.cargo.entrepreneurRows);}for(const t of w.tiles)t.quarterlyWorkEvidence={year:w.year,...plan.rows.get(t.id)};if(w.prototypeJobLots)applyJobLots(w,plan.jobLots)}
 export function validateQuarterlyWork(w,snapshot,mode){
  const p=w.prototypeQuarterlyWork
  if(mode!==undefined&&(!['legacy','quarterly'].includes(mode)||(mode==='quarterly')!==!!p))throw RangeError('quarterly work policy mismatch')

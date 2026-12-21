@@ -57,9 +57,10 @@ export function planWorkerSavings(w,snapshot,{investment,opening,quarterly,house
   const reserve=householdFoodReserve({population:after.population.get(id),food:after.food.get(id),harvest:f.harvest,openingPopulation:f.openingPopulation,dailyEnergy,forecastShare:w.prototypeFoodCommerce.forecastShare,quote:priceQuotes.get(id).foodQuote,baseLot:w.prototypeFoodCommerce.maxKcalPerGoods,scale})
   const inputs={wages,liquid,reserve,unmet:f.unmet,foodPaid:h.externalGoodsPaid,goodsUse:h.goodsUse}
   const deposited=workerSavingsDeposit(inputs),balance=count(after.industrialInventory.get(workerSavingsId(id)),'actual savings')
-  if(balance!==e.opening-e.withdrawn)throw RangeError('worker savings opening reconciliation')
+  const contribution=quarterly.cargo?.entrepreneurRows?.get(id)?.contributed??0
+  if(balance!==e.opening-e.withdrawn-contribution)throw RangeError('worker savings opening reconciliation')
   if(deposited)operations.push({kind:'moveIndustrialStock',from:'goods:'+id,to:workerSavingsId(id),amount:deposited})
-  rows.set(id,{year:w.year+1,...e,...inputs,deposited,closing:count(balance+deposited,'closing savings')})
+  rows.set(id,{year:w.year+1,...e,...(w.prototypeEntrepreneur?{entrepreneurContribution:contribution}:{}),...inputs,deposited,closing:count(balance+deposited,'closing savings')})
  }
  return {operations,rows}
 }
@@ -75,6 +76,8 @@ export function validateWorkerMarket(w,snapshot,expected){
   const e=t.workerSavingsEvidence,l=t.quarterlyWorkEvidence,h=t.localEconomyEvidence
   if(!e||e.year!==w.year||e.closing!==balance||e.wages!==l.wagesReceived+(l.jobLotWages??0)+(l.cargoWages??0)||e.foodPaid!==h.externalGoodsPaid||e.goodsUse!==h.goodsUse||e.unmet!==h.unmet||e.reserve!==h.reserve||e.liquid-e.deposited!==snapshot.industrialInventory.get('goods:'+t.id)||e.openingLiquid!==t.regionalPriceEvidence?.openingGoods)throw RangeError('worker savings evidence mismatch')
   for(const k of ['opening','openingLiquid','openingReserve','withdrawn','deposited','closing'])count(e[k],k)
-  if(e.withdrawn!==Math.min(e.opening,Math.max(0,e.openingReserve-e.openingLiquid))||e.deposited!==workerSavingsDeposit(e)||e.closing!==e.opening-e.withdrawn+e.deposited)throw RangeError('worker savings conservation')
+  const contribution=count(e.entrepreneurContribution??0,'entrepreneur contribution')
+  if((w.prototypeEntrepreneur?contribution!==t.entrepreneurEvidence?.contributed:e.entrepreneurContribution!==undefined)||contribution>e.opening-e.withdrawn)throw RangeError('worker savings entrepreneur contribution')
+  if(e.withdrawn!==Math.min(e.opening,Math.max(0,e.openingReserve-e.openingLiquid))||e.deposited!==workerSavingsDeposit(e)||e.closing!==e.opening-e.withdrawn-contribution+e.deposited)throw RangeError('worker savings conservation')
  }
 }

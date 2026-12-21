@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 263: funded quarterly temporary cargo crews; 66 focused tests, desktop/mobile Lab browser, and Pages deployment verified.",
-  "sourceCommit": "0d6ef3bac18323d1d5a6adf5c7546bb0bc46bb17",
+  "status": "Integrated 264: worker-owned trading enterprises seeded from conserved savings; 71 focused tests passed; Lab browser and Pages verification pending.",
+  "sourceCommit": "f91d7de4b69363f9aba075e173dd3400a785f430",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -159,7 +159,8 @@
     "Integrated 236 experimental local spot compacts and paid bounded merchant carrier routes with physical stock/handling conservation; actual gross-receipt history, geographic gate diagnostics and controlled comparison.",
     "Integrated 240: actual annual nutrition first, preserve forecast food purchase budget; allocate only unspent corridor freight to roads; optional 100 fixed-point subunits per existing good, with no new wealth, scaled production, investment, enterprise capitalization and commodity bank thresholds",
     "Integrated 241: local household economic cycle with actual finite goods settlement and wage distribution, local current-harvest sale and retail on realized consumption, nonfood material use, paid service days, persistent local sector formation/dormancy, common labor caps and bounded real local wage migration signal",
-    "Integrated 263: direct temporary cargo contracts, actual wages and margin, shared quarterly worker pool, matched economics lab"
+    "Integrated 263: direct temporary cargo contracts, actual wages and margin, shared quarterly worker pool, matched economics lab",
+    "Integrated 264: worker-owned merchant formation, genuine working-capital advance, retained profits, real separate accounts and matched economics experiment"
   ],
   "unverified": [
     "semantic classification",
@@ -23107,5 +23108,54 @@
         "conclusion": "success"
       }
     ]
+  },
+  "entrepreneur": {
+    "previousHead": "f91d7de4b69363f9aba075e173dd3400a785f430",
+    "design": [
+      "Reuse Integrated 262 actual worker-savings inventory and food-first release; Integrated 263 funded temporary cargo matching, actual classified food lots, physical capacity and shared wage auction. Found only on a profitable valid order with prior year food security and current physical donor reserve. Transfer only first order's source payment plus wage from existing post-food-withdrawal savings, capped at 50% as provisional risk cushion. No repeated capital contributions after founding. One worker-owned merchant cohort per tile, not personal NPC. Existing buyer-funded informal service remains available if enterprise has no funds.",
+      "Actual separate entrepreneur-capital:<tile> inventory. Prepay source purchase and 90-day worker wage from own capital BEFORE food dispatch/delivery; buyer pays full funded bid to the merchant account after delivery. Net profit remains segregated, reusable immediately for next order. Regional gross trade evidence includes profit but household spendable receipt excludes merchant-retained profit; audit identifies capital and worker savings separately. Annual validation reconciles each contract's prepayment and closing capital, contributions, wages/sales/profit, actual savings and inventory, and regional retained receipts."
+    ],
+    "local": {
+      "focusedTestsPassed": 71,
+      "seed42": {
+        "initialPopulation": [
+          100,
+          180
+        ],
+        "initialStockPersonYears": [
+          400,
+          0
+        ],
+        "initialBuyerGoods": 2000,
+        "baseline": "same temporary crew market without formation",
+        "year3WorkerSavingsGoods": 17.24,
+        "year4FounderContributionGoods": 1.16,
+        "year4Contracts": 18,
+        "year4Purchases": 1.95,
+        "year4Wages": 18.72,
+        "year4Sales": 99.97,
+        "year4Profit": 79.3,
+        "year4Capital": 80.46,
+        "year4WorkerSavings": 34.15,
+        "year5Contracts": 8,
+        "year5Purchases": 0.83,
+        "year5Wages": 8.01,
+        "year5Sales": 49.16,
+        "year5Profit": 40.32,
+        "year5Capital": 120.78,
+        "year5WorkerSavings": 41.48,
+        "years6to8": "capital 120.78; zero new contracts: annual donor food reserve exhausted after ordinary trade, e.g. year6 opening post-spoilage A 139176286 kcal, normal exports 36943096, own demand 108504000."
+      },
+      "tests": "Working capital actual prepayments before delivery, no unfunded or food-insecure founding, no startup under absent buyer cash, closed edge, or nonpositive margin; forged capital and contribution rejection, matched checkpoint and physical/purchasing-power reconciliation. Existing lab tests and legacy checkpoint tests pass."
+    },
+    "limitations": [
+      "Same cargo job capacity as control: financial ownership changes, not automatic increases in physical throughput/employment. Risk cushion 50% provisional maximum; actual seed cost endogenous. One cohort per tile; no personal shares, individual income distribution, competing merchants, delivery losses, loans, equipment purchases, or separate merchant inventory yet. Fully funded buyer and immediate delivery bound this first experiment's returns; do not interpret as realistic historical profit rate. No full-world long-run verification."
+    ],
+    "next": [
+      "Add entrepreneur-financed real transport equipment and capacity growth using existing transport-growth model and local construction labor, financed by retained capital while preserving working capital. Expand to merchant procurement of post-harvest food and multi-hop routes with warehousing and loss risk."
+    ],
+    "publication": {
+      "status": "pending"
+    }
   }
 }

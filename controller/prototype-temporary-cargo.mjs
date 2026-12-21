@@ -1,3 +1,4 @@
+import {createEntrepreneurMarket} from './prototype-entrepreneur.mjs'
 // Funded direct porter contracts. Existing freight is cleared first; temporary
 // crews use genuine residual physical room and compete for quarterly workers.
 import {count} from '../engine/src/models/numeric.mjs'
@@ -9,7 +10,7 @@ const pair=(a,b)=>JSON.stringify([a,b].sort())
 export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,operations,rows}){
  if(!w.prototypeTemporaryCargo)return null
  const p=w.prototypeTemporaryCargo,days=w.prototypeQuarterlyWork.daysPerQuarter,base=w.prototypeFoodCommerce.maxKcalPerGoods,scale=goodsScale(w),deals=[],offers=[],used=new Map(),exchanges=[]
- const food=opening.food,lots=opening.cargoLots
+ const food=opening.food,lots=opening.cargoLots,entrepreneurs=createEntrepreneurMarket(w,stock,operations)
  const edgeUse=e=>used.get(pair(e.a,e.b))??0
  const room=e=>Math.max(0,e.physicalLimit-e.used-e.ordinaryRoom-edgeUse(e))
  const potential=(e,a,b,i)=>{
@@ -44,16 +45,24 @@ export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,opera
    const q=Math.min(x.desired,x.unit),seller=Math.ceil(q*x.ask*scale/base),paid=Math.floor(q*x.bid*scale/base),wage=serviceWageCost(w,days,o.wageBps),margin=paid-seller-wage
    if(margin<=0||paid>x.cash)break
    const typed={foodLots:oneFoodLot(i,q)},transit='barter:'+a,from='goods:'+b,to='goods:'+a
-   operations.push({kind:'dispatchFood',from:a,to:transit,amount:q,...typed},{kind:'deliverFood',from:transit,to:b,amount:q,...typed},{kind:'moveIndustrialStock',from,to,amount:seller},{kind:'moveIndustrialStock',from,to,amount:wage},{kind:'moveIndustrialStock',from,to,amount:margin})
+   // A solvent worker-owned merchant advances the cost before shipment.
+   // Otherwise the original buyer-funded peddler remains an alternative.
+   const advance=entrepreneurs?.fund(a,seller,wage)
+   operations.push({kind:'dispatchFood',from:a,to:transit,amount:q,...typed},{kind:'deliverFood',from:transit,to:b,amount:q,...typed})
+   let entrepreneur
+   if(advance)entrepreneur=entrepreneurs.settle(a,b,paid,margin,advance)
+   else{
+    operations.push({kind:'moveIndustrialStock',from,to,amount:seller},{kind:'moveIndustrialStock',from,to,amount:wage},{kind:'moveIndustrialStock',from,to,amount:margin})
+    stock.set(from,x.cash-paid);stock.set(to,count(stock.get(to)+paid,'cargo receipts'))
+   }
    food.set(a,food.get(a)-q);food.set(b,count(food.get(b)+q,'temporary delivery'));lots.get(a)[i]-=q;lots.get(b)[i]+=q
-   stock.set(from,x.cash-paid);stock.set(to,count(stock.get(to)+paid,'cargo receipts'))
    const sa=opening.classifiedFoodRows.get(a).classes[i],sb=opening.classifiedFoodRows.get(b).classes[i]
    sa.sold+=q;sa.sellerGoods+=seller;sb.bought+=q;sb.buyerGoods+=paid
-   const contract={year:o.year,quarter:o.quarter,offerId:o.id,origin:a,buyer:b,foodClass:i,days,wageBps:o.wageBps,food:q,sellerGoods:seller,buyerGoods:paid,wage,margin,ask:x.ask,bid:x.bid,buyerOpeningGoods:x.cash,donorSurplus:x.surplus,buyerNeed:x.need,unitCapacity:x.unit,physicalLimit:e.physicalLimit,openingUsed:e.used,ordinaryRoom:e.ordinaryRoom,physicalRoom:room(e)}
+   const contract={year:o.year,quarter:o.quarter,offerId:o.id,origin:a,buyer:b,foodClass:i,days,wageBps:o.wageBps,food:q,sellerGoods:seller,buyerGoods:paid,wage,margin,ask:x.ask,bid:x.bid,buyerOpeningGoods:x.cash,donorSurplus:x.surplus,buyerNeed:x.need,unitCapacity:x.unit,physicalLimit:e.physicalLimit,openingUsed:e.used,ordinaryRoom:e.ordinaryRoom,physicalRoom:room(e),...(entrepreneur?{entrepreneur}:{})}
    deals.push(contract);o.filledWorkers++
    used.set(key,edgeUse(e)+q);quarterEdges.set(key,(quarterEdges.get(key)??0)+1);capacity.set(a,capacity.get(a)-1)
    const r=rows.get(a);r.quarterWorkers[o.quarter-1]++;r.cargoDays+=days;r.cargoWages+=wage;r.cargoProfit+=margin
-   exchanges.push({donor:a,recipient:b,food:q,goods:seller,foodClass:i,temporaryCargo:true,cargoContractId:JSON.stringify([o.id,n]),cargoWage:wage,cargoProfit:margin,...e.details,carrierFees:[{tileId:a,goods:wage+margin}]})
+   exchanges.push({donor:a,recipient:b,food:q,goods:seller,foodClass:i,temporaryCargo:true,cargoContractId:JSON.stringify([o.id,n]),cargoWage:wage,cargoProfit:margin,...(entrepreneur?{entrepreneurAccount:entrepreneur.account,retainedMerchantGoods:margin}:{}),...e.details,carrierFees:[{tileId:a,goods:wage+margin}]})
   }
  }
  function finish(){
@@ -63,7 +72,7 @@ export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,opera
    const left=Math.max(0,e.physicalLimit-e.used-edgeUse(e))
    for(const [edges,key] of [[opening.harvestEdges,'capacity'],[opening.harvestAuditEdges,'edgeRoom']])for(const h of edges??[])if(pair(h.a,h.b)===pair(e.a,e.b))h[key]=Math.min(h[key],left)
   }
-  return {contracts:deals,offers:offers.map(({e,...o})=>o),exchanges}
+  return {contracts:deals,offers:offers.map(({e,...o})=>o),exchanges,...(entrepreneurs?{entrepreneurRows:entrepreneurs.finish()}:{})}
  }
  return {post,fill,finish}
 }
