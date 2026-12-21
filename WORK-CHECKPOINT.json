@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 241: local market focused CI and 203-tile comparison passed; browser assertion adjusted for 27 columns; Pages and broader verification pending",
+  "status": "Integrated 242: optional climate products, shared cargo/production labor and matched ten-year forward contracts; local tests passed; geographic CI, browser and publication pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -2568,7 +2568,7 @@
       "fail": 0,
       "controlled": "100 initial working-age residents, year 1 farm 100, year 5 farm 32 of 94 working-age; retail 11 allocated workers, service 1, industry 2, service days 274, year 5 retail income 1.29 goods; population 137. Synthetic geography, not evidence of geographic city growth."
     },
-    "pending": "203 tiles 20 years comparison, full numerical tests, browser, Pages, full-world 100 years",
+    "pending": "None of the prior pending runs; all completed successfully (initial browser assertion corrected).",
     "verified": {
       "commit": "d4fcaa25c78a4bb3a4dd6d387bdafb74eba60c5e",
       "focused": {
@@ -2583,15 +2583,19 @@
       },
       "numerical": {
         "run": 50629639961,
-        "conclusion": "pending"
+        "conclusion": "success"
       },
       "longWorld": {
         "run": 50629639967,
-        "conclusion": "pending"
+        "conclusion": "success"
       },
       "pages": {
-        "run": 50629638794,
-        "conclusion": "pending"
+        "run": 50629806683,
+        "conclusion": "success"
+      },
+      "browserFixed": {
+        "run": 50629808115,
+        "conclusion": "success"
       }
     },
     "scenario": [
@@ -2896,5 +2900,25 @@
       }
     ],
     "finding": "20-year 203-tile controlled comparison: local policy produced 19 retail-active and 17 nonfood-service-active tiles at year 20, total 31,243,687,879 kcal retail handling (already consumed, no extra kcal), 33,805 paid nonfood service days, 492.94 retail receipts and 338.17 service receipts in good-equivalent units, actual nonfood material usage 169.79. Population 5963 vs 5968, deaths 12082 vs 12080, trade 63,351,316 vs 67,905,025 kcal; Sahara had no paid retail/services; local farm sales did occur. Harvest was approximately halved (65.4B vs 128.7B), primarily reduced surplus production, while final-year consumption was close; food shortages persisted (184 tiles). No claim of improved population. Next: better labor allocation based on comparative returns, specific goods/services and external resource-derived income; reserve household budgets and productive assets."
+  },
+  "commodityMarket": {
+    "policy": "opt-in commodityMarketPolicy=contracts; requires informal adjacent and household circulation; old worlds unchanged",
+    "implementation": [
+      "Separate wool, spice, dye stock accounts in conservation ledger, climatic suitability per tile, prior local demand/stock reference quote",
+      "Food-first spending cap using actual unmet needs plus forecast food reserve; actual production/consumption; physical spot stock transfer over up to 3 reciprocal allowed edges, fees and broker margin in existing goods stock",
+      "After successful profitable brokered spot delivery, sign matched fixed-price ten-year commitments starting next year; annual quantity = observed spot delivery; record actual delivery, annual due, cumulative and status; no automatic backlog or payment/inventory on signature",
+      "Existing commitments served first in specialty-goods market, before local self-production and spot; use actual residual shared workforce after food carriage, agriculture and extraction/processing, before household retail/service; next annual obligation recorded",
+      "Separate labor counts, product and route journal verification, annual checkpoint and IndexedDB/browser summary and contract list"
+    ],
+    "origin": "Reuse controller/prototype-informal-commerce.mjs reciprocal route gate, prototype-food-commerce.mjs distance; householdFoodReserve and shared labor; conservation industrialStockFlow/moveIndustrialStock; SM04 landed margin. Old civitas unchanged.",
+    "provisional": "3 products; wool climate proxy (no herd); generic lots; annual demand floor(pop/20) per product, productivity floor(8*suitability) lots/worker/year, cargo 30 lots/worker/year per path tile, max 3 edges, 10-year term, dynamic reference quotes bounded 0.5–5x base (base 12/20/16 minor goods), freight ceil(2*(1+km/100)*terrain/(.5+road condition)) minor goods per edge/lot; broker margin paid to middle tile. No claims of historical calibration.",
+    "localVerification": {
+      "passed": 48,
+      "failed": 0,
+      "controlledPair": "year 1 spot shipment creates contract for 5 lots/year; years 2–11 deliver 50/50 and expire; no invented stock/payment at signature; food deficit or blocked route -> missed delivery",
+      "annualIntegration": "12 years of synthetic 3-region actual annual controller, 353 lots produced, 197 shipped, 3 contracts, checkpoint roundtrip exact"
+    },
+    "notYet": "Individual merchant firms, retained firm capital, independent funding, state-negotiated contracts, longer-distance connected international routes, herd/plant technology distribution, industrial processing, contract-driven comparative farm reallocation (residual labor only), cargo mass/volume and joint road tonnage, full food price transmission, infrastructure investment from product fees, rate renegotiation and penalties. Prototype regional pooled payments; future delivery not guaranteed.",
+    "pending": "203-tile Nile/Sahara 20-year CI, browser, numerical, Pages; full world opt-in not yet tested"
   }
 }

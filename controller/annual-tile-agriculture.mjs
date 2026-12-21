@@ -23,6 +23,7 @@ import {applyPrototypeSettlements} from './prototype-settlements.mjs'
 import {planPrototypeMigration,recordPrototypeMigration} from './prototype-migration.mjs'
 import {applyPrototypeScience} from './prototype-science.mjs'
 import {localLaborBudget,takeLocalLabor,farmLaborRequirement,recipeLocalTile,planLocalHouseholdEconomy,applyLocalHouseholdEvidence,validateLocalHouseholdEconomy} from './prototype-household-economy.mjs'
+import {planCommodityMarket,applyCommodityMarket,validateCommodityMarket} from './prototype-commodity-market.mjs'
 import {planPrototypeInvestment,applyPrototypeInvestment} from './prototype-investment.mjs'
 import {updatePrototypeCivilizationHistory,applyPrototypeAuthorityDecisions,planPrototypeAuthorityDecisions} from './prototype-civilization-history.mjs'
 import {count,fraction} from '../engine/src/models/numeric.mjs'
@@ -104,7 +105,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  let resourceNext=proposal.next
  if(resources.operations.length){const resourcePreview=new ConservationLedger(resourceNext);resourcePreview.commit('resource-preview',resources.operations);resourceNext=resourcePreview.snapshot()}
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
- let household={operations:[],rows:new Map(),next:production.next}
+ let commodity={operations:[],next:production.next},household={operations:[],rows:new Map(),next:production.next}
  if(world.prototypeHouseholdEconomy){
   const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,exchanges),food=new Map()
   for(const [i,r] of regions.entries()){
@@ -126,7 +127,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    for(const f of x.corridorReceipts??[])add(f.tileId,'externalGoodsReceived',f.freightGoods+f.marginGoods)
   }
   for(const r of production.results)for(const output of byRecipe.get(r.id).outputs)if(output.id.startsWith('goods:'))add(output.id.slice(6),'goodsProduced',r.batches*output.perBatch)
-  household=planLocalHouseholdEconomy(world,production.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external})
+  commodity=planCommodityMarket(world,production.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
+  household=planLocalHouseholdEconomy(world,commodity.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external})
  }
  const financial=planPrototypeFinance(world,household.next,finance,socialPolicy.currencyEligible===true)
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
@@ -134,7 +136,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
- const operations=[...proposal.operations,...resources.operations,...production.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -167,9 +169,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  applyLocalHouseholdEvidence(nextWorld,household.rows)
+ applyCommodityMarket(nextWorld,commodity)
  mark('physicalAndPopulationUpdate')
  commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend,investment.corridorRoadAllocation)
  validateLocalHouseholdEconomy(nextWorld,finalSnapshot)
+ validateCommodityMarket(nextWorld,finalSnapshot)
  applyPrototypeCarrierHistory(nextWorld,exchanges)
  applyAnnualSocialProfiles(world,nextWorld,tileProposals,socialPolicy,exchanges,investment.investment)
  mark('socialUpdate')
