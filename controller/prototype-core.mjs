@@ -167,14 +167,17 @@ export function planScenarioYear(state,geography){
  const groups=migration.groups,groupsByTile=new Map(),woodRecipes=[]
  const fertilityRatesByLength=new Map()
  for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
- const sharedLabor=state.world.prototypeHouseholdEconomy?localLaborBudget(state.world,groups,[...(barter.exchanges??[]),...(barter.publicPlan?.shipments??[]),...(barter.warehousePlan?.shipments??[]),...(barter.venturePlan?.deliveries??[]),...(barter.venturePlan?.carrierShipments??[])]):null
+ let sharedLabor=state.world.prototypeHouseholdEconomy?localLaborBudget(state.world,groups,[...(barter.exchanges??[]),...(barter.publicPlan?.shipments??[]),...(barter.warehousePlan?.shipments??[]),...(barter.venturePlan?.deliveries??[]),...(barter.venturePlan?.carrierShipments??[])]):null
  reserveVentureWorkers(sharedLabor,barter.venturePlan)
+ const beforeFarm=barter.harvestEdges?structuredClone(sharedLabor):null
+ function agriculturePlan(reserves=new Map()){
+ if(beforeFarm)sharedLabor=structuredClone(beforeFarm)
  const fishing=new Map()
  const farmAreas=new Map(state.world.tiles.map(t=>{
   if(!sharedLabor)return [t.id,effectiveFarmArea(t.historicalLandKm2,p.cultivatedFraction,groupsByTile.get(t.id)??[],p.farmAreaPolicy,p.farmAreaPerWorkingAgeKm2)]
   const l=sharedLabor.get(t.id)
   if(state.world.prototypeFoodClimate){const n=fishingWorkers(t.foodClimate,l.remaining);fishing.set(t.id,n);takeLocalLabor(l,'farm',n)}
-  const area=householdFarmArea(t,t.historicalLandKm2*p.cultivatedFraction,l.remaining-harvestTradeReserve(barter,l,t.id),p.farmAreaPerWorkingAgeKm2,migration.population.get(t.id)*p.dailyEnergy*360,!!state.world.prototypePublicFinance)
+  const area=householdFarmArea(t,t.historicalLandKm2*p.cultivatedFraction,l.remaining-(reserves.get(t.id)??0),p.farmAreaPerWorkingAgeKm2,migration.population.get(t.id)*p.dailyEnergy*360,!!state.world.prototypePublicFinance)
   takeLocalLabor(l,'farm',farmLaborRequirement(area,p.farmAreaPerWorkingAgeKm2));return [t.id,area]
  }))
  const basin=planGeographicWater(state.world,geography,p,farmAreas)
@@ -191,6 +194,28 @@ export function planScenarioYear(state,geography){
   agriculture.set(id,{input,projection,waterDemand,waterAvailable,irrigationWater})
   harvests.set(id,{amount:Math.floor(projection.produced),fishing:input.supplementalProduction??0})
  }
+ return {fishing,basin,river,agriculture,harvests}
+ }
+ let productionPlan=agriculturePlan()
+ if(barter.harvestEdges?.length){
+  // A tentative market on a detached ledger asks how much affordable
+  // transport work would actually be hired. No speculative food or income
+  // is credited. Only projected paid demand may displace crop workers.
+  const trialLabor=structuredClone(sharedLabor)
+  for(const [id,l] of trialLabor){
+   const crop=l.farm-(productionPlan.fishing.get(id)??0),spare=harvestTradeReserve(barter,{remaining:l.remaining+crop},id),extra=Math.max(0,Math.min(crop,spare-l.remaining))
+   l.farm-=extra;l.remaining+=extra
+  }
+  const trialOpening={...barter,classifiedFoodRows:structuredClone(barter.classifiedFoodRows)}
+  planHarvestMarket(state.world,ledger,climate,trialOpening,migration.operations,productionPlan.harvests,trialLabor,migration.population,p.dailyEnergy)
+  const reserves=new Map()
+  for(const [id,l] of trialLabor){
+   const old=sharedLabor.get(id),needed=Math.max(0,l.transport-old.transport-old.remaining)
+   if(needed)reserves.set(id,needed)
+  }
+  if(reserves.size)productionPlan=agriculturePlan(reserves)
+ }
+ const {fishing,basin,river,agriculture,harvests}=productionPlan
  const seasonal=barter.harvestEdges?planHarvestMarket(state.world,ledger,climate,barter,migration.operations,harvests,sharedLabor,migration.population,p.dailyEnergy):null
  for(const tile of state.world.tiles){
   const id=tile.id,local=groupsByTile.get(id)??[],f=local.find(g=>g.sex==='female'),m=local.find(g=>g.sex==='male')

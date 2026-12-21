@@ -12,8 +12,8 @@ import {transportEffortScale,transportEffortWeight} from './prototype-food-comme
 import {goodsScale} from './prototype-goods-units.mjs'
 
 export function harvestTradeReserve(opening,labor,id){
- // Provisional pre-harvest allocation: retain up to 10% of unassigned
- // workers for a possible sale. Unused workers remain available to industry.
+ // Upper bound on the provisional trial reallocation from crop workers.
+ // The planner actually reserves only workers needed for a funded trial sale.
  return opening.harvestHandling?.has(id)?Math.min(Math.max(0,labor.remaining-1),Math.ceil(labor.remaining*.1)):0
 }
 export function planHarvestMarket(world,before,climate,opening,migrationOps,harvests,labor,population,dailyEnergy){

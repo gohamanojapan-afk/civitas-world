@@ -74,6 +74,11 @@ test('harvest market sells actual standard food in first year without opening in
  const legacy=structuredClone(s);legacy.scenario.settings.foodMarketPolicy='classified';legacy.world.prototypeClassifiedFoodMarket=foodMarketSettings()
  const control=advanceScenarioState(legacy,geo,1),controlBuyer=control.world.tiles.find(t=>t.id==='buyer')
  assert.equal(controlBuyer.annualFoodEvidence.consumed,0)
+ const poor=structuredClone(s),poorOpening=structuredClone(opening);poorOpening.industrialInventory.set('goods:buyer',0);poor.ledgerCheckpoint=new ConservationLedger(poorOpening).checkpoint()
+ const poorControl=structuredClone(poor);poorControl.scenario.settings.foodMarketPolicy='classified';poorControl.world.prototypeClassifiedFoodMarket=foodMarketSettings()
+ const unfunded=planScenarioYear(poor,geo),unfundedControl=planScenarioYear(poorControl,geo)
+ assert.deepEqual(unfunded.requests.map(r=>r.input.area),unfundedControl.requests.map(r=>r.input.area))
+ assert.ok(!unfunded.transfers.some(op=>op.kind==='dispatchFood'))
  const planned=planScenarioYear(s,geo);assert.ok(planned.transfers.some(op=>op.kind==='dispatchFood'))
  const forged=structuredClone(planned.transfers);forged.find(op=>op.kind==='dispatchFood').amount++
  assert.throws(()=>commitAnnualTileAgriculture(s,s.world.year,planned.requests,forged,planned.economy,planned.environment,planned.dynamics,planned.populationPlan,planned.socialPolicy),/unverified barter/)
