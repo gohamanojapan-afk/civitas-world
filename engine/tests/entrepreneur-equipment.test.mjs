@@ -41,3 +41,25 @@ test('forgery of capacity or investment evidence rejected',()=>{
   validateAnnualState(s)
  }})
 })
+
+
+test('annual food journal explains accelerated depletion, not reduced harvest',()=>{
+ const {runs:[control,growth]}=runMerchantEquipmentExperiment({years:8})
+ const row=(run,y)=>run.history[y].foodAudit.rows.find(t=>t.id==='A')
+ const c5=row(control,5),g5=row(growth,5),c6=row(control,6),g6=row(growth,6)
+ assert.equal(c5.closingStock-g5.closingStock,g5.cargoExports-c5.cargoExports)
+ assert.equal(c6.openingStock-g6.openingStock,8138020)
+ assert.equal(c6.openingSpoilage-g6.openingSpoilage,1914158)
+ assert.equal(c6.ordinaryPreHarvestExports,g6.ordinaryPreHarvestExports)
+ assert.equal(c6.cargoExports-g6.cargoExports,6223862)
+ for(const r of [c6,g6]){
+  assert.equal(r.openingStock-r.openingSpoilage-r.preHarvestExports,r.consumed)
+  assert.equal(r.postHarvestExports,0)
+  assert.equal(r.closingStock,r.harvest)
+ }
+ assert.ok(g6.harvest>c6.harvest)
+ for(const run of [control,growth])for(const h of run.history.slice(1)){
+  assert.equal(h.foodAudit.transitBalanceError,0)
+  for(const r of h.foodAudit.rows)assert.equal(r.balanceError,0)
+ }
+})

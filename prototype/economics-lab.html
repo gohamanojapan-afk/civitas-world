@@ -71,6 +71,9 @@
  <h2>商人の設備投資と輸送能力</h2>
  <p class="note">1設備には材料2工業製品と、1人年の有給建設労働が必要。翌年以降、1四半期に1輸送隊の輸送量を最大50%増やす。初年度から同じ物理上限、在庫・需要・購買力の制約を適用。</p>
  <div class="tableWrap"><table><thead><tr><th>条件</th><th>年</th><th>設備数</th><th>新設</th><th>設備費用</th><th>建設給与</th><th>営業資本</th><th>臨時輸送 (百万 kcal)</th><th>B不足 (百万 kcal)</th></tr></thead><tbody id="merchantEquipmentHistory"></tbody></table></div>
+ <h3 style="margin-top:16px">年次食料収支（供給地 A・百万 kcal）</h3>
+ <p class="note">確定した物理台帳から集計。期首在庫から腐敗・通常輸出・臨時輸出を差し引き、収穫・輸入を加え、消費・その他廃棄・収穫後輸出を差し引く。各年の収支誤差は丸め前に検証。</p>
+ <div class="tableWrap"><table><thead><tr><th>条件</th><th>年</th><th>期首在庫</th><th>期首腐敗</th><th>収穫前輸入</th><th>通常輸出（収穫前）</th><th>臨時輸出</th><th>収穫</th><th>収穫後輸入</th><th>収穫後輸出</th><th>消費</th><th>その他廃棄</th><th>期末在庫</th><th>収支誤差</th></tr></thead><tbody id="merchantFoodAudit"></tbody></table></div>
  <h3 style="margin-top:16px">選択年の設備付き輸送</h3>
  <div class="tableWrap"><table><thead><tr><th>四半期</th><th>経路</th><th>通常能力 (百万 kcal)</th><th>実効能力</th><th>実輸送</th><th>給与</th><th>商人利益</th></tr></thead><tbody id="merchantEquipmentContracts"></tbody></table></div>
 </section>
@@ -183,11 +186,14 @@ function renderEntrepreneur(y){
  if(!details.children.length)appendRow(details,['自己資金契約なし','—','—','—','—','—','—','—'])
 }
 function renderMerchantEquipment(y){
- const panel=$('merchantEquipmentPanel'),body=$('merchantEquipmentHistory'),detail=$('merchantEquipmentContracts')
- panel.hidden=data.experiment!=='merchant-equipment';body.replaceChildren();detail.replaceChildren();if(panel.hidden)return
+ const panel=$('merchantEquipmentPanel'),body=$('merchantEquipmentHistory'),detail=$('merchantEquipmentContracts'),audit=$('merchantFoodAudit')
+ panel.hidden=data.experiment!=='merchant-equipment';body.replaceChildren();detail.replaceChildren();audit.replaceChildren();if(panel.hidden)return
  for(const run of data.runs){
   for(const h of run.history.slice(1)){
    const t=h.rows.find(t=>t.id==='A'),e=t.merchantEquipmentEvidence,cs=h.cargoContracts??[]
+   const a=h.foodAudit.rows.find(t=>t.id==='A')
+   appendRow(audit,[run.id==='entrepreneur'?'設備投資なし':names[run.id],h.year+'年',...['openingStock','openingSpoilage','preHarvestImports','ordinaryPreHarvestExports','cargoExports','harvest','postHarvestImports','postHarvestExports','consumed','otherDiscarded','closingStock'].map(k=>kcal(a[k])),String(a.balanceError)])
+
    appendRow(body,[run.id==='entrepreneur'?'設備投資なし':names[run.id],h.year+'年',format(t.merchantEquipment??0,0),format(e?.built??0,0),format((e?.spent??0)/100),format((e?.wages??0)/100),format(t.entrepreneurCapital),kcal(cs.reduce((n,c)=>n+c.food,0)),kcal(h.rows.find(t=>t.id==='B').unmet)])
   }
   for(const c of run.history[y].cargoContracts??[])if(c.equipmentUsed)appendRow(detail,[c.quarter+'Q',c.origin+' → '+c.buyer,kcal(c.baseUnitCapacity),kcal(c.unitCapacity),kcal(c.food),format(c.wage/100),format(c.margin/100)])
@@ -223,3 +229,4 @@ $('download').onclick=()=>{if(!data)return;const u=URL.createObjectURL(new Blob(
 window.addEventListener('resize',graphs);run()
 </script>
 </body></html>
+

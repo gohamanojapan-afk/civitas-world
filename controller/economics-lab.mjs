@@ -59,15 +59,47 @@ function snapshot(s,emergence=null){
  })
  return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,corridorTrace:emergence?.barter?.corridorTrace??null,wageOffers:s.world.quarterlyWageOffers??null,workContracts:s.world.quarterlyWorkContracts??null,cargoContracts:s.world.temporaryCargoContracts??null,cargoOffers:s.world.temporaryCargoOffers??null,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
 }
+// Integrated 266: read the actual committed annual food journal, independently
+// of trade estimates. These controlled seasonal runs place all harvests after
+// opening commerce and before harvest-market commerce.
+export function auditLabFoodYear(before,after,contracts=[],climateEvidence=new Map()){
+ const rows=new Map([...before.state.food].map(([id,openingStock])=>[id,{id,openingStock,openingSpoilage:sum(climateEvidence.get(id)??[]),discarded:0,harvest:0,consumed:0,preHarvestImports:0,preHarvestExports:0,postHarvestImports:0,postHarvestExports:0,cargoImports:0,cargoExports:0,closingStock:after.state.food.get(id)}]))
+ const entries=after.journal.slice(before.journal.length)
+ if(entries.length!==1||!entries[0][0].startsWith('tile-agriculture:'))throw Error('expected one annual food journal')
+ let harvested=false,transitLoss=0
+ const add=(id,k,n)=>{const row=rows.get(id);if(!row)throw Error('unknown lab food tile');row[k]=count(row[k]+n,k)}
+ for(const [kind,from,to,amount] of JSON.parse(entries[0][1])){
+  if(kind==='recordHarvest'){harvested=true;add(from,'harvest',to)}
+  if(kind==='consumeFood')add(from,'consumed',to)
+  if(kind==='discardFood')add(from,'discarded',to)
+  if(kind==='dispatchFood')add(from,harvested?'postHarvestExports':'preHarvestExports',amount)
+  if(kind==='deliverFood')add(to,harvested?'postHarvestImports':'preHarvestImports',amount)
+  if(kind==='loseFoodInTransit')transitLoss=count(transitLoss+to,'transit loss')
+ }
+ for(const c of contracts){add(c.origin,'cargoExports',c.food);add(c.buyer,'cargoImports',c.food)}
+ for(const r of rows.values()){
+  r.otherDiscarded=r.discarded-r.openingSpoilage
+  r.ordinaryPreHarvestExports=r.preHarvestExports-r.cargoExports
+  r.ordinaryPreHarvestImports=r.preHarvestImports-r.cargoImports
+  r.balanceError=r.openingStock+r.harvest+r.preHarvestImports+r.postHarvestImports-r.preHarvestExports-r.postHarvestExports-r.consumed-r.discarded-r.closingStock
+  if(r.balanceError||r.otherDiscarded<0||r.ordinaryPreHarvestExports<0||r.ordinaryPreHarvestImports<0)throw Error('lab tile food reconciliation: '+r.id)
+ }
+ const openingTransit=sum([...before.state.inTransit.values()]),closingTransit=sum([...after.state.inTransit.values()])
+ const transitBalanceError=openingTransit+sum([...rows.values()].map(r=>r.preHarvestExports+r.postHarvestExports-r.preHarvestImports-r.postHarvestImports))-transitLoss-closingTransit
+ if(transitBalanceError)throw Error('lab transit food reconciliation')
+ return {rows:[...rows.values()],openingTransit,closingTransit,transitLoss,transitBalanceError}
+}
 function annualRun(state,geo,years,onFinalState){
  let s=state;const history=[snapshot(s)]
  for(let i=0;i<years;i++){
+  const previous=s.ledgerCheckpoint
   let emergence=null;s=advanceScenarioState(s,geo,1,{onEmergence:x=>emergence=x})
   const a=history.at(-1),b=snapshot(s,emergence)
   const rowSum=k=>sum(b.rows.map(t=>t[k]))
   b.foodBalanceError=a.foodStock+rowSum('harvest')-rowSum('consumed')-rowSum('discarded')-b.foodStock
   b.tradeBalanceError=rowSum('imports')-rowSum('exports')
   if(b.foodBalanceError||b.tradeBalanceError||s.world.prototypeHouseholdEconomy&&b.purchasingPowerReconciled!==true)throw Error('experiment conservation or purchasing power mismatch')
+  if(s.world.prototypeClassifiedFoodMarket?.seasonal&&geo.earth.source==='economics-lab-v1:cargo')b.foodAudit=auditLabFoodYear(previous,s.ledgerCheckpoint,b.cargoContracts??[],new Map(s.world.tiles.map(t=>[t.id,t.annualFoodClimateEvidence?.openingSpoilage??[]])))
   history.push(b)
  }
  // Ensure the same portable checkpoint validator used by the game accepts
@@ -177,3 +209,4 @@ export function runTemporaryCargoExperiment({seed=42,years=5,onFinalState,handli
 export const runEntrepreneurExperiment=options=>runTemporaryCargoExperiment({...options,entrepreneur:true})
 
 export const runMerchantEquipmentExperiment=options=>runTemporaryCargoExperiment({originPopulation:200,buyerPopulation:300,initialStock:800,linkCapacity:180000000,...options,merchantEquipment:true})
+

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 265: merchant-funded cargo equipment and paid local construction; 75 focused tests, desktop/mobile Lab browser and Pages verified.",
-  "sourceCommit": "92471fee3d5d078823fa1a9a0ec353d8220ae23b",
+  "status": "Integrated 266: per-tile committed food journal audit and merchant equipment Lab table; 64 Economics Lab workflow numerical tests passed locally; browser and Pages CI pending.",
+  "sourceCommit": "a776f844a85183296d9c517c048b976a1b18cffc",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23463,5 +23463,41 @@
         "conclusion": "success"
       }
     ]
+  },
+  "foodJournalAudit": {
+    "previousHead": "a776f844a85183296d9c517c048b976a1b18cffc",
+    "scope": "Controlled two-tile seasonal cargo experiments only; observation without changing economic decisions.",
+    "local": {
+      "focusedTestsPassed": 64,
+      "seed": 42,
+      "years": 8,
+      "year5": {
+        "controlClosingStock": 378218520,
+        "investmentClosingStock": 370080500,
+        "extraCargo": 8138020
+      },
+      "year6": {
+        "controlOpening": 378218520,
+        "investmentOpening": 370080500,
+        "controlSpoilage": 88961426,
+        "investmentSpoilage": 87047268,
+        "ordinaryExportsBoth": 55414645,
+        "controlCargo": 12082449,
+        "investmentCargo": 5858587,
+        "originConsumptionBoth": 221760000,
+        "controlHarvest": 352267179,
+        "investmentHarvest": 360480063,
+        "postHarvestExportsBoth": 0,
+        "controlBuyerUnmet": 136838906,
+        "investmentBuyerUnmet": 143854768
+      },
+      "verification": "Per-tile journal and transit reconciliation, actual pre/post-harvest imports/exports, cargo vs other pre-harvest transport, climate spoilage vs other discard, exact matched test. Local Chromium executable missing; browser verification pending CI."
+    },
+    "next": [
+      " Diagnose zero realized harvest-market exports using existing harvest-opportunity audit and finance, labor, price, edge constraints; then owner-financed warehouse/preservation and post-harvest merchant procurement as recorded in Integrated 265."
+    ],
+    "publication": {
+      "status": "pending"
+    }
   }
 }

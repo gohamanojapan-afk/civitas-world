@@ -42,6 +42,11 @@ try{
   await p.selectOption('#experiment','merchant-equipment');await ready()
   assert.equal(await p.locator('#year').inputValue(),'5')
   assert.equal(await p.locator('#merchantEquipmentHistory tr').count(),10)
+  assert.equal(await p.locator('#merchantFoodAudit tr').count(),10)
+  const audit=p.locator('#merchantFoodAudit tr').filter({hasText:'自律設備投資'}).filter({has:p.locator('td:nth-child(2)',{hasText:/^5年$/})})
+  assert.equal(await audit.locator('td').nth(7).innerText(),'24.41')
+  assert.equal(await audit.locator('td').nth(12).innerText(),'370.08')
+  assert.equal(await audit.locator('td').nth(13).innerText(),'0')
   assert.equal(await p.locator('#merchantEquipmentContracts tr').count(),20)
   const equipment=p.locator('#merchantEquipmentHistory tr').filter({hasText:'自律設備投資'}).filter({has:p.locator('td:nth-child(2)',{hasText:/^4年$/})})
   assert.equal(await equipment.locator('td').nth(2).innerText(),'5')
@@ -53,3 +58,4 @@ try{
   await p.close()
  }
 }finally{await b.close()}
+
