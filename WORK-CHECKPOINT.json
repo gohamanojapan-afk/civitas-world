@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 249/249b Phase 3b: actual post-harvest private clearing before resident consumption, shared residual edge/handling/labor/stock/funds; trial-funded labor replaces wasteful across-border reserve. 97/97 local, 38/38 focused CI, functional Pages success. Real 203-tile 20-year: 6255 population vs 6257 prior vs 6128 initial fixed reserve; 81,834,363 kcal B-standard sales, 21,611,500 kcal after harvest (first year only), no A/C/premium. Next diagnose trade stall, explicit duration loss, processing recipes.",
+  "status": "Integrated 250 verified; Integrated 251 purchasing-power journal reconciliation implemented, local 98/98, remote real-data verification and Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -6274,5 +6274,847 @@
       "Explicit journey-duration food decay with separate dispatch/delivery amounts and exact typed loss journal, handling on sent quantity, funding on delivered quantity, track temperature/moisture and class; extend seasonal class trade cautiously after verifying constraints.",
       "Phase 4: actual preserved and premium production with material/labor costs and funded demand: drying/salt/spice/sugar alternative recipes; no free food transformation or guaranteed luxury demand. Integrate warehouse/long-term pricing and contracts later."
     ]
+  },
+  "harvestOpportunityAudit": {
+    "revision": "bf14f052877df3d2b94d70037148990a07dd61b2",
+    "mode": "optional onEmergence; diagnostic only",
+    "verification": {
+      "localPassed": 97,
+      "focusedRun": 50722475659,
+      "focusedPassed": 38,
+      "pagesRun": 50722474256,
+      "pagesConclusion": "success",
+      "sample": [
+        {
+          "year": 1,
+          "schema": "civitas-harvest-opportunity-v1",
+          "scope": "pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution",
+          "goodsScale": 100,
+          "routeReasons": {},
+          "tiles": 203,
+          "deficitTiles": 184,
+          "surplusTiles": 19,
+          "deficitKcal": "13062635064",
+          "surplusKcal": "2212076852",
+          "deficitGoods": "18400",
+          "deficitNoGoodsTiles": 0,
+          "deficitNoGoodsKcal": "0",
+          "deficitNoAdjacentSurplusTiles": 166,
+          "deficitNoAdjacentSurplusKcal": "11732497541",
+          "deficitWithAdjacentSurplusTiles": 18,
+          "deficitWithReadyBorderTiles": 18,
+          "deficitWithReadyBorderKcal": "1330137523",
+          "deficitByNearestSurplusHops": {
+            "1": {
+              "tiles": 18,
+              "kcal": "1330137523"
+            },
+            "2": {
+              "tiles": 18,
+              "kcal": "1220637849"
+            },
+            "3": {
+              "tiles": 11,
+              "kcal": "671646789"
+            },
+            "4": {
+              "tiles": 5,
+              "kcal": "349120971"
+            },
+            "disconnected": {
+              "tiles": 117,
+              "kcal": "8490343282"
+            },
+            "5+": {
+              "tiles": 15,
+              "kcal": "1000748650"
+            }
+          },
+          "opportunities": 33,
+          "readyBorders": 31,
+          "firstBlock": {
+            "ready": 31,
+            "labor-capacity": 2
+          },
+          "overlappingBlockers": {
+            "labor-capacity": 2
+          },
+          "actualSales": 18,
+          "actualKcal": "21611500",
+          "actualGoods": "1800",
+          "actualBuyerTiles": 18,
+          "remainingDeficitKcal": "13041023564",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "deficitTiles": 6,
+              "surplusTiles": 3,
+              "deficitKcal": "424194500",
+              "surplusKcal": "295059924",
+              "deficitGoods": "600",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 3,
+              "deficitNoAdjacentSurplusKcal": "205225947",
+              "deficitWithAdjacentSurplusTiles": 3,
+              "deficitWithReadyBorderTiles": 3,
+              "deficitWithReadyBorderKcal": "218968553",
+              "deficitByNearestSurplusHops": {
+                "1": {
+                  "tiles": 3,
+                  "kcal": "218968553"
+                },
+                "2": {
+                  "tiles": 3,
+                  "kcal": "205225947"
+                }
+              },
+              "opportunities": 7,
+              "readyBorders": 6,
+              "firstBlock": {
+                "ready": 6,
+                "labor-capacity": 1
+              },
+              "overlappingBlockers": {
+                "labor-capacity": 1
+              },
+              "actualSales": 3,
+              "actualKcal": "3626800",
+              "actualGoods": "300",
+              "actualBuyerTiles": 3,
+              "remainingDeficitKcal": "420567700"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "deficitTiles": 9,
+              "surplusTiles": 0,
+              "deficitKcal": "641519939",
+              "surplusKcal": "0",
+              "deficitGoods": "900",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 9,
+              "deficitNoAdjacentSurplusKcal": "641519939",
+              "deficitWithAdjacentSurplusTiles": 0,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "disconnected": {
+                  "tiles": 9,
+                  "kcal": "641519939"
+                }
+              },
+              "opportunities": 0,
+              "readyBorders": 0,
+              "firstBlock": {},
+              "overlappingBlockers": {},
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "641519939"
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "schema": "civitas-harvest-opportunity-v1",
+          "scope": "pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution",
+          "goodsScale": 100,
+          "routeReasons": {},
+          "tiles": 203,
+          "deficitTiles": 184,
+          "surplusTiles": 19,
+          "deficitKcal": "11726699819",
+          "surplusKcal": "3032520056",
+          "deficitGoods": "13753",
+          "deficitNoGoodsTiles": 40,
+          "deficitNoGoodsKcal": "2401026675",
+          "deficitNoAdjacentSurplusTiles": 166,
+          "deficitNoAdjacentSurplusKcal": "10597070221",
+          "deficitWithAdjacentSurplusTiles": 18,
+          "deficitWithReadyBorderTiles": 0,
+          "deficitWithReadyBorderKcal": "0",
+          "deficitByNearestSurplusHops": {
+            "1": {
+              "tiles": 18,
+              "kcal": "1129629598"
+            },
+            "2": {
+              "tiles": 18,
+              "kcal": "1094125853"
+            },
+            "3": {
+              "tiles": 11,
+              "kcal": "612422908"
+            },
+            "4": {
+              "tiles": 5,
+              "kcal": "321309069"
+            },
+            "disconnected": {
+              "tiles": 117,
+              "kcal": "7663243744"
+            },
+            "5+": {
+              "tiles": 15,
+              "kcal": "905968647"
+            }
+          },
+          "opportunities": 33,
+          "readyBorders": 0,
+          "firstBlock": {
+            "no-payment-goods": 31,
+            "labor-capacity": 2
+          },
+          "overlappingBlockers": {
+            "no-payment-goods": 33,
+            "labor-capacity": 2
+          },
+          "actualSales": 0,
+          "actualKcal": "0",
+          "actualGoods": "0",
+          "actualBuyerTiles": 0,
+          "remainingDeficitKcal": "11726699819",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "deficitTiles": 6,
+              "surplusTiles": 3,
+              "deficitKcal": "371588375",
+              "surplusKcal": "434489085",
+              "deficitGoods": "130",
+              "deficitNoGoodsTiles": 3,
+              "deficitNoGoodsKcal": "187824419",
+              "deficitNoAdjacentSurplusTiles": 3,
+              "deficitNoAdjacentSurplusKcal": "183763956",
+              "deficitWithAdjacentSurplusTiles": 3,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "1": {
+                  "tiles": 3,
+                  "kcal": "187824419"
+                },
+                "2": {
+                  "tiles": 3,
+                  "kcal": "183763956"
+                }
+              },
+              "opportunities": 7,
+              "readyBorders": 0,
+              "firstBlock": {
+                "no-payment-goods": 7
+              },
+              "overlappingBlockers": {
+                "no-payment-goods": 7
+              },
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "371588375"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "deficitTiles": 9,
+              "surplusTiles": 0,
+              "deficitKcal": "586372711",
+              "surplusKcal": "0",
+              "deficitGoods": "900",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 9,
+              "deficitNoAdjacentSurplusKcal": "586372711",
+              "deficitWithAdjacentSurplusTiles": 0,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "disconnected": {
+                  "tiles": 9,
+                  "kcal": "586372711"
+                }
+              },
+              "opportunities": 0,
+              "readyBorders": 0,
+              "firstBlock": {},
+              "overlappingBlockers": {},
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "586372711"
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "schema": "civitas-harvest-opportunity-v1",
+          "scope": "pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution",
+          "goodsScale": 100,
+          "routeReasons": {},
+          "tiles": 203,
+          "deficitTiles": 184,
+          "surplusTiles": 19,
+          "deficitKcal": "10656542450",
+          "surplusKcal": "3028100905",
+          "deficitGoods": "13229",
+          "deficitNoGoodsTiles": 51,
+          "deficitNoGoodsKcal": "2860631250",
+          "deficitNoAdjacentSurplusTiles": 166,
+          "deficitNoAdjacentSurplusKcal": "9628014494",
+          "deficitWithAdjacentSurplusTiles": 18,
+          "deficitWithReadyBorderTiles": 0,
+          "deficitWithReadyBorderKcal": "0",
+          "deficitByNearestSurplusHops": {
+            "1": {
+              "tiles": 18,
+              "kcal": "1028527956"
+            },
+            "2": {
+              "tiles": 18,
+              "kcal": "1002453867"
+            },
+            "3": {
+              "tiles": 11,
+              "kcal": "554175773"
+            },
+            "4": {
+              "tiles": 5,
+              "kcal": "287148122"
+            },
+            "disconnected": {
+              "tiles": 117,
+              "kcal": "6943130013"
+            },
+            "5+": {
+              "tiles": 15,
+              "kcal": "841106719"
+            }
+          },
+          "opportunities": 33,
+          "readyBorders": 0,
+          "firstBlock": {
+            "no-payment-goods": 19,
+            "labor-capacity": 14
+          },
+          "overlappingBlockers": {
+            "no-payment-goods": 33,
+            "labor-capacity": 14
+          },
+          "actualSales": 0,
+          "actualKcal": "0",
+          "actualGoods": "0",
+          "actualBuyerTiles": 0,
+          "remainingDeficitKcal": "10656542450",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "deficitTiles": 6,
+              "surplusTiles": 3,
+              "deficitKcal": "339342547",
+              "surplusKcal": "486640507",
+              "deficitGoods": "0",
+              "deficitNoGoodsTiles": 6,
+              "deficitNoGoodsKcal": "339342547",
+              "deficitNoAdjacentSurplusTiles": 3,
+              "deficitNoAdjacentSurplusKcal": "171664987",
+              "deficitWithAdjacentSurplusTiles": 3,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "1": {
+                  "tiles": 3,
+                  "kcal": "167677560"
+                },
+                "2": {
+                  "tiles": 3,
+                  "kcal": "171664987"
+                }
+              },
+              "opportunities": 7,
+              "readyBorders": 0,
+              "firstBlock": {
+                "no-payment-goods": 7
+              },
+              "overlappingBlockers": {
+                "no-payment-goods": 7
+              },
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "339342547"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "deficitTiles": 9,
+              "surplusTiles": 0,
+              "deficitKcal": "528622458",
+              "surplusKcal": "0",
+              "deficitGoods": "900",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 9,
+              "deficitNoAdjacentSurplusKcal": "528622458",
+              "deficitWithAdjacentSurplusTiles": 0,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "disconnected": {
+                  "tiles": 9,
+                  "kcal": "528622458"
+                }
+              },
+              "opportunities": 0,
+              "readyBorders": 0,
+              "firstBlock": {},
+              "overlappingBlockers": {},
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "528622458"
+            }
+          ]
+        },
+        {
+          "year": 5,
+          "schema": "civitas-harvest-opportunity-v1",
+          "scope": "pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution",
+          "goodsScale": 100,
+          "routeReasons": {},
+          "tiles": 203,
+          "deficitTiles": 184,
+          "surplusTiles": 19,
+          "deficitKcal": "8774071020",
+          "surplusKcal": "3039075536",
+          "deficitGoods": "13200",
+          "deficitNoGoodsTiles": 52,
+          "deficitNoGoodsKcal": "2326725030",
+          "deficitNoAdjacentSurplusTiles": 166,
+          "deficitNoAdjacentSurplusKcal": "7958823025",
+          "deficitWithAdjacentSurplusTiles": 18,
+          "deficitWithReadyBorderTiles": 0,
+          "deficitWithReadyBorderKcal": "0",
+          "deficitByNearestSurplusHops": {
+            "1": {
+              "tiles": 18,
+              "kcal": "815247995"
+            },
+            "2": {
+              "tiles": 18,
+              "kcal": "835479112"
+            },
+            "3": {
+              "tiles": 11,
+              "kcal": "451392333"
+            },
+            "4": {
+              "tiles": 5,
+              "kcal": "224605590"
+            },
+            "disconnected": {
+              "tiles": 117,
+              "kcal": "5733496262"
+            },
+            "5+": {
+              "tiles": 15,
+              "kcal": "713849728"
+            }
+          },
+          "opportunities": 33,
+          "readyBorders": 0,
+          "firstBlock": {
+            "labor-capacity": 23,
+            "no-payment-goods": 10
+          },
+          "overlappingBlockers": {
+            "labor-capacity": 23,
+            "no-payment-goods": 33
+          },
+          "actualSales": 0,
+          "actualKcal": "0",
+          "actualGoods": "0",
+          "actualBuyerTiles": 0,
+          "remainingDeficitKcal": "8774071020",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "deficitTiles": 6,
+              "surplusTiles": 3,
+              "deficitKcal": "275959702",
+              "surplusKcal": "539259887",
+              "deficitGoods": "0",
+              "deficitNoGoodsTiles": 6,
+              "deficitNoGoodsKcal": "275959702",
+              "deficitNoAdjacentSurplusTiles": 3,
+              "deficitNoAdjacentSurplusKcal": "143800362",
+              "deficitWithAdjacentSurplusTiles": 3,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "1": {
+                  "tiles": 3,
+                  "kcal": "132159340"
+                },
+                "2": {
+                  "tiles": 3,
+                  "kcal": "143800362"
+                }
+              },
+              "opportunities": 7,
+              "readyBorders": 0,
+              "firstBlock": {
+                "no-payment-goods": 4,
+                "labor-capacity": 3
+              },
+              "overlappingBlockers": {
+                "no-payment-goods": 7,
+                "labor-capacity": 3
+              },
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "275959702"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "deficitTiles": 9,
+              "surplusTiles": 0,
+              "deficitKcal": "446742378",
+              "surplusKcal": "0",
+              "deficitGoods": "900",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 9,
+              "deficitNoAdjacentSurplusKcal": "446742378",
+              "deficitWithAdjacentSurplusTiles": 0,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "disconnected": {
+                  "tiles": 9,
+                  "kcal": "446742378"
+                }
+              },
+              "opportunities": 0,
+              "readyBorders": 0,
+              "firstBlock": {},
+              "overlappingBlockers": {},
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "446742378"
+            }
+          ]
+        },
+        {
+          "year": 10,
+          "schema": "civitas-harvest-opportunity-v1",
+          "scope": "pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution",
+          "goodsScale": 100,
+          "routeReasons": {},
+          "tiles": 203,
+          "deficitTiles": 184,
+          "surplusTiles": 19,
+          "deficitKcal": "5560394424",
+          "surplusKcal": "3245766255",
+          "deficitGoods": "13200",
+          "deficitNoGoodsTiles": 52,
+          "deficitNoGoodsKcal": "1477695008",
+          "deficitNoAdjacentSurplusTiles": 166,
+          "deficitNoAdjacentSurplusKcal": "5065413760",
+          "deficitWithAdjacentSurplusTiles": 18,
+          "deficitWithReadyBorderTiles": 0,
+          "deficitWithReadyBorderKcal": "0",
+          "deficitByNearestSurplusHops": {
+            "1": {
+              "tiles": 18,
+              "kcal": "494980664"
+            },
+            "2": {
+              "tiles": 18,
+              "kcal": "545262116"
+            },
+            "3": {
+              "tiles": 11,
+              "kcal": "286558240"
+            },
+            "4": {
+              "tiles": 5,
+              "kcal": "150893988"
+            },
+            "disconnected": {
+              "tiles": 117,
+              "kcal": "3603333446"
+            },
+            "5+": {
+              "tiles": 15,
+              "kcal": "479365970"
+            }
+          },
+          "opportunities": 33,
+          "readyBorders": 0,
+          "firstBlock": {
+            "labor-capacity": 23,
+            "no-payment-goods": 10
+          },
+          "overlappingBlockers": {
+            "labor-capacity": 23,
+            "no-payment-goods": 33
+          },
+          "actualSales": 0,
+          "actualKcal": "0",
+          "actualGoods": "0",
+          "actualBuyerTiles": 0,
+          "remainingDeficitKcal": "5560394424",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "deficitTiles": 6,
+              "surplusTiles": 3,
+              "deficitKcal": "181362564",
+              "surplusKcal": "613305638",
+              "deficitGoods": "0",
+              "deficitNoGoodsTiles": 6,
+              "deficitNoGoodsKcal": "181362564",
+              "deficitNoAdjacentSurplusTiles": 3,
+              "deficitNoAdjacentSurplusKcal": "94549181",
+              "deficitWithAdjacentSurplusTiles": 3,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "1": {
+                  "tiles": 3,
+                  "kcal": "86813383"
+                },
+                "2": {
+                  "tiles": 3,
+                  "kcal": "94549181"
+                }
+              },
+              "opportunities": 7,
+              "readyBorders": 0,
+              "firstBlock": {
+                "no-payment-goods": 4,
+                "labor-capacity": 3
+              },
+              "overlappingBlockers": {
+                "no-payment-goods": 7,
+                "labor-capacity": 3
+              },
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "181362564"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "deficitTiles": 9,
+              "surplusTiles": 0,
+              "deficitKcal": "286486375",
+              "surplusKcal": "0",
+              "deficitGoods": "900",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 9,
+              "deficitNoAdjacentSurplusKcal": "286486375",
+              "deficitWithAdjacentSurplusTiles": 0,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "disconnected": {
+                  "tiles": 9,
+                  "kcal": "286486375"
+                }
+              },
+              "opportunities": 0,
+              "readyBorders": 0,
+              "firstBlock": {},
+              "overlappingBlockers": {},
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "286486375"
+            }
+          ]
+        },
+        {
+          "year": 20,
+          "schema": "civitas-harvest-opportunity-v1",
+          "scope": "pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution",
+          "goodsScale": 100,
+          "routeReasons": {},
+          "tiles": 203,
+          "deficitTiles": 184,
+          "surplusTiles": 19,
+          "deficitKcal": "2401354737",
+          "surplusKcal": "3687521196",
+          "deficitGoods": "13200",
+          "deficitNoGoodsTiles": 52,
+          "deficitNoGoodsKcal": "647718808",
+          "deficitNoAdjacentSurplusTiles": 166,
+          "deficitNoAdjacentSurplusKcal": "2208860005",
+          "deficitWithAdjacentSurplusTiles": 18,
+          "deficitWithReadyBorderTiles": 0,
+          "deficitWithReadyBorderKcal": "0",
+          "deficitByNearestSurplusHops": {
+            "1": {
+              "tiles": 18,
+              "kcal": "192494732"
+            },
+            "2": {
+              "tiles": 18,
+              "kcal": "254178234"
+            },
+            "3": {
+              "tiles": 11,
+              "kcal": "137876310"
+            },
+            "4": {
+              "tiles": 5,
+              "kcal": "63169532"
+            },
+            "disconnected": {
+              "tiles": 117,
+              "kcal": "1548476349"
+            },
+            "5+": {
+              "tiles": 15,
+              "kcal": "205159580"
+            }
+          },
+          "opportunities": 33,
+          "readyBorders": 0,
+          "firstBlock": {
+            "labor-capacity": 20,
+            "edge-capacity": 1,
+            "no-payment-goods": 12
+          },
+          "overlappingBlockers": {
+            "labor-capacity": 20,
+            "no-payment-goods": 33,
+            "edge-capacity": 1
+          },
+          "actualSales": 0,
+          "actualKcal": "0",
+          "actualGoods": "0",
+          "actualBuyerTiles": 0,
+          "remainingDeficitKcal": "2401354737",
+          "sampleRegions": [
+            {
+              "label": "Nile",
+              "referenceRegionId": "region:873",
+              "tiles": 9,
+              "deficitTiles": 6,
+              "surplusTiles": 3,
+              "deficitKcal": "77013593",
+              "surplusKcal": "728244678",
+              "deficitGoods": "0",
+              "deficitNoGoodsTiles": 6,
+              "deficitNoGoodsKcal": "77013593",
+              "deficitNoAdjacentSurplusTiles": 3,
+              "deficitNoAdjacentSurplusKcal": "42349320",
+              "deficitWithAdjacentSurplusTiles": 3,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "1": {
+                  "tiles": 3,
+                  "kcal": "34664273"
+                },
+                "2": {
+                  "tiles": 3,
+                  "kcal": "42349320"
+                }
+              },
+              "opportunities": 7,
+              "readyBorders": 0,
+              "firstBlock": {
+                "no-payment-goods": 7
+              },
+              "overlappingBlockers": {
+                "no-payment-goods": 7
+              },
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "77013593"
+            },
+            {
+              "label": "Sahara",
+              "referenceRegionId": "region:3086",
+              "tiles": 9,
+              "deficitTiles": 9,
+              "surplusTiles": 0,
+              "deficitKcal": "126186930",
+              "surplusKcal": "0",
+              "deficitGoods": "900",
+              "deficitNoGoodsTiles": 0,
+              "deficitNoGoodsKcal": "0",
+              "deficitNoAdjacentSurplusTiles": 9,
+              "deficitNoAdjacentSurplusKcal": "126186930",
+              "deficitWithAdjacentSurplusTiles": 0,
+              "deficitWithReadyBorderTiles": 0,
+              "deficitWithReadyBorderKcal": "0",
+              "deficitByNearestSurplusHops": {
+                "disconnected": {
+                  "tiles": 9,
+                  "kcal": "126186930"
+                }
+              },
+              "opportunities": 0,
+              "readyBorders": 0,
+              "firstBlock": {},
+              "overlappingBlockers": {},
+              "actualSales": 0,
+              "actualKcal": "0",
+              "actualGoods": "0",
+              "actualBuyerTiles": 0,
+              "remainingDeficitKcal": "126186930"
+            }
+          ]
+        }
+      ]
+    },
+    "conclusions": [
+      "Pre-clearing 203 active tiles: 184 deficit, 19 surplus; 33 reciprocal surplus-to-deficit directions into 18 tiles; all 33 buyer goods zero at years 2,3,5,10,20; no landed-price blocker observed. Year1 31 ready, delivered 21,611,500 kcal.",
+      "Y20 surplus 3,687,521,196 kcal > deficit 2,401,354,737 kcal. 166 deficient tiles lack adjacent surplus, 117 disconnected from surplus in sampled active graph (not real-world geographical isolation). Nile 728,244,678 surplus vs 77,013,593 deficit, six deficit tiles all zero goods, seven opportunities all unfunded. Sahara nine deficient tiles zero surplus/directions, all disconnected in sample but with nonzero goods.",
+      "Actual replay unchanged population 6255, cumulative B-standard sales 81,834,363 kcal, 184 shortages. Cause of funds depletion not established by snapshot; audit stage flows next."
+    ]
+  },
+  "purchasingPowerAudit": {
+    "status": "pending remote verification",
+    "implementation": [
+      "Optional journal replay: household goods pool in/out, actual production/use/discard/capitalization, counterparties, opening and closing stage balance per current harvest cohort; adjacent-vs-distant deficit, surplus, regional focal tiles, and independent treasury/merchant/road-fund assets. Exact final ledger and preharvest funding reconciled.",
+      "Actual opening public/merchant/procurement/commerce/venture/warehouse operation windows, harvest/migration/consumption, industry/commodity/household circulation and finance/investment separate. No change to actual economy."
+    ],
+    "localPassed": 98
   }
 }

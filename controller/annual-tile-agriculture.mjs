@@ -1,3 +1,4 @@
+import {auditPurchasingPower} from './prototype-purchasing-power-audit.mjs'
 import {planHarvestMarket} from './prototype-harvest-market.mjs'
 import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
 import {applyClassifiedFoodMarket,validateClassifiedFoodMarket} from './prototype-classified-food-market.mjs'
@@ -267,6 +268,16 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   let investmentGoods=0n
   for(const op of investment.operations)if(op.kind==='industrialStockFlow'&&op.source.startsWith('goods:'))investmentGoods+=BigInt(op.consumed)
   emergence.barter.goods={opening:observeFinishedGoods(world,before),afterProduction:observeFinishedGoods(world,production.next),beforeInvestment:observeFinishedGoods(world,commodityBanks.next),closing:observeFinishedGoods(nextWorld,finalSnapshot),investmentConsumed:investmentGoods.toString()}
+  if(seasonal?.audit&&openingBarter?.goodsAuditStages){
+   const stages=[{name:'climate-opening',operations:climate.operations}]
+   let start=0
+   for(const r of openingBarter.goodsAuditStages){stages.push({name:r.name,operations:openingBarter.operations.slice(start,r.end)});start=r.end}
+   if(start!==openingBarter.operations.length)throw Error('unobserved opening operation')
+   const harvestStart=authorized.length+regions.length,harvestEnd=harvestStart+seasonal.operations.length
+   stages.push({name:'migration-and-harvest',operations:proposal.operations.slice(start,harvestStart)},{name:'harvest-private-commerce',operations:proposal.operations.slice(harvestStart,harvestEnd)},{name:'resident-consumption',operations:proposal.operations.slice(harvestEnd)})
+   for(const [name,x] of [['resource-extraction',resources],['industry-production',production],['venture-output',ventureOutput],['commodity-market',commodity],['household-circulation',household],['finance',financial],['other-commodity-trade',trade],['community-enterprise',community],['commodity-banks',commodityBanks],['investment',investment]])stages.push({name,operations:x.operations})
+   emergence.purchasingPower=auditPurchasingPower(world,before,finalSnapshot,stages,seasonal.audit.selection)
+  }
   onEmergence(summarizeEmergence(emergence,world,nextWorld,finalSnapshot,requests,exchanges))
  }
  return output

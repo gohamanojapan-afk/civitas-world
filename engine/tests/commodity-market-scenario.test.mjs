@@ -159,7 +159,14 @@ test('20-year real Nile/Sahara: actual post-harvest private food deals',async()=
  for(let y=1;y<=20;y++){
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
   validateClassifiedFoodMarket(s.world,'seasonal');validateLocalHouseholdEconomy(s.world,s.ledgerCheckpoint.state);validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate')
-  const a=e.harvestMarket
+  const a=e.harvestMarket,power=e.purchasingPower
+  assert.equal(power.reconciled,true)
+  const adjacent=power.cohorts.find(c=>c.name==='adjacent-deficit')
+  if(adjacent)assert.equal(adjacent.tiles,a.deficitWithAdjacentSurplusTiles)
+  if([1,2,3,5,10,20].includes(y)){
+   const compact=c=>({name:c.name,tiles:c.tiles,annual:c.annual,opening:c.opening,closing:c.closing,institutionOpening:c.institutionOpening,institutionClosing:c.institutionClosing,stages:c.stages.filter(x=>x.opening!==x.closing||x.received!=='0'||x.paid!=='0'||x.name==='harvest-private-commerce'||x.name==='industry-production'||x.name==='commodity-market').map(({name,opening,closing,zeroBalances,positiveToZero,zeroToPositive,received,paid,produced,consumed,discarded,capitalized,counterparties})=>({name,opening,closing,zeroBalances,positiveToZero,zeroToPositive,received,paid,produced,consumed,discarded,capitalized,counterparties}))})
+   console.log(JSON.stringify({purchasingPowerSample:{year:y,cohorts:power.cohorts.map(compact),tiles:power.sampleTiles}}))
+  }
   assert.equal(a.opportunities,Object.values(a.firstBlock).reduce((n,v)=>n+v,0))
   assert.equal(a.readyBorders,a.firstBlock.ready??0)
   assert.equal(a.deficitTiles,a.deficitNoAdjacentSurplusTiles+a.deficitWithAdjacentSurplusTiles)

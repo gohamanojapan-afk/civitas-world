@@ -66,10 +66,11 @@ export function observeHarvestOpportunity(world,{opening,tiles,food,goods,tracke
   else{g.deficitNoAdjacentSurplusTiles++;add(g,'deficitNoAdjacentSurplusKcal',need(t.id))}
   if(ready.has(t.id)){g.deficitWithReadyBorderTiles++;add(g,'deficitWithReadyBorderKcal',need(t.id))}
  }
+ const selection={adjacent:[...adjacent],deficit:world.tiles.filter(t=>need(t.id)>0).map(t=>t.id),surplus:world.tiles.filter(t=>surplus(t.id)>0).map(t=>t.id),deficitGoods:global.deficitGoods.toString()}
  return (exchanges,closingFood)=>{
   const buyers=new Set()
   for(const x of exchanges){buyers.add(x.recipient);for(const g of groups(x.recipient)){g.actualSales++;add(g,'actualKcal',x.food);add(g,'actualGoods',x.goods)}}
   for(const t of world.tiles)for(const g of groups(t.id)){if(buyers.has(t.id))g.actualBuyerTiles++;add(g,'remainingDeficitKcal',Math.max(0,demand.get(t.id)-closingFood.get(t.id)))}
-  return {schema:'civitas-harvest-opportunity-v1',scope:'pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution',goodsScale:scale,routeReasons:regionRoutes,...encode(global),sampleRegions:[...regions.values()].filter(x=>x.data.tiles).map(({data,...r})=>({...r,...encode(data)}))}
+  return {schema:'civitas-harvest-opportunity-v1',scope:'pre-clearing reciprocal adjacent surplus-to-deficit pairs; independent overlapping blockers; exact initial settlement feasibility, not guaranteed execution',goodsScale:scale,selection,routeReasons:regionRoutes,...encode(global),sampleRegions:[...regions.values()].filter(x=>x.data.tiles).map(({data,...r})=>({...r,...encode(data)}))}
  }
 }

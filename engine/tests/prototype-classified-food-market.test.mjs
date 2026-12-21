@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import {auditPurchasingPower} from '../../controller/prototype-purchasing-power-audit.mjs'
 import assert from 'node:assert/strict'
 import {createClassifiedFoodMarket,foodMarketSettings,oneFoodLot,validateClassifiedFoodMarket} from '../../controller/prototype-classified-food-market.mjs'
 import {climateOpening,foodClimateReference} from '../../controller/prototype-food-climate.mjs'
@@ -79,15 +80,21 @@ test('harvest market sells actual standard food in first year without opening in
  const unfunded=planScenarioYear(poor,geo),unfundedControl=planScenarioYear(poorControl,geo)
  assert.deepEqual(unfunded.requests.map(r=>r.input.area),unfundedControl.requests.map(r=>r.input.area))
  assert.ok(!unfunded.transfers.some(op=>op.kind==='dispatchFood'))
- let poorAudit,richAudit
- const poorResult=advanceScenarioState(poor,geo,1,{onEmergence:e=>{poorAudit=e.harvestMarket}})
+ let poorAudit,richAudit,richPower,poorPower
+ const poorResult=advanceScenarioState(poor,geo,1,{onEmergence:e=>{poorAudit=e.harvestMarket;poorPower=e.purchasingPower}})
  assert.equal(poorAudit.deficitTiles,1);assert.equal(poorAudit.opportunities,1)
  assert.equal(poorAudit.overlappingBlockers['no-payment-goods'],1)
  assert.equal(poorAudit.deficitNoGoodsTiles,1);assert.equal(poorAudit.actualKcal,'0')
  assert.equal(poorResult.world.tiles.find(t=>t.id==='buyer').annualFoodEvidence.consumed,0)
- const audited=advanceScenarioState(s,geo,1,{onEmergence:e=>{richAudit=e.harvestMarket}})
+ const audited=advanceScenarioState(s,geo,1,{onEmergence:e=>{richAudit=e.harvestMarket;richPower=e.purchasingPower}})
  assert.equal(richAudit.readyBorders,1);assert.equal(richAudit.firstBlock.ready,1)
  assert.equal(richAudit.actualKcal,'27200000');assert.equal(richAudit.remainingDeficitKcal,'52000000')
+ const richBuyer=richPower.cohorts.find(c=>c.name==='adjacent-deficit')
+ assert.equal(richPower.reconciled,true);assert.equal(richBuyer.opening,'50000')
+ assert.equal(richBuyer.stages.find(x=>x.name==='harvest-private-commerce').paid,'1821')
+ assert.equal(richBuyer.stages.find(x=>x.name==='harvest-private-commerce').closing,'48179')
+ assert.equal(poorPower.cohorts.find(c=>c.name==='adjacent-deficit').stages.find(x=>x.name==='harvest-private-commerce').opening,'0')
+
  const unaudited=advanceScenarioState(s,geo,1)
  assert.deepEqual(audited,unaudited)
  console.log(JSON.stringify({harvestControlled:{poor:poorAudit,rich:richAudit}}))
@@ -107,4 +114,24 @@ test('harvest market sells actual standard food in first year without opening in
  const bad=structuredClone(s);bad.world.tiles[0].classifiedFoodMarketEvidence.classes[2].sold++
  assert.throws(()=>encodeAnnualCheckpoint(bad),/classified settlement mismatch/)
  console.log(JSON.stringify({classifiedAnnual:{years:s.world.year,trades,population:[...s.ledgerCheckpoint.state.population.values()].reduce((a,b)=>a+b,0)}}))
+})
+
+test('purchasing-power reconciliation distinguishes relocated assets, real production and material use',()=>{
+ const world={tiles:ids.map(id=>({id})),prototypeGoodsScale:100}
+ const before={industrialInventory:new Map([['goods:origin',100],['goods:buyer',50],['public-treasury:buyer',0],['local-income:farm:origin',0]])}
+ const ledger=new ConservationLedger({population:new Map(),food:new Map(),inTransit:new Map(),reserves:new Map(),accounts:new Map(),...before})
+ const stages=[
+ {name:'opening-public',operations:[{kind:'moveIndustrialStock',from:'goods:buyer',to:'public-treasury:buyer',amount:20}]},
+ {name:'harvest-private-commerce',operations:[{kind:'moveIndustrialStock',from:'goods:buyer',to:'goods:origin',amount:30}]},
+ {name:'industry-production',operations:[{kind:'industrialStockFlow',source:'goods:buyer',produced:15,consumed:0,discarded:0}]},
+ {name:'household',operations:[{kind:'moveIndustrialStock',from:'goods:origin',to:'local-income:farm:origin',amount:25},{kind:'moveIndustrialStock',from:'local-income:farm:origin',to:'goods:origin',amount:25},{kind:'industrialStockFlow',source:'goods:buyer',produced:0,consumed:5,discarded:0}]}
+ ]
+ ledger.commit('test',stages.flatMap(s=>s.operations))
+ const selection={adjacent:['buyer'],deficit:['buyer'],surplus:['origin'],deficitGoods:'30'}
+ const a=auditPurchasingPower(world,before,ledger.snapshot(),stages,selection),b=a.cohorts.find(c=>c.name==='adjacent-deficit'),o=a.cohorts.find(c=>c.name==='surplus')
+ assert.equal(b.closing,'10');assert.equal(b.annual.produced,'15');assert.equal(b.annual.consumed,'5');assert.equal(b.annual.paid,'50');assert.equal(b.institutionClosing['public-treasury'],'20')
+ assert.equal(b.stages[1].positiveToZero,1);assert.equal(b.stages[2].zeroToPositive,1)
+ assert.equal(o.stages.at(-1).paid,'25');assert.equal(o.stages.at(-1).received,'25');assert.equal(o.closing,'130')
+ const forged=ledger.snapshot();forged.industrialInventory.set('goods:buyer',11)
+ assert.throws(()=>auditPurchasingPower(world,before,forged,stages,selection),/final ledger mismatch/)
 })

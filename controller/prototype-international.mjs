@@ -141,8 +141,11 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
   const left=Math.max(0,edgeCaps.get(k)-(usedCapacity.get(k)??0))
   return network?Math.min(left,handling.routeLimit([a.id,b.id])):left
  }
+ const goodsAuditStages=audit&&world.prototypeClassifiedFoodMarket?.seasonal?[]:null
+ const markGoodsStage=name=>goodsAuditStages?.push({name,end:operations.length})
  const warehouseMarket=createWarehouseMarket(world,ledger,{food,goods,operations,handling,remainingCapacity,usedCapacity,informalGate,reserveFor,predictedNeed,priceQuotes})
  const publicPlan=beginPublicFinance(world,{food,goods,operations,reserveFor,predictedNeed,priceQuotes,scale,beforeGrants:warehouseMarket?.procure})
+ markGoodsStage('opening-public-and-procurement')
  const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
  const feeFor=id=>(priceQuotes?.get(id)?.serviceQuote??1)*scale
  const informalSurplus=t=>informalSellable(food.get(t.id),forecast.get(t.id)??0,reserveFor(t),informal.protectedShare)
@@ -355,12 +358,17 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
    }
   }
  }
+ markGoodsStage('opening-private-commerce')
  finishPublicFinance(world,publicPlan,{food,goods,operations,reserveFor,predictedNeed,handling,remainingCapacity,usedCapacity,domesticLinks})
+ markGoodsStage('public-finance-finish')
  warehouseMarket?.releasePrivate()
+ markGoodsStage('warehouse-private-release')
  const venturePlan=planMerchantVentures(world,ledger,{food,goods,operations,handling,remainingCapacity,usedCapacity,informalGate,reserveFor,predictedNeed,priceQuotes,dailyEnergy,groups})
+ markGoodsStage('merchant-ventures')
  warehouseMarket?.restock()
  warehouseMarket?.reserveNext(publicPlan)
  const warehousePlan=warehouseMarket?.finish()
+ markGoodsStage('warehouse-restock-and-reserve')
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
  const harvestEdges=world.prototypeClassifiedFoodMarket?.seasonal?informalBorders.filter(({gate})=>!gate.reason).map(({a,b,gate})=>({a:a.id,b:b.id,details:gate.details,capacity:Math.min(remainingCapacity(a,b),Math.max(0,Math.floor(edgeCaps.get(pair(a.id,b.id))*informal.handlingShare)-(usedCapacity.get(pair(a.id,b.id))??0)))})).filter(x=>x.capacity>0):null
  // Include exhausted and legally/physically excluded reciprocal borders only
@@ -374,7 +382,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
  })):null
  const harvestAuditHandling=harvestAuditEdges?new Map(world.tiles.map(t=>[t.id,handling.remaining(t.id)])):null
  const harvestHandling=harvestEdges?new Map(harvestEdges.flatMap(({a,b})=>[[a,handling.remaining(a)],[b,handling.remaining(b)]])):null
- return {operations,exchanges,food,...(harvestEdges?{harvestEdges,harvestHandling}:{}),...(harvestAuditEdges?{harvestAuditEdges,harvestAuditHandling}:{}),...(classMarket?{classifiedFoodRows:classMarket.rows}:{}),...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
+ return {operations,exchanges,food,...(harvestEdges?{harvestEdges,harvestHandling}:{}),...(harvestAuditEdges?{harvestAuditEdges,harvestAuditHandling}:{}) ,...(goodsAuditStages?{goodsAuditStages}:{}),...(classMarket?{classifiedFoodRows:classMarket.rows}:{}),...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{
