@@ -87,7 +87,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateEntrepreneurEquipment(world,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy')
  validateEntrepreneurStorage(world,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',before)
  const climate=climateOpening(world,before)
- const active=new Set([...before.population.keys(),...before.food.keys()])
+ const active=new Set([...before.population.keys(),...Array.from(before.food.keys()).filter(id=>state.scenario?.settings?.merchantInventoryPolicy!=='owned'||!id.startsWith('merchant-food:'))])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
  const water=annualFarmWaterAllocations(world,environment.resources?.water,environment.farmWater??[])
  if([...water.keys()].some(id=>!active.has(id)))throw new RangeError('farm water requires active tile')
