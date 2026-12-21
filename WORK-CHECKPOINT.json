@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 260: browser-safe annual validation and controlled corridor bottleneck trace; focused tests passed; CI/Pages pending.",
+  "status": "Integrated 260: browser-safe annual validation and opt-in corridor bottleneck trace; lab controlled tests and desktop/mobile browser smoke passed; GitHub Pages deployed.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22580,8 +22580,9 @@
       "Mineral export vs transport factorial, remote work with travel and lodging, shock/recovery, longer natural warm-up."
     ],
     "publication": {
-      "status": "pending",
-      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
+      "status": "success; superseded by 260 with successful browser verification",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "run": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50788538844"
     }
   },
   "economicsLabDiagnostics": {
@@ -22623,7 +22624,7 @@
       "broadSuite": "930 pass, 37 failed in partial local checkout; real geography/reference/test fixture and browser runtime absent; cannot certify full suite here."
     },
     "limitations": [
-      "Trace is for pre-harvest corridor matching only, not all trade or end-of-year stocks. Actual engine's selection and outcomes unchanged. Browser CI and Pages pending.",
+      "Pre-harvest corridor matching only, not all trade or end-of-year stocks; engine selection/outcomes unchanged. Browser smoke and Pages verified.",
       "Synthetic experiment not calibrated to Nile/Sahara. No claim to sustained urban support."
     ],
     "next": [
@@ -22631,8 +22632,59 @@
       "Repeat with real geography data and nonfarm livelihoods."
     ],
     "publication": {
-      "status": "pending",
-      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
+      "status": "success",
+      "revision": "7c49e95dfb6481693023236098e53585ab10dae7",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50788541552",
+      "pagesRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50788538844",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "browser": "desktop/mobile passed",
+      "verifiedJobs": [
+        {
+          "id": 50788541552,
+          "jobs": [
+            {
+              "id": 156732635067,
+              "name": "browser",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156732635390,
+              "name": "controlled-experiments",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        },
+        {
+          "id": 50788538844,
+          "jobs": [
+            {
+              "id": 156732635440,
+              "name": "build",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156733060951,
+              "name": "report-build-status",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156733061046,
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        }
+      ]
     }
   }
 }
