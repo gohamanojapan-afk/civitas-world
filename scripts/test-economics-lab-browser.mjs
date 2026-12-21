@@ -39,10 +39,17 @@ try{
   const venture=p.locator('#entrepreneurHistory tr').filter({hasText:'労働者出資の商人'}).filter({has:p.locator('td:nth-child(2)',{hasText:/^4年$/})})
   assert.equal(await venture.locator('td').nth(3).innerText(),'1.16')
   assert.equal(await venture.locator('td').nth(9).innerText(),'80.46')
+  await p.selectOption('#experiment','merchant-equipment');await ready()
+  assert.equal(await p.locator('#year').inputValue(),'5')
+  assert.equal(await p.locator('#merchantEquipmentHistory tr').count(),10)
+  assert.equal(await p.locator('#merchantEquipmentContracts tr').count(),20)
+  const equipment=p.locator('#merchantEquipmentHistory tr').filter({hasText:'自律設備投資'}).filter({has:p.locator('td:nth-child(2)',{hasText:/^4年$/})})
+  assert.equal(await equipment.locator('td').nth(2).innerText(),'5')
+  assert.equal(await equipment.locator('td').nth(4).innerText(),'28')
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.equal(errors.length,0,errors.join('\n'))
   if(process.env.LAB_SCREENSHOT_DIR)await p.screenshot({path:process.env.LAB_SCREENSHOT_DIR+'/civ259-'+viewport.width+'.png',fullPage:true})
-  console.log(JSON.stringify({economicsLabBrowser:{viewport,trade:true,population:true,transportGrowth:true,workerMarket:true,temporaryCargo:true,entrepreneur:true,yearSelector:true,graphScope:true,jsonExport:true,noHorizontalOverflow:true}}))
+  console.log(JSON.stringify({economicsLabBrowser:{viewport,trade:true,population:true,transportGrowth:true,workerMarket:true,temporaryCargo:true,entrepreneur:true,merchantEquipment:true,yearSelector:true,graphScope:true,jsonExport:true,noHorizontalOverflow:true}}))
   await p.close()
  }
 }finally{await b.close()}

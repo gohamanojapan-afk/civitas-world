@@ -1,3 +1,4 @@
+import {validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
 import {validateEntrepreneur} from './prototype-entrepreneur.mjs'
 import {validateJobLots} from './prototype-job-lots.mjs'
 import {planQuarterlyWork,appendQuarterlyWork,applyQuarterlyWork,validateQuarterlyWork} from './prototype-quarterly-work.mjs'
@@ -82,6 +83,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateTransportGrowth(world,state.scenario?.settings?.transportGrowthPolicy??'legacy')
  validateWorkerMarket(world,before,state.scenario?.settings?.workerMarketPolicy??'legacy')
  validateEntrepreneur(world,before,state.scenario?.settings?.entrepreneurPolicy??'legacy')
+ validateEntrepreneurEquipment(world,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy')
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
@@ -228,7 +230,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const community=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommunityEnterprises(world,trade.next,production.results,exchanges,emergence?.enterprise):{operations:[],requests:[],next:trade.next}
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
- const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,publicRoadGains:quarterlyWork?.jobLots?.roadGains,transportDemand:openingBarter?.transportDemand,householdRows:household.rows})
+ const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,publicRoadGains:quarterlyWork?.jobLots?.roadGains,transportDemand:openingBarter?.transportDemand,householdRows:household.rows,quarterly:quarterlyWork})
  const workerSavings=planWorkerSavings(world,commodityBanks.next,{investment,opening:openingBarter,quarterly:quarterlyWork,household,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
  const operations=[...climate.operations,...proposal.operations,...resources.operations,...toolPlan.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...preorderPlan.operations,...merchantFacilityPlan.operations,...facilityPlan.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations,...workerSavings.operations]
  // All proposals have already validated every source and operation. For
@@ -305,7 +307,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  mark('politicalEconomicAndFinanceEffects')
  applyPrototypeInvestment(nextWorld,investment)
  validateTransportGrowth(nextWorld,state.scenario?.settings?.transportGrowthPolicy??'legacy')
- applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy');validateEntrepreneur(nextWorld,finalSnapshot,state.scenario?.settings?.entrepreneurPolicy??'legacy')
+ applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy');validateEntrepreneur(nextWorld,finalSnapshot,state.scenario?.settings?.entrepreneurPolicy??'legacy');validateEntrepreneurEquipment(nextWorld,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy')
  validateJobLots(nextWorld,finalSnapshot,state.scenario?.settings?.jobLotPolicy??'legacy')
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)

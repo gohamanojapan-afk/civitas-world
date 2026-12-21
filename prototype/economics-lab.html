@@ -14,7 +14,7 @@
 <header><div><h1>CIVITAS Economics Lab</h1><p class="muted">共通の経済エンジンを使った対照実験</p></div><a href="./">← 本編へ</a></header>
 <section class="panel">
  <div class="controls">
-  <label>実験<select id="experiment"><option value="population">初期人口配分</option><option value="trade">5地域の食料再分配</option><option value="growth">輸送産業の自律成長</option><option value="entrepreneur">労働者の蓄財・商人の誕生</option><option value="cargo">臨時輸送隊・運賃と利益</option><option value="workers">賃金競争・労働者の蓄財</option></select></label>
+  <label>実験<select id="experiment"><option value="population">初期人口配分</option><option value="trade">5地域の食料再分配</option><option value="growth">輸送産業の自律成長</option><option value="merchant-equipment">商人の自律的な設備投資</option><option value="entrepreneur">労働者の蓄財・商人の誕生</option><option value="cargo">臨時輸送隊・運賃と利益</option><option value="workers">賃金競争・労働者の蓄財</option></select></label>
   <label>乱数シード<input id="seed" type="number" min="0" max="4294967295" value="42"></label>
   <label>実験期間（年）<input id="years" type="number" min="1" max="20" value="5"></label>
   <button id="run" type="button">実験を実行</button>
@@ -67,6 +67,13 @@
  <h3 style="margin-top:16px">選択した年の自己資金契約</h3>
  <div class="tableWrap"><table><thead><tr><th>四半期</th><th>経路</th><th>決済前資本</th><th>仕入れ</th><th>給与</th><th>売上</th><th>利益</th><th>決済後資本</th></tr></thead><tbody id="entrepreneurContracts"></tbody></table></div>
 </section>
+<section class="panel" id="merchantEquipmentPanel" hidden>
+ <h2>商人の設備投資と輸送能力</h2>
+ <p class="note">1設備には材料2工業製品と、1人年の有給建設労働が必要。翌年以降、1四半期に1輸送隊の輸送量を最大50%増やす。初年度から同じ物理上限、在庫・需要・購買力の制約を適用。</p>
+ <div class="tableWrap"><table><thead><tr><th>条件</th><th>年</th><th>設備数</th><th>新設</th><th>設備費用</th><th>建設給与</th><th>営業資本</th><th>臨時輸送 (百万 kcal)</th><th>B不足 (百万 kcal)</th></tr></thead><tbody id="merchantEquipmentHistory"></tbody></table></div>
+ <h3 style="margin-top:16px">選択年の設備付き輸送</h3>
+ <div class="tableWrap"><table><thead><tr><th>四半期</th><th>経路</th><th>通常能力 (百万 kcal)</th><th>実効能力</th><th>実輸送</th><th>給与</th><th>商人利益</th></tr></thead><tbody id="merchantEquipmentContracts"></tbody></table></div>
+</section>
 <section class="panel" id="tracePanel" hidden>
  <h2>食料輸送の成立・不成立理由（A → E）</h2>
  <p class="note">観察年に連動。収穫前の街道取引段階で、他の取引との競合を計測。食料・輸送枠は百万 kcal、購買力は工業製品換算。隣接取引のみの条件は街道取引を行わないため対象外。</p>
@@ -77,22 +84,22 @@
 </section>
 </main>
 <script type="module">
-import {runPopulationExperiment,runTradeExperiment,runTransportGrowthExperiment,runWorkerMarketExperiment,runTemporaryCargoExperiment,runEntrepreneurExperiment} from '../controller/economics-lab.mjs'
+import {runPopulationExperiment,runTradeExperiment,runTransportGrowthExperiment,runWorkerMarketExperiment,runTemporaryCargoExperiment,runEntrepreneurExperiment,runMerchantEquipmentExperiment} from '../controller/economics-lab.mjs'
 const $=id=>document.getElementById(id),format=(n,d=2)=>n===null||n===undefined?'—':n.toLocaleString('ja-JP',{maximumFractionDigits:d}),kcal=n=>n===null?'—':format(n/1e6)
-const names={entrepreneur:'労働者出資の商人',standard:'通常輸送',crews:'臨時輸送隊あり',uniform:'均等配置',rainfed:'雨水農業適応',adjacent:'隣接取引のみ',relay:'街道交易あり',blocked:'街道途中遮断',unfunded:'Eの購買力なし',fixed:'設備追加なし',growth:'設備自律成長',flat:'従来の求人','open-flat':'応募拡大・固定賃金',competitive:'応募拡大・競争賃金'}
-const colors={entrepreneur:'#246e59',standard:'#ad6a38',crews:'#246e59',uniform:'#ad6a38',rainfed:'#246e59',adjacent:'#a16f42',relay:'#246e59',blocked:'#8966a0',unfunded:'#657681',fixed:'#ad6a38',growth:'#246e59',flat:'#657681','open-flat':'#ad6a38',competitive:'#246e59'}
+const names={'merchant-equipment':'自律設備投資',entrepreneur:'労働者出資の商人',standard:'通常輸送',crews:'臨時輸送隊あり',uniform:'均等配置',rainfed:'雨水農業適応',adjacent:'隣接取引のみ',relay:'街道交易あり',blocked:'街道途中遮断',unfunded:'Eの購買力なし',fixed:'設備追加なし',growth:'設備自律成長',flat:'従来の求人','open-flat':'応募拡大・固定賃金',competitive:'応募拡大・競争賃金'}
+const colors={'merchant-equipment':'#246e59',entrepreneur:'#246e59',standard:'#ad6a38',crews:'#246e59',uniform:'#ad6a38',rainfed:'#246e59',adjacent:'#a16f42',relay:'#246e59',blocked:'#8966a0',unfunded:'#657681',fixed:'#ad6a38',growth:'#246e59',flat:'#657681','open-flat':'#ad6a38',competitive:'#246e59'}
 let data=null
 function describe(){
- const trade=data.experiment!=='population',growth=data.experiment==='growth',workers=data.experiment==='workers',cargo=data.experiment==='cargo',entrepreneur=data.experiment==='entrepreneur'
- $('scenarioTitle').textContent=entrepreneur?'実験 6：労働者は自己資金で商人になれるか':cargo?'実験 5：臨時輸送隊で食料不足を緩和できるか':workers?'実験 4：賃金競争と労働者の蓄財':growth?'実験 3：輸送収入から設備産業が育つか':trade?'実験 2：食料余剰を4つの街道区間で運べるか':'実験 1：同じ人口を異なる土地へ配置する'
- $('scenarioDescription').textContent=entrepreneur?'同じ臨時輸送市場で、貯蓄を事業資本へ転換できる条件と従来の買い手資金による輸送を比較。':cargo?'穀倉地帯と食料不足都市の間で、採算の取れる臨時輸送を募集する条件を比較。':workers?'2つの雇用都市に挟まれた農業のない集落で、同じ労働力に対する求人を比較。':growth?'同じ初期人口・在庫・資産で、従来の道路投資と、追加の輸送設備を実際の取引収益で増築する条件を比較。':trade?'500人の仮想世界。Aに食料余剰、Eに不足を設定し、通行可能性と購買力の有無を比較。':'総人口300人を固定し、均等配置と雨水農業の扶養能力に応じた配置を比較。交易・移住は無効。'
+ const trade=data.experiment!=='population',growth=data.experiment==='growth',workers=data.experiment==='workers',cargo=data.experiment==='cargo',entrepreneur=data.experiment==='entrepreneur',merchantEquipment=data.experiment==='merchant-equipment'
+ $('scenarioTitle').textContent=merchantEquipment?'実験 7：商人の利益から輸送設備が増えるか':entrepreneur?'実験 6：労働者は自己資金で商人になれるか':cargo?'実験 5：臨時輸送隊で食料不足を緩和できるか':workers?'実験 4：賃金競争と労働者の蓄財':growth?'実験 3：輸送収入から設備産業が育つか':trade?'実験 2：食料余剰を4つの街道区間で運べるか':'実験 1：同じ人口を異なる土地へ配置する'
+ $('scenarioDescription').textContent=merchantEquipment?'同じ自己資金商人の市場で、需要・利益・建設労働に応じて輸送設備を増設する条件を比較。':entrepreneur?'同じ臨時輸送市場で、貯蓄を事業資本へ転換できる条件と従来の買い手資金による輸送を比較。':cargo?'穀倉地帯と食料不足都市の間で、採算の取れる臨時輸送を募集する条件を比較。':workers?'2つの雇用都市に挟まれた農業のない集落で、同じ労働力に対する求人を比較。':growth?'同じ初期人口・在庫・資産で、従来の道路投資と、追加の輸送設備を実際の取引収益で増築する条件を比較。':trade?'500人の仮想世界。Aに食料余剰、Eに不足を設定し、通行可能性と購買力の有無を比較。':'総人口300人を固定し、均等配置と雨水農業の扶養能力に応じた配置を比較。交易・移住は無効。'
  const tiles=$('tiles');tiles.replaceChildren()
  for(const [i,t] of data.cells.entries()){
   if(i&&trade){const a=document.createElement('span');a.className='arrow';a.textContent='↔';tiles.append(a)}
   const el=document.createElement('div');el.className='tile';const b=document.createElement('b');b.textContent=t.id+' '+t.name;const sm=document.createElement('small');sm.textContent='雨量 '+t.rain+' mm/年 ｜ '+t.temp+' ℃';el.append(b,sm);tiles.append(el)
  }
- $('allocation').textContent=cargo||entrepreneur?'人口：A '+data.originPopulation+'人、B '+data.buyerPopulation+'人。B初期資産 '+data.buyerGoods+'工業製品。':workers?'人口：A 150人、B '+data.originPopulation+'人、C 250人。両雇用都市の初期資産は各1000工業製品。':growth?'人口：A '+data.originPopulation+'人、B〜D 各'+data.relayPopulation+'人、E '+data.terminalPopulation+'人。Eの初期購買力 '+data.buyerGoods+'。':trade?'A：初期食料650人年分、B〜D：各110人年分、E：食料なし。Eの初期購買力500（無資金条件は0）。':'適応配置：'+data.allocation.map(x=>x.id+' '+x.population+'人').join(' ／ ')
- $('assumptions').textContent=cargo||entrepreneur?'A初期食料400人年、B食料なし。基準日給 '+format(data.wageRate,4)+'。物理上限 '+kcal(data.linkCapacity)+'百万 kcal。追加投入なし。':workers?'初期食料：A 150人年、B '+data.originStock+'人年、C 250人年。基準日給 '+format(data.wageRate)+'、年間サービス需要 '+data.serviceDemand+'日/人。追加入金なし。':growth?'初期食料：A 650人年、B〜D 各'+data.relayStock+'人年、E 0。両群共通の物理上限：各区間 '+kcal(data.linkCapacity)+'百万 kcal。追加入金なし。設備は10単位につき年1単位摩耗（暫定係数）。':trade?'全条件とも通常の経済計算を継続。初期資産・在庫は実験用に一度だけ設定。遮断条件はC–Dの輸送容量を0にする。隣接取引条件は街道専用道路投資規則も無効になる。':'雨水農業だけを仮定した暫定係数。耕作上限0.2%、労働可能割合55%の生産性チェック、推定扶養人口上限の75%を採用。漁業・遊牧・地下水・輸入は考慮しない。'
+ $('allocation').textContent=cargo||entrepreneur||merchantEquipment?'人口：A '+data.originPopulation+'人、B '+data.buyerPopulation+'人。B初期資産 '+data.buyerGoods+'工業製品。':workers?'人口：A 150人、B '+data.originPopulation+'人、C 250人。両雇用都市の初期資産は各1000工業製品。':growth?'人口：A '+data.originPopulation+'人、B〜D 各'+data.relayPopulation+'人、E '+data.terminalPopulation+'人。Eの初期購買力 '+data.buyerGoods+'。':trade?'A：初期食料650人年分、B〜D：各110人年分、E：食料なし。Eの初期購買力500（無資金条件は0）。':'適応配置：'+data.allocation.map(x=>x.id+' '+x.population+'人').join(' ／ ')
+ $('assumptions').textContent=cargo||entrepreneur||merchantEquipment?'A初期食料'+data.initialStock+'人年、B食料なし。基準日給 '+format(data.wageRate,4)+'。物理上限 '+kcal(data.linkCapacity)+'百万 kcal。追加投入なし。':workers?'初期食料：A 150人年、B '+data.originStock+'人年、C 250人年。基準日給 '+format(data.wageRate)+'、年間サービス需要 '+data.serviceDemand+'日/人。追加入金なし。':growth?'初期食料：A 650人年、B〜D 各'+data.relayStock+'人年、E 0。両群共通の物理上限：各区間 '+kcal(data.linkCapacity)+'百万 kcal。追加入金なし。設備は10単位につき年1単位摩耗（暫定係数）。':trade?'全条件とも通常の経済計算を継続。初期資産・在庫は実験用に一度だけ設定。遮断条件はC–Dの輸送容量を0にする。隣接取引条件は街道専用道路投資規則も無効になる。':'雨水農業だけを仮定した暫定係数。耕作上限0.2%、労働可能割合55%の生産性チェック、推定扶養人口上限の75%を採用。漁業・遊牧・地下水・輸入は考慮しない。'
 }
 function chart(canvasId,legendId,key,unit){
  const canvas=$(canvasId),r=canvas.getBoundingClientRect();if(r.width<1)return
@@ -106,8 +113,8 @@ function chart(canvasId,legendId,key,unit){
  ctx.textAlign='center';ctx.textBaseline='top'
  const interval=Math.ceil(data.years/5)
  for(let i=0;i<=data.years;i++)if(i%interval===0||i===data.years)ctx.fillText(i+'年',x(i),B+8)
- for(const s of series){ctx.strokeStyle=data.experiment==='entrepreneur'&&s.id==='crews'?'#ad6a38':colors[s.id];ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.2;ctx.beginPath();let started=false;for(const [i,n] of s.v.entries()){if(n===null){started=false;continue}if(!started){ctx.moveTo(x(i),y(n));started=true}else ctx.lineTo(x(i),y(n))}ctx.stroke();for(const [i,n] of s.v.entries())if(n!==null){ctx.beginPath();ctx.arc(x(i),y(n),3,0,Math.PI*2);ctx.fill()}}
- const legend=$(legendId);legend.replaceChildren();for(const s of series){const span=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=data.experiment==='entrepreneur'&&s.id==='crews'?'#ad6a38':colors[s.id];span.append(dot,document.createTextNode(names[s.id]));legend.append(span)}
+ for(const s of series){ctx.strokeStyle=(data.experiment==='entrepreneur'&&s.id==='crews'||data.experiment==='merchant-equipment'&&s.id==='entrepreneur')?'#ad6a38':colors[s.id];ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.2;ctx.beginPath();let started=false;for(const [i,n] of s.v.entries()){if(n===null){started=false;continue}if(!started){ctx.moveTo(x(i),y(n));started=true}else ctx.lineTo(x(i),y(n))}ctx.stroke();for(const [i,n] of s.v.entries())if(n!==null){ctx.beginPath();ctx.arc(x(i),y(n),3,0,Math.PI*2);ctx.fill()}}
+ const legend=$(legendId);legend.replaceChildren();for(const s of series){const span=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=(data.experiment==='entrepreneur'&&s.id==='crews'||data.experiment==='merchant-equipment'&&s.id==='entrepreneur')?'#ad6a38':colors[s.id];span.append(dot,document.createTextNode(names[s.id]));legend.append(span)}
 }
 function graphs(){if(data){chart('populationChart','populationLegend','population',1);chart('foodChart','foodLegend','unmet',1e6)}}
 const reasons={'no-capacity':'輸送枠不足','no-budget':'購買力不足','no-eligible-food-offer':'適格な食料なし','food-offer-no-longer-eligible':'売却可能な食料がなくなった','no-landed-margin':'輸送費を含めると採算なし','no-sellable-stock':'売却可能な在庫なし','route-not-admitted':'通行不可','multiple-sovereigns':'経路の主権条件不適合','hop-limit':'経路が長すぎる','no-demand':'需要なし','settlement-rejected':'決済条件不成立','no-stock-or-demand':'売却量または需要なし','missing-ledger-account':'台帳口座なし','pair-already-traded':'同一地域間取引済み',settled:'成立'}
@@ -175,11 +182,24 @@ function renderEntrepreneur(y){
  }
  if(!details.children.length)appendRow(details,['自己資金契約なし','—','—','—','—','—','—','—'])
 }
+function renderMerchantEquipment(y){
+ const panel=$('merchantEquipmentPanel'),body=$('merchantEquipmentHistory'),detail=$('merchantEquipmentContracts')
+ panel.hidden=data.experiment!=='merchant-equipment';body.replaceChildren();detail.replaceChildren();if(panel.hidden)return
+ for(const run of data.runs){
+  for(const h of run.history.slice(1)){
+   const t=h.rows.find(t=>t.id==='A'),e=t.merchantEquipmentEvidence,cs=h.cargoContracts??[]
+   appendRow(body,[run.id==='entrepreneur'?'設備投資なし':names[run.id],h.year+'年',format(t.merchantEquipment??0,0),format(e?.built??0,0),format((e?.spent??0)/100),format((e?.wages??0)/100),format(t.entrepreneurCapital),kcal(cs.reduce((n,c)=>n+c.food,0)),kcal(h.rows.find(t=>t.id==='B').unmet)])
+  }
+  for(const c of run.history[y].cargoContracts??[])if(c.equipmentUsed)appendRow(detail,[c.quarter+'Q',c.origin+' → '+c.buyer,kcal(c.baseUnitCapacity),kcal(c.unitCapacity),kcal(c.food),format(c.wage/100),format(c.margin/100)])
+ }
+ if(!detail.children.length)appendRow(detail,['設備付輸送なし','—','—','—','—','—','—'])
+}
 function table(){
  const y=Number($('year').value),body=$('rows');body.replaceChildren()
  for(const r of data.runs){for(const t of r.history[y].rows){const tr=document.createElement('tr'),values=[names[r.id],t.id+' '+data.cells.find(x=>x.id===t.id).name,format(t.population,0),kcal(t.harvest),kcal(t.demand),kcal(t.imports),kcal(t.exports),kcal(t.unmet),kcal(t.foodStock),format(t.quote),format(t.goods),format(t.carrierGoods),format(t.transportWorkers,0)];for(const [i,value] of values.entries()){const td=document.createElement('td');td.textContent=value;if(i===7&&t.unmet!==null)td.className=t.unmet?'bad':'good';tr.append(td)}body.append(tr)}}
  renderCargo(y)
  renderEntrepreneur(y)
+ renderMerchantEquipment(y)
  renderWorkers(y)
  renderGrowth(y)
  renderTrace(y)
@@ -187,16 +207,16 @@ function table(){
 }
 function options(){
  const scope=$('scope');scope.replaceChildren();scope.add(new Option('全地域','all'));for(const c of data.cells)scope.add(new Option(c.id+' '+c.name,c.id))
- if(['workers','cargo','entrepreneur'].includes(data.experiment))scope.value='B';else if(data.experiment!=='population')scope.value='E'
+ if(['workers','cargo','entrepreneur','merchant-equipment'].includes(data.experiment))scope.value='B';else if(data.experiment!=='population')scope.value='E'
  const year=$('year');year.replaceChildren();for(let i=0;i<=data.years;i++)year.add(new Option(i+'年',i))
- year.value=['trade','workers'].includes(data.experiment)?Math.min(2,data.years):['growth','cargo','entrepreneur'].includes(data.experiment)?Math.min(4,data.years):data.years
+ year.value=['trade','workers'].includes(data.experiment)?Math.min(2,data.years):data.experiment==='merchant-equipment'?Math.min(5,data.years):['growth','cargo','entrepreneur'].includes(data.experiment)?Math.min(4,data.years):data.years
 }
 async function run(){
  const seed=Number($('seed').value),years=Number($('years').value)
  if(!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isInteger(years)||years<1||years>20){$('status').textContent='シードまたは期間の入力範囲を確認してください。';return}
  for(const id of ['run','download','experiment','seed','years'])$(id).disabled=true;$('status').textContent='同じ初期条件で対照群を計算しています…'
  await new Promise(resolve=>setTimeout(resolve,30))
- try{data=({population:runPopulationExperiment,trade:runTradeExperiment,growth:runTransportGrowthExperiment,workers:runWorkerMarketExperiment,cargo:runTemporaryCargoExperiment,entrepreneur:runEntrepreneurExperiment}[$('experiment').value])({seed,years});describe();options();graphs();table();$('status').textContent='完了：'+data.runs.length+'条件 × '+years+'年。実際のCivitasエンジンで計算・保存データ検証済み。';$('download').disabled=false}catch(e){$('status').textContent='エラー：'+e.message;data=null}finally{for(const id of ['run','experiment','seed','years'])$(id).disabled=false}
+ try{data=({population:runPopulationExperiment,trade:runTradeExperiment,growth:runTransportGrowthExperiment,workers:runWorkerMarketExperiment,cargo:runTemporaryCargoExperiment,entrepreneur:runEntrepreneurExperiment,'merchant-equipment':runMerchantEquipmentExperiment}[$('experiment').value])({seed,years});describe();options();graphs();table();$('status').textContent='完了：'+data.runs.length+'条件 × '+years+'年。実際のCivitasエンジンで計算・保存データ検証済み。';$('download').disabled=false}catch(e){$('status').textContent='エラー：'+e.message;data=null}finally{for(const id of ['run','experiment','seed','years'])$(id).disabled=false}
 }
 $('run').onclick=run;$('scope').onchange=graphs;$('year').onchange=table;$('experiment').onchange=run
 $('download').onclick=()=>{if(!data)return;const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='civitas-lab-'+data.experiment+'-'+data.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}

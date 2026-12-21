@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 264: worker-owned merchant capital from saved wages, 71 focused tests, desktop/mobile Lab browser and Pages verified.",
-  "sourceCommit": "dfdfbda1d31794fc2786a29b2ba480f6382d32f2",
+  "status": "Integrated 265: merchant-financed cargo equipment, construction wages, demand and payback gated investment; 75 focused tests passed; Lab browser and Pages verification pending.",
+  "sourceCommit": "096b8b93ba1588a8bd84c27f79fcfa383eaac013",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -160,7 +160,8 @@
     "Integrated 240: actual annual nutrition first, preserve forecast food purchase budget; allocate only unspent corridor freight to roads; optional 100 fixed-point subunits per existing good, with no new wealth, scaled production, investment, enterprise capitalization and commodity bank thresholds",
     "Integrated 241: local household economic cycle with actual finite goods settlement and wage distribution, local current-harvest sale and retail on realized consumption, nonfood material use, paid service days, persistent local sector formation/dormancy, common labor caps and bounded real local wage migration signal",
     "Integrated 263: direct temporary cargo contracts, actual wages and margin, shared quarterly worker pool, matched economics lab",
-    "Integrated 264: worker-owned merchant formation, genuine working-capital advance, retained profits, real separate accounts and matched economics experiment"
+    "Integrated 264: worker-owned merchant formation, genuine working-capital advance, retained profits, real separate accounts and matched economics experiment",
+    "Integrated 265: privately owned transport equipment, real material use and construction wages, bounded incremental cargo capacity, matched equipment lab"
   ],
   "unverified": [
     "semantic classification",
@@ -23282,5 +23283,60 @@
         "conclusion": "success"
       }
     ]
+  },
+  "entrepreneurEquipment": {
+    "previousHead": "096b8b93ba1588a8bd84c27f79fcfa383eaac013",
+    "design": [
+      "Reuse Integrated 261 durable transport facility cost two goods per unit, wear floor(opening/10), one available worker-year; Integrated 264 retained merchant capital and Integrated 263 quarterly direct cargo. Equip one merchant-funded cargo crew per owned unit per quarter (shared across routes), +50% per-crew cargo volume, unchanged hard physical limit and actual buyer funds, donor surplus, class stocks and shared labor. New equipment available following year.",
+      "After real annual sales, select largest remaining profitable proven route opportunity rather than double-count overlapping stock. Build only when current year profit positive, food consumption adequate, enough actual residual construction labor, working capital reserve max(previous realized per-lot advance,next candidate advance) preserved, and marginal projected annual cargo price margin exceeds total material and paid construction cost. Bound wanted by observed peak simultaneous merchant crews less surviving equipment. Merchant pays two finished goods consumed per unit plus 360 days of base wages to actual local settlement inventory; construction headcount removed from remaining local labor. Wages included in actual worker savings, investment outflow reconciles with merchant account and annual evidence. Existing public transport equipment remains separately accounted."
+    ],
+    "local": {
+      "focusedTestsPassed": 75,
+      "seed42": {
+        "originPopulation": 200,
+        "buyerPopulation": 300,
+        "initialFoodPersonYears": 800,
+        "buyerGoods": 2000,
+        "physicalCapKcal": 180000000,
+        "year4": {
+          "built": 5,
+          "spentGoods": 28,
+          "materialsGoods": 10,
+          "constructionWagesGoods": 18,
+          "controlCapital": 98.49,
+          "investmentCapital": 70.49,
+          "controlUnassignedOrigin": 82,
+          "investmentUnassignedOrigin": 77,
+          "controlWorkerSavings": 36.93,
+          "investmentWorkerSavings": 54.93
+        },
+        "year5": {
+          "controlCargo": 16276060,
+          "investmentCargo": 24414080,
+          "controlCargoContracts": 20,
+          "investmentCargoContracts": 20,
+          "controlUnmet": 140399895,
+          "investmentUnmet": 132261875,
+          "investmentCapital": 243.29
+        },
+        "year6": {
+          "controlCargo": 12082449,
+          "investmentCargo": 5858587,
+          "controlUnmet": 136838906,
+          "investmentUnmet": 143854768
+        },
+        "year7to8": "zero further crews in both arms; five private equipment units remain, food and timing are limiting; no guarantee of long-run gains."
+      },
+      "tests": "75 focused tests passed; cap on concurrent owned equipment, demand/profit/food/working-capital/labor checks, real salary/material debit, physical/food/money audit and modified evidence rejection; local browser binary unavailable, CI browser test added."
+    },
+    "limitations": [
+      "Transport only; no warehouse, preservation, processing or farm investment yet. Integer equipment assets and wear coefficients provisional; no real material-specific carts/animals, fuel, maintenance labor or depreciation of fewer than 10 units. Investment payback uses current residual opportunity as provisional projection, demand can disappear. Same annual crop timetable, quarterly cargo before harvest, food shortage can shift in time. No full-world long-run verification."
+    ],
+    "next": [
+      "Owner-financed warehouse and food-preservation capacity, actual materials and workers; integrate post-harvest buyer procurement to replenish inventories and reduce climate spoilage. Then facility production ownership and multi-region supply contracts."
+    ],
+    "publication": {
+      "status": "pending"
+    }
   }
 }

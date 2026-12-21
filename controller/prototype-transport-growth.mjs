@@ -29,7 +29,7 @@ export function validateTransportGrowth(world,expected=undefined){
   const n=count(t.transportEquipmentUnits,'transport facilities')
   if(!world.year){if(n!==0||t.transportGrowthEvidence!==undefined)throw RangeError('transport growth initial state');continue}
   const e=t.transportGrowthEvidence
-  if(!e||e.year!==world.year||e.closing!==n||e.perWorker!==world.prototypeFoodCommerce.perWorkingAgeKcal||e.scale!==(world.prototypeGoodsScale??1)||e.unmet!==t.annualFoodEvidence?.unmet||e.built!==t.localEconomyEvidence?.transportConstruction||e.workers!==e.built+t.localEconomyEvidence?.remaining)throw RangeError('transport growth evidence')
+  if(!e||e.year!==world.year||e.closing!==n||e.perWorker!==world.prototypeFoodCommerce.perWorkingAgeKcal||e.scale!==(world.prototypeGoodsScale??1)||e.unmet!==t.annualFoodEvidence?.unmet||e.built!==t.localEconomyEvidence?.transportConstruction||e.workers!==e.built+t.localEconomyEvidence?.remaining+(t.localEconomyEvidence?.merchantConstruction??0))throw RangeError('transport growth evidence')
   const recomputed=transportGrowthOrder({...e,policy:p})
   for(const [k,value] of Object.entries(recomputed))if(e[k]!==value)throw RangeError('transport growth accounting')
   const r=t.regionalPriceEvidence

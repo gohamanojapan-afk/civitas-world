@@ -1,3 +1,5 @@
+import {equipmentCapacity} from './prototype-entrepreneur-equipment.mjs'
+import {entrepreneurId} from './prototype-entrepreneur.mjs'
 import {createEntrepreneurMarket} from './prototype-entrepreneur.mjs'
 // Funded direct porter contracts. Existing freight is cleared first; temporary
 // crews use genuine residual physical room and compete for quarterly workers.
@@ -10,7 +12,7 @@ const pair=(a,b)=>JSON.stringify([a,b].sort())
 export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,operations,rows}){
  if(!w.prototypeTemporaryCargo)return null
  const p=w.prototypeTemporaryCargo,days=w.prototypeQuarterlyWork.daysPerQuarter,base=w.prototypeFoodCommerce.maxKcalPerGoods,scale=goodsScale(w),deals=[],offers=[],used=new Map(),exchanges=[]
- const food=opening.food,lots=opening.cargoLots,entrepreneurs=createEntrepreneurMarket(w,stock,operations)
+ const food=opening.food,lots=opening.cargoLots,entrepreneurs=createEntrepreneurMarket(w,stock,operations),gear=w.prototypeEntrepreneurEquipment,gearUse=new Map()
  const edgeUse=e=>used.get(pair(e.a,e.b))??0
  const room=e=>Math.max(0,e.physicalLimit-e.used-e.ordinaryRoom-edgeUse(e))
  const potential=(e,a,b,i)=>{
@@ -42,7 +44,9 @@ export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,opera
   for(let n=0;n<o.wantedWorkers;n++){
    if(!(capacity.get(a)>0)||(quarterEdges.get(key)??0)>=p.maxWorkersPerEdgeQuarter)break
    const x=potential(e,a,b,i);if(!x)break
-   const q=Math.min(x.desired,x.unit),seller=Math.ceil(q*x.ask*scale/base),paid=Math.floor(q*x.bid*scale/base),wage=serviceWageCost(w,days,o.wageBps),margin=paid-seller-wage
+   const wage=serviceWageCost(w,days,o.wageBps),gearKey=JSON.stringify([o.quarter,a])
+   const equipped=gear&&((gearUse.get(gearKey)??0)<tiles.get(a).entrepreneurEquipmentUnits)&&x.desired>x.unit&&stock.get(entrepreneurId(a))>=Math.ceil(Math.min(x.desired,equipmentCapacity(x.unit,gear))*x.ask*scale/base)+wage
+   const unit=equipped?equipmentCapacity(x.unit,gear):x.unit,q=Math.min(x.desired,unit),seller=Math.ceil(q*x.ask*scale/base),paid=Math.floor(q*x.bid*scale/base),margin=paid-seller-wage
    if(margin<=0||paid>x.cash)break
    const typed={foodLots:oneFoodLot(i,q)},transit='barter:'+a,from='goods:'+b,to='goods:'+a
    // A solvent worker-owned merchant advances the cost before shipment.
@@ -50,7 +54,7 @@ export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,opera
    const advance=entrepreneurs?.fund(a,seller,wage)
    operations.push({kind:'dispatchFood',from:a,to:transit,amount:q,...typed},{kind:'deliverFood',from:transit,to:b,amount:q,...typed})
    let entrepreneur
-   if(advance)entrepreneur=entrepreneurs.settle(a,b,paid,margin,advance)
+   if(advance){entrepreneur=entrepreneurs.settle(a,b,paid,margin,advance);if(equipped)gearUse.set(gearKey,(gearUse.get(gearKey)??0)+1)}
    else{
     operations.push({kind:'moveIndustrialStock',from,to,amount:seller},{kind:'moveIndustrialStock',from,to,amount:wage},{kind:'moveIndustrialStock',from,to,amount:margin})
     stock.set(from,x.cash-paid);stock.set(to,count(stock.get(to)+paid,'cargo receipts'))
@@ -58,7 +62,7 @@ export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,opera
    food.set(a,food.get(a)-q);food.set(b,count(food.get(b)+q,'temporary delivery'));lots.get(a)[i]-=q;lots.get(b)[i]+=q
    const sa=opening.classifiedFoodRows.get(a).classes[i],sb=opening.classifiedFoodRows.get(b).classes[i]
    sa.sold+=q;sa.sellerGoods+=seller;sb.bought+=q;sb.buyerGoods+=paid
-   const contract={year:o.year,quarter:o.quarter,offerId:o.id,origin:a,buyer:b,foodClass:i,days,wageBps:o.wageBps,food:q,sellerGoods:seller,buyerGoods:paid,wage,margin,ask:x.ask,bid:x.bid,buyerOpeningGoods:x.cash,donorSurplus:x.surplus,buyerNeed:x.need,unitCapacity:x.unit,physicalLimit:e.physicalLimit,openingUsed:e.used,ordinaryRoom:e.ordinaryRoom,physicalRoom:room(e),...(entrepreneur?{entrepreneur}:{})}
+   const contract={year:o.year,quarter:o.quarter,offerId:o.id,origin:a,buyer:b,foodClass:i,days,wageBps:o.wageBps,food:q,sellerGoods:seller,buyerGoods:paid,wage,margin,ask:x.ask,bid:x.bid,buyerOpeningGoods:x.cash,donorSurplus:x.surplus,buyerNeed:x.need,unitCapacity:unit,...(gear?{baseUnitCapacity:x.unit,equipmentUsed:equipped?1:0}:{}),physicalLimit:e.physicalLimit,openingUsed:e.used,ordinaryRoom:e.ordinaryRoom,physicalRoom:room(e),...(entrepreneur?{entrepreneur}:{})}
    deals.push(contract);o.filledWorkers++
    used.set(key,edgeUse(e)+q);quarterEdges.set(key,(quarterEdges.get(key)??0)+1);capacity.set(a,capacity.get(a)-1)
    const r=rows.get(a);r.quarterWorkers[o.quarter-1]++;r.cargoDays+=days;r.cargoWages+=wage;r.cargoProfit+=margin
@@ -72,7 +76,24 @@ export function createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,opera
    const left=Math.max(0,e.physicalLimit-e.used-edgeUse(e))
    for(const [edges,key] of [[opening.harvestEdges,'capacity'],[opening.harvestAuditEdges,'edgeRoom']])for(const h of edges??[])if(pair(h.a,h.b)===pair(e.a,e.b))h[key]=Math.min(h[key],left)
   }
-  return {contracts:deals,offers:offers.map(({e,...o})=>o),exchanges,...(entrepreneurs?{entrepreneurRows:entrepreneurs.finish()}:{})}
+  const equipmentDemand=new Map()
+  if(gear){
+   const proven=new Map()
+   for(const d of deals)if(d.entrepreneur){
+    const prior=equipmentDemand.get(d.origin)??{unserved:0,unit:0,peakAdvance:0,nextAdvance:0,peakCrews:0,spread:0,crews:[0,0,0,0]};prior.peakAdvance=Math.max(prior.peakAdvance,d.sellerGoods+d.wage);prior.crews[d.quarter-1]++;prior.peakCrews=Math.max(...prior.crews);equipmentDemand.set(d.origin,prior)
+    proven.set(JSON.stringify([d.origin,d.buyer,d.foodClass]),d)
+   }
+   for(const e of opening.temporaryCargoEdges)for(const [a,b] of [[e.a,e.b],[e.b,e.a]])for(const i of [0,2,4]){
+    const d=proven.get(JSON.stringify([a,b,i]));if(!d)continue
+    const x=potential(e,a,b,i);if(!x)continue
+    const q=Math.min(x.desired,equipmentCapacity(x.unit,gear)),seller=Math.ceil(q*x.ask*scale/base),paid=Math.floor(q*x.bid*scale/base)
+    if(paid<=seller+d.wage||stock.get(entrepreneurId(a))<seller+d.wage)continue
+    // Use the largest proven route opportunity, not the sum of overlapping
+    // offers that could claim the same donor stock or buyer budget twice.
+    const prior=equipmentDemand.get(a);if(x.desired>prior.unserved){prior.unserved=x.desired;prior.unit=x.unit;prior.nextAdvance=seller+d.wage;prior.spread=x.bid-x.ask;prior.opportunity={buyer:b,foodClass:i,ask:x.ask,bid:x.bid,wage:d.wage}}
+   }
+  }
+  return {contracts:deals,offers:offers.map(({e,...o})=>o),exchanges,...(entrepreneurs?{entrepreneurRows:entrepreneurs.finish()}:{}),...(gear?{equipmentDemand}:{})}
  }
  return {post,fill,finish}
 }
