@@ -1,3 +1,4 @@
+import {cropToolFactor,planToolEconomy,applyToolEconomy,validateToolEconomy} from './prototype-tool-economy.mjs'
 import {validateProductiveLaborPolicy} from './prototype-productive-labor.mjs'
 import {auditPurchasingPower} from './prototype-purchasing-power-audit.mjs'
 import {planHarvestMarket} from './prototype-harvest-market.mjs'
@@ -63,6 +64,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
  validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)
  validateProductiveLaborPolicy(world,state.scenario?.settings?.productiveLaborPolicy??'legacy')
+ validateToolEconomy(world,before,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
@@ -78,6 +80,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    if(input.supplementalProduction!==fishingProduction(tiles.get(id).foodClimate,n,input.inputs.labor))throw new RangeError('unauthorized fishing output')
    fishingByTile.set(id,n)
   }else if(Object.hasOwn(input,'supplementalProduction')||Object.hasOwn(request,'fishingWorkers'))throw new RangeError('food climate policy required')
+  if(world.prototypeToolEconomy&&input.inputs.materials!==cropToolFactor(world,before,id,farmLaborRequirement(input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2)))throw RangeError('unverified crop tool factor')
   if(input.days!==360)throw new RangeError('360-day calendar required')
   const fertility=fraction(tiles.get(id).environment?.fertility,'historical fertility')
   closing.set(id,configuredSoilFertility({...soil,current:fertility,years:1},overrides.sm16??{}))
@@ -156,11 +159,9 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const resources=annualResourceProposal(world,proposal.next,environment.resources??{})
  let resourceNext=proposal.next
  if(resources.operations.length){const resourcePreview=new ConservationLedger(resourceNext);resourcePreview.commit('resource-preview',resources.operations);resourceNext=resourcePreview.snapshot()}
- const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
- const ventureOutput=planVentureOutput(world,production.next,venturePlan)
- let commodity={operations:[],next:ventureOutput.next},household={operations:[],rows:new Map(),next:production.next}
+ let labor,food
  if(world.prototypeHouseholdEconomy){
-  const labor=seasonalLabor??localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])]),food=new Map()
+  labor=seasonalLabor??localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])]);food=new Map()
   if(!seasonalLabor)reserveVentureWorkers(labor,venturePlan)
   for(const [i,r] of regions.entries()){
    if(!seasonalLabor&&world.prototypeFoodClimate){const l=labor.get(r.id),n=fishingByTile.get(r.id);if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation');takeLocalLabor(l,'farm',n)}
@@ -171,6 +172,21 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   const deposits=new Map(world.mineralDeposits.map(d=>[d.id,d.tileId]))
   for(const r of environment.resources?.minerals??[])takeLocalLabor(labor.get(deposits.get(r.id)),'extraction',r.extracted)
   for(const r of environment.resources?.forests??[])takeLocalLabor(labor.get(r.id),'extraction',r.harvest)
+ }
+ const cropWorkers=new Map(world.prototypeToolEconomy?regions.map(r=>[r.id,farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2)]):[]),miningWorkers=new Map()
+ for(const r of environment.resources?.minerals??[]){const id=world.mineralDeposits.find(d=>d.id===r.id).tileId;miningWorkers.set(id,(miningWorkers.get(id)??0)+r.extracted)}
+ const toolPlan=planToolEconomy(world,resourceNext,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,cropWorkers,miningWorkers})
+ // Re-cap existing industry against remaining labor after paid tool work.
+ // No change to the legacy recipe order or limits in non-tool scenarios.
+ let activeRecipes=recipes
+ if(world.prototypeToolEconomy){
+  const available=new Map([...labor].map(([id,l])=>[id,l.remaining]))
+  activeRecipes=recipes.map(r=>{const id=recipeLocalTile(r),q=Math.min(available.get(id),Math.floor(r.laborLimit));available.set(id,available.get(id)-q);return {...r,laborLimit:q}})
+ }
+ const production=activeRecipes.length?industrialProductionProposal(toolPlan.next,activeRecipes):{operations:[],results:[],next:toolPlan.next}
+ const ventureOutput=planVentureOutput(world,production.next,venturePlan)
+ let commodity={operations:[],next:ventureOutput.next},household={operations:[],rows:new Map(),next:production.next}
+ if(world.prototypeHouseholdEconomy){
   const byRecipe=new Map(recipes.map(r=>[r.id,r]))
   for(const r of production.results)takeLocalLabor(labor.get(recipeLocalTile(byRecipe.get(r.id))),'industry',r.batches)
   const external=new Map(world.tiles.map(t=>[t.id,{externalGoodsReceived:0,externalGoodsPaid:0,goodsProduced:0}]))
@@ -191,7 +207,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
- const operations=[...climate.operations,...proposal.operations,...resources.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
+ const operations=[...climate.operations,...proposal.operations,...resources.operations,...toolPlan.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -229,6 +245,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  applyLocalHouseholdEvidence(nextWorld,household.rows)
+ applyToolEconomy(nextWorld,toolPlan)
+ validateToolEconomy(nextWorld,finalSnapshot,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  applyCommodityMarket(nextWorld,commodity)
  applyPublicFinance(nextWorld,publicPlan)
  applyWarehouseMarket(nextWorld,warehousePlan)
@@ -277,7 +295,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    if(start!==openingBarter.operations.length)throw Error('unobserved opening operation')
    const harvestStart=authorized.length+regions.length,harvestEnd=harvestStart+seasonal.operations.length
    stages.push({name:'migration-and-harvest',operations:proposal.operations.slice(start,harvestStart)},{name:'harvest-private-commerce',operations:proposal.operations.slice(harvestStart,harvestEnd)},{name:'resident-consumption',operations:proposal.operations.slice(harvestEnd)})
-   for(const [name,x] of [['resource-extraction',resources],['industry-production',production],['venture-output',ventureOutput],['commodity-market',commodity],['household-circulation',household],['finance',financial],['other-commodity-trade',trade],['community-enterprise',community],['commodity-banks',commodityBanks],['investment',investment]])stages.push({name,operations:x.operations})
+   for(const [name,x] of [['resource-extraction',resources],...(world.prototypeToolEconomy?[['tool-industry',toolPlan]]:[]),['industry-production',production],['venture-output',ventureOutput],['commodity-market',commodity],['household-circulation',household],['finance',financial],['other-commodity-trade',trade],['community-enterprise',community],['commodity-banks',commodityBanks],['investment',investment]])stages.push({name,operations:x.operations})
    emergence.purchasingPower=auditPurchasingPower(world,before,finalSnapshot,stages,seasonal.audit.selection)
   }
   onEmergence(summarizeEmergence(emergence,world,nextWorld,finalSnapshot,requests,exchanges))

@@ -33,11 +33,11 @@ export function localLaborBudget(world,groups,exchanges){
   // workload against post-move labor as far as possible; if the workforce
   // shrank below it, leave zero for all subsequent local activities.
   const transport=Math.min(workforce,openingTransportWorkers)
-  return [t.id,{workforce,openingWorkers,openingTransportWorkers,transportKcal,...(world.prototypePublicFinance?{transportEffort}:{}),transport,farm:0,extraction:0,industry:0,retail:0,services:0,...(world.prototypeCommodityMarket?{commodityProduction:0,commodityTransport:0}:{}),remaining:workforce-transport}]
+  return [t.id,{workforce,openingWorkers,openingTransportWorkers,transportKcal,...(world.prototypePublicFinance?{transportEffort}:{}),transport,farm:0,extraction:0,industry:0,retail:0,services:0,...(world.prototypeCommodityMarket?{commodityProduction:0,commodityTransport:0}:{}),...(world.prototypeToolEconomy?{toolIndustry:0,toolTransport:0}:{}),remaining:workforce-transport}]
  }))
 }
 export function takeLocalLabor(row,sector,n){
- count(n,'labor units');if(!row||!['farm','extraction','industry','retail','services','commodityProduction','commodityTransport'].includes(sector)||!Object.hasOwn(row,sector)||n>row.remaining)throw RangeError('shared local labor budget exceeded')
+ count(n,'labor units');if(!row||!['farm','extraction','industry','retail','services','commodityProduction','commodityTransport','toolIndustry','toolTransport'].includes(sector)||!Object.hasOwn(row,sector)||n>row.remaining)throw RangeError('shared local labor budget exceeded')
  row[sector]+=n;row.remaining-=n;return n
 }
 export function farmLaborRequirement(area,areaPerWorker){
@@ -153,7 +153,7 @@ export function validateLocalHouseholdEconomy(world,snapshot){
   const e=t.localEconomyEvidence
   if(!e||e.year!==world.year)throw RangeError('local economy year')
   for(const k of ['workforce','openingWorkers','openingTransportWorkers','transportKcal','transport','farm','extraction','industry','retail','services','remaining','population','liquidity','foodConsumed','localHarvestConsumed','unmet','reserve','householdIncome','householdNetSpending','goodsUse','retailWorkDays','externalGoodsReceived','externalGoodsPaid','goodsProduced','retailLocal','retailOther','directLocal','foodMarketed','retailFoodHandled','serviceDays','farmPay','retailPay','servicePay','total','retailWorkers','serviceWorkers'])count(e[k],k)
-  if(e.transport!==Math.min(e.workforce,e.openingTransportWorkers)||e.openingTransportWorkers>e.openingWorkers||e.openingTransportWorkers!==Math.ceil((world.prototypePublicFinance?count(e.transportEffort,"transport effort"):e.transportKcal)/(world.prototypeFoodCommerce.perWorkingAgeKcal*transportEffortScale(world)))||e.transport+e.farm+e.extraction+e.industry+e.retail+e.services+(e.commodityProduction??0)+(e.commodityTransport??0)+e.remaining!==e.workforce||e.retail!==e.retailWorkers||e.services!==e.serviceWorkers||e.householdIncome!==e.total||e.householdNetSpending!==e.goodsUse||e.total+e.goodsUse>e.liquidity||e.population!==snapshot.population.get(t.id)||e.foodConsumed!==t.annualFoodEvidence?.consumed||e.unmet!==t.annualFoodEvidence?.unmet||e.localHarvestConsumed>t.annualFoodEvidence.harvest)throw RangeError('local economy evidence mismatch')
+  if(e.transport!==Math.min(e.workforce,e.openingTransportWorkers)||e.openingTransportWorkers>e.openingWorkers||e.openingTransportWorkers!==Math.ceil((world.prototypePublicFinance?count(e.transportEffort,"transport effort"):e.transportKcal)/(world.prototypeFoodCommerce.perWorkingAgeKcal*transportEffortScale(world)))||e.transport+e.farm+e.extraction+e.industry+e.retail+e.services+(e.commodityProduction??0)+(e.commodityTransport??0)+(e.toolIndustry??0)+(e.toolTransport??0)+e.remaining!==e.workforce||e.retail!==e.retailWorkers||e.services!==e.serviceWorkers||e.householdIncome!==e.total||e.householdNetSpending!==e.goodsUse||e.total+e.goodsUse>e.liquidity||e.population!==snapshot.population.get(t.id)||e.foodConsumed!==t.annualFoodEvidence?.consumed||e.unmet!==t.annualFoodEvidence?.unmet||e.localHarvestConsumed>t.annualFoodEvidence.harvest)throw RangeError('local economy evidence mismatch')
   const r=t.regionalPriceEvidence
   if(r?.year===world.year&&(e.quote!==r.foodQuote||e.externalGoodsReceived!==r.goodsFromFoodSales+r.goodsFromCarrierServices+(r.corridorPurchasingGoods??0)+(r.corridorRoadFundsAdded??0)||e.externalGoodsPaid!==r.goodsSpentOnFood||e.goodsProduced!==r.goodsProduced))throw RangeError('local and regional economic journal mismatch')
   const sectors=t.localEconomySectors??{}

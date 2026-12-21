@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 252: conservative crop labor release; local 100/100, focused remote 42/42, browser and Pages successful; real 203-tile 20-year sample retains prior population and food outcome despite releasing crop labor. Full numerical workflow pending at checkpoint.",
+  "status": "Integrated 253: optional durable tool economy with physical ore/metal/tool/worn stocks, crop and mining demand, wear/repair and funded adjacent tool sales; 82 local tests pass, browser script syntax pass; real geography and Pages pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -20036,6 +20036,41 @@
     "next": [
       "Audit physical climate commodity demand, resource availability and actual buyer budget by released/deficit/surplus groups, including geographically valid mineral and crop/animal outputs, no invented mine locations.",
       "Test funded buy orders/forward purchases that actually create net income for otherwise food-deficit producers. Quantify affordable food imports, wages and actual production, including transport; separately evaluate low-positive-yield crop labor opportunity cost against funded net proceeds after preserving achievable food access."
+    ]
+  },
+  "toolEconomy": {
+    "status": "implemented; remote verification pending",
+    "previousHead": "d6842f9fb944f50ee84df77dca40aabc8dc0f9b8",
+    "policy": "toolEconomyPolicy:durable, opt-in; browser tool checkbox implies classified-seasonal/conservative/shared-labor",
+    "design": [
+      "New separate ledger stocks usable and worn kits and intermediate metal subunits. One ore lot -> two metal subunits with one smelter; new kit costs two metal and one smith; repair one worn kit costs one metal and one smith. No minting of settlement goods. All coefficients provisional.",
+      "Five crop workers or two mine workers per kit; opening stocks only affect farm material factor and mine extraction cap, manual floors .75/.5; cumulative 20% annual wear with integer remainder. Farm then mine priority. Zero starting kit inventory in new optional scenarios. New/repaired kits usable next year.",
+      "Actual post-harvest adjacent buyer order from food-secure funds above future food reserve; direct reciprocal legal/physical link gate, 2 goods per kit plus .25 goods shipping paid to source, source worker counted as toolTransport and separate actual smelters/smiths counted as toolIndustry. Actual consumed ore, metal, worn stocks and conserved payments; generic production recapped after tool work to prevent labor double counting. Primitive two smelter/two smith slots, per-edge cargo and shipment cap; no dynamic equipment investment yet.",
+      "Self-provisioning when food secure using actual material and spare work; preserves food-deficit raw inputs for sale if no funded order. Existing classified harvest and purchasing-power journal extended by explicit tool stage. Browser aggregate and tile evidence table, save validation."
+    ],
+    "local": {
+      "passed": 82,
+      "failed": 0,
+      "browserSyntax": "pass",
+      "controlled": {
+        "farmToolDemand": 20,
+        "toolKitsBought": 1,
+        "sourceOreConsumed": 1,
+        "smelters": 1,
+        "smiths": 1,
+        "carriers": 1,
+        "sourceReceiptSubunits": 225,
+        "year2FoodImportKcal": 5151825,
+        "year2FoodDemandKcal": 72864000,
+        "nextCropFactor": 0.7666666666666667
+      }
+    },
+    "limitations": [
+      "Synthetic mine and endowed farm settlement balance, controlled evidence is not the actual Sahara and not a same-condition comparison to 252. Local food coverage still only ~7.1%. Fixed primitive workshop capacity and prices; no separate wood/fuel or generic factory/transport tool-use/maintenance yet. Tool-specific cargo cap separate from other commodity trade, not unified across products. No general intermediate-metal market. No construction sector, capacity expansion, forward tool contracts or external labor yet."
+    ],
+    "next": [
+      "Verify 20-year real 203-tile comparison vs 252 and actual tool demand/funding and shortages; real sample may have no actual orders if buyers lack unrestricted goods.",
+      "Implement construction sector with real material and labor requirements, dynamic equipment slots and merchant-funded development; extend demand to factory and transport once capacities are modeled."
     ]
   }
 }
