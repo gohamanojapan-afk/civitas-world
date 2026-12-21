@@ -126,6 +126,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   }
   seasonal=planHarvestMarket(world,before,climate,openingBarter,migration?.operations??[],harvests,seasonalLabor,population,regions[0].input.dailyEnergy)
   exchanges=[...exchanges,...seasonal.exchanges]
+  if(emergence)emergence.harvestMarket=seasonal.audit
  }
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify([...authorized,...(seasonal?.operations??[])]))throw Error('unverified barter or migration operations')
  mark('openingValidationAndTransfers')

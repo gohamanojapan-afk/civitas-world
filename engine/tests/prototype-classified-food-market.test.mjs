@@ -79,6 +79,19 @@ test('harvest market sells actual standard food in first year without opening in
  const unfunded=planScenarioYear(poor,geo),unfundedControl=planScenarioYear(poorControl,geo)
  assert.deepEqual(unfunded.requests.map(r=>r.input.area),unfundedControl.requests.map(r=>r.input.area))
  assert.ok(!unfunded.transfers.some(op=>op.kind==='dispatchFood'))
+ let poorAudit,richAudit
+ const poorResult=advanceScenarioState(poor,geo,1,{onEmergence:e=>{poorAudit=e.harvestMarket}})
+ assert.equal(poorAudit.deficitTiles,1);assert.equal(poorAudit.opportunities,1)
+ assert.equal(poorAudit.overlappingBlockers['no-payment-goods'],1)
+ assert.equal(poorAudit.deficitNoGoodsTiles,1);assert.equal(poorAudit.actualKcal,'0')
+ assert.equal(poorResult.world.tiles.find(t=>t.id==='buyer').annualFoodEvidence.consumed,0)
+ const audited=advanceScenarioState(s,geo,1,{onEmergence:e=>{richAudit=e.harvestMarket}})
+ assert.equal(richAudit.readyBorders,1);assert.equal(richAudit.firstBlock.ready,1)
+ assert.equal(richAudit.actualKcal,'27200000');assert.equal(richAudit.remainingDeficitKcal,'52000000')
+ const unaudited=advanceScenarioState(s,geo,1)
+ assert.deepEqual(audited,unaudited)
+ console.log(JSON.stringify({harvestControlled:{poor:poorAudit,rich:richAudit}}))
+
  const planned=planScenarioYear(s,geo);assert.ok(planned.transfers.some(op=>op.kind==='dispatchFood'))
  const forged=structuredClone(planned.transfers);forged.find(op=>op.kind==='dispatchFood').amount++
  assert.throws(()=>commitAnnualTileAgriculture(s,s.world.year,planned.requests,forged,planned.economy,planned.environment,planned.dynamics,planned.populationPlan,planned.socialPolicy),/unverified barter/)

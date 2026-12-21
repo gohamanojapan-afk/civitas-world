@@ -5,7 +5,7 @@ export const FOOD_ACCESS_REGIONS=Object.freeze([
  {label:'Japan',referenceRegionId:'region:181'},{label:'France',referenceRegionId:'region:2761'},
  {label:'Nile',referenceRegionId:'region:873'},{label:'Sahara',referenceRegionId:'region:3086'}
 ])
-const nearest=(tiles,donors)=>{
+export const nearestSurplusSteps=(tiles,donors)=>{
  const by=new Map(tiles.map(t=>[t.id,t])),steps=new Map(),queue=[]
  for(const id of donors){steps.set(id,0);queue.push(id)}
  for(let i=0;i<queue.length;i++){const id=queue[i],t=by.get(id)
@@ -19,7 +19,7 @@ const nearest=(tiles,donors)=>{
 // routes and later migration/harvest; it is an upper bound, not a transaction.
 export function observeOpeningFoodAccess({world,ledger,reserveFor,borders,domesticLinks,describeBorder,remainingCapacity,routeLimit,assess,localGate,merchantPaths,carrierDetails,merchantNeed,pricedDomesticCarrier=false,informalBorders=[],informalDetails,informalSurplus,maxHops=2}){
  const by=new Map(world.tiles.map(t=>[t.id,t])),surplus=new Map(world.tiles.map(t=>[t.id,Math.max(0,ledger.food.get(t.id)-reserveFor(t))]))
- const steps=nearest(world.tiles,[...surplus].filter(([id,n])=>n>0||informalSurplus?.(by.get(id))>0).map(([id])=>id))
+ const steps=nearestSurplusSteps(world.tiles,[...surplus].filter(([id,n])=>n>0||informalSurplus?.(by.get(id))>0).map(([id])=>id))
  const rows=new Map(),row=id=>{
   if(!rows.has(id))rows.set(id,{permittedDonorRoutes:0,demandRoutes:0,capacityRoutes:0,paymentRoutes:0,priceRejected:0,feasibleRoutes:0,maxFeasibleKcal:0,excluded:{},localGateOutcomes:{}})
   return rows.get(id)

@@ -1,6 +1,7 @@
 // Phase 3b: a second, harvest-clearing market on permitted adjacent links.
 // Physical harvest precedes sale; population consumption follows. All sales
 // compete for residual opening handling, edge capacity, payment and workers.
+import {observeHarvestOpportunity} from './prototype-harvest-diagnostics.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {count} from '../engine/src/models/numeric.mjs'
 import {createFoodLotTracker} from './prototype-food-classification.mjs'
@@ -39,6 +40,7 @@ export function planHarvestMarket(world,before,climate,opening,migrationOps,harv
    if(r.demand||lots[i])r.quote=regionalPriceAfter({prior:r.quote,demand:r.demand,supply:lots[i],inventorySignal:r.demand?1-lots[i]/r.demand:-1},policy)
   }
  }
+ const finishAudit=opening.harvestAuditEdges?observeHarvestOpportunity(world,{opening,tiles,food,goods,tracker,demand,labor,openingEffort,stock,rows,unit}):null
  const exchanges=[]
  const surplus=id=>Math.max(0,food.get(id)-demand.get(id)),need=id=>Math.max(0,demand.get(id)-food.get(id))
  const candidates=opening.harvestEdges.flatMap(({a,b,capacity,details})=>[{a,b,capacity,details},{a:b,b:a,capacity,details}])
@@ -75,5 +77,5 @@ export function planHarvestMarket(world,before,climate,opening,migrationOps,harv
   l.transport+=increment;l.remaining-=increment;l.openingTransportWorkers=workers
   if(Object.hasOwn(l,'transportEffort'))l.transportEffort=effort
  }
- return {operations:ops,exchanges,food}
+ return {operations:ops,exchanges,food,...(finishAudit?{audit:finishAudit(exchanges,food)}:{})}
 }

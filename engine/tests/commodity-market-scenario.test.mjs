@@ -159,6 +159,14 @@ test('20-year real Nile/Sahara: actual post-harvest private food deals',async()=
  for(let y=1;y<=20;y++){
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
   validateClassifiedFoodMarket(s.world,'seasonal');validateLocalHouseholdEconomy(s.world,s.ledgerCheckpoint.state);validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate')
+  const a=e.harvestMarket
+  assert.equal(a.opportunities,Object.values(a.firstBlock).reduce((n,v)=>n+v,0))
+  assert.equal(a.readyBorders,a.firstBlock.ready??0)
+  assert.equal(a.deficitTiles,a.deficitNoAdjacentSurplusTiles+a.deficitWithAdjacentSurplusTiles)
+  assert.equal(a.deficitTiles,Object.values(a.deficitByNearestSurplusHops).reduce((n,v)=>n+v.tiles,0))
+  assert.equal(BigInt(a.deficitKcal)-BigInt(a.actualKcal),BigInt(a.remainingDeficitKcal))
+  assert.equal(a.actualKcal,s.world.tiles.reduce((n,t)=>n+BigInt(t.classifiedFoodMarketEvidence.classes.reduce((v,x)=>v+x.harvestBought,0)),0n).toString())
+  if([1,2,3,5,10,20].includes(y))console.log(JSON.stringify({harvestDiagnosis:{year:y,...a}}))
   const regions={}
   for(const t of s.world.tiles){
    const r=t.classifiedFoodMarketEvidence
