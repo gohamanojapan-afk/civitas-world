@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 267: seasonal residual ordinary transport capacity experiment; 66 focused numerical tests and 15 paired capacity sweeps passed locally; browser and publication pending.",
-  "sourceCommit": "62583d1d963bdc20b566bafe8a021c0bba5008e0",
+  "status": "Integrated 267: residual harvest capacity experiment, 66 focused tests, 15 paired capacity sweeps, Economics Lab desktop/mobile and Pages deployment successful; default quota preserved.",
+  "sourceCommit": "7552cd93a11fff8ec988c677beb0317dc8af498d",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23554,7 +23554,91 @@
       "Merchant-funded storage capacity and post-harvest physical procurement, using paid construction and working capital. Compare with residual harvest market so warehouses do not merely compensate for a fixed quota artifact."
     ],
     "publication": {
-      "status": "pending"
+      "status": "success",
+      "revision": "7552cd93a11fff8ec988c677beb0317dc8af498d",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50806296895",
+      "pagesRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50806295262",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "runs": [
+        {
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "in_progress",
+          "conclusion": null,
+          "id": 50806296871
+        },
+        {
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null,
+          "id": 50806296797
+        },
+        {
+          "name": "Integrated prototype browser test",
+          "status": "in_progress",
+          "conclusion": null,
+          "id": 50806296837
+        },
+        {
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296844
+        },
+        {
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806297118
+        },
+        {
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296967
+        },
+        {
+          "name": "Food access and banking focused verification",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296987
+        },
+        {
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296877
+        },
+        {
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296830
+        },
+        {
+          "name": "Civitas Economics Lab",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296895
+        },
+        {
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806296905
+        },
+        {
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806297030
+        },
+        {
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success",
+          "id": 50806295262
+        }
+      ]
     }
   }
 }
