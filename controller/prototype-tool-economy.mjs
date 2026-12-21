@@ -1,3 +1,4 @@
+import {openingToolFacility} from './prototype-facility-economy.mjs'
 // Integrated 253: durable tool kits; all coefficients are provisional.
 // One ore lot yields two metal subunits; new tool kit costs two, repair one.
 // Food-first funded direct orders; annual wear precedes year-end manufacture.
@@ -33,25 +34,30 @@ export function planToolEconomy(world,snapshot,{labor,food,priceQuotes,dailyEner
  const p=world.prototypeToolEconomy,rows=new Map(),operations=[],shipments=[]
  if(!p)return {rows,operations,shipments,next:snapshot}
  const stock=new Map(snapshot.industrialInventory),tiles=new Map(world.tiles.map(t=>[t.id,t])),oreIds=new Map(world.tiles.map(t=>[t.id,[]]))
- const oreOwner=new Map()
- for(const d of world.mineralDeposits){const k=d.inventoryId??'ore-stock';if(oreOwner.has(k)&&oreOwner.get(k)!==d.tileId)throw RangeError('tool ore storage must be tile owned');oreOwner.set(k,d.tileId);if(!oreIds.get(d.tileId).includes(k))oreIds.get(d.tileId).push(k)}
+ const oreOwner=new Map(),oreReserves=new Map()
+ for(const d of world.mineralDeposits){const k=d.inventoryId??'ore-stock';if(oreOwner.has(k)&&oreOwner.get(k)!==d.tileId)throw RangeError('tool ore storage must be tile owned');oreOwner.set(k,d.tileId);oreReserves.set(d.tileId,(oreReserves.get(d.tileId)??0)+(snapshot.reserves.get(d.id)??0));if(!oreIds.get(d.tileId).includes(k))oreIds.get(d.tileId).push(k)}
  const scale=goodsScale(world),price=Math.round(p.toolPriceGoods*scale),freight=Math.round(p.shippingGoods*scale),physical=world.prototypeTransportLinks===undefined?null:new Map(world.prototypeTransportLinks.map(x=>[x.id,x.capacity])),gate=createInformalTradeGate(world,snapshot,physical),edgeRemaining=physical===null?null:new Map(physical)
  const move=(from,to,n)=>{if(!n)return;stock.set(from,count(stock.get(from)-n,'tool transfer source'));stock.set(to,add(stock.get(to),n));operations.push({kind:'moveIndustrialStock',from,to,amount:n})}
  const flow=(source,produced,consumed)=>{if(!produced&&!consumed)return;stock.set(source,count(stock.get(source)+produced-consumed,'physical tool stock'));operations.push({kind:'industrialStockFlow',source,produced,consumed,discarded:0})}
  for(const t of world.tiles){
-  const id=t.id,opening=stock.get(toolId(id)),farm=farmToolNeed(p,cropWorkers.get(id)),mine=mineToolNeed(p,miningWorkers.get(id)??0),used=Math.min(opening,farm+mine),prior=t.toolEconomyEvidence?.wearRemainder??0,w=used*p.wearPercent+prior,worn=Math.min(used,Math.floor(w/100)),e=food.get(id),budget0=stock.get('goods:'+id)
+  const id=t.id,opening=stock.get(toolId(id)),farm=farmToolNeed(p,cropWorkers.get(id)),mineWorkers=miningWorkers.get(id)??0,mineTarget=world.prototypeFacilityEconomy?Math.min(t.facilityCapacity.mine,mineWorkers+labor.get(id).remaining,mineWorkers+(oreReserves.get(id)??0)):mineWorkers,mine=mineToolNeed(p,mineTarget),used=Math.min(opening,farm+mineToolNeed(p,mineWorkers)),prior=t.toolEconomyEvidence?.wearRemainder??0,w=used*p.wearPercent+prior,worn=Math.min(used,Math.floor(w/100)),e=food.get(id),budget0=stock.get('goods:'+id)
   const reserve=householdFoodReserve({population:snapshot.population.get(id),food:snapshot.food.get(id),harvest:e.harvest,openingPopulation:e.openingPopulation,dailyEnergy,forecastShare:world.prototypeFoodCommerce.forecastShare,quote:priceQuotes.get(id).foodQuote,baseLot:world.prototypeFoodCommerce.maxKcalPerGoods,scale})
-  rows.set(id,{year:world.year+1,opening,openingWorn:stock.get(wornId(id)),openingMetal:stock.get(metalId(id)),farmWorkers:cropWorkers.get(id),mineWorkers:miningWorkers.get(id)??0,farmDemand:farm,mineDemand:mine,demand:farm+mine,used,worn,openingWearRemainder:prior,wearRemainder:w%100,oreUsed:0,metalMade:0,newKits:0,repaired:0,bought:0,sold:0,paid:0,received:0,smelters:0,smiths:0,carriers:0,openingGoods:budget0,foodReserve:reserve,foodUnmet:e.unmet,budget:e.unmet?0:Math.max(0,budget0-reserve)})
+  rows.set(id,{year:world.year+1,opening,openingWorn:stock.get(wornId(id)),openingMetal:stock.get(metalId(id)),farmWorkers:cropWorkers.get(id),mineWorkers,...(world.prototypeFacilityEconomy?{mineTargetWorkers:mineTarget}:{}),farmDemand:farm,mineDemand:mine,demand:farm+mine,used,worn,openingWearRemainder:prior,wearRemainder:w%100,oreUsed:0,metalMade:0,newKits:0,repaired:0,bought:0,sold:0,paid:0,received:0,smelters:0,smiths:0,carriers:0,openingGoods:budget0,foodReserve:reserve,foodUnmet:e.unmet,budget:e.unmet?0:Math.max(0,budget0-reserve)})
   move(toolId(id),wornId(id),worn)
  }
  const oreSource=id=>oreIds.get(id).find(k=>stock.get(k)>0)
  function make(id,repair,spare=0){
   const l=labor.get(id),r=rows.get(id),needed=repair?1:2,short=stock.get(metalId(id))<needed,source=short?oreSource(id):null
-  if(r.smiths>=p.primitiveSmithSlots||short&&r.smelters>=p.primitiveSmelterSlots||l.remaining<1+Number(short)+spare||short&&!source||repair&&!stock.get(wornId(id)))return false
+  if(r.smiths>=openingToolFacility(world,tiles.get(id),'smith')||short&&r.smelters>=openingToolFacility(world,tiles.get(id),'smelter')||l.remaining<1+Number(short)+spare||short&&!source||repair&&!stock.get(wornId(id)))return false
   if(short){takeLocalLabor(l,'toolIndustry',1);flow(source,0,1);flow(metalId(id),2,0);r.oreUsed++;r.metalMade+=2;r.smelters++}
   takeLocalLabor(l,'toolIndustry',1);flow(metalId(id),0,needed)
   if(repair){flow(wornId(id),0,1);r.repaired++}else r.newKits++
   flow(toolId(id),1,0);r.smiths++;return true
+ }
+ if(world.prototypeFacilityEconomy)for(const [id,r] of rows){
+  if(!r.foodUnmet)while(stock.get(toolId(id))<r.demand){
+   if(!make(id,stock.get(wornId(id))>0))break
+  }
  }
  // Orders supported by actual goods after food and next-year food reserve.
  // Seller must have real material and labor; no credit or speculative wages.
@@ -107,6 +113,6 @@ export function validateToolEconomy(world,snapshot,policy){
   const e=t.toolEconomyEvidence,l=t.localEconomyEvidence,j=journal.get(t.id)
   if(!e||e.year!==world.year||!l)throw RangeError('tool economy evidence year')
   for(const k of ['opening','openingWorn','openingMetal','farmWorkers','mineWorkers','farmDemand','mineDemand','demand','used','worn','openingWearRemainder','wearRemainder','oreUsed','metalMade','newKits','repaired','bought','sold','paid','received','smelters','smiths','carriers','openingGoods','foodReserve','foodUnmet','closing','closingWorn','closingMetal','unfilled'])count(e[k],k)
-  if(e.farmDemand!==farmToolNeed(p,e.farmWorkers)||e.mineDemand!==mineToolNeed(p,e.mineWorkers)||e.demand!==e.farmDemand+e.mineDemand||e.used!==Math.min(e.opening,e.demand)||e.openingWearRemainder>=100||e.worn!==Math.min(e.used,Math.floor((e.used*p.wearPercent+e.openingWearRemainder)/100))||e.wearRemainder!==(e.used*p.wearPercent+e.openingWearRemainder)%100||e.metalMade!==e.oreUsed*2||e.smelters!==e.oreUsed||e.smelters>p.primitiveSmelterSlots||e.smiths!==e.newKits+e.repaired||e.smiths>p.primitiveSmithSlots||e.opening+e.newKits+e.repaired+e.bought-e.sold-e.worn!==e.closing||e.openingWorn+e.worn-e.repaired!==e.closingWorn||e.openingMetal+e.metalMade-2*e.newKits-e.repaired!==e.closingMetal||e.closing!==snapshot.industrialInventory.get(toolId(t.id))||e.closingWorn!==snapshot.industrialInventory.get(wornId(t.id))||e.closingMetal!==snapshot.industrialInventory.get(metalId(t.id))||e.unfilled!==Math.max(0,e.demand-e.closing)||e.paid>(e.foodUnmet?0:Math.max(0,e.openingGoods-e.foodReserve))||e.farmWorkers>l.farm||e.mineWorkers>l.extraction||l.toolIndustry!==e.smelters+e.smiths||l.toolTransport!==e.carriers||Object.keys(j).some(k=>j[k]!==e[k]))throw RangeError('tool economy evidence mismatch')
+  if(e.farmDemand!==farmToolNeed(p,e.farmWorkers)||e.mineDemand!==mineToolNeed(p,world.prototypeFacilityEconomy?count(e.mineTargetWorkers,'planned mine workers'):e.mineWorkers)||world.prototypeFacilityEconomy&&(e.mineTargetWorkers<e.mineWorkers||e.mineTargetWorkers>(t.facilityEvidence?.opening.mine??-1))||e.demand!==e.farmDemand+e.mineDemand||e.used!==Math.min(e.opening,e.farmDemand+mineToolNeed(p,e.mineWorkers))||e.openingWearRemainder>=100||e.worn!==Math.min(e.used,Math.floor((e.used*p.wearPercent+e.openingWearRemainder)/100))||e.wearRemainder!==(e.used*p.wearPercent+e.openingWearRemainder)%100||e.metalMade!==e.oreUsed*2||e.smelters!==e.oreUsed||e.smelters>(world.prototypeFacilityEconomy?t.facilityEvidence?.opening.smelter??-1:p.primitiveSmelterSlots)||e.smiths!==e.newKits+e.repaired||e.smiths>(world.prototypeFacilityEconomy?t.facilityEvidence?.opening.smith??-1:p.primitiveSmithSlots)||e.opening+e.newKits+e.repaired+e.bought-e.sold-e.worn!==e.closing||e.openingWorn+e.worn-e.repaired!==e.closingWorn||e.openingMetal+e.metalMade-2*e.newKits-e.repaired!==e.closingMetal||e.closing!==snapshot.industrialInventory.get(toolId(t.id))||e.closingWorn!==snapshot.industrialInventory.get(wornId(t.id))||e.closingMetal!==snapshot.industrialInventory.get(metalId(t.id))||e.unfilled!==Math.max(0,e.demand-e.closing)||e.paid>(e.foodUnmet?0:Math.max(0,e.openingGoods-e.foodReserve))||e.farmWorkers>l.farm||e.mineWorkers>l.extraction||l.toolIndustry!==e.smelters+e.smiths||l.toolTransport!==e.carriers||Object.keys(j).some(k=>j[k]!==e[k]))throw RangeError('tool economy evidence mismatch')
  }
 }

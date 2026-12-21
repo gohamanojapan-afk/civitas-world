@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 253: durable crop/mining tools, actual smithing and funded direct orders; local 82/82, remote focused 45/45 and Pages success. Real 203-tile sample 6 new kits, 17 repairs, zero tool sales across 20y; no population improvement. Browser/full numerical running at checkpoint.",
+  "status": "Integrated 254: optional expandable productive facilities and actual construction labor/materials; 84 local tests pass and browser module syntax passes; controlled year1 built 3 slots, year2 own mine tool constraint then year3 production rise; remote real sample and Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -20090,14 +20090,14 @@
         {
           "id": 50741885963,
           "name": "Integrated prototype browser test",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "id": 50741885923,
           "name": "Numerical engine tests",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "id": 50741885943,
@@ -20573,6 +20573,65 @@
     "conclusions": [
       "Real 203 tile same experiment: opening tool demand 2,332 kits, initial stock zero, year20 demand 797/closing 6/unfilled 791. 20-year new kits 6, repairs 17, smelter worker-years 15 and smith worker-years 23, no purchases/sales or paid carriers. Nile and Sahara both zero sales, end tool deficits 36 each. Same year20 population 6255 and food unmet 2401354737 kcal; actual year20 harvest 3269584354 versus 3289307020 in 252 (-19722666 kcal; new manual floor reduces some crop productivity). No population benefit; tool demand does not equal funded orders. Real sample uses prior geography configuration with single demo ore deposit, not complete real mineral data. All goods journal reconciliation verified.",
       "Controlled case has configured mine/initial buyer balance, produced and sold kit using physical ore and labor, paid 225 subunits, then actual 5151825 kcal imports in year2 against 72864000 kcal demand (7.07%). No basis to claim comparison with 252 controlled case because initial stock and geography differ."
+    ]
+  },
+  "facilityEconomy": {
+    "status": "implemented; remote verification pending",
+    "previousHead": "d0c9e3d94066b667d53f29476200b9f600d1c7d9",
+    "policy": "facilityEconomyPolicy:expandable (opt-in, durable tools and productive investment required)",
+    "design": [
+      "Initially mine tile capacity equals per-deposit scenario annualExtraction times deposit count, primitive smelter/smith 2 each. Opening capacity bounds actual extraction, smelting and smithing; one additional slot per saturated sector/year takes two local worker-years and one physical generic finished good plus timber, or two finished goods if no timber. Explicit material consumption, no fictitious wages, no cash creation. New capacity usable next year only. No maintenance/depreciation yet.",
+      "Funded observed tool shipment identifies a candidate source of remaining affordable buyer demand; each buyer attributed once; local food-secure own use backed by actual discretionary goods. Expand only if relevant sector reached its opening limit and resource evidence permits, real budget after current and future food protection and real labor/materials remain. No guaranteed forward contract; construction stage after commodity trade, before household circulation, shared labor and purchasing power audited.",
+      "Under expandable policy mine tool demand uses prospective capacity capped by remaining actual workforce and mineral reserve; wear uses actual workers, not prospective. Food-secure local tool self-provision first to fill attainable capacity; underfed source still sells for food. Tools acquired year-end, effective next year. Fixed prior policy unchanged.",
+      "Save validation checks opening-to-closing slots, actual construction material use and shared labor. UI checkbox and annual tile/summary construction table."
+    ],
+    "local": {
+      "passed": 84,
+      "failed": 0,
+      "browserSyntax": "pass",
+      "controlled": {
+        "scenario": "synthetic mine with explicit 220m kcal opening food, 50000 settlement subunits at each site, 4 opening kits and timber; identical fixed-capacity control",
+        "year1": {
+          "slotsAtEnd": {
+            "mine": 3,
+            "smelter": 3,
+            "smith": 3
+          },
+          "constructionWorkers": 6,
+          "finishedGoodsConsumedSubunits": 600,
+          "toolSales": 5
+        },
+        "year2": {
+          "actualMineWorkers": 2,
+          "prospectiveMineWorkers": 3,
+          "ownToolKitsClosing": 2,
+          "sales": 1,
+          "controlSales": 2
+        },
+        "year3": {
+          "slotsAtEnd": {
+            "mine": 4,
+            "smelter": 4,
+            "smith": 4
+          },
+          "actualMineWorkers": 3,
+          "smelters": 3,
+          "smiths": 3,
+          "sales": 3,
+          "controlSales": 2,
+          "constructionWorkers": 6,
+          "importKcal": 94248000,
+          "demandKcal": 94248000
+        },
+        "guard": "food deficit, no residual labor and no material budget stop expansion; separate timber recipe consumes 3 timber and 3 whole goods; forged slot checkpoint rejected"
+      }
+    },
+    "limitations": [
+      "Existing physical settlement finished goods double as aggregate manufactured structural parts when used (consumed explicitly, not money minted); no dedicated commodity construction-material market or metal/wood intra-regional procurement yet. No third-party merchant ownership/finance, external labor or separately distributed wages in this stage; construction is local collective self-investment. Controlled fixture endowed with food/tools/goods does not establish desert self-sufficiency from poverty. Coefficients provisional. Real 203 tile prior no paid tool sales may still block construction."
+    ],
+    "next": [
+      "Real sample audit: binding demand, funding, actual slots and imports. For sites blocked by lack of commercial resources, add funded long-term buyer/merchant investment with actual payment and ownership/return, and tradable construction materials/metal; don't force expansion merely on unfilled need.",
+      "Then extend equipment and capital goods to general industry and transport, and job market / external labor."
     ]
   }
 }

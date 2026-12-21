@@ -1,3 +1,4 @@
+import {validateFacilityEconomy} from './prototype-facility-economy.mjs'
 import {validateToolEconomy} from './prototype-tool-economy.mjs'
 import {validateProductiveLaborPolicy} from './prototype-productive-labor.mjs'
 import {validateClassifiedFoodMarket} from './prototype-classified-food-market.mjs'
@@ -61,6 +62,7 @@ function validateState(state){
  validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)
  validateProductiveLaborPolicy(world,state.scenario?.settings?.productiveLaborPolicy??'legacy')
  validateToolEconomy(world,snap,state.scenario?.settings?.toolEconomyPolicy??'legacy')
+ validateFacilityEconomy(world,snap,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
