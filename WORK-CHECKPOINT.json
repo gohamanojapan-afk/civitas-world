@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 258: quarterly funded merchant textile commissions and public road works; controlled and local regression tests passed, geographical CI and Pages pending.",
+  "status": "Integrated 258: funded quarterly merchant textile commissions and public road works implemented, controlled fixtures and 20-year real geography test passed, Pages deployed. Nine natural public works lots, no natural textiles; Nile/Sahara proper no new jobs.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22117,7 +22117,7 @@
     }
   },
   "jobLots": {
-    "status": "implemented, controlled fixture and regression verified; natural emergence and publication pending",
+    "status": "implemented, controlled fixtures and real geography audit passed; limited natural road works only",
     "previousHead": "100525c4744ff64acca20f1d0ccb85aaec5357b1",
     "policy": "jobLotPolicy: market (opt-in; requires quarterly work, governor treasury, contract commodity markets, productive investment)",
     "design": [
@@ -22174,7 +22174,333 @@
       "All quarters settle inside existing annual transaction before harvest market; roads applied at end of year; rest of economy still annual. No forced job adoption; naturally formed funding, supply, demand may limit job counts."
     ],
     "next": [
-      "Verify 20-year real geography sample; diagnose employer constraints and worker availability. Expand real seasonal job markets and quarterly production, purchasing, processing, transport, consumption, maintenance."
-    ]
+      "Investigate why Sahara unassigned labor remains zero despite severe shortage; distinguish unavailable workers, low-productivity workers and actual labor-day slack.",
+      "Develop quarterly production-lot requests backed by funded purchases, including raw wool/dye production and harvest processing; inventory/transport timing, market-responsive sales price and wages; fund employers through actual contracts rather than fabricated assets.",
+      "Public works need viable routine maintenance, irrigation and storage projects plus intergovernmental co-funding after food aid, without unfunded payroll."
+    ],
+    "real": {
+      "ciRun": 50753662095,
+      "jobId": 156616114245,
+      "passed": 62,
+      "tiles": 203,
+      "years": 20,
+      "records": [
+        {
+          "jobLotSample": {
+            "year": 1,
+            "population": "18632",
+            "food": {
+              "demand": "16077600000",
+              "harvest": "4896562622",
+              "consumed": "3036576436",
+              "unmet": "13041023564",
+              "discarded": "0",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1288"
+            },
+            "diagnostics": {
+              "public-no-surplus-treasury": 24
+            },
+            "totals": {},
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "827",
+                "foodImports": "0",
+                "foodUnmet": "641519939",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "0"
+              },
+              "Nile": {
+                "population": "847",
+                "foodImports": "3626800",
+                "foodUnmet": "420567700",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "0"
+              }
+            }
+          }
+        },
+        {
+          "jobLotSample": {
+            "year": 2,
+            "population": "17221",
+            "food": {
+              "demand": "14756544000",
+              "harvest": "4058288785",
+              "consumed": "3029844181",
+              "unmet": "11726699819",
+              "discarded": "267004553",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1125"
+            },
+            "diagnostics": {
+              "merchant-no-materials": 124,
+              "public-no-surplus-treasury": 28
+            },
+            "totals": {},
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "749",
+                "foodImports": "0",
+                "foodUnmet": "586372711",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "0"
+              },
+              "Nile": {
+                "population": "806",
+                "foodImports": "6204272",
+                "foodUnmet": "371588375",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "21"
+              }
+            }
+          }
+        },
+        {
+          "jobLotSample": {
+            "year": 5,
+            "population": "13780",
+            "food": {
+              "demand": "11716056000",
+              "harvest": "3372556111",
+              "consumed": "2941984980",
+              "unmet": "8774071020",
+              "discarded": "377491699",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "866"
+            },
+            "diagnostics": {
+              "merchant-no-materials": 84,
+              "merchant-unprofitable": 64,
+              "public-no-surplus-treasury": 32
+            },
+            "totals": {},
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "583",
+                "foodImports": "0",
+                "foodUnmet": "446742378",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "0"
+              },
+              "Nile": {
+                "population": "716",
+                "foodImports": "0",
+                "foodUnmet": "275959702",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "37"
+              }
+            }
+          }
+        },
+        {
+          "jobLotSample": {
+            "year": 10,
+            "population": "10041",
+            "food": {
+              "demand": "8422920000",
+              "harvest": "3337884267",
+              "consumed": "2862525576",
+              "unmet": "5560394424",
+              "discarded": "436322244",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "516"
+            },
+            "diagnostics": {
+              "merchant-no-materials": 44,
+              "merchant-unprofitable": 32,
+              "public-no-surplus-treasury": 40
+            },
+            "totals": {},
+            "cumulative": {},
+            "regions": {
+              "Sahara": {
+                "population": "392",
+                "foodImports": "0",
+                "foodUnmet": "286486375",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "0"
+              },
+              "Nile": {
+                "population": "623",
+                "foodImports": "0",
+                "foodUnmet": "181362564",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "51"
+              }
+            }
+          }
+        },
+        {
+          "jobLotSample": {
+            "year": 20,
+            "population": "6255",
+            "food": {
+              "demand": "5144832000",
+              "harvest": "3269624019",
+              "consumed": "2743477263",
+              "unmet": "2401354737",
+              "discarded": "484576364",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "239"
+            },
+            "diagnostics": {
+              "merchant-no-materials": 120,
+              "merchant-unprofitable": 20,
+              "public-no-surplus-treasury": 59
+            },
+            "totals": {
+              "road": "1",
+              "jobWages": "90",
+              "jobWorkdays": "90",
+              "posted": "1"
+            },
+            "cumulative": {
+              "road": "9",
+              "jobWages": "810",
+              "jobWorkdays": "810",
+              "posted": "9"
+            },
+            "regions": {
+              "Sahara": {
+                "population": "176",
+                "foodImports": "0",
+                "foodUnmet": "126186930",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "0"
+              },
+              "Nile": {
+                "population": "552",
+                "foodImports": "0",
+                "foodUnmet": "77013593",
+                "wagesReceived": "0",
+                "awayDays": "0",
+                "jobWages": "0",
+                "jobDays": "0",
+                "unassigned": "98"
+              }
+            }
+          }
+        },
+        {
+          "jobLotComplete": {
+            "tiles": 203,
+            "years": 20,
+            "population": "6255",
+            "cumulative": {
+              "road": "9",
+              "jobWages": "810",
+              "jobWorkdays": "810",
+              "posted": "9"
+            }
+          }
+        }
+      ],
+      "interpretation": "9 naturally funded road jobs over 20 years, 810 worker-days, 8.10 goods wages; no textile contracts. All nine outside the two named regions; their population unchanged versus 257. Material availability, unit margin and treasury surplus diagnostics are counts of site-quarter checks, not affected worker counts. Unassigned labor in Nile reaches 98 year 20; Sahara records zero unassigned under prior allocation convention, not proof of full productive employment."
+    },
+    "publication": {
+      "functionalRevision": "6fcde4ce8316724604739d8cc4ed9bed7172d27c",
+      "pagesRun": 50753658308,
+      "pagesStatus": "success",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/",
+      "workflowStatus": [
+        {
+          "id": 50753658308,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753662095,
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660338,
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660135,
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660161,
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50753660183,
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660147,
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660186,
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660162,
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660312,
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50753660249,
+          "name": "Integrated prototype browser test",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
   }
 }
