@@ -1,6 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {rainfedAllocation,runPopulationExperiment,runTradeExperiment} from '../../controller/economics-lab.mjs'
+import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
 const row=(r,y,id)=>r.history[y].rows.find(x=>x.id===id)
 test('rain-fed allocation preserves population and admits no unsupported desert residents',()=>{
  const a=rainfedAllocation(300)
@@ -28,4 +29,25 @@ for(const seed of [1,42,314,512])test('controlled population and corridor counte
  assert.ok(row(relay,5,'E').unmet>0)
  assert.ok(relay.history[5].population>blocked.history[5].population)
  console.log(JSON.stringify({economicsLab:{seed,allocation:p.allocation.map(x=>[x.id,x.population]),populationFinal:p.runs.map(x=>({id:x.id,population:x.history[5].population,unmet:x.history[5].unmet})),tradeYear2:r.runs.map(x=>({id:x.id,terminal:row(x,2,'E'),totalUnmet:x.history[2].unmet,carrierReceipts:['B','C','D'].map(id=>row(x,2,id).carrierGoods)})),tradeFinal:r.runs.map(x=>({id:x.id,population:x.history[5].population,unmet:x.history[5].unmet,terminalUnmet:row(x,5,'E').unmet}))}}))
+})
+
+test('browser-safe validation agrees with actual node checkpoint encoding',()=>{
+ const onFinalState=s=>assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(s)),s)
+ runPopulationExperiment({years:2,onFinalState});runTradeExperiment({years:2,onFinalState})
+})
+test('route trace identifies competition, physical blockage and missing buying power without affecting the simulation',()=>{
+ const traced=runTradeExperiment(),untraced=runTradeExperiment({trace:false})
+ const strip=r=>r.runs.map(x=>x.history.map(({corridorTrace,...h})=>h))
+ assert.deepEqual(strip(traced),strip(untraced))
+ const [,relay,blocked,unfunded]=traced.runs
+ for(const year of [3,4]){
+  const t=relay.history[year].corridorTrace,p=t.paths[0],a=p.attempts[0]
+  assert.ok(p.before.capacityKcal>0&&p.before.sellableKcal>0&&p.before.buyerGoods>0)
+  assert.equal(a.outcome,'no-capacity');assert.equal(a.capacityKcal,0);assert.equal(a.edgeRoom[0].remainingKcal,0)
+  assert.ok(t.settlements.some(s=>s.rank<a.rank&&s.path[0]==='A'&&s.path[1]==='B'&&s.foodKcal===p.before.capacityKcal))
+ }
+ const t5=relay.history[5].corridorTrace,p5=t5.paths[0];assert.equal(p5.attempts[0].outcome,'food-offer-no-longer-eligible');assert.equal(p5.attempts[0].sellableKcal,0)
+ const t2=relay.history[2].corridorTrace,p2=t2.paths[0];assert.equal(p2.attempts[0].outcome,'settled');assert.equal(p2.attempts[0].foodKcal,row(relay,2,'E').imports)
+ const b=blocked.history[2].corridorTrace.paths[0];assert.equal(b.before.reason,'no-capacity');assert.equal(b.before.edgeRoom[2].remainingKcal,0);assert.equal(b.attempts.length,0)
+ const u=unfunded.history[2].corridorTrace.paths[0];assert.equal(u.before.reason,'no-budget');assert.equal(u.before.buyerGoods,0);assert.equal(u.attempts.length,0)
 })

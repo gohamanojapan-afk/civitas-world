@@ -4,7 +4,7 @@ import {planMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {beginPublicFinance,finishPublicFinance} from './prototype-public-finance.mjs'
 import {transportEffortWeight,transportEffortScale} from './prototype-food-commerce.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
-import {corridorCandidates,corridorSettlement,freightFundAllocation,roadFundId} from './prototype-corridor-commerce.mjs'
+import {corridorCandidates,corridorFreightQuotes,corridorSettlement,freightFundAllocation,roadFundId} from './prototype-corridor-commerce.mjs'
 import {informalSellable,informalTransportQuote,createInformalTradeGate} from './prototype-informal-commerce.mjs'
 import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
 import {createRegionalPriceQuotes,pricedFoodSettlement} from './prototype-regional-prices.mjs'
@@ -276,17 +276,47 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
   const basicNeed=t=>predictedNeed(t,reserveFor(t)),hasDemand=t=>Math.max(basicNeed(t),classMarket?.premiumDemand(t.id,basicNeed(t))??0),goodsAvailable=t=>goods.get('goods:'+t.id)??0
   const offerPrices=classMarket?(a,b)=>classMarket.offers(a,b,{surplus:informalSurplus(a),demand:basicNeed(b),buyerNeed:basicNeed(b),availableGoods:goodsAvailable(b)}):undefined
   const stats={},candidates=corridorCandidates({world,by:tileById,links,quotes:priceQuotes,settings:corridor,remainingCapacity,hasSupply:informalSurplus,hasDemand,goodsAvailable,distanceScale:policy.distanceKmScale,stats,offerPrices})
+  // Opt-in bounded route diagnostics. Capture the same residual stock, quotes,
+  // and handling limits the real planner uses; never reserve or pay in a probe.
+  const wanted=audit?.corridorTracePaths,observed=wanted?new Map():null
+  const trace=wanted?{paths:[],settlements:[],settlementCount:0}:null
+  const routeInfo=path=>{
+   const donor=tileById.get(path[0]),buyer=tileById.get(path.at(-1))
+   const edgeRoom=path.slice(1).map((b,i)=>{const a=path[i],admitted=links.get(a)?.has(b)??false;return {a,b,admitted,remainingKcal:admitted?remainingCapacity(tileById.get(a),tileById.get(b)):0}})
+   const handlingKcal=handling.routeLimit(path),capacity=Math.min(handlingKcal,...edgeRoom.map(e=>e.remainingKcal))
+   const surplus=informalSurplus(donor),need=hasDemand(buyer),budget=goodsAvailable(buyer)
+   const freight=corridorFreightQuotes(path,tileById,priceQuotes,corridor,policy.distanceKmScale),freightQuote=freight.reduce((n,x)=>n+x.quote,0)
+   const offers=offerPrices?offerPrices(donor,buyer):[{index:null,surplus,demand:need,sourcePrice:priceQuotes.get(donor.id).foodQuote,buyerPrice:priceQuotes.get(buyer.id).foodQuote}]
+   const prices=offers.map(o=>({...o,landedPrice:o.sourcePrice+freightQuote,margin:o.buyerPrice-o.sourcePrice-freightQuote}))
+   const pairUsed=exchangedPairs.has(pair(donor.id,buyer.id))
+   const reason=pairUsed?'pair-already-traded':path.length-1>corridor.maxHops?'hop-limit':edgeRoom.some(e=>!e.admitted)?'route-not-admitted':new Set(path.map(id=>tileById.get(id).legalOwnerId).filter(x=>x!==null)).size>1?'multiple-sovereigns':!surplus?'no-sellable-stock':!need?'no-demand':budget<2?'no-budget':!capacity?'no-capacity':!prices.length?'no-eligible-food-offer':prices.every(o=>o.margin<=0)?'no-landed-margin':null
+   return {sourceStockKcal:food.get(donor.id),sellableKcal:surplus,buyerNeedKcal:need,buyerGoods:budget/scale,handlingKcal,capacityKcal:capacity,edgeRoom,freightQuote,offers:prices,reason}
+  }
+  if(wanted){
+   if(!Array.isArray(wanted)||wanted.length>8)throw RangeError('corridor trace paths')
+   for(const path of wanted){
+    if(!Array.isArray(path)||path.length<3||path.length>5||new Set(path).size!==path.length||path.some(id=>!tileById.has(id)))throw RangeError('corridor trace path')
+    const k=JSON.stringify(path),entry={path:[...path],before:routeInfo(path),candidateRanks:[],attempts:[]}
+    if(observed.has(k))throw RangeError('duplicate corridor trace path')
+    observed.set(k,entry);trace.paths.push(entry)
+   }
+   for(const [i,c] of candidates.entries()){const entry=observed.get(JSON.stringify(c.path));if(entry)entry.candidateRanks.push({rank:i+1,foodClass:c.foodClass??null,margin:c.margin})}
+  }
   let settled=0,attempts=0,paymentRejected=0,capacityRejected=0,stockRejected=0
-  for(const c of candidates){
+  for(const [rank,c] of candidates.entries()){
    const {path}=c,donor=tileById.get(path[0]),buyer=tileById.get(path.at(-1))
-   const key=pair(donor.id,buyer.id);if(exchangedPairs.has(key))continue
+   const entry=observed?.get(JSON.stringify(path)),observation=entry?{rank:rank+1,foodClass:c.foodClass??null,...routeInfo(path)}:null
+   const record=reason=>{if(observation)entry.attempts.push({...observation,outcome:reason})}
+   const key=pair(donor.id,buyer.id);if(exchangedPairs.has(key)){record('pair-already-traded');continue}
    let capacity=handling.routeLimit(path)
    for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
    const offer=classMarket?offerPrices(donor,buyer).find(x=>x.index===c.foodClass):null
-   if(classMarket&&!offer){stockRejected++;continue}
+   if(classMarket&&!offer){stockRejected++;record('food-offer-no-longer-eligible');continue}
    const payment=corridorSettlement({surplus:offer?.surplus??informalSurplus(donor),demand:offer?.demand??hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:(offer?.sourcePrice??c.sourcePrice)*scale,buyerPrice:(offer?.buyerPrice??c.buyerPrice)*scale,freight:c.freight.map(f=>({...f,quote:f.quote*scale}))})
-   attempts++;if(!payment){if(!capacity)capacityRejected++;else if(!informalSurplus(donor)||!hasDemand(buyer))stockRejected++;else paymentRejected++;continue}
-   if(!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId))))continue
+   attempts++;if(!payment){if(!capacity){capacityRejected++;record('no-capacity')}else if(!informalSurplus(donor)||!hasDemand(buyer)){stockRejected++;record('no-stock-or-demand')}else{paymentRejected++;record('settlement-rejected')}continue}
+   if(!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId)))){record('missing-ledger-account');continue}
+   if(observation){observation.foodKcal=payment.food;observation.paymentGoods=payment.buyerGoods/scale;record('settled')}
+   if(trace){trace.settlementCount++;if(trace.settlements.length<64)trace.settlements.push({rank:rank+1,path:[...path],foodKcal:payment.food,paymentGoods:payment.buyerGoods/scale})}
    const quantity=payment.food,from='goods:'+buyer.id
    const pay=(to,amount)=>{if(!amount)return;operations.push({kind:'moveIndustrialStock',from,to,amount});goods.set(from,goods.get(from)-amount);goods.set(to,goods.get(to)+amount)}
    // Sequential, fully funded physical forwarding; intermediate food stock
@@ -309,6 +339,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
    if(classMarket)classMarket.record(donor.id,buyer.id,c.foodClass,quantity,payment.goods,payment.buyerGoods)
    exchanges.push({donor:donor.id,recipient:buyer.id,food:quantity,goods:payment.goods,...(classMarket?{foodClass:c.foodClass}:{}),corridorTrade:true,buyerGoods:payment.buyerGoods,corridorReceipts:receipts,routeTileIds:path,treatyId:null,communityTrade:true})
   }
+  if(trace){for(const entry of trace.paths)entry.after=routeInfo(entry.path);audit.corridorTrace=trace}
   if(audit)audit.corridor={...stats,candidates:candidates.length,attempts,settled,paymentRejected,capacityRejected,stockRejected}
  }
  // Corridors can finance household purchases in the same year, not merely

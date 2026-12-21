@@ -50,6 +50,7 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile,shareImmutableHistory=false,onEmergence}={}){
  if(onEmergence!==undefined&&typeof onEmergence!=='function')throw TypeError('emergence callback')
  const emergence=onEmergence?createEmergenceAudit():undefined
+ if(emergence&&state.scenario?.corridorTracePaths)emergence.barter.corridorTracePaths=state.scenario.corridorTracePaths
  if(onProfile!==undefined&&typeof onProfile!=='function')throw TypeError('controller profile callback')
  const stages={},mark=onProfile?(()=>{let prior=performance.now();return key=>{const now=performance.now();stages[key]=now-prior;prior=now}})():()=>{}
  const {world,ledgerCheckpoint}=state

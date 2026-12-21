@@ -5,7 +5,7 @@ import {initializeScenarioState,advanceScenarioState} from './prototype-core.mjs
 import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {count} from '../engine/src/models/numeric.mjs'
-import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from './annual-checkpoint.mjs'
+import {validateAnnualState} from './annual-state-validation.mjs'
 import {foodClasses} from './prototype-food-classification.mjs'
 
 const base=Object.freeze({initialPopulation:100,initialAgeProfile:'distributed',waterSupplyPolicy:'rain-only',majorEvents:false,stateFormationReview:false,populationMobility:false,genesis:false,initialOre:0,annualExtraction:0,potentialYieldPerKm2:2e9,cultivatedFraction:.002,fertility:.5,farmAreaPerWorkingAgeKm2:.005,dailyEnergy:2200,foodStorageYears:2})
@@ -53,9 +53,9 @@ function snapshot(s,emergence=null){
   const pop=l.population.get(t.id),stock=l.food.get(t.id)
   return {id:t.id,population:pop,openingPopulation:f?.openingPopulation??pop,demand:f?.demand??pop*annualEnergy,harvest:f?.harvest??null,consumed:f?.consumed??null,unmet:f?.unmet??null,imports:f?.imports??null,exports:f?.exports??null,discarded:f?.discarded??null,foodStock:stock,goods:(l.industrialInventory.get('goods:'+t.id)??0)/(s.world.prototypeGoodsScale??1),quote:r?.foodQuote??null,carrierGoods:((r?.corridorFreightGoods??0)+(r?.corridorMarginGoods??0))/(s.world.prototypeGoodsScale??1),corridorBought:r?.corridorFoodBought??0,corridorHandled:r?.corridorFoodHandled??0,transportWorkers:e?.transport??null,unassigned:e?.remaining??null}
  })
- return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
+ return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,corridorTrace:emergence?.barter?.corridorTrace??null,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
 }
-function annualRun(state,geo,years){
+function annualRun(state,geo,years,onFinalState){
  let s=state;const history=[snapshot(s)]
  for(let i=0;i<years;i++){
   let emergence=null;s=advanceScenarioState(s,geo,1,{onEmergence:x=>emergence=x})
@@ -68,23 +68,25 @@ function annualRun(state,geo,years){
  }
  // Ensure the same portable checkpoint validator used by the game accepts
  // the experiment, including the zero-population tile and all market evidence.
- const restored=decodeAnnualCheckpoint(encodeAnnualCheckpoint(s))
+ const restored=structuredClone(s)
+ validateAnnualState(restored)
  if(restored.world.year!==s.world.year)throw Error('experiment checkpoint replay')
+ onFinalState?.(restored)
  return {history,state:s}
 }
-export function runPopulationExperiment({seed=42,years=5}={}){
+export function runPopulationExperiment({seed=42,years=5,onFinalState}={}){
  count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
  const geo=syntheticGeography('population'),cells=labCases.population,allocation=rainfedAllocation(300,cells)
  const runs=[['uniform',new Map(cells.map(c=>[c.id,100]))],['rainfed',new Map(allocation.map(x=>[x.id,x.population]))]].map(([id,population])=>{
   const start=initializeScenarioState(geo,{...base,seed,activeTiles:3},{initialPopulationByTile:population})
-  const {history}=annualRun(start,geo,years)
+  const {history}=annualRun(start,geo,years,onFinalState)
   return {id,history}
  })
  return {experiment:'population',seed,years,allocation,runs,cells}
 }
 // Trade experiment below uses controlled opening stock/funds ONLY; no
 // additional subsidies in annual advances. Same settlement/market algorithms.
-export function runTradeExperiment({seed=42,years=5}={}){
+export function runTradeExperiment({seed=42,years=5,onFinalState,trace=true}={}){
  count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
  const geo=syntheticGeography('trade'),cells=labCases.trade,ids=cells.map(c=>c.id)
  const create=(id)=>{
@@ -102,8 +104,9 @@ export function runTradeExperiment({seed=42,years=5}={}){
   start.world.prototypeFoodClassification.food=ids.filter(id=>snap.food.get(id)>0).map(id=>({id,kcal:foodClasses.map((_,i)=>i===2?snap.food.get(id):0)}))
   start.world.prototypeTransportLinks=ids.slice(1).map((b,i)=>({id:pair(ids[i],b),a:ids[i],b,distanceKm:4.4478,capacity:id==='blocked'&&b==='D'?0:120000000}))
   start.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+  if(trace&&id!=='adjacent')start.scenario.corridorTracePaths=[ids]
   return start
  }
- const runs=['adjacent','relay','blocked','unfunded'].map(id=>({id,history:annualRun(create(id),geo,years).history}))
+ const runs=['adjacent','relay','blocked','unfunded'].map(id=>({id,history:annualRun(create(id),geo,years,onFinalState).history}))
  return {experiment:'trade',seed,years,cells,runs}
 }

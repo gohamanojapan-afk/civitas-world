@@ -1,7 +1,7 @@
 name: Civitas Economics Lab
 on:
   push:
-    paths: ['controller/economics-lab.mjs','controller/prototype-core.mjs','controller/annual-tile-agriculture.mjs','controller/prototype-international.mjs','controller/prototype-corridor-commerce.mjs','controller/prototype-harvest-market.mjs','engine/tests/economics-lab.test.mjs','scripts/test-economics-lab-browser.mjs','prototype/economics-lab.html','.github/workflows/economics-lab.yml']
+    paths: ['controller/economics-lab.mjs','controller/annual-state-validation.mjs','controller/annual-checkpoint.mjs','controller/barter-diagnostics.mjs','engine/tests/annual-checkpoint.test.mjs','controller/prototype-core.mjs','controller/annual-tile-agriculture.mjs','controller/prototype-international.mjs','controller/prototype-corridor-commerce.mjs','controller/prototype-harvest-market.mjs','engine/tests/economics-lab.test.mjs','scripts/test-economics-lab-browser.mjs','prototype/economics-lab.html','.github/workflows/economics-lab.yml']
   workflow_dispatch:
 jobs:
   controlled-experiments:
@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test engine/tests/economics-lab.test.mjs
+      - run: node --test engine/tests/economics-lab.test.mjs engine/tests/annual-checkpoint.test.mjs
 
   browser:
     runs-on: ubuntu-latest
@@ -24,4 +24,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/civitas-lab-server.log 2>&1 &
+          curl --fail --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/prototype/economics-lab.html >/dev/null
           node scripts/test-economics-lab-browser.mjs

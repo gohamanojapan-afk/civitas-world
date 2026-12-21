@@ -40,6 +40,6 @@ export function observeFinishedGoods(world,snapshot){
  return {distribution,total:toDecimal(total),currencyOrigins,...(scale!==1?{goodsScale:scale}: {})}
 }
 export function summarizeBarter(audit){
- const {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,opening,goods,commerce,corridor}=audit
- return {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,...(opening?{opening}:{}),...(goods?{goods}:{}),...(commerce?{commerce}:{}),...(corridor?{corridor}:{})}
+ const {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,opening,goods,commerce,corridor,corridorTrace}=audit
+ return {status,routes,direct,excludedViable,transit,transitDonors,communityTiles,...(opening?{opening}:{}),...(goods?{goods}:{}),...(commerce?{commerce}:{}),...(corridor?{corridor}:{}),...(corridorTrace?{corridorTrace}:{})}
 }

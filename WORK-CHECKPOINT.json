@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 259: first Civitas Economics Lab with controlled rain-fed initial allocation and five-tile corridor counterfactual; local economic regression passed; CI/Pages pending.",
+  "status": "Integrated 260: browser-safe annual validation and controlled corridor bottleneck trace; focused tests passed; CI/Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22504,7 +22504,7 @@
     }
   },
   "economicsLab": {
-    "status": "implemented; controlled synthetic experiments, focused regression verified locally; deployment pending",
+    "status": "Implemented at 259; original Pages run 50756814833 succeeded but original browser run 50756815626 failed to initialize (Node-only checkpoint import). Fixed in 260.",
     "previousHead": "ff6dce6227a376c4999145da17309ecc809c6b31",
     "design": [
       "Separate Economics Lab page runs actual initializeScenarioState/advanceScenarioState with synthetic geography; no independently mocked economic dynamics. Deterministic seed, 1–20 years, annual comparison charts and detailed observation table, JSON result export.",
@@ -22578,6 +22578,57 @@
       "Add transparent detailed trade bottleneck tracing: simultaneous excess/shortage, route capacity, affordability, price/landed cost, buyer and carrier receipts. Compare sustained funded demand, alternative relay paths and intermediate food priority",
       "Run population allocation under actual geographic model, seed nonfarm access and water/fish, no artificial founder populations in zero-capacity tiles",
       "Mineral export vs transport factorial, remote work with travel and lodging, shock/recovery, longer natural warm-up."
+    ],
+    "publication": {
+      "status": "pending",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
+    }
+  },
+  "economicsLabDiagnostics": {
+    "previousHead": "91137e9d4eb10c4af20b5b71c7bf774ea81b9ab4",
+    "design": [
+      "Extract identical annual-state validation into browser-safe module; preserve Node checkpoint disk codec, verify roundtrip separately in Node.",
+      "Opt-in route diagnostics in actual corridor candidate order: before, candidate rank, live attempt capacity, eligible class, stock, demand, budget, route edge room, landed quotes and outcome, actual settlements (first 64). Only lab arms with corridors opt in; tested equivalent ledger results with trace disabled.",
+      "Lab trace table uses observation year; distinguishes route competition, physical blockage and unfunded demand. No change to allocation policy."
+    ],
+    "local": {
+      "focusedTestsPassed": 36,
+      "transitiveBrowserModules": 152,
+      "seed42": {
+        "year2": {
+          "EImportsKcal": 70488000,
+          "buyerPaymentGoods": 246.37
+        },
+        "year3": {
+          "initialRouteCapacityKcal": 37275563,
+          "priorRoute": "A-B-C",
+          "priorFoodKcal": 37275563,
+          "atAttemptCapacityKcal": 0
+        },
+        "year4": {
+          "initialRouteCapacityKcal": 37164185,
+          "priorRoute": "A-B-C-D",
+          "priorFoodKcal": 37164185,
+          "atAttemptCapacityKcal": 0
+        },
+        "year5": {
+          "priorRoute": "A-B-C",
+          "priorFoodKcal": 36558954,
+          "remainingCapacityKcal": 494410,
+          "remainingSellableKcal": 0
+        },
+        "blocked": "C-D capacity zero",
+        "unfunded": "E budget zero"
+      },
+      "broadSuite": "930 pass, 37 failed in partial local checkout; real geography/reference/test fixture and browser runtime absent; cannot certify full suite here."
+    },
+    "limitations": [
+      "Trace is for pre-harvest corridor matching only, not all trade or end-of-year stocks. Actual engine's selection and outcomes unchanged. Browser CI and Pages pending.",
+      "Synthetic experiment not calibrated to Nile/Sahara. No claim to sustained urban support."
+    ],
+    "next": [
+      "Compare endogenous transportation capacity growth, competitive allocation vs long-term contract reservations, and same-year replenishment without artificial recurring subsidies.",
+      "Repeat with real geography data and nonfarm livelihoods."
     ],
     "publication": {
       "status": "pending",

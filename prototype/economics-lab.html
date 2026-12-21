@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CIVITAS Economics Lab</title>
+<link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light;--ink:#20352f;--muted:#586963;--line:#d8e1dc;--paper:#fff;--green:#226653;--bg:#f5f7f4}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}main{max-width:1240px;margin:auto;padding:24px 20px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.035em}h2{font-size:20px}h3{font-size:16px}a{color:var(--green)}header a{white-space:nowrap;font-size:14px}small,.muted{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}input,select,button{font:inherit;color:var(--ink);border:1px solid #aebdb5;border-radius:7px;background:white;padding:9px 12px}input{width:116px}button{background:var(--green);color:white;border-color:var(--green);cursor:pointer;font-weight:600}button.secondary{background:white;color:var(--green)}button:disabled{opacity:.5;cursor:wait}#status{margin-top:10px;font-size:14px;color:var(--muted)}.story{margin:10px 0 14px}.tiles{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.tile{min-width:110px;flex:1;border:1px solid var(--line);background:#f7faf7;padding:12px;border-radius:8px}.tile b{display:block}.tile small{display:block}.arrow{align-self:center;color:#7d9186}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartPanel{min-width:0}.chartPanel canvas{width:100%;height:260px;display:block;margin-top:8px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:12px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.tableWrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{background:#eaf0eb;position:sticky;top:0;color:#384d42}th:first-child,th:nth-child(2),td:first-child,td:nth-child(2){text-align:left}td:first-child{font-weight:600}tr:nth-child(even){background:#f9fbf9}.bad{color:#a83a29;font-weight:600}.good{color:var(--green)}.note{font-size:13px;color:var(--muted);margin-top:10px}.error{color:#a83a29}#allocation{margin-top:8px;font-size:14px;color:var(--green)}@media(max-width:730px){main{padding:16px 12px 40px}.panel{padding:14px}.charts{grid-template-columns:1fr;gap:0}.arrow{display:none}.tile{flex-basis:40%}.chartPanel canvas{height:240px}header{align-items:start;flex-direction:column;gap:5px}}
@@ -34,6 +35,14 @@
  <div class="tableWrap"><table><thead><tr><th>条件</th><th>地域</th><th>人口</th><th>生産</th><th>需要</th><th>輸入</th><th>輸出</th><th>不足</th><th>在庫</th><th>参考価格</th><th>財産</th><th>中継収入</th><th>輸送人員</th></tr></thead><tbody id="rows"></tbody></table></div>
  <p class="note">食料は百万 kcal、参考価格は工業製品/百万 kcal、財産・中継収入は工業製品換算。人口は年末、需要は年初人口に対応。0年は年次処理前のため実績値なし。中継収入は当年の街道運賃と仲介利益の合計。</p>
  <p class="note" id="audit"></p>
+</section>
+<section class="panel" id="tracePanel" hidden>
+ <h2>食料輸送の成立・不成立理由（A → E）</h2>
+ <p class="note">観察年に連動。収穫前の街道取引段階で、他の取引との競合を計測。食料・輸送枠は百万 kcal、購買力は工業製品換算。隣接取引のみの条件は街道取引を行わないため対象外。</p>
+ <div class="tableWrap" style="margin-top:12px"><table><thead><tr><th>条件</th><th>結果</th><th>開始時売却可能量</th><th>E需要</th><th>E購買力</th><th>開始時輸送余力</th><th>候補順位</th><th>試行時売却可能量</th><th>試行時輸送余力</th><th>輸送量</th><th>試行時の区間別余力</th></tr></thead><tbody id="traceRows"></tbody></table></div>
+ <h3 style="margin-top:16px">同じ街道取引段階で成立した取引</h3>
+ <div class="tableWrap" style="margin-top:8px"><table><thead><tr><th>条件</th><th>経路</th><th>順位</th><th>輸送量</th><th>支払額</th></tr></thead><tbody id="traceSettlements"></tbody></table></div>
+ <p class="note" id="traceNote"></p>
 </section>
 </main>
 <script type="module">
@@ -70,9 +79,32 @@ function chart(canvasId,legendId,key,unit){
  const legend=$(legendId);legend.replaceChildren();for(const s of series){const span=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=colors[s.id];span.append(dot,document.createTextNode(names[s.id]));legend.append(span)}
 }
 function graphs(){if(data){chart('populationChart','populationLegend','population',1);chart('foodChart','foodLegend','unmet',1e6)}}
+const reasons={'no-capacity':'輸送枠不足','no-budget':'購買力不足','no-eligible-food-offer':'適格な食料なし','food-offer-no-longer-eligible':'売却可能な食料がなくなった','no-landed-margin':'輸送費を含めると採算なし','no-sellable-stock':'売却可能な在庫なし','route-not-admitted':'通行不可','multiple-sovereigns':'経路の主権条件不適合','hop-limit':'経路が長すぎる','no-demand':'需要なし','settlement-rejected':'決済条件不成立','no-stock-or-demand':'売却量または需要なし','missing-ledger-account':'台帳口座なし','pair-already-traded':'同一地域間取引済み',settled:'成立'}
+function appendRow(body,values,bad=false){
+ const tr=document.createElement('tr');for(const [i,value] of values.entries()){const td=document.createElement('td');td.textContent=value;if(bad&&i===1)td.className='bad';tr.append(td)}body.append(tr)
+}
+function renderTrace(y){
+ const panel=$('tracePanel'),body=$('traceRows'),settled=$('traceSettlements')
+ panel.hidden=data.experiment!=='trade'||y===0
+ body.replaceChildren();settled.replaceChildren();if(panel.hidden)return
+ let total=0,omitted=0
+ for(const run of data.runs){
+  const trace=run.history[y].corridorTrace,route=trace?.paths[0];if(!route)continue
+  const b=route.before,attempts=route.attempts.length?route.attempts:[null]
+  for(const a of attempts){
+   const reason=a?.outcome??b.reason; const edge=(a??b).edgeRoom.map(e=>e.a+'–'+e.b+' '+kcal(e.remainingKcal)).join(' / ')
+   appendRow(body,[names[run.id],reasons[reason]??'候補なし',kcal(b.sellableKcal),kcal(b.buyerNeedKcal),format(b.buyerGoods),kcal(b.capacityKcal),a?.rank??'—',a?kcal(a.sellableKcal):'—',a?kcal(a.capacityKcal):'—',a?.foodKcal?kcal(a.foodKcal):'0',edge],reason!=='settled')
+  }
+  total+=trace.settlementCount;omitted+=trace.settlementCount-trace.settlements.length
+  for(const s of trace.settlements)appendRow(settled,[names[run.id],s.path.join(' → '),s.rank,kcal(s.foodKcal),format(s.paymentGoods)])
+ }
+ if(!total)appendRow(settled,['成立した取引なし','—','—','—','—'])
+ $('traceNote').textContent='成立 '+total+'件。'+(omitted?'先頭64件/条件を表示（省略 '+omitted+'件）。':'')+'候補がない場合の区間別余力は開始時の値。'
+}
 function table(){
  const y=Number($('year').value),body=$('rows');body.replaceChildren()
  for(const r of data.runs){for(const t of r.history[y].rows){const tr=document.createElement('tr'),values=[names[r.id],t.id+' '+data.cells.find(x=>x.id===t.id).name,format(t.population,0),kcal(t.harvest),kcal(t.demand),kcal(t.imports),kcal(t.exports),kcal(t.unmet),kcal(t.foodStock),format(t.quote),format(t.goods),format(t.carrierGoods),format(t.transportWorkers,0)];for(const [i,value] of values.entries()){const td=document.createElement('td');td.textContent=value;if(i===7&&t.unmet!==null)td.className=t.unmet?'bad':'good';tr.append(td)}body.append(tr)}}
+ renderTrace(y)
  $('audit').textContent=y===0?'初期状態：食料・人口・工業製品を台帳に設定。':data.runs.every(x=>x.history[y].foodBalanceError===0&&x.history[y].tradeBalanceError===0)?'物資収支：全条件で一致。'+(data.experiment==='trade'?' 購買力監査：全条件で一致。':''):'収支エラー'
 }
 function options(){
