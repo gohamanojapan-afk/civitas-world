@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 244: food-backed merchant concessions, actual in-kind wages and freight, real Nile/Sahara sample achieved 28 cumulative rights and 245 worker-years but no aggregate population improvement; focused CI 13/13 and functional Pages succeeded",
+  "status": "Integrated 245: regional merchant warehouses, physically accounted reserves, paid public procurement and five-year annual paid reservation framework; focused local tests 76/76; remote real-geography and Pages pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3652,5 +3652,51 @@
         "conclusion": "Real geography now supports concessions and payment despite cashless goods-market barriers; 282 lots delivered, 245 worker-years. At year 20 Nile target region 2 venture workers, Sahara target region zero. Comparative yield and no full-reserve surplus are major recorded rejection reasons; no claim of population recovery."
       }
     }
+  },
+  "warehouseProcurement": {
+    "previousHead": "c5d0410075eaf369997f25338662c211e0c1ff74",
+    "mode": "warehouses",
+    "implementation": [
+      "One leased warehouse slot per geographic tile, up to four sites per merchant, reachable managed storage network. Dedicated persistent food accounts in existing conservation escrow map; household food not counted twice.",
+      "Actual voluntary household material equity contribution and retained merchant capital fund leases, maintenance and low-price grain purchases; preserve whole local annual reserve. Physical spoilage and weighted basis reduction.",
+      "Emergency public procurement before cash grants, from physically held stock at best landed unit offer; paid on delivery from actual same-sovereign treasury contributions; merchant bears inventory cost and pays actual route freight.",
+      "Private high-price release after ordinary commerce/public in-kind redistribution, restock only after release and existing food-backed concessions so no same-year roundtrip profit.",
+      "Five-year standing fixed-price supply framework after demonstrated public sale, yearly premium paid against actual next-year stock only. Exercise before spot offers, partial delivery after spoilage/physical capacity/treasury limits; unpaid yearly reservation expires.",
+      "UI warehouse, shipment profit, agreement and premium evidence; conservation and checkpoint validation."
+    ],
+    "assumptions": "Provisional: 8m kcal capacity, max 4 sites, four-hop route reach, lease 10 and upkeep 2 subunits, paid/unpaid storage loss 10%/30%, 10% markup, emergency ceiling 20% above destination local quote, cheap quote <=1, annual premium 5% of strike. Existing finished-good settlement unit split into 100 subunits; no separate gold/ore/resource-rights procurement settlement. Lease of existing storage space, not constructed warehouse labor model. Warehouse persistent physical stock in distinct conserved inTransit/escrow accounts, not household. Options are funded annual physical reservations in a 5-year framework, not unconditional multi-year delivery guarantees.",
+    "localVerification": {
+      "tests": 76,
+      "pass": 76,
+      "fail": 0,
+      "controlled": {
+        "initialPublicDeliveryKcal": 1000000,
+        "selectedWarehouse": "near",
+        "payment": 70,
+        "stockCost": 50,
+        "freight": 14,
+        "grossTransactionProfit": 6,
+        "initialMaintenance": 4,
+        "premium": 4,
+        "callReserved": 1000000,
+        "callSurviving": 900000,
+        "callPayment": 63,
+        "callStockCost": 45,
+        "callFreight": 22,
+        "callTransactionProfit": -4
+      },
+      "annualControlled": {
+        "years": 10,
+        "purchased": 31801776,
+        "sold": 17401776,
+        "closingStock": 8000000
+      },
+      "note": "Controlled fixtures with explicit opening endowments, not actual geography. Transaction profit excludes other inventory losses, leases, maintenance."
+    },
+    "pending": [
+      "Focused real geography 203-tile 20-year simulation, exact Pages, full numeric/browser CI",
+      "More than one competing owner per warehouse tile, longer-distance trade network, government procurement paid in distinct resource stocks/rights, wider treaty-authorized government aid and guaranteed replenishment investments",
+      "Economic diagnosis: no aggregate recovery in prior Integrated 244; avoid assuming actual procurement emerges from controlled tests"
+    ]
   }
 }

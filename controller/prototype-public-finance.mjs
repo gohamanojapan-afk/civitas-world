@@ -3,7 +3,7 @@
 // creation, no taxation of unadministered communities or occupied land.
 import {count} from '../engine/src/models/numeric.mjs'
 export const treasuryId=id=>'public-treasury:'+id
-export function beginPublicFinance(world,{food,goods,operations,reserveFor,predictedNeed,priceQuotes,scale}){
+export function beginPublicFinance(world,{food,goods,operations,reserveFor,predictedNeed,priceQuotes,scale,beforeGrants}){
  if(!world.prototypePublicFinance)return null
  const active=new Set((world.entities.nations??[]).filter(n=>n.status==='active').map(n=>n.id))
  const rows=new Map(),groups=new Map(),shipments=[],loans=structuredClone(world.publicLoans??[])
@@ -12,7 +12,7 @@ export function beginPublicFinance(world,{food,goods,operations,reserveFor,predi
  for(const t of world.tiles){
   const authority=t.legalOwnerId===t.effectiveControllerId&&active.has(t.legalOwnerId)?t.legalOwnerId:null
   const opening=count(goods.get(treasuryId(t.id)),'treasury opening')
-  const need=predictedNeed(t,reserveFor(t)),r={tileId:t.id,authorityId:authority,governorId:authority?'governor:'+t.id:null,treasuryOpening:opening,taxGoods:0,grantPaid:0,grantReceived:0,loanReceived:0,loanFunded:0,loanRepaid:0,loanRecovered:0,foodTax:0,foodAid:0,foodRequest:need,unmetRequest:need,treasuryClosing:opening}
+  const need=predictedNeed(t,reserveFor(t)),r={tileId:t.id,authorityId:authority,governorId:authority?'governor:'+t.id:null,treasuryOpening:opening,taxGoods:0,...(world.prototypeWarehouseProcurement?{procurementPaid:0,procurementFood:0,reservationPaid:0}:{}),grantPaid:0,grantReceived:0,loanReceived:0,loanFunded:0,loanRepaid:0,loanRecovered:0,foodTax:0,foodAid:0,foodRequest:need,unmetRequest:need,treasuryClosing:opening}
   rows.set(t.id,r)
   if(!authority)continue
   if(!groups.has(authority))groups.set(authority,[])
@@ -30,6 +30,7 @@ export function beginPublicFinance(world,{food,goods,operations,reserveFor,predi
   move(treasuryId(loan.borrowerTile),treasuryId(loan.lenderTile),amount)
   loan.outstanding-=amount;borrower.loanRepaid+=amount;lender.loanRecovered+=amount
  }
+ if(beforeGrants)beforeGrants(rows,groups)
  // Equal treatment: larger projected nutrition deficits are served first.
  // Grants are domestic treasury material transfers, not loans or new currency.
  for(const members of groups.values()){
@@ -38,7 +39,7 @@ export function beginPublicFinance(world,{food,goods,operations,reserveFor,predi
   let i=0
   for(const t of recipients){
    const r=rows.get(t.id),quote=priceQuotes.get(t.id).foodQuote
-   let need=Math.max(0,Math.ceil(r.foodRequest*quote*scale/base)-goods.get('goods:'+t.id))
+   let need=Math.max(0,Math.ceil(predictedNeed(t,reserveFor(t))*quote*scale/base)-goods.get('goods:'+t.id))
    while(need&&i<contributors.length){
     const donor=contributors[i],from=treasuryId(donor.id),amount=Math.min(need,goods.get(from))
     move(from,'goods:'+t.id,amount);rows.get(donor.id).grantPaid+=amount;r.grantReceived+=amount;need-=amount
@@ -54,7 +55,7 @@ export function beginPublicFinance(world,{food,goods,operations,reserveFor,predi
  for(const t of world.tiles){
   const r=rows.get(t.id)
   if(!r.authorityId||!r.foodRequest)continue
-  let need=Math.max(0,Math.ceil(r.foodRequest*priceQuotes.get(t.id).foodQuote*scale/base)-goods.get('goods:'+t.id))
+  let need=Math.max(0,Math.ceil(predictedNeed(t,reserveFor(t))*priceQuotes.get(t.id).foodQuote*scale/base)-goods.get('goods:'+t.id))
   if(!need)continue
   for(const id of [...t.neighbors].sort()){
    const b=by.get(id),l=rows.get(id)
@@ -124,7 +125,7 @@ export function validatePublicFinance(world,snapshot){
   const e=t.publicFinanceEvidence
   if(!e||e.year!==world.year||e.tileId!==t.id)throw Error('missing public finance evidence')
   for(const key of ['treasuryOpening','taxGoods','grantPaid','grantReceived','loanReceived','loanFunded','loanRepaid','loanRecovered','foodTax','foodAid','foodRequest','unmetRequest','treasuryClosing'])count(e[key],key)
-  if(e.treasuryClosing!==closing||e.treasuryOpening+e.taxGoods-e.grantPaid-e.loanFunded-e.loanRepaid+e.loanRecovered!==closing||e.foodTax!==(from.get(t.id)??0)||e.foodAid!==(to.get(t.id)??0)||(!e.authorityId&&(e.taxGoods||e.grantPaid||e.grantReceived||e.loanReceived||e.loanFunded||e.loanRepaid||e.loanRecovered||e.foodTax||e.foodAid)))throw Error('public finance balance mismatch')
+  if(e.treasuryClosing!==closing||e.treasuryOpening+e.taxGoods-e.grantPaid-(e.procurementPaid??0)-(e.reservationPaid??0)-e.loanFunded-e.loanRepaid+e.loanRecovered!==closing||e.foodTax!==(from.get(t.id)??0)||e.foodAid!==(to.get(t.id)??0)||(!e.authorityId&&(e.taxGoods||e.grantPaid||e.grantReceived||e.procurementPaid||e.procurementFood||e.reservationPaid||e.loanReceived||e.loanFunded||e.loanRepaid||e.loanRecovered||e.foodTax||e.foodAid)))throw Error('public finance balance mismatch')
   for(const k of ["loanReceived","loanFunded","loanRepaid","loanRecovered"])totals[k]+=BigInt(e[k]);totals.tax+=BigInt(e.taxGoods);totals.paid+=BigInt(e.grantPaid);totals.received+=BigInt(e.grantReceived);totals.foodTax+=BigInt(e.foodTax);totals.foodAid+=BigInt(e.foodAid)
  }
  const ids=new Set(world.tiles.map(t=>t.id)),keys=new Set();for(const loan of world.publicLoans??[]){if(keys.has(loan.id)||!ids.has(loan.lenderTile)||!ids.has(loan.borrowerTile)||loan.lenderAuthority===loan.borrowerAuthority||!count(loan.principal,"loan principal")||count(loan.outstanding,"loan outstanding")>loan.principal||!count(loan.year,"loan year")||loan.year>world.year)throw Error("invalid public loan");keys.add(loan.id)}

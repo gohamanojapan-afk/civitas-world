@@ -1,3 +1,4 @@
+import {createWarehouseMarket} from './prototype-warehouse-procurement.mjs'
 import {planMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {beginPublicFinance,finishPublicFinance} from './prototype-public-finance.mjs'
 import {transportEffortWeight,transportEffortScale} from './prototype-food-commerce.mjs'
@@ -128,7 +129,6 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
  const demandFor=(t,buffer)=>policy?.mode==='need-aware'?predictedNeed(t,buffer):Math.max(0,buffer-food.get(t.id))
  const totalForecastNeed=()=>world.tiles.reduce((n,t)=>n+BigInt(predictedNeed(t,reserveFor(t))),0n)
  const initialForecastNeed=audit&&policy?totalForecastNeed():null
- const publicPlan=beginPublicFinance(world,{food,goods,operations,reserveFor,predictedNeed,priceQuotes,scale})
  const remainingCapacity=(a,b)=>{
   const k=pair(a.id,b.id)
   if(!edgeCaps.has(k)){
@@ -139,6 +139,8 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
   const left=Math.max(0,edgeCaps.get(k)-(usedCapacity.get(k)??0))
   return network?Math.min(left,handling.routeLimit([a.id,b.id])):left
  }
+ const warehouseMarket=createWarehouseMarket(world,ledger,{food,goods,operations,handling,remainingCapacity,usedCapacity,informalGate,reserveFor,predictedNeed,priceQuotes})
+ const publicPlan=beginPublicFinance(world,{food,goods,operations,reserveFor,predictedNeed,priceQuotes,scale,beforeGrants:warehouseMarket?.procure})
  const controlled=t=>t.effectiveControllerId===undefined||t.effectiveControllerId===t.legalOwnerId
  const feeFor=id=>(priceQuotes?.get(id)?.serviceQuote??1)*scale
  const informalSurplus=t=>informalSellable(food.get(t.id),forecast.get(t.id)??0,reserveFor(t),informal.protectedShare)
@@ -345,9 +347,13 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
   }
  }
  finishPublicFinance(world,publicPlan,{food,goods,operations,reserveFor,predictedNeed,handling,remainingCapacity,usedCapacity,domesticLinks})
+ warehouseMarket?.releasePrivate()
  const venturePlan=planMerchantVentures(world,ledger,{food,goods,operations,handling,remainingCapacity,usedCapacity,informalGate,reserveFor,predictedNeed,priceQuotes,dailyEnergy,groups})
+ warehouseMarket?.restock()
+ warehouseMarket?.reserveNext(publicPlan)
+ const warehousePlan=warehouseMarket?.finish()
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
- return {operations,exchanges,food,...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
+ return {operations,exchanges,food,...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{

@@ -71,3 +71,22 @@ test('20-year real Nile/Sahara with food-backed merchant concessions',async()=>{
  }
  console.log(JSON.stringify({ventureComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,rights:s.world.merchantVentures.length,totals:strings(totals),diagnostics:strings(diagnostics),shortageTiles:s.world.tiles.filter(t=>t.annualFoodEvidence.unmet>0).length}}))
 })
+
+test('20-year real Nile/Sahara with merchant warehouses and public procurement',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const totals={},diagnostics={}
+ for(let y=1;y<=20;y++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  const w=s.world.warehouseEvidence
+  for(const a of w.warehouses){for(const k of ['purchased','purchaseCost','spoilage','spoilageCost','leasePaid','maintenancePaid','privateSold','publicSold','revenue','freight','stockCostSold'])add(totals,k,a.annual[k])}
+  for(const s of w.shipments){add(totals,s.kind+'Payment',s.payment);add(totals,s.kind+'Profit',s.profit);if(s.agreementId)add(totals,'optionDelivered',s.food)}
+  for(const p of w.premiums){add(totals,'premium',p.premium);add(totals,'reserved',p.quantity)}
+  for(const [k,v] of Object.entries(w.diagnostics))add(diagnostics,k,v)
+  const regions={}
+  for(const t of s.world.tiles){const label=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null;if(label){const r=regions[label]??={};add(r,'population',s.ledgerCheckpoint.state.population.get(t.id));add(r,'foodUnmet',t.annualFoodEvidence.unmet);add(r,'procurementFood',t.publicFinanceEvidence.procurementFood??0);add(r,'warehouseStock',s.ledgerCheckpoint.state.inTransit.get('merchant-warehouse:'+t.id))}}
+  if([1,5,10,20].includes(y))console.log(JSON.stringify({warehouseSample:{year:y,population:e.committed.population,food:e.committed.annualFood,warehouses:w.warehouses.length,owners:new Set(w.warehouses.map(x=>x.ownerTileId)).size,closingStock:w.warehouses.reduce((n,x)=>n+x.stock,0),agreements:w.agreements.length,totals:strings(totals),diagnostics:strings(diagnostics),regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
+ }
+ const w=s.world.warehouseEvidence
+ console.log(JSON.stringify({warehouseComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,warehouses:w.warehouses.length,owners:new Set(w.warehouses.map(x=>x.ownerTileId)).size,closingStock:w.warehouses.reduce((n,x)=>n+x.stock,0),agreements:w.agreements.length,totals:strings(totals),diagnostics:strings(diagnostics),shortageTiles:s.world.tiles.filter(t=>t.annualFoodEvidence.unmet>0).length}}))
+})
