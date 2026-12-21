@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 245: regional merchant warehouses, physically accounted reserves, paid public procurement and five-year annual paid reservation framework; focused local tests 76/76; remote real-geography and Pages pending",
+  "status": "Integrated 245: conserved merchant warehouses, public procurement and paid food reservations; focused CI 18/18, functional Pages succeeded. Real Nile/Sahara 20-year trial formed 12 warehouses (11 firms), private stock sales 6.76m kcal, but no public orders or options and no population recovery.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3694,9 +3694,280 @@
       "note": "Controlled fixtures with explicit opening endowments, not actual geography. Transaction profit excludes other inventory losses, leases, maintenance."
     },
     "pending": [
-      "Focused real geography 203-tile 20-year simulation, exact Pages, full numeric/browser CI",
+      "Browser and full numerical CI results; further real-world procurement and viable reserve economics",
       "More than one competing owner per warehouse tile, longer-distance trade network, government procurement paid in distinct resource stocks/rights, wider treaty-authorized government aid and guaranteed replenishment investments",
       "Economic diagnosis: no aggregate recovery in prior Integrated 244; avoid assuming actual procurement emerges from controlled tests"
-    ]
+    ],
+    "verified": {
+      "commit": "55a84ad44621c1d589bb6c5a88b49d98a7b130c8",
+      "focused": {
+        "run": 50714894679,
+        "pass": 18,
+        "fail": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "run": 50714892595,
+        "conclusion": "success"
+      },
+      "browser": {
+        "run": 50714894737,
+        "status": "in_progress"
+      },
+      "numerical": {
+        "run": 50714894854,
+        "status": "in_progress"
+      },
+      "scenario": {
+        "tiles": 203,
+        "years": 20,
+        "population": "5959",
+        "warehouses": 12,
+        "owners": 11,
+        "closingStock": 36024,
+        "agreements": 0,
+        "totals": {
+          "purchased": "11789576",
+          "purchaseCost": "365",
+          "spoilage": "4993133",
+          "spoilageCost": "65",
+          "leasePaid": "120",
+          "maintenancePaid": "86",
+          "privateSold": "6760419",
+          "publicSold": "0",
+          "revenue": "1434",
+          "freight": "1106",
+          "stockCostSold": "269",
+          "privatePayment": "1434",
+          "privateProfit": "59"
+        },
+        "diagnostics": {
+          "public-no-budget": "6",
+          "restock-no-cheap-surplus": "3702",
+          "restock-no-demand-signal": "111",
+          "restocked": "41",
+          "restock-no-capital": "30",
+          "private-delivered": "54",
+          "margin": "21",
+          "payment": "212"
+        },
+        "shortageTiles": 184
+      },
+      "samples": [
+        {
+          "year": 1,
+          "population": "18599",
+          "food": {
+            "demand": "16077600000",
+            "harvest": "5129747002",
+            "consumed": "2767080645",
+            "unmet": "13310519355",
+            "discarded": "125996665",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "1315"
+          },
+          "warehouses": 0,
+          "owners": 0,
+          "closingStock": 0,
+          "agreements": 0,
+          "totals": {},
+          "diagnostics": {
+            "public-no-budget": "6",
+            "restock-no-cheap-surplus": "203"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "827",
+              "foodUnmet": "641519939",
+              "procurementFood": "0",
+              "warehouseStock": "0"
+            },
+            "Nile": {
+              "population": "846",
+              "foodUnmet": "423867634",
+              "procurementFood": "0",
+              "warehouseStock": "0"
+            }
+          }
+        },
+        {
+          "year": 5,
+          "population": "13652",
+          "food": {
+            "demand": "11628936000",
+            "harvest": "3129177405",
+            "consumed": "2708463399",
+            "unmet": "8920472601",
+            "discarded": "333936686",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "877"
+          },
+          "warehouses": 11,
+          "owners": 10,
+          "closingStock": 3572654,
+          "agreements": 0,
+          "totals": {
+            "purchased": "8725540",
+            "purchaseCost": "321",
+            "spoilage": "612007",
+            "spoilageCost": "12",
+            "leasePaid": "110",
+            "maintenancePaid": "48",
+            "privateSold": "4540879",
+            "publicSold": "0",
+            "revenue": "1117",
+            "freight": "850",
+            "stockCostSold": "223",
+            "privatePayment": "1117",
+            "privateProfit": "44"
+          },
+          "diagnostics": {
+            "public-no-budget": "6",
+            "restock-no-cheap-surplus": "942",
+            "restock-no-demand-signal": "21",
+            "restocked": "32",
+            "restock-no-capital": "15",
+            "private-delivered": "39",
+            "margin": "21",
+            "payment": "6"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "583",
+              "foodUnmet": "446742378",
+              "procurementFood": "0",
+              "warehouseStock": "0"
+            },
+            "Nile": {
+              "population": "715",
+              "foodUnmet": "274010339",
+              "procurementFood": "0",
+              "warehouseStock": "378334"
+            }
+          }
+        },
+        {
+          "year": 10,
+          "population": "9843",
+          "food": {
+            "demand": "8274816000",
+            "harvest": "3100706140",
+            "consumed": "2622258913",
+            "unmet": "5652557087",
+            "discarded": "406319848",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "521"
+          },
+          "warehouses": 12,
+          "owners": 11,
+          "closingStock": 1274747,
+          "agreements": 0,
+          "totals": {
+            "purchased": "11789576",
+            "purchaseCost": "365",
+            "spoilage": "3754410",
+            "spoilageCost": "56",
+            "leasePaid": "120",
+            "maintenancePaid": "86",
+            "privateSold": "6760419",
+            "publicSold": "0",
+            "revenue": "1434",
+            "freight": "1106",
+            "stockCostSold": "269",
+            "privatePayment": "1434",
+            "privateProfit": "59"
+          },
+          "diagnostics": {
+            "public-no-budget": "6",
+            "restock-no-cheap-surplus": "1862",
+            "restock-no-demand-signal": "51",
+            "restocked": "41",
+            "restock-no-capital": "20",
+            "private-delivered": "54",
+            "margin": "21",
+            "payment": "72"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "392",
+              "foodUnmet": "286486375",
+              "procurementFood": "0",
+              "warehouseStock": "0"
+            },
+            "Nile": {
+              "population": "622",
+              "foodUnmet": "180653401",
+              "procurementFood": "0",
+              "warehouseStock": "321266"
+            }
+          }
+        },
+        {
+          "year": 20,
+          "population": "5959",
+          "food": {
+            "demand": "4912776000",
+            "harvest": "3066807063",
+            "consumed": "2519751713",
+            "unmet": "2393024287",
+            "discarded": "493616840",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "231"
+          },
+          "warehouses": 12,
+          "owners": 11,
+          "closingStock": 36024,
+          "agreements": 0,
+          "totals": {
+            "purchased": "11789576",
+            "purchaseCost": "365",
+            "spoilage": "4993133",
+            "spoilageCost": "65",
+            "leasePaid": "120",
+            "maintenancePaid": "86",
+            "privateSold": "6760419",
+            "publicSold": "0",
+            "revenue": "1434",
+            "freight": "1106",
+            "stockCostSold": "269",
+            "privatePayment": "1434",
+            "privateProfit": "59"
+          },
+          "diagnostics": {
+            "public-no-budget": "6",
+            "restock-no-cheap-surplus": "3702",
+            "restock-no-demand-signal": "111",
+            "restocked": "41",
+            "restock-no-capital": "30",
+            "private-delivered": "54",
+            "margin": "21",
+            "payment": "212"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "176",
+              "foodUnmet": "126186930",
+              "procurementFood": "0",
+              "warehouseStock": "0"
+            },
+            "Nile": {
+              "population": "550",
+              "foodUnmet": "76338501",
+              "procurementFood": "0",
+              "warehouseStock": "9078"
+            }
+          }
+        }
+      ],
+      "comparison": {
+        "priorPopulation": 5959,
+        "newPopulation": 5959,
+        "priorShortageTiles": 184,
+        "newShortageTiles": 184,
+        "privateDeliveryTransactions": 54,
+        "netRecognizedStockTradingResultSubunits": -212,
+        "conclusion": "Warehouses emerge without controlled endowments, private reserve release occurs, but 4,993,133 kcal spoilage; 36,024 kcal closing stock; no procurement or paid reservations. Gross transaction profit 59 subunits, less spoilage cost 65, leases 120 and maintenance 86 = -212 recognized trading result; actual equity/other commodity revenue separate. Diagnose public request jurisdiction/budget, replenishment startup capital, stock loss and storage economics. Cost basis proportional allocation rounds down to settlement subunits and can overstate per-unit cost in tiny residual stocks; refine precision before relying on these profit estimates."
+      }
+    }
   }
 }
