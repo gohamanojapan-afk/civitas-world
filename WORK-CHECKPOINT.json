@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 251 verified: exact purchasing-power reconciliation by actual annual journal stage, 98/98 local, 39/39 focused CI, browser and Pages success; real 203-tile 20y behavior unchanged 6255 population/184 shortages/B-standard 81,834,363 kcal. 18 adjacent deficit tiles spend all 1800 subunits year1; zero closing and no goods production at years 1,2,3,5,10,20; Y2 receives/spends 2105 and Y3 395 but net zero. All observed material goods production occurs in surplus cohort. Next release unproductive crop labor only where verified zero output / fund profitable export orders, test actual income and avoid money creation.",
+  "status": "Integrated 252: conservative crop labor release implemented, local 100/100, controlled zero-yield mine fixture creates actual goods and next-year imports; remote 203-tile comparative test and Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -19078,6 +19078,35 @@
       "Implement and verify productive labor reallocation: detect physically zero or very low crop return using actual planned water/yield, preserve all worthwhile labor and fish, allow idle workers to take actual paying export/processing/transport jobs. Do not guarantee employment or create money just from freeing workers; test exact labor and crop conservation and compare 203-tile results.",
       "Diagnose commodity order creation, local raw materials and demand/funding in food-surplus buyers; trial order and wage paid from real buyer/merchant funds, with contracts and actual exports. Consider government/merchant-funded targeted food assistance using existing treasury assets and route eligibility. Separate local household clearing from new external income.",
       "Expand connected corridor controls; journey loss and actual preserved/premium food physical recipes (salt/spice/sugar) remain next economy modules."
+    ]
+  },
+  "productiveLabor": {
+    "status": "pending remote verification",
+    "previousHead": "e6fc1aaff347d95bfec6a7416db2c8da982ca8df",
+    "mode": "productiveLaborPolicy:conservative (optional seasonal market; existing saves retain original behavior)",
+    "implementation": [
+      "Use existing SM04 planned crop output and fishing output; exact zero crop candidate permits area zero, preserve fish. For actual basin water allocation only, approximate saturated area from existing water demand/availability and non-water input factor; round up to whole worker area. Recalculate production and water across entire active world; accept only if every tile's integer harvest not lower and fish unchanged; rollback fixed-water then zero-crop cuts if necessary. Do not reduce productive rain-only/proxy river cropland by this rule.",
+      "Re-use existing local labor budget and funded harvest trade trial. Released workers available for existing extraction, industrial recipes, available commodity orders, transport, other sectors; actual work only, no arbitrary employment or cash, remaining unused workers stay unassigned. Compare protected initial vs optimized crop before separate existing funded trade reallocation.",
+      "Optional onEmergence diagnostic from planner, counts released worker-years and per-tile reason. New browser classified market experiment opts in; no automatic saved world migration. Checkpoint validates marker."
+    ],
+    "local": {
+      "passed": 100,
+      "failed": 0,
+      "controlled": {
+        "released": 100,
+        "harvestBefore": 460000000,
+        "harvestAfter": 460000000,
+        "controlFarm": 100,
+        "controlIndustry": 0,
+        "controlGoods": 0,
+        "optimizedFarm": 0,
+        "optimizedIndustry": 2,
+        "optimizedGoodsSubunits": 200,
+        "nextYearImportsKcal": 4564600
+      }
+    },
+    "limitations": [
+      "Controlled mine deliberately placed in dry synthetic origin; no invented mines in real geography. Saturation area rule is for existing fixed-basin water only; no decrease for genuinely productive low-yield rainfed farms yet. Full actual real sample pending. Labor release not equivalent to employment."
     ]
   }
 }

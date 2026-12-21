@@ -1,3 +1,4 @@
+import {validateProductiveLaborPolicy} from './prototype-productive-labor.mjs'
 import {auditPurchasingPower} from './prototype-purchasing-power-audit.mjs'
 import {planHarvestMarket} from './prototype-harvest-market.mjs'
 import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
@@ -61,6 +62,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateFoodClassification(world,before,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
  validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)
+ validateProductiveLaborPolicy(world,state.scenario?.settings?.productiveLaborPolicy??'legacy')
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')

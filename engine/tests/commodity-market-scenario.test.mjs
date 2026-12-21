@@ -192,3 +192,33 @@ test('20-year real Nile/Sahara: actual post-harvest private food deals',async()=
  }
  console.log(JSON.stringify({seasonalComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,shortageTiles:e.committed.annualFood.shortageTiles,totals:strings(totals)}}))
 })
+
+test('20-year real Nile/Sahara: conservative crop labor release and actual purchasing power',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const cumulative={},releasedTiles=new Set()
+ for(let y=1;y<=20;y++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  const p=e.productiveLabor
+  assert.ok(BigInt(p.harvestAfter)>=BigInt(p.harvestBefore));assert.equal(p.releasedWorkers,p.rows.reduce((n,r)=>n+r.released,0))
+  p.rows.forEach(r=>releasedTiles.add(r.id))
+  add(cumulative,'releasedWorkerYears',p.releasedWorkers);add(cumulative,'releasedZeroCropWorkerYears',p.zeroCropWorkers);add(cumulative,'releasedFixedWaterWorkerYears',p.fixedWaterWorkers)
+  validateClassifiedFoodMarket(s.world,'seasonal');validateLocalHouseholdEconomy(s.world,s.ledgerCheckpoint.state);validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate')
+  const groups={}
+  const a=e.harvestMarket,adjacent=new Set(a.selection.adjacent),freed=new Set(p.rows.map(r=>r.id)),inv=s.ledgerCheckpoint.state.industrialInventory
+  for(const t of s.world.tiles){
+   const id=t.id,l=t.localEconomyEvidence,c=t.classifiedFoodMarketEvidence,f=t.annualFoodEvidence
+   for(const x of c.classes){add(cumulative,x.name+'_sold',x.sold);add(cumulative,x.name+'_harvestSold',x.harvestSold)}
+   add(cumulative,'goodsProduced',l.goodsProduced)
+   for(const name of ['all',...(adjacent.has(id)?['adjacent-deficit']:[]),...(freed.has(id)?['released-this-year']:[]),...(t.referenceRegionId==='region:873'?['Nile']:t.referenceRegionId==='region:3086'?['Sahara']:[])]){
+    const g=groups[name]??={tiles:0,population:0,harvest:0n,unmet:0n,goods:0n,goodsProduced:0n,farm:0,extraction:0,industry:0,transport:0,commodityProduction:0,commodityTransport:0,remaining:0,imports:0n}
+    g.tiles++;g.population+=s.ledgerCheckpoint.state.population.get(id)
+    for(const k of ['farm','extraction','industry','transport','commodityProduction','commodityTransport','remaining'])g[k]+=l[k]
+    for(const k of ['harvest','unmet','imports'])add(g,k,f[k])
+    add(g,'goods',inv.get('goods:'+id));add(g,'goodsProduced',l.goodsProduced)
+   }
+  }
+  if([1,2,3,5,10,20].includes(y))console.log(JSON.stringify({productiveSample:{year:y,population:e.committed.population,food:e.committed.annualFood,released:{workers:p.releasedWorkers,zero:p.zeroCropWorkers,fixedWater:p.fixedWaterWorkers,tiles:p.releasedTiles,harvestBefore:p.harvestBefore,harvestAfter:p.harvestAfter,regions:Object.fromEntries(['region:873','region:3086'].map(id=>[id,p.rows.filter(r=>r.referenceRegionId===id).reduce((n,r)=>n+r.released,0)]))},cumulative:strings(cumulative),groups:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,Object.fromEntries(Object.entries(v).map(([p,n])=>[p,typeof n==='bigint'?n.toString():n]))])),adjacentOpportunities:a.opportunities,adjacentNoFunds:a.overlappingBlockers['no-payment-goods']??0,harvestKcal:a.actualKcal}}))
+ }
+ console.log(JSON.stringify({productiveComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,food:e.committed.annualFood,releasedTiles:releasedTiles.size,cumulative:strings(cumulative)}}))
+})

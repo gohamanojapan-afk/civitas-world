@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import {conservativeCropAreaCap,harvestPreserved} from '../../controller/prototype-productive-labor.mjs'
 import {auditPurchasingPower} from '../../controller/prototype-purchasing-power-audit.mjs'
 import assert from 'node:assert/strict'
 import {createClassifiedFoodMarket,foodMarketSettings,oneFoodLot,validateClassifiedFoodMarket} from '../../controller/prototype-classified-food-market.mjs'
@@ -134,4 +135,48 @@ test('purchasing-power reconciliation distinguishes relocated assets, real produ
  assert.equal(o.stages.at(-1).paid,'25');assert.equal(o.stages.at(-1).received,'25');assert.equal(o.closing,'130')
  const forged=ledger.snapshot();forged.industrialInventory.set('goods:buyer',11)
  assert.throws(()=>auditPurchasingPower(world,before,forged,stages,selection),/final ledger mismatch/)
+})
+
+test('zero-yield crop workers enter physical industry without losing food',()=>{
+ const tiles=ids.map((id,i)=>({id,areaKm2:1000,lat:0,lon:i*.01,regionId:'r',neighbors:ids.filter(x=>x!==id),legalOwnerId:null,effectiveControllerId:null}))
+ const climates={origin:{annualTemperatureC:20,annualPrecipitationMm:2000},buyer:{annualTemperatureC:35,annualPrecipitationMm:0}}
+ const geo={earth:{source:'classified-market-fixture',tiles,regions:[{id:'r',tileIds:ids}]},runtime:{tile:id=>({surfaceFractions:id==='origin'?{landFraction:.75,lakeFraction:.25}:{landFraction:1},climate:climates[id]}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>({area:s.cultivatedKm2,fertility:s.fertility,potentialYield:f(null,{climate:climates[id]}).potentialYieldPerKm2,temperatureSuitability:1})}}
+ const settings={activeTiles:2,international:true,domesticTrade:true,communityTrade:true,regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',settlementGoodsScale:100,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',warehouseProcurementPolicy:'warehouses',productiveInvestment:true,initialAgeProfile:'founders20',initialPopulation:100,majorEvents:false,potentialYieldPerKm2:2e9,waterSupplyPolicy:'rain-only',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal'}
+ let s=initializeScenarioState(geo,settings)
+ const opening=structuredClone(s.ledgerCheckpoint.state);for(const id of ids)opening.food.set(id,0);opening.industrialInventory.set('goods:buyer',0)
+ s.ledgerCheckpoint=new ConservationLedger(opening).checkpoint();delete s.world.prototypeFoodClassification;initializeFoodClassification(s.world,opening)
+
+ // Synthetic mine explicitly placed in food-poor tile; real geography is
+ // not assigned fictitious mines by the conservative labor policy.
+ s.world.mineralDeposits[0].tileId='buyer'
+ const control=structuredClone(s),optimized=structuredClone(s)
+ optimized.scenario.settings.productiveLaborPolicy='conservative'
+ optimized.world.prototypeProductiveLabor={version:1,mode:'conservative'}
+ const plan=planScenarioYear(optimized,geo),oldPlan=planScenarioYear(control,geo)
+ assert.ok(oldPlan.requests.find(r=>r.id==='buyer').input.area>0)
+ assert.equal(plan.requests.find(r=>r.id==='buyer').input.area,0)
+ assert.equal(plan.productiveLabor.releasedTiles,1)
+ assert.equal(plan.productiveLabor.harvestBefore,plan.productiveLabor.harvestAfter)
+ let audit
+ const a=advanceScenarioState(control,geo,1),b=advanceScenarioState(optimized,geo,1,{onEmergence:x=>{audit=x}})
+ const tile=(x,id)=>x.world.tiles.find(t=>t.id===id),av=tile(a,'buyer'),bv=tile(b,'buyer')
+ assert.equal(av.annualFoodEvidence.harvest,bv.annualFoodEvidence.harvest)
+ assert.equal(bv.localEconomyEvidence.farm,0);assert.ok(bv.localEconomyEvidence.industry>0)
+ assert.ok(bv.localEconomyEvidence.goodsProduced>av.localEconomyEvidence.goodsProduced)
+ assert.ok(b.ledgerCheckpoint.state.industrialInventory.get('goods:buyer')>0)
+ assert.equal(audit.productiveLabor.releasedWorkers,av.localEconomyEvidence.farm)
+ const saved=decodeAnnualCheckpoint(encodeAnnualCheckpoint(b))
+ const next=advanceScenarioState(saved,geo,1)
+ assert.ok(tile(next,'buyer').annualFoodEvidence.imports>0)
+ validateClassifiedFoodMarket(next.world,'seasonal');validateFoodClassification(next.world,next.ledgerCheckpoint.state,'climate')
+ console.log(JSON.stringify({productiveControlled:{released:plan.productiveLabor.releasedWorkers,harvestBefore:plan.productiveLabor.harvestBefore,harvestAfter:plan.productiveLabor.harvestAfter,control:{farm:av.localEconomyEvidence.farm,industry:av.localEconomyEvidence.industry,goodsProduced:av.localEconomyEvidence.goodsProduced,goods:a.ledgerCheckpoint.state.industrialInventory.get('goods:buyer')},optimized:{farm:bv.localEconomyEvidence.farm,industry:bv.localEconomyEvidence.industry,goodsProduced:bv.localEconomyEvidence.goodsProduced,goods:b.ledgerCheckpoint.state.industrialInventory.get('goods:buyer')},nextYearImports:tile(next,'buyer').annualFoodEvidence.imports}}))
+})
+test('fixed-basin water cap is conservative; positive rain-only crop stays allocated and loss rolls back',()=>{
+ const base={input:{area:1,waterAvailable:100,waterDemand:1000,inputs:{labor:1,seed:1,energy:1,materials:1}},harvest:1000,fishing:0,basinAllocated:true,areaPerWorker:.02}
+ assert.deepEqual(conservativeCropAreaCap(base),{area:.1,reason:'fixed-water'})
+ assert.equal(conservativeCropAreaCap({...base,basinAllocated:false}),null)
+ assert.deepEqual(conservativeCropAreaCap({...base,harvest:4,fishing:4}),{area:0,reason:'zero-crop'})
+ const plan=amount=>({harvests:new Map([['x',{amount,fishing:4}]])})
+ assert.equal(harvestPreserved(plan(100),plan(99)),false)
+ assert.equal(harvestPreserved(plan(100),plan(100)),true)
 })

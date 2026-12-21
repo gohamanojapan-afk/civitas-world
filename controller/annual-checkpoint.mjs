@@ -1,3 +1,4 @@
+import {validateProductiveLaborPolicy} from './prototype-productive-labor.mjs'
 import {validateClassifiedFoodMarket} from './prototype-classified-food-market.mjs'
 import {validateFoodClimate} from './prototype-food-climate.mjs'
 import {validateFoodClassification} from './prototype-food-classification.mjs'
@@ -57,6 +58,7 @@ function validateState(state){
  validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
  validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)
+ validateProductiveLaborPolicy(world,state.scenario?.settings?.productiveLaborPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)

@@ -1,3 +1,4 @@
+import {conservativeCropAreaCap,harvestPreserved,summarizeProductiveLabor,validateProductiveLaborPolicy} from './prototype-productive-labor.mjs'
 import {planHarvestMarket,harvestTradeReserve} from './prototype-harvest-market.mjs'
 import {foodMarketSettings,validateClassifiedFoodMarket} from './prototype-classified-food-market.mjs'
 import {initializeFoodClimate,validateFoodClimate,climateOpening,fishingWorkers,fishingProduction} from './prototype-food-climate.mjs'
@@ -29,7 +30,7 @@ import {terrainDifficulty,roadFundId} from './prototype-corridor-commerce.mjs'
 import {count,fraction,nonnegative} from '../engine/src/models/numeric.mjs'
 // Explicit provisional demonstration policy, not historical measurements.
 // Reference climate and area are inputs to this scenario only.
-const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',foodClassificationPolicy:'legacy',foodMarketPolicy:'legacy',foodCommercePolicy:'network',localCommercePolicy:'legacy',regionalPricePolicy:'legacy',informalTradePolicy:'legacy',corridorTradePolicy:'legacy',corridorMaxHops:4,corridorFreightRate:.1,corridorRoadShare:.2,settlementGoodsScale:1,householdEconomyPolicy:'legacy',commodityMarketPolicy:'legacy',publicFinancePolicy:'legacy',merchantVenturePolicy:'legacy',warehouseProcurementPolicy:'legacy',householdRetailRate:.1,householdRetailKcalPerWorker:10000000,householdServiceDaysPerResident:2,householdServiceGoodsPerDay:.01,householdGoodsUsePerResident:.005,informalProtectedShare:.25,informalHandlingShare:.5,informalTransportRate:.1,informalPriceFeedback:.3,informalFrontierTrust:.25,regionalPriceSpeed:.5,regionalPriceInventoryWeight:.2,regionalPriceTransactionWeight:.15,regionalMinPrice:.125,regionalMaxPrice:8,regionalServiceCostFactor:1,regionalMaxServiceGoods:8,localCommerceTrust:.25,frontierCommerceTrust:.5,merchantMaxHops:3,commerceForecastShare:.85,commercePerWorkingAgeKcal:120000,commerceMaxKcalPerGoods:1000000,commerceDistanceKmScale:100,vitalRatesPolicy:'age-specific',waterSupplyPolicy:'river-proxy',riverRunoffShare:.05,riverWithdrawableShare:.1,riverPrimitiveAccess:.65,foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
+const DEFAULT=Object.freeze({seed:42,initialPopulation:100,initialAgeProfile:'distributed',foodClassificationPolicy:'legacy',foodMarketPolicy:'legacy',productiveLaborPolicy:'legacy',foodCommercePolicy:'network',localCommercePolicy:'legacy',regionalPricePolicy:'legacy',informalTradePolicy:'legacy',corridorTradePolicy:'legacy',corridorMaxHops:4,corridorFreightRate:.1,corridorRoadShare:.2,settlementGoodsScale:1,householdEconomyPolicy:'legacy',commodityMarketPolicy:'legacy',publicFinancePolicy:'legacy',merchantVenturePolicy:'legacy',warehouseProcurementPolicy:'legacy',householdRetailRate:.1,householdRetailKcalPerWorker:10000000,householdServiceDaysPerResident:2,householdServiceGoodsPerDay:.01,householdGoodsUsePerResident:.005,informalProtectedShare:.25,informalHandlingShare:.5,informalTransportRate:.1,informalPriceFeedback:.3,informalFrontierTrust:.25,regionalPriceSpeed:.5,regionalPriceInventoryWeight:.2,regionalPriceTransactionWeight:.15,regionalMinPrice:.125,regionalMaxPrice:8,regionalServiceCostFactor:1,regionalMaxServiceGoods:8,localCommerceTrust:.25,frontierCommerceTrust:.5,merchantMaxHops:3,commerceForecastShare:.85,commercePerWorkingAgeKcal:120000,commerceMaxKcalPerGoods:1000000,commerceDistanceKmScale:100,vitalRatesPolicy:'age-specific',waterSupplyPolicy:'river-proxy',riverRunoffShare:.05,riverWithdrawableShare:.1,riverPrimitiveAccess:.65,foodStoragePolicy:'bounded',foodStorageYears:2,foodSpoilageRate:.1,farmAreaPolicy:'labor-limited',farmAreaPerWorkingAgeKm2:.005,cultivatedFraction:.002,forestFraction:.1,fertility:.5,potentialYieldPerKm2:2e9,dailyEnergy:2200,birthRate:.04,baseMortality:.006,shortageMortality:.08,forestCapacity:100,initialOre:100,annualExtraction:2,peaceVerified:true,currencyEligible:false,commodityMoney:false,communityEnterprise:false,commodityBanking:false,stateFormationReview:true,majorEvents:true,activeTiles:2,international:false,domesticTrade:false,communityTrade:false,genesis:false,globalSpread:false,warEffects:false,allHabitable:false,geographicEconomy:false,settlementDevelopment:false,populationMobility:false,scienceDevelopment:false,productiveInvestment:false,civilizationDevelopment:false})
 function config(input={}){
  if(Object.keys(input).some(k=>!Object.hasOwn(DEFAULT,k)))throw new RangeError('unknown scenario setting')
  const p={...DEFAULT,...input}
@@ -37,6 +38,7 @@ function config(input={}){
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
  if(p.activeTiles<2||p.activeTiles>29136||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
  if(!['legacy','classified','seasonal'].includes(p.foodMarketPolicy)||p.foodMarketPolicy!=='legacy'&&(p.foodClassificationPolicy!=='climate'||p.regionalPricePolicy!=='adaptive'))throw RangeError('classified food market policy')
+ if(!['legacy','conservative'].includes(p.productiveLaborPolicy)||p.productiveLaborPolicy==='conservative'&&p.foodMarketPolicy!=='seasonal')throw RangeError('productive labor requires seasonal market')
  if(p.foodMarketPolicy==='seasonal'&&p.informalTradePolicy!=='adjacent')throw RangeError('harvest market requires adjacent informal trade')
  if(!['legacy','graded','climate'].includes(p.foodClassificationPolicy)||p.foodClassificationPolicy==='climate'&&(p.householdEconomyPolicy!=='circulation'||p.foodStoragePolicy!=='bounded'))throw new RangeError('food classification policy')
  if(!['legacy','need-aware','network'].includes(p.foodCommercePolicy))throw new RangeError('food commerce policy')
@@ -141,6 +143,7 @@ export function initializeScenarioState(geography,settings={}, {sampleReferenceR
  if(p.foodClassificationPolicy!=='legacy')initializeFoodClassification(world,ledger.snapshot())
  if(p.foodClassificationPolicy==='climate')initializeFoodClimate(world,geography)
  if(p.foodMarketPolicy!=='legacy')world.prototypeClassifiedFoodMarket=foodMarketSettings(p.foodMarketPolicy==='seasonal')
+ if(p.productiveLaborPolicy==='conservative')world.prototypeProductiveLabor={version:1,mode:'conservative'}
  return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source}}
 }
 export function planScenarioYear(state,geography){
@@ -151,6 +154,7 @@ export function planScenarioYear(state,geography){
  validateFoodClassification(state.world,ledger,p.foodClassificationPolicy)
  validateFoodClimate(state.world,p.foodClassificationPolicy)
  validateClassifiedFoodMarket(state.world,p.foodMarketPolicy)
+ validateProductiveLaborPolicy(state.world,p.productiveLaborPolicy)
  const climate=climateOpening(state.world,ledger)
  if(!!state.world.prototypeHouseholdEconomy!==(p.householdEconomyPolicy==='circulation'))throw new RangeError('scenario household economy mismatch')
  if(!!state.world.prototypeWarehouseProcurement!==(p.warehouseProcurementPolicy==='warehouses'))throw new RangeError('scenario warehouse procurement mismatch')
@@ -170,14 +174,14 @@ export function planScenarioYear(state,geography){
  let sharedLabor=state.world.prototypeHouseholdEconomy?localLaborBudget(state.world,groups,[...(barter.exchanges??[]),...(barter.publicPlan?.shipments??[]),...(barter.warehousePlan?.shipments??[]),...(barter.venturePlan?.deliveries??[]),...(barter.venturePlan?.carrierShipments??[])]):null
  reserveVentureWorkers(sharedLabor,barter.venturePlan)
  const beforeFarm=barter.harvestEdges?structuredClone(sharedLabor):null
- function agriculturePlan(reserves=new Map()){
+ function agriculturePlan(reserves=new Map(),areaCaps=new Map()){
  if(beforeFarm)sharedLabor=structuredClone(beforeFarm)
  const fishing=new Map()
  const farmAreas=new Map(state.world.tiles.map(t=>{
   if(!sharedLabor)return [t.id,effectiveFarmArea(t.historicalLandKm2,p.cultivatedFraction,groupsByTile.get(t.id)??[],p.farmAreaPolicy,p.farmAreaPerWorkingAgeKm2)]
   const l=sharedLabor.get(t.id)
   if(state.world.prototypeFoodClimate){const n=fishingWorkers(t.foodClimate,l.remaining);fishing.set(t.id,n);takeLocalLabor(l,'farm',n)}
-  const area=householdFarmArea(t,t.historicalLandKm2*p.cultivatedFraction,l.remaining-(reserves.get(t.id)??0),p.farmAreaPerWorkingAgeKm2,migration.population.get(t.id)*p.dailyEnergy*360,!!state.world.prototypePublicFinance)
+  const area=Math.min(areaCaps.get(t.id)?.area??Infinity,householdFarmArea(t,t.historicalLandKm2*p.cultivatedFraction,l.remaining-(reserves.get(t.id)??0),p.farmAreaPerWorkingAgeKm2,migration.population.get(t.id)*p.dailyEnergy*360,!!state.world.prototypePublicFinance))
   takeLocalLabor(l,'farm',farmLaborRequirement(area,p.farmAreaPerWorkingAgeKm2));return [t.id,area]
  }))
  const basin=planGeographicWater(state.world,geography,p,farmAreas)
@@ -196,7 +200,25 @@ export function planScenarioYear(state,geography){
  }
  return {fishing,basin,river,agriculture,harvests}
  }
- let productionPlan=agriculturePlan()
+ let productionPlan=agriculturePlan(),productiveLabor=null,areaCaps=new Map()
+ if(p.productiveLaborPolicy==='conservative'){
+  const initial=productionPlan
+  for(const t of state.world.tiles){
+   const h=initial.harvests.get(t.id),c=conservativeCropAreaCap({input:initial.agriculture.get(t.id).input,harvest:h.amount,fishing:h.fishing,basinAllocated:initial.basin.volumes.has(t.id),areaPerWorker:p.farmAreaPerWorkingAgeKm2})
+   if(c)areaCaps.set(t.id,c)
+  }
+  if(areaCaps.size){
+   productionPlan=agriculturePlan(new Map(),areaCaps)
+   if(!harvestPreserved(initial,productionPlan)){
+    // Conservative rollback: abandon fixed-water cuts if any tile loses
+    // a single kcal, then try zero-crop cuts only, otherwise restore baseline.
+    areaCaps=new Map([...areaCaps].filter(([,c])=>c.reason==='zero-crop'))
+    productionPlan=agriculturePlan(new Map(),areaCaps)
+    if(!harvestPreserved(initial,productionPlan)){areaCaps.clear();productionPlan=agriculturePlan()}
+   }
+  }
+  productiveLabor=summarizeProductiveLabor(initial,productionPlan,areaCaps,state.world.tiles,p.farmAreaPerWorkingAgeKm2)
+ }
  if(barter.harvestEdges?.length){
   // A tentative market on a detached ledger asks how much affordable
   // transport work would actually be hired. No speculative food or income
@@ -213,7 +235,7 @@ export function planScenarioYear(state,geography){
    const old=sharedLabor.get(id),needed=Math.max(0,l.transport-old.transport-old.remaining)
    if(needed)reserves.set(id,needed)
   }
-  if(reserves.size)productionPlan=agriculturePlan(reserves)
+  if(reserves.size)productionPlan=agriculturePlan(reserves,areaCaps)
  }
  const {fishing,basin,river,agriculture,harvests}=productionPlan
  const seasonal=barter.harvestEdges?planHarvestMarket(state.world,ledger,climate,barter,migration.operations,harvests,sharedLabor,migration.population,p.dailyEnergy):null
@@ -272,7 +294,7 @@ export function planScenarioYear(state,geography){
   minerals.push({id:deposit.id,discovered:0,extracted:extraction,inventoryId})
   if(extraction||ledger.industrialInventory.get(inventoryId)>0||!localEconomy)recipes.push({id:deposit.id==='ore'?'goods':'goods:'+tile.id,potential:output,facility:100,laborLimit:recipeLabor,transportLimit:100/travel,fundingLimit:credit??100,inputs:[{id:inventoryId,perBatch:1}],outputs:[{id:p.genesis||localEconomy&&p.international||sharedLabor?'goods:'+tile.id:'goods',perBatch:p.settlementGoodsScale}]})
  }
- return {requests,warImpacts,transfers:[...barter.operations,...migration.operations,...(seasonal?.operations??[])],economy:{recipes:[...recipes,...woodRecipes]},environment:{farmWater:basin.farmWater,resources:{water:basin.water,forests,minerals}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:migration.moves},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international,warEffects:p.warEffects}}
+ return {...(productiveLabor?{productiveLabor}:{}),requests,warImpacts,transfers:[...barter.operations,...migration.operations,...(seasonal?.operations??[])],economy:{recipes:[...recipes,...woodRecipes]},environment:{farmWater:basin.farmWater,resources:{water:basin.water,forests,minerals}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:migration.moves},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international,warEffects:p.warEffects}}
 }
 
 export function advanceScenarioState(state,geography,years=1,{onProfile,shareImmutableHistory=false,onEmergence}={}){
@@ -285,7 +307,7 @@ export function advanceScenarioState(state,geography,years=1,{onProfile,shareImm
   const p=planScenarioYear(next,geography)
   const planned=onProfile?performance.now():0
   let commitStages
-  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,{shareImmutableHistory,onEmergence,...(onProfile?{onProfile:s=>{commitStages=s}}:{})}).state
+  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,{shareImmutableHistory,onEmergence:onEmergence&&p.productiveLabor?e=>onEmergence({...e,productiveLabor:p.productiveLabor}):onEmergence,...(onProfile?{onProfile:s=>{commitStages=s}}:{})}).state
   if(onProfile)onProfile({year:next.world.year,planMs:planned-start,commitMs:performance.now()-planned,commitStages})
  }
  return next
