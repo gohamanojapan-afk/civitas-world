@@ -21,6 +21,7 @@ import {validatePrototypeCarrierHistory} from './prototype-local-commerce.mjs'
 import {validatePrototypeRegions} from './prototype-international.mjs'
 import {validateCommodityMarket} from './prototype-commodity-market.mjs'
 import {validateLocalHouseholdEconomy} from './prototype-household-economy.mjs'
+import {validateTransportGrowth} from './prototype-transport-growth.mjs'
 import {validatePrototypeInvestment} from './prototype-investment.mjs'
 import {validatePrototypeCivilizationHistory} from './prototype-civilization-history.mjs'
 import {validatePrototypeScience} from './prototype-science.mjs'
@@ -74,6 +75,7 @@ export function validateAnnualState(state){
  validatePrototypeScience(world)
  validatePrototypeCivilizationHistory(world)
  validatePrototypeInvestment(world)
+ validateTransportGrowth(world,state.scenario?.settings?.transportGrowthPolicy??'legacy')
  validateLocalHouseholdEconomy(world,snap)
  validateCommodityMarket(world,snap)
  validatePublicFinance(world,snap)

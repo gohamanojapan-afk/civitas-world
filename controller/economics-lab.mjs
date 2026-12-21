@@ -51,7 +51,7 @@ function snapshot(s,emergence=null){
  const rows=s.world.tiles.map(t=>{
   const f=t.annualFoodEvidence,r=t.regionalPriceEvidence,e=t.localEconomyEvidence
   const pop=l.population.get(t.id),stock=l.food.get(t.id)
-  return {id:t.id,population:pop,openingPopulation:f?.openingPopulation??pop,demand:f?.demand??pop*annualEnergy,harvest:f?.harvest??null,consumed:f?.consumed??null,unmet:f?.unmet??null,imports:f?.imports??null,exports:f?.exports??null,discarded:f?.discarded??null,foodStock:stock,goods:(l.industrialInventory.get('goods:'+t.id)??0)/(s.world.prototypeGoodsScale??1),quote:r?.foodQuote??null,carrierGoods:((r?.corridorFreightGoods??0)+(r?.corridorMarginGoods??0))/(s.world.prototypeGoodsScale??1),corridorBought:r?.corridorFoodBought??0,corridorHandled:r?.corridorFoodHandled??0,transportWorkers:e?.transport??null,unassigned:e?.remaining??null}
+  return {id:t.id,population:pop,openingPopulation:f?.openingPopulation??pop,demand:f?.demand??pop*annualEnergy,harvest:f?.harvest??null,consumed:f?.consumed??null,unmet:f?.unmet??null,imports:f?.imports??null,exports:f?.exports??null,discarded:f?.discarded??null,foodStock:stock,goods:(l.industrialInventory.get('goods:'+t.id)??0)/(s.world.prototypeGoodsScale??1),quote:r?.foodQuote??null,carrierGoods:((r?.corridorFreightGoods??0)+(r?.corridorMarginGoods??0))/(s.world.prototypeGoodsScale??1),corridorBought:r?.corridorFoodBought??0,corridorHandled:r?.corridorFoodHandled??0,transportWorkers:e?.transport??null,unassigned:e?.remaining??null,transportEquipment:t.transportEquipmentUnits??null,transportBuilt:t.transportGrowthEvidence?.built??null,transportSpent:t.transportGrowthEvidence?t.transportGrowthEvidence.spent/(s.world.prototypeGoodsScale??1):null,transportUnserved:t.transportGrowthEvidence?.unserved??null}
  })
  return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,corridorTrace:emergence?.barter?.corridorTrace??null,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
 }
@@ -109,4 +109,27 @@ export function runTradeExperiment({seed=42,years=5,onFinalState,trace=true}={})
  }
  const runs=['adjacent','relay','blocked','unfunded'].map(id=>({id,history:annualRun(create(id),geo,years,onFinalState).history}))
  return {experiment:'trade',seed,years,cells,runs}
+}
+
+// Matched growth experiment. A fixed hard physical ceiling remains. Larger
+// *initial* stocks and a funded final buyer isolate reinvestment opportunity;
+// no fresh funds or food are injected during the experiment.
+export function runTransportGrowthExperiment({seed=42,years=5,onFinalState,relayStock=150,buyerGoods=1500,linkCapacity=80000000,relayPopulation=50,originPopulation=200,terminalPopulation=150,handling=6800000}={}){
+ count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
+ const geo=syntheticGeography('trade'),cells=labCases.trade,ids=cells.map(c=>c.id)
+ const create=id=>{
+  const start=initializeScenarioState(geo,{...settings,seed,activeTiles:5,commercePerWorkingAgeKcal:handling,transportGrowthPolicy:id==='growth'?'endogenous':'legacy'},{initialPopulationByTile:new Map(ids.map(id=>[id,id==='A'?originPopulation:id==='E'?terminalPopulation:relayPopulation]))})
+  const snap=structuredClone(start.ledgerCheckpoint.state)
+  for(const tile of ids){
+   snap.food.set(tile,annualEnergy*(tile==='A'?650:tile==='E'?0:relayStock))
+   snap.industrialInventory.set('goods:'+tile,tile==='E'?buyerGoods*100:0)
+  }
+  start.world.prototypeFoodClassification.food=ids.filter(id=>snap.food.get(id)>0).map(id=>({id,kcal:foodClasses.map((_,i)=>i===2?snap.food.get(id):0)}))
+  start.world.prototypeTransportLinks=ids.slice(1).map((b,i)=>({id:pair(ids[i],b),a:ids[i],b,distanceKm:4.4478,capacity:linkCapacity}))
+  start.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+  start.scenario.corridorTracePaths=[ids]
+  return start
+ }
+ const runs=['fixed','growth'].map(id=>({id,history:annualRun(create(id),geo,years,onFinalState).history}))
+ return {experiment:'growth',seed,years,cells,runs,relayStock,buyerGoods,linkCapacity,relayPopulation,originPopulation,terminalPopulation,handling}
 }

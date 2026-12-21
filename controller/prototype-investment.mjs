@@ -4,11 +4,12 @@
 import {configuredInfrastructureRecovery} from '../engine/src/models/configured-environment.mjs'
 import {prototypeTechnologyEffect} from './prototype-science.mjs'
 import {roadFundId,foodFirstRoadAllocation} from './prototype-corridor-commerce.mjs'
+import {transportGrowthOrder,transportEquipmentBonus} from './prototype-transport-growth.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 import {fraction,count} from '../engine/src/models/numeric.mjs'
-export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map()}={}){
- const operations=[],investment=new Map(),infrastructure=new Map(),corridorRoadSpend=new Map(),corridorRoadAllocation=new Map()
- if(!world.prototypeInvestment)return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation}
+export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map(),transportDemand=new Map(),householdRows=new Map()}={}){
+ const operations=[],investment=new Map(),infrastructure=new Map(),corridorRoadSpend=new Map(),corridorRoadAllocation=new Map(),transportGrowth=new Map()
+ if(!world.prototypeInvestment)return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth}
  const scale=goodsScale(world),foodFirst=world.prototypeCorridorTrade?.allocation==='food-first',income=new Map(),payments=new Map()
  const add=(m,id,n)=>m.set(id,count((m.get(id)??0)+n,'annual goods'))
  if(foodFirst)for(const x of exchanges){
@@ -33,6 +34,16 @@ export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=n
    // current nutrition is unmet; keep at least next year's estimated cost.
    protectedGoods=unmet>0?available:Math.max(scale,reserve)
   }
+  if(world.prototypeTransportGrowth){
+   const a=corridorRoadAllocation.get(t.id),l=householdRows.get(t.id)
+   if(!l)throw RangeError('transport growth requires local labor evidence')
+   const g=transportGrowthOrder({opening:t.transportEquipmentUnits,unserved:transportDemand.get(t.id)??0,perWorker:world.prototypeFoodCommerce.perWorkingAgeKcal,unmet:a.unmet,reserve:protectedGoods,available,freight:a.freight,margin:a.margin,foodSpent:a.foodSpent,roads:added,workers:l.remaining,scale,policy:world.prototypeTransportGrowth})
+   if(g.spent){operations.push({kind:'industrialStockFlow',source:id,produced:0,consumed:g.spent,discarded:0});available-=g.spent}
+   // Construction is performed by previously unassigned workers, not by
+   // workers already farming/transporting/retailing this year.
+   l.transportConstruction=g.built;l.remaining-=g.built
+   transportGrowth.set(t.id,{...g,year:world.year+1})
+  }
   const units=Math.min(10,Math.floor(Math.max(0,available-protectedGoods)/(2*scale)))
   const roadFundUnits=foodFirst&&corridorRoadAllocation.get(t.id).unmet>0?0:Math.min(10*scale,fund+added)
   if(world.prototypeCorridorTrade){corridorRoadSpend.set(t.id,roadFundUnits);if(roadFundUnits)operations.push({kind:'industrialStockFlow',source:fundId,produced:0,consumed:roadFundUnits,discarded:0})}
@@ -41,16 +52,17 @@ export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=n
   investment.set(t.id,capitalUnits*5)
   infrastructure.set(t.id,configuredInfrastructureRecovery({current:Math.min(1,damaged+(publicRoadGains.get(t.id)??0)),domesticCapacity:Math.min(1,roadUnits/5*(1+road)),aidRate:0,years:1}))
  }
- return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation}
+ return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth}
 }
 export function applyPrototypeInvestment(world,plan){
  if(!world.prototypeInvestment)return
- for(const t of world.tiles)t.infrastructureCondition=plan.infrastructure.get(t.id)
+ for(const t of world.tiles){t.infrastructureCondition=plan.infrastructure.get(t.id);if(world.prototypeTransportGrowth){const e=plan.transportGrowth.get(t.id);t.transportEquipmentUnits=e.closing;t.transportGrowthEvidence=e}}
 }
 export function validatePrototypeInvestment(world){
  if(world.prototypeInvestment)for(const t of world.tiles)fraction(t.infrastructureCondition,'infrastructure condition')
 }
-export function prototypeTransportCapacity(a,b,base){
+export function prototypeTransportCapacity(a,b,base,perWorker=0){
  if(a.infrastructureCondition===undefined||b.infrastructureCondition===undefined)return base
- return Math.floor(base*(.25+.75*Math.min(a.infrastructureCondition,b.infrastructureCondition))*(1+.25*Math.min(prototypeTechnologyEffect(a,'roadcraft'),prototypeTechnologyEffect(b,'roadcraft'))))
+ const road=Math.floor(base*(.25+.75*Math.min(a.infrastructureCondition,b.infrastructureCondition))*(1+.25*Math.min(prototypeTechnologyEffect(a,'roadcraft'),prototypeTechnologyEffect(b,'roadcraft'))))
+ return Math.max(road,Math.min(base,road+transportEquipmentBonus(a,b,perWorker)))
 }

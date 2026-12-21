@@ -18,10 +18,14 @@ try{
   await p.selectOption('#year','3');assert.match(await p.locator('#traceRows tr').first().innerText(),/輸送枠不足/);assert.match(await p.locator('#traceSettlements').innerText(),/A → B → C/)
   await p.selectOption('#year','5');assert.match(await p.locator('#traceRows tr').first().innerText(),/売却可能な食料がなくなった/);assert.equal(await p.locator('#rows tr').count(),20)
   await p.selectOption('#scope','all');const [d]=await Promise.all([p.waitForEvent('download'),p.click('#download')]);assert.equal(d.suggestedFilename(),'civitas-lab-trade-42.json')
+  await p.selectOption('#experiment','growth');await ready()
+  assert.equal(await p.locator('#year').inputValue(),'4');assert.equal(await p.locator('#growthRows tr').count(),10);assert.equal(await p.locator('#growthHistory tr').count(),10)
+  const build=p.locator('#growthRows tr').filter({hasText:'設備自律成長'}).filter({has:p.locator('td:nth-child(2)',{hasText:/^B$/})})
+  assert.equal(await build.locator('td').nth(2).innerText(),'11');assert.equal(await build.locator('td').nth(3).innerText(),'9')
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.equal(errors.length,0,errors.join('\n'))
   if(process.env.LAB_SCREENSHOT_DIR)await p.screenshot({path:process.env.LAB_SCREENSHOT_DIR+'/civ259-'+viewport.width+'.png',fullPage:true})
-  console.log(JSON.stringify({economicsLabBrowser:{viewport,trade:true,population:true,yearSelector:true,graphScope:true,jsonExport:true,noHorizontalOverflow:true}}))
+  console.log(JSON.stringify({economicsLabBrowser:{viewport,trade:true,population:true,transportGrowth:true,yearSelector:true,graphScope:true,jsonExport:true,noHorizontalOverflow:true}}))
   await p.close()
  }
 }finally{await b.close()}

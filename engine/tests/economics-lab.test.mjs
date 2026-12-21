@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {rainfedAllocation,runPopulationExperiment,runTradeExperiment} from '../../controller/economics-lab.mjs'
+import {rainfedAllocation,runPopulationExperiment,runTradeExperiment,runTransportGrowthExperiment} from '../../controller/economics-lab.mjs'
 import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
 const row=(r,y,id)=>r.history[y].rows.find(x=>x.id===id)
 test('rain-fed allocation preserves population and admits no unsupported desert residents',()=>{
@@ -50,4 +50,21 @@ test('route trace identifies competition, physical blockage and missing buying p
  const t2=relay.history[2].corridorTrace,p2=t2.paths[0];assert.equal(p2.attempts[0].outcome,'settled');assert.equal(p2.attempts[0].foodKcal,row(relay,2,'E').imports)
  const b=blocked.history[2].corridorTrace.paths[0];assert.equal(b.before.reason,'no-capacity');assert.equal(b.before.edgeRoom[2].remainingKcal,0);assert.equal(b.attempts.length,0)
  const u=unfunded.history[2].corridorTrace.paths[0];assert.equal(u.before.reason,'no-budget');assert.equal(u.before.buyerGoods,0);assert.equal(u.attempts.length,0)
+})
+
+test('endogenous transport capital improves funded transit under matched starting conditions',()=>{
+ for(const seed of [1,42,314,512]){
+  const r=runTransportGrowthExperiment({seed,onFinalState:s=>assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(s)),s)}),[fixed,growth]=r.runs
+  assert.equal(fixed.history[0].population,500);assert.equal(growth.history[0].population,500)
+  for(const [a,b] of fixed.history[0].rows.map((a,i)=>[a,growth.history[0].rows[i]]))for(const k of ['population','foodStock','goods'])assert.equal(a[k],b[k])
+  const total=(run,key)=>run.history.reduce((n,h)=>n+h.rows.reduce((m,t)=>m+(t[key]??0),0),0)
+  const eImports=run=>run.history.reduce((n,h)=>n+(h.rows.find(r=>r.id==='E').imports??0),0)
+  assert.ok(total(growth,'transportBuilt')>0)
+  assert.ok(eImports(growth)>eImports(fixed))
+  assert.ok(total(growth,'transportWorkers')>total(fixed,'transportWorkers'))
+  for(const h of growth.history.slice(1)){
+   assert.equal(h.foodBalanceError,0);assert.equal(h.tradeBalanceError,0);assert.equal(h.purchasingPowerReconciled,true)
+   for(const t of h.rows){assert.equal(t.transportSpent,t.transportBuilt*2);if(t.unmet>0)assert.equal(t.transportBuilt,0)}
+  }
+ }
 })

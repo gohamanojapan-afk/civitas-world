@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 260: browser-safe annual validation and opt-in corridor bottleneck trace; lab controlled tests and desktop/mobile browser smoke passed; GitHub Pages deployed.",
+  "status": "Integrated 261: opt-in endogenous transport facility growth based on executable funded capacity-constrained orders, food-first reinvestment and conserved labor; matched synthetic lab 40 focused tests pass; CI/Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22685,6 +22685,78 @@
           ]
         }
       ]
+    }
+  },
+  "transportGrowth": {
+    "previousHead": "771208f216412d30fc1f086b965e2aa69c277fea",
+    "design": [
+      "Existing corridorCandidates/corridorSettlement and foodFirstRoadAllocation are retained (integrated 239–240). Demand signal comes from an otherwise affordable actual candidate at attempted settlement, when operational edge cap below the existing hard labor/distance/physical ceiling limits its volume. Deduplicate origin/destination per relay; signal may still contain competing orders, not guaranteed sales.",
+      "Use only realized current corridor freight and margin, after actual food payments and food-first road allocation, available goods above next estimated food reserve, no current unmet food. Unit costs two goods and one previously unassigned worker-year. Existing generic investments see reduced remaining cash. Facilities augment edge operating capacity, bounded by existing hard ceiling; actual trade still consumes shared handling labor. Installed units wear by floor(units/10) each year. No recurring subsidies, no free labor, no fabricated shipments.",
+      "Default legacy preserves previous savings/results; new main UI option enables corridor/household dependencies. Annual equipment, demand, real expenses and construction labor serialized and validated against regional ledger evidence and annual workforce balance.",
+      "New matched Lab experiment 500 population A200/B50/C50/D50/E150, finite initial stocks A650 and B–D150 person-years each, E0, E1500 goods, 80 million kcal hard edge cap, 6.8m kcal per working-age handling parameter; growth arm differs only by equipment policy. Synthetic parameter exploration included alternative stock/population/capacity cases, many did not grow, or had mixed import outcomes; selected 3-year opening relay stock and tight physical cap as explicit demonstration, not historical calibration."
+    ],
+    "local": {
+      "focusedTests": 40,
+      "seeds": [
+        1,
+        42,
+        314,
+        512
+      ],
+      "seed42": {
+        "fixed": {
+          "population5": 454,
+          "cumulativeEImports": 120159312,
+          "cumulativeECorridorImports": 70159312,
+          "cumulativeUnmet": 608090369,
+          "year5Unmet": 150026347,
+          "cumulativeTransportWorkerYears": 174
+        },
+        "growth": {
+          "population5": 461,
+          "cumulativeEImports": 145150321,
+          "cumulativeECorridorImports": 95150321,
+          "cumulativeUnmet": 569686336,
+          "year5Unmet": 125128000,
+          "cumulativeTransportWorkerYears": 215,
+          "installedAt5": 10,
+          "builtTotal": 11,
+          "spentGoods": 22,
+          "constructionWorkerYears": 11
+        },
+        "B": [
+          {
+            "year": 3,
+            "built": 2,
+            "spentGoods": 4
+          },
+          {
+            "year": 4,
+            "built": 9,
+            "spentGoods": 18,
+            "stock": 11
+          },
+          {
+            "year": 5,
+            "stock": 10,
+            "unmet": 37591943,
+            "built": 0
+          }
+        ]
+      },
+      "fourSeeds": "All four selected seeds have increased total E imports and cumulative actual transport workers with growth; exact annual physical food and purchasing-power audits and checkpoint roundtrip."
+    },
+    "limitations": [
+      "Provisional coefficient is annual loading/transport equipment, not new road construction or ships; physical blockade and actual labor cap remain binding. Cannot invest while hungry: poorest regions may need commercial food supply or public procurement/long-term contracts before they can grow.",
+      "Experiment not calibrated to historical geography and not sustained equilibrium; E has finite opening goods, all arms retain shortages. Broad real-geography verification not yet complete; browser/Pages pending."
+    ],
+    "next": [
+      "Use durable long-term buyer contracts with route capacity reservations and commercial export revenue to support nonfarm cities; avoid perpetual free initial funds; quarterly/seasonal carrier hiring and independent wages.",
+      "Compare alternatives and real-region transport geography."
+    ],
+    "publication": {
+      "status": "pending",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
     }
   }
 }

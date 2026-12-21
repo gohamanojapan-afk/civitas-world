@@ -113,7 +113,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
  const usedCapacity=new Map(),domesticLinks=new Map(),exchangedPairs=new Set()
  const policy=world.prototypeFoodCommerce,network=policy?.mode==='network'
  if(policy&&!['need-aware','network'].includes(policy.mode))throw new RangeError('invalid food commerce policy')
- const handling=network?createCommerceHandling(world,policy):null,edgeCaps=new Map()
+ const handling=network?createCommerceHandling(world,policy):null,edgeCaps=new Map(),edgeBases=new Map(),transportDemand=world.prototypeTransportGrowth?new Map():null
  const priceQuotes=world.prototypeRegionalPrices?createRegionalPriceQuotes(world,ledger,dailyEnergy):null
  const classMarket=createClassifiedFoodMarket(world,ledger,priceQuotes,operations)
  const informal=world.prototypeInformalTrade,informalGate=informal?createInformalTradeGate(world,ledger,physical):null
@@ -135,7 +135,8 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
   const k=pair(a.id,b.id)
   if(!edgeCaps.has(k)){
    const base=network?handling.edgeBase(a,b,physical===null?Number.MAX_SAFE_INTEGER:physical.get(k)??0):physical===null?1000000:physical.get(k)??0
-   const computed=prototypeTransportCapacity(a,b,base)
+   if(transportDemand)edgeBases.set(k,base)
+   const computed=prototypeTransportCapacity(a,b,base,transportDemand?policy.perWorkingAgeKcal:0)
    edgeCaps.set(k,network&&physical!==null?Math.min(computed,physical.get(k)??0):computed)
   }
   const left=Math.max(0,edgeCaps.get(k)-(usedCapacity.get(k)??0))
@@ -302,6 +303,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
    }
    for(const [i,c] of candidates.entries()){const entry=observed.get(JSON.stringify(c.path));if(entry)entry.candidateRanks.push({rank:i+1,foodClass:c.foodClass??null,margin:c.margin})}
   }
+  const growthSignals=transportDemand?new Map():null
   let settled=0,attempts=0,paymentRejected=0,capacityRejected=0,stockRejected=0
   for(const [rank,c] of candidates.entries()){
    const {path}=c,donor=tileById.get(path[0]),buyer=tileById.get(path.at(-1))
@@ -312,7 +314,20 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
    for(let i=1;i<path.length;i++)capacity=Math.min(capacity,remainingCapacity(tileById.get(path[i-1]),tileById.get(path[i])))
    const offer=classMarket?offerPrices(donor,buyer).find(x=>x.index===c.foodClass):null
    if(classMarket&&!offer){stockRejected++;record('food-offer-no-longer-eligible');continue}
-   const payment=corridorSettlement({surplus:offer?.surplus??informalSurplus(donor),demand:offer?.demand??hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:(offer?.sourcePrice??c.sourcePrice)*scale,buyerPrice:(offer?.buyerPrice??c.buyerPrice)*scale,freight:c.freight.map(f=>({...f,quote:f.quote*scale}))})
+   const settlementInput={surplus:offer?.surplus??informalSurplus(donor),demand:offer?.demand??hasDemand(buyer),capacity,availableGoods:goodsAvailable(buyer),baseLot:policy.maxKcalPerGoods,sourcePrice:(offer?.sourcePrice??c.sourcePrice)*scale,buyerPrice:(offer?.buyerPrice??c.buyerPrice)*scale,freight:c.freight.map(f=>({...f,quote:f.quote*scale}))}
+   const payment=corridorSettlement(settlementInput)
+   if(growthSignals){
+    const possible=corridorSettlement({...settlementInput,capacity:Math.min(settlementInput.surplus,settlementInput.demand)})
+    const missed=Math.max(0,(possible?.food??0)-(payment?.food??0))
+    if(missed>0&&possible.food>capacity){
+     for(let i=1;i<path.length-1;i++){const id=path[i],keys=[pair(path[i-1],id),pair(id,path[i+1])]
+      // Only a local operational bottleneck below the existing physical
+      // and labor/distance ceiling can be improved by these facilities.
+      if(!keys.some(k=>edgeCaps.get(k)<edgeBases.get(k)&&edgeCaps.get(k)-(usedCapacity.get(k)??0)<=capacity))continue
+      let m=growthSignals.get(id);if(!m)growthSignals.set(id,m=new Map());m.set(key,Math.max(m.get(key)??0,missed))
+     }
+    }
+   }
    attempts++;if(!payment){if(!capacity){capacityRejected++;record('no-capacity')}else if(!informalSurplus(donor)||!hasDemand(buyer)){stockRejected++;record('no-stock-or-demand')}else{paymentRejected++;record('settlement-rejected')}continue}
    if(!goods.has('goods:'+donor.id)||path.slice(0,-1).some(id=>!ledger.inTransit.has('barter:'+id))||payment.receipts.some(r=>!goods.has('goods:'+r.tileId)||!goods.has(roadFundId(r.tileId)))){record('missing-ledger-account');continue}
    if(observation){observation.foodKcal=payment.food;observation.paymentGoods=payment.buyerGoods/scale;record('settled')}
@@ -339,6 +354,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
    if(classMarket)classMarket.record(donor.id,buyer.id,c.foodClass,quantity,payment.goods,payment.buyerGoods)
    exchanges.push({donor:donor.id,recipient:buyer.id,food:quantity,goods:payment.goods,...(classMarket?{foodClass:c.foodClass}:{}),corridorTrade:true,buyerGoods:payment.buyerGoods,corridorReceipts:receipts,routeTileIds:path,treatyId:null,communityTrade:true})
   }
+  if(growthSignals)for(const [id,m] of growthSignals)transportDemand.set(id,[...m.values()].reduce((n,v)=>Math.min(Number.MAX_SAFE_INTEGER,n+v),0))
   if(trace){for(const entry of trace.paths)entry.after=routeInfo(entry.path);audit.corridorTrace=trace}
   if(audit)audit.corridor={...stats,candidates:candidates.length,attempts,settled,paymentRejected,capacityRejected,stockRejected}
  }
@@ -413,7 +429,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
  })):null
  const harvestAuditHandling=harvestAuditEdges?new Map(world.tiles.map(t=>[t.id,handling.remaining(t.id)])):null
  const harvestHandling=harvestEdges?new Map(harvestEdges.flatMap(({a,b})=>[[a,handling.remaining(a)],[b,handling.remaining(b)]])):null
- return {operations,exchanges,food,...(harvestEdges?{harvestEdges,harvestHandling}:{}),...(harvestAuditEdges?{harvestAuditEdges,harvestAuditHandling}:{}) ,...(goodsAuditStages?{goodsAuditStages}:{}),...(classMarket?{classifiedFoodRows:classMarket.rows}:{}),...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
+ return {operations,exchanges,food,...(transportDemand?{transportDemand}:{}),...(harvestEdges?{harvestEdges,harvestHandling}:{}),...(harvestAuditEdges?{harvestAuditEdges,harvestAuditHandling}:{}) ,...(goodsAuditStages?{goodsAuditStages}:{}),...(classMarket?{classifiedFoodRows:classMarket.rows}:{}),...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{
