@@ -1,3 +1,4 @@
+import {planMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {beginPublicFinance,finishPublicFinance} from './prototype-public-finance.mjs'
 import {transportEffortWeight,transportEffortScale} from './prototype-food-commerce.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
@@ -100,7 +101,7 @@ function neighbors(w){
 }
 // Explicit barter at opening stocks: one goods unit for a bounded food lot.
 // No price, loan, or currency is invented; both legs use the existing ledger.
-export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
+export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.entities.populationGroups){
  if(audit){audit.status='evaluated';audit.opening=observeBarterOpening(world,ledger,dailyEnergy)}
  const scale=goodsScale(world)
  const food=new Map(ledger.food),goods=new Map(ledger.industrialInventory),operations=[],exchanges=[]
@@ -344,8 +345,9 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit){
   }
  }
  finishPublicFinance(world,publicPlan,{food,goods,operations,reserveFor,predictedNeed,handling,remainingCapacity,usedCapacity,domesticLinks})
+ const venturePlan=planMerchantVentures(world,ledger,{food,goods,operations,handling,remainingCapacity,usedCapacity,informalGate,reserveFor,predictedNeed,priceQuotes,dailyEnergy,groups})
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
- return {operations,exchanges,food,...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
+ return {operations,exchanges,food,...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{

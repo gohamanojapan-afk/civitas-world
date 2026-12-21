@@ -234,7 +234,7 @@ export function validateCommodityMarket(world,snapshot){
    if(!x.quote||x.openingStock+x.produced+x.bought-x.sold-x.consumed!==x.closingStock||x.closingStock!==snapshot.industrialInventory.get(productStockId(t.id,p))||x.consumed>x.demand||x.produced>x.productionWorkers*availableYield(t,p,policy))throw RangeError('commodity stock evidence')
    workers+=x.productionWorkers;localPaid+=x.paid;received+=BigInt(x.sourceReceipts);totals.get(p)[0]+=BigInt(x.bought);totals.get(p)[1]+=BigInt(x.sold)
   }
-  if(workers!==l.commodityProduction||e.transportWorkers!==l.commodityTransport||localPaid>(e.foodUnmet?0:Math.max(0,e.openingGoods-e.foodReserve)))throw RangeError('commodity labor or food budget mismatch')
+  if(workers+(l.ventureProduction??0)!==l.commodityProduction||e.transportWorkers!==l.commodityTransport||localPaid>(e.foodUnmet?0:Math.max(0,e.openingGoods-e.foodReserve)))throw RangeError('commodity labor or food budget mismatch')
   paid+=BigInt(localPaid);received+=BigInt(e.freightReceipts)+BigInt(e.merchantMargin)
  }
  if(paid!==received||[...totals.values()].some(([a,b])=>a!==b))throw RangeError('commodity payment conservation')

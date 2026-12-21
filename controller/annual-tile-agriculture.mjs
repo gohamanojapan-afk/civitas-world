@@ -1,3 +1,4 @@
+import {reserveVentureWorkers,planVentureOutput,applyMerchantVentures,validateMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {applyPublicFinance,validatePublicFinance} from './prototype-public-finance.mjs'
 import {observeFinishedGoods} from './barter-diagnostics.mjs'
 import {createEmergenceAudit,summarizeEmergence} from './emergence-diagnostics.mjs'
@@ -85,14 +86,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null
+ let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
-  const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy,emergence?.barter)
+  const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy,emergence?.barter,migration?.groups??world.entities.populationGroups)
   authorized=plan.operations
-  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null
+  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null;venturePlan=plan.venturePlan??null
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
@@ -106,9 +107,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  let resourceNext=proposal.next
  if(resources.operations.length){const resourcePreview=new ConservationLedger(resourceNext);resourcePreview.commit('resource-preview',resources.operations);resourceNext=resourcePreview.snapshot()}
  const production=recipes.length?industrialProductionProposal(resourceNext,recipes):{operations:[],results:[],next:resourceNext}
- let commodity={operations:[],next:production.next},household={operations:[],rows:new Map(),next:production.next}
+ const ventureOutput=planVentureOutput(world,production.next,venturePlan)
+ let commodity={operations:[],next:ventureOutput.next},household={operations:[],rows:new Map(),next:production.next}
  if(world.prototypeHouseholdEconomy){
-  const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[])]),food=new Map()
+  const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])]),food=new Map()
+  reserveVentureWorkers(labor,venturePlan)
   for(const [i,r] of regions.entries()){
    const p=proposal.proposals[i],harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed,demand=Math.ceil(p.projection.demand)
    takeLocalLabor(labor.get(r.id),'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
@@ -128,7 +131,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    for(const f of x.corridorReceipts??[])add(f.tileId,'externalGoodsReceived',f.freightGoods+f.marginGoods)
   }
   for(const r of production.results)for(const output of byRecipe.get(r.id).outputs)if(output.id.startsWith('goods:'))add(output.id.slice(6),'goodsProduced',r.batches*output.perBatch)
-  commodity=planCommodityMarket(world,production.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
+  commodity=planCommodityMarket(world,ventureOutput.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
   household=planLocalHouseholdEconomy(world,commodity.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external})
  }
  const financial=planPrototypeFinance(world,household.next,finance,socialPolicy.currencyEligible===true)
@@ -137,7 +140,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
- const operations=[...proposal.operations,...resources.operations,...production.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
+ const operations=[...proposal.operations,...resources.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -172,6 +175,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyLocalHouseholdEvidence(nextWorld,household.rows)
  applyCommodityMarket(nextWorld,commodity)
  applyPublicFinance(nextWorld,publicPlan)
+ applyMerchantVentures(nextWorld,venturePlan)
+ validateMerchantVentures(nextWorld,finalSnapshot)
  validatePublicFinance(nextWorld,finalSnapshot)
  mark('physicalAndPopulationUpdate')
  commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend,investment.corridorRoadAllocation)

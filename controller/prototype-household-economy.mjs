@@ -22,7 +22,7 @@ export function localLaborBudget(world,groups,exchanges){
  const workers=workingPopulation(groups),opening=workingPopulation(world.entities.populationGroups),loads=new Map(),efforts=new Map(),tiles=new Map(world.tiles.map(t=>[t.id,t]))
  for(const x of exchanges){
   const path=x.routeTileIds??[x.donor,x.recipient]
-  for(let i=1;i<path.length;i++)for(const id of [path[i-1],path[i]]){loads.set(id,count((loads.get(id)??0)+x.food,'transport work'));efforts.set(id,count((efforts.get(id)??0)+x.food*transportEffortWeight(world,tiles.get(path[i-1]),tiles.get(path[i])),'transport effort'))}
+  for(let i=1;i<path.length;i++)for(const id of [path[i-1],path[i]]){loads.set(id,count((loads.get(id)??0)+x.food,'transport work'));efforts.set(id,count((efforts.get(id)??0)+(x.food+(x.cargoEquivalentKcal??0))*transportEffortWeight(world,tiles.get(path[i-1]),tiles.get(path[i])),'transport effort'))}
  }
  const base=world.prototypeFoodCommerce.perWorkingAgeKcal
  if(!base)throw RangeError('local labor requires handling allowance')

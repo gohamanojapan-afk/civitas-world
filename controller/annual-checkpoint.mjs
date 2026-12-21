@@ -1,3 +1,4 @@
+import {validateMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {validatePublicFinance} from './prototype-public-finance.mjs'
 import {createHash} from 'node:crypto'
 import {createReadStream} from 'node:fs'
@@ -62,6 +63,7 @@ function validateState(state){
  validateLocalHouseholdEconomy(world,snap)
  validateCommodityMarket(world,snap)
  validatePublicFinance(world,snap)
+ validateMerchantVentures(world,snap)
  validateRegionalPriceEvidence(world,snap)
  validatePrototypeCarrierHistory(world)
  validatePrototypeRegions(world)

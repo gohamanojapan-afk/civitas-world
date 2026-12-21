@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 243: governor fiscal transfers, funded loans, merchant capital and transport effort; focused CI 9/9 and functional revision Pages deployed; real 203-tile comparison found no material population recovery or actual public relief",
+  "status": "Integrated 244: food-backed merchant concessions, owned output and paid grain wages/relay freight; local focused regressions passed, real geo and exact Pages deployment pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3405,5 +3405,42 @@
         "conclusion": "Controlled mechanism works; actual Nile-Sahara trial remains structurally constrained. 65,806,140 kcal of private imports cumulatively, no public food or cash grants, no loans or commodity contracts, 26.82 settlement goods taxed. Year 20 discarded 503,079,751 kcal despite 2,393,517,031 kcal unmet. Diagnose actual source/route/affordability and governing boundaries before claiming success."
       }
     }
+  },
+  "merchantVentures": {
+    "previousHead": "eda27c8ebec95a1323a7491e3501933b93832afa",
+    "mode": "food-backed",
+    "implementation": [
+      "10-year time-limited contracted production right held by merchant of grain-surplus region; not a territorial title",
+      "Actual household grain equity contribution funds one production slot: initial acquisition grain plus annual worker food wage and per-leg food freight fees",
+      "Actual worker reserved before ordinary farming, same physical capacity and labor used for grain and return cargo; no fictitious food or double allocated workers",
+      "Product output through distinct merchant clearing stock, delivered to investor region's product inventory as in-kind return",
+      "Gated reciprocal existing routes; confirmed working-age staff and reserve above entire annual food need; positive comparative suitability and local product valuation vs actual grain cost",
+      "Active right continues only if funded and feasible, no extra acquisition fee; expiry after 10 calendar years",
+      "UI evidence + explicit rejection diagnostics, checkpoint and physical ledger validation"
+    ],
+    "assumptions": "One annual production unit per site-product right. 25% of annual food wage first-year acquisition; land freight wage 10% of annual wage per leg, river contact 1/10 of this; 20,000 kcal-equivalent cargo load per lot; annual food wage dailyEnergy×360. All are provisional, not empirical. Grain equity is from local household pool, not existing merchant cash; no ownership of land or farms, no resale of rights, no permanent factory asset, no merchant reinvestment from cash yet.",
+    "localVerification": {
+      "tests": 72,
+      "pass": 72,
+      "fail": 0,
+      "controlled": {
+        "initialFoodWage": 792000,
+        "acquisitionFood": 198000,
+        "freight": 158400,
+        "product": "wool",
+        "actualQuantity": 5,
+        "workers": 1,
+        "term": 10,
+        "valuation": 210,
+        "cost": 115
+      },
+      "notes": "Controlled opening endowments; not evidence real geography produces concessions."
+    },
+    "pending": [
+      "Exact revision Pages, focused real Nile/Sahara scenario, browser and numerical CI",
+      "Diagnose real scenario from new rejection counters and further develop transport routes, water and local economic alternatives",
+      "Explicit finite oasis/aquifer resources and historical flood access",
+      "Trade merchants with independent cash purchasing food, productive asset ownership and reinvestment in farm/factory expansion"
+    ]
   }
 }

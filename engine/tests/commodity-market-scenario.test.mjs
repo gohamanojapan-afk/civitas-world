@@ -54,3 +54,20 @@ test('20-year real Nile/Sahara with fiscal support and transport reform',async()
  }
  console.log(JSON.stringify({publicComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,contracts:s.world.tradeContracts.length,totals:strings(totals),merchantCapital:s.world.tiles.reduce((n,t)=>n+t.tradeProductEvidence.merchantClosing,0),loans:s.world.publicLoans.length,shortageTiles:s.world.tiles.filter(t=>t.annualFoodEvidence.unmet>0).length}}))
 })
+
+test('20-year real Nile/Sahara with food-backed merchant concessions',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const totals={},diagnostics={}
+ for(let y=1;y<=20;y++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  const ds=s.world.merchantVentureDeliveries,amounts={}
+  for(const d of ds)for(const k of ['workers','wageKcal','acquisitionKcal','freightKcal','quantity'])add(totals,k,d[k])
+  for(const [k,v] of Object.entries(s.world.merchantVentureDiagnostics))add(diagnostics,k,v)
+  for(const t of s.world.tiles){
+   const label=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null;if(label){const r=amounts[label]??={};add(r,'population',s.ledgerCheckpoint.state.population.get(t.id));add(r,'foodUnmet',t.annualFoodEvidence.unmet);add(r,'ventureWorkers',t.localEconomyEvidence.ventureProduction??0)}
+  }
+  if([1,5,10,20].includes(y))console.log(JSON.stringify({ventureSample:{year:y,population:e.committed.population,food:e.committed.annualFood,rights:s.world.merchantVentures.length,deliveries:ds.length,totals:strings(totals),diagnostics:strings(diagnostics),regions:Object.fromEntries(Object.entries(amounts).map(([k,v])=>[k,strings(v)]))}}))
+ }
+ console.log(JSON.stringify({ventureComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,rights:s.world.merchantVentures.length,totals:strings(totals),diagnostics:strings(diagnostics),shortageTiles:s.world.tiles.filter(t=>t.annualFoodEvidence.unmet>0).length}}))
+})
