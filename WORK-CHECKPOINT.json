@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 242: optional climate products, shared cargo/production labor and matched ten-year forward contracts; local tests passed; geographic CI, browser and publication pending",
+  "status": "Integrated 242: product-specific markets and paired 10-year contracts; focused CI and Pages succeeded; real 203-tile scenario had production but no interregional shipments or contracts",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -2919,6 +2919,117 @@
       "annualIntegration": "12 years of synthetic 3-region actual annual controller, 353 lots produced, 197 shipped, 3 contracts, checkpoint roundtrip exact"
     },
     "notYet": "Individual merchant firms, retained firm capital, independent funding, state-negotiated contracts, longer-distance connected international routes, herd/plant technology distribution, industrial processing, contract-driven comparative farm reallocation (residual labor only), cargo mass/volume and joint road tonnage, full food price transmission, infrastructure investment from product fees, rate renegotiation and penalties. Prototype regional pooled payments; future delivery not guaranteed.",
-    "pending": "203-tile Nile/Sahara 20-year CI, browser, numerical, Pages; full world opt-in not yet tested"
+    "pending": "Browser and numerical tests under way; opt-in full-world scale and regional economic self-sufficiency unverified",
+    "verified": {
+      "commit": "80375b08b957ace9686795db7b637af733b187ad",
+      "focused": {
+        "run": 50705955299,
+        "pass": 5,
+        "fail": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "run": 50705953560,
+        "conclusion": "success"
+      },
+      "browser": {
+        "run": 50705955307,
+        "status": "in_progress"
+      },
+      "numerical": {
+        "run": 50705955320,
+        "status": "in_progress"
+      },
+      "scenario": {
+        "tiles": 203,
+        "years": 20,
+        "population": "5963",
+        "contracts": 0,
+        "totals": {
+          "wool_produced": "0",
+          "wool_bought": "0",
+          "wool_sold": "0",
+          "wool_consumed": "0",
+          "wool_closingStock": "0",
+          "wool_productionWorkers": "0",
+          "wool_paid": "0",
+          "wool_sourceReceipts": "0",
+          "wool_forwardSupply": "0",
+          "wool_forwardDemand": "0",
+          "spice_produced": "484",
+          "spice_bought": "0",
+          "spice_sold": "0",
+          "spice_consumed": "484",
+          "spice_closingStock": "0",
+          "spice_productionWorkers": "95",
+          "spice_paid": "0",
+          "spice_sourceReceipts": "0",
+          "spice_forwardSupply": "0",
+          "spice_forwardDemand": "0",
+          "dye_produced": "484",
+          "dye_bought": "0",
+          "dye_sold": "0",
+          "dye_consumed": "484",
+          "dye_closingStock": "0",
+          "dye_productionWorkers": "95",
+          "dye_paid": "0",
+          "dye_sourceReceipts": "0",
+          "dye_forwardSupply": "0",
+          "dye_forwardDemand": "0",
+          "shipments": "0",
+          "contractDue": "0",
+          "contractDelivered": "0",
+          "freightReceipts": "0",
+          "merchantMargin": "0"
+        },
+        "regions": {
+          "Sahara": {
+            "wool_produced": "0",
+            "wool_sold": "0",
+            "wool_bought": "0",
+            "wool_consumed": "0",
+            "wool_sourceReceipts": "0",
+            "wool_productionWorkers": "0",
+            "spice_produced": "0",
+            "spice_sold": "0",
+            "spice_bought": "0",
+            "spice_consumed": "0",
+            "spice_sourceReceipts": "0",
+            "spice_productionWorkers": "0",
+            "dye_produced": "0",
+            "dye_sold": "0",
+            "dye_bought": "0",
+            "dye_consumed": "0",
+            "dye_sourceReceipts": "0",
+            "dye_productionWorkers": "0",
+            "merchantMargin": "0",
+            "freightReceipts": "0"
+          },
+          "Nile": {
+            "wool_produced": "0",
+            "wool_sold": "0",
+            "wool_bought": "0",
+            "wool_consumed": "0",
+            "wool_sourceReceipts": "0",
+            "wool_productionWorkers": "0",
+            "spice_produced": "0",
+            "spice_sold": "0",
+            "spice_bought": "0",
+            "spice_consumed": "0",
+            "spice_sourceReceipts": "0",
+            "spice_productionWorkers": "0",
+            "dye_produced": "0",
+            "dye_sold": "0",
+            "dye_bought": "0",
+            "dye_consumed": "0",
+            "dye_sourceReceipts": "0",
+            "dye_productionWorkers": "0",
+            "merchantMargin": "0",
+            "freightReceipts": "0"
+          }
+        }
+      },
+      "conclusion": "Controlled annual controller creates and fulfills forward contracts; real Nile/Sahara sample has 968 lots of domestic production and consumption total but no interregional purchases/shipments, no contracts, no trade receipts; population identical to household-only arm; 184 food-shortage tiles at year 20. Food priority, existing farm labor first and limited funds/route feasibility remain barriers. Do not claim regional economic self-sufficiency. Next prioritize comparative labor allocation and paid food access, with explicit purchase/route/worker rejection diagnostics."
+    }
   }
 }
