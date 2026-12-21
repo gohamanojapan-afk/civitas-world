@@ -33,7 +33,7 @@ export function initializeFoodClassification(world,ledger){
 }
 export function validateFoodClassification(world,ledger,policy){
  const enabled=world.prototypeFoodClassification!==undefined
- if(policy!==undefined&&(!['legacy','graded'].includes(policy)||enabled!==(policy==='graded')))throw new RangeError('scenario food classification mismatch')
+ if(policy!==undefined&&(!['legacy','graded','climate'].includes(policy)||enabled!==(policy!=='legacy')))throw new RangeError('scenario food classification mismatch')
  if(enabled)maps(world,ledger)
 }
 export function foodClassificationTotals(world){
@@ -47,11 +47,17 @@ export function advanceFoodClassification(world,before,operations,after){
  // Untyped legacy dispatch/consumption/discard uses shortest-preservation
  // class first, ordinary before premium. This is a bookkeeping convention,
  // not a new behavioral or spoilage model. Exact lots are moved, not relabeled.
- function remove(pool,id,amount){
+ function remove(pool,id,amount,explicit){
   count(amount,'classified withdrawal')
   if(!amount)return empty()
   const v=m[pool].get(id),out=empty()
   if(!v||total(v)<amount)throw new RangeError('classified food insufficient')
+  if(explicit!==undefined){
+   if(!Array.isArray(explicit)||explicit.length!==v.length||total(explicit)!==amount)throw new RangeError('classified explicit total mismatch')
+   for(let i=0;i<v.length;i++){out[i]=count(explicit[i],'explicit lot');if(out[i]>v[i])throw new RangeError('classified explicit stock insufficient');v[i]-=out[i]}
+   if(!total(v))m[pool].delete(id)
+   return out
+  }
   let left=amount
   for(let i=0;i<v.length&&left;i++){out[i]=Math.min(left,v[i]);v[i]-=out[i];left-=out[i]}
   if(!total(v))m[pool].delete(id)
@@ -65,11 +71,11 @@ export function advanceFoodClassification(world,before,operations,after){
  }
  for(const op of operations){
   switch(op.kind){
-   case 'recordHarvest':{const v=empty();v[B]=count(op.amount,'untyped harvest');add('food',op.source,v);break}
+   case 'recordHarvest':{const v=op.foodLots===undefined?empty():Array.from(op.foodLots,x=>count(x,'harvest lot'));if(op.foodLots===undefined)v[B]=count(op.amount,'untyped harvest');if(v.length!==foodClasses.length||total(v)!==op.amount)throw new RangeError('classified harvest mismatch');add('food',op.source,v);break}
    case 'dispatchFood':add('inTransit',op.to,remove('food',op.from,op.amount));break
    case 'deliverFood':add('food',op.to,remove('inTransit',op.from,op.amount));break
-   case 'consumeFood':case 'discardFood':remove('food',op.source,op.amount);break
-   case 'loseFoodInTransit':remove('inTransit',op.source,op.amount);break
+   case 'consumeFood':case 'discardFood':remove('food',op.source,op.amount,op.foodLots);break
+   case 'loseFoodInTransit':remove('inTransit',op.source,op.amount,op.foodLots);break
   }
  }
  const next={version:1,...Object.fromEntries(pools.map(k=>[k,encodeRows(m[k])]))}

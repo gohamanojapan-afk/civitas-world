@@ -1,3 +1,4 @@
+import {climateFoodLossLots} from './prototype-food-climate.mjs'
 // Integrated 245: physically accounted merchant warehouses and paid public
 // procurement. Persistent warehouse balances use the existing conserved food
 // escrow/inTransit map, never the resident food stock. One site slot per tile;
@@ -47,6 +48,7 @@ export function createWarehouseMarket(world,ledger,ctx){
   return a&&b&&[a,b].every(t=>t.legalOwnerId===t.effectiveControllerId&&ledger.population.get(t.id)>0)&&pathsFrom(a.id).has(b.id)
  }
  function costOut(w,n){const amount=n===w.stock?w.bookCost:Math.floor(w.bookCost*n/w.stock);w.stock-=n;w.bookCost-=amount;stock.set(warehouseStockId(w.siteId),w.stock);return amount}
+ const classifiedWarehouse=world.prototypeFoodClimate?new Map(world.prototypeFoodClassification.inTransit.map(r=>[r.id,r.kcal])):null
  const names=new Set()
  for(const prior of world.merchantWarehouses??[]){
   if(names.has(prior.siteId))throw Error('duplicate warehouse slot');names.add(prior.siteId)
@@ -54,8 +56,9 @@ export function createWarehouseMarket(world,ledger,ctx){
   if(stock.get(warehouseStockId(w.siteId))!==w.stock)throw Error('warehouse opening inventory mismatch')
   const f=fund(w.ownerTileId),fee=managed(w)&&goods.get(account(w.ownerTileId))>=policy.maintenanceGoods?policy.maintenanceGoods:0
   if(fee){move(account(w.ownerTileId),'goods:'+w.siteId,fee);f.maintenance+=fee;w.annual.maintenancePaid=fee;maintenance.push({siteId:w.siteId,ownerTileId:w.ownerTileId,goods:fee})}
-  const lost=Math.floor(w.stock*(fee?policy.paidLossRate:policy.unpaidLossRate))
-  if(lost){w.annual.spoilageCost=costOut(w,lost);w.annual.spoilage=lost;operations.push({kind:'loseFoodInTransit',source:warehouseStockId(w.siteId),amount:lost})}
+  const lots=classifiedWarehouse?climateFoodLossLots(classifiedWarehouse.get(warehouseStockId(w.siteId))??Array(6).fill(0),by.get(w.siteId).foodClimate,fee?.65:1.5):null
+  const lost=lots?lots.reduce((a,b)=>a+b,0):Math.floor(w.stock*(fee?policy.paidLossRate:policy.unpaidLossRate))
+  if(lost){w.annual.spoilageCost=costOut(w,lost);w.annual.spoilage=lost;operations.push({kind:'loseFoodInTransit',source:warehouseStockId(w.siteId),amount:lost,...(lots?{foodLots:lots}:{})})}
  }
  function routeCapacity(path){
   if(path.length===1)return Number.MAX_SAFE_INTEGER

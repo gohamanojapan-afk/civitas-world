@@ -1,3 +1,4 @@
+import {advanceFoodClassification,validateFoodClassification} from '../../controller/prototype-food-classification.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {ConservationLedger} from '../src/engine/conservation.mjs'
@@ -79,4 +80,21 @@ test('five-year fixed-price framework reserves physical next-year grain for an a
  for(const t of world.tiles)t.tradeProductEvidence={merchantOpening:ledger.snapshot().industrialInventory.get(merchantAccountId(t.id))}
  validatePublicFinance(world,ledger.snapshot());validateWarehouseMarket(world,ledger.snapshot())
  console.log(JSON.stringify({warehouseOption:{agreement,premium,call,delivery:d,nextPremium:plan.premiums.find(x=>x.agreementId===agreement.id)}}))
+})
+
+test('climate-managed warehouse loses exact preservation lots, not a uniform fraction',()=>{
+ const {world,ledger,ctx}=controlled()
+ world.prototypeFoodClimate={version:1}
+ for(const t of world.tiles)t.foodClimate={temperatureC:35,precipitationMm:t.id==='near'?0:1500,moisture:t.id==='near'?0:1,aquaticAccess:0,dryingSuitability:t.id==='near'?1:0}
+ world.prototypeFoodClassification={version:1,food:['far','near'].map(id=>({id,kcal:[0,0,1000000,0,0,0]})),inTransit:['far','near'].map(siteId=>({id:warehouseStockId(siteId),kcal:[1000000,0,1000000,0,2000000,0]}))}
+ const m=createWarehouseMarket(world,ledger.snapshot(),ctx),p=m.finish()
+ const far=p.warehouses.find(w=>w.siteId==='far'),near=p.warehouses.find(w=>w.siteId==='near')
+ assert.ok(far.annual.spoilage>near.annual.spoilage)
+ for(const w of [far,near]){
+  const op=ctx.operations.find(o=>o.kind==='loseFoodInTransit'&&o.source===warehouseStockId(w.siteId))
+  assert.equal(op.foodLots.reduce((sum,n)=>sum+n,0),w.annual.spoilage)
+  assert.ok(op.foodLots[0]>op.foodLots[2]);assert.ok(op.foodLots[2]>op.foodLots[4])
+ }
+ const opening=ledger.snapshot();ledger.commit('warehouse-climate',ctx.operations)
+ const classified=advanceFoodClassification(world,opening,ctx.operations,ledger.snapshot());validateFoodClassification({prototypeFoodClassification:classified},ledger.snapshot())
 })

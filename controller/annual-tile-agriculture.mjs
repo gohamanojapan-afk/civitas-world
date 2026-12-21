@@ -1,3 +1,4 @@
+import {validateFoodClimate,climateOpening,fishingWorkers,fishingProduction,climateHarvestLots} from './prototype-food-climate.mjs'
 import {advanceFoodClassification,validateFoodClassification} from './prototype-food-classification.mjs'
 import {applyWarehouseMarket,validateWarehouseMarket} from './prototype-warehouse-procurement.mjs'
 import {reserveVentureWorkers,planVentureOutput,applyMerchantVentures,validateMerchantVentures} from './prototype-merchant-ventures.mjs'
@@ -54,15 +55,22 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||tiles.has(t.id))throw new RangeError('invalid permanent tile');tiles.set(t.id,t)}
  const ledger=ConservationLedger.restore(ledgerCheckpoint),before=ledger.snapshot()
  validateFoodClassification(world,before,state.scenario?.settings?.foodClassificationPolicy)
+ validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
+ const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
  const water=annualFarmWaterAllocations(world,environment.resources?.water,environment.farmWater??[])
  if([...water.keys()].some(id=>!active.has(id)))throw new RangeError('farm water requires active tile')
- const closing=new Map(),regions=[],vitalEvidenceByTile=new Map()
+ const closing=new Map(),regions=[],vitalEvidenceByTile=new Map(),fishingByTile=new Map()
  for(const request of requests){
   const {id,input,soil,realized,overrides={},vitalEvidence}=request
   if(!active.has(id)||closing.has(id)||!before.population.has(id)||!before.food.has(id)||!tiles.has(id))throw new RangeError('invalid active tile')
   if(Object.hasOwn(input,'fertility')||Object.hasOwn(input,'population')||Object.hasOwn(soil,'current')||Object.hasOwn(soil,'years'))throw new RangeError('controller owns opening state and annual duration')
+  if(world.prototypeFoodClimate){
+   const n=count(request.fishingWorkers,'fishing workers')
+   if(input.supplementalProduction!==fishingProduction(tiles.get(id).foodClimate,n,input.inputs.labor))throw new RangeError('unauthorized fishing output')
+   fishingByTile.set(id,n)
+  }else if(Object.hasOwn(input,'supplementalProduction')||Object.hasOwn(request,'fishingWorkers'))throw new RangeError('food climate policy required')
   if(input.days!==360)throw new RangeError('360-day calendar required')
   const fertility=fraction(tiles.get(id).environment?.fertility,'historical fertility')
   closing.set(id,configuredSoilFertility({...soil,current:fertility,years:1},overrides.sm16??{}))
@@ -94,15 +102,30 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
-  const plan=planPrototypeBarter(world,before,regions[0].input.dailyEnergy,emergence?.barter,migration?.groups??world.entities.populationGroups)
+  const plan=planPrototypeBarter(world,climate.ledger,regions[0].input.dailyEnergy,emergence?.barter,migration?.groups??world.entities.populationGroups)
   authorized=plan.operations
   exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null;venturePlan=plan.venturePlan??null;warehousePlan=plan.warehousePlan??null
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
  mark('openingValidationAndTransfers')
- const proposal=regionalAnnualProposal(before,regions,transfers,{allowBarter:socialPolicy.international===true})
+ const proposal=regionalAnnualProposal(climate.ledger,regions,transfers,{allowBarter:socialPolicy.international===true})
  for(const [i,r] of regions.entries()){const e=vitalEvidenceByTile.get(r.id);if(e&&e.foodDemand!==Math.ceil(proposal.proposals[i].projection.demand))throw new RangeError('vital evidence demand mismatch')}
+ const climateHarvest=new Map(),regionById=new Map(regions.map(r=>[r.id,r]))
+ if(world.prototypeFoodClimate){
+  for(const op of proposal.operations)if(op.kind==='recordHarvest'){
+   const r=regionById.get(op.source),lots=climateHarvestLots(op.amount,r.input.supplementalProduction,tiles.get(op.source).foodClimate)
+   op.foodLots=lots;climateHarvest.set(op.source,lots)
+  }
+  // Climate storage loss was already charged before trade. The remaining
+  // local discard is only annual reserve overflow. Eat fresh food first,
+  // then discard the excess, rather than throwing away usable fresh food
+  // while consuming more durable stock. Aggregate closing balance unchanged.
+  for(let i=0;i+1<proposal.operations.length;i++){
+   const a=proposal.operations[i],b=proposal.operations[i+1]
+   if(a.kind==='discardFood'&&b.kind==='consumeFood'&&a.source===b.source){proposal.operations[i]=b;proposal.operations[i+1]=a;i++}
+  }
+ }
  mark('localPhysicalProposal')
  // Provisional deterministic ordering: transfers/harvest, production, then sales.
  // All subproposals see the preceding preview, and one journal entry commits all.
@@ -116,6 +139,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])]),food=new Map()
   reserveVentureWorkers(labor,venturePlan)
   for(const [i,r] of regions.entries()){
+   if(world.prototypeFoodClimate){const l=labor.get(r.id),n=fishingByTile.get(r.id);if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation');takeLocalLabor(l,'farm',n)}
    const p=proposal.proposals[i],harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed,demand=Math.ceil(p.projection.demand)
    takeLocalLabor(labor.get(r.id),'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
    food.set(r.id,{harvest,consumed,unmet:demand-consumed,openingFood:p.next.food-harvest+consumed+r.realized.discarded,openingPopulation:p.next.population-r.realized.births+r.realized.deaths})
@@ -143,7 +167,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
- const operations=[...proposal.operations,...resources.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
+ const operations=[...climate.operations,...proposal.operations,...resources.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -173,8 +197,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(state.scenario?.settings?.foodCommercePolicy!==undefined){
   const amounts=new Map(),add=(id,k,n)=>{const r=amounts.get(id)??{imports:0,exports:0};r[k]=count(r[k]+n,k);amounts.set(id,r)}
   for(const x of exchanges){add(x.donor,'exports',x.food);add(x.recipient,'imports',x.food)}
-  const evidence=new Map(tileProposals.map((p,i)=>{const r=regions[i],demand=Math.ceil(p.projection.demand),harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed;return [p.id,{year:nextYear,openingPopulation:p.next.population-r.realized.births+r.realized.deaths,harvest,demand,consumed,unmet:demand-consumed,discarded:r.realized.discarded,...(amounts.get(p.id)??{imports:0,exports:0})}]}))
-  for(const t of nextWorld.tiles)if(evidence.has(t.id))t.annualFoodEvidence=evidence.get(t.id)
+  const evidence=new Map(tileProposals.map((p,i)=>{const r=regions[i],demand=Math.ceil(p.projection.demand),harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed;return [p.id,{year:nextYear,openingPopulation:p.next.population-r.realized.births+r.realized.deaths,harvest,demand,consumed,unmet:demand-consumed,discarded:count(r.realized.discarded+(climate.losses.get(p.id)??[]).reduce((a,b)=>a+b,0),'annual discarded'),...(amounts.get(p.id)??{imports:0,exports:0})}]}))
+  for(const t of nextWorld.tiles)if(evidence.has(t.id)){
+   t.annualFoodEvidence=evidence.get(t.id)
+   if(world.prototypeFoodClimate)t.annualFoodClimateEvidence={year:nextYear,harvest:climateHarvest.get(t.id),openingSpoilage:climate.losses.get(t.id),fishingWorkers:fishingByTile.get(t.id),fishingKcal:regionById.get(t.id).input.supplementalProduction}
+  }
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  applyLocalHouseholdEvidence(nextWorld,household.rows)
@@ -182,6 +209,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyPublicFinance(nextWorld,publicPlan)
  applyWarehouseMarket(nextWorld,warehousePlan)
  validateWarehouseMarket(nextWorld,finalSnapshot)
+ validateFoodClimate(nextWorld,state.scenario?.settings?.foodClassificationPolicy)
  applyMerchantVentures(nextWorld,venturePlan)
  validateMerchantVentures(nextWorld,finalSnapshot)
  validatePublicFinance(nextWorld,finalSnapshot)

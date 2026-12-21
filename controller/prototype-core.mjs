@@ -1,3 +1,4 @@
+import {initializeFoodClimate,validateFoodClimate,climateOpening,fishingWorkers,fishingProduction} from './prototype-food-climate.mjs'
 import {initializeFoodClassification,validateFoodClassification} from './prototype-food-classification.mjs'
 import {warehouseSettings,warehouseEntries} from './prototype-warehouse-procurement.mjs'
 import {merchantVentureSettings,ventureInventoryEntries,reserveVentureWorkers} from './prototype-merchant-ventures.mjs'
@@ -33,7 +34,7 @@ function config(input={}){
  if(p.publicFinancePolicy==='governors'&&!Object.hasOwn(input,'commercePerWorkingAgeKcal'))p.commercePerWorkingAgeKcal=3400000
  for(const k of ['seed','initialPopulation','initialOre','annualExtraction','activeTiles'])count(p[k],k)
  if(p.activeTiles<2||p.activeTiles>29136||p.initialPopulation<2||p.seed>4294967295)throw new RangeError('scenario initial state')
- if(!['legacy','graded'].includes(p.foodClassificationPolicy))throw new RangeError('food classification policy')
+ if(!['legacy','graded','climate'].includes(p.foodClassificationPolicy)||p.foodClassificationPolicy==='climate'&&(p.householdEconomyPolicy!=='circulation'||p.foodStoragePolicy!=='bounded'))throw new RangeError('food classification policy')
  if(!['legacy','need-aware','network'].includes(p.foodCommercePolicy))throw new RangeError('food commerce policy')
  if(!['legacy','local','caravan'].includes(p.localCommercePolicy)||p.localCommercePolicy!=='legacy'&&(!p.international||!p.communityTrade||p.foodCommercePolicy!=='network'))throw new RangeError('local commerce policy')
  if(!['legacy','adaptive'].includes(p.regionalPricePolicy)||p.regionalPricePolicy==='adaptive'&&(!p.international||p.foodCommercePolicy!=='network'))throw new RangeError('regional price policy')
@@ -133,7 +134,8 @@ export function initializeScenarioState(geography,settings={}, {sampleReferenceR
  if(p.merchantVenturePolicy==='food-backed'){world.prototypeMerchantVentures=merchantVentureSettings();world.merchantVentures=[]}
  if(p.warehouseProcurementPolicy==='warehouses'){world.prototypeWarehouseProcurement=warehouseSettings();world.merchantWarehouses=[]}
  const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map([...(p.international?ids.map(id=>['barter:'+id,0]):[]),...(world.prototypeWarehouseProcurement?warehouseEntries(ids):[])]),reserves:new Map(world.mineralDeposits.map(d=>[d.id,p.initialOre])),industrialInventory:new Map([['ore-stock',0],['goods',0],...world.mineralDeposits.filter(d=>d.inventoryId&&d.inventoryId!=='ore-stock').map(d=>[d.inventoryId,0]),...(p.international?ids.map(id=>['goods:'+id,p.settlementGoodsScale]):[]),...(p.productiveInvestment?ids.map(id=>['wood:'+id,0]):[]),...(p.corridorTradePolicy==='relay'?ids.map(id=>[roadFundId(id),0]):[]),...(world.prototypeCommodityMarket?productInventoryEntries(ids,!!world.prototypePublicFinance):[]),...(world.prototypePublicFinance?ids.map(id=>[treasuryId(id),0]):[]),...(world.prototypeMerchantVentures?ventureInventoryEntries(ids):[]),...(world.prototypeHouseholdEconomy?ids.flatMap(id=>localIncomeSectors.map(sector=>[localIncomeId(id,sector),0])):[])]),accounts:new Map()})
- if(p.foodClassificationPolicy==='graded')initializeFoodClassification(world,ledger.snapshot())
+ if(p.foodClassificationPolicy!=='legacy')initializeFoodClassification(world,ledger.snapshot())
+ if(p.foodClassificationPolicy==='climate')initializeFoodClimate(world,geography)
  return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source}}
 }
 export function planScenarioYear(state,geography){
@@ -142,6 +144,8 @@ export function planScenarioYear(state,geography){
  // founder cohorts already stored in the save are never reinitialized.
  const p=config({foodStoragePolicy:'legacy',farmAreaPolicy:'fixed',vitalRatesPolicy:'legacy',waterSupplyPolicy:'rain-only',foodCommercePolicy:'legacy',localCommercePolicy:'legacy',...state.scenario.settings}),year=state.world.year,ledger=state.ledgerCheckpoint.state
  validateFoodClassification(state.world,ledger,p.foodClassificationPolicy)
+ validateFoodClimate(state.world,p.foodClassificationPolicy)
+ const climate=climateOpening(state.world,ledger)
  if(!!state.world.prototypeHouseholdEconomy!==(p.householdEconomyPolicy==='circulation'))throw new RangeError('scenario household economy mismatch')
  if(!!state.world.prototypeWarehouseProcurement!==(p.warehouseProcurementPolicy==='warehouses'))throw new RangeError('scenario warehouse procurement mismatch')
  if(!!state.world.prototypeMerchantVentures!==(p.merchantVenturePolicy==='food-backed'))throw new RangeError('scenario merchant venture mismatch')
@@ -150,7 +154,7 @@ export function planScenarioYear(state,geography){
  if(goodsScale(state.world)!==p.settlementGoodsScale)throw new RangeError('scenario goods denomination mismatch')
  validateGeographicEconomy(state.world,geography)
  const migration=state.world.prototypePopulationMobility?planPrototypeMigration(state.world,ledger):{operations:[],moves:[],population:ledger.population,groups:state.world.entities.populationGroups}
- const barter=p.international?planPrototypeBarter(state.world,ledger,p.dailyEnergy,undefined,migration.groups):{operations:[],food:ledger.food}
+ const barter=p.international?planPrototypeBarter(state.world,climate.ledger,p.dailyEnergy,undefined,migration.groups):{operations:[],food:climate.ledger.food}
  const wartime=new Set((state.world.entities.wars??[]).filter(w=>w.status==='active').flatMap(w=>w.parties))
  const exposure=t=>p.warEffects&&wartime.has(t.legalOwnerId)
  const vital=[],requests=[],frontiers=[],technologyAdoption=[],forests=[],warImpacts=[]
@@ -159,9 +163,12 @@ export function planScenarioYear(state,geography){
  for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
  const sharedLabor=state.world.prototypeHouseholdEconomy?localLaborBudget(state.world,groups,[...(barter.exchanges??[]),...(barter.publicPlan?.shipments??[]),...(barter.warehousePlan?.shipments??[]),...(barter.venturePlan?.deliveries??[]),...(barter.venturePlan?.carrierShipments??[])]):null
  reserveVentureWorkers(sharedLabor,barter.venturePlan)
+ const fishing=new Map()
  const farmAreas=new Map(state.world.tiles.map(t=>{
   if(!sharedLabor)return [t.id,effectiveFarmArea(t.historicalLandKm2,p.cultivatedFraction,groupsByTile.get(t.id)??[],p.farmAreaPolicy,p.farmAreaPerWorkingAgeKm2)]
-  const l=sharedLabor.get(t.id),area=householdFarmArea(t,t.historicalLandKm2*p.cultivatedFraction,l.remaining,p.farmAreaPerWorkingAgeKm2,migration.population.get(t.id)*p.dailyEnergy*360,!!state.world.prototypePublicFinance)
+  const l=sharedLabor.get(t.id)
+  if(state.world.prototypeFoodClimate){const n=fishingWorkers(t.foodClimate,l.remaining);fishing.set(t.id,n);takeLocalLabor(l,'farm',n)}
+  const area=householdFarmArea(t,t.historicalLandKm2*p.cultivatedFraction,l.remaining,p.farmAreaPerWorkingAgeKm2,migration.population.get(t.id)*p.dailyEnergy*360,!!state.world.prototypePublicFinance)
   takeLocalLabor(l,'farm',farmLaborRequirement(area,p.farmAreaPerWorkingAgeKm2));return [t.id,area]
  }))
  const basin=planGeographicWater(state.world,geography,p,farmAreas)
@@ -173,8 +180,9 @@ export function planScenarioYear(state,geography){
   const {fertility,...input}=ag
   const waterDemand=Math.max(1,ag.area*1000),rainfallWater=Math.max(0,q.climate.annualPrecipitationMm*ag.area),irrigationWater=river.water.get(id)??0,waterAvailable=basin.volumes.get(id)??(rainfallWater+irrigationWater)
   Object.assign(input,{waterDemand,waterAvailable,inputs:{labor:exposure(tile)?.8:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:p.dailyEnergy})
+  if(state.world.prototypeFoodClimate)input.supplementalProduction=fishingProduction(tile.foodClimate,fishing.get(id),input.inputs.labor)
   const projection=annualFoodPopulationProjection({...input,fertility,population:migration.population.get(id)})
-  const openingStock=barter.food.get(id),bounded=p.foodStoragePolicy==='bounded',spoilage=bounded?openingStorageLoss(openingStock,p.foodSpoilageRate):0
+  const openingStock=barter.food.get(id),bounded=p.foodStoragePolicy==='bounded',spoilage=bounded&&!state.world.prototypeFoodClimate?openingStorageLoss(openingStock,p.foodSpoilageRate):0
   const foodHarvest=bounded?count(Math.floor(projection.produced),'harvest'):projection.produced
   const food=projection.demand===0?1:Math.min(1,(openingStock-spoilage+foodHarvest)/projection.demand)
   let fertilityRates=fertilityRatesByLength.get(f.cohorts.length)
@@ -196,7 +204,7 @@ export function planScenarioYear(state,geography){
   const closingPopulation=migration.population.get(id)+births-deaths
   const discarded=bounded?annualFoodDiscard({openingStock,harvest:foodHarvest,demand:Math.ceil(projection.demand),spoilage,closingPopulation,dailyEnergy:p.dailyEnergy,storageYears:p.foodStorageYears}):0
   const vitalEvidence={naturalDeaths,shortageDeaths,warDeaths,foodDemand:Math.ceil(projection.demand),waterDemand,waterAvailable,irrigationWater,riverContacts:river.contacts.get(id)??0,waterMode:basin.volumes.has(id)?'basin':river.contacts.has(id)?'river-proxy':'rain-only'}
-  requests.push({id,input,soil:{improvement:0,degradation:0},realized:{births,deaths,discarded},...(state.scenario.settings.vitalRatesPolicy!==undefined||state.scenario.settings.waterSupplyPolicy!==undefined?{vitalEvidence}:{})})
+  requests.push({id,input,soil:{improvement:0,degradation:0},realized:{births,deaths,discarded},...(state.world.prototypeFoodClimate?{fishingWorkers:fishing.get(id)}:{}),...(state.scenario.settings.vitalRatesPolicy!==undefined||state.scenario.settings.waterSupplyPolicy!==undefined?{vitalEvidence}:{})})
   frontiers.push({id,governance:tile.annualSocial.government.institutionTrust})
   technologyAdoption.push({id,technologyId:'tool',conditions:food,capacity:1})
   const forest=tile.environment.forest,woodId='wood:'+id

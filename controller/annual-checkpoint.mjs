@@ -1,3 +1,4 @@
+import {validateFoodClimate} from './prototype-food-climate.mjs'
 import {validateFoodClassification} from './prototype-food-classification.mjs'
 import {validateWarehouseMarket} from './prototype-warehouse-procurement.mjs'
 import {validateMerchantVentures} from './prototype-merchant-ventures.mjs'
@@ -53,6 +54,7 @@ function validateState(state){
  const ledger=ConservationLedger.restore(ledgerCheckpoint)
  const snap=ledger.snapshot(),active=new Set([...snap.population.keys(),...snap.food.keys()])
  validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
+ validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)

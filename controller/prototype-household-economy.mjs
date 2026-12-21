@@ -54,7 +54,9 @@ export function householdFarmArea(tile,ceiling,workers,areaPerWorker,demand,trad
  // food production based on hypothetical revenue. Only realized private
  // imports from a fully fed prior year can release some farm labor.
  const reliableImports=tradeResponsive&&e.unmet===0?Math.min(demand*.5,e.imports*.75):0
- const target=demand*1.25+e.exports+(tradeResponsive?(tile.publicFinanceEvidence?.foodTax??0):0)-reliableImports,needed=previous*target/e.harvest
+ const fish=tile.annualFoodClimateEvidence?.fishingKcal??0,crop=e.harvest-fish
+ if(!(crop>0))return cap
+ const target=Math.max(0,demand*1.25+e.exports+(tradeResponsive?(tile.publicFinanceEvidence?.foodTax??0):0)-reliableImports-fish),needed=previous*target/crop
  return Math.min(cap,Math.max(previous*.75,needed))
 }
 export function recipeLocalTile(recipe){

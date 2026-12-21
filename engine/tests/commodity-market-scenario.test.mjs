@@ -1,3 +1,4 @@
+import {validateFoodClimate} from '../../controller/prototype-food-climate.mjs'
 import {foodClassificationTotals,validateFoodClassification} from '../../controller/prototype-food-classification.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -94,4 +95,32 @@ test('20-year real Nile/Sahara with merchant warehouses and public procurement',
  }
  const w=s.world.warehouseEvidence
  console.log(JSON.stringify({warehouseComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,warehouses:w.warehouses.length,owners:new Set(w.warehouses.map(x=>x.ownerTileId)).size,closingStock:w.warehouses.reduce((n,x)=>n+x.stock,0),agreements:w.agreements.length,totals:strings(totals),diagnostics:strings(diagnostics),shortageTiles:s.world.tiles.filter(t=>t.annualFoodEvidence.unmet>0).length}}))
+})
+
+test('20-year real Nile/Sahara with climate food production and storage',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'climate'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const totals={},warehouseTotals={}
+ for(let y=1;y<=20;y++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate');validateFoodClimate(s.world,'climate')
+  const regions={}
+  for(const t of s.world.tiles){
+   const v=t.annualFoodClimateEvidence,l=t.localEconomyEvidence
+   assert.ok(v.fishingWorkers<=l.farm)
+   for(const [i,k] of ['A','A-premium','B','B-premium','C','C-premium'].entries()){
+    add(totals,'harvest_'+k,v.harvest[i]);add(totals,'loss_'+k,v.openingSpoilage[i])
+   }
+   add(totals,'fishingKcal',v.fishingKcal);add(totals,'fishingWorkerYears',v.fishingWorkers)
+   const label=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null
+   if(label){const r=regions[label]??={};add(r,'population',s.ledgerCheckpoint.state.population.get(t.id));add(r,'foodUnmet',t.annualFoodEvidence.unmet);add(r,'freshHarvest',v.harvest[0]);add(r,'grainHarvest',v.harvest[2]);add(r,'fishingWorkers',v.fishingWorkers);add(r,'fishingKcal',v.fishingKcal);add(r,'spoilage',v.openingSpoilage.reduce((n,x)=>n+x,0))}
+  }
+  for(const a of s.world.warehouseEvidence.warehouses)for(const k of ['purchased','spoilage','privateSold','publicSold'])add(warehouseTotals,k,a.annual[k])
+  if([1,5,10,20].includes(y)){
+   const f=foodClassificationTotals(s.world)
+   console.log(JSON.stringify({climateSample:{year:y,population:e.committed.population,food:e.committed.annualFood,totals:strings(totals),warehouseTotals:strings(warehouseTotals),warehouseCount:s.world.merchantWarehouses.length,stock:Object.fromEntries(Object.entries(f).map(([k,v])=>[k,v.map(String)])),regions:Object.fromEntries(Object.entries(regions).map(([k,r])=>[k,strings(r)]))}}))
+  }
+ }
+ assert.ok(totals.fishingKcal>0n&&totals.harvest_A>0n&&totals.harvest_B>0n)
+ console.log(JSON.stringify({climateComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,shortageTiles:e.committed.annualFood.shortageTiles,totals:strings(totals),warehouseTotals:strings(warehouseTotals)}}))
 })
