@@ -62,8 +62,8 @@ export function residentFoodLossLots(world,t,kcal){
  return ordinary.map((n,i)=>n+stored[i])
 }
 export function climateOpening(world,ledger){
- if(!world.prototypeFoodClimate)return {ledger,operations:[],losses:new Map()}
- const classified=new Map(world.prototypeFoodClassification.food.map(r=>[r.id,r.kcal])),food=new Map(ledger.food),operations=[],losses=new Map()
+ if(!world.prototypeFoodClimate)return {ledger,operations:[],losses:new Map(),merchantLosses:new Map()}
+ const classified=new Map(world.prototypeFoodClassification.food.map(r=>[r.id,r.kcal])),food=new Map(ledger.food),operations=[],losses=new Map(),merchantLosses=new Map()
  for(const t of world.tiles){
   const lots=residentFoodLossLots(world,t,classified.get(t.id)??Array(6).fill(0)),amount=lots.reduce((a,b)=>a+b,0)
   losses.set(t.id,lots)
@@ -77,9 +77,10 @@ export function climateOpening(world,ledger){
   const kcal=classified.get(id)??Array(6).fill(0)
   if(!world.prototypeEntrepreneurStorage||kcal.some((n,i)=>n&&i!==2&&i!==3))throw RangeError('invalid merchant grain storage')
   const lots=climateFoodLossLots(kcal,t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor),amount=lots.reduce((a,b)=>a+b,0)
+  merchantLosses.set(t.id,lots)
   if(amount){food.set(id,count(food.get(id)-amount,'merchant post-spoilage food'));operations.push({kind:'discardFood',source:id,amount,foodLots:lots})}
  }
- return {ledger:{...ledger,food},operations,losses}
+ return {ledger:{...ledger,food},operations,losses,merchantLosses}
 }
 export function fishingWorkers(c,available){
  count(available,'available primary workers')
