@@ -1,3 +1,4 @@
+import {planToolPreorders,applyToolPreorders,validateToolPreorders} from './prototype-tool-preorders.mjs'
 import {planMerchantFacilities,applyMerchantFacilities,validateMerchantFacilities} from './prototype-merchant-facilities.mjs'
 import {planFacilityEconomy,applyFacilityEconomy,validateFacilityEconomy} from './prototype-facility-economy.mjs'
 import {cropToolFactor,planToolEconomy,applyToolEconomy,validateToolEconomy} from './prototype-tool-economy.mjs'
@@ -69,6 +70,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateToolEconomy(world,before,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  validateFacilityEconomy(world,before,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateMerchantFacilities(world,before,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
+ validateToolPreorders(world,before,state.scenario?.settings?.toolPreorderPolicy??'legacy')
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
@@ -189,7 +191,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  const production=activeRecipes.length?industrialProductionProposal(toolPlan.next,activeRecipes):{operations:[],results:[],next:toolPlan.next}
  const ventureOutput=planVentureOutput(world,production.next,venturePlan)
- let merchantFacilityPlan={operations:[],next:ventureOutput.next},facilityPlan={operations:[],rows:new Map(),next:ventureOutput.next},commodity={operations:[],next:ventureOutput.next},household={operations:[],rows:new Map(),next:production.next}
+ let preorderPlan={operations:[],orders:[],next:ventureOutput.next},merchantFacilityPlan={operations:[],next:ventureOutput.next},facilityPlan={operations:[],rows:new Map(),next:ventureOutput.next},commodity={operations:[],next:ventureOutput.next},household={operations:[],rows:new Map(),next:production.next}
  if(world.prototypeHouseholdEconomy){
   const byRecipe=new Map(recipes.map(r=>[r.id,r]))
   for(const r of production.results)takeLocalLabor(labor.get(recipeLocalTile(byRecipe.get(r.id))),'industry',r.batches)
@@ -203,7 +205,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   }
   for(const r of production.results)for(const output of byRecipe.get(r.id).outputs)if(output.id.startsWith('goods:'))add(output.id.slice(6),'goodsProduced',r.batches*output.perBatch)
   commodity=planCommodityMarket(world,ventureOutput.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
-  merchantFacilityPlan=planMerchantFacilities(world,commodity.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
+  preorderPlan=planToolPreorders(world,commodity.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
+  merchantFacilityPlan=planMerchantFacilities(world,preorderPlan.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,preorders:preorderPlan.orders})
   facilityPlan=planFacilityEconomy(world,merchantFacilityPlan.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,merchantPlan:merchantFacilityPlan})
   household=planLocalHouseholdEconomy(world,facilityPlan.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external})
  }
@@ -213,7 +216,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const investment=planPrototypeInvestment(world,commodityBanks.next,{exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
- const operations=[...climate.operations,...proposal.operations,...resources.operations,...toolPlan.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...merchantFacilityPlan.operations,...facilityPlan.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
+ const operations=[...climate.operations,...proposal.operations,...resources.operations,...toolPlan.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...preorderPlan.operations,...merchantFacilityPlan.operations,...facilityPlan.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations]
  // All proposals have already validated every source and operation. For
  // large scenario journals omit only verified zero-quantity physical flows.
  // Retain every nonzero and financial operation and an annual transaction
@@ -256,6 +259,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateFacilityEconomy(nextWorld,finalSnapshot,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateToolEconomy(nextWorld,finalSnapshot,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  applyCommodityMarket(nextWorld,commodity)
+ applyToolPreorders(nextWorld,preorderPlan,toolPlan)
+ validateToolPreorders(nextWorld,finalSnapshot,state.scenario?.settings?.toolPreorderPolicy??'legacy')
  applyMerchantFacilities(nextWorld,merchantFacilityPlan)
  validateMerchantFacilities(nextWorld,finalSnapshot,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
  applyPublicFinance(nextWorld,publicPlan)
@@ -305,7 +310,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    if(start!==openingBarter.operations.length)throw Error('unobserved opening operation')
    const harvestStart=authorized.length+regions.length,harvestEnd=harvestStart+seasonal.operations.length
    stages.push({name:'migration-and-harvest',operations:proposal.operations.slice(start,harvestStart)},{name:'harvest-private-commerce',operations:proposal.operations.slice(harvestStart,harvestEnd)},{name:'resident-consumption',operations:proposal.operations.slice(harvestEnd)})
-   for(const [name,x] of [['resource-extraction',resources],...(world.prototypeToolEconomy?[['tool-industry',toolPlan]]:[]),['industry-production',production],['venture-output',ventureOutput],['commodity-market',commodity],...(world.prototypeMerchantFacilities?[['merchant-facility-investment',merchantFacilityPlan]]:[]),...(world.prototypeFacilityEconomy?[['facility-construction',facilityPlan]]:[]),['household-circulation',household],['finance',financial],['other-commodity-trade',trade],['community-enterprise',community],['commodity-banks',commodityBanks],['investment',investment]])stages.push({name,operations:x.operations})
+   for(const [name,x] of [['resource-extraction',resources],...(world.prototypeToolEconomy?[['tool-industry',toolPlan]]:[]),['industry-production',production],['venture-output',ventureOutput],['commodity-market',commodity],...(world.prototypeToolPreorders?[['tool-preorder-advance',preorderPlan]]:[]),...(world.prototypeMerchantFacilities?[['merchant-facility-investment',merchantFacilityPlan]]:[]),...(world.prototypeFacilityEconomy?[['facility-construction',facilityPlan]]:[]),['household-circulation',household],['finance',financial],['other-commodity-trade',trade],['community-enterprise',community],['commodity-banks',commodityBanks],['investment',investment]])stages.push({name,operations:x.operations})
    emergence.purchasingPower=auditPurchasingPower(world,before,finalSnapshot,stages,seasonal.audit.selection)
   }
   onEmergence(summarizeEmergence(emergence,world,nextWorld,finalSnapshot,requests,exchanges))

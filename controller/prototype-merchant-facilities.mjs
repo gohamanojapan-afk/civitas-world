@@ -18,7 +18,7 @@ export const merchantFacilityInventoryEntries=ids=>ids.flatMap(id=>[[facilityRoy
 export function initializeMerchantFacilities(world){world.prototypeMerchantFacilities={...settings};world.merchantFacilityProjects=[]}
 export function facilityRoyaltyPerKit(world){return Math.floor(world.prototypeToolEconomy.toolPriceGoods*goodsScale(world)*world.prototypeMerchantFacilities.royaltyShare)}
 const add=(a,b)=>count(a+b,'facility finance total')
-export function planMerchantFacilities(world,snapshot,{toolPlan,labor,food,priceQuotes,dailyEnergy}){
+export function planMerchantFacilities(world,snapshot,{toolPlan,labor,food,priceQuotes,dailyEnergy,preorders=[]}){
  const p=world.prototypeMerchantFacilities,operations=[],bySite=new Map(),funds=new Map(),diagnostics={}
  if(!p)return {operations,bySite,funds,diagnostics,projects:[],next:snapshot}
  const scale=goodsScale(world),baseLot=world.prototypeFoodCommerce.maxKcalPerGoods,fp=world.prototypeFacilityEconomy,price=Math.round(world.prototypeToolEconomy.toolPriceGoods*scale),landed=price+Math.round(world.prototypeToolEconomy.shippingGoods*scale)
@@ -46,10 +46,10 @@ export function planMerchantFacilities(world,snapshot,{toolPlan,labor,food,price
  // direct connection. The remaining order must still be affordable at
  // this stage, after other commodity spending. One project per site.
  const claimed=new Set()
- for(const s of toolPlan.shipments){
+ for(const s of [...preorders.map(o=>({source:o.source,buyer:o.buyer,quantity:o.quantity,preorder:o})),...toolPlan.shipments]){
   const site=s.source,owner=s.buyer,t=tiles.get(site),r=toolPlan.rows.get(site),b=toolPlan.rows.get(owner),f=food.get(site),l=labor.get(site),c=t.facilityCapacity
   if(owned.has(site)||claimed.has(owner)){bump('existing-or-claimed');continue}
-  const funded=Math.min(b.unfilled,Math.floor(Math.max(0,Math.min(b.openingGoods-b.foodReserve-b.paid,stock.get('goods:'+owner)-b.foodReserve))/landed))
+  const funded=s.preorder?s.preorder.quantity:Math.min(b.unfilled,Math.floor(Math.max(0,Math.min(b.openingGoods-b.foodReserve-b.paid,stock.get('goods:'+owner)-b.foodReserve))/landed))
   if(b.foodUnmet||funded<1){bump('no-funded-followup-demand');continue}
   if(r.mineWorkers!==c.mine||!c.mine||r.smelters!==c.smelter||r.smiths!==c.smith||!r.newKits){bump('not-combined-capacity-bound');continue}
   const reserve=deposits.get(site).reduce((n,d)=>n+(snapshot.reserves.get(d.id)??0),0),years=Math.min(p.paybackYears,Math.floor(reserve/(c.mine+1)))
@@ -72,7 +72,7 @@ export function planMerchantFacilities(world,snapshot,{toolPlan,labor,food,price
   const account=capital(owner),material=facilityMaterialId(site),work=facilityWorkingId(site),ff=fund(owner)
   move(account,material,materials);consume(material,materials);move(account,'goods:'+site,wages);move(account,work,workingCapital)
   ff.materials=add(ff.materials,materials);ff.wages=add(ff.wages,wages);ff.workingCapital=add(ff.workingCapital,workingCapital)
-  const x={id:'merchant-facility:'+JSON.stringify([nextYear,site,owner]),site,owner,buyer:owner,builtYear:nextYear,slots:{mine:1,smelter:1,smith:1},workers,carrierWorkers,materials,wagePerWorker,wages,workingCapital,cost,forecastYears:years,forecastRevenue,paidToolOrder:s.quantity,fundedFollowup:funded,lifetimeRoyalties:0,workingSpent:0,last:{year:nextYear,royalties:0,workingSpent:0}}
+  const x={id:'merchant-facility:'+JSON.stringify([nextYear,site,owner]),site,owner,buyer:owner,builtYear:nextYear,slots:{mine:1,smelter:1,smith:1},workers,carrierWorkers,materials,wagePerWorker,wages,workingCapital,cost,forecastYears:years,forecastRevenue,paidToolOrder:s.quantity,...(s.preorder?{preorderId:s.preorder.id}:{}),fundedFollowup:funded,lifetimeRoyalties:0,workingSpent:0,last:{year:nextYear,royalties:0,workingSpent:0}}
   projects.push(x);bySite.set(site,x);owned.add(site);claimed.add(owner);bump('invested')
  }
  for(const [id,f] of funds)f.closing=stock.get(capital(id))
@@ -98,7 +98,7 @@ export function validateMerchantFacilities(world,snapshot,mode){
   if(snapshot.industrialInventory.get(facilityWorkingId(x.site))!==x.workingCapital-x.workingSpent)throw RangeError('merchant working capital reconciliation')
   if(x.builtYear===world.year){
    builtBySite.set(x.site,x)
-   const e=t.facilityEvidence;if(!e||sectors.some(k=>e.merchantBuilt[k]!==1)||x.last.royalties||x.last.workingSpent||!(world.toolShipments??[]).some(s=>s.source===x.site&&s.buyer===x.buyer&&s.quantity===x.paidToolOrder))throw RangeError('merchant facility construction evidence')
+   const e=t.facilityEvidence;if(!e||sectors.some(k=>e.merchantBuilt[k]!==1)||x.last.royalties||x.last.workingSpent||!(x.preorderId?(world.toolPreorders??[]).some(s=>s.id===x.preorderId&&s.source===x.site&&s.buyer===x.buyer&&s.quantity===x.paidToolOrder):(world.toolShipments??[]).some(s=>s.source===x.site&&s.buyer===x.buyer&&s.quantity===x.paidToolOrder)))throw RangeError('merchant facility construction evidence')
    const f=fund(x.owner);f.materials+=x.materials;f.wages+=x.wages;f.workingCapital+=x.workingCapital
   }
   projects.set(x.id,x);sites.add(x.site)

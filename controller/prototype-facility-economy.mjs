@@ -45,7 +45,7 @@ export function planFacilityEconomy(world,snapshot,{toolPlan,labor,food,priceQuo
   const id=t.id,opening={...t.facilityCapacity},closing={...opening},built={mine:0,smelter:0,smith:0},r=toolPlan.rows.get(id),f=food.get(id),l=labor.get(id),goodsId='goods:'+id,woodId='wood:'+id
   const openingGoods=stock.get(goodsId),openingWood=stock.get(woodId)??0
   const foodReserve=householdFoodReserve({population:snapshot.population.get(id),food:snapshot.food.get(id),harvest:f.harvest,openingPopulation:f.openingPopulation,dailyEnergy,forecastShare:world.prototypeFoodCommerce.forecastShare,quote:priceQuotes.get(id).foodQuote,baseLot:world.prototypeFoodCommerce.maxKcalPerGoods,scale})
-  const budget=f.unmet?0:Math.max(0,openingGoods-foodReserve),neighborBacklog=backlog.get(id)??0
+  const budget=f.unmet?0:Math.max(0,openingGoods-foodReserve),neighborBacklog=Math.max(backlog.get(id)??0,merchantPlan?.bySite.get(id)?.preorderId?merchantPlan.bySite.get(id).fundedFollowup:0)
   // A food-secure community can invest for its own unfilled productive
   // tool need; cap this demand signal by actual discretionary goods.
   const localBacklog=Math.min(r.unfilled,Math.floor(budget/(world.prototypeToolEconomy.toolPriceGoods*scale))),demand=count(neighborBacklog+localBacklog,'construction demand')

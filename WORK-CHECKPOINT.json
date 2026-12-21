@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 255: merchant-funded production concessions implemented, controlled and real-geography tests passed; Pages deployment succeeded; browser and numerical CI status recorded at checkpoint.",
+  "status": "Integrated 256: fully funded tool preorders and supplier advance; local tests passed, real geography CI and Pages verification pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -21449,5 +21449,55 @@
         }
       ]
     }
+  },
+  "toolPreorders": {
+    "status": "implemented; CI/Pages pending",
+    "previousHead": "04832d579e475903cc724d87c41e198c7887af78",
+    "policy": "toolPreorderPolicy: prepaid (opt-in, requires merchant facilities)",
+    "design": [
+      "One-year adjacent household order up to three kits per buyer, real remaining household goods after food and food reserve; no fiat/credit/public treasury advance",
+      "Half the product price immediately transferred to supplier household; remaining price and freight paid into buyer-specific escrow. Supplier advance explicitly at risk; escrow for undelivered items returned, no double payment; one-year cooldown for defaulting bilateral pair",
+      "Confirmed prepaid order can signal merchant concession without historical spot sale; actual merchant equity and saturated facilities still required. Reserved deliveries prioritized before spot and local tool manufacture, only true stock/labor/cargo used; royalty only on fresh tools from owned incremental capacity",
+      "Source forecast uses current physical tool surplus, ore reserves and smith slots, not guaranteed future output"
+    ],
+    "local": {
+      "testsPassed": 89,
+      "controlled": {
+        "initialBuyerGoods": 500,
+        "initialMerchantCapital": 500,
+        "initialTools": 4,
+        "year1": {
+          "ordered": 2,
+          "advanceGoods": 2,
+          "escrowGoods": 2.5,
+          "investmentGoods": 13.6
+        },
+        "year2": {
+          "delivered": 2,
+          "ordered": 3,
+          "foodImportsKcal": 24843245
+        },
+        "year3": {
+          "delivered": 2,
+          "undelivered": 1,
+          "refundGoods": 1.25,
+          "lostAdvanceGoods": 1,
+          "foodImportsKcal": 14056350
+        },
+        "year4": {
+          "foodImportsKcal": 10741250,
+          "cumulativeRoyaltyGoods": 0
+        }
+      },
+      "unit": "No prior spot transaction needed; buyer with actual goods, real adjacent ore-bearing producer, zero merchant capital; order 2 kits and transfer 2 goods + 2.5 escrow; no artificial equity"
+    },
+    "limitations": [
+      "Advance loss accepted risk, not a loan; one year/3 kits provisional, not ten-year contract",
+      "No government orders, bank credit, multi-hop freight or persistent reputation yet",
+      "Does not by itself generate merchant equity; controlled initial equity and tools supplied; no guaranteed food security or positive investment return"
+    ],
+    "next": [
+      "Use real geography blocker diagnosis to target food-first purchasing power, public procurement or actual working-capital accrual; then expand longer contracts and freight routes if feasible"
+    ]
   }
 }

@@ -1,3 +1,4 @@
+import {toolOrderEscrow,toolOrderPrices} from './prototype-tool-preorders.mjs'
 import {facilityRoyaltyId,facilityWorkingId,facilityRoyaltyPerKit} from './prototype-merchant-facilities.mjs'
 import {openingToolFacility} from './prototype-facility-economy.mjs'
 // Integrated 253: durable tool kits; all coefficients are provisional.
@@ -32,8 +33,8 @@ export function mineToolLimit(world,available,planned){
 const pair=(a,b)=>JSON.stringify([a,b].sort())
 const add=(a,b)=>count(a+b,'tool stock total')
 export function planToolEconomy(world,snapshot,{labor,food,priceQuotes,dailyEnergy,cropWorkers,miningWorkers}){
- const p=world.prototypeToolEconomy,rows=new Map(),operations=[],shipments=[]
- if(!p)return {rows,operations,shipments,next:snapshot}
+ const p=world.prototypeToolEconomy,rows=new Map(),operations=[],shipments=[],preorderSettlements=[],preorderDelivered=new Map()
+ if(!p)return {rows,operations,shipments,preorderSettlements,next:snapshot}
  const stock=new Map(snapshot.industrialInventory),tiles=new Map(world.tiles.map(t=>[t.id,t])),oreIds=new Map(world.tiles.map(t=>[t.id,[]]))
  const oreOwner=new Map(),oreReserves=new Map(),projectsBySite=new Map((world.merchantFacilityProjects??[]).map(x=>[x.site,x]))
  for(const d of world.mineralDeposits){const k=d.inventoryId??'ore-stock';if(oreOwner.has(k)&&oreOwner.get(k)!==d.tileId)throw RangeError('tool ore storage must be tile owned');oreOwner.set(k,d.tileId);oreReserves.set(d.tileId,(oreReserves.get(d.tileId)??0)+(snapshot.reserves.get(d.id)??0));if(!oreIds.get(d.tileId).includes(k))oreIds.get(d.tileId).push(k)}
@@ -55,6 +56,34 @@ export function planToolEconomy(world,snapshot,{labor,food,priceQuotes,dailyEner
   if(repair){flow(wornId(id),0,1);r.repaired++}else r.newKits++
   flow(toolId(id),1,0);r.smiths++;return true
  }
+ // Deliver last year's funded orders before spot sales or self-provision.
+ // A closed route or production failure refunds every undelivered escrow
+ // subunit; the explicitly risk-bearing supplier advance is not refundable.
+ if(world.prototypeToolPreorders)for(const order of world.toolPreorders){
+  const {source,buyer}=order,s=tiles.get(source),t=tiles.get(buyer),a=rows.get(source),r=rows.get(buyer),l=labor.get(source),project=projectsBySite.get(source),prices=toolOrderPrices(world)
+  let n=gate(s,t).reason||!l.remaining?0:order.quantity
+  if(physical!==null)n=Math.min(n,Math.floor((edgeRemaining.get(pair(source,buyer))??0)/p.cargoEquivalentKcalPerKit))
+  let q=0,royaltyKits=0
+  while(q<n){
+   if(stock.get(toolId(source))<=a.demand){
+    if(!make(source,false,1))break
+    if(project&&a.smiths>s.facilityCapacity.smith-project.slots.smith)royaltyKits++
+   }
+   move(toolId(source),toolId(buyer),1);q++
+  }
+  const paidOnDelivery=q*prices.escrow,refund=(order.quantity-q)*prices.escrow,lostAdvance=(order.quantity-q)*prices.advance
+  if(q){
+   if(edgeRemaining!==null){const key=pair(source,buyer);edgeRemaining.set(key,edgeRemaining.get(key)-q*p.cargoEquivalentKcalPerKit)}
+   takeLocalLabor(l,'toolTransport',1)
+   const royalty=royaltyKits?royaltyKits*facilityRoyaltyPerKit(world):0
+   move(toolOrderEscrow(buyer),'goods:'+source,paidOnDelivery-royalty);if(royalty)move(toolOrderEscrow(buyer),facilityRoyaltyId(project.owner),royalty)
+   r.bought+=q;a.sold+=q;a.received+=paidOnDelivery;a.carriers++;a.royaltiesPaid+=royalty;a.royaltyKits+=royaltyKits;a.netReceived+=paidOnDelivery-royalty
+   preorderDelivered.set(JSON.stringify([source,buyer]),q)
+   shipments.push({source,buyer,quantity:q,payment:q*(price+freight),preorderId:order.id,priorAdvance:q*prices.advance,royalties:royalty?[{projectId:project.id,owner:project.owner,kits:royaltyKits,payment:royalty}]:[]})
+  }
+  move(toolOrderEscrow(buyer),'goods:'+buyer,refund)
+  preorderSettlements.push({order,delivered:q,paidOnDelivery,refund,lostAdvance})
+ }
  if(world.prototypeFacilityEconomy)for(const [id,r] of rows){
   while(stock.get(toolId(id))<r.demand){
    const paid=r.foodUnmet&&projectsBySite.has(id)&&stock.get(toolId(id))>=r.farmDemand&&(stock.get(facilityWorkingId(id))??0)>=price
@@ -70,7 +99,7 @@ export function planToolEconomy(world,snapshot,{labor,food,priceQuotes,dailyEner
   for(const source of [...t.neighbors].sort()){
    const s=tiles.get(source),a=rows.get(source),l=labor.get(source)
    if(!s||gate(s,t).reason||!l.remaining||!afford())continue
-   let n=Math.min(p.shipmentKitCap,Math.max(0,r.demand-stock.get(toolId(id))),afford())
+   let n=Math.min(p.shipmentKitCap-(preorderDelivered.get(JSON.stringify([source,id]))??0),Math.max(0,r.demand-stock.get(toolId(id))),afford())
    if(physical!==null)n=Math.min(n,Math.floor(edgeRemaining.get(pair(id,source))/p.cargoEquivalentKcalPerKit))
    if(!n)continue
    let q=0,royaltyKits=0
@@ -95,7 +124,7 @@ export function planToolEconomy(world,snapshot,{labor,food,priceQuotes,dailyEner
   delete r.budget
  }
  const ledger=new ConservationLedger(snapshot);if(operations.length)ledger.commit('tool-economy-preview',operations)
- return {rows,operations,shipments,next:ledger.snapshot()}
+ return {rows,operations,shipments,preorderSettlements,next:ledger.snapshot()}
 }
 export function applyToolEconomy(world,plan){
  if(!world.prototypeToolEconomy)return
@@ -114,8 +143,10 @@ export function validateToolEconomy(world,snapshot,policy){
  for(const x of world.toolShipments??[]){
   const a=by.get(x.source),b=by.get(x.buyer),n=count(x.quantity,'tool shipment')
   if(!a||!b||!a.neighbors.includes(b.id)||!b.neighbors.includes(a.id)||!n||n>p.shipmentKitCap||x.payment!==n*(Math.round(p.toolPriceGoods*scale)+Math.round(p.shippingGoods*scale)))throw RangeError('tool shipment evidence')
-  const s=journal.get(a.id),r=journal.get(b.id);s.sold+=n;s.received+=x.payment;s.carriers++;r.bought+=n;r.paid+=x.payment
-  if(world.prototypeMerchantFacilities){if(!Array.isArray(x.royalties))throw RangeError('missing tool royalty evidence');const k=x.royalties.reduce((a,v)=>a+count(v.kits,'royalty kits'),0),pay=x.royalties.reduce((a,v)=>a+count(v.payment,'royalty payment'),0);if(k>n||pay!==k*facilityRoyaltyPerKit(world)||pay>x.payment)throw RangeError('invalid tool royalty');s.royaltiesPaid+=pay;s.royaltyKits+=k;s.netReceived+=x.payment-pay}
+  const prior=x.preorderId?count(x.priorAdvance,'prior advance'):0
+  if(x.preorderId?(!world.prototypeToolPreorders||prior!==n*toolOrderPrices(world).advance):x.priorAdvance!==undefined)throw RangeError('tool preorder shipment evidence')
+  const receipt=x.payment-prior,s=journal.get(a.id),r=journal.get(b.id);s.sold+=n;s.received+=receipt;s.carriers++;r.bought+=n;if(!x.preorderId)r.paid+=x.payment
+  if(world.prototypeMerchantFacilities){if(!Array.isArray(x.royalties))throw RangeError('missing tool royalty evidence');const k=x.royalties.reduce((a,v)=>a+count(v.kits,'royalty kits'),0),pay=x.royalties.reduce((a,v)=>a+count(v.payment,'royalty payment'),0);if(k>n||pay!==k*facilityRoyaltyPerKit(world)||pay>receipt)throw RangeError('invalid tool royalty');s.royaltiesPaid+=pay;s.royaltyKits+=k;s.netReceived+=receipt-pay}
  }
  for(const t of world.tiles){
   const e=t.toolEconomyEvidence,l=t.localEconomyEvidence,j=journal.get(t.id)

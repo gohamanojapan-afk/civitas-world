@@ -1,3 +1,4 @@
+import {validateToolPreorders} from '../../controller/prototype-tool-preorders.mjs'
 import {validateMerchantFacilities} from '../../controller/prototype-merchant-facilities.mjs'
 import {validateFacilityEconomy} from '../../controller/prototype-facility-economy.mjs'
 import {validateToolEconomy} from '../../controller/prototype-tool-economy.mjs'
@@ -293,4 +294,23 @@ test('20-year real Nile/Sahara: merchant-funded production concessions',async()=
   if([1,2,5,10,20].includes(year))console.log(JSON.stringify({merchantFacilitySample:{year,population:e.committed.population,food:e.committed.annualFood,projects:projects.length,totals:strings(totals),blocks:s.world.merchantFacilityDiagnostics,regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
  }
  console.log(JSON.stringify({merchantFacilityComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,projects:s.world.merchantFacilityProjects.length}}))
+})
+
+test('20-year real Nile/Sahara: prepaid tool demand and supply contracts',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative',toolEconomyPolicy:'durable',facilityEconomyPolicy:'expandable',merchantFacilityPolicy:'merchant',toolPreorderPolicy:'prepaid'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const cumulative={}
+ for(let year=1;year<=20;year++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>e=x})
+  validateToolPreorders(s.world,s.ledgerCheckpoint.state,'prepaid');validateMerchantFacilities(s.world,s.ledgerCheckpoint.state,'merchant');validateToolEconomy(s.world,s.ledgerCheckpoint.state,'durable');assert.equal(e.purchasingPower.reconciled,true)
+  for(const x of s.world.toolPreorders){add(cumulative,'orders',1);add(cumulative,'orderedKits',x.quantity);add(cumulative,'advance',x.advance);add(cumulative,'escrow',x.escrow)}
+  for(const x of s.world.toolPreorderSettlements){for(const k of ['delivered','paidOnDelivery','refund','lostAdvance'])add(cumulative,k,x[k])}
+  const totals={},regions={}
+  for(const t of s.world.tiles){const r=t.toolEconomyEvidence;for(const k of ['sold','unfilled','newKits'])add(totals,k,r[k]);add(totals,'merchantCapital',s.ledgerCheckpoint.state.industrialInventory.get('merchant-capital:'+t.id))
+   const label=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null
+   if(label){const a=regions[label]??={};add(a,'population',s.ledgerCheckpoint.state.population.get(t.id));add(a,'foodImports',t.annualFoodEvidence.imports);add(a,'foodUnmet',t.annualFoodEvidence.unmet)}
+  }
+  if([1,2,5,10,20].includes(year))console.log(JSON.stringify({toolPreorderSample:{year,population:e.committed.population,projects:s.world.merchantFacilityProjects.length,food:e.committed.annualFood,diagnostics:s.world.toolPreorderDiagnostics,totals:strings(totals),cumulative:strings(cumulative),regions:Object.fromEntries(Object.entries(regions).map(([k,v])=>[k,strings(v)]))}}))
+ }
+ console.log(JSON.stringify({toolPreorderComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,projects:s.world.merchantFacilityProjects.length,cumulative:strings(cumulative)}}))
 })

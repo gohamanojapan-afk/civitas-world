@@ -1,3 +1,4 @@
+import {validateToolPreorders} from './prototype-tool-preorders.mjs'
 import {validateMerchantFacilities} from './prototype-merchant-facilities.mjs'
 import {validateFacilityEconomy} from './prototype-facility-economy.mjs'
 import {validateToolEconomy} from './prototype-tool-economy.mjs'
@@ -65,6 +66,7 @@ function validateState(state){
  validateToolEconomy(world,snap,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  validateFacilityEconomy(world,snap,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateMerchantFacilities(world,snap,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
+ validateToolPreorders(world,snap,state.scenario?.settings?.toolPreorderPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
