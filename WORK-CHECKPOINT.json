@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 254: optional expandable productive facilities and actual construction labor/materials; 84 local tests pass and browser module syntax passes; controlled year1 built 3 slots, year2 own mine tool constraint then year3 production rise; remote real sample and Pages pending.",
+  "status": "Integrated 254: expandable facility slots, material/labor construction, prospective mining tool demand; local 84/84, focused remote 48/48, browser and Pages success; real 203-tile 20y sample adds one smith slot only; no population improvement; full numerical pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -20576,7 +20576,7 @@
     ]
   },
   "facilityEconomy": {
-    "status": "implemented; remote verification pending",
+    "status": "implemented; local and focused actual geography tests, integrated browser and Pages successful; numerical suite pending",
     "previousHead": "d0c9e3d94066b667d53f29476200b9f600d1c7d9",
     "policy": "facilityEconomyPolicy:expandable (opt-in, durable tools and productive investment required)",
     "design": [
@@ -20630,8 +20630,509 @@
       "Existing physical settlement finished goods double as aggregate manufactured structural parts when used (consumed explicitly, not money minted); no dedicated commodity construction-material market or metal/wood intra-regional procurement yet. No third-party merchant ownership/finance, external labor or separately distributed wages in this stage; construction is local collective self-investment. Controlled fixture endowed with food/tools/goods does not establish desert self-sufficiency from poverty. Coefficients provisional. Real 203 tile prior no paid tool sales may still block construction."
     ],
     "next": [
-      "Real sample audit: binding demand, funding, actual slots and imports. For sites blocked by lack of commercial resources, add funded long-term buyer/merchant investment with actual payment and ownership/return, and tradable construction materials/metal; don't force expansion merely on unfilled need.",
-      "Then extend equipment and capital goods to general industry and transport, and job market / external labor."
+      "Add funded capital investment from merchant/buyer for viable producing site; secure actual staged material inputs, food/wages and verified buying contract; ownership/repayment and profit explicitly separate from resident household budget. Diagnose actual credible buyer/source pairs and real mineral/metal access; no arbitrary forced sales, food or capital.",
+      "Expand construction inputs, capacity maintenance and industry/transport tool demand after financed investment path has been proven. Then dynamic labor market and external work."
+    ],
+    "revision": "99816fa8cfc618d879efb9a01f81f26440479091",
+    "verification": {
+      "focused": {
+        "runId": 50743741922,
+        "jobId": 156584664745,
+        "passed": 48,
+        "failed": 0,
+        "conclusion": "success"
+      },
+      "browser": {
+        "runId": 50743741930,
+        "conclusion": "success"
+      },
+      "pages": {
+        "runId": 50743740369,
+        "conclusion": "success",
+        "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/"
+      },
+      "relatedRuns": [
+        {
+          "id": 50743741950,
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50743741959,
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741987,
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741963,
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741922,
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741965,
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741924,
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741916,
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743742007,
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741930,
+          "name": "Integrated prototype browser test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743741883,
+          "name": "Food access and banking focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50743740369,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "realSample": [
+        {
+          "facilitySample": {
+            "year": 1,
+            "population": "18632",
+            "food": {
+              "demand": "16077600000",
+              "harvest": "4896562622",
+              "consumed": "3036576436",
+              "unmet": "13041023564",
+              "discarded": "0",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1288"
+            },
+            "totals": {
+              "mineSlots": "2",
+              "mineBuilt": "0",
+              "smelterSlots": "406",
+              "smelterBuilt": "0",
+              "smithSlots": "406",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "11",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "0",
+              "repaired": "0",
+              "unfilled": "2332",
+              "toolNeedTiles": "198",
+              "toolNeedNoBudgetTiles": "13",
+              "toolNeedFoodDeficitTiles": "179",
+              "toolNeedWithBudgetTiles": "6"
+            },
+            "blocks": {
+              "mine:no-funded-or-local-demand": "193",
+              "smelter:no-funded-or-local-demand": "193",
+              "smith:no-funded-or-local-demand": "193",
+              "mine:not-capacity-bound": "10",
+              "smelter:not-capacity-bound": "10",
+              "smith:not-capacity-bound": "10"
+            },
+            "cumulative": {
+              "mineBuilt": "0",
+              "smelterBuilt": "0",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "11",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "0",
+              "repaired": "0",
+              "unfilled": "2332"
+            },
+            "regions": {
+              "Sahara": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "827",
+                "foodImports": "0"
+              },
+              "Nile": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "847",
+                "foodImports": "3626800"
+              }
+            }
+          }
+        },
+        {
+          "facilitySample": {
+            "year": 2,
+            "population": "17221",
+            "food": {
+              "demand": "14756544000",
+              "harvest": "4058288785",
+              "consumed": "3029844181",
+              "unmet": "11726699819",
+              "discarded": "267004553",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "1125"
+            },
+            "totals": {
+              "mineSlots": "2",
+              "mineBuilt": "0",
+              "smelterSlots": "406",
+              "smelterBuilt": "0",
+              "smithSlots": "406",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "28",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "1",
+              "repaired": "0",
+              "unfilled": "2146",
+              "toolNeedTiles": "198",
+              "toolNeedNoBudgetTiles": "9",
+              "toolNeedFoodDeficitTiles": "179",
+              "toolNeedWithBudgetTiles": "10"
+            },
+            "blocks": {
+              "mine:not-capacity-bound": "17",
+              "smelter:not-capacity-bound": "17",
+              "smith:not-capacity-bound": "17",
+              "mine:no-funded-or-local-demand": "186",
+              "smelter:no-funded-or-local-demand": "186",
+              "smith:no-funded-or-local-demand": "186"
+            },
+            "cumulative": {
+              "mineBuilt": "0",
+              "smelterBuilt": "0",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "39",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "1",
+              "repaired": "0",
+              "unfilled": "4478"
+            },
+            "regions": {
+              "Sahara": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "749",
+                "foodImports": "0"
+              },
+              "Nile": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "806",
+                "foodImports": "6204272"
+              }
+            }
+          }
+        },
+        {
+          "facilitySample": {
+            "year": 5,
+            "population": "13780",
+            "food": {
+              "demand": "11716056000",
+              "harvest": "3372556111",
+              "consumed": "2941984980",
+              "unmet": "8774071020",
+              "discarded": "377491699",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "866"
+            },
+            "totals": {
+              "mineSlots": "2",
+              "mineBuilt": "0",
+              "smelterSlots": "406",
+              "smelterBuilt": "0",
+              "smithSlots": "406",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "18",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "0",
+              "repaired": "1",
+              "unfilled": "1790",
+              "toolNeedTiles": "198",
+              "toolNeedWithBudgetTiles": "13",
+              "toolNeedNoBudgetTiles": "6",
+              "toolNeedFoodDeficitTiles": "179"
+            },
+            "blocks": {
+              "mine:not-capacity-bound": "18",
+              "smelter:not-capacity-bound": "18",
+              "smith:not-capacity-bound": "18",
+              "mine:no-funded-or-local-demand": "185",
+              "smelter:no-funded-or-local-demand": "185",
+              "smith:no-funded-or-local-demand": "185"
+            },
+            "cumulative": {
+              "mineBuilt": "0",
+              "smelterBuilt": "0",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "100",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "3",
+              "repaired": "1",
+              "unfilled": "10171"
+            },
+            "regions": {
+              "Sahara": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "583",
+                "foodImports": "0"
+              },
+              "Nile": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "716",
+                "foodImports": "0"
+              }
+            }
+          }
+        },
+        {
+          "facilitySample": {
+            "year": 10,
+            "population": "10041",
+            "food": {
+              "demand": "8422920000",
+              "harvest": "3337884267",
+              "consumed": "2862525576",
+              "unmet": "5560394424",
+              "discarded": "436322244",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "516"
+            },
+            "totals": {
+              "mineSlots": "2",
+              "mineBuilt": "0",
+              "smelterSlots": "406",
+              "smelterBuilt": "0",
+              "smithSlots": "407",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "14",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "0",
+              "repaired": "1",
+              "unfilled": "1409",
+              "toolNeedTiles": "197",
+              "toolNeedNoBudgetTiles": "14",
+              "toolNeedFoodDeficitTiles": "179",
+              "toolNeedWithBudgetTiles": "4"
+            },
+            "blocks": {
+              "mine:no-funded-or-local-demand": "189",
+              "smelter:no-funded-or-local-demand": "189",
+              "smith:no-funded-or-local-demand": "189",
+              "mine:not-capacity-bound": "14",
+              "smelter:not-capacity-bound": "14",
+              "smith:not-capacity-bound": "14"
+            },
+            "cumulative": {
+              "mineBuilt": "0",
+              "smelterBuilt": "0",
+              "smithBuilt": "1",
+              "workers": "2",
+              "goodsUsed": "200",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "167",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "6",
+              "repaired": "5",
+              "unfilled": "17957"
+            },
+            "regions": {
+              "Sahara": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "392",
+                "foodImports": "0"
+              },
+              "Nile": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "623",
+                "foodImports": "0"
+              }
+            }
+          }
+        },
+        {
+          "facilitySample": {
+            "year": 20,
+            "population": "6255",
+            "food": {
+              "demand": "5144832000",
+              "harvest": "3269584354",
+              "consumed": "2743477263",
+              "unmet": "2401354737",
+              "discarded": "484550335",
+              "shortageTiles": 184,
+              "foodShortageDeaths": "239"
+            },
+            "totals": {
+              "mineSlots": "2",
+              "mineBuilt": "0",
+              "smelterSlots": "406",
+              "smelterBuilt": "0",
+              "smithSlots": "407",
+              "smithBuilt": "0",
+              "workers": "0",
+              "goodsUsed": "0",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "16",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "0",
+              "repaired": "1",
+              "unfilled": "791",
+              "toolNeedTiles": "197",
+              "toolNeedWithBudgetTiles": "11",
+              "toolNeedFoodDeficitTiles": "179",
+              "toolNeedNoBudgetTiles": "7"
+            },
+            "blocks": {
+              "mine:no-funded-or-local-demand": "187",
+              "smelter:no-funded-or-local-demand": "187",
+              "smith:no-funded-or-local-demand": "187",
+              "mine:not-capacity-bound": "16",
+              "smelter:not-capacity-bound": "16",
+              "smith:not-capacity-bound": "16"
+            },
+            "cumulative": {
+              "mineBuilt": "0",
+              "smelterBuilt": "0",
+              "smithBuilt": "1",
+              "workers": "2",
+              "goodsUsed": "200",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "313",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "6",
+              "repaired": "17",
+              "unfilled": "28553"
+            },
+            "regions": {
+              "Sahara": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "176",
+                "foodImports": "0"
+              },
+              "Nile": {
+                "workers": "0",
+                "built": "0",
+                "fundedBacklog": "0",
+                "population": "552",
+                "foodImports": "0"
+              }
+            }
+          }
+        },
+        {
+          "facilityComplete": {
+            "tiles": 203,
+            "years": 20,
+            "population": "6255",
+            "cumulative": {
+              "mineBuilt": "0",
+              "smelterBuilt": "0",
+              "smithBuilt": "1",
+              "workers": "2",
+              "goodsUsed": "200",
+              "woodUsed": "0",
+              "neighborBacklog": "0",
+              "localBacklog": "313",
+              "sold": "0",
+              "bought": "0",
+              "newKits": "6",
+              "repaired": "17",
+              "unfilled": "28553"
+            }
+          }
+        }
+      ]
+    },
+    "conclusions": [
+      "Controlled endowed identical fixed-vs-expandable test: year1 3 slots added and 6 construction workers (600 finished-goods subunits); 2-year tool constraint requires local self-provision, year3 actual mining/smelting/smithing 3 vs 2 and sales 3 vs 2; cumulative first-three-year sales both 9, no payback proven. Initial food/capital supplied to both; year3 both 94,248,000 kcal imported/required, not caused by expansion.",
+      "Real same 203-tile 20y sample only one smith slot added by year10, 2 construction worker-years, 200 generic goods subunits consumed. No mine/smelter expansions, no regional tool sales, no funded neighbor backlog, 6 new kits and 17 repairs as before. Year20 population 6255, Nile 552, Sahara 176, same food unmet 2401354737 kcal. Initial 198 tool-need tiles: 179 current food-deficit, 13 food-secure but insufficient tool budget, 6 food-secure with affordable tool order; 197 tool-need tiles in year20: 179 food-deficit, 7 no budget, 11 with budget. These budget counts use tool-market opening goods reserve and 225 one-kit cost, not construction's later budget; resource and access constraints also matter. Single demo mineral deposit (not a complete geological survey). Actual expansion does not generate a solution to absent payers/resources."
     ]
   }
 }
