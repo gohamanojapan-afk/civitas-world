@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 261: opt-in endogenous transport facility growth based on executable funded capacity-constrained orders, food-first reinvestment and conserved labor; matched synthetic lab 41 focused tests pass; CI/Pages pending.",
+  "status": "Integrated 261: endogenous food-first funded transport equipment, matched lab, 41 focused tests, desktop/mobile browser and Pages verified.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22749,15 +22749,66 @@
     },
     "limitations": [
       "Provisional coefficient is annual loading/transport equipment, not new road construction or ships; physical blockade and actual labor cap remain binding. Cannot invest while hungry: poorest regions may need commercial food supply or public procurement/long-term contracts before they can grow.",
-      "Experiment not calibrated to historical geography and not sustained equilibrium; E has finite opening goods, all arms retain shortages. Broad real-geography verification not yet complete; browser/Pages pending."
+      "Experiment not calibrated to historical geography and not sustained equilibrium; E has finite opening goods, all arms retain shortages. Broader real-geography verification not yet complete; focused browser and Pages confirmed."
     ],
     "next": [
       "Use durable long-term buyer contracts with route capacity reservations and commercial export revenue to support nonfarm cities; avoid perpetual free initial funds; quarterly/seasonal carrier hiring and independent wages.",
       "Compare alternatives and real-region transport geography."
     ],
     "publication": {
-      "status": "pending",
-      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
+      "status": "success",
+      "revision": "166eb2ce75e170db78ec0226ed1188221ae2a944",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50790717294",
+      "pagesRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50790715020",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html",
+      "browser": "desktop and mobile tested",
+      "verifiedJobs": [
+        {
+          "id": 50790717294,
+          "jobs": [
+            {
+              "id": 156739983390,
+              "name": "controlled-experiments",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156739983817,
+              "name": "browser",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        },
+        {
+          "id": 50790715020,
+          "jobs": [
+            {
+              "id": 156739983585,
+              "name": "build",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156740267952,
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            },
+            {
+              "id": 156740268143,
+              "name": "report-build-status",
+              "status": "completed",
+              "conclusion": "success",
+              "active": []
+            }
+          ]
+        }
+      ]
     }
   }
 }
