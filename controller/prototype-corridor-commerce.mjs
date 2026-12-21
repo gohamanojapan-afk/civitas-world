@@ -49,7 +49,7 @@ export function corridorSettlement({surplus,demand,capacity,availableGoods,baseL
 // Bounded recipient-rooted price discovery. Only eligible links, one
 // sovereign context, one simple shortest path per origin/context, no
 // speculative long-distance routing. Sort by surplus bid minus delivered ask.
-export function corridorCandidates({world,by,links,quotes,settings,remainingCapacity,hasSupply,hasDemand,goodsAvailable,distanceScale,stats={}}){
+export function corridorCandidates({world,by,links,quotes,settings,remainingCapacity,hasSupply,hasDemand,goodsAvailable,distanceScale,stats={},offerPrices}){
  // Restrict the expensive bounded path search to buyers reachable from
  // currently sellable origin stock. A forecast alone never becomes stock.
  const near=new Map(),queue=[]
@@ -63,10 +63,13 @@ export function corridorCandidates({world,by,links,quotes,settings,remainingCapa
  const consider=path=>{
   const key=JSON.stringify(path);if(seen.has(key))return;seen.add(key)
   const donor=by.get(path[0]),buyer=by.get(path.at(-1));if(!hasSupply(donor)||!hasDemand(buyer)||goodsAvailable(buyer)<2)return
-  const sourcePrice=quotes.get(donor.id).foodQuote,bid=quotes.get(buyer.id).foodQuote,freight=corridorFreightQuotes(path,by,quotes,settings,distanceScale)
-  const acquisition=sourcePrice+freight.reduce((n,f)=>n+f.quote,0),margin=bid-acquisition
-  stats.eligiblePaths++;if(margin<=0)stats.priceRejectedPaths++
-  if(margin>0)candidates.push({path,freight,sourcePrice,buyerPrice:bid,acquisition,margin})
+  const freight=corridorFreightQuotes(path,by,quotes,settings,distanceScale),offers=offerPrices?offerPrices(donor,buyer):[{sourcePrice:quotes.get(donor.id).foodQuote,buyerPrice:quotes.get(buyer.id).foodQuote}]
+  let accepted=false
+  for(const o of offers){
+   const sourcePrice=o.sourcePrice,bid=o.buyerPrice,acquisition=sourcePrice+freight.reduce((n,f)=>n+f.quote,0),margin=bid-acquisition
+   if(margin>0){accepted=true;candidates.push({path,freight,sourcePrice,buyerPrice:bid,acquisition,margin,...(offerPrices?{foodClass:o.index}:{})})}
+  }
+  stats.eligiblePaths++;if(!accepted)stats.priceRejectedPaths++
  }
  // Enumerate every two-edge local match, including alternate middle
  // communities. A local broker can choose cheapest acquisition / best net bid.

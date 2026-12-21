@@ -41,8 +41,7 @@ export function foodClassificationTotals(world){
  if(!c)return null
  return Object.fromEntries(pools.map(k=>[k,c[k].reduce((s,r)=>s.map((v,i)=>v+BigInt(r.kcal[i])),empty().map(BigInt))]))
 }
-export function advanceFoodClassification(world,before,operations,after){
- if(world.prototypeFoodClassification===undefined)return undefined
+export function createFoodLotTracker(world,before){
  const m=maps(world,before)
  // Untyped legacy dispatch/consumption/discard uses shortest-preservation
  // class first, ordinary before premium. This is a bookkeeping convention,
@@ -69,16 +68,26 @@ export function advanceFoodClassification(world,before,operations,after){
   for(let i=0;i<v.length;i++)v[i]=count(v[i]+lot[i],'classified receipt')
   total(v);m[pool].set(id,v)
  }
- for(const op of operations){
+ function applyOperations(operations){for(const op of operations){
   switch(op.kind){
    case 'recordHarvest':{const v=op.foodLots===undefined?empty():Array.from(op.foodLots,x=>count(x,'harvest lot'));if(op.foodLots===undefined)v[B]=count(op.amount,'untyped harvest');if(v.length!==foodClasses.length||total(v)!==op.amount)throw new RangeError('classified harvest mismatch');add('food',op.source,v);break}
-   case 'dispatchFood':add('inTransit',op.to,remove('food',op.from,op.amount));break
-   case 'deliverFood':add('food',op.to,remove('inTransit',op.from,op.amount));break
+   case 'dispatchFood':add('inTransit',op.to,remove('food',op.from,op.amount,op.foodLots));break
+   case 'deliverFood':add('food',op.to,remove('inTransit',op.from,op.amount,op.foodLots));break
    case 'consumeFood':case 'discardFood':remove('food',op.source,op.amount,op.foodLots);break
    case 'loseFoodInTransit':remove('inTransit',op.source,op.amount,op.foodLots);break
   }
  }
- const next={version:1,...Object.fromEntries(pools.map(k=>[k,encodeRows(m[k])]))}
- validateFoodClassification({prototypeFoodClassification:next},after)
- return next
+ }
+ function snapshot(after){
+  const next={version:1,...Object.fromEntries(pools.map(k=>[k,encodeRows(m[k])]))}
+  if(after)validateFoodClassification({prototypeFoodClassification:next},after)
+  return next
+ }
+ return {applyOperations,snapshot,lots:(pool,id)=>[...(m[pool].get(id)??empty())]}
+}
+export function advanceFoodClassification(world,before,operations,after){
+ if(world.prototypeFoodClassification===undefined)return undefined
+ const tracker=createFoodLotTracker(world,before)
+ tracker.applyOperations(operations)
+ return tracker.snapshot(after)
 }

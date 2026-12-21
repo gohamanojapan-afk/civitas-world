@@ -1,3 +1,4 @@
+import {validateClassifiedFoodMarket} from '../../controller/prototype-classified-food-market.mjs'
 import {validateFoodClimate} from '../../controller/prototype-food-climate.mjs'
 import {foodClassificationTotals,validateFoodClassification} from '../../controller/prototype-food-classification.mjs'
 import {test} from 'node:test'
@@ -123,4 +124,30 @@ test('20-year real Nile/Sahara with climate food production and storage',async()
  }
  assert.ok(totals.fishingKcal>0n&&totals.harvest_A>0n&&totals.harvest_B>0n)
  console.log(JSON.stringify({climateComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,shortageTiles:e.committed.annualFood.shortageTiles,totals:strings(totals),warehouseTotals:strings(warehouseTotals)}}))
+})
+
+test('20-year real Nile/Sahara: physical classified private food deals',async()=>{
+ const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'climate',foodMarketPolicy:'classified'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ const totals={}
+ for(let y=1;y<=20;y++){
+  s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  validateClassifiedFoodMarket(s.world,'classified');validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate')
+  const regions={}
+  for(const t of s.world.tiles){
+   const r=t.classifiedFoodMarketEvidence
+   for(const x of r.classes){add(totals,x.name+'_sold',x.sold);add(totals,x.name+'_sellerGoods',x.sellerGoods);add(totals,x.name+'_buyerGoods',x.buyerGoods)}
+   const name=t.referenceRegionId==='region:873'?'Nile':t.referenceRegionId==='region:3086'?'Sahara':null
+   if(name){
+    const a=regions[name]??={population:0,tiles:0,quoteSums:Array(6).fill(0),sold:Array(6).fill(0),bought:Array(6).fill(0),unmet:0}
+    if(s.ledgerCheckpoint.state.population.get(t.id)>0){a.tiles++;r.classes.forEach((x,i)=>a.quoteSums[i]+=x.quote)}
+    a.population+=s.ledgerCheckpoint.state.population.get(t.id);a.unmet+=t.annualFoodEvidence.unmet
+    r.classes.forEach((x,i)=>{a.sold[i]+=x.sold;a.bought[i]+=x.bought})
+   }
+  }
+  if([1,5,10,20].includes(y)){
+   console.log(JSON.stringify({classifiedSample:{year:y,population:e.committed.population,food:e.committed.annualFood,totals:strings(totals),regions:Object.fromEntries(Object.entries(regions).map(([k,r])=>[k,{population:r.population,unmet:r.unmet,meanQuote:r.quoteSums.map(v=>r.tiles?v/r.tiles:null),sold:r.sold,bought:r.bought}]))}}))
+  }
+ }
+ console.log(JSON.stringify({classifiedComplete:{tiles:s.world.tiles.length,years:s.world.year,population:e.committed.population,shortageTiles:e.committed.annualFood.shortageTiles,totals:strings(totals)}}))
 })

@@ -1,3 +1,4 @@
+import {applyClassifiedFoodMarket,validateClassifiedFoodMarket} from './prototype-classified-food-market.mjs'
 import {validateFoodClimate,climateOpening,fishingWorkers,fishingProduction,climateHarvestLots} from './prototype-food-climate.mjs'
 import {advanceFoodClassification,validateFoodClassification} from './prototype-food-classification.mjs'
 import {applyWarehouseMarket,validateWarehouseMarket} from './prototype-warehouse-procurement.mjs'
@@ -56,6 +57,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const ledger=ConservationLedger.restore(ledgerCheckpoint),before=ledger.snapshot()
  validateFoodClassification(world,before,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
+ validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
@@ -97,14 +99,14 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null
+ let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
   const plan=planPrototypeBarter(world,climate.ledger,regions[0].input.dailyEnergy,emergence?.barter,migration?.groups??world.entities.populationGroups)
   authorized=plan.operations
-  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null;venturePlan=plan.venturePlan??null;warehousePlan=plan.warehousePlan??null
+  exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null;venturePlan=plan.venturePlan??null;warehousePlan=plan.warehousePlan??null;classifiedFoodRows=plan.classifiedFoodRows??null
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
  if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
@@ -215,6 +217,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validatePublicFinance(nextWorld,finalSnapshot)
  mark('physicalAndPopulationUpdate')
  commitRegionalPriceEvidence(nextWorld,priceQuotes,exchanges,recipes,production.results,finalSnapshot,investment.corridorRoadSpend,investment.corridorRoadAllocation)
+ applyClassifiedFoodMarket(nextWorld,classifiedFoodRows)
  validateLocalHouseholdEconomy(nextWorld,finalSnapshot)
  validateCommodityMarket(nextWorld,finalSnapshot)
  applyPrototypeCarrierHistory(nextWorld,exchanges)

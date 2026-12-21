@@ -1,3 +1,6 @@
+import {foodMarketSettings} from '../../controller/prototype-classified-food-market.mjs'
+import {advanceFoodClassification} from '../../controller/prototype-food-classification.mjs'
+import {climateOpening,foodClimateReference} from '../../controller/prototype-food-climate.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {planPrototypeBarter} from '../../controller/prototype-international.mjs'
@@ -101,4 +104,20 @@ test('food-first road funding spends no transport revenue during actual hunger a
  const r=world.tiles[2].regionalPriceEvidence;assert.equal(r.corridorRoadFundsAdded,allocation.roadGoods);assert.equal(r.closingRoadFundGoods,0)
  assert.throws(()=>{const w=structuredClone(world);w.tiles[2].regionalPriceEvidence.corridorFoodPriority.unmet=1;validateRegionalPriceEvidence(w,closed)},/corridor allocation/)
  console.log(JSON.stringify({foodFirst:{freight:allocation.freight/100,margin:allocation.margin/100,foodSpent:allocation.foodSpent/100,unmetRoad:hungry.corridorRoadSpend.get('c')/100,insecureRoad:insecure.corridorRoadSpend.get('c')/100,secureRoad:allocation.roadGoods/100,roadBefore:hungry.infrastructure.get('c'),roadAfter:secure.infrastructure.get('c')}}))
+})
+
+test('classified corridor moves selected stored class unchanged through intermediate communities',()=>{
+ const {world,ledger}=fixture(),before=ledger.snapshot()
+ world.prototypeFoodClimate={version:1};world.prototypeClassifiedFoodMarket=foodMarketSettings()
+ const c=foodClimateReference({climate:{annualTemperatureC:-10,annualPrecipitationMm:0},surfaceFractions:{landFraction:1}})
+ for(const t of world.tiles){t.foodClimate=c;t.classifiedFoodMarketEvidence={classes:Array.from({length:6},(_,i)=>({quote:t.regionalPriceEvidence.foodQuote*(i%2?1.5:1)}))};t.annualFoodClimateEvidence={harvest:[0,0,t.annualFoodEvidence.harvest,0,0,0]}}
+ world.prototypeFoodClassification={version:1,food:[{id:'a',kcal:[0,0,0,0,before.food.get('a'),0]}],inTransit:[]}
+ const opening=climateOpening(world,before),plan=planPrototypeBarter(world,opening.ledger,2200),x=plan.exchanges.find(e=>e.corridorTrade)
+ assert.ok(x);assert.equal(x.foodClass,4);assert.deepEqual(x.routeTileIds,['a','b','c','d'])
+ ledger.commit('typed-corridor',[...opening.operations,...plan.operations])
+ const classes=advanceFoodClassification(world,before,[...opening.operations,...plan.operations],ledger.snapshot())
+ assert.equal(classes.food.find(r=>r.id==='d').kcal[4],x.food)
+ assert.ok(classes.food.every(r=>r.kcal.every((n,i)=>i===4||n===0)))
+ assert.equal(plan.classifiedFoodRows.get('d').classes[4].buyerGoods,x.buyerGoods)
+ console.log(JSON.stringify({typedCorridor:{path:x.routeTileIds,class:x.foodClass,food:x.food,buyerGoods:x.buyerGoods}}))
 })
