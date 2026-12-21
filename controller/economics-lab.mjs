@@ -1,0 +1,109 @@
+// Integrated 259: controlled fictional geographies using the same Civitas
+// annual planner, physical ledger, demographic and food-market rules as the
+// prototype. No external reference data and no injected annual food flows.
+import {initializeScenarioState,advanceScenarioState} from './prototype-core.mjs'
+import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
+import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
+import {count} from '../engine/src/models/numeric.mjs'
+import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from './annual-checkpoint.mjs'
+import {foodClasses} from './prototype-food-classification.mjs'
+
+const base=Object.freeze({initialPopulation:100,initialAgeProfile:'distributed',waterSupplyPolicy:'rain-only',majorEvents:false,stateFormationReview:false,populationMobility:false,genesis:false,initialOre:0,annualExtraction:0,potentialYieldPerKm2:2e9,cultivatedFraction:.002,fertility:.5,farmAreaPerWorkingAgeKm2:.005,dailyEnergy:2200,foodStorageYears:2})
+const annualEnergy=base.dailyEnergy*360
+const settings=Object.freeze({...base,international:true,domesticTrade:true,communityTrade:true,regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',corridorTradePolicy:'relay',settlementGoodsScale:100,householdEconomyPolicy:'circulation',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal',productiveLaborPolicy:'conservative',productiveInvestment:true,commercePerWorkingAgeKcal:3400000,informalFrontierTrust:1,informalTransportRate:.04,corridorFreightRate:.025})
+const tempSuit=t=>Math.max(.1,1-Math.abs(t-20)/60)
+const sum=xs=>xs.reduce((a,b)=>a+b,0)
+const pair=(a,b)=>JSON.stringify([a,b].sort())
+export const labCases=Object.freeze({
+ population:[{id:'A',name:'多雨農業地',rain:1500,temp:20},{id:'B',name:'半乾燥地',rain:500,temp:30},{id:'C',name:'砂漠',rain:0,temp:35}],
+ trade:[{id:'A',name:'穀倉地帯',rain:1500,temp:20},{id:'B',name:'中継地 B',rain:0,temp:25},{id:'C',name:'中継地 C',rain:0,temp:25},{id:'D',name:'中継地 D',rain:0,temp:25},{id:'E',name:'食料不足地 E',rain:0,temp:25}]
+})
+function syntheticGeography(which){
+ const cells=labCases[which],tiles=cells.map((c,i)=>({id:c.id,areaKm2:1000,lat:0,lon:i*.04,regionId:'lab',legalOwnerId:null,effectiveControllerId:null,neighbors:cells.filter((_,j)=>Math.abs(i-j)===1).map(x=>x.id)}))
+ const climates=new Map(cells.map(c=>[c.id,{annualTemperatureC:c.temp,annualPrecipitationMm:c.rain}]))
+ return {earth:{source:'economics-lab-v1:'+which,tiles,regions:[{id:'lab',tileIds:tiles.map(t=>t.id)}]},runtime:{tile:id=>({surfaceFractions:{landFraction:1},climate:climates.get(id)}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>{const q=f(null,{climate:climates.get(id)});return {area:s.cultivatedKm2,fertility:s.fertility,potentialYield:q.potentialYieldPerKm2,temperatureSuitability:q.temperatureSuitability}}}}
+}
+function projection(cell,area,population){
+ return annualFoodPopulationProjection({area,potentialYield:base.potentialYieldPerKm2,temperatureSuitability:tempSuit(cell.temp),fertility:base.fertility,waterDemand:Math.max(1,area*1000),waterAvailable:cell.rain*area,inputs:{labor:1,seed:1,energy:1,materials:1},imports:0,exports:0,reserveRelease:0,loss:0,days:360,dailyEnergy:base.dailyEnergy,population})
+}
+// First experimental allocation rule: rain-fed crops, no import credit.
+// Full cultivable area yields a ceiling; a conservative worker share checks
+// whether local farming can sustain a resident in the first place. Fixed
+// 75% occupancy of that ceiling is a provisional safety margin, not history.
+export function rainfedAllocation(total,cells=labCases.population){
+ count(total,'initial population total')
+ const capacities=cells.map(c=>{
+  const perResident=projection(c,base.farmAreaPerWorkingAgeKm2*.55,1).produced
+  const ceiling=projection(c,1000*base.cultivatedFraction,0).capacity
+  return {id:c.id,perResident,capacity:perResident<annualEnergy?0:Math.floor(ceiling*.75)}
+ })
+ const cap=sum(capacities.map(x=>x.capacity))
+ if(total>cap)throw RangeError('initial population exceeds provisional rain-fed capacity')
+ const v=capacities.map(x=>({...x,ideal:cap?total*x.capacity/cap:0}))
+ v.forEach(x=>x.population=Math.floor(x.ideal))
+ let remaining=total-sum(v.map(x=>x.population))
+ for(const x of [...v].sort((a,b)=>b.ideal-b.population-(a.ideal-a.population)||a.id.localeCompare(b.id)))if(remaining&&x.population<x.capacity){x.population++;remaining--}
+ if(remaining)throw Error('initial allocation reconciliation')
+ return v
+}
+function snapshot(s,emergence=null){
+ const l=s.ledgerCheckpoint.state
+ const rows=s.world.tiles.map(t=>{
+  const f=t.annualFoodEvidence,r=t.regionalPriceEvidence,e=t.localEconomyEvidence
+  const pop=l.population.get(t.id),stock=l.food.get(t.id)
+  return {id:t.id,population:pop,openingPopulation:f?.openingPopulation??pop,demand:f?.demand??pop*annualEnergy,harvest:f?.harvest??null,consumed:f?.consumed??null,unmet:f?.unmet??null,imports:f?.imports??null,exports:f?.exports??null,discarded:f?.discarded??null,foodStock:stock,goods:(l.industrialInventory.get('goods:'+t.id)??0)/(s.world.prototypeGoodsScale??1),quote:r?.foodQuote??null,carrierGoods:((r?.corridorFreightGoods??0)+(r?.corridorMarginGoods??0))/(s.world.prototypeGoodsScale??1),corridorBought:r?.corridorFoodBought??0,corridorHandled:r?.corridorFoodHandled??0,transportWorkers:e?.transport??null,unassigned:e?.remaining??null}
+ })
+ return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
+}
+function annualRun(state,geo,years){
+ let s=state;const history=[snapshot(s)]
+ for(let i=0;i<years;i++){
+  let emergence=null;s=advanceScenarioState(s,geo,1,{onEmergence:x=>emergence=x})
+  const a=history.at(-1),b=snapshot(s,emergence)
+  const rowSum=k=>sum(b.rows.map(t=>t[k]))
+  b.foodBalanceError=a.foodStock+rowSum('harvest')-rowSum('consumed')-rowSum('discarded')-b.foodStock
+  b.tradeBalanceError=rowSum('imports')-rowSum('exports')
+  if(b.foodBalanceError||b.tradeBalanceError||s.world.prototypeHouseholdEconomy&&b.purchasingPowerReconciled!==true)throw Error('experiment conservation or purchasing power mismatch')
+  history.push(b)
+ }
+ // Ensure the same portable checkpoint validator used by the game accepts
+ // the experiment, including the zero-population tile and all market evidence.
+ const restored=decodeAnnualCheckpoint(encodeAnnualCheckpoint(s))
+ if(restored.world.year!==s.world.year)throw Error('experiment checkpoint replay')
+ return {history,state:s}
+}
+export function runPopulationExperiment({seed=42,years=5}={}){
+ count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
+ const geo=syntheticGeography('population'),cells=labCases.population,allocation=rainfedAllocation(300,cells)
+ const runs=[['uniform',new Map(cells.map(c=>[c.id,100]))],['rainfed',new Map(allocation.map(x=>[x.id,x.population]))]].map(([id,population])=>{
+  const start=initializeScenarioState(geo,{...base,seed,activeTiles:3},{initialPopulationByTile:population})
+  const {history}=annualRun(start,geo,years)
+  return {id,history}
+ })
+ return {experiment:'population',seed,years,allocation,runs,cells}
+}
+// Trade experiment below uses controlled opening stock/funds ONLY; no
+// additional subsidies in annual advances. Same settlement/market algorithms.
+export function runTradeExperiment({seed=42,years=5}={}){
+ count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
+ const geo=syntheticGeography('trade'),cells=labCases.trade,ids=cells.map(c=>c.id)
+ const create=(id)=>{
+  const start=initializeScenarioState(geo,{...settings,seed,activeTiles:5,corridorTradePolicy:id==='adjacent'?'legacy':'relay'})
+  const snap=structuredClone(start.ledgerCheckpoint.state)
+  // All arms have the same finite food. B/C/D have local opening subsistence
+  // for one year; A has surplus, E has no food. Only the no-budget arm removes
+  // E's purchasing power. Stock is all standard grain. The adjacent-only
+  // control also disables the corridor-specific food-first investment rule;
+  // the blocked arm is the matched relay-policy comparison.
+  for(const tile of ids){
+   snap.food.set(tile,tile==='A'?annualEnergy*650:tile==='E'?0:annualEnergy*110)
+   snap.industrialInventory.set('goods:'+tile,tile==='E'?(id==='unfunded'?0:50000):0)
+  }
+  start.world.prototypeFoodClassification.food=ids.filter(id=>snap.food.get(id)>0).map(id=>({id,kcal:foodClasses.map((_,i)=>i===2?snap.food.get(id):0)}))
+  start.world.prototypeTransportLinks=ids.slice(1).map((b,i)=>({id:pair(ids[i],b),a:ids[i],b,distanceKm:4.4478,capacity:id==='blocked'&&b==='D'?0:120000000}))
+  start.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+  return start
+ }
+ const runs=['adjacent','relay','blocked','unfunded'].map(id=>({id,history:annualRun(create(id),geo,years).history}))
+ return {experiment:'trade',seed,years,cells,runs}
+}

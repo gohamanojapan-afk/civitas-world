@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIVITAS Economics Lab</title>
+<style>
+:root{color-scheme:light;--ink:#20352f;--muted:#586963;--line:#d8e1dc;--paper:#fff;--green:#226653;--bg:#f5f7f4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}main{max-width:1240px;margin:auto;padding:24px 20px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.035em}h2{font-size:20px}h3{font-size:16px}a{color:var(--green)}header a{white-space:nowrap;font-size:14px}small,.muted{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}input,select,button{font:inherit;color:var(--ink);border:1px solid #aebdb5;border-radius:7px;background:white;padding:9px 12px}input{width:116px}button{background:var(--green);color:white;border-color:var(--green);cursor:pointer;font-weight:600}button.secondary{background:white;color:var(--green)}button:disabled{opacity:.5;cursor:wait}#status{margin-top:10px;font-size:14px;color:var(--muted)}.story{margin:10px 0 14px}.tiles{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}.tile{min-width:110px;flex:1;border:1px solid var(--line);background:#f7faf7;padding:12px;border-radius:8px}.tile b{display:block}.tile small{display:block}.arrow{align-self:center;color:#7d9186}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartPanel{min-width:0}.chartPanel canvas{width:100%;height:260px;display:block;margin-top:8px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:12px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.tableWrap{overflow:auto;max-height:620px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{background:#eaf0eb;position:sticky;top:0;color:#384d42}th:first-child,th:nth-child(2),td:first-child,td:nth-child(2){text-align:left}td:first-child{font-weight:600}tr:nth-child(even){background:#f9fbf9}.bad{color:#a83a29;font-weight:600}.good{color:var(--green)}.note{font-size:13px;color:var(--muted);margin-top:10px}.error{color:#a83a29}#allocation{margin-top:8px;font-size:14px;color:var(--green)}@media(max-width:730px){main{padding:16px 12px 40px}.panel{padding:14px}.charts{grid-template-columns:1fr;gap:0}.arrow{display:none}.tile{flex-basis:40%}.chartPanel canvas{height:240px}header{align-items:start;flex-direction:column;gap:5px}}
+</style>
+</head>
+<body><main>
+<header><div><h1>CIVITAS Economics Lab</h1><p class="muted">共通の経済エンジンを使った対照実験</p></div><a href="./">← 本編へ</a></header>
+<section class="panel">
+ <div class="controls">
+  <label>実験<select id="experiment"><option value="population">初期人口配分</option><option value="trade">5地域の食料再分配</option></select></label>
+  <label>乱数シード<input id="seed" type="number" min="0" max="4294967295" value="42"></label>
+  <label>実験期間（年）<input id="years" type="number" min="1" max="20" value="5"></label>
+  <button id="run" type="button">実験を実行</button>
+  <button class="secondary" id="download" type="button" disabled>JSONで保存</button>
+ </div>
+ <p id="status" role="status" aria-live="polite">準備中</p>
+</section>
+<section class="panel">
+ <h2 id="scenarioTitle"></h2><p class="story" id="scenarioDescription"></p><div class="tiles" id="tiles"></div><p id="allocation"></p><p class="note" id="assumptions"></p>
+</section>
+<div class="section-head"><h2>年次比較</h2><label>グラフの対象<select id="scope"><option value="all">全地域</option></select></label></div>
+<div class="charts">
+ <section class="panel chartPanel"><h3>人口（人）</h3><canvas id="populationChart" aria-label="人口の推移"></canvas><div id="populationLegend" class="legend"></div></section>
+ <section class="panel chartPanel"><h3>食料不足（百万 kcal / 年）</h3><canvas id="foodChart" aria-label="食料不足の推移"></canvas><div id="foodLegend" class="legend"></div></section>
+</div>
+<section class="panel">
+ <div class="section-head"><h2>地域別の実測結果</h2><label>観察年<select id="year"></select></label></div>
+ <div class="tableWrap"><table><thead><tr><th>条件</th><th>地域</th><th>人口</th><th>生産</th><th>需要</th><th>輸入</th><th>輸出</th><th>不足</th><th>在庫</th><th>参考価格</th><th>財産</th><th>中継収入</th><th>輸送人員</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p class="note">食料は百万 kcal、参考価格は工業製品/百万 kcal、財産・中継収入は工業製品換算。人口は年末、需要は年初人口に対応。0年は年次処理前のため実績値なし。中継収入は当年の街道運賃と仲介利益の合計。</p>
+ <p class="note" id="audit"></p>
+</section>
+</main>
+<script type="module">
+import {runPopulationExperiment,runTradeExperiment} from '../controller/economics-lab.mjs'
+const $=id=>document.getElementById(id),format=(n,d=2)=>n===null||n===undefined?'—':n.toLocaleString('ja-JP',{maximumFractionDigits:d}),kcal=n=>n===null?'—':format(n/1e6)
+const names={uniform:'均等配置',rainfed:'雨水農業適応',adjacent:'隣接取引のみ',relay:'街道交易あり',blocked:'街道途中遮断',unfunded:'Eの購買力なし'}
+const colors={uniform:'#ad6a38',rainfed:'#246e59',adjacent:'#a16f42',relay:'#246e59',blocked:'#8966a0',unfunded:'#657681'}
+let data=null
+function describe(){
+ const trade=data.experiment==='trade'
+ $('scenarioTitle').textContent=trade?'実験 2：食料余剰を4つの街道区間で運べるか':'実験 1：同じ人口を異なる土地へ配置する'
+ $('scenarioDescription').textContent=trade?'500人の仮想世界。Aに食料余剰、Eに不足を設定し、通行可能性と購買力の有無を比較。':'総人口300人を固定し、均等配置と雨水農業の扶養能力に応じた配置を比較。交易・移住は無効。'
+ const tiles=$('tiles');tiles.replaceChildren()
+ for(const [i,t] of data.cells.entries()){
+  if(i&&trade){const a=document.createElement('span');a.className='arrow';a.textContent='↔';tiles.append(a)}
+  const el=document.createElement('div');el.className='tile';const b=document.createElement('b');b.textContent=t.id+' '+t.name;const sm=document.createElement('small');sm.textContent='雨量 '+t.rain+' mm/年 ｜ '+t.temp+' ℃';el.append(b,sm);tiles.append(el)
+ }
+ $('allocation').textContent=trade?'A：初期食料650人年分、B〜D：各110人年分、E：食料なし。Eの初期購買力500（無資金条件は0）。':'適応配置：'+data.allocation.map(x=>x.id+' '+x.population+'人').join(' ／ ')
+ $('assumptions').textContent=trade?'全条件とも通常の経済計算を継続。初期資産・在庫は実験用に一度だけ設定。遮断条件はC–Dの輸送容量を0にする。隣接取引条件は街道専用道路投資規則も無効になる。':'雨水農業だけを仮定した暫定係数。耕作上限0.2%、労働可能割合55%の生産性チェック、推定扶養人口上限の75%を採用。漁業・遊牧・地下水・輸入は考慮しない。'
+}
+function chart(canvasId,legendId,key,unit){
+ const canvas=$(canvasId),r=canvas.getBoundingClientRect();if(r.width<1)return
+ const dpi=Math.min(2,window.devicePixelRatio||1),w=r.width,h=r.height;canvas.width=Math.round(w*dpi);canvas.height=Math.round(h*dpi)
+ const ctx=canvas.getContext('2d');ctx.scale(dpi,dpi);ctx.clearRect(0,0,w,h)
+ const scope=$('scope').value,series=data.runs.map(run=>({id:run.id,v:run.history.map(y=>{const n=scope==='all'?y[key]:y.rows.find(t=>t.id===scope)?.[key];return n===null||n===undefined?null:n/unit})}))
+ const max=Math.max(1,...series.flatMap(s=>s.v.filter(n=>n!==null))),power=10**Math.floor(Math.log10(max)),step=power*Math.ceil(max/power/4),top=step*4
+ const L=56,R=w-13,T=12,B=h-32,x=i=>L+(R-L)*i/data.years,y=n=>B-(B-T)*n/top
+ ctx.font='12px system-ui';ctx.textBaseline='middle';ctx.textAlign='right';ctx.fillStyle='#586963';ctx.strokeStyle='#d9e2dd';ctx.lineWidth=1
+ for(let i=0;i<=4;i++){const n=i*step,p=y(n);ctx.beginPath();ctx.moveTo(L,p);ctx.lineTo(R,p);ctx.stroke();ctx.fillText(format(n,1),L-6,p)}
+ ctx.textAlign='center';ctx.textBaseline='top'
+ const interval=Math.ceil(data.years/5)
+ for(let i=0;i<=data.years;i++)if(i%interval===0||i===data.years)ctx.fillText(i+'年',x(i),B+8)
+ for(const s of series){ctx.strokeStyle=colors[s.id];ctx.fillStyle=colors[s.id];ctx.lineWidth=2.2;ctx.beginPath();let started=false;for(const [i,n] of s.v.entries()){if(n===null){started=false;continue}if(!started){ctx.moveTo(x(i),y(n));started=true}else ctx.lineTo(x(i),y(n))}ctx.stroke();for(const [i,n] of s.v.entries())if(n!==null){ctx.beginPath();ctx.arc(x(i),y(n),3,0,Math.PI*2);ctx.fill()}}
+ const legend=$(legendId);legend.replaceChildren();for(const s of series){const span=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=colors[s.id];span.append(dot,document.createTextNode(names[s.id]));legend.append(span)}
+}
+function graphs(){if(data){chart('populationChart','populationLegend','population',1);chart('foodChart','foodLegend','unmet',1e6)}}
+function table(){
+ const y=Number($('year').value),body=$('rows');body.replaceChildren()
+ for(const r of data.runs){for(const t of r.history[y].rows){const tr=document.createElement('tr'),values=[names[r.id],t.id+' '+data.cells.find(x=>x.id===t.id).name,format(t.population,0),kcal(t.harvest),kcal(t.demand),kcal(t.imports),kcal(t.exports),kcal(t.unmet),kcal(t.foodStock),format(t.quote),format(t.goods),format(t.carrierGoods),format(t.transportWorkers,0)];for(const [i,value] of values.entries()){const td=document.createElement('td');td.textContent=value;if(i===7&&t.unmet!==null)td.className=t.unmet?'bad':'good';tr.append(td)}body.append(tr)}}
+ $('audit').textContent=y===0?'初期状態：食料・人口・工業製品を台帳に設定。':data.runs.every(x=>x.history[y].foodBalanceError===0&&x.history[y].tradeBalanceError===0)?'物資収支：全条件で一致。'+(data.experiment==='trade'?' 購買力監査：全条件で一致。':''):'収支エラー'
+}
+function options(){
+ const scope=$('scope');scope.replaceChildren();scope.add(new Option('全地域','all'));for(const c of data.cells)scope.add(new Option(c.id+' '+c.name,c.id))
+ if(data.experiment==='trade')scope.value='E'
+ const year=$('year');year.replaceChildren();for(let i=0;i<=data.years;i++)year.add(new Option(i+'年',i))
+ year.value=data.experiment==='trade'?Math.min(2,data.years):data.years
+}
+async function run(){
+ const seed=Number($('seed').value),years=Number($('years').value)
+ if(!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isInteger(years)||years<1||years>20){$('status').textContent='シードまたは期間の入力範囲を確認してください。';return}
+ for(const id of ['run','download','experiment','seed','years'])$(id).disabled=true;$('status').textContent='同じ初期条件で対照群を計算しています…'
+ await new Promise(resolve=>setTimeout(resolve,30))
+ try{data=($('experiment').value==='population'?runPopulationExperiment:runTradeExperiment)({seed,years});describe();options();graphs();table();$('status').textContent='完了：'+data.runs.length+'条件 × '+years+'年。実際のCivitasエンジンで計算・保存データ検証済み。';$('download').disabled=false}catch(e){$('status').textContent='エラー：'+e.message;data=null}finally{for(const id of ['run','experiment','seed','years'])$(id).disabled=false}
+}
+$('run').onclick=run;$('scope').onchange=graphs;$('year').onchange=table;$('experiment').onchange=run
+$('download').onclick=()=>{if(!data)return;const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='civitas-lab-'+data.experiment+'-'+data.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+window.addEventListener('resize',graphs);run()
+</script>
+</body></html>

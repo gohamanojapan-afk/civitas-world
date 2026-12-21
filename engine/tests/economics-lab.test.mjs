@@ -1,0 +1,31 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {rainfedAllocation,runPopulationExperiment,runTradeExperiment} from '../../controller/economics-lab.mjs'
+const row=(r,y,id)=>r.history[y].rows.find(x=>x.id===id)
+test('rain-fed allocation preserves population and admits no unsupported desert residents',()=>{
+ const a=rainfedAllocation(300)
+ assert.deepEqual(a.map(x=>x.population),[212,88,0])
+ assert.equal(a.reduce((n,x)=>n+x.population,0),300)
+ assert.throws(()=>rainfedAllocation(100000),/exceeds/)
+ assert.deepEqual(rainfedAllocation(0).map(x=>x.population),[0,0,0])
+})
+for(const seed of [1,42,314,512])test('controlled population and corridor counterfactual, seed '+seed,()=>{
+ const p=runPopulationExperiment({seed}),[uniform,adaptive]=p.runs
+ assert.equal(uniform.history[0].population,adaptive.history[0].population)
+ assert.equal(uniform.history[1].unmet,79200000)
+ assert.ok(adaptive.history.slice(1).every(x=>x.unmet===0&&x.foodBalanceError===0))
+ assert.ok(adaptive.history.every(x=>x.rows[2].population===0))
+ assert.ok(adaptive.history[5].population>uniform.history[5].population)
+ const r=runTradeExperiment({seed}),[adjacent,relay,blocked,unfunded]=r.runs
+ for(const run of r.runs)assert.ok(run.history.slice(1).every(x=>x.foodBalanceError===0&&x.tradeBalanceError===0&&x.purchasingPowerReconciled===true))
+ assert.equal(row(relay,2,'E').imports,row(relay,2,'E').demand)
+ assert.equal(row(relay,2,'E').unmet,0)
+ assert.equal(row(blocked,2,'E').imports,0);assert.ok(row(blocked,2,'E').unmet>0)
+ assert.equal(row(adjacent,2,'E').imports,0);assert.equal(row(unfunded,2,'E').imports,0)
+ assert.ok(['B','C','D'].every(id=>row(relay,2,id).carrierGoods>0&&row(relay,2,id).corridorHandled>0))
+ // One year of food access does not imply sustainable access: no repeat
+ // buyer subsidy, and other needy residents compete with E for scarce jobs.
+ assert.ok(row(relay,5,'E').unmet>0)
+ assert.ok(relay.history[5].population>blocked.history[5].population)
+ console.log(JSON.stringify({economicsLab:{seed,allocation:p.allocation.map(x=>[x.id,x.population]),populationFinal:p.runs.map(x=>({id:x.id,population:x.history[5].population,unmet:x.history[5].unmet})),tradeYear2:r.runs.map(x=>({id:x.id,terminal:row(x,2,'E'),totalUnmet:x.history[2].unmet,carrierReceipts:['B','C','D'].map(id=>row(x,2,id).carrierGoods)})),tradeFinal:r.runs.map(x=>({id:x.id,population:x.history[5].population,unmet:x.history[5].unmet,terminalUnmet:row(x,5,'E').unmet}))}}))
+})

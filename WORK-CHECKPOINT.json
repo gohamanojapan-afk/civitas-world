@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 258: funded quarterly merchant textile commissions and public road works implemented, controlled fixtures and 20-year real geography test passed, Pages deployed. Nine natural public works lots, no natural textiles; Nile/Sahara proper no new jobs.",
+  "status": "Integrated 259: first Civitas Economics Lab with controlled rain-fed initial allocation and five-tile corridor counterfactual; local economic regression passed; CI/Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22501,6 +22501,87 @@
           "conclusion": "success"
         }
       ]
+    }
+  },
+  "economicsLab": {
+    "status": "implemented; controlled synthetic experiments, focused regression verified locally; deployment pending",
+    "previousHead": "ff6dce6227a376c4999145da17309ecc809c6b31",
+    "design": [
+      "Separate Economics Lab page runs actual initializeScenarioState/advanceScenarioState with synthetic geography; no independently mocked economic dynamics. Deterministic seed, 1–20 years, annual comparison charts and detailed observation table, JSON result export.",
+      "Explicit initialPopulationByTile Map option covers exactly active tiles, nonnegative integer residents including empty tiles, original civilization must have >=2 inhabitants. Default uniform start unchanged. Save metadata records override; no world population overwritten after year zero.",
+      "Population experiment keeps identical total 300 and seed, no trade/migration, compares uniform 100/100/100 vs rain-fed 212/88/0. Rain-fed ceiling uses existing annualFoodPopulationProjection, candidate per-resident farm output with 55% assumed working-age, 75% of full cultivable land estimate. Provisional synthetic-only crop heuristic, no water drinking limit, pastoral/fish/irrigation or historical calibration.",
+      "Trade experiment: 5 reciprocal neighboring 100-person tiles; A 650 person-years opening grain, B/C/D 110 each, E zero. E funded 500 goods except unfunded condition, no annual injections. Same Civitas trade/annual harvest/wage/road planner. Four arms: adjacent only, relay, relay with C-D physical link capacity zero, relay with E cash zero. Adjacent arm also disables corridor-specific food-first investment; blocked/cash are matched relay-policy comparisons."
+    ],
+    "local": {
+      "testsPassed": 56,
+      "labTestsPassed": 5,
+      "seeds": [
+        1,
+        42,
+        314,
+        512
+      ],
+      "foodBalanceAndPurchasingPower": "exact annual kcal and imports/exports reconcile for every arm, purchasing power audit true for trade, checkpoint encode/decode invoked at final state",
+      "seed42": {
+        "initialUniform": [
+          100,
+          100,
+          100
+        ],
+        "initialAdaptive": [
+          212,
+          88,
+          0
+        ],
+        "populationAfter5": {
+          "uniform": 273,
+          "adaptive": 317
+        },
+        "year1UnmetKcal": {
+          "uniform": 79200000,
+          "adaptive": 0
+        },
+        "year5UnmetKcal": {
+          "uniform": 55440000,
+          "adaptive": 0
+        },
+        "allAdaptiveYearsUnmet": 0,
+        "tradeYear2": {
+          "terminalImportsKcal": 70488000,
+          "terminalUnmetKcal": 0,
+          "blockedTerminalImports": 0,
+          "blockedTerminalUnmet": 70488000,
+          "unfundedTerminalImports": 0,
+          "intermediaryReceiptsGoods": [
+            78.77,
+            75.14,
+            76.1
+          ],
+          "worldUnmetKcalRelay": 233745288,
+          "worldUnmetKcalBlocked": 308520288
+        },
+        "tradeYear5": {
+          "relayPopulation": 413,
+          "blockedPopulation": 376,
+          "relayTerminalUnmetKcal": 59400000,
+          "blockedTerminalUnmetKcal": 51480000,
+          "relayWorldUnmetKcal": 186955683,
+          "blockedWorldUnmetKcal": 236016000
+        }
+      }
+    },
+    "limitations": [
+      "Actual world unchanged; warm-up, non-farming urban development, long-distance labor migration and real-geography calibration not implemented in this phase. Allocation heuristic uses synthetic fixed area and rain-fed crop feasibility, no threshold for nonfarm water/food technologies. Year 2 relay success is not sustained: E's purchasing ability cannot secure continuing supply, intermediaries also need food, available handling and prices compete. Do not infer specific blocker without tracing actual price/flow constraints.",
+      "User-facing lab has real computed rows not hand-entered, browser syntax checked locally; local Chromium launcher lacks executable, full browser smoke through CI."
+    ],
+    "next": [
+      "Add transparent detailed trade bottleneck tracing: simultaneous excess/shortage, route capacity, affordability, price/landed cost, buyer and carrier receipts. Compare sustained funded demand, alternative relay paths and intermediate food priority",
+      "Run population allocation under actual geographic model, seed nonfarm access and water/fish, no artificial founder populations in zero-capacity tiles",
+      "Mineral export vs transport factorial, remote work with travel and lodging, shock/recovery, longer natural warm-up."
+    ],
+    "publication": {
+      "status": "pending",
+      "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/economics-lab.html"
     }
   }
 }

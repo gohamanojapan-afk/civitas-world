@@ -91,7 +91,7 @@ export function createFixedScenarioGeography(earth,climate,surface){
  const runtime=createGeographyRuntime(earth,{datasets:{climate,'surface-fractions':surface}})
  return {earth,runtime,adapter:createGeographyModelInputs(earth,runtime)}
 }
-export function initializeScenarioState(geography,settings={}, {sampleReferenceRegions=[]}={}){
+export function initializeScenarioState(geography,settings={}, {sampleReferenceRegions=[],initialPopulationByTile=null}={}){
  const p=config(settings),{earth,runtime}=geography
  const by=new Map(earth.tiles.map(t=>[t.id,t]))
  const valid=id=>{const q=runtime.tile(id);return q.surfaceFractions?.landFraction>.5&&Number.isFinite(q.climate?.annualTemperatureC)&&Number.isFinite(q.climate?.annualPrecipitationMm)}
@@ -126,7 +126,11 @@ export function initializeScenarioState(geography,settings={}, {sampleReferenceR
   t.historicalLandKm2=land;t.environment={fertility:p.fertility,forest:{area:land*p.forestFraction,biomass:p.forestFraction>0?p.forestCapacity/2:0,capacity:p.forestCapacity}}
   t.politicalFrontier=.5;t.technologyAdoption={tool:.1};t.annualSocial=createAnnualSocialProfile();return t
  })
- const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(p.initialPopulation/2):Math.ceil(p.initialPopulation/2),cohorts=initialScenarioCohorts(population,p.initialAgeProfile,draw(p.seed,0,id,sex,'initial-cohort'));return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
+ // Explicit scenario/experiment override. The default uniform start is unchanged.
+ if(initialPopulationByTile!==null&&(!(initialPopulationByTile instanceof Map)||initialPopulationByTile.size!==ids.length||ids.some(id=>!initialPopulationByTile.has(id))))throw RangeError('initial population map must cover exactly the active tiles')
+ const initialPop=new Map(ids.map(id=>[id,count(initialPopulationByTile===null?p.initialPopulation:initialPopulationByTile.get(id),'tile initial population')]))
+ if(p.genesis&&origins.some(id=>initialPop.get(id)<2))throw RangeError('original civilization requires inhabitants')
+ const groups=ids.flatMap((id,i)=>['female','male'].map((sex,j)=>{const population=j===0?Math.floor(initialPop.get(id)/2):Math.ceil(initialPop.get(id)/2),cohorts=initialScenarioCohorts(population,p.initialAgeProfile,draw(p.seed,0,id,sex,'initial-cohort'));return {id:'group:'+i+':'+sex,tileId:id,sex,population,cohorts}}))
  const world={year:0,seed:p.seed,tiles,entities:{populationGroups:groups,technologies:[{id:'tool'}],institutions:ids.map(id=>({id:'community:'+id,tileId:id,kind:'prototype-community'}))},annualChronicle:[],mineralDeposits:[{id:'ore',tileId:ids[0],known:p.initialOre}]}
  if(p.publicFinancePolicy==='governors')world.prototypePublicFinance={taxRate:.1,grainTaxRate:.25}
  if(p.householdEconomyPolicy==='circulation')world.prototypeHouseholdEconomy={retailRate:p.householdRetailRate,retailKcalPerWorker:p.householdRetailKcalPerWorker,serviceDaysPerResident:p.householdServiceDaysPerResident,serviceGoodsPerDay:p.householdServiceGoodsPerDay,goodsUsePerResident:p.householdGoodsUsePerResident}
@@ -157,12 +161,12 @@ export function initializeScenarioState(geography,settings={}, {sampleReferenceR
  if(p.toolPreorderPolicy==='prepaid')initializeToolPreorders(world)
  if(p.quarterlyWorkPolicy==='quarterly')initializeQuarterlyWork(world)
  if(p.jobLotPolicy==='market')initializeJobLots(world)
- const ledger=new ConservationLedger({population:new Map(ids.map(id=>[id,p.initialPopulation])),food:new Map(ids.map(id=>[id,0])),inTransit:new Map([...(p.international?ids.map(id=>['barter:'+id,0]):[]),...(world.prototypeWarehouseProcurement?warehouseEntries(ids):[])]),reserves:new Map(world.mineralDeposits.map(d=>[d.id,p.initialOre])),industrialInventory:new Map([...(world.prototypeJobLots?jobLotInventoryEntries(ids):[]),...(world.prototypeToolPreorders?toolPreorderInventoryEntries(ids):[]),...(world.prototypeMerchantFacilities?merchantFacilityInventoryEntries(ids):[]),...(world.prototypeToolEconomy?toolInventoryEntries(ids):[]),['ore-stock',0],['goods',0],...world.mineralDeposits.filter(d=>d.inventoryId&&d.inventoryId!=='ore-stock').map(d=>[d.inventoryId,0]),...(p.international?ids.map(id=>['goods:'+id,p.settlementGoodsScale]):[]),...(p.productiveInvestment?ids.map(id=>['wood:'+id,0]):[]),...(p.corridorTradePolicy==='relay'?ids.map(id=>[roadFundId(id),0]):[]),...(world.prototypeCommodityMarket?productInventoryEntries(ids,!!world.prototypePublicFinance):[]),...(world.prototypePublicFinance?ids.map(id=>[treasuryId(id),0]):[]),...(world.prototypeMerchantVentures?ventureInventoryEntries(ids):[]),...(world.prototypeHouseholdEconomy?ids.flatMap(id=>localIncomeSectors.map(sector=>[localIncomeId(id,sector),0])):[])]),accounts:new Map()})
+ const ledger=new ConservationLedger({population:new Map(initialPop),food:new Map(ids.map(id=>[id,0])),inTransit:new Map([...(p.international?ids.map(id=>['barter:'+id,0]):[]),...(world.prototypeWarehouseProcurement?warehouseEntries(ids):[])]),reserves:new Map(world.mineralDeposits.map(d=>[d.id,p.initialOre])),industrialInventory:new Map([...(world.prototypeJobLots?jobLotInventoryEntries(ids):[]),...(world.prototypeToolPreorders?toolPreorderInventoryEntries(ids):[]),...(world.prototypeMerchantFacilities?merchantFacilityInventoryEntries(ids):[]),...(world.prototypeToolEconomy?toolInventoryEntries(ids):[]),['ore-stock',0],['goods',0],...world.mineralDeposits.filter(d=>d.inventoryId&&d.inventoryId!=='ore-stock').map(d=>[d.inventoryId,0]),...(p.international?ids.map(id=>['goods:'+id,p.settlementGoodsScale]):[]),...(p.productiveInvestment?ids.map(id=>['wood:'+id,0]):[]),...(p.corridorTradePolicy==='relay'?ids.map(id=>[roadFundId(id),0]):[]),...(world.prototypeCommodityMarket?productInventoryEntries(ids,!!world.prototypePublicFinance):[]),...(world.prototypePublicFinance?ids.map(id=>[treasuryId(id),0]):[]),...(world.prototypeMerchantVentures?ventureInventoryEntries(ids):[]),...(world.prototypeHouseholdEconomy?ids.flatMap(id=>localIncomeSectors.map(sector=>[localIncomeId(id,sector),0])):[])]),accounts:new Map()})
  if(p.foodClassificationPolicy!=='legacy')initializeFoodClassification(world,ledger.snapshot())
  if(p.foodClassificationPolicy==='climate')initializeFoodClimate(world,geography)
  if(p.foodMarketPolicy!=='legacy')world.prototypeClassifiedFoodMarket=foodMarketSettings(p.foodMarketPolicy==='seasonal')
  if(p.productiveLaborPolicy==='conservative')world.prototypeProductiveLabor={version:1,mode:'conservative'}
- return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source}}
+ return {world,ledgerCheckpoint:ledger.checkpoint(),scenario:{kind:'provisional-fixed-earth-demo-v1',settings:p,referenceSource:earth.source,...(initialPopulationByTile!==null?{initialPopulationAllocation:[...initialPop]}:{})}}
 }
 export function planScenarioYear(state,geography){
  if(state.scenario?.kind!=='provisional-fixed-earth-demo-v1'||state.scenario.referenceSource!==geography.earth.source)throw new RangeError('scenario geography mismatch')
