@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 256: prepaid tool reservations implemented and tested; real geography confirms effective demand blocked by food and supplier reachability; Pages and browser tests succeeded.",
+  "status": "Integrated 257: quarterly temporary employment and same-year wage-funded food trade; local regression passed; geography CI and Pages pending",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -21797,5 +21797,47 @@
         }
       ]
     }
+  },
+  "quarterlyWork": {
+    "status": "implemented first quarterly subsystem; not yet general quarterly inventory economy",
+    "previousHead": "39cdfb1d24a9599e7ed3c66c98f1f71043bf9b5f",
+    "policy": "quarterlyWorkPolicy: quarterly (opt-in, requires seasonal and adjacent household markets)",
+    "design": [
+      "Four consecutive 90-day quarters with actual service contracts, paid workdays, employer household assets transferred directly to home household; no permanent migration or fabricated assets",
+      "Prior food deficit and available residual workforce as origin signal, prior food-secure fully employed host with unmet service demand; actual current goods beyond protected food reserve, reciprocal adjacent route and same sovereign/both unowned; conservative annual headcount peak away reservation; imported service days reduce annual local service demand",
+      "Quarterly wage settlements occur after existing opening trade but before annual harvest market and consumption; can fund same-year food imports; annual births, crop production, wear, commodity and tool production unchanged; no full quarterly inventory stepping yet"
+    ],
+    "local": {
+      "testsPassed": 91,
+      "control": {
+        "year": 2,
+        "initialBuyerGoods": 500,
+        "initialMerchantCapital": 0,
+        "initialMineKits": 0,
+        "contracts": 4,
+        "workdays": 220,
+        "wageGoods": 2.2,
+        "peakAwayWorkers": 1,
+        "withWorkFoodImportsKcal": 12544705,
+        "controlFoodImportsKcal": 5151825,
+        "demandKcal": 72864000,
+        "withWorkClosingPopulation": 88,
+        "controlClosingPopulation": 86,
+        "harvestKcal": 0
+      },
+      "otherTests": [
+        "no actual employer goods or legal route => no wages",
+        "checkpoint roundtrip, forged wage rejected, exact purchasing power audit"
+      ]
+    },
+    "limitations": [
+      "Pilot employment limited to adjacent commuters performing household services; not distant seasonal resident workers, mining or construction employers yet",
+      "Quarterly records settle inside annual atomic transaction; all other economy remains annual, including storage, resource extraction, tool production, trade and utilization, and quarter jobs before annual harvest. Existing food consumption model annual; no individual travel lodging/food accounting. Worker passenger cap separate from cargo; peak headcount reservation conservative. Jobs based on prior labor signal; current local conditions may change.",
+      "Previously recorded actual wages, annual harvest and stock reserve; no guarantee of food security or natural job emergence."
+    ],
+    "next": [
+      "Separate annual demography from quarter economic ledger; quarterly resource extraction, recipes, tools, spoilage, inventory, freight and settlement; tool delivery usable in same or following operation/quarter with actual labor-day/slot caps",
+      "Expand real mining, agricultural harvest, construction, and transport employers with wages/in-kind and temporary residence; reserve food for workers at destination and remit actual balance; use real geography diagnostics; no forced employment or double counting"
+    ]
   }
 }

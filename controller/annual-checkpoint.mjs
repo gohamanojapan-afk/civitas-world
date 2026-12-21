@@ -1,3 +1,4 @@
+import {validateQuarterlyWork} from './prototype-quarterly-work.mjs'
 import {validateToolPreorders} from './prototype-tool-preorders.mjs'
 import {validateMerchantFacilities} from './prototype-merchant-facilities.mjs'
 import {validateFacilityEconomy} from './prototype-facility-economy.mjs'
@@ -67,6 +68,7 @@ function validateState(state){
  validateFacilityEconomy(world,snap,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateMerchantFacilities(world,snap,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
  validateToolPreorders(world,snap,state.scenario?.settings?.toolPreorderPolicy??'legacy')
+ validateQuarterlyWork(world,snap,state.scenario?.settings?.quarterlyWorkPolicy??'legacy')
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)

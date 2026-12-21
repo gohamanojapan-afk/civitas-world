@@ -1,3 +1,4 @@
+import {planQuarterlyWork,appendQuarterlyWork,applyQuarterlyWork,validateQuarterlyWork} from './prototype-quarterly-work.mjs'
 import {planToolPreorders,applyToolPreorders,validateToolPreorders} from './prototype-tool-preorders.mjs'
 import {planMerchantFacilities,applyMerchantFacilities,validateMerchantFacilities} from './prototype-merchant-facilities.mjs'
 import {planFacilityEconomy,applyFacilityEconomy,validateFacilityEconomy} from './prototype-facility-economy.mjs'
@@ -71,6 +72,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateFacilityEconomy(world,before,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateMerchantFacilities(world,before,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
  validateToolPreorders(world,before,state.scenario?.settings?.toolPreorderPolicy??'legacy')
+ validateQuarterlyWork(world,before,state.scenario?.settings?.quarterlyWorkPolicy??'legacy')
  const climate=climateOpening(world,before)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
@@ -113,7 +115,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null,openingBarter=null,seasonal=null,seasonalLabor=null
+ let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null,openingBarter=null,seasonal=null,seasonalLabor=null,quarterlyWork=null
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
@@ -129,6 +131,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   const groups=migration?.groups??world.entities.populationGroups,population=migration?.population??before.population,harvests=new Map()
   seasonalLabor=localLaborBudget(world,groups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])])
   reserveVentureWorkers(seasonalLabor,venturePlan)
+  if(world.prototypeQuarterlyWork){quarterlyWork=planQuarterlyWork(world,climate.ledger,openingBarter,migration,seasonalLabor,regions[0].input.dailyEnergy);appendQuarterlyWork(openingBarter,quarterlyWork);authorized=[...openingBarter.operations,...(migration?.operations??[])]}
   for(const r of regions){
    const l=seasonalLabor.get(r.id),n=fishingByTile.get(r.id)
    if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation')
@@ -208,7 +211,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   preorderPlan=planToolPreorders(world,commodity.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
   merchantFacilityPlan=planMerchantFacilities(world,preorderPlan.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,preorders:preorderPlan.orders})
   facilityPlan=planFacilityEconomy(world,merchantFacilityPlan.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,merchantPlan:merchantFacilityPlan})
-  household=planLocalHouseholdEconomy(world,facilityPlan.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external})
+  household=planLocalHouseholdEconomy(world,facilityPlan.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,external,quarterlyWork})
  }
  const financial=planPrototypeFinance(world,household.next,finance,socialPolicy.currencyEligible===true)
  const trade=trades.length?commodityTradeProposal(financial.next,trades):{operations:[],results:[],next:financial.next}
@@ -254,6 +257,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  applyLocalHouseholdEvidence(nextWorld,household.rows)
+ if(world.prototypeQuarterlyWork){applyQuarterlyWork(nextWorld,quarterlyWork);validateQuarterlyWork(nextWorld,finalSnapshot,state.scenario?.settings?.quarterlyWorkPolicy??'legacy')}
  applyToolEconomy(nextWorld,toolPlan)
  applyFacilityEconomy(nextWorld,facilityPlan)
  validateFacilityEconomy(nextWorld,finalSnapshot,state.scenario?.settings?.facilityEconomyPolicy??'legacy')

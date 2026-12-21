@@ -33,11 +33,11 @@ export function localLaborBudget(world,groups,exchanges){
   // workload against post-move labor as far as possible; if the workforce
   // shrank below it, leave zero for all subsequent local activities.
   const transport=Math.min(workforce,openingTransportWorkers)
-  return [t.id,{workforce,openingWorkers,openingTransportWorkers,transportKcal,...(world.prototypePublicFinance?{transportEffort}:{}),transport,farm:0,extraction:0,industry:0,retail:0,services:0,...(world.prototypeCommodityMarket?{commodityProduction:0,commodityTransport:0}:{}),...(world.prototypeToolEconomy?{toolIndustry:0,toolTransport:0}:{}),...(world.prototypeFacilityEconomy?{construction:0}:{}),...(world.prototypeMerchantFacilities?{facilityTransport:0}:{}),remaining:workforce-transport}]
+  return [t.id,{workforce,openingWorkers,openingTransportWorkers,transportKcal,...(world.prototypePublicFinance?{transportEffort}:{}),transport,farm:0,extraction:0,industry:0,retail:0,services:0,...(world.prototypeCommodityMarket?{commodityProduction:0,commodityTransport:0}:{}),...(world.prototypeToolEconomy?{toolIndustry:0,toolTransport:0}:{}),...(world.prototypeFacilityEconomy?{construction:0}:{}),...(world.prototypeMerchantFacilities?{facilityTransport:0}:{}),...(world.prototypeQuarterlyWork?{awayWork:0}:{}),remaining:workforce-transport}]
  }))
 }
 export function takeLocalLabor(row,sector,n){
- count(n,'labor units');if(!row||!['farm','extraction','industry','retail','services','commodityProduction','commodityTransport','toolIndustry','toolTransport','construction','facilityTransport'].includes(sector)||!Object.hasOwn(row,sector)||n>row.remaining)throw RangeError('shared local labor budget exceeded')
+ count(n,'labor units');if(!row||!['farm','extraction','industry','retail','services','commodityProduction','commodityTransport','toolIndustry','toolTransport','construction','facilityTransport','awayWork'].includes(sector)||!Object.hasOwn(row,sector)||n>row.remaining)throw RangeError('shared local labor budget exceeded')
  row[sector]+=n;row.remaining-=n;return n
 }
 export function farmLaborRequirement(area,areaPerWorker){
@@ -77,7 +77,7 @@ export function householdFoodReserve({population,food,harvest,openingPopulation,
 // All orders are capped by actual consumption, actual stock and residual
 // labor. Local sales never charge an imported staple twice; its retail
 // handling alone can be purchased. Nonfood services use paid days only.
-export function localHouseholdOrders({foodConsumed,localHarvestConsumed,population,liquidity,unmet,reserve,workers,quote,baseLot,scale,policy}){
+export function localHouseholdOrders({foodConsumed,localHarvestConsumed,population,liquidity,unmet,reserve,workers,quote,baseLot,scale,policy,incomingWorkDays=0}){
  for(const [v,k] of [[foodConsumed,'consumed'],[localHarvestConsumed,'local consumed'],[population,'population'],[liquidity,'cash'],[unmet,'unmet'],[reserve,'reserve'],[workers,'workers']])count(v,k)
  if(localHarvestConsumed>foodConsumed||!(quote>0)||!(baseLot>0))throw RangeError('local food orders')
  const foodCost=q=>count(Math.ceil(q*quote*scale/baseLot),'local food payment')
@@ -98,12 +98,12 @@ export function localHouseholdOrders({foodConsumed,localHarvestConsumed,populati
  const discretionary=unmet>0?0:Math.max(0,available-reserve)
  const goodsUse=Math.min(discretionary,count(Math.floor(population*policy.goodsUsePerResident*scale),'nonfood material demand'))
  const serviceCost=n=>count(Math.ceil(n*policy.serviceGoodsPerDay*scale),'service payment')
- const serviceDays=orderVolume(Math.min(count(population*policy.serviceDaysPerResident,'service demand'),(workers-retailWorkers)*360),discretionary-goodsUse,serviceCost)
+ const serviceDays=orderVolume(Math.min(Math.max(0,count(population*policy.serviceDaysPerResident,'service demand')-count(incomingWorkDays,'incoming service days')),(workers-retailWorkers)*360),discretionary-goodsUse,serviceCost)
  const servicePay=serviceCost(serviceDays),serviceWorkers=Math.ceil(serviceDays/360)
  const farmPay=farmRetail+farmDirect,retailPay=retailLocalPay+retailOtherPay,total=farmPay+retailPay+servicePay
  return {retailLocal,retailOther,directLocal,goodsUse,retailWorkDays,foodMarketed:retailLocal+directLocal,retailFoodHandled:retailLocal+retailOther,serviceDays,farmPay,retailPay,servicePay,total,retailWorkers,serviceWorkers}
 }
-export function planLocalHouseholdEconomy(world,snapshot,{labor,food,priceQuotes,dailyEnergy,external=new Map()}){
+export function planLocalHouseholdEconomy(world,snapshot,{labor,food,priceQuotes,dailyEnergy,external=new Map(),quarterlyWork=null}){
  const operations=[],rows=new Map()
  if(!world.prototypeHouseholdEconomy)return {operations,rows,next:snapshot}
  const scale=goodsScale(world),policy=world.prototypeHouseholdEconomy,baseLot=world.prototypeFoodCommerce.maxKcalPerGoods
@@ -111,7 +111,7 @@ export function planLocalHouseholdEconomy(world,snapshot,{labor,food,priceQuotes
   const id=tile.id,home='goods:'+id,l=labor.get(id),e=food.get(id),quote=priceQuotes.get(id).foodQuote,population=snapshot.population.get(id),liquidity=count(snapshot.industrialInventory.get(home),'local cash')
   const reserve=householdFoodReserve({population,food:snapshot.food.get(id),harvest:e.harvest,openingPopulation:e.openingPopulation,dailyEnergy,forecastShare:world.prototypeFoodCommerce.forecastShare,quote,baseLot,scale})
   const localHarvestConsumed=Math.min(e.harvest,Math.max(0,e.consumed-e.openingFood))
-  const o=localHouseholdOrders({foodConsumed:e.consumed,localHarvestConsumed,population,liquidity,unmet:e.unmet,reserve,workers:l.remaining,quote,baseLot,scale,policy})
+  const o=localHouseholdOrders({foodConsumed:e.consumed,localHarvestConsumed,population,liquidity,unmet:e.unmet,reserve,workers:l.remaining,quote,baseLot,scale,policy,incomingWorkDays:quarterlyWork?.rows.get(id)?.incomingDays??0})
   takeLocalLabor(l,'retail',o.retailWorkers);takeLocalLabor(l,'services',o.serviceWorkers)
   // One explicit annual spending pass, then income distribution. No repeated
   // circulation, no minting, and no new inventory from consuming kcal.
@@ -119,7 +119,7 @@ export function planLocalHouseholdEconomy(world,snapshot,{labor,food,priceQuotes
   for(const [sector,n] of providers){const account=localIncomeId(id,sector);if(snapshot.industrialInventory.get(account)!==0)throw RangeError('nonzero local clearing balance');if(n)operations.push({kind:'moveIndustrialStock',from:home,to:account,amount:n})}
   for(const [sector,n] of providers)if(n)operations.push({kind:'moveIndustrialStock',from:localIncomeId(id,sector),to:home,amount:n})
   if(o.goodsUse)operations.push({kind:'industrialStockFlow',source:home,produced:0,consumed:o.goodsUse,discarded:0})
-  rows.set(id,{...l,...o,...(external.get(id)??{externalGoodsReceived:0,externalGoodsPaid:0,goodsProduced:0}),year:world.year+1,population,liquidity,foodConsumed:e.consumed,localHarvestConsumed,unmet:e.unmet,reserve,quote,householdIncome:o.total,householdNetSpending:o.goodsUse})
+  rows.set(id,{...l,...o,...(world.prototypeQuarterlyWork?{incomingWorkDays:quarterlyWork?.rows.get(id)?.incomingDays??0}:{}),...(external.get(id)??{externalGoodsReceived:0,externalGoodsPaid:0,goodsProduced:0}),year:world.year+1,population,liquidity,foodConsumed:e.consumed,localHarvestConsumed,unmet:e.unmet,reserve,quote,householdIncome:o.total,householdNetSpending:o.goodsUse})
  }
  // Clearing accounts return to zero. Only actual nonfood material use
  // consumes stock. Verify each movement in a detached preview.
@@ -153,7 +153,7 @@ export function validateLocalHouseholdEconomy(world,snapshot){
   const e=t.localEconomyEvidence
   if(!e||e.year!==world.year)throw RangeError('local economy year')
   for(const k of ['workforce','openingWorkers','openingTransportWorkers','transportKcal','transport','farm','extraction','industry','retail','services','remaining','population','liquidity','foodConsumed','localHarvestConsumed','unmet','reserve','householdIncome','householdNetSpending','goodsUse','retailWorkDays','externalGoodsReceived','externalGoodsPaid','goodsProduced','retailLocal','retailOther','directLocal','foodMarketed','retailFoodHandled','serviceDays','farmPay','retailPay','servicePay','total','retailWorkers','serviceWorkers'])count(e[k],k)
-  if(e.transport!==Math.min(e.workforce,e.openingTransportWorkers)||e.openingTransportWorkers>e.openingWorkers||e.openingTransportWorkers!==Math.ceil((world.prototypePublicFinance?count(e.transportEffort,"transport effort"):e.transportKcal)/(world.prototypeFoodCommerce.perWorkingAgeKcal*transportEffortScale(world)))||e.transport+e.farm+e.extraction+e.industry+e.retail+e.services+(e.commodityProduction??0)+(e.commodityTransport??0)+(e.toolIndustry??0)+(e.toolTransport??0)+(e.construction??0)+(e.facilityTransport??0)+e.remaining!==e.workforce||e.retail!==e.retailWorkers||e.services!==e.serviceWorkers||e.householdIncome!==e.total||e.householdNetSpending!==e.goodsUse||e.total+e.goodsUse>e.liquidity||e.population!==snapshot.population.get(t.id)||e.foodConsumed!==t.annualFoodEvidence?.consumed||e.unmet!==t.annualFoodEvidence?.unmet||e.localHarvestConsumed>t.annualFoodEvidence.harvest)throw RangeError('local economy evidence mismatch')
+  if(e.transport!==Math.min(e.workforce,e.openingTransportWorkers)||e.openingTransportWorkers>e.openingWorkers||e.openingTransportWorkers!==Math.ceil((world.prototypePublicFinance?count(e.transportEffort,"transport effort"):e.transportKcal)/(world.prototypeFoodCommerce.perWorkingAgeKcal*transportEffortScale(world)))||e.transport+e.farm+e.extraction+e.industry+e.retail+e.services+(e.commodityProduction??0)+(e.commodityTransport??0)+(e.toolIndustry??0)+(e.toolTransport??0)+(e.construction??0)+(e.facilityTransport??0)+(e.awayWork??0)+e.remaining!==e.workforce||e.retail!==e.retailWorkers||e.services!==e.serviceWorkers||e.householdIncome!==e.total||e.householdNetSpending!==e.goodsUse||e.total+e.goodsUse>e.liquidity||e.population!==snapshot.population.get(t.id)||e.foodConsumed!==t.annualFoodEvidence?.consumed||e.unmet!==t.annualFoodEvidence?.unmet||e.localHarvestConsumed>t.annualFoodEvidence.harvest)throw RangeError('local economy evidence mismatch')
   const r=t.regionalPriceEvidence
   if(r?.year===world.year&&(e.quote!==r.foodQuote||e.externalGoodsReceived!==r.goodsFromFoodSales+r.goodsFromCarrierServices+(r.corridorPurchasingGoods??0)+(r.corridorRoadFundsAdded??0)||e.externalGoodsPaid!==r.goodsSpentOnFood||e.goodsProduced!==r.goodsProduced))throw RangeError('local and regional economic journal mismatch')
   const sectors=t.localEconomySectors??{}
@@ -162,7 +162,7 @@ export function validateLocalHouseholdEconomy(world,snapshot){
    if(!row){if(receipts>0)throw RangeError('missing active local sector');continue}
    if(!count(row.formedYear,'sector start')||row.formedYear>row.lastActiveYear||row.lastActiveYear>world.year||row.annualReceipts!==receipts||row.annualActivity!==activity||row.status!==(receipts>0?'active':'dormant')||receipts>0&&row.lastActiveYear!==world.year||count(row.lifetimeReceipts,'sector lifetime')<receipts)throw RangeError('local sector evidence mismatch')
   }
-  const expected=localHouseholdOrders({foodConsumed:e.foodConsumed,localHarvestConsumed:e.localHarvestConsumed,population:e.population,liquidity:e.liquidity,unmet:e.unmet,reserve:e.reserve,workers:e.retail+e.services+e.remaining,quote:e.quote,baseLot:world.prototypeFoodCommerce.maxKcalPerGoods,scale:goodsScale(world),policy:world.prototypeHouseholdEconomy})
+  const expected=localHouseholdOrders({foodConsumed:e.foodConsumed,localHarvestConsumed:e.localHarvestConsumed,population:e.population,liquidity:e.liquidity,unmet:e.unmet,reserve:e.reserve,workers:e.retail+e.services+e.remaining,quote:e.quote,baseLot:world.prototypeFoodCommerce.maxKcalPerGoods,scale:goodsScale(world),policy:world.prototypeHouseholdEconomy,incomingWorkDays:e.incomingWorkDays??0})
   for(const [k,v] of Object.entries(expected))if(e[k]!==v)throw RangeError('local order evidence mismatch')
  }
 }
