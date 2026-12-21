@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 266: per-tile committed food journal audit and merchant equipment Lab table; 64 Economics Lab workflow numerical tests passed locally; browser and Pages CI pending.",
-  "sourceCommit": "a776f844a85183296d9c517c048b976a1b18cffc",
+  "status": "Integrated 267: seasonal residual ordinary transport capacity experiment; 66 focused numerical tests and 15 paired capacity sweeps passed locally; browser and publication pending.",
+  "sourceCommit": "62583d1d963bdc20b566bafe8a021c0bba5008e0",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23495,6 +23495,63 @@
     },
     "next": [
       " Diagnose zero realized harvest-market exports using existing harvest-opportunity audit and finance, labor, price, edge constraints; then owner-financed warehouse/preservation and post-harvest merchant procurement as recorded in Integrated 265."
+    ],
+    "publication": {
+      "status": "partial",
+      "revision": "62583d1d963bdc20b566bafe8a021c0bba5008e0",
+      "labRun": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50803263699",
+      "controlledExperiments": "success",
+      "browser": "failed: browser test selected harvest column rather than cargo column; corrected in Integrated 267",
+      "pages": "unverified"
+    }
+  },
+  "harvestResidualCapacity": {
+    "previousHead": "62583d1d963bdc20b566bafe8a021c0bba5008e0",
+    "design": [
+      "Observed actual harvest market first blocker edge-capacity in Integrated 266 seed42 year6 with 360480063 kcal surplus, 143854768 unmet, 139492 buyer goods in hundredths; not payment, labor or handling blockers. Existing half-share ordinary informal quota was exhausted before harvest.",
+      "Opt-in harvestCapacityPolicy residual, default quota preserves earlier results and old saves. Existing opening quota and temporary cargo allocation unchanged; after harvest allow remaining ordinary road/handling capacity, capped by hard physical room after temporary crews plus actual shared labor, class stocks, quotes, buyer payment. World policy validated on advance and checkpoint.",
+      "New paired Economics Lab experiment compares otherwise identical private cargo-equipment policies. Harvest-market audit reports realized surplus, deficit, cash, first blockers and fulfilled quantity. Browser assertion column index fixed."
+    ],
+    "local": {
+      "focusedTestsPassed": 66,
+      "additionalPairedSweeps": 15,
+      "yearsPerSweep": 10,
+      "capacityLimits": [
+        1000000,
+        30000000,
+        70000000,
+        120000000,
+        180000000
+      ],
+      "seeds": [
+        1,
+        42,
+        77
+      ],
+      "seed42": {
+        "years": 8,
+        "fixedCumulativeUnmet": 1158995260,
+        "residualCumulativeUnmet": 928637891,
+        "year5": {
+          "fixedUnmet": 132261875,
+          "residualUnmet": 99649829,
+          "residualHarvestTrade": 88077961,
+          "fixedHarvestTrade": 0,
+          "fixedClosingBuyerPopulation": 259,
+          "residualClosingBuyerPopulation": 297
+        },
+        "year6": {
+          "fixedUnmet": 143854768,
+          "residualUnmet": 124394710,
+          "residualHarvestTrade": 55414645
+        }
+      }
+    },
+    "limitations": [
+      "Not a warehouse investment, no storage change, no automatic world activation. Annual simulation still makes harvest after all quarterly temporary cargo; opening crop/labor planning and harvest ordinary trade remain separate. A larger surviving city has greater demand, so differences in unmet are coupled demographic effects, not static causal estimates."
+    ],
+    "next": [
+      "Merchant-funded storage capacity and post-harvest physical procurement, using paid construction and working capital. Compare with residual harvest market so warehouses do not merely compensate for a fixed quota artifact."
     ],
     "publication": {
       "status": "pending"

@@ -1,7 +1,7 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {entrepreneurEquipmentOrder,entrepreneurEquipmentSettings as policy} from '../../controller/prototype-entrepreneur-equipment.mjs'
-import {runMerchantEquipmentExperiment} from '../../controller/economics-lab.mjs'
+import {runMerchantEquipmentExperiment,runHarvestCapacityExperiment} from '../../controller/economics-lab.mjs'
 import {validateAnnualState} from '../../controller/annual-state-validation.mjs'
 const order={opening:0,unserved:40000000,unit:800000,peakAdvance:120,nextAdvance:150,peakCrews:5,spread:7,baseLot:1000000,capital:10000,workers:20,unmet:0,foundingYear:4,profit:9000,scale:100,wagePerUnit:360,policy}
 test('investment is limited by actual usable crew slots, working capital and profit payback',()=>{
@@ -61,5 +61,31 @@ test('annual food journal explains accelerated depletion, not reduced harvest',(
  for(const run of [control,growth])for(const h of run.history.slice(1)){
   assert.equal(h.foodAudit.transitBalanceError,0)
   for(const r of h.foodAudit.rows)assert.equal(r.balanceError,0)
+ }
+})
+
+test('residual harvest market uses idle real capacity but does not exceed hard route limit',()=>{
+ const result=runHarvestCapacityExperiment({years:8,onFinalState:s=>{
+  validateAnnualState(s)
+  if(s.world.prototypeFlexibleHarvest){delete s.world.prototypeFlexibleHarvest;assert.throws(()=>validateAnnualState(s),/harvest capacity policy mismatch/);s.world.prototypeFlexibleHarvest=true}
+ }})
+ const [fixed,flex]=result.runs
+ assert.equal(fixed.history[6].harvestMarket.firstBlock['edge-capacity'],1)
+ assert.equal(fixed.history[6].harvestMarket.deficitGoods,'139492')
+ assert.equal(fixed.history[6].harvestMarket.actualKcal,'0')
+ assert.equal(flex.history[5].harvestMarket.actualKcal,'88077961')
+ assert.equal(flex.history[5].rows[1].unmet,99649829)
+ for(const run of result.runs)for(const h of run.history.slice(1)){
+  const a=h.foodAudit.rows[0]
+  assert.equal(a.postHarvestExports,Number(h.harvestMarket.actualKcal))
+  assert.ok(a.preHarvestExports+a.postHarvestExports<=result.linkCapacity)
+  assert.equal(h.foodBalanceError,0);assert.equal(h.tradeBalanceError,0)
+  assert.equal(h.purchasingPowerReconciled,true)
+ }
+})
+test('residual capacity cannot bypass a blocked physical route or absent buyer assets',()=>{
+ for(const opt of [{linkCapacity:0},{buyerGoods:0}]){
+  const r=runHarvestCapacityExperiment({...opt,years:6})
+  for(const h of r.runs[1].history.slice(1))assert.equal(h.harvestMarket.actualKcal,'0')
  }
 })

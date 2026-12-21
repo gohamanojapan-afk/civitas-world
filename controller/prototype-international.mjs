@@ -419,7 +419,11 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
  const warehousePlan=warehouseMarket?.finish()
  markGoodsStage('warehouse-restock-and-reserve')
  if(audit&&policy)audit.commerce={mode:policy.mode,forecastDeficitBefore:initialForecastNeed.toString(),forecastDeficitAfter:totalForecastNeed().toString(),...(network?{handlingBudget:[...handling.budgets.values()].reduce((n,v)=>n+BigInt(v),0n).toString(),handlingUsed:[...handling.used.values()].reduce((n,v)=>n+BigInt(v),0n).toString()}: {})}
- const harvestEdges=world.prototypeClassifiedFoodMarket?.seasonal?informalBorders.filter(({gate})=>!gate.reason).map(({a,b,gate})=>({a:a.id,b:b.id,details:gate.details,capacity:Math.min(remainingCapacity(a,b),Math.max(0,Math.floor(edgeCaps.get(pair(a.id,b.id))*informal.handlingShare)-(usedCapacity.get(pair(a.id,b.id))??0)))})).filter(x=>x.capacity>0):null
+ // The opening informal quota remains unchanged. At harvest, an opt-in
+ // market can use residual ordinary road/handling capacity. Temporary crews
+ // still retain their separate labor budget and the physical edge cap.
+ const harvestRoom=(a,b)=>{const left=remainingCapacity(a,b);return world.prototypeFlexibleHarvest?left:Math.min(left,Math.max(0,Math.floor(edgeCaps.get(pair(a.id,b.id))*informal.handlingShare)-(usedCapacity.get(pair(a.id,b.id))??0)))}
+ const harvestEdges=world.prototypeClassifiedFoodMarket?.seasonal?informalBorders.filter(({gate})=>!gate.reason).map(({a,b,gate})=>({a:a.id,b:b.id,details:gate.details,capacity:harvestRoom(a,b)})).filter(x=>x.capacity>0):null
  // Include exhausted and legally/physically excluded reciprocal borders only
  // for observation. The executable harvestEdges and its ordering are unchanged.
  const harvestAuditEdges=audit&&harvestEdges?world.tiles.flatMap(a=>a.neighbors.flatMap(id=>{
@@ -427,7 +431,7 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
   const gate=informalGate(a,b)
   if(gate.reason)return [{a:a.id,b:b.id,reason:gate.reason,edgeRoom:0}]
   remainingCapacity(a,b)
-  return [{a:a.id,b:b.id,reason:null,edgeRoom:Math.max(0,Math.floor(edgeCaps.get(pair(a.id,b.id))*informal.handlingShare)-(usedCapacity.get(pair(a.id,b.id))??0))}]
+  return [{a:a.id,b:b.id,reason:null,edgeRoom:world.prototypeFlexibleHarvest?harvestRoom(a,b):Math.max(0,Math.floor(edgeCaps.get(pair(a.id,b.id))*informal.handlingShare)-(usedCapacity.get(pair(a.id,b.id))??0))}]
  })):null
  const harvestAuditHandling=harvestAuditEdges?new Map(world.tiles.map(t=>[t.id,handling.remaining(t.id)])):null
  const harvestHandling=harvestEdges?new Map(harvestEdges.flatMap(({a,b})=>[[a,handling.remaining(a)],[b,handling.remaining(b)]])):null
@@ -535,3 +539,4 @@ export function applyPrototypeInternational(world,exchanges=[],{warEffects=false
  reconcilePrototypeRegions(w)
  updatePrototypeOccupationAdministration(w)
 }
+

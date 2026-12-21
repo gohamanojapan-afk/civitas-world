@@ -61,6 +61,8 @@ export function validateAnnualState(state){
  validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
  validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)
+ const harvestCapacity=state.scenario?.settings?.harvestCapacityPolicy??'quota'
+ if(!['quota','residual'].includes(harvestCapacity)||(harvestCapacity==='residual')!==(world.prototypeFlexibleHarvest===true)||world.prototypeFlexibleHarvest!==undefined&&world.prototypeFlexibleHarvest!==true||world.prototypeFlexibleHarvest&&!world.prototypeClassifiedFoodMarket?.seasonal)throw RangeError('harvest capacity policy mismatch')
  validateProductiveLaborPolicy(world,state.scenario?.settings?.productiveLaborPolicy??'legacy')
  validateToolEconomy(world,snap,state.scenario?.settings?.toolEconomyPolicy??'legacy')
  validateFacilityEconomy(world,snap,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
@@ -102,3 +104,4 @@ export function validateAnnualState(state){
  if(prior!==null&&prior!==world.year-1)throw new RangeError('world year does not match annual journal')
  return {world,metadata,ledger}
 }
+
