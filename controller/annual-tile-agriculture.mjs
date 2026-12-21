@@ -1,3 +1,5 @@
+import {planHarvestMarket} from './prototype-harvest-market.mjs'
+import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
 import {applyClassifiedFoodMarket,validateClassifiedFoodMarket} from './prototype-classified-food-market.mjs'
 import {validateFoodClimate,climateOpening,fishingWorkers,fishingProduction,climateHarvestLots} from './prototype-food-climate.mjs'
 import {advanceFoodClassification,validateFoodClassification} from './prototype-food-classification.mjs'
@@ -99,19 +101,35 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null
+ let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null,openingBarter=null,seasonal=null,seasonalLabor=null
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
   validatePrototypeRegions(world)
   const plan=planPrototypeBarter(world,climate.ledger,regions[0].input.dailyEnergy,emergence?.barter,migration?.groups??world.entities.populationGroups)
+  openingBarter=plan
   authorized=plan.operations
   exchanges=plan.exchanges;priceQuotes=plan.priceQuotes??null;publicPlan=plan.publicPlan??null;venturePlan=plan.venturePlan??null;warehousePlan=plan.warehousePlan??null;classifiedFoodRows=plan.classifiedFoodRows??null
  }
  if(migration){authorized=[...authorized,...migration.operations];if(JSON.stringify(populationPlan?.moves)!==JSON.stringify(migration.moves))throw Error('unverified group migration')}
- if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify(authorized))throw Error('unverified barter or migration operations')
+ if(world.prototypeClassifiedFoodMarket?.seasonal){
+  if(!openingBarter?.harvestEdges)throw Error('harvest market requires international barter')
+  const groups=migration?.groups??world.entities.populationGroups,population=migration?.population??before.population,harvests=new Map()
+  seasonalLabor=localLaborBudget(world,groups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])])
+  reserveVentureWorkers(seasonalLabor,venturePlan)
+  for(const r of regions){
+   const l=seasonalLabor.get(r.id),n=fishingByTile.get(r.id)
+   if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation')
+   takeLocalLabor(l,'farm',n);takeLocalLabor(l,'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
+   const projection=annualFoodPopulationProjection({...r.input,population:population.get(r.id)},r.overrides)
+   harvests.set(r.id,{amount:Math.floor(projection.produced),fishing:r.input.supplementalProduction})
+  }
+  seasonal=planHarvestMarket(world,before,climate,openingBarter,migration?.operations??[],harvests,seasonalLabor,population,regions[0].input.dailyEnergy)
+  exchanges=[...exchanges,...seasonal.exchanges]
+ }
+ if((socialPolicy.international===true||migration)&&JSON.stringify(transfers)!==JSON.stringify([...authorized,...(seasonal?.operations??[])]))throw Error('unverified barter or migration operations')
  mark('openingValidationAndTransfers')
- const proposal=regionalAnnualProposal(climate.ledger,regions,transfers,{allowBarter:socialPolicy.international===true})
+ const proposal=regionalAnnualProposal(climate.ledger,regions,seasonal?authorized:transfers,{allowBarter:socialPolicy.international===true,afterHarvestTransfers:seasonal?.operations??null})
  for(const [i,r] of regions.entries()){const e=vitalEvidenceByTile.get(r.id);if(e&&e.foodDemand!==Math.ceil(proposal.proposals[i].projection.demand))throw new RangeError('vital evidence demand mismatch')}
  const climateHarvest=new Map(),regionById=new Map(regions.map(r=>[r.id,r]))
  if(world.prototypeFoodClimate){
@@ -138,13 +156,13 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const ventureOutput=planVentureOutput(world,production.next,venturePlan)
  let commodity={operations:[],next:ventureOutput.next},household={operations:[],rows:new Map(),next:production.next}
  if(world.prototypeHouseholdEconomy){
-  const labor=localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])]),food=new Map()
-  reserveVentureWorkers(labor,venturePlan)
+  const labor=seasonalLabor??localLaborBudget(world,migration?.groups??world.entities.populationGroups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])]),food=new Map()
+  if(!seasonalLabor)reserveVentureWorkers(labor,venturePlan)
   for(const [i,r] of regions.entries()){
-   if(world.prototypeFoodClimate){const l=labor.get(r.id),n=fishingByTile.get(r.id);if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation');takeLocalLabor(l,'farm',n)}
+   if(!seasonalLabor&&world.prototypeFoodClimate){const l=labor.get(r.id),n=fishingByTile.get(r.id);if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation');takeLocalLabor(l,'farm',n)}
    const p=proposal.proposals[i],harvest=Math.floor(p.projection.produced),consumed=p.consumption.consumed,demand=Math.ceil(p.projection.demand)
-   takeLocalLabor(labor.get(r.id),'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
-   food.set(r.id,{harvest,consumed,unmet:demand-consumed,openingFood:p.next.food-harvest+consumed+r.realized.discarded,openingPopulation:p.next.population-r.realized.births+r.realized.deaths})
+   if(!seasonalLabor)takeLocalLabor(labor.get(r.id),'farm',farmLaborRequirement(r.input.area,state.scenario.settings.farmAreaPerWorkingAgeKm2))
+   food.set(r.id,{harvest,consumed,unmet:demand-consumed,openingFood:Math.max(0,p.next.food-harvest+consumed+r.realized.discarded),openingPopulation:p.next.population-r.realized.births+r.realized.deaths})
   }
   const deposits=new Map(world.mineralDeposits.map(d=>[d.id,d.tileId]))
   for(const r of environment.resources?.minerals??[])takeLocalLabor(labor.get(deposits.get(r.id)),'extraction',r.extracted)

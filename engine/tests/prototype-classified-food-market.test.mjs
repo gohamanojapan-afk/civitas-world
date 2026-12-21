@@ -4,7 +4,8 @@ import {createClassifiedFoodMarket,foodMarketSettings,oneFoodLot,validateClassif
 import {climateOpening,foodClimateReference} from '../../controller/prototype-food-climate.mjs'
 import {advanceFoodClassification,validateFoodClassification,initializeFoodClassification} from '../../controller/prototype-food-classification.mjs'
 import {ConservationLedger} from '../src/engine/conservation.mjs'
-import {initializeScenarioState,advanceScenarioState} from '../../controller/prototype-core.mjs'
+import {commitAnnualTileAgriculture} from '../../controller/annual-tile-agriculture.mjs'
+import {initializeScenarioState,advanceScenarioState,planScenarioYear} from '../../controller/prototype-core.mjs'
 import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
 const ids=['origin','buyer'],prior=(quotes)=>({classes:quotes.map(quote=>({quote}))})
 function controlled(){
@@ -54,6 +55,34 @@ test('classified annual world reconciles actual trade, labor and stock, persists
   s=advanceScenarioState(s,geo,1)
   validateClassifiedFoodMarket(s.world,'classified');validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate')
   trades+=s.world.tiles.reduce((n,t)=>n+t.classifiedFoodMarketEvidence.classes.reduce((v,x)=>v+x.sold,0),0)
+  if(y===5)s=decodeAnnualCheckpoint(encodeAnnualCheckpoint(s))
+ }
+ assert.ok(trades>0)
+ const bad=structuredClone(s);bad.world.tiles[0].classifiedFoodMarketEvidence.classes[2].sold++
+ assert.throws(()=>encodeAnnualCheckpoint(bad),/classified settlement mismatch/)
+ console.log(JSON.stringify({classifiedAnnual:{years:s.world.year,trades,population:[...s.ledgerCheckpoint.state.population.values()].reduce((a,b)=>a+b,0)}}))
+})
+
+test('harvest market sells actual standard food in first year without opening inventory, and persists',()=>{
+ const tiles=ids.map((id,i)=>({id,areaKm2:1000,lat:0,lon:i*.01,regionId:'r',neighbors:ids.filter(x=>x!==id),legalOwnerId:null,effectiveControllerId:null}))
+ const climates={origin:{annualTemperatureC:20,annualPrecipitationMm:2000},buyer:{annualTemperatureC:35,annualPrecipitationMm:0}}
+ const geo={earth:{source:'classified-market-fixture',tiles,regions:[{id:'r',tileIds:ids}]},runtime:{tile:id=>({surfaceFractions:id==='origin'?{landFraction:.75,lakeFraction:.25}:{landFraction:1},climate:climates[id]}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>({area:s.cultivatedKm2,fertility:s.fertility,potentialYield:f(null,{climate:climates[id]}).potentialYieldPerKm2,temperatureSuitability:1})}}
+ const settings={activeTiles:2,international:true,domesticTrade:true,communityTrade:true,regionalPricePolicy:'adaptive',informalTradePolicy:'adjacent',settlementGoodsScale:100,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',warehouseProcurementPolicy:'warehouses',productiveInvestment:true,initialAgeProfile:'founders20',initialPopulation:100,majorEvents:false,potentialYieldPerKm2:2e9,waterSupplyPolicy:'rain-only',foodClassificationPolicy:'climate',foodMarketPolicy:'seasonal'}
+ let s=initializeScenarioState(geo,settings)
+ const opening=structuredClone(s.ledgerCheckpoint.state);for(const id of ids)opening.food.set(id,0);opening.industrialInventory.set('goods:buyer',50000)
+ s.ledgerCheckpoint=new ConservationLedger(opening).checkpoint();delete s.world.prototypeFoodClassification;initializeFoodClassification(s.world,opening)
+ const legacy=structuredClone(s);legacy.scenario.settings.foodMarketPolicy='classified';legacy.world.prototypeClassifiedFoodMarket=foodMarketSettings()
+ const control=advanceScenarioState(legacy,geo,1),controlBuyer=control.world.tiles.find(t=>t.id==='buyer')
+ assert.equal(controlBuyer.annualFoodEvidence.consumed,0)
+ const planned=planScenarioYear(s,geo);assert.ok(planned.transfers.some(op=>op.kind==='dispatchFood'))
+ const forged=structuredClone(planned.transfers);forged.find(op=>op.kind==='dispatchFood').amount++
+ assert.throws(()=>commitAnnualTileAgriculture(s,s.world.year,planned.requests,forged,planned.economy,planned.environment,planned.dynamics,planned.populationPlan,planned.socialPolicy),/unverified barter/)
+ let trades=0
+ for(let y=1;y<=10;y++){
+  s=advanceScenarioState(s,geo,1)
+  validateClassifiedFoodMarket(s.world,'seasonal');validateFoodClassification(s.world,s.ledgerCheckpoint.state,'climate')
+  trades+=s.world.tiles.reduce((n,t)=>n+t.classifiedFoodMarketEvidence.classes.reduce((v,x)=>v+x.sold,0),0)
+  if(y===1){const origin=s.world.tiles.find(t=>t.id==='origin'),buyer=s.world.tiles.find(t=>t.id==='buyer');console.log(JSON.stringify({firstHarvestTrade:{sold:origin.classifiedFoodMarketEvidence.classes.map(x=>x.harvestSold),buyer:buyer.annualFoodEvidence,origin:origin.annualFoodEvidence,transportWorkers:[origin.localEconomyEvidence.transport,buyer.localEconomyEvidence.transport]}}));assert.ok(origin.classifiedFoodMarketEvidence.classes[0].harvestSold>0);assert.equal(buyer.annualFoodEvidence.imports,27200000);assert.equal(buyer.annualFoodEvidence.consumed,27200000);assert.equal(buyer.annualFoodEvidence.unmet,52000000);assert.equal(origin.annualFoodEvidence.unmet,0);assert.equal(buyer.localEconomyEvidence.transport,8);assert.equal(origin.localEconomyEvidence.transport,8);assert.equal(origin.annualFoodEvidence.harvest,origin.annualFoodEvidence.consumed+origin.annualFoodEvidence.exports+origin.annualFoodEvidence.discarded+s.ledgerCheckpoint.state.food.get('origin'))}
   if(y===5)s=decodeAnnualCheckpoint(encodeAnnualCheckpoint(s))
  }
  assert.ok(trades>0)

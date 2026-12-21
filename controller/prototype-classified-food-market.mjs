@@ -9,7 +9,7 @@ import {regionalPriceAfter,pricedFoodSettlement} from './prototype-regional-pric
 import {goodsScale} from './prototype-goods-units.mjs'
 const zeros=()=>Array(6).fill(0)
 const regular=[0,2,4],premium=[1,3,5],weights=[.3,.6,.1]
-export const foodMarketSettings=()=>({version:1,premiumShare:.1,premiumInitialMultiplier:1.5})
+export const foodMarketSettings=(seasonal=false)=>({version:1,premiumShare:.1,premiumInitialMultiplier:1.5,...(seasonal?{seasonal:true}:{})})
 const sum=v=>v.reduce((a,b)=>a+b,0)
 export function oneFoodLot(index,amount){if(!Number.isInteger(index)||index<0||index>=6)throw RangeError('food class');const lots=zeros();lots[index]=count(amount,'food lot');return lots}
 // Resident ledger already deducted exact opening climate losses before barter.
@@ -83,21 +83,22 @@ export function applyClassifiedFoodMarket(world,rows){
 }
 export function validateClassifiedFoodMarket(world,policy){
  const enabled=world.prototypeClassifiedFoodMarket!==undefined
- if(policy!==undefined&&enabled!==(policy==='classified'))throw Error('classified market policy mismatch')
+ if(policy!==undefined&&(enabled!==['classified','seasonal'].includes(policy)||enabled&&!!world.prototypeClassifiedFoodMarket.seasonal!==(policy==='seasonal')))throw Error('classified market policy mismatch')
  if(!enabled)return
  const p=world.prototypeClassifiedFoodMarket
  if(p.version!==1||p.premiumShare!==.1||p.premiumInitialMultiplier!==1.5||!world.prototypeFoodClimate||!world.prototypeRegionalPrices)throw Error('invalid classified market settings')
  if(!world.year)return
- const totals=foodClasses.map(()=>({sold:0n,bought:0n,paid:0n,received:0n}))
+ const totals=foodClasses.map(()=>({sold:0n,bought:0n,paid:0n,received:0n,harvestSold:0n,harvestBought:0n}))
  for(const t of world.tiles){
   const e=t.classifiedFoodMarketEvidence,r=t.regionalPriceEvidence
   if(!e||e.year!==world.year||!Array.isArray(e.classes)||e.classes.length!==6||e.demand!==r.demand)throw Error('invalid classified food evidence')
   for(const [i,x] of e.classes.entries()){
    if(x.name!==foodClasses[i]||!Number.isFinite(x.quote)||x.quote<world.prototypeRegionalPrices.minPrice||x.quote>world.prototypeRegionalPrices.maxPrice)throw Error('invalid class quote')
    for(const k of ['demand','openingStock','forecast','sold','bought','sellerGoods','buyerGoods'])count(x[k],k)
+   if(p.seasonal){for(const k of ['harvestStock','harvestSold','harvestBought'])count(x[k],k);if(x.harvestSold>x.sold||x.harvestBought>x.bought||x.harvestSold>x.harvestStock||!Number.isFinite(x.openingQuote)||x.openingQuote<world.prototypeRegionalPrices.minPrice||x.openingQuote>world.prototypeRegionalPrices.maxPrice)throw Error('invalid harvest market evidence');totals[i].harvestSold+=BigInt(x.harvestSold);totals[i].harvestBought+=BigInt(x.harvestBought)}
    totals[i].sold+=BigInt(x.sold);totals[i].bought+=BigInt(x.bought);totals[i].received+=BigInt(x.sellerGoods);totals[i].paid+=BigInt(x.buyerGoods)
   }
   for(const [k,expected] of [['demand',e.demand],['sold',r.foodSold],['bought',r.foodBought],['sellerGoods',r.goodsFromFoodSales],['buyerGoods',r.goodsSpentOnFood]])if(sum(e.classes.map(x=>x[k]))!==expected)throw Error('classified settlement mismatch '+k)
  }
- for(const x of totals)if(x.sold!==x.bought||x.paid<x.received)throw Error('classified food trade imbalance')
+ for(const x of totals)if(x.sold!==x.bought||x.harvestSold!==x.harvestBought||x.paid<x.received)throw Error('classified food trade imbalance')
 }
