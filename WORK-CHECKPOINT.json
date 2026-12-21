@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 243: experimental governor fiscal transfers, treaty loans, merchant capital and river/land work capacity; local tests pass; remote real-geography CI and Pages pending",
+  "status": "Integrated 243: governor fiscal transfers, funded loans, merchant capital and transport effort; focused CI 9/9 and functional revision Pages deployed; real 203-tile comparison found no material population recovery or actual public relief",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3062,9 +3062,348 @@
       "notes": "All finished-good amounts in 1/100 settlement units; grain kcal. Controlled tests are not actual Sahara results."
     },
     "pending": [
-      "Real Nile/Sahara 20-year comparison, browser and numerical workflow, Pages exact revision",
+      "Browser and full numerical workflow results; diagnose why real geography fiscal transfers remain zero; compare actual market-access rejection, treasury jurisdiction and food surplus geography",
       "Explicit aquifer/oasis water reserves, historic flood calendar and validated navigation; ownership/investment of merchant-controlled production sites and physical food wages; deeper comparative sector return model; governor personnel, central treasury and explicit loan consent or treaty aid clauses"
     ],
-    "assumptions": "Tax 10%, grain surplus levy up to 25%, limited domestic routes at most four legs, borrowing only adjacent controlled treaty partners, at most half creditor treasury per loan, repayment up to 1/5 initial principal annually; not historical parameters. No new food or currency."
+    "assumptions": "Tax 10%, grain surplus levy up to 25%, limited domestic routes at most four legs, borrowing only adjacent controlled treaty partners, at most half creditor treasury per loan, repayment up to 1/5 initial principal annually; not historical parameters. No new food or currency.",
+    "verified": {
+      "commit": "33444e2ce44a84f3f9b20526669b5cbc5d5fb835",
+      "focused": {
+        "run": 50710761304,
+        "pass": 9,
+        "fail": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "run": 50710760083,
+        "conclusion": "success"
+      },
+      "browser": {
+        "run": 50710761358,
+        "status": "in_progress"
+      },
+      "numerical": {
+        "run": 50710761387,
+        "status": "in_progress"
+      },
+      "scenario": {
+        "tiles": 203,
+        "years": 20,
+        "population": "5961",
+        "contracts": 0,
+        "totals": {
+          "taxGoods": "2682",
+          "grantReceived": "0",
+          "loanReceived": "0",
+          "loanRepaid": "0",
+          "foodTax": "0",
+          "foodAid": "0",
+          "unmetRequest": "130837277718",
+          "merchantMargin": "0",
+          "merchantWages": "0",
+          "privateImports": "65806140"
+        },
+        "merchantCapital": 0,
+        "loans": 0,
+        "shortageTiles": 184
+      },
+      "samples": [
+        {
+          "year": 1,
+          "population": "18599",
+          "food": {
+            "demand": "16077600000",
+            "harvest": "5129747002",
+            "consumed": "2767080645",
+            "unmet": "13310519355",
+            "discarded": "125996665",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "1315"
+          },
+          "market": {
+            "activeContracts": 0,
+            "shipments": 0,
+            "contractDue": "0",
+            "contractDelivered": "0",
+            "freightReceipts": "0",
+            "merchantMargin": "0",
+            "products": {
+              "wool": {
+                "produced": "0",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "0",
+                "closingStock": "0",
+                "productionWorkers": "0",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "spice": {
+                "produced": "0",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "0",
+                "closingStock": "0",
+                "productionWorkers": "0",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "dye": {
+                "produced": "0",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "0",
+                "closingStock": "0",
+                "productionWorkers": "0",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              }
+            }
+          },
+          "totals": {
+            "taxGoods": "0",
+            "grantReceived": "0",
+            "loanReceived": "0",
+            "loanRepaid": "0",
+            "foodTax": "0",
+            "foodAid": "0",
+            "unmetRequest": "16077600000",
+            "merchantMargin": "0",
+            "merchantWages": "0",
+            "privateImports": "0"
+          },
+          "loans": 0
+        },
+        {
+          "year": 5,
+          "population": "13651",
+          "food": {
+            "demand": "11628144000",
+            "harvest": "3141728547",
+            "consumed": "2708384471",
+            "unmet": "8919759529",
+            "discarded": "341608677",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "877"
+          },
+          "market": {
+            "activeContracts": 0,
+            "shipments": 0,
+            "contractDue": "0",
+            "contractDelivered": "0",
+            "freightReceipts": "0",
+            "merchantMargin": "0",
+            "products": {
+              "wool": {
+                "produced": "0",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "0",
+                "closingStock": "0",
+                "productionWorkers": "0",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "spice": {
+                "produced": "25",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "25",
+                "closingStock": "0",
+                "productionWorkers": "5",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "dye": {
+                "produced": "25",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "25",
+                "closingStock": "0",
+                "productionWorkers": "5",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              }
+            }
+          },
+          "totals": {
+            "taxGoods": "388",
+            "grantReceived": "0",
+            "loanReceived": "0",
+            "loanRepaid": "0",
+            "foodTax": "0",
+            "foodAid": "0",
+            "unmetRequest": "58485995918",
+            "merchantMargin": "0",
+            "merchantWages": "0",
+            "privateImports": "65806140"
+          },
+          "loans": 0
+        },
+        {
+          "year": 10,
+          "population": "9840",
+          "food": {
+            "demand": "8272440000",
+            "harvest": "3112459270",
+            "consumed": "2621419562",
+            "unmet": "5651020438",
+            "discarded": "423729943",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "521"
+          },
+          "market": {
+            "activeContracts": 0,
+            "shipments": 0,
+            "contractDue": "0",
+            "contractDelivered": "0",
+            "freightReceipts": "0",
+            "merchantMargin": "0",
+            "products": {
+              "wool": {
+                "produced": "0",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "0",
+                "closingStock": "0",
+                "productionWorkers": "0",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "spice": {
+                "produced": "25",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "25",
+                "closingStock": "0",
+                "productionWorkers": "5",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "dye": {
+                "produced": "25",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "25",
+                "closingStock": "0",
+                "productionWorkers": "5",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              }
+            }
+          },
+          "totals": {
+            "taxGoods": "908",
+            "grantReceived": "0",
+            "loanReceived": "0",
+            "loanRepaid": "0",
+            "foodTax": "0",
+            "foodAid": "0",
+            "unmetRequest": "93554024465",
+            "merchantMargin": "0",
+            "merchantWages": "0",
+            "privateImports": "65806140"
+          },
+          "loans": 0
+        },
+        {
+          "year": 20,
+          "population": "5961",
+          "food": {
+            "demand": "4913568000",
+            "harvest": "3079850353",
+            "consumed": "2520050969",
+            "unmet": "2393517031",
+            "discarded": "503079751",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "231"
+          },
+          "market": {
+            "activeContracts": 0,
+            "shipments": 0,
+            "contractDue": "0",
+            "contractDelivered": "0",
+            "freightReceipts": "0",
+            "merchantMargin": "0",
+            "products": {
+              "wool": {
+                "produced": "0",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "0",
+                "closingStock": "0",
+                "productionWorkers": "0",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "spice": {
+                "produced": "27",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "27",
+                "closingStock": "0",
+                "productionWorkers": "5",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              },
+              "dye": {
+                "produced": "27",
+                "bought": "0",
+                "sold": "0",
+                "consumed": "27",
+                "closingStock": "0",
+                "productionWorkers": "5",
+                "paid": "0",
+                "sourceReceipts": "0",
+                "forwardSupply": "0",
+                "forwardDemand": "0"
+              }
+            }
+          },
+          "totals": {
+            "taxGoods": "2682",
+            "grantReceived": "0",
+            "loanReceived": "0",
+            "loanRepaid": "0",
+            "foodTax": "0",
+            "foodAid": "0",
+            "unmetRequest": "130837277718",
+            "merchantMargin": "0",
+            "merchantWages": "0",
+            "privateImports": "65806140"
+          },
+          "loans": 0
+        }
+      ],
+      "comparison": {
+        "priorPopulation": 5963,
+        "newPopulation": 5961,
+        "priorShortageTiles": 184,
+        "newShortageTiles": 184,
+        "conclusion": "Controlled mechanism works; actual Nile-Sahara trial remains structurally constrained. 65,806,140 kcal of private imports cumulatively, no public food or cash grants, no loans or commodity contracts, 26.82 settlement goods taxed. Year 20 discarded 503,079,751 kcal despite 2,393,517,031 kcal unmet. Diagnose actual source/route/affordability and governing boundaries before claiming success."
+      }
+    }
   }
 }
