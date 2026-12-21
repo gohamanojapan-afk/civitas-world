@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 245: conserved merchant warehouses, public procurement and paid food reservations; focused CI 18/18, functional Pages succeeded. Real Nile/Sahara 20-year trial formed 12 warehouses (11 firms), private stock sales 6.76m kcal, but no public orders or options and no population recovery.",
+  "status": "Integrated 246: optional six-class conserved food subledger foundation. Local 79/79; focused CI 21/21, functional Pages succeeded. Real Nile/Sahara 203 tiles, 20 years matches Integrated 245 aggregate population, shortage and warehouse results. No new food production or economic behavior yet.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3969,5 +3969,186 @@
         "conclusion": "Warehouses emerge without controlled endowments, private reserve release occurs, but 4,993,133 kcal spoilage; 36,024 kcal closing stock; no procurement or paid reservations. Gross transaction profit 59 subunits, less spoilage cost 65, leases 120 and maintenance 86 = -212 recognized trading result; actual equity/other commodity revenue separate. Diagnose public request jurisdiction/budget, replenishment startup capital, stock loss and storage economics. Cost basis proportional allocation rounds down to settlement subunits and can overstate per-unit cost in tiny residual stocks; refine precision before relying on these profit estimates."
       }
     }
+  },
+  "foodClassification": {
+    "previousHead": "bc1f190256856249e5954b61789a2582b109ff5f",
+    "revision": "d1c691f8e4e2430213ceedc09a8df0b3f8747dbf",
+    "mode": "foodClassificationPolicy:graded (opt-in; legacy remains default)",
+    "implementation": [
+      "Six disjoint buckets: A-standard, A-premium, B-standard, B-premium, C-standard, C-premium; preservation and quality orthogonal.",
+      "Sparse classified resident/inTransit subledger follows actual ordered SM04 aggregate journal operations; moves preserve buckets, all stock validated against aggregate before/after annual operation and during checkpoint/browser validation.",
+      "Legacy opening stocks and untyped harvest classified as ordinary B; untyped withdrawal uses shortest preservation first, standard before premium. No new economic or spoilage behavior.",
+      "Browser opt-in control and classified resident/transit/warehouse inventory totals; existing saves stay legacy. Explicit initialization helper can classify existing balances without creating calories; no save migration UI."
+    ],
+    "assumptions": [
+      "No class-specific production, prices, quality utility, climate-specific spoilage, processing, storage decisions, explicit typed trade, or recipes enabled yet. Current withdrawals merely follow bookkeeping convention.",
+      "No arbitrary addition of premium food or preserved food in actual geography. Six buckets can be exercised by controlled mixed-stock fixture; aggregate journal remains authoritative."
+    ],
+    "localVerification": {
+      "passed": 79,
+      "failed": 0,
+      "browserModuleSyntax": "pass",
+      "controlled": {
+        "years": 10,
+        "population": 284,
+        "residentKcal": "260353573",
+        "transitKcal": "8000000",
+        "identicalWorldExceptClassification": true,
+        "identicalLedger": true,
+        "checkpointRoundTrip": true
+      }
+    },
+    "verified": {
+      "focused": {
+        "runId": 50717724984,
+        "jobId": 156502611991,
+        "passed": 21,
+        "failed": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "runId": 50717723635,
+        "conclusion": "success",
+        "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/"
+      },
+      "relatedRuns": [
+        {
+          "id": 50717725409,
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717724996,
+          "name": "Integrated prototype browser test",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50717725001,
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717725121,
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717725023,
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50717724932,
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717725075,
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717725057,
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717725019,
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717724984,
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50717723635,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "realSample": {
+        "tiles": 203,
+        "years": 20,
+        "samples": [
+          {
+            "year": 1,
+            "residentKcal": "2236669692",
+            "transitKcal": "0"
+          },
+          {
+            "year": 5,
+            "residentKcal": "3148096881",
+            "transitKcal": "3572654"
+          },
+          {
+            "year": 10,
+            "residentKcal": "3540419706",
+            "transitKcal": "1274747"
+          },
+          {
+            "year": 20,
+            "residentKcal": "4079012953",
+            "transitKcal": "36024"
+          }
+        ],
+        "previousPopulation": 5959,
+        "previousShortageTiles": 184,
+        "comparison": {
+          "tiles": 203,
+          "years": 20,
+          "population": "5959",
+          "warehouses": 12,
+          "owners": 11,
+          "closingStock": 36024,
+          "agreements": 0,
+          "totals": {
+            "purchased": "11789576",
+            "purchaseCost": "365",
+            "spoilage": "4993133",
+            "spoilageCost": "65",
+            "leasePaid": "120",
+            "maintenancePaid": "86",
+            "privateSold": "6760419",
+            "publicSold": "0",
+            "revenue": "1434",
+            "freight": "1106",
+            "stockCostSold": "269",
+            "privatePayment": "1434",
+            "privateProfit": "59"
+          },
+          "diagnostics": {
+            "public-no-budget": "6",
+            "restock-no-cheap-surplus": "3702",
+            "restock-no-demand-signal": "111",
+            "restocked": "41",
+            "restock-no-capital": "30",
+            "private-delivered": "54",
+            "margin": "21",
+            "payment": "212"
+          },
+          "shortageTiles": 184
+        },
+        "conclusion": "All annual bucket totals conserved; ordinary B only. Actual aggregate warehouse metrics identical to Integrated 245; no population recovery intended."
+      }
+    },
+    "next": [
+      "Phase 2: explicit typed production (A/B, reserve C for processing), actual temperature/moisture or disclosed humidity proxy, annual storage exposure separate from immediate consumption, shared labor limits and climate variation; compare against this baseline.",
+      "Phase 3: price by class/quality and budget-constrained substitution; trade selects actual lots, transport loss measured per journey.",
+      "Phase 4: generic physical recipe data and real material consumption including salt/spices/sugar when appropriate; dye reserved for appropriate nonfood goods; variable alternative techniques, energy yield, labor and investment; premium demand from disposable income.",
+      "Phase 5–6: merchant and public procurement per-class, stock optimization, differentiated storage, existing request eligibility/budget issue; retain actual flow conservation."
+    ]
   }
 }
