@@ -91,8 +91,7 @@ const reasons={'no-capacity':'輸送枠不足','no-budget':'購買力不足','no
 function appendRow(body,values,bad=false){
  const tr=document.createElement('tr');for(const [i,value] of values.entries()){const td=document.createElement('td');td.textContent=value;if(bad&&i===1)td.className='bad';tr.append(td)}body.append(tr)
 }
-function renderGrowth(y)
- renderTrace(y){
+function renderTrace(y){
  const panel=$('tracePanel'),body=$('traceRows'),settled=$('traceSettlements')
  panel.hidden=data.experiment==='population'||y===0
  body.replaceChildren();settled.replaceChildren();if(panel.hidden)return

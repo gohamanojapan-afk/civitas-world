@@ -1,4 +1,6 @@
 import {test} from 'node:test'
+import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {rainfedAllocation,runPopulationExperiment,runTradeExperiment,runTransportGrowthExperiment} from '../../controller/economics-lab.mjs'
 import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
@@ -66,5 +68,14 @@ test('endogenous transport capital improves funded transit under matched startin
    assert.equal(h.foodBalanceError,0);assert.equal(h.tradeBalanceError,0);assert.equal(h.purchasingPowerReconciled,true)
    for(const t of h.rows){assert.equal(t.transportSpent,t.transportBuilt*2);if(t.unmet>0)assert.equal(t.transportBuilt,0)}
   }
+ }
+})
+
+test('economics lab and main browser module scripts parse',()=>{
+ for(const name of ['economics-lab','index']){
+  const html=readFileSync(new URL('../../prototype/'+name+'.html',import.meta.url),'utf8')
+  const module=html.match(/<script type="module">([\s\S]*?)<\/script>/)
+  assert.ok(module,name)
+  execFileSync(process.execPath,['--input-type=module','--check'],{input:module[1]})
  }
 })

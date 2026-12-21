@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 261: opt-in endogenous transport facility growth based on executable funded capacity-constrained orders, food-first reinvestment and conserved labor; matched synthetic lab 40 focused tests pass; CI/Pages pending.",
+  "status": "Integrated 261: opt-in endogenous transport facility growth based on executable funded capacity-constrained orders, food-first reinvestment and conserved labor; matched synthetic lab 41 focused tests pass; CI/Pages pending.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -22696,7 +22696,7 @@
       "New matched Lab experiment 500 population A200/B50/C50/D50/E150, finite initial stocks A650 and B–D150 person-years each, E0, E1500 goods, 80 million kcal hard edge cap, 6.8m kcal per working-age handling parameter; growth arm differs only by equipment policy. Synthetic parameter exploration included alternative stock/population/capacity cases, many did not grow, or had mixed import outcomes; selected 3-year opening relay stock and tight physical cap as explicit demonstration, not historical calibration."
     ],
     "local": {
-      "focusedTests": 40,
+      "focusedTests": 41,
       "seeds": [
         1,
         42,
@@ -22744,7 +22744,8 @@
           }
         ]
       },
-      "fourSeeds": "All four selected seeds have increased total E imports and cumulative actual transport workers with growth; exact annual physical food and purchasing-power audits and checkpoint roundtrip."
+      "fourSeeds": "All four selected seeds have increased total E imports and cumulative actual transport workers with growth; exact annual physical food and purchasing-power audits and checkpoint roundtrip.",
+      "browserModuleSyntax": "Both browser module scripts pass node --check; automated regression added after correcting malformed declaration in first patch."
     },
     "limitations": [
       "Provisional coefficient is annual loading/transport equipment, not new road construction or ships; physical blockade and actual labor cap remain binding. Cannot invest while hungry: poorest regions may need commercial food supply or public procurement/long-term contracts before they can grow.",
