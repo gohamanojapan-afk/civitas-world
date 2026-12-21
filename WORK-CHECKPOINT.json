@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 248 Phase 3a: optional six-class reference prices, actual class-selected private direct/adjacent/corridor deliveries and class-level settlement validation. Local 96/96; focused CI 36/36; functional Pages success. Real 203-tile 20-year run 6257 population, 184 shortage tiles, 80,129,425 kcal B-standard private trade; all A/C/premium trade zero. Critical next: same-year fresh production and trade plus journey loss; inactive quote not market price.",
+  "status": "Integrated 249/249b Phase 3b: actual post-harvest private clearing before resident consumption, shared residual edge/handling/labor/stock/funds; trial-funded labor replaces wasteful across-border reserve. 97/97 local, 38/38 focused CI, functional Pages success. Real 203-tile 20-year: 6255 population vs 6257 prior vs 6128 initial fixed reserve; 81,834,363 kcal B-standard sales, 21,611,500 kcal after harvest (first year only), no A/C/premium. Next diagnose trade stall, explicit duration loss, processing recipes.",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -5268,6 +5268,1011 @@
       "Phase 3b priority: current-year food production/consumption and trade in consistent timeline; model same-year fresh sale from real harvest, not forecast stock; preserve consumption/mortality and shared annual labor, transport capacity and buyer funds; explicit journey duration loss, quantity dispatched vs received and transport risk. Evaluate whether surplus fresh actually survives local markets; quote evidence should distinguish unavailable from active market, premium affordability and actual paid demand.",
       "Phase 4: physical ingredient-consuming recipe engine for preserved and premium with real labor and material availability, alternative drying/salt/fuel techniques, quality improvement, quote/real demand, stage before trade where appropriate; no magical C production.",
       "Phase 5–6: specific warehouse/public/venture inventory and price contracts, optimize restock, climate/storage and funds; cost basis precision and real public procurement budget/eligibility remain."
+    ]
+  },
+  "harvestMarket": {
+    "previousHead": "1d0e807046b5a19b878decc03954715f73fbaafc",
+    "initialRevision": "6f58597c68efb8a8fe170ebe1c9b4438a86a036a",
+    "revision": "04be4ed91c3d89a258268faa1a658e43e9d84fcc",
+    "mode": "foodMarketPolicy:seasonal (classified+climate+adaptive+informal adjacent); legacy and classified saved worlds retain their original order",
+    "implementation": [
+      "Existing opening trade, climate loss, public procurement, warehouse and merchant ventures retained. Independent actual harvest projections use allocated crop/fish labor and water after opening migration. Regional proposal records harvest once before additional authorized transfers, then consumption/overflow and vital changes. Classified tracker applies exact typed harvest and sale operations to preview and atomic journal.",
+      "Only permitted reciprocal adjacent informal links, residual edge share and tile handling after all opening shipments. Protect exact annual donor nutritional demand, buy at most total unmet recipient demand, choose cheapest available standard class by realized post-harvest quote plus existing informal transport quote; actual pooled finished goods settle; physical lots move unchanged. No forward/premium/warehouse seasonal purchase, no new money or food.",
+      "Reference quote update reuses SM04/regionalPriceAfter but actual stock replaces opening forecast; class evidence records openingQuote, harvestStock, harvestSold/harvestBought and closing indicative quote. Annual classified totals reconcile aggregate private deals; global per-class postharvest sold=received. Chronicle uses stable distinct harvest event IDs for class/pair. Browser checkbox creates seasonal mode with adjacent informal trade and displays harvest volume separately.",
+      "Before farm allocation, detached trial with maximum provisional reallocation (ceil 10% of crop-and-unassigned labor, leaving one worker) forecasts actual paid orders at physical postharvest stock with initial farm plan. Only additional transport workers required by funded trial sale displace cropland. Recompute agriculture/water/harvest and execute a new physically feasible market; unused allocated transport labor remains free for other industry. No payment or harvest credited from trial. Actual transport worker increment from combined opening and seasonal effort. Fishing reserved/validated before crop and seasonal trade. Tampered transfer rejected."
+    ],
+    "limitations": [
+      "Trial is bounded two-pass heuristic, not a joint optimization. May reserve some unnecessary labor if reprojected final trade changes. Trial limit is provisional (10%, rounded to workers), not mandatory employment or infrastructure split. Current year harvest stock includes old remaining stock; harvestSold means time of sale, not necessarily vintage.",
+      "Seasonal stage only adjacent standard foods, no fresh transit loss or journey-duration model, no multi-hop or premium/public/warehouse seasonal stage. Indicative per-class prices can saturate even without trade; aggregate price remains opening quote. Current food balance assumes harvest at one annual instant, not actual seasonality. Household local-origin consumption still approximate.",
+      "Real sample no A-standard sales even though controlled lake/wet origin sold A. B-standard postharvest first-year only, all classes other than B zero; no persistent regional relief, no evidence of improved long-run population or food security. Full-world seasonal run and specifically new browser interaction not separately verified."
+    ],
+    "localVerification": {
+      "passed": 97,
+      "failed": 0,
+      "controlled": {
+        "startingStock": 0,
+        "populationPerTile": 100,
+        "buyerDemand": 79200000,
+        "priorConsumed": 0,
+        "harvestAStandardSold": 27200000,
+        "buyerConsumed": 27200000,
+        "buyerUnmet": 52000000,
+        "producerUnmet": 0,
+        "producerHarvest": 420000000,
+        "transportWorkersEach": 8,
+        "tenYearTrades": 643755957,
+        "tenYearPopulation": 299,
+        "checkpointRoundtrip": true,
+        "tamperedTransferRejected": true,
+        "unfundedFarmAreaMatchesControl": true
+      }
+    },
+    "verified": {
+      "focused": {
+        "runId": 50721587376,
+        "jobId": 156514866245,
+        "passed": 38,
+        "failed": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "runId": 50721585774,
+        "conclusion": "success",
+        "url": "https://gohamanojapan-afk.github.io/civitas-world/prototype/"
+      },
+      "relatedRuns": [
+        {
+          "id": 50721587444,
+          "name": "Integrated prototype browser test",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50721587455,
+          "name": "Local household economy and shared labor",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587513,
+          "name": "Regional pricing and resource purchasing power",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587545,
+          "name": "Funded corridor commerce and transport investment",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587448,
+          "name": "Numerical engine tests",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 50721587458,
+          "name": "Local commerce and paid carriers focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587396,
+          "name": "Demography and river irrigation focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587531,
+          "name": "Informal adjacent food commerce verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587357,
+          "name": "Food commerce focused verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721587376,
+          "name": "Climate products, merchant warehouses and public procurement",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 50721585774,
+          "name": "pages build and deployment",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "firstFixedReserve": {
+        "focusedRun": 50721213422,
+        "conclusion": "success",
+        "pagesRun": 50721212284,
+        "samples": [
+          {
+            "seasonalSample": {
+              "year": 1,
+              "population": "18620",
+              "food": {
+                "demand": "16077600000",
+                "harvest": "4925510085",
+                "consumed": "2908149218",
+                "unmet": "13169450782",
+                "discarded": "125996665",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "1301"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "21295200",
+                "B-standard_harvestSold": "21295200",
+                "B-standard_sellerGoods": "1800",
+                "B-standard_buyerGoods": "1800",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 827,
+                  "unmet": 648893737,
+                  "meanQuote": [
+                    1.9756199841772348,
+                    1.5,
+                    1.7334593806417675,
+                    1.5,
+                    2.0137525803396445,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 846,
+                  "unmet": 425608077,
+                  "meanQuote": [
+                    1.6256613852405484,
+                    1.5,
+                    1.3664576455411601,
+                    1.5,
+                    2.0137525803396445,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    2426700,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    3569800,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalSample": {
+              "year": 5,
+              "population": "13717",
+              "food": {
+                "demand": "11670120000",
+                "harvest": "3250524777",
+                "consumed": "2825055432",
+                "unmet": "8845064568",
+                "discarded": "343623766",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "875"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "79175125",
+                "B-standard_harvestSold": "21295200",
+                "B-standard_sellerGoods": "5152",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 579,
+                  "unmet": 450752155,
+                  "meanQuote": [
+                    8,
+                    1.5,
+                    8,
+                    1.5,
+                    8,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 712,
+                  "unmet": 277018454,
+                  "meanQuote": [
+                    5.433847060793288,
+                    3.6666666666666665,
+                    5.375,
+                    3.6666666666666665,
+                    8,
+                    3.6666666666666665
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalSample": {
+              "year": 10,
+              "population": "9949",
+              "food": {
+                "demand": "8346888000",
+                "harvest": "3231035984",
+                "consumed": "2755440009",
+                "unmet": "5591447991",
+                "discarded": "438178226",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "512"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "79175125",
+                "B-standard_harvestSold": "21295200",
+                "B-standard_sellerGoods": "5152",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 388,
+                  "unmet": 287690686,
+                  "meanQuote": [
+                    8,
+                    1.5,
+                    8,
+                    1.5,
+                    8,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 616,
+                  "unmet": 179082906,
+                  "meanQuote": [
+                    5.412867891256854,
+                    3.6666666666666665,
+                    5.375,
+                    3.6666666666666665,
+                    8,
+                    3.6666666666666665
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalSample": {
+              "year": 20,
+              "population": "6128",
+              "food": {
+                "demand": "5043456000",
+                "harvest": "3206528519",
+                "consumed": "2660560705",
+                "unmet": "2382895295",
+                "discarded": "504595074",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "231"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "79175125",
+                "B-standard_harvestSold": "21295200",
+                "B-standard_sellerGoods": "5152",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 169,
+                  "unmet": 125150526,
+                  "meanQuote": [
+                    8,
+                    1.5,
+                    8,
+                    1.5,
+                    8,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 546,
+                  "unmet": 76626633,
+                  "meanQuote": [
+                    5.4049160494287225,
+                    3.6666666666666665,
+                    5.375,
+                    3.6666666666666665,
+                    8,
+                    3.6666666666666665
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalComplete": {
+              "tiles": 203,
+              "years": 20,
+              "population": "6128",
+              "shortageTiles": 184,
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "79175125",
+                "B-standard_harvestSold": "21295200",
+                "B-standard_sellerGoods": "5152",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              }
+            }
+          }
+        ]
+      },
+      "realSample": {
+        "samples": [
+          {
+            "seasonalSample": {
+              "year": 1,
+              "population": "18632",
+              "food": {
+                "demand": "16077600000",
+                "harvest": "5227041788",
+                "consumed": "3036576436",
+                "unmet": "13041023564",
+                "discarded": "125996665",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "1288"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "21611500",
+                "B-standard_harvestSold": "21611500",
+                "B-standard_sellerGoods": "1800",
+                "B-standard_buyerGoods": "1800",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 827,
+                  "unmet": 641519939,
+                  "meanQuote": [
+                    1.9713429083646925,
+                    1.5,
+                    1.7073317875819456,
+                    1.5,
+                    2.0137525803396445,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 847,
+                  "unmet": 420567700,
+                  "meanQuote": [
+                    1.618715990131689,
+                    1.5,
+                    1.346976340201988,
+                    1.5,
+                    2.0137525803396445,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    2468000,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    3626800,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalSample": {
+              "year": 5,
+              "population": "13780",
+              "food": {
+                "demand": "11716056000",
+                "harvest": "3367309862",
+                "consumed": "2941984980",
+                "unmet": "8774071020",
+                "discarded": "411855461",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "866"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "81834363",
+                "B-standard_harvestSold": "21611500",
+                "B-standard_sellerGoods": "5090",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 583,
+                  "unmet": 446742378,
+                  "meanQuote": [
+                    8,
+                    1.5,
+                    8,
+                    1.5,
+                    8,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 716,
+                  "unmet": 275959702,
+                  "meanQuote": [
+                    5.428292044167004,
+                    3.6666666666666665,
+                    5.375,
+                    3.6666666666666665,
+                    8,
+                    3.6666666666666665
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalSample": {
+              "year": 10,
+              "population": "10041",
+              "food": {
+                "demand": "8422920000",
+                "harvest": "3337867023",
+                "consumed": "2862525576",
+                "unmet": "5560394424",
+                "discarded": "439507698",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "516"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "81834363",
+                "B-standard_harvestSold": "21611500",
+                "B-standard_sellerGoods": "5090",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 392,
+                  "unmet": 286486375,
+                  "meanQuote": [
+                    8,
+                    1.5,
+                    8,
+                    1.5,
+                    8,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 623,
+                  "unmet": 181362564,
+                  "meanQuote": [
+                    5.412831053366429,
+                    3.6666666666666665,
+                    5.375,
+                    3.6666666666666665,
+                    8,
+                    3.6666666666666665
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalSample": {
+              "year": 20,
+              "population": "6255",
+              "food": {
+                "demand": "5144832000",
+                "harvest": "3289307020",
+                "consumed": "2743477263",
+                "unmet": "2401354737",
+                "discarded": "504457017",
+                "shortageTiles": 184,
+                "foodShortageDeaths": "239"
+              },
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "81834363",
+                "B-standard_harvestSold": "21611500",
+                "B-standard_sellerGoods": "5090",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              },
+              "regions": {
+                "Sahara": {
+                  "population": 176,
+                  "unmet": 126186930,
+                  "meanQuote": [
+                    8,
+                    1.5,
+                    8,
+                    1.5,
+                    8,
+                    1.5
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "Nile": {
+                  "population": 552,
+                  "unmet": 77013593,
+                  "meanQuote": [
+                    5.4056224984367525,
+                    3.6666666666666665,
+                    5.375,
+                    3.6666666666666665,
+                    8,
+                    3.6666666666666665
+                  ],
+                  "sold": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "bought": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "seasonalComplete": {
+              "tiles": 203,
+              "years": 20,
+              "population": "6255",
+              "shortageTiles": 184,
+              "totals": {
+                "A-standard_sold": "0",
+                "A-standard_harvestSold": "0",
+                "A-standard_sellerGoods": "0",
+                "A-standard_buyerGoods": "0",
+                "A-premium_sold": "0",
+                "A-premium_harvestSold": "0",
+                "A-premium_sellerGoods": "0",
+                "A-premium_buyerGoods": "0",
+                "B-standard_sold": "81834363",
+                "B-standard_harvestSold": "21611500",
+                "B-standard_sellerGoods": "5090",
+                "B-standard_buyerGoods": "8588",
+                "B-premium_sold": "0",
+                "B-premium_harvestSold": "0",
+                "B-premium_sellerGoods": "0",
+                "B-premium_buyerGoods": "0",
+                "C-standard_sold": "0",
+                "C-standard_harvestSold": "0",
+                "C-standard_sellerGoods": "0",
+                "C-standard_buyerGoods": "0",
+                "C-premium_sold": "0",
+                "C-premium_harvestSold": "0",
+                "C-premium_sellerGoods": "0",
+                "C-premium_buyerGoods": "0"
+              }
+            }
+          }
+        ],
+        "prior": {
+          "population": 6257,
+          "shortageTiles": 184,
+          "foodUnmet": 2399741084,
+          "NilePopulation": 552,
+          "SaharaPopulation": 176,
+          "BStandardSold": 80129425
+        },
+        "conclusion": "The first fixed reserve reduced population to 6128 and y20 harvest 3.207b. Funded trial recovers to 6255, y20 harvest 3.289b. Relative to prior 6257 still -2, unchanged 184 shortages; y20 unmet 2,401,354,737 kcal; Nile 552 Sahara 176. First-year 21,611,500 kcal B-standard harvest sales, total 81,834,363 kcal over 20 years, no further harvest market sales (cumulative constant from year1). Prices not evidence of active clearing."
+      }
+    },
+    "next": [
+      "Diagnose stalled harvest exchange: count edge/handling/labor/stock/need/actual goods/price-margin exclusion reasons by year and focal regions; compare result to opening and harvest samples, demand funding and physical surplus, rather than force transactions or artificially increase population.",
+      "Explicit journey-duration food decay with separate dispatch/delivery amounts and exact typed loss journal, handling on sent quantity, funding on delivered quantity, track temperature/moisture and class; extend seasonal class trade cautiously after verifying constraints.",
+      "Phase 4: actual preserved and premium production with material/labor costs and funded demand: drying/salt/spice/sugar alternative recipes; no free food transformation or guaranteed luxury demand. Integrate warehouse/long-term pricing and contracts later."
     ]
   }
 }
