@@ -1,3 +1,4 @@
+import {foodClassificationTotals,validateFoodClassification} from '../../controller/prototype-food-classification.mjs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {loadFixedScenarioGeography} from '../../controller/prototype-simulation.mjs'
@@ -74,10 +75,14 @@ test('20-year real Nile/Sahara with food-backed merchant concessions',async()=>{
 
 test('20-year real Nile/Sahara with merchant warehouses and public procurement',async()=>{
  const geo=await loadFixedScenarioGeography(),scope=neighborhood(geo)
- let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
+ let s=initializeScenarioState(geo,{...settings,activeTiles:scope.activeTiles,householdEconomyPolicy:'circulation',commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',merchantVenturePolicy:'food-backed',warehouseProcurementPolicy:'warehouses',foodClassificationPolicy:'graded'},{sampleReferenceRegions:scope.sampleReferenceRegions}),e
  const totals={},diagnostics={}
  for(let y=1;y<=20;y++){
   s=advanceScenarioState(s,geo,1,{shareImmutableHistory:true,onEmergence:x=>{e=x}})
+  validateFoodClassification(s.world,s.ledgerCheckpoint.state,'graded')
+  const classified=foodClassificationTotals(s.world)
+  for(const k of ['food','inTransit']){assert.equal(classified[k][2],[...s.ledgerCheckpoint.state[k].values()].reduce((n,v)=>n+BigInt(v),0n));assert.ok(classified[k].every((n,i)=>i===2||n===0n))}
+  if([1,5,10,20].includes(y))console.log(JSON.stringify({classificationSample:{year:y,residentKcal:classified.food[2].toString(),transitKcal:classified.inTransit[2].toString()}}))
   const w=s.world.warehouseEvidence
   for(const a of w.warehouses){for(const k of ['purchased','purchaseCost','spoilage','spoilageCost','leasePaid','maintenancePaid','privateSold','publicSold','revenue','freight','stockCostSold'])add(totals,k,a.annual[k])}
   for(const s of w.shipments){add(totals,s.kind+'Payment',s.payment);add(totals,s.kind+'Profit',s.profit);if(s.agreementId)add(totals,'optionDelivered',s.food)}

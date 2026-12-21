@@ -1,3 +1,4 @@
+import {advanceFoodClassification,validateFoodClassification} from './prototype-food-classification.mjs'
 import {applyWarehouseMarket,validateWarehouseMarket} from './prototype-warehouse-procurement.mjs'
 import {reserveVentureWorkers,planVentureOutput,applyMerchantVentures,validateMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {applyPublicFinance,validatePublicFinance} from './prototype-public-finance.mjs'
@@ -52,6 +53,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const tiles=new Map()
  for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||tiles.has(t.id))throw new RangeError('invalid permanent tile');tiles.set(t.id,t)}
  const ledger=ConservationLedger.restore(ledgerCheckpoint),before=ledger.snapshot()
+ validateFoodClassification(world,before,state.scenario?.settings?.foodClassificationPolicy)
  const active=new Set([...before.population.keys(),...before.food.keys()])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
  const water=annualFarmWaterAllocations(world,environment.resources?.water,environment.farmWater??[])
@@ -163,7 +165,9 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  // All ledger operations are finished. Reuse one isolated closing snapshot
  // for read-only consumers instead of cloning each physical map repeatedly.
- const finalSnapshot=ledger.snapshot(),tileProposals=proposal.proposals.map((p,i)=>({...p,id:regions[i].id}))
+ const finalSnapshot=ledger.snapshot()
+ if(world.prototypeFoodClassification!==undefined)nextWorld.prototypeFoodClassification=advanceFoodClassification(world,before,compact,finalSnapshot)
+ const tileProposals=proposal.proposals.map((p,i)=>({...p,id:regions[i].id}))
  // Last committed harvest, consumption, realized shipment and opening population
  // are the only inputs used for next year's forecast. It never creates stock.
  if(state.scenario?.settings?.foodCommercePolicy!==undefined){

@@ -1,7 +1,7 @@
 name: Climate products, merchant warehouses and public procurement
 on:
   push:
-    paths: ['controller/prototype-warehouse-procurement.mjs','engine/tests/prototype-warehouse-procurement.test.mjs','controller/prototype-merchant-ventures.mjs','engine/tests/prototype-merchant-ventures.test.mjs','controller/prototype-public-finance.mjs','controller/prototype-food-commerce.mjs','controller/prototype-international.mjs','engine/tests/prototype-public-finance.test.mjs','controller/prototype-commodity-market.mjs','controller/prototype-core.mjs','controller/prototype-household-economy.mjs','controller/annual-tile-agriculture.mjs','controller/annual-checkpoint.mjs','controller/emergence-diagnostics.mjs','engine/tests/prototype-commodity-market.test.mjs','engine/tests/commodity-market-scenario.test.mjs','.github/workflows/commodity-market.yml']
+    paths: ['controller/prototype-food-classification.mjs','engine/tests/prototype-food-classification.test.mjs','controller/prototype-warehouse-procurement.mjs','engine/tests/prototype-warehouse-procurement.test.mjs','controller/prototype-merchant-ventures.mjs','engine/tests/prototype-merchant-ventures.test.mjs','controller/prototype-public-finance.mjs','controller/prototype-food-commerce.mjs','controller/prototype-international.mjs','engine/tests/prototype-public-finance.test.mjs','controller/prototype-commodity-market.mjs','controller/prototype-core.mjs','controller/prototype-household-economy.mjs','controller/annual-tile-agriculture.mjs','controller/annual-checkpoint.mjs','controller/emergence-diagnostics.mjs','engine/tests/prototype-commodity-market.test.mjs','engine/tests/commodity-market-scenario.test.mjs','.github/workflows/commodity-market.yml']
   workflow_dispatch:
 jobs:
   focused:
@@ -11,4 +11,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test engine/tests/prototype-warehouse-procurement.test.mjs engine/tests/prototype-merchant-ventures.test.mjs engine/tests/prototype-public-finance.test.mjs engine/tests/prototype-commodity-market.test.mjs engine/tests/commodity-market-scenario.test.mjs
+      - run: node --test engine/tests/prototype-food-classification.test.mjs engine/tests/prototype-warehouse-procurement.test.mjs engine/tests/prototype-merchant-ventures.test.mjs engine/tests/prototype-public-finance.test.mjs engine/tests/prototype-commodity-market.test.mjs engine/tests/commodity-market-scenario.test.mjs

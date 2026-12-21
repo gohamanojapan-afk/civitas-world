@@ -1,3 +1,4 @@
+import {validateFoodClassification} from './prototype-food-classification.mjs'
 import {validateWarehouseMarket} from './prototype-warehouse-procurement.mjs'
 import {validateMerchantVentures} from './prototype-merchant-ventures.mjs'
 import {validatePublicFinance} from './prototype-public-finance.mjs'
@@ -51,6 +52,7 @@ function validateState(state){
  for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||ids.has(t.id))throw new RangeError('invalid tile ID');ids.add(t.id);if(t.environment&&Object.hasOwn(t.environment,'fertility'))fraction(t.environment.fertility,'historical fertility');if(Object.hasOwn(t,'politicalFrontier'))fraction(t.politicalFrontier,'historical frontier');if(Object.hasOwn(t,'technologyAdoption')){if(!t.technologyAdoption||Array.isArray(t.technologyAdoption)||typeof t.technologyAdoption!=='object')throw new RangeError('invalid adoption state');for(const value of Object.values(t.technologyAdoption))fraction(value,'historical adoption')}}
  const ledger=ConservationLedger.restore(ledgerCheckpoint)
  const snap=ledger.snapshot(),active=new Set([...snap.population.keys(),...snap.food.keys()])
+ validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
  validateAnnualResources(world,snap)
  validateAnnualPopulationGroups(world,snap)
  validateAnnualSocialProfiles(world)
