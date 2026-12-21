@@ -27,10 +27,15 @@ try{
   const wage=p.locator('#workerHistory tr').filter({hasText:'応募拡大・競争賃金'}).filter({has:p.locator('td:nth-child(2)',{hasText:/^2年$/})})
   assert.equal(await wage.locator('td').nth(4).innerText(),'814.56');assert.equal(await wage.locator('td').nth(7).innerText(),'794.55')
   assert.equal(await p.locator('#workerContracts tr').filter({hasText:'応募拡大・競争賃金'}).first().locator('td').nth(2).innerText(),'B → C')
+  await p.selectOption('#experiment','cargo');await ready()
+  assert.equal(await p.locator('#scope').inputValue(),'B');assert.equal(await p.locator('#year').inputValue(),'4')
+  assert.equal(await p.locator('#cargoHistory tr').count(),10)
+  assert.equal(await p.locator('#cargoContracts tr').count(),18)
+  assert.match(await p.locator('#cargoContracts').innerText(),/A → B/)
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.equal(errors.length,0,errors.join('\n'))
   if(process.env.LAB_SCREENSHOT_DIR)await p.screenshot({path:process.env.LAB_SCREENSHOT_DIR+'/civ259-'+viewport.width+'.png',fullPage:true})
-  console.log(JSON.stringify({economicsLabBrowser:{viewport,trade:true,population:true,transportGrowth:true,workerMarket:true,yearSelector:true,graphScope:true,jsonExport:true,noHorizontalOverflow:true}}))
+  console.log(JSON.stringify({economicsLabBrowser:{viewport,trade:true,population:true,transportGrowth:true,workerMarket:true,temporaryCargo:true,yearSelector:true,graphScope:true,jsonExport:true,noHorizontalOverflow:true}}))
   await p.close()
  }
 }finally{await b.close()}

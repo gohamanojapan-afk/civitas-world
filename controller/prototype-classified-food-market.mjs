@@ -73,7 +73,7 @@ export function createClassifiedFoodMarket(world,ledger,aggregateQuotes,operatio
   return {amount:0,goods:0,reason:'no-price-margin'}
  }
  function record(donor,buyer,index,quantity,received,paid){const a=rows.get(donor).classes[index],b=rows.get(buyer).classes[index];a.sold=count(a.sold+quantity,'class sold');b.bought=count(b.bought+quantity,'class bought');a.sellerGoods=count(a.sellerGoods+received,'class receipts');b.buyerGoods=count(b.buyerGoods+paid,'class paid')}
- return {rows,offers,direct,record,premiumDemand:(id,need)=>need===0?Math.max(0,priorPremiumDemand.get(id)-premium.reduce((n,i)=>n+rows.get(id).classes[i].bought,0)):0}
+ return {rows,offers,direct,record,stockSnapshot:()=>{sync();return new Map(world.tiles.map(t=>[t.id,tracker.lots('food',t.id)]))},premiumDemand:(id,need)=>need===0?Math.max(0,priorPremiumDemand.get(id)-premium.reduce((n,i)=>n+rows.get(id).classes[i].bought,0)):0}
 }
 export function applyClassifiedFoodMarket(world,rows){
  if(!world.prototypeClassifiedFoodMarket)return

@@ -53,7 +53,7 @@ export function planWorkerSavings(w,snapshot,{investment,opening,quarterly,house
  const after=ledger.snapshot(),scale=goodsScale(w)
  for(const t of w.tiles){
   const id=t.id,e=opening.workerSavings.get(id),l=quarterly.rows.get(id),h=household.rows.get(id),f=food.get(id)
-  const wages=count(l.wagesReceived+(l.jobLotWages??0),'actual wages'),liquid=count(after.industrialInventory.get('goods:'+id),'liquid household assets')
+  const wages=count(l.wagesReceived+(l.jobLotWages??0)+(l.cargoWages??0),'actual wages'),liquid=count(after.industrialInventory.get('goods:'+id),'liquid household assets')
   const reserve=householdFoodReserve({population:after.population.get(id),food:after.food.get(id),harvest:f.harvest,openingPopulation:f.openingPopulation,dailyEnergy,forecastShare:w.prototypeFoodCommerce.forecastShare,quote:priceQuotes.get(id).foodQuote,baseLot:w.prototypeFoodCommerce.maxKcalPerGoods,scale})
   const inputs={wages,liquid,reserve,unmet:f.unmet,foodPaid:h.externalGoodsPaid,goodsUse:h.goodsUse}
   const deposited=workerSavingsDeposit(inputs),balance=count(after.industrialInventory.get(workerSavingsId(id)),'actual savings')
@@ -73,7 +73,7 @@ export function validateWorkerMarket(w,snapshot,expected){
   const balance=count(snapshot.industrialInventory.get(workerSavingsId(t.id)),'worker savings stock')
   if(w.year===0){if(balance!==0||t.workerSavingsEvidence)throw RangeError('worker savings initial account');continue}
   const e=t.workerSavingsEvidence,l=t.quarterlyWorkEvidence,h=t.localEconomyEvidence
-  if(!e||e.year!==w.year||e.closing!==balance||e.wages!==l.wagesReceived+(l.jobLotWages??0)||e.foodPaid!==h.externalGoodsPaid||e.goodsUse!==h.goodsUse||e.unmet!==h.unmet||e.reserve!==h.reserve||e.liquid-e.deposited!==snapshot.industrialInventory.get('goods:'+t.id)||e.openingLiquid!==t.regionalPriceEvidence?.openingGoods)throw RangeError('worker savings evidence mismatch')
+  if(!e||e.year!==w.year||e.closing!==balance||e.wages!==l.wagesReceived+(l.jobLotWages??0)+(l.cargoWages??0)||e.foodPaid!==h.externalGoodsPaid||e.goodsUse!==h.goodsUse||e.unmet!==h.unmet||e.reserve!==h.reserve||e.liquid-e.deposited!==snapshot.industrialInventory.get('goods:'+t.id)||e.openingLiquid!==t.regionalPriceEvidence?.openingGoods)throw RangeError('worker savings evidence mismatch')
   for(const k of ['opening','openingLiquid','openingReserve','withdrawn','deposited','closing'])count(e[k],k)
   if(e.withdrawn!==Math.min(e.opening,Math.max(0,e.openingReserve-e.openingLiquid))||e.deposited!==workerSavingsDeposit(e)||e.closing!==e.opening-e.withdrawn+e.deposited)throw RangeError('worker savings conservation')
  }

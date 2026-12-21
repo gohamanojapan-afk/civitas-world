@@ -1,7 +1,7 @@
 name: Civitas Economics Lab
 on:
   push:
-    paths: ['controller/economics-lab.mjs','controller/prototype-worker-market.mjs','controller/prototype-quarterly-work.mjs','controller/prototype-purchasing-power-audit.mjs','engine/tests/worker-market.test.mjs','controller/prototype-transport-growth.mjs','controller/prototype-investment.mjs','controller/prototype-household-economy.mjs','engine/tests/transport-growth.test.mjs','controller/annual-state-validation.mjs','controller/annual-checkpoint.mjs','controller/barter-diagnostics.mjs','engine/tests/annual-checkpoint.test.mjs','controller/prototype-core.mjs','controller/annual-tile-agriculture.mjs','controller/prototype-international.mjs','controller/prototype-corridor-commerce.mjs','controller/prototype-harvest-market.mjs','engine/tests/economics-lab.test.mjs','scripts/test-economics-lab-browser.mjs','prototype/economics-lab.html','.github/workflows/economics-lab.yml']
+    paths: ['controller/prototype-temporary-cargo.mjs','engine/tests/temporary-cargo.test.mjs','controller/economics-lab.mjs','controller/prototype-worker-market.mjs','controller/prototype-quarterly-work.mjs','controller/prototype-purchasing-power-audit.mjs','engine/tests/worker-market.test.mjs','controller/prototype-transport-growth.mjs','controller/prototype-investment.mjs','controller/prototype-household-economy.mjs','engine/tests/transport-growth.test.mjs','controller/annual-state-validation.mjs','controller/annual-checkpoint.mjs','controller/barter-diagnostics.mjs','engine/tests/annual-checkpoint.test.mjs','controller/prototype-core.mjs','controller/annual-tile-agriculture.mjs','controller/prototype-international.mjs','controller/prototype-corridor-commerce.mjs','controller/prototype-harvest-market.mjs','engine/tests/economics-lab.test.mjs','scripts/test-economics-lab-browser.mjs','prototype/economics-lab.html','.github/workflows/economics-lab.yml']
   workflow_dispatch:
 jobs:
   controlled-experiments:
@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test engine/tests/economics-lab.test.mjs engine/tests/annual-checkpoint.test.mjs engine/tests/transport-growth.test.mjs engine/tests/worker-market.test.mjs engine/tests/prototype-quarterly-work.test.mjs engine/tests/prototype-job-lots.test.mjs
+      - run: node --test engine/tests/temporary-cargo.test.mjs engine/tests/economics-lab.test.mjs engine/tests/annual-checkpoint.test.mjs engine/tests/transport-growth.test.mjs engine/tests/worker-market.test.mjs engine/tests/prototype-quarterly-work.test.mjs engine/tests/prototype-job-lots.test.mjs
 
   browser:
     runs-on: ubuntu-latest

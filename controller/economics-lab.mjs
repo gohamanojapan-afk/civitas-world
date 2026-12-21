@@ -17,6 +17,7 @@ const sum=xs=>xs.reduce((a,b)=>a+b,0)
 const pair=(a,b)=>JSON.stringify([a,b].sort())
 export const labCases=Object.freeze({
  population:[{id:'A',name:'多雨農業地',rain:1500,temp:20},{id:'B',name:'半乾燥地',rain:500,temp:30},{id:'C',name:'砂漠',rain:0,temp:35}],
+ cargo:[{id:'A',name:'余剰食料供給地',rain:1500,temp:20},{id:'B',name:'食料不足都市',rain:0,temp:25}],
  worker:[{id:'A',name:'西の雇用都市',rain:1500,temp:20},{id:'B',name:'出稼ぎ集落',rain:0,temp:25},{id:'C',name:'東の雇用都市',rain:1500,temp:20}],
  trade:[{id:'A',name:'穀倉地帯',rain:1500,temp:20},{id:'B',name:'中継地 B',rain:0,temp:25},{id:'C',name:'中継地 C',rain:0,temp:25},{id:'D',name:'中継地 D',rain:0,temp:25},{id:'E',name:'食料不足地 E',rain:0,temp:25}]
 })
@@ -53,9 +54,9 @@ function snapshot(s,emergence=null){
  const rows=s.world.tiles.map(t=>{
   const f=t.annualFoodEvidence,r=t.regionalPriceEvidence,e=t.localEconomyEvidence
   const pop=l.population.get(t.id),stock=l.food.get(t.id)
-  return {id:t.id,population:pop,openingPopulation:f?.openingPopulation??pop,demand:f?.demand??pop*annualEnergy,harvest:f?.harvest??null,consumed:f?.consumed??null,unmet:f?.unmet??null,imports:f?.imports??null,exports:f?.exports??null,discarded:f?.discarded??null,foodStock:stock,goods:(l.industrialInventory.get('goods:'+t.id)??0)/(s.world.prototypeGoodsScale??1),quote:r?.foodQuote??null,carrierGoods:((r?.corridorFreightGoods??0)+(r?.corridorMarginGoods??0))/(s.world.prototypeGoodsScale??1),corridorBought:r?.corridorFoodBought??0,corridorHandled:r?.corridorFoodHandled??0,transportWorkers:e?.transport??null,unassigned:e?.remaining??null,awayWorkers:t.quarterlyWorkEvidence?.workers??null,awayDays:t.quarterlyWorkEvidence?.awayDays??null,workerWages:t.quarterlyWorkEvidence?((t.quarterlyWorkEvidence.wagesReceived??0)+(t.quarterlyWorkEvidence.jobLotWages??0))/(s.world.prototypeGoodsScale??1):null,workerSavings:l.industrialInventory.has(workerSavingsId(t.id))?l.industrialInventory.get(workerSavingsId(t.id))/(s.world.prototypeGoodsScale??1):null,workerSaved:t.workerSavingsEvidence?t.workerSavingsEvidence.deposited/(s.world.prototypeGoodsScale??1):null,workerWithdrawn:t.workerSavingsEvidence?t.workerSavingsEvidence.withdrawn/(s.world.prototypeGoodsScale??1):null,transportEquipment:t.transportEquipmentUnits??null,transportBuilt:t.transportGrowthEvidence?.built??null,transportSpent:t.transportGrowthEvidence?t.transportGrowthEvidence.spent/(s.world.prototypeGoodsScale??1):null,transportUnserved:t.transportGrowthEvidence?.unserved??null}
+  return {id:t.id,population:pop,openingPopulation:f?.openingPopulation??pop,demand:f?.demand??pop*annualEnergy,harvest:f?.harvest??null,consumed:f?.consumed??null,unmet:f?.unmet??null,imports:f?.imports??null,exports:f?.exports??null,discarded:f?.discarded??null,foodStock:stock,goods:(l.industrialInventory.get('goods:'+t.id)??0)/(s.world.prototypeGoodsScale??1),quote:r?.foodQuote??null,carrierGoods:((r?.corridorFreightGoods??0)+(r?.corridorMarginGoods??0))/(s.world.prototypeGoodsScale??1),corridorBought:r?.corridorFoodBought??0,corridorHandled:r?.corridorFoodHandled??0,transportWorkers:e?.transport??null,unassigned:e?.remaining??null,awayWorkers:t.quarterlyWorkEvidence?.workers??null,awayDays:t.quarterlyWorkEvidence?.awayDays??null,workerWages:t.quarterlyWorkEvidence?((t.quarterlyWorkEvidence.wagesReceived??0)+(t.quarterlyWorkEvidence.jobLotWages??0)+(t.quarterlyWorkEvidence.cargoWages??0))/(s.world.prototypeGoodsScale??1):null,workerSavings:l.industrialInventory.has(workerSavingsId(t.id))?l.industrialInventory.get(workerSavingsId(t.id))/(s.world.prototypeGoodsScale??1):null,workerSaved:t.workerSavingsEvidence?t.workerSavingsEvidence.deposited/(s.world.prototypeGoodsScale??1):null,workerWithdrawn:t.workerSavingsEvidence?t.workerSavingsEvidence.withdrawn/(s.world.prototypeGoodsScale??1):null,transportEquipment:t.transportEquipmentUnits??null,transportBuilt:t.transportGrowthEvidence?.built??null,transportSpent:t.transportGrowthEvidence?t.transportGrowthEvidence.spent/(s.world.prototypeGoodsScale??1):null,transportUnserved:t.transportGrowthEvidence?.unserved??null}
  })
- return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,corridorTrace:emergence?.barter?.corridorTrace??null,wageOffers:s.world.quarterlyWageOffers??null,workContracts:s.world.quarterlyWorkContracts??null,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
+ return {year:s.world.year,population:sum(rows.map(x=>x.population)),harvest: s.world.year?sum(rows.map(x=>x.harvest)):null,unmet:s.world.year?sum(rows.map(x=>x.unmet)):null,imports:s.world.year?sum(rows.map(x=>x.imports)):null,foodStock:sum(rows.map(x=>x.foodStock)),rows,corridorTrace:emergence?.barter?.corridorTrace??null,wageOffers:s.world.quarterlyWageOffers??null,workContracts:s.world.quarterlyWorkContracts??null,cargoContracts:s.world.temporaryCargoContracts??null,cargoOffers:s.world.temporaryCargoOffers??null,purchasingPowerReconciled:emergence?.purchasingPower?.reconciled??null}
 }
 function annualRun(state,geo,years,onFinalState){
  let s=state;const history=[snapshot(s)]
@@ -153,4 +154,21 @@ export function runWorkerMarketExperiment({seed=42,years=5,onFinalState,originPo
  }
  const runs=['flat','open-flat','competitive'].map(id=>({id,history:annualRun(create(id),geo,years,onFinalState).history}))
  return {experiment:'workers',seed,years,cells,runs,originPopulation,originStock,wageRate,serviceDemand}
+}
+
+// Matched experiment: no injected annual funds, food, or workers.
+export function runTemporaryCargoExperiment({seed=42,years=5,onFinalState,handling=6800000,wageRate=.01,originPopulation=100,buyerPopulation=180,buyerGoods=2000,linkCapacity=120000000}={}){
+ count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
+ const geo=syntheticGeography('cargo'),cells=labCases.cargo
+ const create=id=>{
+  const start=initializeScenarioState(geo,{...settings,seed,activeTiles:2,initialAgeProfile:'founders20',quarterlyWorkPolicy:'quarterly',workerMarketPolicy:'competitive',temporaryCargoPolicy:id==='crews'?'crews':'legacy',commercePerWorkingAgeKcal:handling,householdServiceGoodsPerDay:wageRate,householdServiceDaysPerResident:0},{initialPopulationByTile:new Map([['A',originPopulation],['B',buyerPopulation]])})
+  const snap=structuredClone(start.ledgerCheckpoint.state)
+  snap.food.set('A',annualEnergy*400);snap.food.set('B',0)
+  snap.industrialInventory.set('goods:A',0);snap.industrialInventory.set('goods:B',buyerGoods*100)
+  start.world.prototypeFoodClassification.food=[{id:'A',kcal:foodClasses.map((_,i)=>i===2?snap.food.get('A'):0)}]
+  start.world.prototypeTransportLinks=[{id:pair('A','B'),a:'A',b:'B',distanceKm:4.4478,capacity:linkCapacity}]
+  start.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+  return start
+ }
+ return {experiment:'cargo',seed,years,cells,originPopulation,buyerPopulation,buyerGoods,wageRate,linkCapacity,runs:['standard','crews'].map(id=>({id,history:annualRun(create(id),geo,years,onFinalState).history}))}
 }

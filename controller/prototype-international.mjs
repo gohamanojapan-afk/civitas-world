@@ -7,7 +7,7 @@ import {transportEffortWeight,transportEffortScale} from './prototype-food-comme
 import {goodsScale} from './prototype-goods-units.mjs'
 import {corridorCandidates,corridorFreightQuotes,corridorSettlement,freightFundAllocation,roadFundId} from './prototype-corridor-commerce.mjs'
 import {informalSellable,informalTransportQuote,createInformalTradeGate} from './prototype-informal-commerce.mjs'
-import {foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
+import {commerceDistanceKm,foodCommerceForecast,foodCommerceNeed,foodGoodsSettlement,createCommerceHandling} from './prototype-food-commerce.mjs'
 import {createRegionalPriceQuotes,pricedFoodSettlement} from './prototype-regional-prices.mjs'
 import {createLocalCommerceGate,localCaravanPaths} from './prototype-local-commerce.mjs'
 import {observeOpeningFoodAccess} from './food-access-diagnostics.mjs'
@@ -88,7 +88,7 @@ export function validatePrototypeRegions(world){
  for(const t of world.tiles)if(p.regionOf(t.id)!==t.regionId)throw Error('region identity mismatch')
 }
 function record(w,kind,subjects,law,extra={},index){
- const id=uid(kind,w.year,...subjects,...(extra.harvestTrade?['harvest',String(extra.foodClass)]:[]))
+ const id=uid(kind,w.year,...subjects,...(extra.harvestTrade?['harvest',String(extra.foodClass)]:extra.temporaryCargo?['temporary-cargo',extra.cargoContractId]:[]))
  if(index?index.eventIds.has(id):w.annualChronicle.some(x=>x.eventId===id))throw Error('duplicate international event')
  const affected=index?[...new Set(subjects.flatMap(id=>[...(index.tiles.has(id)?[index.tiles.get(id)]:[]),...(index.nations.get(id)?.tileIds??[]).map(k=>index.tiles.get(k)).filter(t=>t?.legalOwnerId===id)]))].sort((a,b)=>index.order.get(a.id)-index.order.get(b.id)):w.tiles.filter(t=>subjects.includes(t.id)||subjects.includes(t.legalOwnerId))
  const regionIds=[...new Set(affected.map(t=>t.regionId).filter(Boolean))]
@@ -431,7 +431,12 @@ export function planPrototypeBarter(world,ledger,dailyEnergy,audit,groups=world.
  })):null
  const harvestAuditHandling=harvestAuditEdges?new Map(world.tiles.map(t=>[t.id,handling.remaining(t.id)])):null
  const harvestHandling=harvestEdges?new Map(harvestEdges.flatMap(({a,b})=>[[a,handling.remaining(a)],[b,handling.remaining(b)]])):null
- return {operations,exchanges,food,...(workerSavings?{workerSavings}:{}),...(transportDemand?{transportDemand}:{}),...(harvestEdges?{harvestEdges,harvestHandling}:{}),...(harvestAuditEdges?{harvestAuditEdges,harvestAuditHandling}:{}) ,...(goodsAuditStages?{goodsAuditStages}:{}),...(classMarket?{classifiedFoodRows:classMarket.rows}:{}),...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
+ const temporaryCargoEdges=world.prototypeTemporaryCargo?informalBorders.filter(({gate})=>!gate.reason).map(({a,b,gate})=>{
+  const k=pair(a.id,b.id),ordinaryRoom=Math.max(0,Math.min(remainingCapacity(a,b),Math.floor(edgeCaps.get(k)*informal.handlingShare)-(usedCapacity.get(k)??0)))
+  const physicalLimit=physical===null?handling.edgeBase(a,b,Number.MAX_SAFE_INTEGER):physical.get(k)??0
+  return {a:a.id,b:b.id,details:gate.details,physicalLimit,used:usedCapacity.get(k)??0,ordinaryRoom,difficulty:1+commerceDistanceKm(a,b)/policy.distanceKmScale}
+ }):null
+ return {operations,exchanges,food,...(temporaryCargoEdges?{temporaryCargoEdges,cargoLots:classMarket.stockSnapshot()}:{}),...(workerSavings?{workerSavings}:{}),...(transportDemand?{transportDemand}:{}),...(harvestEdges?{harvestEdges,harvestHandling}:{}),...(harvestAuditEdges?{harvestAuditEdges,harvestAuditHandling}:{}) ,...(goodsAuditStages?{goodsAuditStages}:{}),...(classMarket?{classifiedFoodRows:classMarket.rows}:{}),...(warehousePlan?{warehousePlan}:{}),...(venturePlan?{venturePlan}:{}),...(publicPlan?{publicPlan}:{}),...(priceQuotes?{priceQuotes}:{})}
 }
 const expectedEffects=Object.freeze({'WL-SM-12-TREATY':'propose-treaty','WL-SM-11-INTEGRATION':'propose-integration','WL-SM-13-WAR':'propose-war','WL-SM-11-INDEPENDENCE-MOVEMENT':'propose-independence-movement','WL-SM11-INDEPENDENCE-ESTABLISHMENT':'propose-independent-state'})
 const select=(w,id,laws)=>selectCompetingProposal({candidates:laws.map(l=>{
@@ -456,7 +461,7 @@ function merge(w,a,b,law,index){
 export function applyPrototypeInternational(world,exchanges=[],{warEffects=false}={}){
  const w=world,relations=(w.internationalRelations??=[]),wars=(w.entities.wars??=[]),treaties=(w.entities.treaties??=[]),movements=(w.independenceMovements??=[])
  const index={tiles:new Map(w.tiles.map(t=>[t.id,t])),order:new Map(w.tiles.map((t,i)=>[t.id,i])),nations:new Map((w.entities.nations??[]).map(n=>[n.id,n])),governments:new Map((w.entities.governments??[]).map(g=>[g.id,g])),eventIds:new Set(w.annualChronicle.map(e=>e.eventId))}
- for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.corridorTrade?'prototype-funded-corridor-order':x.informalTrade?'prototype-adjacent-household-delivery':x.merchantTransit?'prototype-paid-carrier-barter':x.localCompact?'prototype-local-compact-barter':x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
+ for(const x of exchanges)record(w,'barter-exchange',[x.donor,x.recipient],{lawId:x.temporaryCargo?'prototype-temporary-cargo':x.corridorTrade?'prototype-funded-corridor-order':x.informalTrade?'prototype-adjacent-household-delivery':x.merchantTransit?'prototype-paid-carrier-barter':x.localCompact?'prototype-local-compact-barter':x.communityTrade?'prototype-community-barter':x.domestic?'prototype-domestic-barter':'WL-SM-12-TREATY'},x,index)
  // Record only neighbors existing at opening of this phase. Each state may
  // participate in at most one territorial transition per year.
  const used=new Set(),by=new Map(active(w).map(n=>[n.id,n])),tileById=index.tiles,tileOrder=index.order,relationById=new Map(relations.map(r=>[r.id,r]))

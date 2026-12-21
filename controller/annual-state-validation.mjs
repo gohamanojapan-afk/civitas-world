@@ -64,6 +64,7 @@ export function validateAnnualState(state){
  validateFacilityEconomy(world,snap,state.scenario?.settings?.facilityEconomyPolicy??'legacy')
  validateMerchantFacilities(world,snap,state.scenario?.settings?.merchantFacilityPolicy??'legacy')
  validateToolPreorders(world,snap,state.scenario?.settings?.toolPreorderPolicy??'legacy')
+ if((state.scenario?.settings?.temporaryCargoPolicy==='crews')!==!!world.prototypeTemporaryCargo)throw RangeError('temporary cargo policy mismatch')
  validateQuarterlyWork(world,snap,state.scenario?.settings?.quarterlyWorkPolicy??'legacy')
  validateWorkerMarket(world,snap,state.scenario?.settings?.workerMarketPolicy??'legacy')
  validateJobLots(world,snap,state.scenario?.settings?.jobLotPolicy??'legacy')

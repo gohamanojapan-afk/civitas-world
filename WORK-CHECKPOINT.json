@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 262: competitive funded quarterly service wages and conserved worker-cohort savings; 52 focused tests, desktop/mobile Lab browser and Pages verified.",
-  "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
+  "status": "Integrated 263: funded temporary cargo crews and quarterly wage competition; 66 focused tests passed; Lab browser and Pages verification pending.",
+  "sourceCommit": "925b963402bbd16c48062d81bfce66460f13f646",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -158,7 +158,8 @@
     "Integrated 235: opening food access diagnostic joined to actual committed shortages; exclusive weighted reasons, reciprocal nearest-surplus distance, exact existing route permissions and opening constraints; matched and geographically connected small evaluation scopes; correct controlled banking fixture.",
     "Integrated 236 experimental local spot compacts and paid bounded merchant carrier routes with physical stock/handling conservation; actual gross-receipt history, geographic gate diagnostics and controlled comparison.",
     "Integrated 240: actual annual nutrition first, preserve forecast food purchase budget; allocate only unspent corridor freight to roads; optional 100 fixed-point subunits per existing good, with no new wealth, scaled production, investment, enterprise capitalization and commodity bank thresholds",
-    "Integrated 241: local household economic cycle with actual finite goods settlement and wage distribution, local current-harvest sale and retail on realized consumption, nonfood material use, paid service days, persistent local sector formation/dormancy, common labor caps and bounded real local wage migration signal"
+    "Integrated 241: local household economic cycle with actual finite goods settlement and wage distribution, local current-harvest sale and retail on realized consumption, nonfood material use, paid service days, persistent local sector formation/dormancy, common labor caps and bounded real local wage migration signal",
+    "Integrated 263: direct temporary cargo contracts, actual wages and margin, shared quarterly worker pool, matched economics lab"
   ],
   "unverified": [
     "semantic classification",
@@ -22938,6 +22939,42 @@
           ]
         }
       ]
+    }
+  },
+  "temporaryCargo": {
+    "previousHead": "925b963402bbd16c48062d81bfce66460f13f646",
+    "design": [
+      "Reuse Integrated 262 wage offers and cohort savings; Integrated 257 quarterly worker allocation, Integrated 238 informal trade gate and classified food ledger. Direct reciprocal admitted route, donor's prior spare workers only. Reserve one full 90-day job per shipment, provisional manual capacity dedicated 3.4 million kcal per worker-year (half the 6.8 million lab ordinary handling benchmark), prorated to 90 days and distance. Up to five cargo crew lots per edge per quarter. Ordinary residual quota reserved before additional manual cargo, hard physical remainder bounded. Actual regular-food lots, annual donor reserve, buyer forecast need and liquid budget; buyer quote covers source quote, real wages and positive merchant margin. Service and cargo bids clear by descending wage before existing fixed-pay job lots. Wage included in conserved cohort savings; margin stays in seller regional goods pool, not individual entrepreneur account.",
+      "Physical cargo contracts, class sales and fees enter existing regional price, household, food and purchasing power evidence. No cargo if closed route, no funds, or negative margin. Opt-in game and matched 2-tile lab."
+    ],
+    "local": {
+      "focusedTestsPassed": 66,
+      "seed42": {
+        "year3Contracts": 15,
+        "year3AdditionalCargoKcal": 11797122,
+        "year3WagesGoods": 17.85,
+        "year3MarginGoods": 23.75,
+        "year3BaselineUnmetKcal": 101324438,
+        "year3CrewUnmetKcal": 89527316,
+        "year4Contracts": 18,
+        "year4AdditionalCargoKcal": 14425048,
+        "year4WagesGoods": 18.72,
+        "year4MarginGoods": 79.3,
+        "year5Contracts": 8,
+        "year5AdditionalCargoKcal": 6146128,
+        "year5WagesGoods": 8.01,
+        "year5MarginGoods": 40.32
+      },
+      "browser": "Local Chromium binaries unavailable; CI browser extended to verify cargo experiment."
+    },
+    "limitations": [
+      "Neighboring donor residents only; no remote hiring/cargo itineraries, no individual merchant capital or failed-delivery risk, no transport consumables, no true quarter-by-quarter production or weather. Food/price quotes and annual labor protection remain annual. Quarter max jobs and efficiency provisional. Not a guarantee of full employment or elimination of hunger."
+    ],
+    "next": [
+      "Integrate remote multi-hop labor recruitment and paid transport-length contracts; entrepreneur personal or cohort capital accounts and actual risk-bearing; extend product and seasonal inventory flows."
+    ],
+    "publication": {
+      "status": "pending"
     }
   }
 }

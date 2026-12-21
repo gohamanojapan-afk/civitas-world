@@ -1,3 +1,4 @@
+import {createTemporaryCargoMarket,validateTemporaryCargo} from './prototype-temporary-cargo.mjs'
 import {serviceWageBid,serviceWageCost,fundedServiceDays} from './prototype-worker-market.mjs'
 import {createJobLotMarket,applyJobLots} from './prototype-job-lots.mjs'
 // Integrated 257: quarterly temporary commuters, paid service work.
@@ -12,7 +13,7 @@ import {householdFoodReserve,takeLocalLabor} from './prototype-household-economy
 import {createInformalTradeGate} from './prototype-informal-commerce.mjs'
 const policy=Object.freeze({version:1,mode:'quarterly',quarters:4,daysPerQuarter:90,maxWorkersPerEdge:5,passengerEquivalentKcal:10000})
 export function initializeQuarterlyWork(w){w.prototypeQuarterlyWork={...policy};w.quarterlyWorkContracts=[]}
-const blank=w=>({workers:0,awayDays:0,incomingDays:0,wagesReceived:0,wagesPaid:0,quarterWorkers:[0,0,0,0],...(w.prototypeJobLots?{jobLotDays:0,jobLotWages:0}:{})})
+const blank=w=>({workers:0,awayDays:0,incomingDays:0,wagesReceived:0,wagesPaid:0,quarterWorkers:[0,0,0,0],...(w.prototypeJobLots?{jobLotDays:0,jobLotWages:0}:{}),...(w.prototypeTemporaryCargo?{cargoDays:0,cargoWages:0,cargoProfit:0}:{})})
 const pair=(a,b)=>JSON.stringify([a,b].sort())
 const cost=(w,n)=>Math.ceil(n*(w.prototypeHouseholdEconomy.serviceGoodsPerDay*goodsScale(w)))
 export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dailyEnergy){
@@ -41,6 +42,7 @@ export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dail
   }
  }
  const jobMarket=createJobLotMarket(w,{snapshot,stock,tiles,physical,gate,spare,opening,dailyEnergy,operations,rows})
+ const cargoMarket=createTemporaryCargoMarket(w,{snapshot,stock,tiles,opening,operations,rows})
  for(let quarter=1;quarter<=p.quarters;quarter++){
   const quarterCapacity=new Map(spare),edges=new Map()
   const competitive=!!w.prototypeWorkerMarket
@@ -62,7 +64,11 @@ export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dail
     offers.push(offer);return [{id,total,offer}]
    }).sort((a,b)=>b.offer.wageBps-a.offer.wageBps||a.id.localeCompare(b.id))
   }
-  for(const {id,total,offer} of order){
+  if(cargoMarket)order.push(...cargoMarket.post(quarter,quarterCapacity))
+  if(cargoMarket)order.sort((a,b)=>b.offer.wageBps-a.offer.wageBps||a.id.localeCompare(b.id))
+  const cargoEdges=new Map()
+  for(const {id,total,offer,cargo} of order){
+   if(cargo){cargoMarket.fill(offer,quarterCapacity,cargoEdges);continue}
    const host=tiles.get(id),limit=offer?offer.fundedDays:Math.min(Math.ceil(total/p.quarters),remainingDays.get(id)),available=()=>Math.max(0,stock.get('goods:'+id)-reserves.get(id)),quoteCost=days=>offer?serviceWageCost(w,days,offer.wageBps):cost(w,days)
    let need=limit
    for(const originId of [...host.neighbors].sort()){
@@ -86,14 +92,15 @@ export function planQuarterlyWork(w,openingSnapshot,opening,migration,labor,dail
  }
  for(const [id,r] of rows){r.workers=Math.max(...r.quarterWorkers);if(r.workers)takeLocalLabor(labor.get(id),'awayWork',r.workers)}
  if(operations.length)ledger.commit('quarterly-work-payments',operations)
- return {operations,contracts,rows,diagnostics,...(w.prototypeWorkerMarket?{offers}:{}),...(jobMarket?{jobLots:jobMarket.finish()}:{})}
+ return {operations,contracts,rows,diagnostics,...(w.prototypeWorkerMarket?{offers}:{}),...(jobMarket?{jobLots:jobMarket.finish()}:{}),...(cargoMarket?{cargo:cargoMarket.finish()}:{})}
 }
 export function appendQuarterlyWork(opening,plan){
  if(!plan.operations.length)return
  opening.operations.push(...plan.operations)
+ if(plan.cargo)opening.exchanges.push(...plan.cargo.exchanges)
  if(opening.goodsAuditStages)opening.goodsAuditStages.push({name:plan.jobLots?'quarterly-job-lot-market':'quarterly-commuter-wages',end:opening.operations.length})
 }
-export function applyQuarterlyWork(w,plan){if(!w.prototypeQuarterlyWork)return;w.quarterlyWorkContracts=plan.contracts;if(w.prototypeWorkerMarket)w.quarterlyWageOffers=plan.offers;w.quarterlyWorkDiagnostics=plan.diagnostics;for(const t of w.tiles)t.quarterlyWorkEvidence={year:w.year,...plan.rows.get(t.id)};if(w.prototypeJobLots)applyJobLots(w,plan.jobLots)}
+export function applyQuarterlyWork(w,plan){if(!w.prototypeQuarterlyWork)return;w.quarterlyWorkContracts=plan.contracts;if(w.prototypeWorkerMarket)w.quarterlyWageOffers=plan.offers;w.quarterlyWorkDiagnostics=plan.diagnostics;if(w.prototypeTemporaryCargo){w.temporaryCargoContracts=plan.cargo.contracts;w.temporaryCargoOffers=plan.cargo.offers;}for(const t of w.tiles)t.quarterlyWorkEvidence={year:w.year,...plan.rows.get(t.id)};if(w.prototypeJobLots)applyJobLots(w,plan.jobLots)}
 export function validateQuarterlyWork(w,snapshot,mode){
  const p=w.prototypeQuarterlyWork
  if(mode!==undefined&&(!['legacy','quarterly'].includes(mode)||(mode==='quarterly')!==!!p))throw RangeError('quarterly work policy mismatch')
@@ -122,6 +129,7 @@ export function validateQuarterlyWork(w,snapshot,mode){
   r.quarterWorkers[x.quarter-1]++;r.jobLotDays+=x.days;r.jobLotWages+=x.wage
   if(x.origin!==x.employer){const key=JSON.stringify([x.quarter,pair(x.origin,x.employer)]),n=(edges.get(key)??0)+1;if(n>x.edgeLimit)throw RangeError('shared quarterly route capacity');edges.set(key,n)}
  }
+ validateTemporaryCargo(w,rows)
  if(!w.year){if(w.quarterlyWorkContracts.length)throw RangeError('premature quarterly contracts');return}
- for(const [id,r] of rows){r.workers=Math.max(...r.quarterWorkers);const t=tiles.get(id),e=t.quarterlyWorkEvidence,l=t.localEconomyEvidence;if(!e||e.year!==w.year||Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(e[k]))||l?.awayWork!==r.workers||r.awayDays+(r.jobLotDays??0)>r.workers*p.quarters*p.daysPerQuarter||r.workers>l.workforce||l.incomingWorkDays!==r.incomingDays)throw RangeError('quarterly labor reconciliation')}
+ for(const [id,r] of rows){r.workers=Math.max(...r.quarterWorkers);const t=tiles.get(id),e=t.quarterlyWorkEvidence,l=t.localEconomyEvidence;if(!e||e.year!==w.year||Object.keys(r).some(k=>JSON.stringify(r[k])!==JSON.stringify(e[k]))||l?.awayWork!==r.workers||r.awayDays+(r.jobLotDays??0)+(r.cargoDays??0)>r.workers*p.quarters*p.daysPerQuarter||r.workers>l.workforce||l.incomingWorkDays!==r.incomingDays)throw RangeError('quarterly labor reconciliation')}
 }
