@@ -1,6 +1,6 @@
 {
   "phase": "02",
-  "status": "Integrated 244: food-backed merchant concessions, owned output and paid grain wages/relay freight; local focused regressions passed, real geo and exact Pages deployment pending",
+  "status": "Integrated 244: food-backed merchant concessions, actual in-kind wages and freight, real Nile/Sahara sample achieved 28 cumulative rights and 245 worker-years but no aggregate population improvement; focused CI 13/13 and functional Pages succeeded",
   "sourceCommit": "d0759f7e6667f837fb6215a8d91cca4a83e2369b",
   "candidateCount": 578,
   "implemented": [
@@ -3437,10 +3437,220 @@
       "notes": "Controlled opening endowments; not evidence real geography produces concessions."
     },
     "pending": [
-      "Exact revision Pages, focused real Nile/Sahara scenario, browser and numerical CI",
+      "Browser and numerical full CI results",
       "Diagnose real scenario from new rejection counters and further develop transport routes, water and local economic alternatives",
       "Explicit finite oasis/aquifer resources and historical flood access",
       "Trade merchants with independent cash purchasing food, productive asset ownership and reinvestment in farm/factory expansion"
-    ]
+    ],
+    "verified": {
+      "commit": "8f43f9f67325aece0afad83ab686f2de9ecb3763",
+      "focused": {
+        "run": 50712438643,
+        "pass": 13,
+        "fail": 0,
+        "conclusion": "success"
+      },
+      "pages": {
+        "run": 50712437898,
+        "conclusion": "success"
+      },
+      "browser": {
+        "run": 50712438641,
+        "status": "in_progress"
+      },
+      "numerical": {
+        "run": 50712438703,
+        "status": "in_progress"
+      },
+      "scenario": {
+        "tiles": 203,
+        "years": 20,
+        "population": "5959",
+        "rights": 28,
+        "totals": {
+          "workers": "245",
+          "wageKcal": "194040000",
+          "acquisitionKcal": "5544000",
+          "freightKcal": "55661760",
+          "quantity": "282"
+        },
+        "diagnostics": {
+          "owner-no-surplus": "3702",
+          "owner-no-route": "111",
+          "comparative-yield": "25176",
+          "site-food-secure": "346",
+          "margin": "95",
+          "funded": "245"
+        },
+        "shortageTiles": 184
+      },
+      "samples": [
+        {
+          "year": 1,
+          "population": "18599",
+          "food": {
+            "demand": "16077600000",
+            "harvest": "5129747002",
+            "consumed": "2767080645",
+            "unmet": "13310519355",
+            "discarded": "125996665",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "1315"
+          },
+          "rights": 0,
+          "deliveries": 0,
+          "totals": {},
+          "diagnostics": {
+            "owner-no-surplus": "203"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "827",
+              "foodUnmet": "641519939",
+              "ventureWorkers": "0"
+            },
+            "Nile": {
+              "population": "846",
+              "foodUnmet": "423867634",
+              "ventureWorkers": "0"
+            }
+          }
+        },
+        {
+          "year": 5,
+          "population": "13651",
+          "food": {
+            "demand": "11628144000",
+            "harvest": "3131340753",
+            "consumed": "2710794248",
+            "unmet": "8917349752",
+            "discarded": "335149965",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "878"
+          },
+          "rights": 14,
+          "deliveries": 14,
+          "totals": {
+            "workers": "35",
+            "wageKcal": "27720000",
+            "acquisitionKcal": "2772000",
+            "freightKcal": "7278480",
+            "quantity": "42"
+          },
+          "diagnostics": {
+            "owner-no-surplus": "942",
+            "owner-no-route": "21",
+            "comparative-yield": "5086",
+            "site-food-secure": "69",
+            "margin": "95",
+            "funded": "35"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "583",
+              "foodUnmet": "446742378",
+              "ventureWorkers": "0"
+            },
+            "Nile": {
+              "population": "715",
+              "foodUnmet": "274244227",
+              "ventureWorkers": "2"
+            }
+          }
+        },
+        {
+          "year": 10,
+          "population": "9841",
+          "food": {
+            "demand": "8273232000",
+            "harvest": "3100672353",
+            "consumed": "2622249207",
+            "unmet": "5650982793",
+            "discarded": "407833131",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "521"
+          },
+          "rights": 14,
+          "deliveries": 14,
+          "totals": {
+            "workers": "105",
+            "wageKcal": "83160000",
+            "acquisitionKcal": "2772000",
+            "freightKcal": "22722480",
+            "quantity": "122"
+          },
+          "diagnostics": {
+            "owner-no-surplus": "1862",
+            "owner-no-route": "51",
+            "comparative-yield": "12030",
+            "site-food-secure": "169",
+            "margin": "95",
+            "funded": "105"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "392",
+              "foodUnmet": "286486375",
+              "ventureWorkers": "0"
+            },
+            "Nile": {
+              "population": "622",
+              "foodUnmet": "180655126",
+              "ventureWorkers": "2"
+            }
+          }
+        },
+        {
+          "year": 20,
+          "population": "5959",
+          "food": {
+            "demand": "4912776000",
+            "harvest": "3066720533",
+            "consumed": "2519751551",
+            "unmet": "2393024449",
+            "discarded": "493609724",
+            "shortageTiles": 184,
+            "foodShortageDeaths": "231"
+          },
+          "rights": 28,
+          "deliveries": 14,
+          "totals": {
+            "workers": "245",
+            "wageKcal": "194040000",
+            "acquisitionKcal": "5544000",
+            "freightKcal": "55661760",
+            "quantity": "282"
+          },
+          "diagnostics": {
+            "owner-no-surplus": "3702",
+            "owner-no-route": "111",
+            "comparative-yield": "25176",
+            "site-food-secure": "346",
+            "margin": "95",
+            "funded": "245"
+          },
+          "regions": {
+            "Sahara": {
+              "population": "176",
+              "foodUnmet": "126186930",
+              "ventureWorkers": "0"
+            },
+            "Nile": {
+              "population": "550",
+              "foodUnmet": "76338554",
+              "ventureWorkers": "2"
+            }
+          }
+        }
+      ],
+      "comparison": {
+        "priorPopulation": 5961,
+        "newPopulation": 5959,
+        "shortageTilesPrior": 184,
+        "shortageTilesNew": 184,
+        "wageAndAcquisitionAndFreightKcal": "255245760",
+        "conclusion": "Real geography now supports concessions and payment despite cashless goods-market barriers; 282 lots delivered, 245 worker-years. At year 20 Nile target region 2 venture workers, Sahara target region zero. Comparative yield and no full-reserve surplus are major recorded rejection reasons; no claim of population recovery."
+      }
+    }
   }
 }
