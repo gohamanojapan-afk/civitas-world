@@ -46,7 +46,7 @@ export function planEntrepreneurStorage(world,stock,operations,household,food,qu
    const priority=Math.min(chosen.protectedGrain,annualNeed)
    if(priority<chosen.protectedGrain){
     const candidate=storageOrder({...input,leaseLimit:priority})
-    const order=merchantHarvestOrder({grain:k[2],residentStock:snap.food.get(id),annualNeed,leased:candidate.protectedGrain,capacity:candidate.capacity,owned:input.owned,capital:input.capital-candidate.spent+candidate.fee,reserve:input.reserve,workers:input.workers-candidate.built,rate:world.prototypeFoodCommerce.perWorkingAgeKcal,unmet:input.unmet,harvestQuote:merchantOptions.classRows.get(id).classes[2].quote,openingQuote:input.quote,priorQuote:t.regionalPriceEvidence?.foodQuote??input.quote,lossRate:climateFoodLossRates(t.foodClimate,p.storageFactor)[2],scale,baseLot:input.baseLot})
+    const order=merchantHarvestOrder({grain:k[2],residentStock:snap.food.get(id),annualNeed,leased:candidate.protectedGrain,capacity:candidate.capacity,owned:input.owned,observedSales:merchantOptions.openingRows?.get(id)?.quantity??0,capital:input.capital-candidate.spent+candidate.fee,reserve:input.reserve,workers:input.workers-candidate.built,rate:world.prototypeFoodCommerce.perWorkingAgeKcal,unmet:input.unmet,harvestQuote:merchantOptions.classRows.get(id).classes[2].quote,openingQuote:input.quote,priorQuote:t.regionalPriceEvidence?.foodQuote??input.quote,lossRate:climateFoodLossRates(t.foodClimate,p.storageFactor)[2],scale,baseLot:input.baseLot})
     if(order.quantity&&order.expectedProfit>chosen.fee-candidate.fee){
      const limit=Math.min(chosen.protectedGrain,Math.max(priority,Math.min(candidate.capacity-input.owned-order.quantity,k[2]-order.quantity)))
      const revised=storageOrder({...input,leaseLimit:limit})

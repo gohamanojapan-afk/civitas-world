@@ -5,7 +5,9 @@ import {count,fraction,finite,nonnegative} from '../engine/src/models/numeric.mj
 import {storedFoodRemaining} from '../engine/src/models/sm04.mjs'
 const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n))
 export function foodClimateReference(q){
- const temperatureC=finite(q.climate.annualTemperatureC,'food climate temperature'),precipitationMm=nonnegative(q.climate.annualPrecipitationMm,'food climate rainfall')
+ // Geography JSON can contain -0; normalize the physically identical zero
+ // before persisting in the checkpoint's lossless JSON subset.
+ const temperatureC=finite(q.climate.annualTemperatureC,'food climate temperature')||0,precipitationMm=nonnegative(q.climate.annualPrecipitationMm,'food climate rainfall')||0
  const moisture=clamp(precipitationMm/1500)
  const waterFraction=clamp((q.surfaceFractions?.oceanFraction??0)+(q.surfaceFractions?.lakeFraction??0))
  const river=!!q.hydrography?.riverIds?.length

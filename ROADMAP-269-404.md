@@ -1,6 +1,6 @@
 # Civitas — Integrated 269–404 roadmap
 
-Status: proposed sequence, subject to reconciliation with existing specifications. Current implementation: 269, both opening sales and closing procurement connected; real endogenous purchase, shared capacity and stress sale tested. Cost basis and broader validation pending.
+Status: proposed sequence, subject to reconciliation with existing specifications. Current implementation: 269, both opening sales and closing procurement connected; real endogenous purchase, shared capacity and stress sale tested. Historical cost accounting and matched 20-year sweeps connected; local demand limits exposed, unsold carryover replenishment constrained. Interregional sales and long full-world verification pending.
 
 ## Principles
 Conserve physical resources; distinguish ownership, location, financial claims and cash. Persistent identities, bounded information, heterogeneous preferences, learning and path dependence. Historical outcomes emerge rather than being scripted. Permit failure, dormancy, succession and abandonment. Aggregate households where appropriate without double counting individuals. Preserve deterministic seeds and legacy behavior.
@@ -161,6 +161,9 @@ Implementation, focused tests, physical and financial reconciliation, determinis
 - [x] Reconcile annual food and cash evidence for opening sales and harvest procurement.
 - [x] Track actual acquisition cost, realized inventory profit and write-down of spoiled inventory; weighted-average historical cost, unknown legacy stock, independent annual journal replay, working assets and checkpoint validation.
 - [x] Run 12-year controlled conservation and five-year empty-account legacy regression tests; additional matched scenarios and endogenous repeat sales remain to be tested.
+- [x] Matched 24 conditions, 20 years each, 960 arm-years; no natural local sales. Limit replenishment of unsold stock to observed actual sales; repeated purchases reduced from 17 to zero.
+- [ ] Enable merchant-owned stock sales to neighboring markets with genuine buyer funds and shared transport/labor, then verify endogenous repeat sales.
+- [ ] Full-world activation: 28,566-tile initialization validated after signed-zero normalization; annual and long-run validation pending.
 - [ ] Verify CI and Lab for latest revision.
 
 ## Emergence targets

@@ -12,8 +12,9 @@ import {planBudgetedMerchantProcurement} from './prototype-merchant-budget.mjs'
 import {planFundedMerchantHarvest} from './prototype-merchant-funded-harvest.mjs'
 import {prepareClassifiedMerchantSettlement} from './prototype-merchant-classified-settlement.mjs'
 
-export function merchantHarvestOrder({grain,residentStock,annualNeed,leased,capacity,owned,capital,reserve,workers,rate,unmet,harvestQuote,openingQuote,priorQuote,lossRate,scale,baseLot}){
+export function merchantHarvestOrder({grain,residentStock,annualNeed,leased,capacity,owned,capital,reserve,workers,rate,unmet,harvestQuote,openingQuote,priorQuote,lossRate,scale,baseLot,observedSales=null}){
  for(const [k,v] of Object.entries({grain,residentStock,annualNeed,leased,capacity,owned,capital,reserve,workers,rate,unmet,scale,baseLot}))count(v,k)
+ if(observedSales!==null)count(observedSales,'observed merchant sales')
  if(!rate||!scale||!baseLot||grain>residentStock)throw RangeError('merchant procurement inputs')
  // Lease allocation protects standard grain first. Preserve a full year
  // of resident nutrition even if next year's crop forecast is optimistic.
@@ -22,11 +23,15 @@ export function merchantHarvestOrder({grain,residentStock,annualNeed,leased,capa
  // Anchor next year's opening quotation to the observed opening price.
  // Use only already observed prior quote and closing stock coverage.
  const expectation=forecastMerchantQuote({currentQuote:openingQuote,history:[priorQuote],stockCoverage:residentStock/Math.max(1,annualNeed)})
- const result=planBudgetedMerchantProcurement({surplus,capital,reserve,capacity:free,occupied:0,handling,quote:harvestQuote,expectedQuote:expectation.expectedQuote,lossRate,scale,baseLot})
+ // Do not replenish unsold carryover purely because the indicative price
+ // implies a margin. Cap replenishment by actual current-season sales.
+ // A new merchant (or an entirely cleared stock) may still explore.
+ const marketableSurplus=owned&&observedSales!==null?Math.min(surplus,observedSales):surplus
+ const result=planBudgetedMerchantProcurement({surplus:marketableSurplus,capital,reserve,capacity:free,occupied:0,handling,quote:harvestQuote,expectedQuote:expectation.expectedQuote,lossRate,scale,baseLot})
  return {surplus,free,handling,expectedQuote:expectation.expectedQuote,expectedProfit:result.economics.expectedEconomicProfit,quantity:result.quantity,payment:result.payment,handlingWorkers:Math.ceil(result.quantity/rate),closing:count(owned+result.quantity,'closing merchant grain')}
 }
 
-export function planAnnualMerchantHarvest(world,stock,investment,classification,household,food,priceQuotes,classRows,dailyEnergy){
+export function planAnnualMerchantHarvest(world,stock,investment,classification,household,food,priceQuotes,classRows,dailyEnergy,openingRows=new Map()){
  const operations=[],rows=new Map()
  const preview=new ConservationLedger(stock)
  if(investment.operations.length)preview.commit('before-merchant-procurement',investment.operations)
@@ -36,6 +41,7 @@ export function planAnnualMerchantHarvest(world,stock,investment,classification,
   const id=t.id,a=investment.entrepreneurStorage.rows.get(id),l=household.get(id)
   if(!a.founded||!a.capacity||!l.remaining)continue
   const input={grain:(lots.get(id)??[])[2]??0,residentStock:snap.food.get(id),annualNeed:count(Math.ceil(snap.population.get(id)*dailyEnergy*360),'resident reserve'),leased:a.protectedGrain,capacity:a.capacity,owned:snap.food.get(merchantFoodId(id)),capital:snap.industrialInventory.get(entrepreneurId(id)),reserve:a.reserve,workers:l.remaining,rate,unmet:food.get(id).unmet,harvestQuote:classRows.get(id).classes[2].quote,openingQuote:priceQuotes.get(id).foodQuote,priorQuote:t.regionalPriceEvidence?.foodQuote??priceQuotes.get(id).foodQuote,lossRate:climateFoodLossRates(t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor)[2],scale,baseLot}
+  input.observedSales=openingRows.get(id)?.quantity??0
   const order=merchantHarvestOrder(input)
   if(!order.quantity)continue
   const plan=planFundedMerchantHarvest({tileId:id,merchantCapital:entrepreneurId(id),residentFood:id,residentCapital:'goods:'+id,procurement:{accepted:true,...order},capital:input.capital,reserve:input.reserve,availableLabor:l.remaining,requiredLabor:order.handlingWorkers,expenses:[]})
@@ -61,6 +67,7 @@ export function validateAnnualMerchantHarvest(world,snapshot,policy='legacy'){
   const e=t.merchantHarvestEvidence,l=t.localEconomyEvidence,r=t.entrepreneurEvidence,a=t.entrepreneurStorageEvidence
   if(!e){if(l?.merchantProcurement||r?.inventoryPurchases)throw RangeError('missing merchant harvest evidence');continue}
   if(policy!=='owned'||!world.year||e.year!==world.year||r?.foundingYear==null||!e.quantity)throw RangeError('merchant harvest policy')
+  if(e.observedSales!==undefined&&e.observedSales!==(t.merchantOpeningEvidence?.quantity??0))throw RangeError('merchant observed sales mismatch')
   const order=merchantHarvestOrder(e)
   const f=t.annualFoodEvidence,closingPop=snapshot.population.get(t.id)
   if(f.openingPopulation>0&&(e.annualNeed<Math.floor(Math.max(0,f.demand-1)*closingPop/f.openingPopulation)||e.annualNeed>Math.ceil(f.demand*closingPop/f.openingPopulation)))throw RangeError('merchant resident reserve evidence')
