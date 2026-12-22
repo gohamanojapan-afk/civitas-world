@@ -158,3 +158,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4a detached predator coupling implemented; 1000-year runs show positive predator density and trophic cascade under tested parameters, but large oscillations and finite-window timestep sensitivity remain. Next cycle analysis and carcass energy design; no production integration.
 
 7d-4b long-window cycle analysis executed; 52–67-year peak intervals at finest resolution, period differences under 1% between 192 and 768 steps/year, predator mean differences remain up to 4.61%. Next carcass energy and scavenging; initial-density and finite-area persistence gates remain open.
+
+7d-4b-2 optional predator interference, type III response and hunting energy cap implemented and compared; interference alone strongly reduces oscillations in tested setting. Hunting cap alone worsens oscillations. Next parameter sweep and environmental robustness before carcass expansion; no production integration.
