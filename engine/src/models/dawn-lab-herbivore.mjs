@@ -1,3 +1,4 @@
+import {energyDemography} from './dawn-lab-energy.mjs';
 // Detached herbivore prototype. Density: adult-equivalent animals/ha.
 // Plant and animal nitrogen conserved; respiration/energy not modeled as mass.
 export function herbivoreStep(s,p,dt){
@@ -25,11 +26,13 @@ export function herbivoreStep(s,p,dt){
  }
  const foodN=sum(eaten.map((x,i)=>x*q[i]));
  const nutrition=demand?Math.min(1,sum(eaten.map((x,i)=>x*quality[i]))/demand):0;
- const deaths=s.animals*(-Math.expm1(-(death+starvation*(1-nutrition))*dt));
- const births=Math.min((s.animals-deaths)*birth*nutrition*dt,foodN/bodyN);
+ const energy=p.energy?energyDemography({animals:s.animals,reserve:s.reserve??0,foodEnergy:sum(eaten.map((x,i)=>x*quality[i])),foodN},{...p,...p.energy},dt):null;
+ const deaths=energy?energy.deaths:s.animals*(-Math.expm1(-(death+starvation*(1-nutrition))*dt));
+ const births=energy?energy.births:Math.min((s.animals-deaths)*birth*nutrition*dt,foodN/bodyN);
  const animals=s.animals-deaths+births;
  const state={...s,animals,wasteN:s.wasteN+foodN-births*bodyN+deaths*bodyN};
+ if(energy)state.reserve=energy.reserve;
  keys.forEach((k,i)=>state[k]-=eaten[i]);
  const N=x=>sum(keys.map((k,i)=>x[k]*q[i]))+x.animals*bodyN+x.mineral+x.wasteN;
- return {state,eaten,nutrition,births,deaths,nResidual:N(s)-N(state)};
+ return {state,eaten,nutrition,births,deaths,energy,nResidual:N(s)-N(state)};
 }
