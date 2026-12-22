@@ -47,7 +47,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h-4 | All CI and Pages verified | Bone/antler and leather goods, tools, productivity and wear |
 | DC009h-5 | All CI and Pages verified | Processing vs raw transport, opportunity costs and specialization |
 | DC009h-6 | Six push workflows verified; Pages unconfirmed | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
-| DC009h-7a | Design and scoped audit recorded; full audit open | Continuous quantities, normalized units and equilibrium-first validation |
+| DC009h-7a | Core Dawn audit recorded; remaining adapters open | Continuous quantities, normalized units and equilibrium-first validation |
 | DC009h-7b | Open | Unit contracts and continuous numerical primitives |
 | DC009h-7c | Open | Parameter registry and reproducible experiment harness |
 | DC009h-7d | Open | Single-region vegetation, soil, herbivore and predator tests |
@@ -120,3 +120,5 @@ Scoped audit (not exhaustive): engine/src/models/numeric.mjs count rejects fract
 For each coefficient or interacting group: isolate one region or minimal connected regions; record units, range, evidence, dependencies and uncertainty; test fixed forcing, multiple initial states, seasonal cycles, shocks, timestep refinement and conservation ledgers; compare with independent observations where available. Distinguish numerical verification from empirical calibration. Allow extinction, non-equilibrium and alternative attractors when justified. Do not tune solely for human persistence. Gate integration on documented results; run matched 100/1000-year tests. Existing 300-year ecology and economic controls remain unchanged.
 
 DC009h-6 source 880c069a3d2d168a9c59956bd528abff7cc044a0: six successful push workflows (51052862536, 51052862485, 51052862547, 51052862532, 51052862483, 51052862558); Pages not independently confirmed.
+
+DC009h-7a core audit: [migration inventory and coefficient values](evaluation/dawn-parameter-lab-v1/README.md). Remaining adapters must be audited before migration; no engine changes in this step.
