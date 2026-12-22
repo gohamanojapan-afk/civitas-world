@@ -1,0 +1,2 @@
+# DC009a
+Provisional 90-day quarter: 2200 kcal and 3 L drinking water per person/day, 60% workers, 6 productive hours/day. 100 founders require 19.8 million kcal, 27000 L, with 32400 shared worker-hours. Ordered allocation is a planning primitive, not autonomous priority selection. Water suitability is not a volumetric supply; supply remains unknown. No fishing, resource debit, consumption, mortality or time advance yet. Reuses worker-day-budget.mjs. Run `node --test engine/tests/dawn-human-budget.test.mjs`.

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008h data generation and numerical CI passed; Pages 51032085162 passed on generated-data commit 424d752; browser ran before data existed, recheck pending",
-  "sourceCommit": "424d752336bff95a92141c360f3f092a7feb640c",
+  "status": "DC008h verified browser and Pages; DC009a human quarterly demand and shared labor planning implemented, CI pending",
+  "sourceCommit": "d2b400c5888a483c4295fa15dc6cfaa2d98f5733",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24194,7 +24194,7 @@
       }
     },
     "dawnLandscapeV2": {
-      "status": "DC008h generated data and Pages verified; browser recheck pending",
+      "status": "DC008h verified",
       "deathPerQuarter": 0.015,
       "seeds": [
         42,
@@ -24208,7 +24208,7 @@
         "DC008e",
         "DC008f"
       ],
-      "next": "DC009a after publication",
+      "next": "DC009b after DC009a CI",
       "pagesRun": 51032085162,
       "finalGuilds": [
         1136098,
@@ -24217,6 +24217,12 @@
         694,
         31
       ]
+    },
+    "dawnHumanBudget": {
+      "status": "implemented; CI pending",
+      "foodKcal": 19800000,
+      "waterLiters": 27000,
+      "workerHours": 32400
     }
   }
 }
