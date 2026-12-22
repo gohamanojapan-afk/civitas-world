@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009c dedicated CI and Pages verified; DC009d wildlife casualties implemented, CI pending",
-  "sourceCommit": "ff870e3a975b3c0fb87089b3448db36e2c89cbbd",
+  "status": "DC009d dedicated CI, ecology, browser and Pages verified; DC009e defense comparison implemented",
+  "sourceCommit": "bee719ef330a4010c091b3261b8821f915b034b8",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24238,8 +24238,12 @@
       "next": "DC009d"
     },
     "dawnWildlife": {
-      "status": "implemented; CI pending",
+      "status": "dedicated CI, ecology, browser and Pages verified",
       "next": "DC009e"
+    },
+    "dawnDefense": {
+      "status": "implemented; CI pending",
+      "next": "DC009f"
     }
   }
 }

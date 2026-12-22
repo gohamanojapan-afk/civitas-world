@@ -37,8 +37,8 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009a | Verified (CI 51034392815; Pages 51034389554) | Human food/water requirements and labor hours |
 | DC009b | Harvest CI and Pages verified; full numerical CI pending | Local hunting and gathering with actual resource debit; fishing added through restored DC008d |
 | DC009c | Dedicated CI and Pages verified | Food storage, consumption and spoilage |
-| DC009d | Implemented; CI pending | Wildlife encounters and injuries/deaths |
-| DC009e | Open | Guard labor, protective infrastructure and communal costs/benefits |
+| DC009d | Dedicated CI, ecology, browser and Pages verified | Wildlife encounters and injuries/deaths |
+| DC009e | Implemented; CI pending | Guard labor, protective infrastructure and communal costs/benefits |
 | DC009f | Open | Human births, deaths and demography |
 | DC009g | Open | Exploration and resource knowledge |
 | DC009h | Open | Expeditions, transport and return |

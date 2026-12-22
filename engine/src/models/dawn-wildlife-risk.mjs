@@ -8,11 +8,12 @@ export const wildlifeRisk=Object.freeze([
  Object.freeze({id:'lion-type',contact:.004,injury:.45,fatal:.15})
 ])
 // Competing risks: at most one disabling event per exposed worker per quarter.
-export function wildlifeCasualties({animals,areaKm2,workers,exposedHours,hoursPerWorker=540,injuryLostHours=120,random}){
+export function wildlifeCasualties({animals,areaKm2,workers,exposedHours,hoursPerWorker=540,injuryLostHours=120,protection=0,random}){
  count(workers,'workers');count(exposedHours,'exposure');count(hoursPerWorker,'worker hours');count(injuryLostHours,'injury hours');nonnegative(areaKm2,'area')
  if(animals.length!==wildlifeRisk.length||exposedHours>workers*hoursPerWorker||typeof random!=='function')throw Error('invalid exposure')
  animals.forEach(n=>count(n,'animals'))
- const rates=wildlifeRisk.map((g,i)=>areaKm2?animals[i]/areaKm2*g.contact:0)
+ fraction(protection,'protection')
+ const rates=wildlifeRisk.map((g,i)=>areaKm2?animals[i]/areaKm2*g.contact*(1-protection):0)
  const rate=rates.reduce((a,b)=>a+b,0),expectedContacts=rate*exposedHours
  const hazard=workers?expectedContacts/workers:0
  const disabling=rates.reduce((n,x,i)=>n+x*(wildlifeRisk[i].injury+wildlifeRisk[i].fatal),0)
