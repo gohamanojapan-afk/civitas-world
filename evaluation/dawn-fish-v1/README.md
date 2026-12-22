@@ -1,0 +1,2 @@
+# Restored DC008d
+Separate aquatic biomass checkpoint, 1200 quarters, 13 mapped wet patches. Water area proxy 5% of riparian land area, capacity 2000 kg/km² of proxy water, quarterly birth .45 and death .12, catch 1.2 kg/hour at capacity, 1000 kcal/kg landed biomass. All provisional, not mapped water surface or measured Nile fish yield. No migration, aquatic food web, species detail, water withdrawals or integrated clock. Fishing debits biomass and shares the same labor budget as hunting. No canonical terrestrial changes. Run `node scripts/run-dawn-fish.mjs`. CI pending.

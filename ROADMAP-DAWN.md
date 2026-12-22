@@ -24,7 +24,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 |---|---|---|
 | DC008b | Verified (DC008b) | Lion extinction diagnostics, mortality split and unchanged baseline replay |
 | DC008c | Verified (DC008c) | Lion parameter sensitivity; no forced survival |
-| DC008d | Deferred | Aquatic resources and fish reproduction |
+| DC008d | Implemented; CI pending | Aquatic resources and fish reproduction |
 | DC008e | Deferred | Crocodile and hippopotamus guilds |
 | DC008f | Deferred | Snake and hyena guilds and tests |
 | DC008g | Verified (CI 51031157149) | 457 tiles × 300 years, five existing guilds, approved lion quarterly natural mortality 1.5% |
@@ -35,7 +35,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | Unit | Status | Acceptance scope |
 |---|---|---|
 | DC009a | Verified (CI 51034392815; Pages 51034389554) | Human food/water requirements and labor hours |
-| DC009b | Implemented; CI pending | Local hunting and gathering with actual resource debit; fishing deferred with DC008d |
+| DC009b | Harvest CI and Pages verified; full numerical CI pending | Local hunting and gathering with actual resource debit; fishing added through restored DC008d |
 | DC009c | Open | Food storage, consumption and spoilage |
 | DC009d | Open | Wildlife encounters and injuries/deaths |
 | DC009e | Open | Guard labor, protective infrastructure and communal costs/benefits |
@@ -84,6 +84,6 @@ DC008b: [lion extinction diagnostics and replay](evaluation/dawn-lion-diagnostic
 DC008c: [lion parameter sensitivity, 22 matched runs](evaluation/dawn-lion-sensitivity-v1/README.md); reproduce with `node scripts/run-dawn-lion-sensitivity.mjs`. No canonical parameter or genesis changes.
 
 ## Deferred extensions (user decision)
-DC008d–f: aquatic resources/fish, crocodile/hippopotamus, snake/hyena and additional predators deferred, not cancelled. Revisit when ecological or gameplay needs justify them. Adopt lion natural mortality 0.015 per quarter for the new Dawn scenario, preserving the historical 0.03 control. This is provisional, not empirical calibration.
+DC008d restored for fishing. DC008e–f: crocodile/hippopotamus, snake/hyena and additional predators deferred, not cancelled. Revisit when ecological or gameplay needs justify them. Adopt lion natural mortality 0.015 per quarter for the new Dawn scenario, preserving the historical 0.03 control. This is provisional, not empirical calibration.
 
 Future live wildlife economy: capture with actual wild-stock depletion, live transport with feed/water and mortality, ownership and sale as live goods, arena demand (abstract), zoo establishment and operation with enclosure, staffing, welfare, maintenance and visitor revenue. No implementation yet; distinguish captive from wild stocks and avoid double counting. Link to DC010b and later trade/enterprise milestones.
