@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-2c mixed forage prototype implemented; CI and empirical calibration open",
-  "sourceCommit": "4ce9c52a85622b21bbd0148168429ed6d252cc86",
+  "status": "7d-2d isolated nitrogen cycle implemented; independent Python reproduction executed; CI and integration open",
+  "sourceCommit": "1f7abf45ca79d49f8fdbe62bc8673ec2867a4938",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-2c",
+    "stage": "DC009h-7d-2d",
     "status": "implemented-ci-pending",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify seasonal and mixed forage CI; independent seasonal observations and soil coupling before herbivores",
+    "next": "Verify outstanding CI; integrate shared mineral nitrogen with mixed forage and slow soil condition; retain empirical calibration gate",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
