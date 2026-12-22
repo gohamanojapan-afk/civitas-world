@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 269 IN PROGRESS: 24 matched twenty-year runs reveal no natural local sales; constrain replenishment to observed sales, 139 focused tests pass, full-world initial state validates. Neighboring market sale integration and annual full-world validation remain.",
-  "sourceCommit": "57a3277a0c4b07114d64c4c78ac80dca74f4f161",
+  "status": "Integrated 269 IN PROGRESS: detached multi-edge merchant sales, economic route search and classified funded settlement verified; 145 focused tests pass; annual integration, transit risk and full-world validation remain.",
+  "sourceCommit": "eb27e6a04fd5cba0bea9536d1207d3bad34102e2",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23703,9 +23703,9 @@
   },
   "merchantInventory": {
     "status": "partial",
-    "baseCommit": "57a3277a0c4b07114d64c4c78ac80dca74f4f161",
+    "baseCommit": "eb27e6a04fd5cba0bea9536d1207d3bad34102e2",
     "localFocusedTests": {
-      "passed": 139,
+      "passed": 145,
       "failed": 0
     },
     "verified": [
@@ -23725,20 +23725,23 @@
       "controlled year-four purchase and year-five stressed sale reconcile acquisition costs, spoilage, sales and funds; default 12-year Lab reconciles deteriorating stock at historical cost",
       "paired twenty-year controlled sweep: three seeds and eight starting conditions, 24 pairs, 960 simulated arm-years, physical/financial/accounting reconciliation; zero natural local sales, every 336 opening stock exposures had no local forecast deficit",
       "carryover replenishment limited to observed actual sales in both warehouse allocation and procurement; first purchase remains possible; repeated purchases fell from 17 to zero in matched comparison; historical evidence retains original replay semantics",
-      "real geography initialization on all 28,566 habitable tiles now passes portable validation after normalizing three signed-zero climate temperatures"
+      "real geography initialization on all 28,566 habitable tiles now passes portable validation after normalizing three signed-zero climate temperatures",
+      "detached remote sale planner uses admitted residual edge list, directional distance/terrain/road freight from existing corridor quote ingredients, economic cost bound and three minimum capacity bands; no fixed hop ceiling",
+      "eight-hop far market beats nearby bid on total net historical cost profit; alternate wider route, exhausted edge, missing cash, negative margin, unknown basis and intermediate double handling tested",
+      "detached classified ledger settlement transfers owned grain to remote buyer, net proceeds to merchant and freight to departure communities; edge and handling reservations, buyer demand/cash and physical/financial conservation tested without mutating original inputs"
     ],
     "remaining": [
-      "interregional owned stock sales through genuine residual route capacity, buyer budgets and labor; repeated endogenous sales without demand stress",
+      "connect detached remote planner and settlement to annual opening, shared transport and labor, household/regional food evidence and remote accounting journal; verify endogenous repeat sales",
+      "travel time, loss and information lag, capital horizon; benchmark full-world search and improve capacity bands",
       "annual and long-run full-world activation verification",
       "latest revision CI and Pages"
     ],
     "publication": "pending for this revision",
     "previousRevisionCI": {
-      "commit": "57a3277a0c4b07114d64c4c78ac80dca74f4f161",
-      "workflowRunsPassed": 10,
-      "workflowRunsPending": 1,
-      "pagesRun": 50943763738,
-      "status": "Pages success; numerical CI in progress at check"
+      "commit": "eb27e6a04fd5cba0bea9536d1207d3bad34102e2",
+      "workflowRunsPassed": 9,
+      "pagesRun": 50944787200,
+      "status": "success"
     },
     "openingTest": {
       "fixture": "controlled stock endowment to genuine year-four Lab merchant; demand stress next year; no endogenous procurement",
@@ -23810,6 +23813,32 @@
       "annualValidation": "pending",
       "script": "scripts/test-merchant-full-world.mjs",
       "initialIssue": "three climate temperature -0 values rejected by lossless JSON validation; normalized to 0"
+    },
+    "remoteMarket": {
+      "status": "detached executable candidate and classified settlement, not yet annual activation",
+      "provenance": [
+        "prototype-corridor-commerce.mjs corridorFreightQuotes",
+        "prototype-international.mjs harvestEdges/harvestHandling",
+        "prototype-food-commerce.mjs commerceDistanceKm and shared incident-leg handling",
+        "prototype-merchant-settlement.mjs and prototype-merchant-classified-settlement.mjs"
+      ],
+      "eightHopTest": {
+        "inventory": 100,
+        "historicalBasis": 100,
+        "remoteBid": 20,
+        "buyerPayment": 2000,
+        "freight": 800,
+        "merchantNetReceipt": 1200,
+        "expectedProfit": 1100,
+        "nearBid": 3,
+        "nearExpectedProfit": 100
+      },
+      "limitations": [
+        "static known bids and one immediate candidate settlement, no travel duration/spoilage/forecast",
+        "three volume bands, no guarantee of global capacity-optimal routes; per-origin exploration needs profiling",
+        "net freight receipt model and remote buyer counterparties not yet recognized by annual journal, so no annual activation",
+        "unknown acquisition cost ignored rather than assumed zero; liquidation later"
+      ]
     }
   }
 }
