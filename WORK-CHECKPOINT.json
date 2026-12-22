@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-2b seasonal forage prototype implemented; CI and independent calibration pending",
-  "sourceCommit": "7490ab87d29e5ebbadefcdd07bd87ca4f4208fc2",
+  "status": "7d-2c mixed forage prototype implemented; CI and empirical calibration open",
+  "sourceCommit": "4ce9c52a85622b21bbd0148168429ed6d252cc86",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-2b",
+    "stage": "DC009h-7d-2c",
     "status": "implemented-ci-pending",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify seasonal CI, compare independent seasonal observations, distinguish woody and herbaceous forage before herbivore coupling",
+    "next": "Verify seasonal and mixed forage CI; independent seasonal observations and soil coupling before herbivores",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
