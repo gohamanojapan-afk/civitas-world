@@ -1,3 +1,4 @@
+import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
 import {validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
 import {validateEntrepreneur} from './prototype-entrepreneur.mjs'
@@ -87,7 +88,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateEntrepreneurEquipment(world,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy')
  validateEntrepreneurStorage(world,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',before)
  const climate=climateOpening(world,before)
- const active=new Set([...before.population.keys(),...Array.from(before.food.keys()).filter(id=>state.scenario?.settings?.merchantInventoryPolicy!=='owned'||!id.startsWith('merchant-food:'))])
+ const merchantStocks=validateMerchantAccounts(before,world.tiles.map(t=>t.id),state.scenario?.settings?.merchantInventoryPolicy??'legacy')
+ const active=new Set([...before.population.keys(),...[...before.food.keys()].filter(id=>!merchantStocks.has(id))])
  if(!Array.isArray(requests)||requests.length!==active.size||!active.size)throw new RangeError('all active tiles required')
  const water=annualFarmWaterAllocations(world,environment.resources?.water,environment.farmWater??[])
  if([...water.keys()].some(id=>!active.has(id)))throw new RangeError('farm water requires active tile')

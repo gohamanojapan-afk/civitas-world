@@ -4,7 +4,7 @@
 // contracts yet. Quotes are indicative finished goods / M kcal (not sales).
 import {count} from '../engine/src/models/numeric.mjs'
 import {createFoodLotTracker,foodClasses} from './prototype-food-classification.mjs'
-import {residentFoodLossLots} from './prototype-food-climate.mjs'
+import {residentFoodLossLots,merchantFoodLossLots} from './prototype-food-climate.mjs'
 import {regionalPriceAfter,pricedFoodSettlement} from './prototype-regional-prices.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 const zeros=()=>Array(6).fill(0)
@@ -16,7 +16,12 @@ export function oneFoodLot(index,amount){if(!Number.isInteger(index)||index<0||i
 // Reconstruct those physical lots, leaving warehouse balances intact.
 function postSpoilage(world,ledger){
  const by=new Map(world.tiles.map(t=>[t.id,t])),c=world.prototypeFoodClassification
- const food=c.food.map(r=>{const loss=residentFoodLossLots(world,by.get(r.id),r.kcal);return {id:r.id,kcal:r.kcal.map((v,i)=>v-loss[i])}}).filter(r=>sum(r.kcal)>0)
+ const food=c.food.map(r=>{
+  const merchant=r.id.startsWith('merchant-food:'),tile=by.get(merchant?r.id.slice('merchant-food:'.length):r.id)
+  if(!tile)throw RangeError('unknown food owner')
+  const loss=merchant?merchantFoodLossLots(world,tile,r.kcal):residentFoodLossLots(world,tile,r.kcal)
+  return {id:r.id,kcal:r.kcal.map((v,i)=>v-loss[i])}
+ }).filter(r=>sum(r.kcal)>0)
  return createFoodLotTracker({prototypeFoodClassification:{version:1,food,inTransit:c.inTransit}},ledger)
 }
 function allocate(demand,indices,prior){

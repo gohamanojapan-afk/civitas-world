@@ -19,7 +19,7 @@ import {merchantVentureSettings,ventureInventoryEntries,reserveVentureWorkers} f
 import {seededScenarioDraw as draw} from './seeded-draw.mjs'
 import {createGeographyRuntime} from '../world/geography-runtime.mjs'
 import {createGeographyModelInputs} from '../world/geography-model-inputs.mjs'
-import {initializeMerchantCheckpoint,validateMerchantCheckpoint} from './prototype-merchant-checkpoint.mjs'
+import {initializeMerchantCheckpoint,validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
 import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {annualFoodPopulationProjection} from '../engine/src/models/food-population-connection.mjs'
 import {expectedBirths,allocatePopulation,stochasticPopulationRound} from '../engine/src/models/sm03.mjs'
@@ -210,7 +210,7 @@ export function planScenarioYear(state,geography){
  validateEntrepreneur(state.world,ledger,p.entrepreneurPolicy)
  validateEntrepreneurEquipment(state.world,p.entrepreneurEquipmentPolicy)
  validateEntrepreneurStorage(state.world,p.entrepreneurStoragePolicy,ledger)
- if(p.merchantInventoryPolicy==='owned')validateMerchantCheckpoint(state.ledgerCheckpoint,state.world.tiles.map(t=>t.id))
+ validateMerchantAccounts(ledger,state.world.tiles.map(t=>t.id),p.merchantInventoryPolicy)
  validateJobLots(state.world,ledger,p.jobLotPolicy)
  const climate=climateOpening(state.world,ledger)
  if(!!state.world.prototypeHouseholdEconomy!==(p.householdEconomyPolicy==='circulation'))throw new RangeError('scenario household economy mismatch')

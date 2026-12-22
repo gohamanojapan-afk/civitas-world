@@ -1,6 +1,6 @@
 # Civitas — Integrated 269–404 roadmap
 
-Status: proposed sequence, subject to reconciliation with existing specifications. Current implementation: 269, incomplete and not yet integration-tested.
+Status: proposed sequence, subject to reconciliation with existing specifications. Current implementation: 269, incomplete; account registration, classified opening spoilage and empty-account annual/save regression tested locally.
 
 ## Principles
 Conserve physical resources; distinguish ownership, location, financial claims and cash. Persistent identities, bounded information, heterogeneous preferences, learning and path dependence. Historical outcomes emerge rather than being scripted. Permit failure, dormancy, succession and abandonment. Aggregate households where appropriate without double counting individuals. Preserve deterministic seeds and legacy behavior.
@@ -154,6 +154,7 @@ Conserve physical resources; distinguish ownership, location, financial claims a
 Implementation, focused tests, physical and financial reconciliation, deterministic regression, integrated scenarios, CI and Lab/browser checks where relevant. Do not mark complete solely because code was committed.
 
 ## Current gate: 269
+- [x] Reconcile exact merchant food/clearing account identities at annual and checkpoint boundaries; five-year empty-account legacy regression and classified opening spoilage test.
 - [ ] Connect opening sales to annual planning and commit without duplicate spoilage.
 - [ ] Connect harvest procurement with real funding and labor.
 - [ ] Reconcile owned and leased warehouse capacity.

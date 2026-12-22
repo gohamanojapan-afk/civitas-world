@@ -1,3 +1,4 @@
+import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
 import {validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
 import {validateEntrepreneur} from './prototype-entrepreneur.mjs'
@@ -58,7 +59,11 @@ export function validateAnnualState(state){
  const ids=new Set()
  for(const t of world.tiles){if(typeof t.id!=='string'||!t.id||ids.has(t.id))throw new RangeError('invalid tile ID');ids.add(t.id);if(t.environment&&Object.hasOwn(t.environment,'fertility'))fraction(t.environment.fertility,'historical fertility');if(Object.hasOwn(t,'politicalFrontier'))fraction(t.politicalFrontier,'historical frontier');if(Object.hasOwn(t,'technologyAdoption')){if(!t.technologyAdoption||Array.isArray(t.technologyAdoption)||typeof t.technologyAdoption!=='object')throw new RangeError('invalid adoption state');for(const value of Object.values(t.technologyAdoption))fraction(value,'historical adoption')}}
  const ledger=ConservationLedger.restore(ledgerCheckpoint)
- const snap=ledger.snapshot(),active=new Set([...snap.population.keys(),...snap.food.keys()])
+ const snap=ledger.snapshot()
+ const merchantPolicy=state.scenario?.settings?.merchantInventoryPolicy??'legacy'
+ if(merchantPolicy==='owned'&&!world.prototypeEntrepreneurStorage)throw RangeError('merchant inventory requires storage')
+ const merchantStocks=validateMerchantAccounts(snap,[...ids],merchantPolicy)
+ const active=new Set([...snap.population.keys(),...[...snap.food.keys()].filter(id=>!merchantStocks.has(id))])
  validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
  validateClassifiedFoodMarket(world,state.scenario?.settings?.foodMarketPolicy)

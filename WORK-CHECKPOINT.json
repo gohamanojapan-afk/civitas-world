@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 268: privately financed grain warehouse construction and paid resident storage contracts; 68 focused tests, 9 paired 12-year sweeps passed locally; Lab/browser/Pages CI pending.",
-  "sourceCommit": "56187b2115e80de52743ed1dc5ccc84466ca38d2",
+  "status": "Integrated 269 IN PROGRESS: merchant account validation, classified market opening spoilage and five-year empty-account save/resume regression; 104 focused tests passed locally; opening/harvest settlement and capacity still pending.",
+  "sourceCommit": "2e518b6ac0952e5e8d23a270dc5af1ec06fdd38d",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23700,5 +23700,25 @@
     "publication": {
       "status": "pending"
     }
+  },
+  "merchantInventory": {
+    "status": "partial",
+    "baseCommit": "2e518b6ac0952e5e8d23a270dc5af1ec06fdd38d",
+    "localFocusedTests": {
+      "passed": 104,
+      "failed": 0
+    },
+    "verified": [
+      "exact owned stock and clearing namespaces and legacy rejection",
+      "merchant-grade opening climate loss reconstructed by classified food market",
+      "five-year empty merchant accounts plan/commit/save/resume matches legacy economy"
+    ],
+    "remaining": [
+      "actual opening merchant sale in annual planner and commit",
+      "harvest procurement with funding and labor",
+      "shared leased/owned warehouse capacity",
+      "annual capital and food evidence, nonzero-stock conservation, Lab and CI"
+    ],
+    "publication": "pending for this revision"
   }
 }
