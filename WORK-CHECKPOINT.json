@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-7 detached regeneration prototype executed",
-  "sourceCommit": "4def34f2c0204dae2fde804c32a090a0455e6905",
+  "status": "7d-4b-8 trait sensitivity and harvest controls executed",
+  "sourceCommit": "b710307fc3a5223448eab5f1c4ce826c853739f0",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-7",
+    "stage": "DC009h-7d-4b-8",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; growth and reserve allocation sweep, matched drought controls, harvest and productivity matching before trophic integration",
+    "next": "Quantify cumulative export and recovery time, delayed recycling, matched drought controls and productivity matching before trophic integration",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
