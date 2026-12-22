@@ -174,3 +174,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b-8 trait sweep and harvest/recycling controls executed; dry climate persistence depends on allocation and growth, moderate export can impair recovery more than extreme demand. Next quantify cumulative export, delayed recycling and matched drought/productivity controls before trophic integration.
 
 7d-4b-9 cumulative export, delayed recycling and matched drought recovery executed. Next productivity matching and detached trophic integration; empirical calibration and finite-area persistence remain open.
+
+7d-4b-10 detached grass-only regeneration/herbivore coupling implemented and compared to legacy. Plant-only shoot production matched to 91%, not exact. Next predator coupling and tests, climate and edible supply sensitivity before carcass expansion.
