@@ -26,3 +26,21 @@ Scope: inspected Dawn ecology, landscape, population, harvest, food, processing,
 
 ## Acceptance and open work
 No engine change or numerical experiment in this audit. Remaining callers (wildlife, human budget, patch movement, aquatic, carcass and save/load adapters) require inventory before their respective migration. Each model must retain its legacy replay and use a versioned continuous contract. For time conversion, a probability p per interval becomes 1-(1-p)^(dt/interval); do not treat all probabilities as linear rates. Scale physical mass, energy, population and labor together. Healthy desert is a valid baseline; no target population or forced survival. Compare fixed and seasonal forcing, initial states, perturbations, timestep convergence and conservation; empirical calibration is separate.
+
+## Supplemental audit — movement, exposure, fish and checkpoint boundaries
+
+| Source | Finding | Required migration |
+|---|---|---|
+| engine/src/models/dawn-human-budget.mjs; worker-day-budget.mjs | floor workers; integer person-days, hours, requests and work lots | fractional aggregate labor; retain discrete job events only where modeled explicitly |
+| engine/src/models/dawn-wildlife-risk.mjs | integer workers/animals/exposure; loops over workers to sample competing risks; already reports expected injuries/deaths | use expected competing-risk flows in aggregate mode, preserve sampled legacy mode; scale density and contact units jointly |
+| controller/dawn-landscape.mjs | stochastic rounded movement and transit deaths; exact integer equality ledger; integer state and founder validation | simultaneous continuous flows, bounded outgoing stock, scale-aware residual tolerance; version checkpoints |
+| controller/dawn-habitat-patches.mjs | continuous area/capacity, integer year loop | retain discrete loop and area closure; distinguish inactive residual from degraded habitat |
+| engine/src/models/dawn-fish.mjs; controller/dawn-fish.mjs | continuous fish biomass, births/deaths and exponential catch; integer effort; checkpoint requires identical patch IDs and capacity | preserve continuous biomass, allow fractional effort; version checkpoint units and preserve geographic identity |
+| engine/src/models/dawn-carcass.mjs | integer heads before mass conversion | continuous harvest-equivalent mass with explicit conversion; conserve all outputs |
+| engine/src/models/dawn-exploration.mjs | ceil survey labor; integer quarter/observation age | fractional aggregate survey labor; retain quarter index; confidence half-life in physical time |
+| controller/dawn-human-harvest.mjs; dawn-fish.mjs | sequential allocation by tribe ID | test ordering bias and shared resource competition before integration |
+| controller/dawn-food.mjs | detached transaction, does not advance ecology/demography | integrated clock must settle each flow exactly once |
+
+Additional actual provisional coefficients: human baseline 2200 kcal/person/day, 3 L/person/day, 6 work hours/day, 90 days/quarter; fish water area fraction .05, capacity 2000 kg/km² water, birth .45 and death .12 per quarter, catch 1.2 kg/hour, energy 1000 kcal/kg; landscape movement .10 herbivore/.15 carnivore times advantage, transit loss .005 within tile/.03 across tiles; knowledge half-life four quarters, survey hours ceil(40+8 sqrt(areaKm²)). Fish capacity currently requires river-bank kind even if lake flag is present: audit lake-margin exclusion as a separate model behavior, not a unit conversion.
+
+Checkpoint contract: keep legacy integer schema and frozen replay. New aggregate schema must store unrounded finite nonnegative values, explicit schema and unit version, time index, parameter set, geography identity and any stochastic state. Test JSON roundtrip and split-run equivalence before adoption. Current landscape and fish validators inspected; actual full save/load adapter and browser roundtrip not yet inspected or tested. No claim of repository-wide coverage. Core Dawn audit is sufficient to design isolated primitives; remaining adapters are integration gates, not permission to migrate legacy state.
