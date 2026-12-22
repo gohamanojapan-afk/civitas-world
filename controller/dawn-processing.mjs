@@ -1,10 +1,10 @@
 import {settleProcessing} from '../engine/src/models/dawn-processing.mjs'
 import {loadMaterials} from '../engine/src/models/dawn-carcass.mjs'
 // A detached site transaction. Caller supplies an exclusive labor allocation and debited harvest receipts.
-export function processHuntingSite({site,rows=[],hours,days,build=false,maintain=true}){
+export function processHuntingSite({site,rows=[],hours,days,build=false,investment,maintain=true}){
  const arrivals=rows.filter(r=>r.carcass).map(r=>({meatKg:r.carcass.meatKg,meatKcal:r.kcal,materials:r.carcass.materials}))
- const result=settleProcessing({opening:site.inventory,facility:site.facility,arrivals,hours,days,build,maintain})
- return {...result,site:{...site,facility:result.facility,inventory:result.closing}}
+ const result=settleProcessing({opening:site.inventory,facility:site.facility,capital:site.capital,investment,arrivals,hours,days,build,maintain})
+ return {...result,site:{...site,facility:result.facility,capital:result.capital,inventory:result.closing}}
 }
 // Dried meat first, then fresh meat, then materials. Debit the site stock on dispatch.
 export function dispatchSiteCargo(site,capacityKg){

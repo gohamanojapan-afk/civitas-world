@@ -1,0 +1,22 @@
+name: Dawn capital experiment
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-capital.mjs'
+      - 'engine/src/models/dawn-processing.mjs'
+      - 'controller/dawn-processing.mjs'
+      - 'controller/dawn-chain.mjs'
+      - 'engine/tests/dawn-capital.test.mjs'
+      - 'scripts/run-dawn-chain.mjs'
+      - '.github/workflows/dawn-capital.yml'
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engine/tests/dawn-capital.test.mjs engine/tests/dawn-processing.test.mjs engine/tests/dawn-chain.test.mjs
+      - run: node scripts/run-dawn-chain.mjs

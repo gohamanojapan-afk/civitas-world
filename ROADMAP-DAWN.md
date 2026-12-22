@@ -14,7 +14,7 @@ A human-free ecological spin-up precedes the Nile-only human genesis in the appr
 | DC007 | Prototype data/observer implemented | Annual totals, 25-year map frames, exact ecology checkpoint/resume, six layers and browser controls; interactive CI pending. Biological calibration and climate trend remain open. |
 | DC008 | Provisional genesis verified | Add one 100-person aggregate founder tribe at known Nile-valley river patch after 300-year D state, unchanged natural state, no human years or fabricated stock. |
 
-## Revised implementation sequence (39 units; 37 prioritized, 2 deferred)
+## Revised implementation sequence (40 units; 38 prioritized, 2 deferred)
 
 One unit per development iteration: implement, test, run a scoped experiment, update checkpoint, commit and verify Pages deployment. Preserve prior controls. Coefficients remain provisional; natural security demand should emerge from actual losses and willingness to pay, not scripted occupations. A unit can be split if validation exceeds the available budget.
 
@@ -45,7 +45,8 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h-2 | Dedicated, harvest, expedition, ecology, browser and Pages verified | Carcass disassembly, meat and nonfood materials, mass and cargo conservation |
 | DC009h-3 | All CI and Pages verified | On-site processing, drying, weight reduction, processing facilities and labor |
 | DC009h-4 | All CI and Pages verified | Bone/antler and leather goods, tools, productivity and wear |
-| DC009h-5 | Implemented; CI pending | Processing vs raw transport, opportunity costs and specialization |
+| DC009h-5 | All CI and Pages verified | Processing vs raw transport, opportunity costs and specialization |
+| DC009h-6 | Implemented; CI pending | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
 | DC009i | Open | New settlements, tribal fission and migration |
 | DC009j | Open | 100-year integrated human experiment and visualization |
 

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h-4 all CI and Pages verified; DC009h-5 integrated chain implemented; CI pending",
-  "sourceCommit": "4b736ffa70b8247bc4bc2a58fc878c202af0e7bb",
+  "status": "DC009h-5 all CI and Pages verified; DC009h-6 continuous capital implemented; CI pending",
+  "sourceCommit": "0d3bd302504ad740b056c6590d05b921f1bdfa01",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24270,6 +24270,10 @@
       "next": "DC009h-5"
     },
     "dawnChain": {
+      "status": "all CI and Pages verified",
+      "next": "DC009i"
+    },
+    "dawnCapital": {
       "status": "implemented; CI pending",
       "next": "DC009i"
     }
