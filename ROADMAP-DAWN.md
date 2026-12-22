@@ -136,3 +136,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-2b seasonal live/dead forage prototype and tests implemented (7490ab87d29e5ebbadefcdd07bd87ca4f4208fc2); Sahel literature comparison and Python reproduction recorded. Independent seasonal fit, woody vegetation, Nile/desert calibration and soil coupling remain open. No legacy changes.
 
 7d-2c mixed forage kernel and tests committed; independent Python reproduction confirms bounded seasonal stocks and biomass ledger. Independent observations and soil coupling remain gates. Next verify CI and compare seasonal field data before herbivores.
+
+7d-2d isolated nitrogen-limited grass/litter/mineral cycle implemented and independently reproduced in Python; mixed forage and slow soil coupling, empirical calibration and CI remain open. Test commit 1f7abf45ca79d49f8fdbe62bc8673ec2867a4938.
