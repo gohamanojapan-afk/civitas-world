@@ -160,3 +160,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b long-window cycle analysis executed; 52–67-year peak intervals at finest resolution, period differences under 1% between 192 and 768 steps/year, predator mean differences remain up to 4.61%. Next carcass energy and scavenging; initial-density and finite-area persistence gates remain open.
 
 7d-4b-2 optional predator interference, type III response and hunting energy cap implemented and compared; interference alone strongly reduces oscillations in tested setting. Hunting cap alone worsens oscillations. Next parameter sweep and environmental robustness before carcass expansion; no production integration.
+
+7d-4b-3 climate sweep: tested interference >=20 reduces oscillations in three seasonal climates; 30 recovers long-window mean after five dry years. Dry climate at 20 shows low prey regime; refine transition and initial conditions before selecting coefficients. No runtime changes.
