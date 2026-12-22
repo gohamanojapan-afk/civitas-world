@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-3b coupled ecosystem and 100-year ledger test committed; execution pending",
-  "sourceCommit": "ae675b5c028d9b51b427dd8656c809f0f1f0b146",
+  "status": "7d-3c independent numerical experiment executed; coexistence not established",
+  "sourceCommit": "04821b48f152f39409a3fbad87b9e394c051a1a1",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-3b",
-    "status": "implemented-ci-pending",
+    "stage": "DC009h-7d-3c",
+    "status": "validation-failed",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; run matched initial animal density and time-step experiments for 100 and 1000 years; assess seasonal survival and calibration before predators",
+    "next": "Verify CI and exact repository experiment; diagnose mature vegetation low-density invasion, seasonal nutrition and diet selection; consider energy reserves before predator coupling",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
