@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC001–004 five closed Nile–Sahara tiles, 300 years and three matched-density arms, 128 focused tests passed; DC005 migration and full-scope spin-up open; frozen economic control unchanged.",
-  "sourceCommit": "d1d9a00ba75a6bf3cb14d0286f844215ed2ee7ce",
+  "status": "DC004b/c local habitat patches verified on the same five tiles for 300 years, three matched density arms and explicit 0.1% oasis sensitivity; 135 focused tests passed. DC005 patch/tile mobility and landscape spin-up remain; frozen controls unchanged.",
+  "sourceCommit": "dd46318d573f1979ff89f6cb0fa683eece72d039",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24049,6 +24049,26 @@
       "newTestsPassed": 7,
       "focusedTestsPassed": 128,
       "historySha256": "3b716e0db547cf761b82426f2152b4881edffd506478e44f98103b014cd66f0a"
+    },
+    "dawnHabitatPatches": {
+      "status": "DC004b/c sample verified; localized river/lake margin, rain-fed, inactive residual; no movement or real oasis data",
+      "evaluation": "evaluation/dawn-habitat-patches-v1",
+      "sampleTiles": 5,
+      "years": 300,
+      "seed": 42,
+      "seedScales": [
+        0.5,
+        1,
+        2
+      ],
+      "localizedArms": 15,
+      "hypotheticalOasisArms": 3,
+      "hypotheticalOasisTile": "hex:25515",
+      "hypotheticalOasisFraction": 0.001,
+      "newTestsPassed": 7,
+      "focusedTestsPassed": 135,
+      "historySha256": "e4565924335496d0aa9283e27967ff7111a8049b7b2298cb6cd57b90d185a551",
+      "baselineSha256": "62e5e1250d38c64afd4de7442a3a17e7875200ec6499170cace73baa35e9d782"
     }
   }
 }
