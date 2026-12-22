@@ -1,5 +1,6 @@
 import {planDawnHumanQuarter} from './dawn-human-budget.mjs'
 import {validateDawnState} from './dawn-landscape.mjs'
+import {butcherCarcass} from '../engine/src/models/dawn-carcass.mjs'
 import {guilds} from './dawn-ecology.mjs'
 import {huntYield,gatherYield} from '../engine/src/models/dawn-human-harvest.mjs'
 // Provisional coefficients; no fishing, remote trips, storage, consumption or clock advance.
@@ -30,7 +31,7 @@ export function harvestDawnQuarter(land,genesis,{requestsByTribe={}}={}){
     heads=huntYield({stock:nature.animals[i][c.index],areaKm2,hours:a.allocated,...c})
     nature.animals[i][c.index]-=heads;kg=heads*guilds[c.index].carcassKg
    }
-   rows.push({activity:a.id,hours:a.allocated,heads,kg,kcal:kg*c.kcalPerKg})
+   rows.push({activity:a.id,hours:a.allocated,heads,kg,kcal:kg*c.kcalPerKg,...(a.id==='forbs'?{}:{carcass:butcherCarcass({activity:a.id,heads,meatKgPerHead:guilds[c.index].carcassKg})})})
   }
   const foodKcal=rows.reduce((n,x)=>n+x.kcal,0)
   receipts.push({id:p.id,patchId:p.patchId,rows,foodKcal,requiredKcal:p.foodKcal,coverage:p.foodKcal?foodKcal/p.foodKcal:0,remainingHours:p.work.remaining})

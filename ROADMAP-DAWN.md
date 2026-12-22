@@ -14,7 +14,7 @@ A human-free ecological spin-up precedes the Nile-only human genesis in the appr
 | DC007 | Prototype data/observer implemented | Annual totals, 25-year map frames, exact ecology checkpoint/resume, six layers and browser controls; interactive CI pending. Biological calibration and climate trend remain open. |
 | DC008 | Provisional genesis verified | Add one 100-person aggregate founder tribe at known Nile-valley river patch after 300-year D state, unchanged natural state, no human years or fabricated stock. |
 
-## Revised implementation sequence (35 units)
+## Revised implementation sequence (39 units; 37 prioritized, 2 deferred)
 
 One unit per development iteration: implement, test, run a scoped experiment, update checkpoint, commit and verify Pages deployment. Preserve prior controls. Coefficients remain provisional; natural security demand should emerge from actual losses and willingness to pay, not scripted occupations. A unit can be split if validation exceeds the available budget.
 
@@ -41,7 +41,11 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009e | Implemented; CI pending | Guard labor, protective infrastructure and communal costs/benefits |
 | DC009f | Open | Human births, deaths and demography |
 | DC009g | Open | Exploration and resource knowledge |
-| DC009h | Open | Expeditions, transport and return |
+| DC009h | Dedicated, numerical, ecology CI and Pages verified; browser pending | Expeditions, transport and return |
+| DC009h-2 | Implemented; CI pending | Carcass disassembly, meat and nonfood materials, mass and cargo conservation |
+| DC009h-3 | Open | On-site processing, drying, weight reduction, processing facilities and labor |
+| DC009h-4 | Open | Bone/antler and leather goods, tools, productivity and wear |
+| DC009h-5 | Open | Processing vs raw transport, opportunity costs and specialization |
 | DC009i | Open | New settlements, tribal fission and migration |
 | DC009j | Open | 100-year integrated human experiment and visualization |
 
