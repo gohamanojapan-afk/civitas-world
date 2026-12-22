@@ -1,7 +1,7 @@
 name: Numerical engine tests
 on:
   push:
-    paths: ['engine/**', 'controller/**', 'codex/src/**', 'world/*.mjs', 'world/scenarios/**', 'scripts/audit-nile-sahara-scope.mjs', '.github/workflows/numerical-engine.yml']
+    paths: ['engine/**', 'controller/**', 'codex/src/**', 'world/*.mjs', 'world/scenarios/**', 'scripts/audit-nile-sahara-scope.mjs', 'scripts/run-nile-sahara-control.mjs', 'evaluation/nile-sahara-control-v1/**', '.github/workflows/numerical-engine.yml']
   workflow_dispatch:
 jobs:
   test:

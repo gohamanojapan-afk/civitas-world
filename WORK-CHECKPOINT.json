@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS002 revision: user approved contiguous 457-cell envelope (197 local + 260 missing; previous 216 diagnostic); fixed scope and initialization/checkpoint tested; NS004-006 open; prior browser CI and Pages passed.",
-  "sourceCommit": "4efedb9223db8603e4bbb6701648f126b060d952",
+  "status": "457-tile pre-NS004 control frozen: exact release-v2 settings, seed 42, 20 years, 45,700 to 9,649 population; food/purchasing power/population audits and exact replay passed; NS004-006 open.",
+  "sourceCommit": "4bf0997baee1dc8d8aa5ed64d27f2f0d53df29af",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23935,9 +23935,26 @@
       "componentCount": 1,
       "removedExternalGenesis": 6,
       "initialPopulation": 45700,
-      "actualAnnualRun": false
+      "actualAnnualRun": true
     },
     "browserFix": "Node-only codec isolated; prior CI 50958739239 and Pages 50958737066 succeeded.",
-    "scopeRegressionTestsPassed": 69
+    "scopeRegressionTestsPassed": 69,
+    "control": {
+      "path": "evaluation/nile-sahara-control-v1",
+      "sourceRevision": "4bf0997baee1dc8d8aa5ed64d27f2f0d53df29af",
+      "seed": 42,
+      "years": 20,
+      "populationStart": 45700,
+      "populationEnd": 9649,
+      "cumulativeUnmetKcal": 305870271717,
+      "year20UnmetKcal": 5647867594,
+      "year20StockKcal": 2981864667,
+      "cumulativeImportKcal": 96506566,
+      "serviceContracts": 0,
+      "jobLotContracts": 0,
+      "tileYearRows": 9597,
+      "replayExact": true,
+      "finalCheckpointSha256": "85803e38594bdbb5fc0fafe7da2ec14886b7084a5cf481de0972c046a4dca56b"
+    }
   }
 }

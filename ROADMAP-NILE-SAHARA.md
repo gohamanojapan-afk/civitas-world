@@ -13,7 +13,7 @@ Companion to NILE-SAHARA-FIRST-RELEASE.md. The global ROADMAP-269-404.md remains
 ## Phase 0 — baseline and scope
 NS001 **Complete:** inventory existing implementations and tests; distinguish isolated helpers from annual integration (NILE-SAHARA-LABOR-BASELINE.md).
 NS002 **Complete (provisional configuration):** fixed 457-tile connected scope, local genesis only, explicit relative calendar and population/technology assumptions. See NILE-SAHARA-SCOPE.md; actual settlement and water calibration remain NS009–011.
-NS003 **Baseline complete:** four-region synthetic matched fixture, conservation and deterministic replay tests; stressed variants and performance targets remain for NS008/NS031.
+NS003 **Baseline complete:** four-region synthetic matched fixture, conservation and deterministic replay tests; stressed variants and performance targets remain for NS008/NS031. User-requested pre-NS004 457-tile 20-year frozen control: evaluation/nile-sahara-control-v1 (seed 42; no model changes).
 Gate: reproducible baseline and explicit scenario configuration.
 
 ## Phase 1 — labor circulation (first implementation priority)
