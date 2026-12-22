@@ -1,0 +1,2 @@
+import {settleProcessing} from '../engine/src/models/dawn-processing.mjs'
+for(const kg of [0,100,400])for(const mode of ['raw','manual','build','existing']){const a=settleProcessing({opening:{freshKg:kg,freshKcal:kg*1400,materials:{wood:100}},hours:mode==='raw'?0:160,build:mode==='build',facility:mode==='existing',days:4});console.log(JSON.stringify({kg,mode,processedKg:a.processedKg,usedHours:a.usedHours,woodUsed:a.woodUsed,closingKg:a.closing.freshKg+a.closing.dryKg,closingKcal:a.closing.freshKcal+a.closing.dryKcal}))}

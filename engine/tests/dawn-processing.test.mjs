@@ -1,0 +1,9 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {settleProcessing} from '../src/models/dawn-processing.mjs'
+import {processHuntingSite,dispatchSiteCargo} from '../../controller/dawn-processing.mjs'
+const opening={freshKg:100,freshKcal:140000,materials:{wood:100}}
+test('manual drying conserves mass and energy and reduces spoilage',()=>{const a=settleProcessing({opening,hours:0,days:4}),b=settleProcessing({opening,hours:100,days:4});assert.equal(b.processedKg,100);assert.ok(b.closing.dryKg<35);assert.ok(b.closing.dryKcal>a.closing.freshKcal);assert.ok(Math.abs(b.massResidual)<1e-8);assert.ok(Math.abs(b.energyResidual)<1e-8)})
+test('optional facility costs and unfunded construction',()=>{const a=settleProcessing({opening,hours:160,build:true,days:0});assert.equal(a.built,true);assert.equal(a.woodUsed,84);assert.equal(a.usedHours,157);assert.equal(a.processedKg,100);const b=settleProcessing({opening:{...opening,materials:{}},hours:160,build:true});assert.equal(b.facility,false);assert.equal(b.woodUsed,0)})
+test('maintenance and idle facility',()=>{const a=settleProcessing({opening:{materials:{wood:4}},facility:true,hours:12});assert.equal(a.active,true);assert.equal(a.processedKg,0);assert.equal(a.usedHours,12);assert.equal(a.woodUsed,4);assert.equal(settleProcessing({opening,facility:true,maintain:false,hours:10}).processedKg,10)})
+test('site arrivals and dispatch debit stock without mutation',()=>{const site={id:'x',facility:false,inventory:{materials:{wood:100}}},a=processHuntingSite({site,rows:[{carcass:{meatKg:100,materials:{hide:20}},kcal:140000}],hours:100,days:0});const b=dispatchSiteCargo(a.site,40);assert.equal(b.cargo.delivered.dry,35);assert.equal(b.cargo.delivered.hide,5);assert.equal(b.site.inventory.materials.hide,15);assert.equal(b.deliveredKcal,112000);assert.equal(a.site.inventory.dryKg,35);assert.equal(site.inventory.materials.wood,100)})

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h dedicated, numerical, ecology CI and Pages verified; DC009h-2 carcass materials implemented; CI pending",
-  "sourceCommit": "a73d671a9477c02b71ea0401662aa2e73d3b01a8",
+  "status": "DC009h-2 dedicated, harvest, expedition, ecology, browser and Pages verified; DC009h-3 site processing implemented; CI pending",
+  "sourceCommit": "e81cc52979d5030a62a71f23d03e99042702c29b",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24258,8 +24258,12 @@
       "next": "DC009i"
     },
     "dawnCarcass": {
-      "status": "implemented; CI pending",
+      "status": "dedicated, harvest, expedition, ecology, browser and Pages verified",
       "next": "DC009h-3"
+    },
+    "dawnProcessing": {
+      "status": "implemented; CI pending",
+      "next": "DC009h-4"
     }
   }
 }
