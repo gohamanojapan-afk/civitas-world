@@ -144,3 +144,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-3a detached herbivore intake, nutrition-dependent demography and nitrogen return kernel committed. Tests added; CI pending. Integrated edible litter separation and waste mineralization remain prerequisites for coupled seasonal experiments. Parameters illustrative, no energy or animal mass ledger yet.
 
 7d-3b edible grass litter separation, bounded intake redistribution and coupled waste nitrogen mineralization committed; 100-year ledger test ae675b5c028d9b51b427dd8656c809f0f1f0b146. Execution and matched 100/1000-year density/refinement experiments pending. Legacy engine unchanged; empirical calibration and endogenous soil feedback open.
+
+7d-3c independent Node matched-density experiment executed: all positive initial densities approach zero at both resolutions. Diagnose low-density invasion and seasonal diet/energy before predator coupling. No coefficient tuning; repository script and CI pending verification.
