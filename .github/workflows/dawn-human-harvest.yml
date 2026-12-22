@@ -1,0 +1,20 @@
+name: Dawn human harvest experiment
+on:
+  push:
+    paths:
+      - 'controller/dawn-human-harvest.mjs'
+      - 'engine/src/models/dawn-human-harvest.mjs'
+      - 'engine/tests/dawn-human-harvest.test.mjs'
+      - 'scripts/run-dawn-human-harvest.mjs'
+      - '.github/workflows/dawn-human-harvest.yml'
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engine/tests/dawn-human-harvest.test.mjs
+      - run: node scripts/run-dawn-human-harvest.mjs

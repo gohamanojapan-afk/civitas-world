@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008h verified browser and Pages; DC009a human quarterly demand and shared labor planning implemented, CI pending",
-  "sourceCommit": "d2b400c5888a483c4295fa15dc6cfaa2d98f5733",
+  "status": "DC009a all CI and Pages passed; DC009b detached local harvest transaction implemented, CI pending",
+  "sourceCommit": "44bfa214e63a66823471814361192895abfa63b3",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24219,10 +24219,15 @@
       ]
     },
     "dawnHumanBudget": {
-      "status": "implemented; CI pending",
+      "status": "verified",
       "foodKcal": 19800000,
       "waterLiters": 27000,
       "workerHours": 32400
+    },
+    "dawnHumanHarvest": {
+      "status": "implemented; CI pending",
+      "scope": "local hunt and forb gathering; no fish or clock advance",
+      "next": "DC009c"
     }
   }
 }
