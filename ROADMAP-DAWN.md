@@ -150,3 +150,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-3d opt-in quality-first feeding with density access implemented; actual JS isolate invasion experiment demonstrates positive 1000-year persistence at K0/10/50, baseline declines. Seasonal minima, initial density sensitivity, energy and empirical calibration remain open before predators.
 
 7d-3e matched mature initial densities converge under K10; five-year drought recovery demonstrated by year1000; K100 near-boundary timestep sensitivity remains. Next energy budget and boundary refinement before predators. No coefficient changes.
+
+7d-3f opt-in energy budget and reserve experiment implemented; 300-year comparisons and energy/N ledgers verified in JS isolate. Native CI and empirical calibration pending. Next survival boundary refinement and predator coupling design.
