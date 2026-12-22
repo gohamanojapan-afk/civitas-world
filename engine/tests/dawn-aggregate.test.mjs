@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {quantity,intervalLoss,transfer,populationFlow,unitContract,convertQuantity,balanced,checkpoint} from '../src/models/dawn-aggregate.mjs';
+const close=(a,b)=>assert.ok(Math.abs(a-b)<=1e-12*Math.max(Math.abs(a),Math.abs(b)),`${a} != ${b}`);
+test('tiny quantities and invalid inputs',()=>{assert.equal(quantity(1e-20),1e-20);for(const x of [-1,NaN,Infinity,'1'])assert.throws(()=>quantity(x));});
+test('population ledger',()=>{const p=populationFlow(.003,.0002,.0001);close(p,.0031);assert.ok(balanced(.003,.0002,.0001,p));assert.throws(()=>populationFlow(.1,0,.2));});
+test('transfer bounded and conserved',()=>{for(const s of [0,1e-20,.4,100]){const t=transfer(s,s*2,.03);assert.ok(balanced(s,0,t.received+t.loss,t.remaining));assert.equal(t.remaining,0);}});
+test('interval subdivision',()=>{for(const p of [0,.005,.25,1]){let s=1;for(let i=0;i<4;i++)s*=1-intervalLoss(p,.25);close(s,1-p);}assert.equal(intervalLoss(1,0),0);});
+test('normalized scales preserve physical population food and labor',()=>{const a=unitContract({peoplePerPU:1,kcalPerPersonYear:803000,workHoursPerPersonYear:1296}),b=unitContract({peoplePerPU:10000,kcalPerPersonYear:803000,workHoursPerPersonYear:1296});for(const k of ['peoplePerPU','kcalPerFU','hoursPerLU']){const x=convertQuantity(100,a[k],b[k]);close(x,.01);close(x*b[k],100*a[k]);}const t=transfer(100,40,.03),u=transfer(.01,.004,.03);close(t.received,u.received*10000);});
+test('checkpoint JSON and split-run equivalence',()=>{const u=unitContract({peoplePerPU:100,kcalPerPersonYear:803000,workHoursPerPersonYear:1296});const advance=s=>populationFlow(s,s*.01,s*.006);let a=.00003821,b=a;for(let i=0;i<4000;i++)a=advance(a);for(let i=0;i<1200;i++)b=advance(b);const saved=checkpoint({population:b,animal:1e-20},u,1200);const restored=JSON.parse(JSON.stringify(saved));assert.deepEqual(restored,saved);b=restored.stocks.population;for(let i=1200;i<4000;i++)b=advance(b);assert.equal(a,b);assert.throws(()=>checkpoint({population:NaN},u,0));});
