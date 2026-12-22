@@ -1,0 +1,2 @@
+# DC009h-4
+Provisional recipes and service-hour wear; reuse DC009h-3 site material stock and DC009b/DC008d yield functions. Detached activity comparison, not integrated quarterly harvest or expedition transaction. Tool material mass is embedded in recipe receipts; broken tools are retired, no salvage. Bag capacity and bone-tool effective hours are comparison proxies, not actual dispatch or processing. Coverage approximates evenly distributed worker hours, wear FIFO. No autonomous crafting, leather tanning, wood harvesting or common scheduler yet. 16 comparisons. CI pending.

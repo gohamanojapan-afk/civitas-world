@@ -1,0 +1,2 @@
+import {equippedActivity} from '../controller/dawn-tools.mjs'
+for(const id of ['hook','bow','bag','boneTool'])for(const n of [0,5,10,20]){const life={hook:120,bow:240,bag:180,boneTool:160}[id];const a=equippedActivity({tools:{[id]:Array(n).fill(life)},id,hours:600,workers:10,stock:id==='hook'?10000:7472,capacity:22423,areaKm2:224,hunt:{searchKm2PerHour:.004,success:.15,maxFraction:.15}});console.log(JSON.stringify({id,n,baseline:a.baseline,yield:a.yieldAmount,multiplier:a.multiplier,broken:a.broken}))}

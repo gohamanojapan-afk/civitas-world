@@ -1,0 +1,20 @@
+name: Dawn tools experiment
+on:
+  push:
+    paths:
+      - 'controller/dawn-tools.mjs'
+      - 'engine/src/models/dawn-tools.mjs'
+      - 'engine/tests/dawn-tools.test.mjs'
+      - 'scripts/run-dawn-tools.mjs'
+      - '.github/workflows/dawn-tools.yml'
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engine/tests/dawn-tools.test.mjs
+      - run: node scripts/run-dawn-tools.mjs
