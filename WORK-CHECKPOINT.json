@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS004a isolated funded farm, mine, craft and transport order posting verified: 12 lots, 105 requested person-days, full deposit cancellation; 85 focused tests passed. NS004 annual request generation and NS005 matching open; frozen 457-tile control unchanged.",
-  "sourceCommit": "c7a62a37c3b4e06bf5edb1ee6a43ade9fdc7f803",
+  "status": "NS005a isolated shared worker-day matching and conditional payroll verified: 95 of 105 days matched, 520 wage goods paid on synthetic completion; 95 focused tests passed. Annual generation, real production completion, NS006 travel open; frozen 457-tile control unchanged.",
+  "sourceCommit": "735755899152138471619089484bdf071acacd8c",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23971,6 +23971,24 @@
       "focusedTestsPassed": 85,
       "actualWagesPaid": 0,
       "actualProduction": 0
+    },
+    "sectorLabor": {
+      "status": "NS005a isolated matching and synthetic completion payroll; annual production and travel not connected",
+      "documentation": "NILE-SAHARA-SECTOR-LABOR.md",
+      "fundedDays": 105,
+      "availableDays": 95,
+      "matchedDays": 95,
+      "syntheticallyCompletedLots": 11,
+      "wageGoodsTransferred": 520,
+      "employerRefund": 60,
+      "buyerRefund": 160,
+      "operatingHeld": 180,
+      "buyerHeld": 1330,
+      "fullSupplyWages": 570,
+      "noCompletionRefundExact": true,
+      "actualProduction": 0,
+      "newTestsPassed": 10,
+      "focusedTestsPassed": 95
     }
   }
 }
