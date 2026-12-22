@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h-7c initial parameter harness implemented; CI pending; 7b numerical/browser CI passed",
-  "sourceCommit": "5695703e9f1acb377acd5e0b8794dc70e4669aac",
+  "status": "DC009h-7d-1 vegetation soil kernel implemented; CI pending; independent equation reproduction recorded",
+  "sourceCommit": "edc6c66e19eb35f7a03980d7e4828c01a2210643",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7c",
+    "stage": "DC009h-7d-1",
     "status": "implemented-ci-pending",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify 7c CI then implement isolated vegetation and soil model under 7d",
+    "next": "Verify CI; examine low-soil attractor and seasonal diagnostics before herbivore coupling",
     "verifiedPriorWorkflows": [
       51061805636,
       51061805617
