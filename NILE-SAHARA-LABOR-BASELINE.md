@@ -16,7 +16,7 @@ All values are provisional synthetic experiment inputs, not observations of Nile
 | prototype-habitable-area | Standalone provisional natural/developed habitable-area calculations | Not integrated; Phase 2 |
 | prototype-merchant-remote-observation | Non-mutating opening remote inventory preview | Real annual remote sale integration is Phase 4 |
 
-Source reuse: the four-region baseline extends the synthetic settings, geography builder, snapshot and physical food journal audit from controller/economics-lab.mjs (Integrated 259/266). Scenario initialization, annual advancement, validation and checkpoint codec are unchanged. Mine placement and facility initialization reuse the controlled tool/facility fixtures in engine/tests/prototype-tool-economy.test.mjs and prototype-job-lots.test.mjs. No external population, food or goods are injected after initialization.
+Source reuse: the four-region baseline (now in controller/nile-sahara-labor-lab.mjs, Node-only) extends the synthetic settings, geography builder, snapshot and physical food journal audit from controller/economics-lab.mjs (Integrated 259/266). Scenario initialization, annual advancement, validation and checkpoint codec are unchanged. Mine placement and facility initialization reuse the controlled tool/facility fixtures in engine/tests/prototype-tool-economy.test.mjs and prototype-job-lots.test.mjs. No external population, food or goods are injected after initialization.
 
 ## NS003 reproducible four-region reference
 
@@ -44,4 +44,4 @@ Both arms first have unmet food in year 7. Cumulative unmet: 106,397,895 kcal wi
 
 ## Next step
 
-NS002 still open: freeze reference map and decide six external genesis cells, dates and starting settings. Before NS008, NS004–005 must introduce explicitly funded sector labor orders with physical production capacity and a shared person-day budget. NS006 then adds real travel and subsistence accounting. Preserve the existing quarterly service and home-processing behavior as a comparison arm rather than relabeling it as migration.
+NS002 subsequently selected a provisional connected 216-tile scenario; see NILE-SAHARA-SCOPE.md. Before NS008, NS004–005 must introduce explicitly funded sector labor orders with physical production capacity and a shared person-day budget. NS006 then adds real travel and subsistence accounting. Preserve the existing quarterly service and home-processing behavior as a comparison arm rather than relabeling it as migration.

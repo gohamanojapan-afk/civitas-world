@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {createLaborCirculationFixture,runLaborCirculationBaseline} from '../../controller/economics-lab.mjs'
+import {createLaborCirculationFixture,runLaborCirculationBaseline} from '../../controller/nile-sahara-labor-lab.mjs'
 import {advanceScenarioState} from '../../controller/prototype-core.mjs'
 import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from '../../controller/annual-checkpoint.mjs'
 
@@ -38,4 +38,20 @@ test('NS003 saved annual continuation equals uninterrupted continuation',()=>{
  const restored=decodeAnnualCheckpoint(encodeAnnualCheckpoint(a))
  const next=advanceScenarioState(a,geo,1),replayed=advanceScenarioState(restored,geo,1)
  assert.equal(encodeAnnualCheckpoint(next),encodeAnnualCheckpoint(replayed))
+})
+
+test('browser economics lab static import graph contains no Node-only imports',async()=>{
+ const {readFile}=await import('node:fs/promises')
+ const visited=new Set()
+ async function visit(url){
+  if(visited.has(url.href))return
+  visited.add(url.href)
+  const source=await readFile(url,'utf8')
+  for(const m of source.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)){
+   assert.ok(!m[1].startsWith('node:'),'Node-only browser import: '+url.href+' -> '+m[1])
+   if(m[1].startsWith('.'))await visit(new URL(m[1],url))
+  }
+ }
+ await visit(new URL('../../controller/economics-lab.mjs',import.meta.url))
+ assert.ok(visited.size>100)
 })

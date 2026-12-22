@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS001/NS003 baseline complete: four-region synthetic matched annual labor fixture; 64 regression tests pass; NS002 and NS004-006 open; global 269 remote annual integration remains.",
-  "sourceCommit": "e64563fd978969adee6854eb586c7210dba82eb8",
+  "status": "NS001/NS002/NS003 provisional baseline: local scope 216 tiles (197 local + 19 corridor, excludes six external genesis); fixed manifest and closed initialization verified; NS004-006 open; browser checkpoint import isolated.",
+  "sourceCommit": "1b403f8784dbba3429553983a4be80b17f048f43",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23904,10 +23904,10 @@
     "baseline": "NILE-SAHARA-LABOR-BASELINE.md",
     "completed": [
       "NS001",
+      "NS002 provisional scope",
       "NS003 baseline"
     ],
     "open": [
-      "NS002",
       "NS004",
       "NS005",
       "NS006"
@@ -23921,6 +23921,18 @@
     "wagesGoods": 115.34,
     "closingSavingsGoods": 23.36,
     "focusedTestsPassed": 64,
-    "limitations": "Synthetic generous food stocks; funded seasonal farm/mine work and explicit migration costs not implemented; no new 203-tile integration."
+    "limitations": "Synthetic generous food stocks; funded seasonal farm/mine work and explicit migration costs not implemented; no new 203-tile integration.",
+    "scope": {
+      "manifest": "world/scenarios/nile-sahara-scope-v1.json",
+      "configuration": "world/scenarios/nile-sahara-release-v1.json",
+      "historicalTiles": 203,
+      "localTiles": 197,
+      "corridorTiles": 19,
+      "releaseTiles": 216,
+      "removedExternalGenesis": 6,
+      "initialPopulation": 21600,
+      "actualAnnualRun": false
+    },
+    "browserFix": "Node-only checkpoint codec removed from browser module graph; CI pending"
   }
 }
