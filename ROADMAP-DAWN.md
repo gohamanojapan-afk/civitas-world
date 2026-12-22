@@ -38,16 +38,16 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009b | Harvest CI and Pages verified; full numerical CI pending | Local hunting and gathering with actual resource debit; fishing added through restored DC008d |
 | DC009c | Dedicated CI and Pages verified | Food storage, consumption and spoilage |
 | DC009d | Dedicated CI, ecology, browser and Pages verified | Wildlife encounters and injuries/deaths |
-| DC009e | Implemented; CI pending | Guard labor, protective infrastructure and communal costs/benefits |
-| DC009f | Open | Human births, deaths and demography |
-| DC009g | Open | Exploration and resource knowledge |
+| DC009e | Dedicated CI and Pages verified (see history below) | Guard labor, protective infrastructure and communal costs/benefits |
+| DC009f | Dedicated CI and Pages verified (see history below) | Human births, deaths and demography |
+| DC009g | Dedicated CI and Pages verified (see history below) | Exploration and resource knowledge |
 | DC009h | Dedicated, numerical, ecology CI and Pages verified; browser pending | Expeditions, transport and return |
 | DC009h-2 | Dedicated, harvest, expedition, ecology, browser and Pages verified | Carcass disassembly, meat and nonfood materials, mass and cargo conservation |
 | DC009h-3 | All CI and Pages verified | On-site processing, drying, weight reduction, processing facilities and labor |
 | DC009h-4 | All CI and Pages verified | Bone/antler and leather goods, tools, productivity and wear |
 | DC009h-5 | All CI and Pages verified | Processing vs raw transport, opportunity costs and specialization |
 | DC009h-6 | Six push workflows verified; Pages unconfirmed | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
-| DC009h-7a | Core Dawn audit recorded; remaining adapters open | Continuous quantities, normalized units and equilibrium-first validation |
+| DC009h-7a | Core audit complete; integration adapter gates retained | Continuous quantities, normalized units and equilibrium-first validation |
 | DC009h-7b | Open | Unit contracts and continuous numerical primitives |
 | DC009h-7c | Open | Parameter registry and reproducible experiment harness |
 | DC009h-7d | Open | Single-region vegetation, soil, herbivore and predator tests |
@@ -122,3 +122,5 @@ For each coefficient or interacting group: isolate one region or minimal connect
 DC009h-6 source 880c069a3d2d168a9c59956bd528abff7cc044a0: six successful push workflows (51052862536, 51052862485, 51052862547, 51052862532, 51052862483, 51052862558); Pages not independently confirmed.
 
 DC009h-7a core audit: [migration inventory and coefficient values](evaluation/dawn-parameter-lab-v1/README.md). Remaining adapters must be audited before migration; no engine changes in this step.
+
+DC009h-7a: core design audit complete for isolated primitive development; full save/load and remaining integration adapters remain explicit gates. Supplemental inventory includes fish, movement, wildlife risk, labor and checkpoint contracts. Next DC009h-7b. No runtime changes or new CI evidence.
