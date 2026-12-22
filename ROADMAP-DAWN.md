@@ -170,3 +170,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b-6 experimental grass growth and waste recycling ablation: seeded/logistic alternatives remove observed branch separation in tested setting, slow waste recycling removes high branch; seeded predator result strongly timestep-sensitive. No production changes. Next explicit plant regeneration reserve and productivity-matched plant-only validation before trophic integration.
 
 7d-4b-7 detached root/seed regeneration prototype implemented; 4/6-month wet seasons recover after five-year drought, 2-month case declines even before drought. Next calibration and matched controls, harvest and timestep checks before trophic integration.
+
+7d-4b-8 trait sweep and harvest/recycling controls executed; dry climate persistence depends on allocation and growth, moderate export can impair recovery more than extreme demand. Next quantify cumulative export, delayed recycling and matched drought/productivity controls before trophic integration.
