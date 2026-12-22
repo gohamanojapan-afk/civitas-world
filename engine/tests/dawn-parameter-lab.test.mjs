@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {registry,parameters,runExperiment,sweep,tailRange} from '../src/models/dawn-parameter-lab.mjs';
+const config={id:'linear-relaxation-v1',initial:{v:10},years:100,step:(s,p,dt)=>({v:p.capacity+(s.v-p.capacity)*Math.exp(-p.growth*dt)})};
+test('registry validation and immutable defaults',()=>{assert.equal(parameters().growth,.4);assert.throws(()=>parameters({growth:-1}));assert.throws(()=>parameters({unknown:1}));assert.throws(()=>parameters({growth:NaN}));assert.ok(Object.isFrozen(registry.growth));});
+test('reproducibility and equilibrium from different initial states',()=>{const a=runExperiment(config);assert.deepEqual(a,runExperiment(config));for(const v of [0,10,200]){const r=runExperiment({...config,initial:{v}});assert.ok(Math.abs(r.history.at(-1).state.v-100)<1e-10);assert.ok(tailRange(r,'v').max-tailRange(r,'v').min<1e-10);}});
+test('parameter sweep and time subdivision',()=>{const runs=sweep(config,'capacity',[0,10,100]);for(const [i,k] of [0,10,100].entries())assert.ok(Math.abs(runs[i].history.at(-1).state.v-k)<1e-10);const a=runExperiment({...config,years:2}),b=runExperiment({...config,years:2,stepsPerYear:16});assert.ok(Math.abs(a.history.at(-1).state.v-b.history.at(-1).state.v)<1e-10);});
+test('forcing and invalid state',()=>{const r=runExperiment({...config,years:2,forcing:t=>({shock:t===1}),step:(s,p,dt,f)=>({v:f.shock?0:s.v})});assert.equal(r.history.at(-1).state.v,0);assert.throws(()=>runExperiment({...config,step:()=>({v:-1})}));assert.throws(()=>runExperiment({...config,step:()=>({x:1})}));});
