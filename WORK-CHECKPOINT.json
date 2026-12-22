@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "457-tile pre-NS004 control frozen: exact release-v2 settings, seed 42, 20 years, 45,700 to 9,649 population; food/purchasing power/population audits and exact replay passed; NS004-006 open.",
-  "sourceCommit": "4bf0997baee1dc8d8aa5ed64d27f2f0d53df29af",
+  "status": "NS004a isolated funded farm, mine, craft and transport order posting verified: 12 lots, 105 requested person-days, full deposit cancellation; 85 focused tests passed. NS004 annual request generation and NS005 matching open; frozen 457-tile control unchanged.",
+  "sourceCommit": "c7a62a37c3b4e06bf5edb1ee6a43ade9fdc7f803",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23955,6 +23955,22 @@
       "tileYearRows": 9597,
       "replayExact": true,
       "finalCheckpointSha256": "85803e38594bdbb5fc0fafe7da2ec14886b7084a5cf481de0972c046a4dca56b"
+    },
+    "sectorOrders": {
+      "status": "NS004a isolated fixture only; annual generation and hiring not connected",
+      "documentation": "NILE-SAHARA-SECTOR-ORDERS.md",
+      "lots": 12,
+      "requestedPersonDays": 105,
+      "wageGoodsReserved": 570,
+      "operatingGoodsReserved": 190,
+      "employerGoodsReserved": 760,
+      "buyerGoodsReserved": 1490,
+      "expectedMarginNotRealized": 730,
+      "fullCancellationRestoresOpening": true,
+      "newTestsPassed": 15,
+      "focusedTestsPassed": 85,
+      "actualWagesPaid": 0,
+      "actualProduction": 0
     }
   }
 }

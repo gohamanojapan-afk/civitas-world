@@ -17,7 +17,7 @@ NS003 **Baseline complete:** four-region synthetic matched fixture, conservation
 Gate: reproducible baseline and explicit scenario configuration.
 
 ## Phase 1 — labor circulation (first implementation priority)
-NS004 funded agricultural, mining, craft and transport job orders; verify existing production modules.
+NS004 **In progress (NS004a):** funded agricultural, mining, craft and transport job posting and escrow verified in isolated four-region fixture (NILE-SAHARA-SECTOR-ORDERS.md); sector-specific request generation from actual market and production conditions, global resource reservations and settlement integration remain.
 NS005 wage matching, goods and food compensation, shared person-day budgets, seasonal work.
 NS006 temporary migration, travel costs, destination subsistence, return and remittances.
 NS007 household income, consumption, savings distribution, real purchasing power and worker entrepreneurship.
@@ -77,4 +77,4 @@ Gate: a user can start, observe, understand, save and resume the world without d
 Initial target is an observation game. Player intervention, exact start era, technology progression depth, military detail, religion and full-world expansion are open or deferred. Numerical thresholds, scoring weights, review cadence, performance budgets and political overflow cap are provisional and require calibration. No claim that any new phase is implemented by this document.
 
 ## Next action
-NS004–005: build funded sector hiring and shared person-day accounting on the existing engine; compare against the NS003 four-region baseline before an integrated 457-tile experiment.
+NS004–005: connect funded sector order generation to actual demand and production, match shared person-day budgets, and settle only fulfilled work; compare against NS003 before the integrated 457-tile experiment.
