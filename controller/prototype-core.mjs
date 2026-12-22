@@ -365,8 +365,9 @@ export function planScenarioYear(state,geography){
  return {...(productiveLabor?{productiveLabor}:{}),requests,warImpacts,transfers:[...barter.operations,...migration.operations,...(seasonal?.operations??[])],economy:{recipes:[...recipes,...woodRecipes]},environment:{farmWater:basin.farmWater,resources:{water:basin.water,forests,minerals}},dynamics:{frontiers,technologyAdoption},populationPlan:{vital,moves:migration.moves},socialPolicy:{enabled:true,peaceVerified:p.peaceVerified,currencyEligible:p.currencyEligible,stateFormationReview:p.stateFormationReview,majorEvents:p.majorEvents,international:p.international,warEffects:p.warEffects}}
 }
 
-export function advanceScenarioState(state,geography,years=1,{onProfile,shareImmutableHistory=false,onEmergence}={}){
+export function advanceScenarioState(state,geography,years=1,{onProfile,shareImmutableHistory=false,onEmergence,onMerchantRemotePreview}={}){
  count(years,'years')
+ if(onMerchantRemotePreview!==undefined&&typeof onMerchantRemotePreview!=='function')throw new TypeError('merchant remote preview callback required')
  if(onEmergence!==undefined&&typeof onEmergence!=='function')throw new TypeError('emergence callback required')
  if(onProfile!==undefined&&typeof onProfile!=='function')throw new TypeError('profile callback required')
  let next=state
@@ -375,7 +376,7 @@ export function advanceScenarioState(state,geography,years=1,{onProfile,shareImm
   const p=planScenarioYear(next,geography)
   const planned=onProfile?performance.now():0
   let commitStages
-  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,{shareImmutableHistory,onEmergence:onEmergence&&p.productiveLabor?e=>onEmergence({...e,productiveLabor:p.productiveLabor}):onEmergence,...(onProfile?{onProfile:s=>{commitStages=s}}:{})}).state
+  next=commitAnnualTileAgriculture(next,next.world.year,p.requests,p.transfers,p.economy,p.environment,p.dynamics,p.populationPlan,p.socialPolicy,{shareImmutableHistory,onMerchantRemotePreview,onEmergence:onEmergence&&p.productiveLabor?e=>onEmergence({...e,productiveLabor:p.productiveLabor}):onEmergence,...(onProfile?{onProfile:s=>{commitStages=s}}:{})}).state
   if(onProfile)onProfile({year:next.world.year,planMs:planned-start,commitMs:performance.now()-planned,commitStages})
  }
  return next

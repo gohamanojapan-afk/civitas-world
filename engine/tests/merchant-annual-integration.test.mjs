@@ -156,6 +156,13 @@ test('endogenous procurement uses genuine merchant funds and sells naturally for
  const ids=['A','B'],tiles=ids.map((id,i)=>({id,areaKm2:1000,lat:0,lon:i*.04,regionId:'lab',legalOwnerId:null,effectiveControllerId:null,neighbors:ids.filter(x=>x!==id)}))
  const climates={A:{annualTemperatureC:20,annualPrecipitationMm:1500},B:{annualTemperatureC:25,annualPrecipitationMm:0}}
  const geo={earth:{source:'economics-lab-v1:cargo',tiles,regions:[{id:'lab',tileIds:ids}]},runtime:{tile:id=>({surfaceFractions:{landFraction:1},climate:climates[id]}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>{const q=f(null,{climate:climates[id]});return {area:s.cultivatedKm2,fertility:s.fertility,potentialYield:q.potentialYieldPerKm2,temperatureSuitability:q.temperatureSuitability}}}}
+ // Remote observation must be non-mutating, using genuine purchased stock.
+ let shadow
+ const observed=advanceScenarioState(saved,geo,1,{onMerchantRemotePreview:r=>shadow=r})
+ assert.deepEqual(observed,advanceScenarioState(saved,geo,1))
+ assert.equal(shadow.ownedOrigins,1)
+ assert.equal(shadow.knownCostOrigins,1)
+ assert.ok(shadow.ownedKcal>0)
  // The stock above was actually bought, not injected. Explicitly stress next
  // year's demand to exercise the existing sale path under genuine shortage.
  saved.scenario.settings.dailyEnergy=10000

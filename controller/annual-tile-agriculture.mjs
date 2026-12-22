@@ -1,3 +1,4 @@
+import {observeMerchantRemoteOpening} from './prototype-merchant-remote-observation.mjs'
 import {applyMerchantInventoryAccounting,validateMerchantInventoryAccounting} from './prototype-merchant-inventory-accounting.mjs'
 import {planAnnualMerchantHarvest,applyAnnualMerchantHarvest,validateAnnualMerchantHarvest} from './prototype-merchant-annual-harvest.mjs'
 import {appendAnnualMerchantOpening,applyAnnualMerchantOpening,validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
@@ -56,7 +57,7 @@ import {count,fraction} from '../engine/src/models/numeric.mjs'
 // Historical fertility is owned by permanent tiles; all participating stocks
 // must be keyed by those same IDs, never by mutable computational regions.
 // The caller must authorize inputs and transfer operations before this boundary.
-export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile,shareImmutableHistory=false,onEmergence}={}){
+export function commitAnnualTileAgriculture(state,expectedYear,requests,transfers=[],economy={},environment={},dynamics={},populationPlan=undefined,socialPolicy={}, {onProfile,shareImmutableHistory=false,onEmergence,onMerchantRemotePreview}={}){
  if(onEmergence!==undefined&&typeof onEmergence!=='function')throw TypeError('emergence callback')
  const emergence=onEmergence?createEmergenceAudit():undefined
  if(emergence&&state.scenario?.corridorTracePaths)emergence.barter.corridorTracePaths=state.scenario.corridorTracePaths
@@ -154,6 +155,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   seasonalLabor=localLaborBudget(world,groups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])])
   reserveVentureWorkers(seasonalLabor,venturePlan)
   if(world.prototypeQuarterlyWork){quarterlyWork=planQuarterlyWork(world,climate.ledger,openingBarter,migration,seasonalLabor,regions[0].input.dailyEnergy);appendQuarterlyWork(openingBarter,quarterlyWork);if(merchantPolicy==='owned'){const m=appendAnnualMerchantOpening(world,before,climate,openingBarter,migration,seasonalLabor,quarterlyWork,regions[0].input.dailyEnergy);seasonalLabor=m.labor;merchantOpeningRows=m.rows}authorized=[...openingBarter.operations,...(migration?.operations??[])]}
+  if(onMerchantRemotePreview&&merchantPolicy==='owned')onMerchantRemotePreview(observeMerchantRemoteOpening(world,before,climate,openingBarter,migration,seasonalLabor,merchantOpeningRows,regions[0].input.dailyEnergy))
   for(const r of regions){
    const l=seasonalLabor.get(r.id),n=fishingByTile.get(r.id)
    if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation')

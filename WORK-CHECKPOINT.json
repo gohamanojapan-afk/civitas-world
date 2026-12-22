@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 269 IN PROGRESS: detached multi-edge merchant sales, economic route search and classified funded settlement verified; 145 focused tests pass; annual integration, transit risk and full-world validation remain.",
-  "sourceCommit": "eb27e6a04fd5cba0bea9536d1207d3bad34102e2",
+  "status": "Integrated 269 IN PROGRESS: reproduced 203-tile Nile/Sahara 20-year matched experiment, no merchant founding or owned stock; non-mutating remote opening preview exposes funding, route and formation barriers; 145 focused tests pass; annual remote integration remains.",
+  "sourceCommit": "892a2996dbc1262de0037aeb6ac662635619e2c7",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23703,7 +23703,7 @@
   },
   "merchantInventory": {
     "status": "partial",
-    "baseCommit": "eb27e6a04fd5cba0bea9536d1207d3bad34102e2",
+    "baseCommit": "892a2996dbc1262de0037aeb6ac662635619e2c7",
     "localFocusedTests": {
       "passed": 145,
       "failed": 0
@@ -23728,19 +23728,24 @@
       "real geography initialization on all 28,566 habitable tiles now passes portable validation after normalizing three signed-zero climate temperatures",
       "detached remote sale planner uses admitted residual edge list, directional distance/terrain/road freight from existing corridor quote ingredients, economic cost bound and three minimum capacity bands; no fixed hop ceiling",
       "eight-hop far market beats nearby bid on total net historical cost profit; alternate wider route, exhausted edge, missing cash, negative margin, unknown basis and intermediate double handling tested",
-      "detached classified ledger settlement transfers owned grain to remote buyer, net proceeds to merchant and freight to departure communities; edge and handling reservations, buyer demand/cash and physical/financial conservation tested without mutating original inputs"
+      "detached classified ledger settlement transfers owned grain to remote buyer, net proceeds to merchant and freight to departure communities; edge and handling reservations, buyer demand/cash and physical/financial conservation tested without mutating original inputs",
+      "reproduced exact 203-tile connected Nile/Sahara scope from commodity-market-scenario.test.mjs; historical 257 policy plus lease and owned arms, seed 42, twenty years, matching tile IDs, no injected food/capital; purchasing power and final annual checkpoint validate",
+      "remote opening observer uses actual opening barter, local merchant settlements and residual admitted edges/handling, current demand/cash, prior known acquisition cost; detached candidate transactions never change annual state (identical replay with/without observer tested)",
+      "all three arms had equal cumulative unmet and imports, population 6255; no founded merchant, no merchant-owned grain, no potential remote delivery among actual owned stock; zero temporary cargo offers/contracts across twenty years, 470 scaled goods deposits and max individual tile savings 90",
+      "year20 opening diagnostic distinguishes physical access, purchasing power and resident (not merchant-owned) surplus. Nile six deficient tiles with positive-room paths to surplus but zero buyer cash; Sahara nine funded in nominal terms but only 1,125,000 kcal affordable at quote versus 130,151,387 forecast deficit and no positive-room path to resident surplus"
     ],
     "remaining": [
-      "connect detached remote planner and settlement to annual opening, shared transport and labor, household/regional food evidence and remote accounting journal; verify endogenous repeat sales",
-      "travel time, loss and information lag, capital horizon; benchmark full-world search and improve capacity bands",
+      "resolve endogenous formation and first funded cargo opportunity; targeted initial capital/road controls only as explicitly separate experiments",
+      "connect remote sale to annual opening, shared transport and labor, household/regional evidence, remote journal and save validation; verify endogenous repeat sales",
+      "travel-time, loss and information lag, capital horizon and search profiling",
       "annual and long-run full-world activation verification",
       "latest revision CI and Pages"
     ],
     "publication": "pending for this revision",
     "previousRevisionCI": {
-      "commit": "eb27e6a04fd5cba0bea9536d1207d3bad34102e2",
-      "workflowRunsPassed": 9,
-      "pagesRun": 50944787200,
+      "commit": "892a2996dbc1262de0037aeb6ac662635619e2c7",
+      "workflowRunsPassed": 3,
+      "pagesRun": 50946637935,
       "status": "success"
     },
     "openingTest": {
@@ -23839,6 +23844,59 @@
         "net freight receipt model and remote buyer counterparties not yet recognized by annual journal, so no annual activation",
         "unknown acquisition cost ignored rather than assumed zero; liquidation later"
       ]
+    },
+    "nileSaharaExperiment": {
+      "source": "engine/tests/commodity-market-scenario.test.mjs exact neighborhood and job-lot setting; script scripts/test-nile-sahara-merchant.mjs",
+      "seed": 42,
+      "tiles": 203,
+      "years": 20,
+      "arms": [
+        "historical 257 policies",
+        "lease with competitive worker/cargo, equipment, residual harvest capacity",
+        "owned same as lease plus owned stock"
+      ],
+      "cumulative": {
+        "all": {
+          "unmetKcal": 123244069623,
+          "importsKcal": 81834363
+        },
+        "Nile": {
+          "unmetKcal": 3940427042,
+          "importsKcal": 12541401
+        },
+        "Sahara": {
+          "unmetKcal": 6275316521,
+          "importsKcal": 0
+        }
+      },
+      "year20": {
+        "populationAll": 6255,
+        "populationNile": 552,
+        "populationSahara": 176,
+        "unmetAll": 2401354737,
+        "unmetNile": 77013593,
+        "unmetSahara": 126186930,
+        "openingNileResidentSurplus": 294787491,
+        "openingNileForecastDeficit": 79735593,
+        "openingSaharaForecastDeficit": 130151387,
+        "openingSaharaAffordableKcalAtQuote": 1125000,
+        "NileDeficitTiles": 6,
+        "NileFundedDeficitTiles": 0,
+        "NilePositiveRoomToSurplus": 6,
+        "SaharaDeficitTiles": 9,
+        "SaharaPositiveRoomToSurplus": 0,
+        "eligibleResidualEdges": 484
+      },
+      "formation": {
+        "entrepreneurs": 0,
+        "cargoOffers": 0,
+        "cargoContracts": 0,
+        "savingsDepositedScaledGoods": 470,
+        "maxTileSavingsScaledGoods": 90,
+        "merchantOwnedKcal": 0,
+        "shadowDeliveryKcal": 0
+      },
+      "limits": "Remote shadow opening is observation only, not annual treatment. Identical hunger does not demonstrate ineffectiveness of remote trade; no owned stock existed. Resident surplus and positive-room paths are diagnostic not sell offers; funded quantity is a price/cash bound, not actual settlement."
     }
   }
 }
