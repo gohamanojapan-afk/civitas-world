@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-2e integrated plant prototype implemented; Python experiment executed; CI pending",
-  "sourceCommit": "a15a72498b44613e050df34c80d38b4e9accb1a8",
+  "status": "7d-3a detached herbivore intake kernel committed; coupling and CI pending",
+  "sourceCommit": "d764dd096f1d2ca8359369455b7bf992b01ca960",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-2e",
-    "status": "implemented-ci-pending",
+    "stage": "DC009h-7d-3a",
+    "status": "partial",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; restore separate edible grass litter; then bounded herbivore intake and nitrogen return; retain calibration and soil feedback gates",
+    "next": "Separate edible grass litter in integrated plant model; couple animal waste mineralization and run seasonal long-term experiments; verify CI",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
