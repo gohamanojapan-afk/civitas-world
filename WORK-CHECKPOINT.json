@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008c: 22 matched 300-year lion parameter sensitivity runs; both standard replays and genesis unchanged, 89 focused tests passed. Territory and natural mortality sensitivity confirmed; no canonical retuning. DC008d aquatic resources next.",
-  "sourceCommit": "9567ae582071ded3819fac2b746828077e42cb22",
+  "status": "DC008g runner implemented: approved lion mortality 0.015, deferred DC008d–f, two matched full landscape replays pending CI; DC008h publication of refreshed nature/genesis not yet implemented.",
+  "sourceCommit": "fd3c8da09e01e3fdfb3cc37c197601e1ad2ece32",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24192,6 +24192,23 @@
         "seed-42.json": "472b053fec2b02710b353f0198a5f6b45e8496670b4285c095246d47ed1c6056",
         "seed-137.json": "0b4dace805e906934af1a26ab9abd5511c5a55206c2209d1bd0198ece8c9be17"
       }
+    },
+    "dawnLandscapeV2": {
+      "status": "runner committed; experiment pending CI",
+      "deathPerQuarter": 0.015,
+      "seeds": [
+        42,
+        137
+      ],
+      "tiles": 457,
+      "years": 300,
+      "baselinePreserved": true,
+      "deferred": [
+        "DC008d",
+        "DC008e",
+        "DC008f"
+      ],
+      "next": "DC008h after successful replay"
     }
   }
 }

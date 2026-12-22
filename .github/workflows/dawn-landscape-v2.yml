@@ -1,0 +1,21 @@
+name: DC008g ecology replay
+on:
+  push:
+    paths:
+      - 'scripts/run-dawn-landscape-v2.mjs'
+      - 'controller/dawn-*.mjs'
+      - '.github/workflows/dawn-landscape-v2.yml'
+  workflow_dispatch:
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/run-dawn-landscape-v2.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dawn-landscape-v2
+          path: evaluation/dawn-landscape-v2/

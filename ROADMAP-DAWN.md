@@ -24,10 +24,10 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 |---|---|---|
 | DC008b | Verified (DC008b) | Lion extinction diagnostics, mortality split and unchanged baseline replay |
 | DC008c | Verified (DC008c) | Lion parameter sensitivity; no forced survival |
-| DC008d | Next | Aquatic resources and fish reproduction |
-| DC008e | Open | Crocodile and hippopotamus guilds |
-| DC008f | Open | Snake and hyena guilds and tests |
-| DC008g | Open | 457 tiles × 300 years, expanded ecology rerun |
+| DC008d | Deferred | Aquatic resources and fish reproduction |
+| DC008e | Deferred | Crocodile and hippopotamus guilds |
+| DC008f | Deferred | Snake and hyena guilds and tests |
+| DC008g | Runner implemented; verification pending | 457 tiles × 300 years, five existing guilds, approved lion quarterly natural mortality 1.5% |
 | DC008h | Open | Map, nature checkpoint and Nile genesis refresh |
 
 ### B — First human settlements
@@ -79,6 +79,11 @@ Evidence, assumptions and limitations: [evaluation/dawn-ecology-samples-v1/READM
 Localized comparison: [evaluation/dawn-habitat-patches-v1/README.md](evaluation/dawn-habitat-patches-v1/README.md); reproduce with `node scripts/run-dawn-habitat-patches.mjs`. Closed-patch headcounts are not final initial conditions.
 Landscape evidence: [evaluation/dawn-landscape-v1/README.md](evaluation/dawn-landscape-v1/README.md); observer [prototype/dawn.html](prototype/dawn.html). No human economic integration or validated carrying capacity yet; large carnivore calibration remains open.
 
-DC008b: [lion extinction diagnostics and replay](evaluation/dawn-lion-diagnostics-v1/README.md); reproduce with `node scripts/run-dawn-lion-diagnostics.mjs`. DC008c is complete; DC008d is next.
+DC008b: [lion extinction diagnostics and replay](evaluation/dawn-lion-diagnostics-v1/README.md); reproduce with `node scripts/run-dawn-lion-diagnostics.mjs`. DC008c is complete; user prioritizes DC008g.
 
 DC008c: [lion parameter sensitivity, 22 matched runs](evaluation/dawn-lion-sensitivity-v1/README.md); reproduce with `node scripts/run-dawn-lion-sensitivity.mjs`. No canonical parameter or genesis changes.
+
+## Deferred extensions (user decision)
+DC008d–f: aquatic resources/fish, crocodile/hippopotamus, snake/hyena and additional predators deferred, not cancelled. Revisit when ecological or gameplay needs justify them. Adopt lion natural mortality 0.015 per quarter for the new Dawn scenario, preserving the historical 0.03 control. This is provisional, not empirical calibration.
+
+Future live wildlife economy: capture with actual wild-stock depletion, live transport with feed/water and mortality, ownership and sale as live goods, arena demand (abstract), zoo establishment and operation with enclosure, staffing, welfare, maintenance and visitor revenue. No implementation yet; distinguish captive from wild stocks and avoid double counting. Link to DC010b and later trade/enterprise milestones.
