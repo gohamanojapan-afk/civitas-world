@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-5 branch budgets and upper transition observed",
-  "sourceCommit": "477dd00420f1e985bd3cce9fa52de17c697863d3",
+  "status": "7d-4b-6 growth and recycling ablation executed",
+  "sourceCommit": "bbb27f0e9c1d746dce0a380238cefe3f8610e448",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-5",
+    "stage": "DC009h-7d-4b-6",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Causal ablation of plant gap growth and waste recycling, matched perturbation controls and timestep refinement; retain finite-area and empirical calibration gates",
+    "next": "Explicit root/seed regeneration reserve and productivity-matched plant-only validation, then trophic refinement; matched drought controls, finite-area and calibration gates remain open",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
