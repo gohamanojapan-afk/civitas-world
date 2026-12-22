@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-3g boundary experiment executed; predator prototype next",
-  "sourceCommit": "86328ea267a6e622b3bf0a4ca5b99c73f6bba450",
+  "status": "7d-4a predator prototype executed; cycle and energy validation pending",
+  "sourceCommit": "d3ac946226a5e64143c4fba23905afff4316adbc",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-3g",
+    "stage": "DC009h-7d-4a",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; implement isolated predator coupling with bounded prey removal and nitrogen/energy transfer; retain calibration and finite-density validation gates",
+    "next": "Verify CI; analyze predator-prey cycles, refine timestep and finite-window averages, design carcass energy and scavenging before integration",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
