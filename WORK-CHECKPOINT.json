@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-9 recovery and delayed recycling executed",
-  "sourceCommit": "74d23d0e4cc96f27f4b513d97369b8a4682adc85",
+  "status": "7d-4b-10 grass-only trophic integration executed",
+  "sourceCommit": "65a710f0514a6fd3fca2f2a15d301d8f51d86c1b",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-9",
+    "stage": "DC009h-7d-4b-10",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Plant-only productivity matching and detached trophic integration; empirical calibration and finite-area persistence remain open",
+    "next": "Add integration tests and predator coupling, climate and edible supply sensitivity; empirical calibration remains open",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
