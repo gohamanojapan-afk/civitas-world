@@ -50,7 +50,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h-7a | Core audit complete; integration adapter gates retained | Continuous quantities, normalized units and equilibrium-first validation |
 | DC009h-7b | Numerical and browser CI verified; Pages unconfirmed | Unit contracts and continuous numerical primitives |
 | DC009h-7c | Numerical and browser CI verified; Pages unconfirmed | Parameter registry and reproducible experiment harness |
-| DC009h-7d | 7d-1 CI verified; 7d-2 seasonal prototype implemented; calibration open | Single-region vegetation, soil, herbivore and predator tests |
+| DC009h-7d | 7d-1 CI verified; 7d-2 seasonal and mixed forage prototypes implemented; calibration open | Single-region vegetation, soil, herbivore and predator tests |
 | DC009h-7e | Open | Single-region human population and subsistence equilibrium |
 | DC009h-7f | Open | Labor, production, storage and capital experiments |
 | DC009h-7g | Open | Multi-region seasonal movement and transport |
@@ -134,3 +134,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-2 fixed-forcing equilibrium analysis and reproducible sweep recorded; default gamma=.005 is a saddle-node threshold, not a robust low stable equilibrium. 7d-1 numerical/browser CI passed (51065300818,51065300786); 7c both passed (51063891447,51063891438). Next seasonal diagnostics and coefficient evidence before herbivores. Pages unconfirmed.
 
 7d-2b seasonal live/dead forage prototype and tests implemented (7490ab87d29e5ebbadefcdd07bd87ca4f4208fc2); Sahel literature comparison and Python reproduction recorded. Independent seasonal fit, woody vegetation, Nile/desert calibration and soil coupling remain open. No legacy changes.
+
+7d-2c mixed forage kernel and tests committed; independent Python reproduction confirms bounded seasonal stocks and biomass ledger. Independent observations and soil coupling remain gates. Next verify CI and compare seasonal field data before herbivores.
