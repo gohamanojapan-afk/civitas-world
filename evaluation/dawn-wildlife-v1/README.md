@@ -1,0 +1,2 @@
+# DC009d
+Provisional density × outdoor labor exposure, competing disabling injury/death hazards, seeded per-worker draws. Opening animal density, uniform exposure across workers, at most one disabling outcome per worker, deaths at quarter end, injury hours reported for next quarter but not yet enforced by a scheduler. No retroactive production loss, no animal kills from encounters, no crocodile or snake risk, no guard effect yet. Nine density/exposure comparisons, hypothetical lion additions never modify canonical genesis. Run node scripts/run-dawn-wildlife.mjs. CI pending.

@@ -1,0 +1,20 @@
+name: Dawn wildlife encounter experiment
+on:
+  push:
+    paths:
+      - 'controller/dawn-wildlife.mjs'
+      - 'engine/src/models/dawn-wildlife-risk.mjs'
+      - 'engine/tests/dawn-wildlife-risk.test.mjs'
+      - 'scripts/run-dawn-wildlife.mjs'
+      - '.github/workflows/dawn-wildlife.yml'
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engine/tests/dawn-wildlife-risk.test.mjs
+      - run: node scripts/run-dawn-wildlife.mjs
