@@ -4,8 +4,8 @@ import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {createSectorOrderFixture} from './nile-sahara-sector-order-lab.mjs'
 import {planFundedSectorOrders,commitFundedSectorOrders} from './prototype-funded-sector-orders.mjs'
 import {planSectorLabor,settleSectorLabor} from './prototype-sector-labor.mjs'
-export function createSectorLaborFixture({workerDays=50}={}){
- const f=createSectorOrderFixture()
+export function createSectorLaborFixture({workerDays=50,prepare=()=>{}}={}){
+ const f=createSectorOrderFixture();prepare(f)
  const all=['farm','mine','craft','transport']
  const cohorts=[
   {home:'farm',payAccount:'worker-pay:farm',workers:4,daysPerWorker:10,committedDays:10,minimumWage:5,sites:['farm'],sectors:['farm']},

@@ -65,7 +65,7 @@ export function planSectorLabor(ledger,postingId,posting,capacity,cohorts){
 // trusted production controller. Uncompleted lots are cancelled, no wages.
 // Completed physical claims + buyer/operating escrow are retained for later
 // production/delivery settlement. This is not a claim that output was produced.
-export function settleSectorLabor(ledger,postingId,posting,capacity,cohorts,completedLots){
+export function planSectorPayroll(ledger,postingId,posting,capacity,cohorts,completedLots){
  if(!(completedLots instanceof Map))throw TypeError('completion map required')
  const matching=planSectorLabor(ledger,postingId,posting,capacity,cohorts)
  const contracts=new Map(matching.contracts.map(c=>[c.id,c])),byOrder=new Map(posting.orders.map(o=>[o.id,o])),filled=new Map(),operations=[],completed=[]
@@ -92,6 +92,13 @@ export function settleSectorLabor(ledger,postingId,posting,capacity,cohorts,comp
  const remainingResources=new Map([...posting.claimsOpening].map(([k,c])=>[k,c.amount-(retainedClaims.get(k)??0)]))
  // Even a fully completed batch has positive wage operations; all other
  // outcomes refund positive escrow. Request ID prevents repeated settlement.
- ledger.commit('sector-labor:'+postingId,operations)
  return {...matching,completed,settlements,retainedClaims,remainingResources,operations}
+}
+
+// Legacy payroll-only experiment. The integrated path commits the same
+// payroll operations with physical production and delivery in one transaction.
+export function settleSectorLabor(ledger,postingId,posting,capacity,cohorts,completedLots){
+ const result=planSectorPayroll(ledger,postingId,posting,capacity,cohorts,completedLots)
+ ledger.commit('sector-labor:'+postingId,result.operations)
+ return result
 }

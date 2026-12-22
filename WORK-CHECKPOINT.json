@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS005a isolated shared worker-day matching and conditional payroll verified: 95 of 105 days matched, 520 wage goods paid on synthetic completion; 95 focused tests passed. Annual generation, real production completion, NS006 travel open; frozen 457-tile control unchanged.",
-  "sourceCommit": "735755899152138471619089484bdf071acacd8c",
+  "status": "NS005b isolated atomic farm/mine/craft/freight production and sale settlement: 95 days, 520 wages, 1330 receipts, 8m kcal harvested, 3m delivered from opening cargo; shock retained unsold output and paid wages; 103 focused tests passed. Annual generation/integration and NS006 open; frozen control unchanged.",
+  "sourceCommit": "ba355ae40955f3cbe43a54ea3d836e32def6ac51",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23989,6 +23989,28 @@
       "actualProduction": 0,
       "newTestsPassed": 10,
       "focusedTestsPassed": 95
+    },
+    "sectorProduction": {
+      "status": "NS005b isolated executed physical ledger recipes; annual world not activated",
+      "documentation": "NILE-SAHARA-SECTOR-PRODUCTION.md",
+      "completedLots": 11,
+      "workedDays": 95,
+      "wages": 520,
+      "revenue": 1330,
+      "operatingExpense": 180,
+      "cashMarginNotFullProfit": 630,
+      "harvestKcal": 8000000,
+      "freightKcal": 3000000,
+      "oreExtracted": 6,
+      "toolsProduced": 1,
+      "metalConsumed": 2,
+      "allEscrowClosed": true,
+      "shockRevenue": 650,
+      "shockWages": 520,
+      "shockCashMargin": -50,
+      "shockBuyerRefund": 680,
+      "newTestsPassed": 8,
+      "focusedTestsPassed": 103
     }
   }
 }
