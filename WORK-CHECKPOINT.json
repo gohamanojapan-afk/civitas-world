@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008d restored: separate fish biomass spinup and shared fishing/hunting labor, CI pending",
-  "sourceCommit": "faa01f23114905e27ac0da9cb61f36079737c08e",
+  "status": "DC008d initial aquatic CI and Pages passed; exponential fishing revision and split invariance tests implemented; CI pending",
+  "sourceCommit": "b0ddcfaa125f99375ec0a6098cd18b7b0c96f636",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24229,7 +24229,7 @@
       "next": "DC009c"
     },
     "dawnFish": {
-      "status": "implemented; CI pending",
+      "status": "exponential catch implemented; CI pending",
       "wetPatches": 13,
       "next": "DC009c"
     }

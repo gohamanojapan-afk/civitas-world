@@ -24,7 +24,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 |---|---|---|
 | DC008b | Verified (DC008b) | Lion extinction diagnostics, mortality split and unchanged baseline replay |
 | DC008c | Verified (DC008c) | Lion parameter sensitivity; no forced survival |
-| DC008d | Implemented; CI pending | Aquatic resources and fish reproduction |
+| DC008d | Initial CI passed; diminishing-return revision pending CI | Aquatic resources and fish reproduction |
 | DC008e | Deferred | Crocodile and hippopotamus guilds |
 | DC008f | Deferred | Snake and hyena guilds and tests |
 | DC008g | Verified (CI 51031157149) | 457 tiles × 300 years, five existing guilds, approved lion quarterly natural mortality 1.5% |

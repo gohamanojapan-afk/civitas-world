@@ -13,5 +13,7 @@ export function fishQuarter(stock,capacity,c=fishDefaults){
 export function fishCatch(stock,capacity,hours,c=fishDefaults){
  nonnegative(stock,'stock');nonnegative(capacity,'capacity');count(hours,'hours')
  if(stock>capacity)throw RangeError('stock exceeds capacity')
- return capacity?Math.min(stock,hours*nonnegative(c.catchKgPerHour,'catch rate')*stock/capacity):0
+ const rate=nonnegative(c.catchKgPerHour,'catch rate')
+ // Integrate dB/dH=-rate*B/capacity; expm1 preserves small-effort precision.
+ return capacity&&stock&&hours&&rate?stock*(-Math.expm1(-rate*hours/capacity)):0
 }
