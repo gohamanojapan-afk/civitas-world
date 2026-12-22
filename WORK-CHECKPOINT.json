@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS001/NS002/NS003 provisional baseline: local scope 216 tiles (197 local + 19 corridor, excludes six external genesis); fixed manifest and closed initialization verified; NS004-006 open; browser checkpoint import isolated.",
-  "sourceCommit": "1b403f8784dbba3429553983a4be80b17f048f43",
+  "status": "NS002 revision: user approved contiguous 457-cell envelope (197 local + 260 missing; previous 216 diagnostic); fixed scope and initialization/checkpoint tested; NS004-006 open; prior browser CI and Pages passed.",
+  "sourceCommit": "4efedb9223db8603e4bbb6701648f126b060d952",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23904,7 +23904,7 @@
     "baseline": "NILE-SAHARA-LABOR-BASELINE.md",
     "completed": [
       "NS001",
-      "NS002 provisional scope",
+      "NS002 approved 457-tile provisional scope",
       "NS003 baseline"
     ],
     "open": [
@@ -23923,16 +23923,21 @@
     "focusedTestsPassed": 64,
     "limitations": "Synthetic generous food stocks; funded seasonal farm/mine work and explicit migration costs not implemented; no new 203-tile integration.",
     "scope": {
-      "manifest": "world/scenarios/nile-sahara-scope-v1.json",
-      "configuration": "world/scenarios/nile-sahara-release-v1.json",
+      "manifest": "world/scenarios/nile-sahara-scope-v2.json",
+      "configuration": "world/scenarios/nile-sahara-release-v2.json",
       "historicalTiles": 203,
       "localTiles": 197,
-      "corridorTiles": 19,
-      "releaseTiles": 216,
+      "diagnosticCorridorTiles": 19,
+      "diagnosticConnectedTiles": 216,
+      "additionalAreaTiles": 260,
+      "releaseTiles": 457,
+      "referenceRegions": 63,
+      "componentCount": 1,
       "removedExternalGenesis": 6,
-      "initialPopulation": 21600,
+      "initialPopulation": 45700,
       "actualAnnualRun": false
     },
-    "browserFix": "Node-only checkpoint codec removed from browser module graph; CI pending"
+    "browserFix": "Node-only codec isolated; prior CI 50958739239 and Pages 50958737066 succeeded.",
+    "scopeRegressionTestsPassed": 69
   }
 }

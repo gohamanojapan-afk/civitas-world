@@ -3,16 +3,16 @@
 Companion to NILE-SAHARA-FIRST-RELEASE.md. The global ROADMAP-269-404.md remains intact. Prioritize this bounded playable scenario; reuse existing engine modules after verification. Phase numbers below are release-local, not replacements for global milestones.
 
 ## Principles
-- Existing 203-tile experiment is the historical reference. NS002 selected the closed 216-tile local scenario (197 local + 19 corridor; six global origins excluded). Preserve exact IDs; no invisible external economy.
+- Existing 203-tile experiment is the historical reference. NS002 selected the closed 457-tile local scenario (197 local + 260 geographic envelope cells; six global origins excluded). Keep 216-tile minimum-path geography only as a diagnostic comparison; no prescribed roads. Preserve exact IDs; no invisible external economy.
 - Emergence rather than scripted prosperity, rescue, social class or political conflict.
 - Conserve population, food, goods, labor time and ownership; no unfunded wages or duplicate assets.
 - Provisional geography and coefficients explicitly labeled; real sub-tile water, terrain, mineral and historical data calibration is deferred.
-- Controlled fixtures before integrated 216-tile experiments; deterministic seeds, regression, checkpoint and browser verification.
+- Controlled fixtures before integrated 457-tile experiments; deterministic seeds, regression, checkpoint and browser verification.
 - Separate active simulation from historical archives; bounded agent, cohort, contract and event processing.
 
 ## Phase 0 — baseline and scope
 NS001 **Complete:** inventory existing implementations and tests; distinguish isolated helpers from annual integration (NILE-SAHARA-LABOR-BASELINE.md).
-NS002 **Complete (provisional configuration):** fixed 216-tile connected scope, local genesis only, explicit relative calendar and population/technology assumptions. See NILE-SAHARA-SCOPE.md; actual settlement and water calibration remain NS009–011.
+NS002 **Complete (provisional configuration):** fixed 457-tile connected scope, local genesis only, explicit relative calendar and population/technology assumptions. See NILE-SAHARA-SCOPE.md; actual settlement and water calibration remain NS009–011.
 NS003 **Baseline complete:** four-region synthetic matched fixture, conservation and deterministic replay tests; stressed variants and performance targets remain for NS008/NS031.
 Gate: reproducible baseline and explicit scenario configuration.
 
@@ -59,7 +59,7 @@ NS027 old-house/new-house conflicts, marriage, patronage, factions and political
 NS028 political consequences of economic activity, including low-cost landlords praised by some and criticized by others.
 Gate: contrasting responses to the same event; peaceful integration and conflict both possible, not scripted.
 
-## Phase 7 — integrated 216-tile world
+## Phase 7 — integrated 457-tile world
 NS029 integrate verified modules with scenario manifest; compare matched seeds and baseline.
 NS030 20-, 100-, 500- and 1000-year runs; inspect collapse, trade isolation, demographic growth, wealth, housing, dynasty turnover.
 NS031 conservation, deterministic replay, checkpoint size, memory and tick performance; optimize active entities and history.
@@ -77,4 +77,4 @@ Gate: a user can start, observe, understand, save and resume the world without d
 Initial target is an observation game. Player intervention, exact start era, technology progression depth, military detail, religion and full-world expansion are open or deferred. Numerical thresholds, scoring weights, review cadence, performance budgets and political overflow cap are provisional and require calibration. No claim that any new phase is implemented by this document.
 
 ## Next action
-NS004–005: build funded sector hiring and shared person-day accounting on the existing engine; compare against the NS003 four-region baseline before an integrated 216-tile experiment.
+NS004–005: build funded sector hiring and shared person-day accounting on the existing engine; compare against the NS003 four-region baseline before an integrated 457-tile experiment.

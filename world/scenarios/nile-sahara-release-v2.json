@@ -1,0 +1,55 @@
+{
+  "schema": "civitas-nile-sahara-release-v2",
+  "scopeFile": "nile-sahara-scope-v2.json",
+  "variant": "area-457",
+  "calendar": {
+    "startYear": 0,
+    "basis": "relative simulation years; no historical dating claimed"
+  },
+  "boundary": {
+    "economy": "closed",
+    "hydrology": "local runoff proxy only; real Nile upstream external inflow calibration pending"
+  },
+  "initialPopulation": {
+    "mode": "uniform-provisional",
+    "perTile": 100,
+    "total": 45700
+  },
+  "technology": "primitive prototype tools, not historical archaeological reconstruction",
+  "mineralPolicy": "no verified deposits or extracted ore at initialization; provisional mineral inputs deferred",
+  "settings": {
+    "seed": 42,
+    "activeTiles": 457,
+    "initialPopulation": 100,
+    "initialAgeProfile": "distributed",
+    "initialOre": 0,
+    "annualExtraction": 0,
+    "international": true,
+    "domesticTrade": true,
+    "communityTrade": true,
+    "genesis": true,
+    "globalSpread": false,
+    "geographicEconomy": false,
+    "waterSupplyPolicy": "river-proxy",
+    "majorEvents": false,
+    "warEffects": false,
+    "populationMobility": true,
+    "productiveInvestment": true,
+    "regionalPricePolicy": "adaptive",
+    "informalTradePolicy": "adjacent",
+    "corridorTradePolicy": "relay",
+    "settlementGoodsScale": 100,
+    "householdEconomyPolicy": "circulation",
+    "commodityMarketPolicy": "contracts",
+    "publicFinancePolicy": "governors",
+    "foodClassificationPolicy": "climate",
+    "foodMarketPolicy": "seasonal",
+    "productiveLaborPolicy": "conservative",
+    "toolEconomyPolicy": "durable",
+    "facilityEconomyPolicy": "expandable",
+    "quarterlyWorkPolicy": "quarterly",
+    "workerMarketPolicy": "competitive",
+    "jobLotPolicy": "market"
+  },
+  "status": "provisional development configuration; do not treat as playable release or historical population allocation"
+}

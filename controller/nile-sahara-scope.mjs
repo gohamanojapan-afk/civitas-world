@@ -54,33 +54,63 @@ export function deriveNileSaharaScope(geo){
  return {schema:'civitas-nile-sahara-scope-v1',earthSource:earth.source,selection:{roots,reciprocalNeighborSteps:3,landFractionThresholdExclusive:.5,completeReferenceRegions:true,referenceRegions},historical:{tileIds:sorted([...core,...oldGenesis]),localTileIds:core,externalGenesis:oldGenesis.map(locate)},localComponents:{nile,sahara},corridor:{path:path.map(locate),addedTileIds:corridor,shortestAdditionalTileCount:corridor.length},connectedCandidate:{tileIds:connected,componentCount:connectedGroups(connected,neighbors).length},assumptions:'Geometric eligibility only; no evidence of viable roads, historical water, mines or settlements. Modern reference data are provisional.'}
 }
 
+// NS002 revision: use the geographic envelope, not one hand-picked route.
+// Monotone-chain hull of lon/lat tile centers. These axes are an explicit
+// small-region selection convention rather than a geodesic boundary.
+const cross=(a,b,c)=>(b.lon-a.lon)*(c.lat-a.lat)-(b.lat-a.lat)*(c.lon-a.lon)
+export function tileCenterHull(points){
+ const p=[...points].sort((a,b)=>a.lon-b.lon||a.lat-b.lat||a.id.localeCompare(b.id))
+ if(p.length<3)throw Error('at least three centers required')
+ const half=xs=>{const h=[];for(const x of xs){while(h.length>=2&&cross(h.at(-2),h.at(-1),x)<=0)h.pop();h.push(x)}return h}
+ const lower=half(p),upper=half([...p].reverse()),hull=[...lower.slice(0,-1),...upper.slice(0,-1)]
+ if(hull.length<3)throw Error('degenerate center hull')
+ return hull
+}
+export function pointInsideCenterHull(point,hull){
+ // Distance from each CCW supporting line, in coordinate degrees (inclusive).
+ return hull.every((a,i)=>{const b=hull[(i+1)%hull.length];return cross(a,b,point)>=-1e-9*Math.hypot(b.lon-a.lon,b.lat-a.lat)})
+}
+export function deriveNileSaharaAreaScope(geo){
+ const previous=deriveNileSaharaScope(geo),{by,valid,neighbors}=graph(geo)
+ const core=previous.historical.localTileIds,original=new Set(core)
+ const hull=tileCenterHull(core.map(id=>by.get(id)))
+ const ids=sorted(geo.earth.tiles.filter(t=>pointInsideCenterHull(t,hull)&&valid(t.id)).map(t=>t.id))
+ const selected=new Set(ids),added=ids.filter(id=>!original.has(id))
+ if(core.some(id=>!selected.has(id))||previous.corridor.addedTileIds.some(id=>!selected.has(id)))throw Error('area scope lost prior local cells')
+ const componentCount=connectedGroups(ids,neighbors).length
+ if(componentCount!==1)throw Error('area scope is not continuous')
+ return {...previous,schema:'civitas-nile-sahara-scope-v2',areaCandidate:{method:'inclusive convex hull of the 197 local tile centers in longitude/latitude degrees, land fraction > 0.5 and finite climate',hull:hull.map(t=>({id:t.id,longitude:t.lon,latitude:t.lat})),tileIds:ids,addedTileIds:added,componentCount,referenceRegions:sorted(new Set(ids.map(id=>by.get(id).regionId)))},assumptions:previous.assumptions+' Area selection does not designate any corridor as a privileged transport route.'}
+}
+
 // Explicit choice required: the historical experiment cannot be silently
 // loaded as a geographically local game. This projection leaves the original
 // geography untouched. Only static reference lookups for in-scope tiles are
 // used by the annual controller; no external economy or rainfall catchment.
 export function projectNileSaharaGeography(geo,scope,variant){
- if(scope.schema!=='civitas-nile-sahara-scope-v1'||scope.earthSource!==geo.earth.source)throw Error('scope reference mismatch')
- const ids=variant==='connected-216'?scope.connectedCandidate.tileIds:variant==='local-197'?scope.historical.localTileIds:null
+ if(!['civitas-nile-sahara-scope-v1','civitas-nile-sahara-scope-v2'].includes(scope.schema)||scope.earthSource!==geo.earth.source)throw Error('scope reference mismatch')
+ const ids=variant==='area-457'&&scope.schema==='civitas-nile-sahara-scope-v2'?scope.areaCandidate.tileIds:variant==='connected-216'?scope.connectedCandidate.tileIds:variant==='local-197'?scope.historical.localTileIds:null
  if(!ids)throw Error('explicit local scope variant required')
  const allowed=new Set(ids)
- if(allowed.size!==ids.length||ids.length!==(variant==='connected-216'?216:197))throw Error('invalid scope size')
+ if(allowed.size!==ids.length||ids.length!==({'area-457':457,'connected-216':216,'local-197':197}[variant]))throw Error('invalid scope size')
  const {by,valid,neighbors}=graph(geo)
  if(ids.some(id=>!valid(id)))throw Error('unknown or ineligible scope tile')
- if(connectedGroups(ids,neighbors).length!==(variant==='connected-216'?1:2))throw Error('scope connectivity mismatch')
+ if(connectedGroups(ids,neighbors).length!==(variant==='local-197'?2:1))throw Error('scope connectivity mismatch')
  const tiles=ids.map(id=>({...by.get(id),neighbors:neighbors(id).filter(n=>allowed.has(n))}))
  const regions=geo.earth.regions.map(r=>({id:r.id,tileIds:r.tileIds.filter(id=>allowed.has(id))})).filter(r=>r.tileIds.length)
  if(new Set(regions.flatMap(r=>r.tileIds)).size!==ids.length)throw Error('scope region coverage')
  const inside=id=>{if(!allowed.has(id))throw RangeError('outside Nile–Sahara scope')}
- return {earth:{source:geo.earth.source+':nile-sahara-v1:'+variant,tiles,regions},runtime:{...geo.runtime,tile:id=>{inside(id);return geo.runtime.tile(id)}},adapter:{...geo.adapter,agriculturalInput:(id,...args)=>{inside(id);return geo.adapter.agriculturalInput(id,...args)}}}
+ return {earth:{source:geo.earth.source+(variant==='area-457'?':nile-sahara-v2:':':nile-sahara-v1:')+variant,tiles,regions},runtime:{...geo.runtime,tile:id=>{inside(id);return geo.runtime.tile(id)}},adapter:{...geo.adapter,agriculturalInput:(id,...args)=>{inside(id);return geo.adapter.agriculturalInput(id,...args)}}}
 }
 
 // The chosen release configuration is versioned data, not hidden defaults.
 // Returning geography alongside state lets callers use the same clipped
 // reference when planning future years or restoring checkpoints.
 export function initializeNileSaharaRelease(geo,scope,release){
- if(release.schema!=='civitas-nile-sahara-release-v1'||release.variant!=='connected-216'||release.boundary?.economy!=='closed'||release.settings?.activeTiles!==216||release.settings.globalSpread!==false||release.settings.geographicEconomy!==false||release.settings.allHabitable===true||release.settings.initialPopulation!==release.initialPopulation?.perTile||release.initialPopulation.total!==216*release.settings.initialPopulation||release.settings.initialOre!==0||release.settings.annualExtraction!==0)throw Error('invalid release configuration')
+ const expected=release.schema==='civitas-nile-sahara-release-v2'&&release.variant==='area-457'&&scope.schema==='civitas-nile-sahara-scope-v2'?457:release.schema==='civitas-nile-sahara-release-v1'&&release.variant==='connected-216'?216:0
+ if(!expected||release.boundary?.economy!=='closed'||release.settings?.activeTiles!==expected||release.settings.globalSpread!==false||release.settings.geographicEconomy!==false||release.settings.allHabitable===true||release.settings.initialPopulation!==release.initialPopulation?.perTile||release.initialPopulation.total!==expected*release.settings.initialPopulation||release.settings.initialOre!==0||release.settings.annualExtraction!==0)throw Error('invalid release configuration')
  const geography=projectNileSaharaGeography(geo,scope,release.variant)
  const state=initializeScenarioState(geography,release.settings)
- if(state.world.tiles.length!==216||state.world.tiles.some(t=>!scope.connectedCandidate.tileIds.includes(t.id)))throw Error('release initialization differs from scope')
+ const ids=new Set(geography.earth.tiles.map(t=>t.id))
+ if(state.world.tiles.length!==expected||state.world.tiles.some(t=>!ids.has(t.id))||new Set(state.world.tiles.map(t=>t.id)).size!==expected)throw Error('release initialization differs from scope')
  return {geography,state}
 }

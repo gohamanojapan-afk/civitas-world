@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
 import {loadFixedScenarioGeography} from '../controller/prototype-simulation.mjs'
-import {deriveNileSaharaScope} from '../controller/nile-sahara-scope.mjs'
+import {deriveNileSaharaScope,deriveNileSaharaAreaScope} from '../controller/nile-sahara-scope.mjs'
 const geo=await loadFixedScenarioGeography(),scope=deriveNileSaharaScope(geo)
 assert.equal(scope.historical.tileIds.length,203)
 assert.equal(scope.historical.localTileIds.length,197)
@@ -14,3 +14,12 @@ const path=new URL('../world/scenarios/nile-sahara-scope-v1.json',import.meta.ur
 if(process.argv.includes('--write'))await writeFile(path,JSON.stringify(scope,null,2)+'\n')
 else assert.deepEqual(scope,JSON.parse(await readFile(path,'utf8')))
 console.log(JSON.stringify({original:scope.historical.tileIds.length,local:scope.historical.localTileIds.length,nile:scope.localComponents.nile.length,sahara:scope.localComponents.sahara.length,excludedGenesis:scope.historical.externalGenesis,minimumAdditionalCells:scope.corridor.shortestAdditionalTileCount,connected:scope.connectedCandidate.tileIds.length}))
+const area=deriveNileSaharaAreaScope(geo)
+assert.equal(area.areaCandidate.tileIds.length,457)
+assert.equal(area.areaCandidate.addedTileIds.length,260)
+assert.equal(area.areaCandidate.componentCount,1)
+assert.equal(area.areaCandidate.referenceRegions.length,63)
+const areaPath=new URL('../world/scenarios/nile-sahara-scope-v2.json',import.meta.url)
+if(process.argv.includes('--write'))await writeFile(areaPath,JSON.stringify(area,null,2)+'\n')
+else assert.deepEqual(area,JSON.parse(await readFile(areaPath,'utf8')))
+console.log(JSON.stringify({releaseArea:area.areaCandidate.tileIds.length,additionalCells:area.areaCandidate.addedTileIds.length,referenceRegions:area.areaCandidate.referenceRegions.length,componentCount:area.areaCandidate.componentCount}))

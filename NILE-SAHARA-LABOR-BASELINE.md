@@ -44,4 +44,4 @@ Both arms first have unmet food in year 7. Cumulative unmet: 106,397,895 kcal wi
 
 ## Next step
 
-NS002 subsequently selected a provisional connected 216-tile scenario; see NILE-SAHARA-SCOPE.md. Before NS008, NS004–005 must introduce explicitly funded sector labor orders with physical production capacity and a shared person-day budget. NS006 then adds real travel and subsistence accounting. Preserve the existing quarterly service and home-processing behavior as a comparison arm rather than relabeling it as migration.
+NS002 subsequently selected the approved provisional connected 457-tile area scenario; see NILE-SAHARA-SCOPE.md. Before NS008, NS004–005 must introduce explicitly funded sector labor orders with physical production capacity and a shared person-day budget. NS006 then adds real travel and subsistence accounting. Preserve the existing quarterly service and home-processing behavior as a comparison arm rather than relabeling it as migration.
