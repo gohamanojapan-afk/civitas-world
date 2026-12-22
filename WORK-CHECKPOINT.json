@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC005–008 prototype: 457-tile 300-year A–D and D137 runs, exact nature checkpoint and 100 Nile founders, observer implemented; 141 focused tests passed. Lion-type extinct in all arms; calibration, browser CI and human economy open; frozen controls unchanged.",
-  "sourceCommit": "ceb666edc680ee0a700856ad318ad78a18da071e",
+  "status": "DC008b: revised 35-unit Dawn roadmap; lion mortality, food/fitness, territory and fragmentation diagnostics; all five 300-year runs exactly reproduce frozen controls. 84 focused tests passed; DC008c sensitivity next.",
+  "sourceCommit": "95dcf4341dfa4cb9e01a83ce70cd9c660286f753",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24105,6 +24105,42 @@
         "nature.json": "b99eab06073debefb04b69286642edab934db345b0bcf4d0c70cd60babb1f2c4",
         "genesis.json": "b8613abfd4e4b4abf8ff99bfecf8ab49748dddac22777c54e8017dda263577ee",
         "D137.json": "70155fa5609494ac278068714d4dc5e305d371d3c4eafd7f6317e0547f2351ed"
+      }
+    },
+    "dawnLionDiagnostics": {
+      "status": "DC008b verified; unchanged equations and five exact frozen replays; DC008c next",
+      "roadmap": "ROADMAP-DAWN.md",
+      "remainingRoadmapUnits": 34,
+      "evaluation": "evaluation/dawn-lion-diagnostics-v1",
+      "years": 300,
+      "tiles": 457,
+      "patches": 455,
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "D137"
+      ],
+      "extinctionQuarter": {
+        "A": 482,
+        "B": 482,
+        "C": 849,
+        "D": 849,
+        "D137": 977
+      },
+      "dNaturalDeaths": 832,
+      "dStressDeaths": 112,
+      "dMovementDeaths": 0,
+      "dBirths": 303,
+      "newTestsPassed": 4,
+      "focusedTestsPassed": 84,
+      "dataHashes": {
+        "A.json": "03a09ca1ee9d6d24d718c1a8d444367a854194497ada72552099a9267c7d34c5",
+        "B.json": "b91f174d6be0d50e01459d96b8528274db77f02e3c22c7a385d57ffd6974d5b8",
+        "C.json": "4c81d5663481e413a5612f2f357e40fb9a6beabc363e75290f8b46c8d8b36080",
+        "D.json": "628c106eb44174e87917ba5072731da971ff6fcd0f8958ad43b9352dc2c0af6d",
+        "D137.json": "2e853f0fe92cbc67ed9138989bf4333d192b322deabaad98e8d5e2ad3fd833f3"
       }
     }
   }

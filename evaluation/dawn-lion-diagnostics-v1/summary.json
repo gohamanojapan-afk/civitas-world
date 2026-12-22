@@ -1,0 +1,230 @@
+{
+  "schema": "civitas-dawn-lion-diagnostics-v1",
+  "years": 300,
+  "tiles": 457,
+  "patches": 455,
+  "summary": [
+    {
+      "name": "A",
+      "arm": "A",
+      "seed": 42,
+      "initial": {
+        "population": 641,
+        "occupiedPatches": 27,
+        "singletonPatches": 1,
+        "components": 2,
+        "largestComponent": 26,
+        "isolatedPatches": 1
+      },
+      "total": {
+        "exposure": 33508,
+        "naturalDeaths": 984,
+        "stressDeaths": 34,
+        "moveDeaths": 0,
+        "births": 377,
+        "moves": 0,
+        "fedExposure": 33259.81046565658,
+        "fitExposure": 33123.041666666635,
+        "waterExposure": 33123.041666666635,
+        "thermalExposure": 33508,
+        "rangeExposure": 7866124.150206996,
+        "territoryExposure": 7040.90831698768,
+        "potentialBirths": 2073.206028431965,
+        "territoryBirthLoss": 1646.342912952214,
+        "singletonBirthLoss": 34.588462346357844,
+        "singletonSurvivorQuarters": 681
+      },
+      "extinctionQuarter": 482,
+      "last": {
+        "population": 0,
+        "occupiedPatches": 0,
+        "singletonPatches": 0,
+        "components": 0,
+        "largestComponent": 0,
+        "isolatedPatches": 0,
+        "quarter": 482,
+        "lastOccupiedBefore": 1
+      },
+      "replayIdentical": true
+    },
+    {
+      "name": "B",
+      "arm": "B",
+      "seed": 42,
+      "initial": {
+        "population": 641,
+        "occupiedPatches": 27,
+        "singletonPatches": 1,
+        "components": 2,
+        "largestComponent": 26,
+        "isolatedPatches": 1
+      },
+      "total": {
+        "exposure": 33918,
+        "naturalDeaths": 996,
+        "stressDeaths": 36,
+        "moveDeaths": 0,
+        "births": 391,
+        "moves": 0,
+        "fedExposure": 33692.13185817988,
+        "fitExposure": 33436.23611111113,
+        "waterExposure": 33436.23611111113,
+        "thermalExposure": 33918,
+        "rangeExposure": 8092126.791246939,
+        "territoryExposure": 7282.197432552454,
+        "potentialBirths": 2093.901425213424,
+        "territoryBirthLoss": 1654.6756287138192,
+        "singletonBirthLoss": 34.75905845725983,
+        "singletonSurvivorQuarters": 685
+      },
+      "extinctionQuarter": 482,
+      "last": {
+        "population": 0,
+        "occupiedPatches": 0,
+        "singletonPatches": 0,
+        "components": 0,
+        "largestComponent": 0,
+        "isolatedPatches": 0,
+        "quarter": 482,
+        "lastOccupiedBefore": 1
+      },
+      "replayIdentical": true
+    },
+    {
+      "name": "C",
+      "arm": "C",
+      "seed": 42,
+      "initial": {
+        "population": 641,
+        "occupiedPatches": 27,
+        "singletonPatches": 1,
+        "components": 2,
+        "largestComponent": 26,
+        "isolatedPatches": 1
+      },
+      "total": {
+        "exposure": 28542,
+        "naturalDeaths": 835,
+        "stressDeaths": 111,
+        "moveDeaths": 0,
+        "births": 305,
+        "moves": 14,
+        "fedExposure": 26847.831358643933,
+        "fitExposure": 28296.888888888865,
+        "waterExposure": 28296.888888888865,
+        "thermalExposure": 28542,
+        "rangeExposure": 8431699.299422033,
+        "territoryExposure": 6200.674796632775,
+        "potentialBirths": 1674.2503174783044,
+        "territoryBirthLoss": 1347.7216716306932,
+        "singletonBirthLoss": 16.73703146205594,
+        "singletonSurvivorQuarters": 478
+      },
+      "extinctionQuarter": 849,
+      "last": {
+        "population": 0,
+        "occupiedPatches": 0,
+        "singletonPatches": 0,
+        "components": 0,
+        "largestComponent": 0,
+        "isolatedPatches": 0,
+        "quarter": 849,
+        "lastOccupiedBefore": 1
+      },
+      "replayIdentical": true
+    },
+    {
+      "name": "D",
+      "arm": "D",
+      "seed": 42,
+      "initial": {
+        "population": 641,
+        "occupiedPatches": 27,
+        "singletonPatches": 1,
+        "components": 2,
+        "largestComponent": 26,
+        "isolatedPatches": 1
+      },
+      "total": {
+        "exposure": 28432,
+        "naturalDeaths": 832,
+        "stressDeaths": 112,
+        "moveDeaths": 0,
+        "births": 303,
+        "moves": 14,
+        "fedExposure": 26750.312797427243,
+        "fitExposure": 28197.611111111102,
+        "waterExposure": 28197.611111111102,
+        "thermalExposure": 28432,
+        "rangeExposure": 8392819.797417317,
+        "territoryExposure": 6194.173786514195,
+        "potentialBirths": 1668.6539718092263,
+        "territoryBirthLoss": 1342.4897998386966,
+        "singletonBirthLoss": 17.61576059619982,
+        "singletonSurvivorQuarters": 499
+      },
+      "extinctionQuarter": 849,
+      "last": {
+        "population": 0,
+        "occupiedPatches": 0,
+        "singletonPatches": 0,
+        "components": 0,
+        "largestComponent": 0,
+        "isolatedPatches": 0,
+        "quarter": 849,
+        "lastOccupiedBefore": 1
+      },
+      "replayIdentical": true
+    },
+    {
+      "name": "D137",
+      "arm": "D",
+      "seed": 137,
+      "initial": {
+        "population": 641,
+        "occupiedPatches": 27,
+        "singletonPatches": 1,
+        "components": 2,
+        "largestComponent": 26,
+        "isolatedPatches": 1
+      },
+      "total": {
+        "exposure": 35489,
+        "naturalDeaths": 1050,
+        "stressDeaths": 140,
+        "moveDeaths": 0,
+        "births": 549,
+        "moves": 12,
+        "fedExposure": 33216.13934448,
+        "fitExposure": 35237.61111111112,
+        "waterExposure": 35237.61111111112,
+        "thermalExposure": 35489,
+        "rangeExposure": 11767779.534737356,
+        "territoryExposure": 10110.59598119878,
+        "potentialBirths": 2073.291503179758,
+        "territoryBirthLoss": 1524.5641806702718,
+        "singletonBirthLoss": 17.32843616016845,
+        "singletonSurvivorQuarters": 427
+      },
+      "extinctionQuarter": 977,
+      "last": {
+        "population": 0,
+        "occupiedPatches": 0,
+        "singletonPatches": 0,
+        "components": 0,
+        "largestComponent": 0,
+        "isolatedPatches": 0,
+        "quarter": 977,
+        "lastOccupiedBefore": 1
+      },
+      "replayIdentical": true
+    }
+  ],
+  "hashes": {
+    "A.json": "03a09ca1ee9d6d24d718c1a8d444367a854194497ada72552099a9267c7d34c5",
+    "B.json": "b91f174d6be0d50e01459d96b8528274db77f02e3c22c7a385d57ffd6974d5b8",
+    "C.json": "4c81d5663481e413a5612f2f357e40fb9a6beabc363e75290f8b46c8d8b36080",
+    "D.json": "628c106eb44174e87917ba5072731da971ff6fcd0f8958ad43b9352dc2c0af6d",
+    "D137.json": "2e853f0fe92cbc67ed9138989bf4333d192b322deabaad98e8d5e2ad3fd833f3"
+  }
+}

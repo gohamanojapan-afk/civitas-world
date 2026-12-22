@@ -53,7 +53,7 @@ function residenceScore(p,stock,a,g,j,q,risk,avoid){
  const resource= Math.min(1.5,supply/demand)
  return p.fits[j]*resource*(j<3&&avoid?1/(1+4*risk):1)
 }
-export function stepDawn(land,s){
+export function stepDawn(land,s,{lionDiagnostics=false}={}){
  const {patches:ps}=land, n=ps.length,q=s.quarter,seed=s.seed,policy=arms[s.arm]
  if(!policy)throw Error('invalid arm')
  const animals=s.animals.map(a=>a.slice()),moveDeaths=Array(5).fill(0),moves=Array(5).fill(0),crossTile=Array(5).fill(0),recolonized=Array(5).fill(0)
@@ -124,12 +124,19 @@ export function stepDawn(land,s){
   pressure[i]=sum(killed[i])/Math.max(1,sum(a.slice(0,3)))
  }
  const births=Array(5).fill(0),deaths=Array(5).fill(0),predated=Array(5).fill(0)
+ const lionRows=lionDiagnostics?[]:null
  const closing=animals.map((a,i)=>a.map((opening,j)=>{
   const p=ps[i],g=G[j],prey=j<3?killed[i][j]:0,available=opening-prey,fit=p.fits[j],fed=opening?clamp(food[i][j]/(opening*g.foodKg)):0
   const natural=round(available*g.death,seed,p,q,j,4),stress=round((available-natural)*g.stress*(1-fed*fit)**2,seed,p,q,j,5),survivors=available-natural-stress
   const range=j<3?p.areaKm2:territory[i][j-3]
   const tf=g.territoryKm2?clamp(1-survivors*g.territoryKm2/Math.max(1,range*fit)):1
   const born=survivors>=2?round(survivors*g.birth*fed*fit*tf,seed,p,q,j,6):0
+  if(lionRows&&g.id==='lion-type'&&opening){
+   const potential=survivors*g.birth*fed*fit
+   lionRows.push({patchIndex:i,opening,natural,stress,survivors,born,fed,fit,range,tf,
+    waterFactor:clamp((p.water-g.minWater)/.12),thermalFactor:clamp(p.thermal*1.5),
+    potentialBirths:potential,territoryBirthLoss:potential*(1-tf),singletonBirthLoss:survivors===1?potential*tf:0})
+  }
   births[j]+=born;deaths[j]+=natural+stress;predated[j]+=prey
   return populationAfterEcology({opening,births:born,naturalDeaths:natural,stressDeaths:stress,predated:prey})
  }))
@@ -140,7 +147,7 @@ export function stepDawn(land,s){
  }
  const beforePlants=sum(s.plants.map(sum)),afterPlants=sum(plantClosing.map(sum))
  if(Math.abs(beforePlants+grown-plantConsumed-afterPlants)>1e-7*Math.max(1,beforePlants+grown)||carcassConsumed>carcassProduced+1e-6)throw Error('resource imbalance')
- return {state:{quarter:q+1,seed,arm:s.arm,plants:plantClosing,animals:closing,pressure},evidence:{births,deaths,predated,moves,moveDeaths,crossTile,recolonized,visits,carcassProduced,carcassConsumed,travelFoodCost}}
+ return {state:{quarter:q+1,seed,arm:s.arm,plants:plantClosing,animals:closing,pressure},evidence:{births,deaths,predated,moves,moveDeaths,crossTile,recolonized,visits,carcassProduced,carcassConsumed,travelFoodCost},...(lionRows?{lionRows}:{})}
 }
 export function tileFrame(land,s){
  return land.tiles.map(t=>{
@@ -149,14 +156,14 @@ export function tileFrame(land,s){
   return [...a,Math.round(plants),Math.round(preyKg),Math.round(water*1000)/1000,Math.round(risk*10000)/10000]
  })
 }
-export function runDawn(land,{years=300,seed=42,seedScale=1,arm='D',snapshotEvery=25,start,onYear}={}){
+export function runDawn(land,{years=300,seed=42,seedScale=1,arm='D',snapshotEvery=25,start,onYear,onLionQuarter}={}){
  count(years,'years');count(snapshotEvery,'snapshot interval');if(!snapshotEvery)throw Error('snapshot interval')
  let s=validateDawnState(land,start??initializeDawn(land,{seed,seedScale,arm}));if(s.quarter%4)throw Error('annual resume boundary required')
  const annual=[],frames=[],totals={births:Array(5).fill(0),deaths:Array(5).fill(0),predated:Array(5).fill(0),moves:Array(5).fill(0),moveDeaths:Array(5).fill(0),crossTile:Array(5).fill(0),recolonized:Array(5).fill(0),visits:0,carcassProduced:0,carcassConsumed:0,travelFoodCost:0}
  function record(){const year=s.quarter/4,rows=tileFrame(land,s),animals=G.map((g,j)=>sum(rows.map(r=>r[j])));annual.push({year,animals,occupied:G.map((g,j)=>rows.filter(r=>r[j]>0).length),plantsKg:sum(rows.map(r=>r[5]))});if(year%snapshotEvery===0)frames.push({year,rows});if(onYear)onYear(year)}
  record()
  for(let y=0;y<years;y++){
-  for(let q=0;q<4;q++){const r=stepDawn(land,s);s=r.state;for(const k of Object.keys(totals)){if(Array.isArray(totals[k]))for(let j=0;j<5;j++)totals[k][j]+=r.evidence[k][j];else totals[k]+=r.evidence[k]}}
+  for(let q=0;q<4;q++){const r=stepDawn(land,s,{lionDiagnostics:!!onLionQuarter});if(onLionQuarter)onLionQuarter(s,r);s=r.state;for(const k of Object.keys(totals)){if(Array.isArray(totals[k]))for(let j=0;j<5;j++)totals[k][j]+=r.evidence[k][j];else totals[k]+=r.evidence[k]}}
   record()
  }
  const diag=ecologyWindow(annual.map(x=>({animals:obj(G.map(g=>g.id),x.animals)})),Math.min(100,annual.length))

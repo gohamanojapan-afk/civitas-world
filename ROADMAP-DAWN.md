@@ -13,10 +13,70 @@ A human-free ecological spin-up precedes the Nile-only human genesis in the appr
 | DC006 | Full-scope diagnostic verified | 457 tiles × 300 years, A–D matched seed plus independent D seed; lion-type extinct in all arms, not biologically calibrated. Frozen sample/economic controls preserved. |
 | DC007 | Prototype data/observer implemented | Annual totals, 25-year map frames, exact ecology checkpoint/resume, six layers and browser controls; interactive CI pending. Biological calibration and climate trend remain open. |
 | DC008 | Provisional genesis verified | Add one 100-person aggregate founder tribe at known Nile-valley river patch after 300-year D state, unchanged natural state, no human years or fabricated stock. |
-| DC009a–d | Next | Hunting/gathering/fishing, actual predator encounters, guard labor and defenses/public costs, expeditions/return, settlement and population dynamics. |
-| DC010a–c | Open | Capture, domestication, husbandry, ownership, trade and livestock defense. |
+
+## Revised implementation sequence (35 units)
+
+One unit per development iteration: implement, test, run a scoped experiment, update checkpoint, commit and verify Pages deployment. Preserve prior controls. Coefficients remain provisional; natural security demand should emerge from actual losses and willingness to pay, not scripted occupations. A unit can be split if validation exceeds the available budget.
+
+### A — Nature and diagnostics
+
+| Unit | Status | Acceptance scope |
+|---|---|---|
+| DC008b | Verified (DC008b) | Lion extinction diagnostics, mortality split and unchanged baseline replay |
+| DC008c | Next | Lion parameter sensitivity; no forced survival |
+| DC008d | Open | Aquatic resources and fish reproduction |
+| DC008e | Open | Crocodile and hippopotamus guilds |
+| DC008f | Open | Snake and hyena guilds and tests |
+| DC008g | Open | 457 tiles × 300 years, expanded ecology rerun |
+| DC008h | Open | Map, nature checkpoint and Nile genesis refresh |
+
+### B — First human settlements
+
+| Unit | Status | Acceptance scope |
+|---|---|---|
+| DC009a | Open | Human food/water requirements and labor hours |
+| DC009b | Open | Hunting, gathering, fishing and actual resource depletion |
+| DC009c | Open | Food storage, consumption and spoilage |
+| DC009d | Open | Wildlife encounters and injuries/deaths |
+| DC009e | Open | Guard labor, protective infrastructure and communal costs/benefits |
+| DC009f | Open | Human births, deaths and demography |
+| DC009g | Open | Exploration and resource knowledge |
+| DC009h | Open | Expeditions, transport and return |
+| DC009i | Open | New settlements, tribal fission and migration |
+| DC009j | Open | 100-year integrated human experiment and visualization |
+
+### C — Production and exchange
+
+| Unit | Status | Acceptance scope |
+|---|---|---|
+| DC010a | Open | Cultivation and agriculture |
+| DC010b | Open | Wild animal capture and domestication |
+| DC010c | Open | Pastoralism, animal breeding and feed |
+| DC010d | Open | Households and ownership |
+| DC010e | Open | Surplus, storage and wealth |
+| DC010f | Open | Barter and trade |
+| DC010g | Open | Paid labor, wages and savings |
+| DC010h | Open | Integrated agriculture and pastoralism test |
+
+### D — Security and institutions
+
+| Unit | Status | Acceptance scope |
+|---|---|---|
+| DC011a | Open | Scarcity, poverty, inequality and grievance |
+| DC011b | Open | Legal and nonlegal resource acquisition choices (abstract) |
+| DC011c | Open | Theft and looting as conserved property transfer |
+| DC011d | Open | Collective theft and food riots (aggregate) |
+| DC011e | Open | Willingness to pay for protection |
+| DC011f | Open | Guard hiring and compensation |
+| DC011g | Open | Contributions, taxation and public services |
+| DC011h | Open | Police, soldiers and commanders |
+| DC011i | Open | Armed-group autonomy, abuse and dissolution |
+| DC011j | Open | Integrated economy and security experiment |
+
 
 Reproduce the sample experiment: `node scripts/run-dawn-ecology-samples.mjs`.
 Evidence, assumptions and limitations: [evaluation/dawn-ecology-samples-v1/README.md](evaluation/dawn-ecology-samples-v1/README.md).
 Localized comparison: [evaluation/dawn-habitat-patches-v1/README.md](evaluation/dawn-habitat-patches-v1/README.md); reproduce with `node scripts/run-dawn-habitat-patches.mjs`. Closed-patch headcounts are not final initial conditions.
 Landscape evidence: [evaluation/dawn-landscape-v1/README.md](evaluation/dawn-landscape-v1/README.md); observer [prototype/dawn.html](prototype/dawn.html). No human economic integration or validated carrying capacity yet; large carnivore calibration remains open.
+
+DC008b: [lion extinction diagnostics and replay](evaluation/dawn-lion-diagnostics-v1/README.md); reproduce with `node scripts/run-dawn-lion-diagnostics.mjs`. DC008c is the next unit.
