@@ -1,0 +1,2 @@
+# DC009c
+Daily equal harvest arrivals, consumption before drying and spoilage; fresh meat 25%, fish 35%, plant 15%, dried 0.5% daily spoilage, drying retains 80% energy and processes 2000 kcal per labor hour. Provisional uncalibrated coefficients. Drying is an available hypothetical technique, not automatic technology adoption. Energy conservation, no nutrition, water, fuel or actual calendar advance. Detached experiment, not repeatable scheduler. CI pending.

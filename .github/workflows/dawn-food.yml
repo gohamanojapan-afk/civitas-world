@@ -1,0 +1,21 @@
+name: Dawn food settlement experiment
+on:
+  push:
+    paths:
+      - 'controller/dawn-food.mjs'
+      - 'engine/src/models/dawn-food.mjs'
+      - 'engine/tests/dawn-food.test.mjs'
+      - 'evaluation/dawn-genesis-v3/**'
+      - 'scripts/run-dawn-food.mjs'
+      - '.github/workflows/dawn-food.yml'
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engine/tests/dawn-food.test.mjs
+      - run: node scripts/run-dawn-food.mjs

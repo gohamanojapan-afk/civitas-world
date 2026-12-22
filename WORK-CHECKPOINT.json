@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008d initial aquatic CI and Pages passed; exponential fishing revision and split invariance tests implemented; CI pending",
-  "sourceCommit": "b0ddcfaa125f99375ec0a6098cd18b7b0c96f636",
+  "status": "DC008d exponential revision all CI passed; integrated aquatic genesis and DC009c food ledger implemented, CI pending",
+  "sourceCommit": "97b85af05b69c5da4d388c6cda56f203336f68f9",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24229,9 +24229,13 @@
       "next": "DC009c"
     },
     "dawnFish": {
-      "status": "exponential catch implemented; CI pending",
+      "status": "verified; integrated genesis pending CI",
       "wetPatches": 13,
       "next": "DC009c"
+    },
+    "dawnFood": {
+      "status": "implemented; CI pending",
+      "next": "DC009d"
     }
   }
 }
