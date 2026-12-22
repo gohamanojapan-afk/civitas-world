@@ -3,14 +3,19 @@ import {energyDemography} from './dawn-lab-energy.mjs';
 // Detached three-level model. Energy is reference-food equivalent, not physical mass.
 export function predatorStep(s,p,dt){
  const {animal={},predator={},carcassDecay=2,...plant}=p;
- const {bodyN=2,intake=365,birth=.3,death=.1,starvation=1.5,maintenanceFraction=.7,reserveDays=30,birthEnergy=200,killRate=12,halfSaturation=.5,preyEnergy=60,edibleFraction=.8}=predator;
+ const {bodyN=2,intake=365,birth=.3,death=.1,starvation=1.5,maintenanceFraction=.7,reserveDays=30,birthEnergy=200,killRate=12,halfSaturation=.5,preyEnergy=60,edibleFraction=.8,interference=0,responsePower=1,limitHunting=false}=predator;
  const preyN=animal.bodyN??1;
- if(![s.predators,s.predatorReserve,s.carcassN,s.animals,s.reserve??0,carcassDecay,killRate,halfSaturation,preyEnergy,edibleFraction,dt].every(x=>Number.isFinite(x)&&x>=0)||!dt||!halfSaturation||edibleFraction>1||animal.energy?.bodyN!==undefined)throw RangeError('predator inputs');
+ if(![s.predators,s.predatorReserve,s.carcassN,s.animals,s.reserve??0,carcassDecay,killRate,halfSaturation,preyEnergy,edibleFraction,interference,responsePower,dt].every(x=>Number.isFinite(x)&&x>=0)||!dt||responsePower<1||typeof limitHunting!=='boolean'||!halfSaturation||edibleFraction>1||animal.energy?.bodyN!==undefined)throw RangeError('predator inputs');
  const total=x=>.015*(x.grass+x.dryGrass)+.003*x.wood+.02*x.leaf+x.litterN+x.mineral+x.wasteN+x.animals*preyN+x.predators*bodyN+x.carcassN;
  const returned=s.carcassN*(-Math.expm1(-carcassDecay*dt));
  const a=ecosystemStep({...s,mineral:s.mineral+returned},{...plant,animal},dt);
  const h=a.state.animals;
- const kills=Math.min(h,s.predators*killRate*dt*h/(h+halfSaturation));
+ const response=h?1/(1+Math.pow(halfSaturation/h,responsePower)+interference*s.predators):0;
+ const perKill=(preyEnergy+(h?(a.state.reserve??0)/h:0))*edibleFraction;
+ const target=s.predators*(intake*maintenanceFraction*dt+birth*dt*birthEnergy+intake*maintenanceFraction*reserveDays/365);
+ const need=Math.max(0,target-s.predatorReserve);
+ const cap=limitHunting?(perKill?need/perKill:0):Infinity;
+ const kills=Math.min(h,cap,s.predators*killRate*dt*response);
  const removedReserve=h?(a.state.reserve??0)*kills/h:0;
  const foodN=kills*preyN*edibleFraction;
  const foodEnergy=(kills*preyEnergy+removedReserve)*edibleFraction;
