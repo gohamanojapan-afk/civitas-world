@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-3c independent numerical experiment executed; coexistence not established",
-  "sourceCommit": "04821b48f152f39409a3fbad87b9e394c051a1a1",
+  "status": "7d-3d positive persistence in mature invasion experiment; further validation pending",
+  "sourceCommit": "5bbe8b41235dbe3b809d15638944de7b234808c4",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-3c",
-    "status": "validation-failed",
+    "stage": "DC009h-7d-3d",
+    "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI and exact repository experiment; diagnose mature vegetation low-density invasion, seasonal nutrition and diet selection; consider energy reserves before predator coupling",
+    "next": "Verify CI; seasonal minima and matched initial density sensitivity with quality selection; energy budget and empirical calibration before predators",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
