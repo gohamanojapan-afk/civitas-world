@@ -17,7 +17,7 @@ export function settleFoodQuarter({opening=[],harvest=[],requiredKcal,days=90,dr
   for(const k of kinds.slice(0,3)){const amount=Math.min(stock[k],budget);stock[k]-=amount;budget-=amount;processed+=amount;stock.dried+=amount*retention;processingLoss+=amount*(1-retention)}
   for(const k of kinds){const loss=stock[k]*parameters[k];stock[k]-=loss;spoiled+=loss}
  }
- const closing=kinds.filter(k=>stock[k]>0).map(kind=>({kind,kcal:stock[k]})),closingKcal=Object.values(stock).reduce((a,b)=>a+b,0)
+ const closing=kinds.filter(k=>stock[k]>0).map(kind=>({kind,kcal:stock[kind]})),closingKcal=Object.values(stock).reduce((a,b)=>a+b,0)
  const residual=initial+acquired-consumed-spoiled-processingLoss-closingKcal
  if(Math.abs(residual)>1e-8*Math.max(1,initial+acquired))throw Error('food conservation')
  return {openingKcal:initial,acquiredKcal:acquired,consumedKcal:consumed,unmetKcal:Math.max(0,requiredKcal-consumed),spoiledKcal:spoiled,processingLossKcal:processingLoss,processedKcal:processed,closingKcal,closing,residual}
