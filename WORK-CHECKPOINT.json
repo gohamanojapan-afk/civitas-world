@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS004b isolated inventory-driven opportunities and shared buyer demand: 12 funded lots without supplied job quantities, 95 executed days, 3m kcal freight; rival merchants jointly deliver 4m against 4.32m target; 121 focused tests passed. Actual quarterly adapters, annual integration and NS006 open; frozen control unchanged.",
-  "sourceCommit": "dc213265b7efd7ae97d9dfe1f6566604931cd79e",
+  "status": "DC001–004 five closed Nile–Sahara tiles, 300 years and three matched-density arms, 128 focused tests passed; DC005 migration and full-scope spin-up open; frozen economic control unchanged.",
+  "sourceCommit": "d1d9a00ba75a6bf3cb14d0286f844215ed2ee7ce",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24026,6 +24026,29 @@
       "zeroDemandRestoresOpening": true,
       "newTestsPassed": 18,
       "focusedTestsPassed": 121
+    },
+    "dawnEcology": {
+      "status": "DC001–004 implemented and verified in five closed actual scenario tiles; DC005 migration next; no full-scope spin-up or annual integration",
+      "roadmap": "ROADMAP-DAWN.md",
+      "evaluation": "evaluation/dawn-ecology-samples-v1",
+      "sampleTileIds": [
+        "hex:26948",
+        "hex:26433",
+        "hex:26701",
+        "hex:95736",
+        "hex:25515"
+      ],
+      "years": 300,
+      "seed": 42,
+      "seedScales": [
+        0.5,
+        1,
+        2
+      ],
+      "humans": 0,
+      "newTestsPassed": 7,
+      "focusedTestsPassed": 128,
+      "historySha256": "3b716e0db547cf761b82426f2152b4881edffd506478e44f98103b014cd66f0a"
     }
   }
 }

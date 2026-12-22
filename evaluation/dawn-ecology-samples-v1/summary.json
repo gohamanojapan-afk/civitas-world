@@ -1,0 +1,1923 @@
+{
+  "schema": "civitas-dawn-ecology-samples-v1",
+  "earthSource": "c33b627c09d8c448132af504b7f183193d99a16f",
+  "years": 300,
+  "seed": 42,
+  "humans": 0,
+  "historySha256": "3b716e0db547cf761b82426f2152b4881edffd506478e44f98103b014cd66f0a",
+  "guilds": [
+    {
+      "id": "hare",
+      "type": "herbivore",
+      "foodKg": 12,
+      "carcassKg": 1.5,
+      "grass": 0.1,
+      "browse": 0.05,
+      "forbs": 0.85,
+      "minWater": 0.03,
+      "refugeDensity": 0.2,
+      "birth": 0.32,
+      "death": 0.11,
+      "stress": 0.4,
+      "seedShare": 0.25
+    },
+    {
+      "id": "gazelle",
+      "type": "herbivore",
+      "foodKg": 90,
+      "carcassKg": 15,
+      "grass": 0.35,
+      "browse": 0.6,
+      "forbs": 0.05,
+      "minWater": 0.08,
+      "refugeDensity": 0.05,
+      "birth": 0.12,
+      "death": 0.045,
+      "stress": 0.28,
+      "seedShare": 0.5
+    },
+    {
+      "id": "wild-bovid",
+      "type": "herbivore",
+      "foodKg": 550,
+      "carcassKg": 100,
+      "grass": 0.95,
+      "browse": 0.05,
+      "forbs": 0,
+      "minWater": 0.45,
+      "refugeDensity": 0.01,
+      "birth": 0.065,
+      "death": 0.024,
+      "stress": 0.22,
+      "seedShare": 0.25
+    },
+    {
+      "id": "fox-type",
+      "type": "carnivore",
+      "territoryKm2": 5,
+      "foodKg": 18,
+      "minWater": 0.03,
+      "birth": 0.14,
+      "death": 0.065,
+      "stress": 0.4,
+      "prey": {
+        "hare": 1,
+        "gazelle": 0.02,
+        "wild-bovid": 0
+      }
+    },
+    {
+      "id": "lion-type",
+      "type": "carnivore",
+      "territoryKm2": 30,
+      "foodKg": 180,
+      "minWater": 0.25,
+      "birth": 0.065,
+      "death": 0.03,
+      "stress": 0.32,
+      "prey": {
+        "hare": 0.02,
+        "gazelle": 1,
+        "wild-bovid": 0.8
+      }
+    }
+  ],
+  "samples": [
+    {
+      "label": "Nile delta",
+      "habitat": {
+        "id": "hex:26948",
+        "latitude": 31.179199832582817,
+        "longitude": 30.981275146017158,
+        "areaKm2": 5374.16466956143,
+        "rainMm": 91,
+        "temperatureC": 20.13,
+        "river": true,
+        "lake": false,
+        "water": 1,
+        "thermal": 0.9465714285714285,
+        "corridorFraction": 0.04,
+        "grassAreaKm2": 141.71504293948075,
+        "browseAreaKm2": 79.5325989992281,
+        "capacity": {
+          "grass": 4024302.319358569,
+          "browse": 1505665.717053958,
+          "forbs": 1341434.1064528562
+        },
+        "regeneration": [
+          0.4486910994764398,
+          0.24607329842931938,
+          0.21780104712041887,
+          0.38743455497382195
+        ],
+        "quarterlyRain": [
+          49,
+          6,
+          0,
+          36
+        ],
+        "modernCover": {
+          "grass": 0,
+          "shrubs": 0.0006000000284984708,
+          "trees": 0,
+          "bare": 0.012500000186264515
+        }
+      },
+      "arms": [
+        {
+          "seedScale": 0.5,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 2012151.1596792846,
+              "browse": 752832.858526979,
+              "forbs": 670717.0532264281
+            },
+            "animals": {
+              "hare": 23262,
+              "gazelle": 6203,
+              "wild-bovid": 507,
+              "fox-type": 71,
+              "lion-type": 26
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 949030.2521982815
+            },
+            "animals": {
+              "hare": 7369,
+              "gazelle": 11819,
+              "wild-bovid": 2543,
+              "fox-type": 162,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 7357.71,
+              "min": 7351,
+              "max": 7369,
+              "cv": 0.00047249458091011684,
+              "halfWindowChange": 0.00015493951242973942,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 11822,
+              "min": 11813,
+              "max": 11828,
+              "cv": 0.0002954533783889863,
+              "halfWindowChange": -0.000006767044493465254,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 2545.89,
+              "min": 2543,
+              "max": 2549,
+              "cv": 0.00048073060882791263,
+              "halfWindowChange": -0.00007070219058947414,
+              "zeroYears": 0
+            },
+            "fox-type": {
+              "mean": 162.21,
+              "min": 159,
+              "max": 165,
+              "cv": 0.007909045942856225,
+              "halfWindowChange": 0.002589236175328201,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3362639,
+              "naturalDeaths": 1402814,
+              "stressDeaths": 96585,
+              "predated": 1879133
+            },
+            "gazelle": {
+              "births": 1065313,
+              "naturalDeaths": 583660,
+              "stressDeaths": 385472,
+              "predated": 90565
+            },
+            "wild-bovid": {
+              "births": 115863,
+              "naturalDeaths": 58368,
+              "stressDeaths": 53390,
+              "predated": 2069
+            },
+            "fox-type": {
+              "births": 20121,
+              "naturalDeaths": 16068,
+              "stressDeaths": 3962,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 196,
+              "naturalDeaths": 152,
+              "stressDeaths": 70,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 1,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 2012151.1596792846,
+              "browse": 752832.858526979,
+              "forbs": 670717.0532264281
+            },
+            "animals": {
+              "hare": 46525,
+              "gazelle": 12406,
+              "wild-bovid": 1015,
+              "fox-type": 142,
+              "lion-type": 52
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 949030.2521982815
+            },
+            "animals": {
+              "hare": 7369,
+              "gazelle": 11819,
+              "wild-bovid": 2543,
+              "fox-type": 162,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 7357.71,
+              "min": 7351,
+              "max": 7369,
+              "cv": 0.00047249458091011684,
+              "halfWindowChange": 0.00015493951242973942,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 11822,
+              "min": 11813,
+              "max": 11828,
+              "cv": 0.0002954533783889863,
+              "halfWindowChange": -0.000006767044493465254,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 2545.89,
+              "min": 2543,
+              "max": 2549,
+              "cv": 0.00048073060882791263,
+              "halfWindowChange": -0.00007070219058947414,
+              "zeroYears": 0
+            },
+            "fox-type": {
+              "mean": 162.21,
+              "min": 159,
+              "max": 165,
+              "cv": 0.007909045942856225,
+              "halfWindowChange": 0.002589236175328201,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3286861,
+              "naturalDeaths": 1353604,
+              "stressDeaths": 72080,
+              "predated": 1900333
+            },
+            "gazelle": {
+              "births": 1051328,
+              "naturalDeaths": 578378,
+              "stressDeaths": 385916,
+              "predated": 87621
+            },
+            "wild-bovid": {
+              "births": 116434,
+              "naturalDeaths": 58545,
+              "stressDeaths": 53256,
+              "predated": 3105
+            },
+            "fox-type": {
+              "births": 20244,
+              "naturalDeaths": 16212,
+              "stressDeaths": 4012,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 193,
+              "naturalDeaths": 159,
+              "stressDeaths": 86,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 2,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 2012151.1596792846,
+              "browse": 752832.858526979,
+              "forbs": 670717.0532264281
+            },
+            "animals": {
+              "hare": 93050,
+              "gazelle": 24813,
+              "wild-bovid": 2030,
+              "fox-type": 285,
+              "lion-type": 104
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 949030.2521982815
+            },
+            "animals": {
+              "hare": 7369,
+              "gazelle": 11819,
+              "wild-bovid": 2543,
+              "fox-type": 162,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 7357.71,
+              "min": 7351,
+              "max": 7369,
+              "cv": 0.00047249458091011684,
+              "halfWindowChange": 0.00015493951242973942,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 11822,
+              "min": 11813,
+              "max": 11828,
+              "cv": 0.0002954533783889863,
+              "halfWindowChange": -0.000006767044493465254,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 2545.89,
+              "min": 2543,
+              "max": 2549,
+              "cv": 0.00048073060882791263,
+              "halfWindowChange": -0.00007070219058947414,
+              "zeroYears": 0
+            },
+            "fox-type": {
+              "mean": 162.21,
+              "min": 159,
+              "max": 165,
+              "cv": 0.007909045942856225,
+              "halfWindowChange": 0.002589236175328201,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3148937,
+              "naturalDeaths": 1283580,
+              "stressDeaths": 61499,
+              "predated": 1889539
+            },
+            "gazelle": {
+              "births": 1035352,
+              "naturalDeaths": 572996,
+              "stressDeaths": 390764,
+              "predated": 84586
+            },
+            "wild-bovid": {
+              "births": 116314,
+              "naturalDeaths": 58587,
+              "stressDeaths": 53531,
+              "predated": 3683
+            },
+            "fox-type": {
+              "births": 20166,
+              "naturalDeaths": 16201,
+              "stressDeaths": 4088,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 157,
+              "naturalDeaths": 165,
+              "stressDeaths": 96,
+              "predated": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Nile valley",
+      "habitat": {
+        "id": "hex:26433",
+        "latitude": 26.026070417644,
+        "longitude": 32.413199220111956,
+        "areaKm2": 5605.927515879014,
+        "rainMm": 1,
+        "temperatureC": 24.05,
+        "river": true,
+        "lake": false,
+        "water": 0.6541666666666667,
+        "thermal": 0.9414285714285714,
+        "corridorFraction": 0.04,
+        "grassAreaKm2": 169.34384451100544,
+        "browseAreaKm2": 363.8704085515906,
+        "capacity": {
+          "grass": 3128718.2472575274,
+          "browse": 4481800.485711097,
+          "forbs": 1042906.0824191759
+        },
+        "regeneration": [
+          0.3227722772277228,
+          0.3227722772277228,
+          0.3227722772277228,
+          0.3316831683168317
+        ],
+        "quarterlyRain": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "modernCover": {
+          "grass": 0.004100000020116568,
+          "shrubs": 0.04830000177025795,
+          "trees": 0.010200000368058681,
+          "bare": 0.33230000734329224
+        }
+      },
+      "arms": [
+        {
+          "seedScale": 0.5,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 1564359.1236287637,
+              "browse": 2240900.2428555484,
+              "forbs": 521453.04120958794
+            },
+            "animals": {
+              "hare": 29295,
+              "gazelle": 7812,
+              "wild-bovid": 639,
+              "fox-type": 90,
+              "lion-type": 32
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 2.3283064365386963e-10,
+              "forbs": 255678.3968614432
+            },
+            "animals": {
+              "hare": 9950,
+              "gazelle": 34651,
+              "wild-bovid": 102,
+              "fox-type": 299,
+              "lion-type": 101
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 9924.49,
+              "min": 9910,
+              "max": 9950,
+              "cv": 0.0010637305766512959,
+              "halfWindowChange": 0.000602549853947111,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 34642.18,
+              "min": 34451,
+              "max": 34785,
+              "cv": 0.0020189516499395485,
+              "halfWindowChange": 0.0017885710425846874,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 107.76,
+              "min": 94,
+              "max": 117,
+              "cv": 0.04995852301547875,
+              "halfWindowChange": -0.061989606533036305,
+              "zeroYears": 0
+            },
+            "fox-type": {
+              "mean": 297.66,
+              "min": 294,
+              "max": 301,
+              "cv": 0.005010556524222843,
+              "halfWindowChange": 0.0020157226365650938,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 100.68,
+              "min": 100,
+              "max": 103,
+              "cv": 0.006103413387261509,
+              "halfWindowChange": -0.0007945967421533401,
+              "zeroYears": 0
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3133170,
+              "naturalDeaths": 1287898,
+              "stressDeaths": 45374,
+              "predated": 1819243
+            },
+            "gazelle": {
+              "births": 3634390,
+              "naturalDeaths": 1747988,
+              "stressDeaths": 327218,
+              "predated": 1532345
+            },
+            "wild-bovid": {
+              "births": 12151,
+              "naturalDeaths": 5430,
+              "stressDeaths": 1315,
+              "predated": 5943
+            },
+            "fox-type": {
+              "births": 28339,
+              "naturalDeaths": 23340,
+              "stressDeaths": 4790,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 3582,
+              "naturalDeaths": 3513,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 1,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 1564359.1236287637,
+              "browse": 2240900.2428555484,
+              "forbs": 521453.04120958794
+            },
+            "animals": {
+              "hare": 58590,
+              "gazelle": 15624,
+              "wild-bovid": 1278,
+              "fox-type": 180,
+              "lion-type": 65
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 2.3283064365386963e-10,
+              "forbs": 255678.3968614432
+            },
+            "animals": {
+              "hare": 9950,
+              "gazelle": 34651,
+              "wild-bovid": 102,
+              "fox-type": 299,
+              "lion-type": 101
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 9924.49,
+              "min": 9910,
+              "max": 9950,
+              "cv": 0.0010637305766512959,
+              "halfWindowChange": 0.000602549853947111,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 34642.18,
+              "min": 34451,
+              "max": 34785,
+              "cv": 0.0020189516499395485,
+              "halfWindowChange": 0.0017885710425846874,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 107.76,
+              "min": 94,
+              "max": 117,
+              "cv": 0.04995852301547875,
+              "halfWindowChange": -0.061989606533036305,
+              "zeroYears": 0
+            },
+            "fox-type": {
+              "mean": 297.66,
+              "min": 294,
+              "max": 301,
+              "cv": 0.005010556524222843,
+              "halfWindowChange": 0.0020157226365650938,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 100.68,
+              "min": 100,
+              "max": 103,
+              "cv": 0.006103413387261509,
+              "halfWindowChange": -0.0007945967421533401,
+              "zeroYears": 0
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3069850,
+              "naturalDeaths": 1248747,
+              "stressDeaths": 37054,
+              "predated": 1832689
+            },
+            "gazelle": {
+              "births": 3661197,
+              "naturalDeaths": 1758057,
+              "stressDeaths": 322677,
+              "predated": 1561436
+            },
+            "wild-bovid": {
+              "births": 12027,
+              "naturalDeaths": 5464,
+              "stressDeaths": 1416,
+              "predated": 6323
+            },
+            "fox-type": {
+              "births": 28499,
+              "naturalDeaths": 23536,
+              "stressDeaths": 4844,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 3622,
+              "naturalDeaths": 3586,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 2,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 1564359.1236287637,
+              "browse": 2240900.2428555484,
+              "forbs": 521453.04120958794
+            },
+            "animals": {
+              "hare": 117181,
+              "gazelle": 31248,
+              "wild-bovid": 2556,
+              "fox-type": 360,
+              "lion-type": 131
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 2.3283064365386963e-10,
+              "forbs": 255678.3968614432
+            },
+            "animals": {
+              "hare": 9950,
+              "gazelle": 34651,
+              "wild-bovid": 102,
+              "fox-type": 299,
+              "lion-type": 101
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 9924.49,
+              "min": 9910,
+              "max": 9950,
+              "cv": 0.0010637305766512959,
+              "halfWindowChange": 0.000602549853947111,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 34642.18,
+              "min": 34451,
+              "max": 34785,
+              "cv": 0.0020189516499395485,
+              "halfWindowChange": 0.0017885710425846874,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 107.76,
+              "min": 94,
+              "max": 117,
+              "cv": 0.04995852301547875,
+              "halfWindowChange": -0.061989606533036305,
+              "zeroYears": 0
+            },
+            "fox-type": {
+              "mean": 297.66,
+              "min": 294,
+              "max": 301,
+              "cv": 0.005010556524222843,
+              "halfWindowChange": 0.0020157226365650938,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 100.68,
+              "min": 100,
+              "max": 103,
+              "cv": 0.006103413387261509,
+              "halfWindowChange": -0.0007945967421533401,
+              "zeroYears": 0
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3019793,
+              "naturalDeaths": 1232030,
+              "stressDeaths": 58881,
+              "predated": 1836113
+            },
+            "gazelle": {
+              "births": 3675218,
+              "naturalDeaths": 1765099,
+              "stressDeaths": 324390,
+              "predated": 1582326
+            },
+            "wild-bovid": {
+              "births": 11660,
+              "naturalDeaths": 5432,
+              "stressDeaths": 2054,
+              "predated": 6628
+            },
+            "fox-type": {
+              "births": 28537,
+              "naturalDeaths": 23684,
+              "stressDeaths": 4914,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 3620,
+              "naturalDeaths": 3650,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Northern dry margin",
+      "habitat": {
+        "id": "hex:26701",
+        "latitude": 30.79374273356644,
+        "longitude": 27.370957267331903,
+        "areaKm2": 5513.166987197256,
+        "rainMm": 110,
+        "temperatureC": 18.54,
+        "river": false,
+        "lake": false,
+        "water": 0.4583333333333333,
+        "thermal": 0.9011428571428571,
+        "corridorFraction": 0,
+        "grassAreaKm2": 197.09571979230194,
+        "browseAreaKm2": 106.12846450354718,
+        "capacity": {
+          "grass": 2442156.750883615,
+          "browse": 876671.654163349,
+          "forbs": 814052.2502945384
+        },
+        "regeneration": [
+          0.5336363636363637,
+          0.14090909090909093,
+          0.10818181818181818,
+          0.5172727272727272
+        ],
+        "quarterlyRain": [
+          53,
+          5,
+          1,
+          51
+        ],
+        "modernCover": {
+          "grass": 0,
+          "shrubs": 0,
+          "trees": 0,
+          "bare": 1
+        }
+      },
+      "arms": [
+        {
+          "seedScale": 0.5,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 1221078.3754418076,
+              "browse": 438335.8270816745,
+              "forbs": 407026.1251472692
+            },
+            "animals": {
+              "hare": 13991,
+              "gazelle": 3731,
+              "wild-bovid": 21,
+              "fox-type": 42,
+              "lion-type": 11
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 1583506.238696353,
+              "browse": 0,
+              "forbs": 420198.81253775826
+            },
+            "animals": {
+              "hare": 9815,
+              "gazelle": 9627,
+              "wild-bovid": 0,
+              "fox-type": 194,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 9817.33,
+              "min": 9808,
+              "max": 9827,
+              "cv": 0.0004319313617615446,
+              "halfWindowChange": 0.0004909685219911838,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 9629.68,
+              "min": 9623,
+              "max": 9636,
+              "cv": 0.0002496099423876784,
+              "halfWindowChange": 0,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 191.51,
+              "min": 189,
+              "max": 195,
+              "cv": 0.006666364001134112,
+              "halfWindowChange": 0.001775364210746193,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3273760,
+              "naturalDeaths": 1312248,
+              "stressDeaths": 44840,
+              "predated": 1920848
+            },
+            "gazelle": {
+              "births": 838031,
+              "naturalDeaths": 459209,
+              "stressDeaths": 316177,
+              "predated": 56749
+            },
+            "wild-bovid": {
+              "births": 1,
+              "naturalDeaths": 3,
+              "stressDeaths": 19,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 20394,
+              "naturalDeaths": 15902,
+              "stressDeaths": 4340,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 75,
+              "naturalDeaths": 48,
+              "stressDeaths": 38,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 1,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 1221078.3754418076,
+              "browse": 438335.8270816745,
+              "forbs": 407026.1251472692
+            },
+            "animals": {
+              "hare": 27983,
+              "gazelle": 7462,
+              "wild-bovid": 42,
+              "fox-type": 85,
+              "lion-type": 22
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 1583506.238696353,
+              "browse": 0,
+              "forbs": 420198.81253775826
+            },
+            "animals": {
+              "hare": 9815,
+              "gazelle": 9627,
+              "wild-bovid": 0,
+              "fox-type": 194,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 9817.33,
+              "min": 9808,
+              "max": 9827,
+              "cv": 0.0004319313617615446,
+              "halfWindowChange": 0.0004909685219911838,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 9629.68,
+              "min": 9623,
+              "max": 9636,
+              "cv": 0.0002496099423876784,
+              "halfWindowChange": 0,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 191.51,
+              "min": 189,
+              "max": 195,
+              "cv": 0.006666364001134112,
+              "halfWindowChange": 0.001775364210746193,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3238961,
+              "naturalDeaths": 1290426,
+              "stressDeaths": 31120,
+              "predated": 1935583
+            },
+            "gazelle": {
+              "births": 840906,
+              "naturalDeaths": 462271,
+              "stressDeaths": 320999,
+              "predated": 55471
+            },
+            "wild-bovid": {
+              "births": 1,
+              "naturalDeaths": 5,
+              "stressDeaths": 34,
+              "predated": 4
+            },
+            "fox-type": {
+              "births": 20530,
+              "naturalDeaths": 16043,
+              "stressDeaths": 4378,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 62,
+              "naturalDeaths": 45,
+              "stressDeaths": 39,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 2,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 1221078.3754418076,
+              "browse": 438335.8270816745,
+              "forbs": 407026.1251472692
+            },
+            "animals": {
+              "hare": 55966,
+              "gazelle": 14924,
+              "wild-bovid": 84,
+              "fox-type": 171,
+              "lion-type": 45
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 1583506.238696353,
+              "browse": 0,
+              "forbs": 420198.81253775826
+            },
+            "animals": {
+              "hare": 9815,
+              "gazelle": 9627,
+              "wild-bovid": 0,
+              "fox-type": 194,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 9817.33,
+              "min": 9808,
+              "max": 9827,
+              "cv": 0.0004319313617615446,
+              "halfWindowChange": 0.0004909685219911838,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 9629.68,
+              "min": 9623,
+              "max": 9636,
+              "cv": 0.0002496099423876784,
+              "halfWindowChange": 0,
+              "zeroYears": 0
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 191.51,
+              "min": 189,
+              "max": 195,
+              "cv": 0.006666364001134112,
+              "halfWindowChange": 0.001775364210746193,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 3176427,
+              "naturalDeaths": 1265376,
+              "stressDeaths": 35130,
+              "predated": 1922072
+            },
+            "gazelle": {
+              "births": 836890,
+              "naturalDeaths": 461293,
+              "stressDeaths": 322864,
+              "predated": 58030
+            },
+            "wild-bovid": {
+              "births": 1,
+              "naturalDeaths": 8,
+              "stressDeaths": 67,
+              "predated": 10
+            },
+            "fox-type": {
+              "births": 20455,
+              "naturalDeaths": 16004,
+              "stressDeaths": 4428,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 69,
+              "naturalDeaths": 60,
+              "stressDeaths": 54,
+              "predated": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Sahara semi-desert",
+      "habitat": {
+        "id": "hex:95736",
+        "latitude": 25.19031799412291,
+        "longitude": 7.789288789480903,
+        "areaKm2": 4212.339866777893,
+        "rainMm": 37,
+        "temperatureC": 22.28,
+        "river": false,
+        "lake": false,
+        "water": 0.15416666666666667,
+        "thermal": 0.992,
+        "corridorFraction": 0,
+        "grassAreaKm2": 50.65338689800416,
+        "browseAreaKm2": 27.274900637386853,
+        "capacity": {
+          "grass": 232397.73908804308,
+          "browse": 83424.8294162206,
+          "forbs": 77465.91302934769
+        },
+        "regeneration": [
+          0.4162162162162163,
+          0.3675675675675676,
+          0.24594594594594596,
+          0.2702702702702703
+        ],
+        "quarterlyRain": [
+          13,
+          11,
+          6,
+          7
+        ],
+        "modernCover": {
+          "grass": 0,
+          "shrubs": 0,
+          "trees": 0,
+          "bare": 1
+        }
+      },
+      "arms": [
+        {
+          "seedScale": 0.5,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 116198.86954402154,
+              "browse": 41712.4147081103,
+              "forbs": 38732.956514673846
+            },
+            "animals": {
+              "hare": 1331,
+              "gazelle": 219,
+              "wild-bovid": 0,
+              "fox-type": 4,
+              "lion-type": 0
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 221669.18313848882,
+              "browse": 78060.55144144347,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 2610,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 37,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 2609.24,
+              "min": 2606,
+              "max": 2612,
+              "cv": 0.0005058944366942097,
+              "halfWindowChange": -0.00012264107556229543,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 36.94,
+              "min": 34,
+              "max": 39,
+              "cv": 0.03082283774226377,
+              "halfWindowChange": -0.005414185165132533,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 727150,
+              "naturalDeaths": 315021,
+              "stressDeaths": 21307,
+              "predated": 389543
+            },
+            "gazelle": {
+              "births": 709,
+              "naturalDeaths": 476,
+              "stressDeaths": 432,
+              "predated": 20
+            },
+            "wild-bovid": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 3957,
+              "naturalDeaths": 2832,
+              "stressDeaths": 1092,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 1,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 116198.86954402154,
+              "browse": 41712.4147081103,
+              "forbs": 38732.956514673846
+            },
+            "animals": {
+              "hare": 2662,
+              "gazelle": 438,
+              "wild-bovid": 0,
+              "fox-type": 8,
+              "lion-type": 0
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 221669.18313848882,
+              "browse": 78060.55144144347,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 2610,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 37,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 2609.24,
+              "min": 2606,
+              "max": 2612,
+              "cv": 0.0005058944366942097,
+              "halfWindowChange": -0.00012264107556229543,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 36.94,
+              "min": 34,
+              "max": 39,
+              "cv": 0.03082283774226377,
+              "halfWindowChange": -0.005414185165132533,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 726533,
+              "naturalDeaths": 314453,
+              "stressDeaths": 20828,
+              "predated": 391304
+            },
+            "gazelle": {
+              "births": 1375,
+              "naturalDeaths": 932,
+              "stressDeaths": 833,
+              "predated": 48
+            },
+            "wild-bovid": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 3977,
+              "naturalDeaths": 2848,
+              "stressDeaths": 1100,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 2,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 116198.86954402154,
+              "browse": 41712.4147081103,
+              "forbs": 38732.956514673846
+            },
+            "animals": {
+              "hare": 5325,
+              "gazelle": 877,
+              "wild-bovid": 0,
+              "fox-type": 16,
+              "lion-type": 0
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 221669.18313848882,
+              "browse": 78060.55144144347,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 2610,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 37,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 2609.24,
+              "min": 2606,
+              "max": 2612,
+              "cv": 0.0005058944366942097,
+              "halfWindowChange": -0.00012264107556229543,
+              "zeroYears": 0
+            },
+            "gazelle": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 36.94,
+              "min": 34,
+              "max": 39,
+              "cv": 0.03082283774226377,
+              "halfWindowChange": -0.005414185165132533,
+              "zeroYears": 0
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 725056,
+              "naturalDeaths": 313818,
+              "stressDeaths": 21199,
+              "predated": 392754
+            },
+            "gazelle": {
+              "births": 1951,
+              "naturalDeaths": 1361,
+              "stressDeaths": 1386,
+              "predated": 81
+            },
+            "wild-bovid": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 3993,
+              "naturalDeaths": 2862,
+              "stressDeaths": 1110,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "label": "Waterless desert",
+      "habitat": {
+        "id": "hex:25515",
+        "latitude": 24.945814907134626,
+        "longitude": 21.179866532134742,
+        "areaKm2": 4803.976006685901,
+        "rainMm": 0,
+        "temperatureC": 23.1,
+        "river": false,
+        "lake": false,
+        "water": 0,
+        "thermal": 0.9685714285714285,
+        "corridorFraction": 0,
+        "grassAreaKm2": 0,
+        "browseAreaKm2": 0,
+        "capacity": {
+          "grass": 0,
+          "browse": 0,
+          "forbs": 0
+        },
+        "regeneration": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "quarterlyRain": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "modernCover": {
+          "grass": 0,
+          "shrubs": 0,
+          "trees": 0,
+          "bare": 1
+        }
+      },
+      "arms": [
+        {
+          "seedScale": 0.5,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 0,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 0,
+              "lion-type": 0
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 0,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 0,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "gazelle": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "gazelle": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "wild-bovid": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 1,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 0,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 0,
+              "lion-type": 0
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 0,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 0,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "gazelle": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "gazelle": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "wild-bovid": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        },
+        {
+          "seedScale": 2,
+          "initial": {
+            "year": 0,
+            "quarter": 0,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 0,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 0,
+              "lion-type": 0
+            }
+          },
+          "year300": {
+            "quarter": 1200,
+            "plants": {
+              "grass": 0,
+              "browse": 0,
+              "forbs": 0
+            },
+            "animals": {
+              "hare": 0,
+              "gazelle": 0,
+              "wild-bovid": 0,
+              "fox-type": 0,
+              "lion-type": 0
+            }
+          },
+          "last100": {
+            "hare": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "gazelle": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "wild-bovid": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "fox-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            },
+            "lion-type": {
+              "mean": 0,
+              "min": 0,
+              "max": 0,
+              "cv": 0,
+              "halfWindowChange": 0,
+              "zeroYears": 100
+            }
+          },
+          "totals": {
+            "hare": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "gazelle": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "wild-bovid": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "fox-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            },
+            "lion-type": {
+              "births": 0,
+              "naturalDeaths": 0,
+              "stressDeaths": 0,
+              "predated": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": "Provisional modern climate, landcover and floodplain proxy; guilds not calibrated species; closed tiles; no migration or hunting; no historical reconstruction."
+}

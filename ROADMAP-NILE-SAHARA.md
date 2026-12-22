@@ -77,4 +77,6 @@ Gate: a user can start, observe, understand, save and resume the world without d
 Initial target is an observation game. Player intervention, exact start era, technology progression depth, military detail, religion and full-world expansion are open or deferred. Numerical thresholds, scoring weights, review cadence, performance budgets and political overflow cap are provisional and require calibration. No claim that any new phase is implemented by this document.
 
 ## Next action
+The human-free natural-world prerequisite is tracked separately in [ROADMAP-DAWN.md](ROADMAP-DAWN.md). DC001–004 verified on five actual tiles; DC005 migration is next before full ecological spin-up and Nile-only human genesis.
+
 NS004–005: connect verified inventory-driven order generation to actual quarterly market observation, technology and price quotes; integrate shared worker-day matching and verified isolated production/delivery settlement with actual quarterly settlement. Compare against NS003 before the integrated 457-tile experiment.
