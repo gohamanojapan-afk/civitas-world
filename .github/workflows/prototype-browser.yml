@@ -1,7 +1,7 @@
 name: Integrated prototype browser test
 on:
   push:
-    paths: ['prototype/**', 'controller/**', 'engine/**', 'scripts/test-prototype-browser.mjs', '.github/workflows/prototype-browser.yml']
+    paths: ['prototype/**', 'controller/**', 'engine/**', 'scripts/test-prototype-browser.mjs', 'scripts/test-dawn-browser.mjs', 'evaluation/dawn-landscape-v1/**', '.github/workflows/prototype-browser.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,4 +18,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 >/tmp/civitas-prototype-http.log 2>&1 &
+          node scripts/test-dawn-browser.mjs
           node scripts/test-prototype-browser.mjs

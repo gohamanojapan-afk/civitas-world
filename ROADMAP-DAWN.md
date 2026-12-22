@@ -9,11 +9,14 @@ A human-free ecological spin-up precedes the Nile-only human genesis in the appr
 | DC003 | Sample implementation verified | Quarterly grass, browse and forb growth and shared herbivore resource competition. |
 | DC004 | Sample implementation verified | Shared prey demand, low-density encounter limitation, integer kills, bounded edible mass, births, natural and resource-stress mortality. |
 | DC004b/c | Sample implementation verified | Partition actual tile forage footprint into river/lake margin, rain-fed and inactive residual; local water, forage, population and density/territory calculations. Five matched 300-year controls plus explicit 0.1% hypothetical oasis sensitivity; no mapped oasis claim. |
-| DC005 | Next | Within-tile patch and adjacent-tile migration, accessible predator ranges and seasonal movement, conserved individuals, traversability and food/water gradients; rescue and recolonization only through actual movements. |
-| DC006 | Partial, local diagnostic only | 100–300 year landscape spin-up; tested closed five-tile samples for 300 years at three opening densities. Full 457-tile runs with multiple independent seeds and convergence diagnostics remain. |
-| DC007 and later | Open | Calibrate habitat/species and interannual climate variability; save validated ecological state; initialize humans only in Nile fertile habitat, then integrate hunting, domestication and settlement with ecology. |
+| DC005a–c | Prototype verified | Simultaneous within/adjacent-patch residence movement, predator temporary prey requests, avoidance and exact conservation; no external dispersal, herbivore temporary visits or detailed routes. |
+| DC006 | Full-scope diagnostic verified | 457 tiles × 300 years, A–D matched seed plus independent D seed; lion-type extinct in all arms, not biologically calibrated. Frozen sample/economic controls preserved. |
+| DC007 | Prototype data/observer implemented | Annual totals, 25-year map frames, exact ecology checkpoint/resume, six layers and browser controls; interactive CI pending. Biological calibration and climate trend remain open. |
+| DC008 | Provisional genesis verified | Add one 100-person aggregate founder tribe at known Nile-valley river patch after 300-year D state, unchanged natural state, no human years or fabricated stock. |
+| DC009a–d | Next | Hunting/gathering/fishing, actual predator encounters, guard labor and defenses/public costs, expeditions/return, settlement and population dynamics. |
+| DC010a–c | Open | Capture, domestication, husbandry, ownership, trade and livestock defense. |
 
 Reproduce the sample experiment: `node scripts/run-dawn-ecology-samples.mjs`.
 Evidence, assumptions and limitations: [evaluation/dawn-ecology-samples-v1/README.md](evaluation/dawn-ecology-samples-v1/README.md).
 Localized comparison: [evaluation/dawn-habitat-patches-v1/README.md](evaluation/dawn-habitat-patches-v1/README.md); reproduce with `node scripts/run-dawn-habitat-patches.mjs`. Closed-patch headcounts are not final initial conditions.
-No annual economic or browser integration yet. The full landscape population is not inferred from these samples.
+Landscape evidence: [evaluation/dawn-landscape-v1/README.md](evaluation/dawn-landscape-v1/README.md); observer [prototype/dawn.html](prototype/dawn.html). No human economic integration or validated carrying capacity yet; large carnivore calibration remains open.

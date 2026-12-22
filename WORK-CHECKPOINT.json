@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC004b/c local habitat patches verified on the same five tiles for 300 years, three matched density arms and explicit 0.1% oasis sensitivity; 135 focused tests passed. DC005 patch/tile mobility and landscape spin-up remain; frozen controls unchanged.",
-  "sourceCommit": "dd46318d573f1979ff89f6cb0fa683eece72d039",
+  "status": "DC005–008 prototype: 457-tile 300-year A–D and D137 runs, exact nature checkpoint and 100 Nile founders, observer implemented; 141 focused tests passed. Lion-type extinct in all arms; calibration, browser CI and human economy open; frozen controls unchanged.",
+  "sourceCommit": "ceb666edc680ee0a700856ad318ad78a18da071e",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24069,6 +24069,43 @@
       "focusedTestsPassed": 135,
       "historySha256": "e4565924335496d0aa9283e27967ff7111a8049b7b2298cb6cd57b90d185a551",
       "baselineSha256": "62e5e1250d38c64afd4de7442a3a17e7875200ec6499170cace73baa35e9d782"
+    },
+    "dawnLandscape": {
+      "status": "DC005–008 provisional landscape and Nile-only genesis; full ecological calibration and human dynamics pending",
+      "evaluation": "evaluation/dawn-landscape-v1",
+      "observer": "prototype/dawn.html",
+      "tiles": 457,
+      "patches": 455,
+      "years": 300,
+      "arms": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "D137"
+      ],
+      "tileYears": 685500,
+      "founderTile": "hex:26433",
+      "founders": 100,
+      "lionExtinctionYear": {
+        "A": 121,
+        "B": 121,
+        "C": 213,
+        "D": 213
+      },
+      "newTestsPassed": 6,
+      "focusedTestsPassed": 141,
+      "browserTest": "local Chromium binary unavailable; GitHub workflow scheduled",
+      "dataHashes": {
+        "map.json": "09bbfdc837b151a454b5e5130c01f2485760ba1ac1bb4c7322d93b9dc9579663",
+        "A.json": "438c45f305a556078e1384fe760c0e49a82b31f0f775b47e4e3968ddbf958f23",
+        "B.json": "08464d45b4a9cf9a53f100527c5c6410162edf69f67a069f34da1bf5465adc23",
+        "C.json": "d124c91b6f6bdb144dae52f37c809b54641c012c56d9a1d1737882ad5ef3f880",
+        "D.json": "51cf68dec6a9347eb217a56f06ac84f086dcf2fc3bad84432a45ba7a842c52de",
+        "nature.json": "b99eab06073debefb04b69286642edab934db345b0bcf4d0c70cd60babb1f2c4",
+        "genesis.json": "b8613abfd4e4b4abf8ff99bfecf8ab49748dddac22777c54e8017dda263577ee",
+        "D137.json": "70155fa5609494ac278068714d4dc5e305d371d3c4eafd7f6317e0547f2351ed"
+      }
     }
   }
 }

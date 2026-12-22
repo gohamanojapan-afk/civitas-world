@@ -1,0 +1,29 @@
+# DC005–008: 457-tile Dawn of Civilization prototype
+Run `node scripts/run-dawn-landscape.mjs`. Same exact scope and patch derivation as DC004b/c (no hypothetical oasis). 457 tiles, 455 positive-biomass patches, 442 tiles containing modeled forage; inactive residual is not a residence, nor necessarily real barren land. Closed scope; 300 years × 4 quarters, arms A–D seed 42 and independent D seed 137, 685,500 tile-years. Same initial headcounts across arms; the new fast deterministic keyed rounding RNG replaces SHA draws only in this landscape controller. Prior sample and economic controls remain unchanged. No new external geographic data.
+
+## Movement and feeding
+- True reciprocal tile adjacency from Earth; within-tile modeled patches link to each other, neighboring tiles' positive-stock patches link to each other. This is a coarse one-edge route proxy, not actual sub-tile paths or distance/terrain-resolved movement. No movement across the outer boundary or skipping over empty tiles.
+- Quarter opening snapshot scores local food/water and density; herbivores max 10% and carnivores max 15% per quarter (scaled by score advantage); local/cross-tile costs .07/.23 and integer mortality .005/.03. No spontaneous population creation; an empty suitable patch can be colonized by actual arrivals (fixture verified, no zero-to-positive patch/guild events in five full runs).
+- A all closed; B herbivore residence movement only; C both plus temporary carnivore foraging; D also herbivore avoidance based on previous-quarter actual prey kill fraction. Movement and feeding not separate individuals; permanent relocation deducts from source exactly once. Temporary requests use up to 60% of each predator's quarterly food demand at one adjacent patch without moving residence. Temporary water hurdle 35% of residential minimum, energy loss equal to route-cost fraction of eaten mass; no extra death-roll during hunts. All prey kills and food allocations are shared per destination, never duplicated. Territory area shared among same-guild predator home populations by relative effort at each hunting patch. Breeding at home, with accessible territory proxy. Herbivore temporary visits not separately represented (residence movement only). No explicit seasonal transit, georeferenced patch positions, external dispersal, small-animal prey guilds, water volume, climate trend or genetic adaptation. All coefficients provisional.
+- Plant stock, integer demographic accounting and carcass allocation checked every quarter. D resume and full replay tested, browser observer has saved map snapshots every 25 years; annual aggregate history. No tuned forced predator survival.
+
+## Results at year 300, seed 42
+
+| Arm | Hare | Gazelle | Wild bovid | Fox | Lion |
+|---|---:|---:|---:|---:|---:|
+| A | 1133377 | 205053 | 27111 | 865 | 0 |
+| B | 1123132 | 204401 | 27175 | 924 | 0 |
+| C | 1133033 | 204579 | 27175 | 697 | 0 |
+| D | 1133420 | 203927 | 27156 | 693 | 0 |
+| D137 | 1133490 | 203915 | 27158 | 685 | 0 |
+
+D: 108 tiles with hare, 42 with gazelle, 13 with wild bovid, 35 with fox. Annual populations vary little in last 100 years for extant guilds; this is not evidence of ecological realism. D total residence moves (may include repeated individuals) 6,472,407, including 5,234,082 crossing tiles; 340,913.529 equivalent predator-quarter visits (fractional effort, not unique animals; travel cost reduces food). See exact totals in summary.json. Sample semi-desert hex:95736 A 4191 hare/0 fox, D 3939 hare/16 fox. Waterless sample hex:25515 remains empty. The Nile valley sample hex:26433 A and D each 43,613 hare, 7,472 gazelle, 1,842 bovid, 24 fox.
+
+Lion-type starts at 641 across all matched arms; A/B zero by year 121, C/D zero by year 213. D cumulative births 303, non-predation deaths 944, movement deaths 0 (641 + 303 - 944 = 0). Movement/visits extend persistence but don't ensure survival. Limited local territory, water, prey density/energetics and reproduction assumptions can produce extinction; no necessity to artificially reseed. Further trait/range calibration and food-web diversity is required before considering this a realistic ancient ecosystem. Independent seed D137 also zero at year 300. No result is an archaeological population estimate.
+
+## Checkpoints and observer
+- map.json: ordered 457 actual Earth polygons, modeled foraging area and patch index/topology, parameters. Inactive residual implicitly land area minus modeled patches.
+- A/B/C/D/D137.json: 301 annual aggregates, 13 tile frames × 457 rows. Frame row fields (in order): 5 guild counts, plant stock kg proxy (rounded), potential edible prey standing kg (not sustainable yield), water index area-weighted over modeled patches, last-quarter wild-herbivore predation fraction weighted by closing population (not human risk).
+- nature.json: full exact D state at quarter 1200, seed 42, no humans. Resume using map.json, state and runDawn. genesis.json adds one 100-person aggregate tribe at explicitly selected known Nile-valley sample hex:26433/river-bank, calendar year 0, no food stock manufactured. It preserves every natural-state value; no human years advanced. This is DC008 provisional genesis, not validated human carrying capacity or integrated economic simulation.
+- summary.json: evidence/diagnostic arrays and SHA-256 of all saved data files. Observer `prototype/dawn.html` linked from prototype/index.html. Visualizes saved states, not live simulation; six layers, 25-year slider/play, arm switch, tile inspection, annual trajectory, genesis marker and download.
+- Six new automated engine tests and 141 focused regressions passed. Browser smoke script added to existing integrated prototype workflow; local browser binary unavailable, so interactive rendering is pending remote CI verification.
