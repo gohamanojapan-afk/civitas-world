@@ -1,0 +1,703 @@
+{
+  "schema": "civitas-dawn-lion-sensitivity-v1",
+  "years": 300,
+  "tiles": 457,
+  "patches": 455,
+  "arm": "D",
+  "defaultParameters": {
+    "territoryKm2": 30,
+    "birth": 0.065,
+    "death": 0.03,
+    "foodKg": 180,
+    "minBreeders": 2
+  },
+  "baselineReplayIdentical": true,
+  "summary": [
+    {
+      "id": "baseline",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 849,
+      "meanLast100": 0.15,
+      "minLast100": 0,
+      "maxLast100": 2,
+      "occupiedFinal": 0,
+      "births": 303,
+      "naturalDeaths": 832,
+      "stressDeaths": 112,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.940852307168938,
+      "territoryFactor": 0.21785923559771367,
+      "finalGuilds": [
+        1133420,
+        203927,
+        27156,
+        693,
+        0
+      ]
+    },
+    {
+      "id": "territoryKm2-15",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 15,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 33,
+      "extinctionQuarter": null,
+      "meanLast100": 37.68,
+      "minLast100": 27,
+      "maxLast100": 51,
+      "occupiedFinal": 3,
+      "births": 2347,
+      "naturalDeaths": 2622,
+      "stressDeaths": 333,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9143005806712711,
+      "territoryFactor": 0.490196511706029,
+      "finalGuilds": [
+        1135233,
+        199461,
+        27081,
+        712,
+        33
+      ]
+    },
+    {
+      "id": "territoryKm2-60",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 60,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 329,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 52,
+      "naturalDeaths": 635,
+      "stressDeaths": 58,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9678179824114442,
+      "territoryFactor": 0.06801736122491098,
+      "finalGuilds": [
+        1132321,
+        204004,
+        27151,
+        707,
+        0
+      ]
+    },
+    {
+      "id": "birth-0.0325",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.0325,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 299,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 58,
+      "naturalDeaths": 639,
+      "stressDeaths": 60,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9663757597896806,
+      "territoryFactor": 0.1388843611023942,
+      "finalGuilds": [
+        1133420,
+        203927,
+        27156,
+        693,
+        0
+      ]
+    },
+    {
+      "id": "birth-0.0975",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.0975,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 17,
+      "extinctionQuarter": null,
+      "meanLast100": 27.2,
+      "minLast100": 17,
+      "maxLast100": 41,
+      "occupiedFinal": 2,
+      "births": 1680,
+      "naturalDeaths": 1952,
+      "stressDeaths": 352,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.8935657487900057,
+      "territoryFactor": 0.3263318993441453,
+      "finalGuilds": [
+        1134494,
+        201446,
+        27102,
+        708,
+        17
+      ]
+    },
+    {
+      "id": "death-0.015",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.015,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 31,
+      "extinctionQuarter": null,
+      "meanLast100": 47.4,
+      "minLast100": 31,
+      "maxLast100": 61,
+      "occupiedFinal": 5,
+      "births": 1379,
+      "naturalDeaths": 1605,
+      "stressDeaths": 384,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.923468381673017,
+      "territoryFactor": 0.2414522640443516,
+      "finalGuilds": [
+        1136098,
+        200081,
+        27042,
+        694,
+        31
+      ]
+    },
+    {
+      "id": "death-0.045",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.045,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 203,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 159,
+      "naturalDeaths": 743,
+      "stressDeaths": 57,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9529517859896327,
+      "territoryFactor": 0.1888116595438623,
+      "finalGuilds": [
+        1131998,
+        203961,
+        27156,
+        699,
+        0
+      ]
+    },
+    {
+      "id": "foodKg-90",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 90,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 849,
+      "meanLast100": 0.15,
+      "minLast100": 0,
+      "maxLast100": 2,
+      "occupiedFinal": 0,
+      "births": 309,
+      "naturalDeaths": 832,
+      "stressDeaths": 118,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9327615141500128,
+      "territoryFactor": 0.2168051885699876,
+      "finalGuilds": [
+        1132574,
+        203941,
+        27156,
+        706,
+        0
+      ]
+    },
+    {
+      "id": "foodKg-270",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 270,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 849,
+      "meanLast100": 0.15,
+      "minLast100": 0,
+      "maxLast100": 2,
+      "occupiedFinal": 0,
+      "births": 325,
+      "naturalDeaths": 859,
+      "stressDeaths": 107,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9408830949910358,
+      "territoryFactor": 0.22534190795612638,
+      "finalGuilds": [
+        1133420,
+        203927,
+        27156,
+        693,
+        0
+      ]
+    },
+    {
+      "id": "minBreeders-1",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 1
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 1010,
+      "meanLast100": 2.38,
+      "minLast100": 0,
+      "maxLast100": 9,
+      "occupiedFinal": 0,
+      "births": 399,
+      "naturalDeaths": 907,
+      "stressDeaths": 133,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9341205792712737,
+      "territoryFactor": 0.24987592022551772,
+      "finalGuilds": [
+        1133420,
+        203926,
+        27156,
+        693,
+        0
+      ]
+    },
+    {
+      "id": "minBreeders-3",
+      "seed": 42,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 3
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 255,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 168,
+      "naturalDeaths": 718,
+      "stressDeaths": 91,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9546670513791164,
+      "territoryFactor": 0.15916058525791574,
+      "finalGuilds": [
+        1132574,
+        203941,
+        27156,
+        706,
+        0
+      ]
+    },
+    {
+      "id": "baseline",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 977,
+      "meanLast100": 3.52,
+      "minLast100": 0,
+      "maxLast100": 14,
+      "occupiedFinal": 0,
+      "births": 549,
+      "naturalDeaths": 1050,
+      "stressDeaths": 140,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9359559115354052,
+      "territoryFactor": 0.2848937975485018,
+      "finalGuilds": [
+        1133490,
+        203915,
+        27158,
+        685,
+        0
+      ]
+    },
+    {
+      "id": "territoryKm2-15",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 15,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 9,
+      "extinctionQuarter": null,
+      "meanLast100": 14.26,
+      "minLast100": 7,
+      "maxLast100": 23,
+      "occupiedFinal": 1,
+      "births": 1796,
+      "naturalDeaths": 2117,
+      "stressDeaths": 311,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9176042159844504,
+      "territoryFactor": 0.4657969611549576,
+      "finalGuilds": [
+        1134407,
+        201988,
+        27159,
+        684,
+        9
+      ]
+    },
+    {
+      "id": "territoryKm2-60",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 60,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 384,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 95,
+      "naturalDeaths": 658,
+      "stressDeaths": 78,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9614753787558792,
+      "territoryFactor": 0.09556017997514521,
+      "finalGuilds": [
+        1133490,
+        203915,
+        27158,
+        685,
+        0
+      ]
+    },
+    {
+      "id": "birth-0.0325",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.0325,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 367,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 106,
+      "naturalDeaths": 675,
+      "stressDeaths": 72,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.962383515243245,
+      "territoryFactor": 0.17885815825553578,
+      "finalGuilds": [
+        1133131,
+        203904,
+        27159,
+        684,
+        0
+      ]
+    },
+    {
+      "id": "birth-0.0975",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.0975,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 1020,
+      "meanLast100": 9.09,
+      "minLast100": 0,
+      "maxLast100": 25,
+      "occupiedFinal": 0,
+      "births": 1254,
+      "naturalDeaths": 1610,
+      "stressDeaths": 285,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9106364232199492,
+      "territoryFactor": 0.2927662968571665,
+      "finalGuilds": [
+        1133022,
+        203904,
+        27159,
+        686,
+        0
+      ]
+    },
+    {
+      "id": "death-0.015",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.015,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 30,
+      "extinctionQuarter": null,
+      "meanLast100": 45.39,
+      "minLast100": 28,
+      "maxLast100": 66,
+      "occupiedFinal": 4,
+      "births": 1385,
+      "naturalDeaths": 1547,
+      "stressDeaths": 449,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9186476953314493,
+      "territoryFactor": 0.24112992475023995,
+      "finalGuilds": [
+        1136273,
+        199115,
+        27094,
+        692,
+        30
+      ]
+    },
+    {
+      "id": "death-0.045",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.045,
+        "foodKg": 180,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 361,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 171,
+      "naturalDeaths": 751,
+      "stressDeaths": 61,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.95521423443371,
+      "territoryFactor": 0.2047879440979683,
+      "finalGuilds": [
+        1133520,
+        203916,
+        27159,
+        685,
+        0
+      ]
+    },
+    {
+      "id": "foodKg-90",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 90,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 977,
+      "meanLast100": 3.39,
+      "minLast100": 0,
+      "maxLast100": 14,
+      "occupiedFinal": 0,
+      "births": 508,
+      "naturalDeaths": 1001,
+      "stressDeaths": 148,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9307461842985354,
+      "territoryFactor": 0.27285588721791393,
+      "finalGuilds": [
+        1133131,
+        203904,
+        27159,
+        684,
+        0
+      ]
+    },
+    {
+      "id": "foodKg-270",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 270,
+        "minBreeders": 2
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 977,
+      "meanLast100": 3.52,
+      "minLast100": 0,
+      "maxLast100": 14,
+      "occupiedFinal": 0,
+      "births": 560,
+      "naturalDeaths": 1063,
+      "stressDeaths": 138,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.937508027452819,
+      "territoryFactor": 0.289937319722487,
+      "finalGuilds": [
+        1133788,
+        203882,
+        27162,
+        686,
+        0
+      ]
+    },
+    {
+      "id": "minBreeders-1",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 1
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 1004,
+      "meanLast100": 3.7,
+      "minLast100": 0,
+      "maxLast100": 14,
+      "occupiedFinal": 0,
+      "births": 578,
+      "naturalDeaths": 1071,
+      "stressDeaths": 148,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9351964043164092,
+      "territoryFactor": 0.29050506002007015,
+      "finalGuilds": [
+        1133131,
+        203904,
+        27159,
+        684,
+        0
+      ]
+    },
+    {
+      "id": "minBreeders-3",
+      "seed": 137,
+      "parameters": {
+        "territoryKm2": 30,
+        "birth": 0.065,
+        "death": 0.03,
+        "foodKg": 180,
+        "minBreeders": 3
+      },
+      "initial": 641,
+      "final": 0,
+      "extinctionQuarter": 425,
+      "meanLast100": 0,
+      "minLast100": 0,
+      "maxLast100": 0,
+      "occupiedFinal": 0,
+      "births": 238,
+      "naturalDeaths": 784,
+      "stressDeaths": 95,
+      "moveDeaths": 0,
+      "foodSatisfaction": 0.9506897093884681,
+      "territoryFactor": 0.19990934965274199,
+      "finalGuilds": [
+        1133782,
+        203882,
+        27160,
+        686,
+        0
+      ]
+    }
+  ],
+  "hashes": {
+    "seed-42.json": "472b053fec2b02710b353f0198a5f6b45e8496670b4285c095246d47ed1c6056",
+    "seed-137.json": "0b4dace805e906934af1a26ab9abd5511c5a55206c2209d1bd0198ece8c9be17"
+  }
+}

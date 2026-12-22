@@ -5,7 +5,8 @@ import {deriveEcologyHabitat,initializeEcology,guilds,ecologyWindow} from './daw
 import {deriveHabitatPatches} from './dawn-habitat-patches.mjs'
 import {shareResource,replenishBiomass,integerExpectation,populationAfterEcology} from '../engine/src/models/ecosystem.mjs'
 import {count} from '../engine/src/models/numeric.mjs'
-const P=['grass','browse','forbs'], G=guilds, H=G.slice(0,3), C=G.slice(3)
+import {resolveLionParameters} from './dawn-lion-parameters.mjs'
+const P=['grass','browse','forbs'], G=guilds, H=G.slice(0,3)
 const clamp=x=>Math.max(0,Math.min(1,x))
 const sum=xs=>xs.reduce((a,b)=>a+b,0)
 const obj=(keys,vals)=>Object.fromEntries(keys.map((k,i)=>[k,vals[i]]))
@@ -37,10 +38,10 @@ export function buildDawnLandscape(earth,runtime,tileIds){
  for(const t of tiles)for(const i of t.indices)patches[i].neighbors=[...t.indices,...t.neighbors.flatMap(n=>tm.get(n).indices)].filter(j=>j!==i).sort((a,b)=>a-b)
  return {earthSource:earth.source,tiles,patches}
 }
-export function initializeDawn(land,{seed=42,seedScale=1,arm='D'}={}){
+export function initializeDawn(land,{seed=42,seedScale=1,arm='D',lionParameters}={}){
  if(!arms[arm])throw Error('unknown arm')
  count(seed,'seed')
- return {quarter:0,seed,arm,plants:land.patches.map(p=>{const s=initializeEcology(p,{seedScale});return P.map(k=>s.plants[k])}),animals:land.patches.map(p=>{const s=initializeEcology(p,{seedScale});return G.map(g=>s.animals[g.id])}),pressure:land.patches.map(()=>0)}
+ return {quarter:0,seed,arm,plants:land.patches.map(p=>{const s=initializeEcology(p,{seedScale});return P.map(k=>s.plants[k])}),animals:land.patches.map(p=>{const s=initializeEcology(p,{seedScale});return G.map(g=>s.animals[g.id])}),pressure:land.patches.map(()=>0),...(lionParameters===undefined?{}:{lionParameters:resolveLionParameters(lionParameters)})}
 }
 function preySupply(p,a,g){
  return sum(H.map((h,i)=>a[i]*h.carcassKg*g.prey[h.id]*.16*a[i]/Math.max(1,a[i]+p.areaKm2*h.refugeDensity)))
@@ -56,6 +57,10 @@ function residenceScore(p,stock,a,g,j,q,risk,avoid){
 export function stepDawn(land,s,{lionDiagnostics=false}={}){
  const {patches:ps}=land, n=ps.length,q=s.quarter,seed=s.seed,policy=arms[s.arm]
  if(!policy)throw Error('invalid arm')
+ // Match starting stocks, geography and RNG across experiments; apply only
+ // the recorded post-initialization parameters. No global guild mutation.
+ const experimental=s.lionParameters===undefined?null:resolveLionParameters(s.lionParameters)
+ const G=experimental?[...guilds.slice(0,4),{...guilds[4],...experimental}]:guilds,C=G.slice(3)
  const animals=s.animals.map(a=>a.slice()),moveDeaths=Array(5).fill(0),moves=Array(5).fill(0),crossTile=Array(5).fill(0),recolonized=Array(5).fill(0)
  // Simultaneous single-edge moves against opening snapshot; destination may
  // be empty but must have positive fitness and resource. No outside world.
@@ -130,12 +135,13 @@ export function stepDawn(land,s,{lionDiagnostics=false}={}){
   const natural=round(available*g.death,seed,p,q,j,4),stress=round((available-natural)*g.stress*(1-fed*fit)**2,seed,p,q,j,5),survivors=available-natural-stress
   const range=j<3?p.areaKm2:territory[i][j-3]
   const tf=g.territoryKm2?clamp(1-survivors*g.territoryKm2/Math.max(1,range*fit)):1
-  const born=survivors>=2?round(survivors*g.birth*fed*fit*tf,seed,p,q,j,6):0
+  const minBreeders=j===4?(experimental?.minBreeders??2):2
+  const born=survivors>=minBreeders?round(survivors*g.birth*fed*fit*tf,seed,p,q,j,6):0
   if(lionRows&&g.id==='lion-type'&&opening){
    const potential=survivors*g.birth*fed*fit
    lionRows.push({patchIndex:i,opening,natural,stress,survivors,born,fed,fit,range,tf,
     waterFactor:clamp((p.water-g.minWater)/.12),thermalFactor:clamp(p.thermal*1.5),
-    potentialBirths:potential,territoryBirthLoss:potential*(1-tf),singletonBirthLoss:survivors===1?potential*tf:0})
+    potentialBirths:potential,territoryBirthLoss:potential*(1-tf),singletonBirthLoss:survivors===1&&minBreeders>1?potential*tf:0})
   }
   births[j]+=born;deaths[j]+=natural+stress;predated[j]+=prey
   return populationAfterEcology({opening,births:born,naturalDeaths:natural,stressDeaths:stress,predated:prey})
@@ -147,7 +153,7 @@ export function stepDawn(land,s,{lionDiagnostics=false}={}){
  }
  const beforePlants=sum(s.plants.map(sum)),afterPlants=sum(plantClosing.map(sum))
  if(Math.abs(beforePlants+grown-plantConsumed-afterPlants)>1e-7*Math.max(1,beforePlants+grown)||carcassConsumed>carcassProduced+1e-6)throw Error('resource imbalance')
- return {state:{quarter:q+1,seed,arm:s.arm,plants:plantClosing,animals:closing,pressure},evidence:{births,deaths,predated,moves,moveDeaths,crossTile,recolonized,visits,carcassProduced,carcassConsumed,travelFoodCost},...(lionRows?{lionRows}:{})}
+ return {state:{quarter:q+1,seed,arm:s.arm,plants:plantClosing,animals:closing,pressure,...(experimental?{lionParameters:experimental}:{})},evidence:{births,deaths,predated,moves,moveDeaths,crossTile,recolonized,visits,carcassProduced,carcassConsumed,travelFoodCost},...(lionRows?{lionRows}:{})}
 }
 export function tileFrame(land,s){
  return land.tiles.map(t=>{
@@ -156,9 +162,10 @@ export function tileFrame(land,s){
   return [...a,Math.round(plants),Math.round(preyKg),Math.round(water*1000)/1000,Math.round(risk*10000)/10000]
  })
 }
-export function runDawn(land,{years=300,seed=42,seedScale=1,arm='D',snapshotEvery=25,start,onYear,onLionQuarter}={}){
+export function runDawn(land,{years=300,seed=42,seedScale=1,arm='D',snapshotEvery=25,start,onYear,onLionQuarter,lionParameters}={}){
  count(years,'years');count(snapshotEvery,'snapshot interval');if(!snapshotEvery)throw Error('snapshot interval')
- let s=validateDawnState(land,start??initializeDawn(land,{seed,seedScale,arm}));if(s.quarter%4)throw Error('annual resume boundary required')
+ if(start&&lionParameters!==undefined)throw Error('cannot change lion parameters on resume')
+ let s=validateDawnState(land,start??initializeDawn(land,{seed,seedScale,arm,lionParameters}));if(s.quarter%4)throw Error('annual resume boundary required')
  const annual=[],frames=[],totals={births:Array(5).fill(0),deaths:Array(5).fill(0),predated:Array(5).fill(0),moves:Array(5).fill(0),moveDeaths:Array(5).fill(0),crossTile:Array(5).fill(0),recolonized:Array(5).fill(0),visits:0,carcassProduced:0,carcassConsumed:0,travelFoodCost:0}
  function record(){const year=s.quarter/4,rows=tileFrame(land,s),animals=G.map((g,j)=>sum(rows.map(r=>r[j])));annual.push({year,animals,occupied:G.map((g,j)=>rows.filter(r=>r[j]>0).length),plantsKg:sum(rows.map(r=>r[5]))});if(year%snapshotEvery===0)frames.push({year,rows});if(onYear)onYear(year)}
  record()
@@ -171,6 +178,7 @@ export function runDawn(land,{years=300,seed=42,seedScale=1,arm='D',snapshotEver
 }
 export function validateDawnState(land,s){
  count(s.quarter,'quarter');count(s.seed,'seed')
+ if(s.lionParameters!==undefined)resolveLionParameters(s.lionParameters)
  if(!arms[s.arm]||![s.plants,s.animals,s.pressure].every(x=>Array.isArray(x)&&x.length===land.patches.length))throw Error('invalid dawn state shape')
  for(const [i,p] of land.patches.entries()){
   if(s.plants[i].length!==3||s.animals[i].length!==5||!Number.isFinite(s.pressure[i])||s.pressure[i]<0||s.pressure[i]>1)throw Error('invalid patch state')
@@ -182,6 +190,7 @@ export function validateDawnState(land,s){
 export function createDawnGenesis(land,nature,{tileId='hex:26433',population=100}={}){
  validateDawnState(land,nature)
  count(population,'founder population')
+ if(nature.lionParameters!==undefined)throw Error('experimental lion parameters cannot seed canonical genesis')
  if(population<1||nature.quarter!==1200||nature.arm!=='D')throw Error('genesis requires 300-year state and positive population')
  const t=land.tiles.find(t=>t.id===tileId),i=t?.indices.find(i=>land.patches[i].kind==='river-bank'&&land.patches[i].water>=.5)
  // Explicit approved Nile sample tile, not all tiles with an arbitrary river.

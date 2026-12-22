@@ -23,8 +23,8 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | Unit | Status | Acceptance scope |
 |---|---|---|
 | DC008b | Verified (DC008b) | Lion extinction diagnostics, mortality split and unchanged baseline replay |
-| DC008c | Next | Lion parameter sensitivity; no forced survival |
-| DC008d | Open | Aquatic resources and fish reproduction |
+| DC008c | Verified (DC008c) | Lion parameter sensitivity; no forced survival |
+| DC008d | Next | Aquatic resources and fish reproduction |
 | DC008e | Open | Crocodile and hippopotamus guilds |
 | DC008f | Open | Snake and hyena guilds and tests |
 | DC008g | Open | 457 tiles × 300 years, expanded ecology rerun |
@@ -79,4 +79,6 @@ Evidence, assumptions and limitations: [evaluation/dawn-ecology-samples-v1/READM
 Localized comparison: [evaluation/dawn-habitat-patches-v1/README.md](evaluation/dawn-habitat-patches-v1/README.md); reproduce with `node scripts/run-dawn-habitat-patches.mjs`. Closed-patch headcounts are not final initial conditions.
 Landscape evidence: [evaluation/dawn-landscape-v1/README.md](evaluation/dawn-landscape-v1/README.md); observer [prototype/dawn.html](prototype/dawn.html). No human economic integration or validated carrying capacity yet; large carnivore calibration remains open.
 
-DC008b: [lion extinction diagnostics and replay](evaluation/dawn-lion-diagnostics-v1/README.md); reproduce with `node scripts/run-dawn-lion-diagnostics.mjs`. DC008c is the next unit.
+DC008b: [lion extinction diagnostics and replay](evaluation/dawn-lion-diagnostics-v1/README.md); reproduce with `node scripts/run-dawn-lion-diagnostics.mjs`. DC008c is complete; DC008d is next.
+
+DC008c: [lion parameter sensitivity, 22 matched runs](evaluation/dawn-lion-sensitivity-v1/README.md); reproduce with `node scripts/run-dawn-lion-sensitivity.mjs`. No canonical parameter or genesis changes.

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008b: revised 35-unit Dawn roadmap; lion mortality, food/fitness, territory and fragmentation diagnostics; all five 300-year runs exactly reproduce frozen controls. 84 focused tests passed; DC008c sensitivity next.",
-  "sourceCommit": "95dcf4341dfa4cb9e01a83ce70cd9c660286f753",
+  "status": "DC008c: 22 matched 300-year lion parameter sensitivity runs; both standard replays and genesis unchanged, 89 focused tests passed. Territory and natural mortality sensitivity confirmed; no canonical retuning. DC008d aquatic resources next.",
+  "sourceCommit": "9567ae582071ded3819fac2b746828077e42cb22",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24141,6 +24141,56 @@
         "C.json": "4c81d5663481e413a5612f2f357e40fb9a6beabc363e75290f8b46c8d8b36080",
         "D.json": "628c106eb44174e87917ba5072731da971ff6fcd0f8958ad43b9352dc2c0af6d",
         "D137.json": "2e853f0fe92cbc67ed9138989bf4333d192b322deabaad98e8d5e2ad3fd833f3"
+      }
+    },
+    "dawnLionSensitivity": {
+      "status": "DC008c verified; no canonical parameter or genesis changes; DC008d next",
+      "roadmap": "ROADMAP-DAWN.md",
+      "remainingRoadmapUnits": 33,
+      "evaluation": "evaluation/dawn-lion-sensitivity-v1",
+      "years": 300,
+      "tiles": 457,
+      "patches": 455,
+      "seeds": [
+        42,
+        137
+      ],
+      "runs": 22,
+      "factors": 5,
+      "baselineReplayIdentical": true,
+      "finalPopulationBySeed": {
+        "42": {
+          "baseline": 0,
+          "territoryKm2-15": 33,
+          "territoryKm2-60": 0,
+          "birth-0.0325": 0,
+          "birth-0.0975": 17,
+          "death-0.015": 31,
+          "death-0.045": 0,
+          "foodKg-90": 0,
+          "foodKg-270": 0,
+          "minBreeders-1": 0,
+          "minBreeders-3": 0
+        },
+        "137": {
+          "baseline": 0,
+          "territoryKm2-15": 9,
+          "territoryKm2-60": 0,
+          "birth-0.0325": 0,
+          "birth-0.0975": 0,
+          "death-0.015": 30,
+          "death-0.045": 0,
+          "foodKg-90": 0,
+          "foodKg-270": 0,
+          "minBreeders-1": 0,
+          "minBreeders-3": 0
+        }
+      },
+      "newTestsPassed": 5,
+      "focusedTestsPassed": 89,
+      "dataHashes": {
+        "seed-42.json": "472b053fec2b02710b353f0198a5f6b45e8496670b4285c095246d47ed1c6056",
+        "seed-137.json": "0b4dace805e906934af1a26ab9abd5511c5a55206c2209d1bd0198ece8c9be17"
       }
     }
   }
