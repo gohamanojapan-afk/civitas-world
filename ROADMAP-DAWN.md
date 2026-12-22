@@ -166,3 +166,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b-4 bidirectional dry-climate continuation shows persistent history-dependent branches at interference 26–35 at both 48 and 192 steps/year. Upper transition not located; investigate resource allocation, perturbation stability and matched drought controls before calibration or carcass expansion.
 
 7d-4b-5 branch budgets and upper continuation executed. Dry grass/waste nitrogen differ, wood nitrogen identical; upper transition bracket 40–45, lower 24–26. Five-year drought switches low branch to high in tested run. Next causal ablation of plant gap growth and waste recycling, matched perturbation controls and timestep refinement before carcass expansion.
+
+7d-4b-6 experimental grass growth and waste recycling ablation: seeded/logistic alternatives remove observed branch separation in tested setting, slow waste recycling removes high branch; seeded predator result strongly timestep-sensitive. No production changes. Next explicit plant regeneration reserve and productivity-matched plant-only validation before trophic integration.
