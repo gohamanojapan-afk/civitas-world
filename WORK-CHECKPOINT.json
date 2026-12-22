@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-2 fixed-forcing bifurcation analyzed; seasonal diagnostics and empirical evidence open",
-  "sourceCommit": "94f2de728e9fbd192da1228b698ba7eaa7ca6557",
+  "status": "7d-2b seasonal forage prototype implemented; CI and independent calibration pending",
+  "sourceCommit": "7490ab87d29e5ebbadefcdd07bd87ca4f4208fc2",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-2",
-    "status": "partial",
+    "stage": "DC009h-7d-2b",
+    "status": "implemented-ci-pending",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Seasonal within-year diagnostics and empirical coefficient evidence before herbivore coupling",
+    "next": "Verify seasonal CI, compare independent seasonal observations, distinguish woody and herbaceous forage before herbivore coupling",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
