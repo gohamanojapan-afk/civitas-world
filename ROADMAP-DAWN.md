@@ -156,3 +156,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-3g low-density growth boundary explored across 45 climate/maintenance/reserve/resolution combinations; 192-to-768 threshold differences below .2%. No runtime changes. Next 7d-4 isolated predator coupling; empirical calibration and finite-density boundary checks remain open.
 
 7d-4a detached predator coupling implemented; 1000-year runs show positive predator density and trophic cascade under tested parameters, but large oscillations and finite-window timestep sensitivity remain. Next cycle analysis and carcass energy design; no production integration.
+
+7d-4b long-window cycle analysis executed; 52–67-year peak intervals at finest resolution, period differences under 1% between 192 and 768 steps/year, predator mean differences remain up to 4.61%. Next carcass energy and scavenging; initial-density and finite-area persistence gates remain open.
