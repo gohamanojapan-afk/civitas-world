@@ -28,7 +28,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC008e | Deferred | Crocodile and hippopotamus guilds |
 | DC008f | Deferred | Snake and hyena guilds and tests |
 | DC008g | Verified (CI 51031157149) | 457 tiles × 300 years, five existing guilds, approved lion quarterly natural mortality 1.5% |
-| DC008h | Implemented; CI and publication pending | Map, nature checkpoint and Nile genesis refresh |
+| DC008h | Data and Pages verified; browser recheck pending | Map, nature checkpoint and Nile genesis refresh |
 
 ### B — First human settlements
 

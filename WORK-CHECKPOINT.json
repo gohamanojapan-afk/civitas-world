@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008h: revised genesis and observer implemented; DC008g CI success 51031157149; generation and publication pending",
-  "sourceCommit": "0aa5ae89c26eab753912c97d8a6b4be99dcb85c0",
+  "status": "DC008h data generation and numerical CI passed; Pages 51032085162 passed on generated-data commit 424d752; browser ran before data existed, recheck pending",
+  "sourceCommit": "424d752336bff95a92141c360f3f092a7feb640c",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24194,7 +24194,7 @@
       }
     },
     "dawnLandscapeV2": {
-      "status": "DC008g replay passed; DC008h generation pending",
+      "status": "DC008h generated data and Pages verified; browser recheck pending",
       "deathPerQuarter": 0.015,
       "seeds": [
         42,
@@ -24208,7 +24208,15 @@
         "DC008e",
         "DC008f"
       ],
-      "next": "DC009a after publication"
+      "next": "DC009a after publication",
+      "pagesRun": 51032085162,
+      "finalGuilds": [
+        1136098,
+        200081,
+        27042,
+        694,
+        31
+      ]
     }
   }
 }
