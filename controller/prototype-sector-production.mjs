@@ -14,12 +14,13 @@ export function executeSectorProduction(ledger,postingId,posting,capacity,cohort
  if(recipes.size!==orders.size||[...recipes.keys(),...saleLimits.keys()].some(id=>!orders.has(id)))throw RangeError('recipe/order mismatch')
  const money=new Set([...posting.orders.flatMap(o=>[o.buyer,o.employer]),...cohorts.map(c=>c.payAccount)])
  const material=new Set(posting.orders.flatMap(o=>o.claims.filter(c=>c.pool==='industrialInventory').map(c=>c.id)))
- const physicalAccounts=new Set(),transitAccounts=new Set(),validated=new Map(),completedLots=new Map()
- const physical=(pool,id,{input=false}={})=>{
+ const physicalAccounts=new Map(),transitAccounts=new Set(),validated=new Map(),completedLots=new Map()
+ const physical=(pool,id,{input=false,role='output',owner=null}={})=>{
   if(typeof id!=='string'||!id||!snapshot[pool]?.has(id)||pool==='industrialInventory'&&(money.has(id)||isEscrow(id)||(!input&&material.has(id))))throw RangeError('invalid physical stock account')
   const key=JSON.stringify([pool,id])
-  if(physicalAccounts.has(key))throw RangeError('overlapping physical stock accounts')
-  physicalAccounts.add(key)
+  const prior=physicalAccounts.get(key)
+  if(prior&&(role==='output'||prior.role!==role||prior.owner!==owner))throw RangeError('overlapping physical stock accounts')
+  physicalAccounts.set(key,{role,owner})
  }
  for(const o of posting.orders){
   const r=recipes.get(o.id),lots=matched.get(o.id),saleLimit=count(saleLimits.get(o.id)??lots,'accepted sale lots')
@@ -29,19 +30,19 @@ export function executeSectorProduction(ledger,postingId,posting,capacity,cohort
   if(o.sector==='farm'){
    if(inputClaims.length||o.claims.filter(c=>c.pool==='capacity').length<2)throw RangeError('farm land and water constraints required')
    quantity=positive(r.outputPerLot,'harvest per lot')
-   physical('food',r.stock);physical('food',r.buyerStock)
+   physical('food',r.stock);physical('food',r.buyerStock,{role:'buyer',owner:o.buyer})
   }else if(o.sector==='mine'){
    if(inputClaims.length!==1||inputClaims[0].pool!=='reserves')throw RangeError('mine reserve claim required')
    quantity=inputClaims[0].perLot
-   physical('industrialInventory',r.stock);physical('industrialInventory',r.buyerStock)
+   physical('industrialInventory',r.stock);physical('industrialInventory',r.buyerStock,{role:'buyer',owner:o.buyer})
   }else if(o.sector==='craft'){
    if(inputClaims.length!==1||inputClaims[0].pool!=='industrialInventory')throw RangeError('craft material claim required')
    quantity=positive(r.outputPerLot,'craft output per lot')
-   physical('industrialInventory',r.stock);physical('industrialInventory',r.buyerStock)
+   physical('industrialInventory',r.stock);physical('industrialInventory',r.buyerStock,{role:'buyer',owner:o.buyer})
   }else{
    if(inputClaims.length!==1||inputClaims[0].pool!=='food'||inputClaims[0].id!==r.stock||o.claims.filter(c=>c.pool==='capacity').reduce((n,c)=>Math.max(n,c.perLot),0)<inputClaims[0].perLot)throw RangeError('physical freight claim required')
    quantity=inputClaims[0].perLot
-   physical('food',r.stock,{input:true});physical('food',r.buyerStock)
+   physical('food',r.stock,{input:true,role:'cargo',owner:r.seller});physical('food',r.buyerStock,{role:'buyer',owner:o.buyer})
    if(typeof r.seller!=='string'||!snapshot.industrialInventory.has(r.seller)||isEscrow(r.seller)||r.seller===o.employer||r.seller===o.buyer||!o.operatingGoods)throw RangeError('funded cargo seller required')
    money.add(r.seller)
    // No shipment if there is no accepted delivery; no actual work is inferred.
@@ -50,6 +51,10 @@ export function executeSectorProduction(ledger,postingId,posting,capacity,cohort
   if(o.sector==='farm'||o.sector==='transport'){
    if(typeof r.transit!=='string'||!snapshot.inTransit.has(r.transit)||snapshot.inTransit.get(r.transit)!==0||transitAccounts.has(r.transit))throw RangeError('empty unique transit account required')
    transitAccounts.add(r.transit)
+  }
+  if(o.demandId!==undefined){
+   const d=posting.demandDestinations?.get(o.demandId)
+   if(!d||d.stock!==r.buyerStock||d.buyer!==o.buyer||d.pool!==(['farm','transport'].includes(o.sector)?'food':'industrialInventory')||o.demandUnitsPerLot!==quantity)throw RangeError('production recipe differs from reserved purchase demand')
   }
   validated.set(o.id,{r,quantity,produced,sold,input:inputClaims[0]})
  }

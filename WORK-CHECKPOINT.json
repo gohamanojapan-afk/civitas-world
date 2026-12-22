@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "NS005b isolated atomic farm/mine/craft/freight production and sale settlement: 95 days, 520 wages, 1330 receipts, 8m kcal harvested, 3m delivered from opening cargo; shock retained unsold output and paid wages; 103 focused tests passed. Annual generation/integration and NS006 open; frozen control unchanged.",
-  "sourceCommit": "ba355ae40955f3cbe43a54ea3d836e32def6ac51",
+  "status": "NS004b isolated inventory-driven opportunities and shared buyer demand: 12 funded lots without supplied job quantities, 95 executed days, 3m kcal freight; rival merchants jointly deliver 4m against 4.32m target; 121 focused tests passed. Actual quarterly adapters, annual integration and NS006 open; frozen control unchanged.",
+  "sourceCommit": "dc213265b7efd7ae97d9dfe1f6566604931cd79e",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24011,6 +24011,21 @@
       "shockBuyerRefund": 680,
       "newTestsPassed": 8,
       "focusedTestsPassed": 103
+    },
+    "sectorOpportunities": {
+      "status": "NS004b isolated inventory-gap driven funded job generation; no actual quarterly market adapter or annual integration",
+      "documentation": "NILE-SAHARA-SECTOR-OPPORTUNITIES.md",
+      "baseDestinationGapKcal": 4320000,
+      "baseFundedLots": 12,
+      "baseExecutedDays": 95,
+      "baseWages": 520,
+      "baseFreightKcal": 3000000,
+      "rivalFreightKcal": 4000000,
+      "rivalUnreservedGapKcal": 320000,
+      "unfundedFreightKcal": 0,
+      "zeroDemandRestoresOpening": true,
+      "newTestsPassed": 18,
+      "focusedTestsPassed": 121
     }
   }
 }

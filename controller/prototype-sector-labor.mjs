@@ -31,6 +31,7 @@ function assertPosting(ledger,postingId,plan,capacity){
  for(const [k,c] of plan.claimsOpening){
   if(k!==key(c.pool,c.id)||(c.pool==='capacity'?capacity:state[c.pool])?.get(c.id)!==c.amount|| (claims.get(k)??0)>c.amount)throw RangeError('physical resources changed')
  }
+ for(const c of plan.marketOpening?.values()??[])if(state[c.pool]?.get(c.id)!==c.amount)throw RangeError('market inventory changed since posting')
  return state
 }
 // Cohorts are distinct home-region aggregates, not individually tracked people.

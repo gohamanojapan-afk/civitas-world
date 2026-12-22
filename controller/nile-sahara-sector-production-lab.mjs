@@ -1,9 +1,11 @@
 // Explicit synthetic recipes, buyer pickup stocks, and seller-owned cargo.
 // No geographic or historical calibration, not annual integration.
-import {createSectorLaborFixture} from './nile-sahara-sector-labor-lab.mjs'
+import {createSectorLaborInputs} from './nile-sahara-sector-labor-lab.mjs'
+import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
+import {planFundedSectorOrders,commitFundedSectorOrders} from './prototype-funded-sector-orders.mjs'
 import {executeSectorProduction} from './prototype-sector-production.mjs'
-export function createSectorProductionFixture(options={}){
- const f=createSectorLaborFixture({...options,prepare(f){
+export function createSectorProductionInputs(options={}){
+ const f=createSectorLaborInputs({...options,prepare(f){
   // Isolate the opening seller offer from resident food. Farm output is
   // distinct from the cargo stock, so newly harvested food is not double sold.
   f.snapshot.food.set('farm',195000000)
@@ -23,6 +25,11 @@ export function createSectorProductionFixture(options={}){
   ['freight',{sector:'transport',stock:'farm-offered',buyerStock:'workers',transit:'freight-transit',seller:'goods:farm'}]
  ])
  return {...f,recipes}
+}
+export function createSectorProductionFixture(options){
+ const f=createSectorProductionInputs(options),ledger=new ConservationLedger(f.snapshot),posting=planFundedSectorOrders(f.snapshot,f)
+ commitFundedSectorOrders(ledger,'post',posting,f.capacity)
+ return {...f,ledger,posting}
 }
 export function runSectorProductionFixture({saleLimits=new Map(),...options}={}){
  const f=createSectorProductionFixture(options)

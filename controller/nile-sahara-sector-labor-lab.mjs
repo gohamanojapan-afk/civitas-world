@@ -4,7 +4,7 @@ import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {createSectorOrderFixture} from './nile-sahara-sector-order-lab.mjs'
 import {planFundedSectorOrders,commitFundedSectorOrders} from './prototype-funded-sector-orders.mjs'
 import {planSectorLabor,settleSectorLabor} from './prototype-sector-labor.mjs'
-export function createSectorLaborFixture({workerDays=50,prepare=()=>{}}={}){
+export function createSectorLaborInputs({workerDays=50,prepare=()=>{}}={}){
  const f=createSectorOrderFixture();prepare(f)
  const all=['farm','mine','craft','transport']
  const cohorts=[
@@ -13,9 +13,12 @@ export function createSectorLaborFixture({workerDays=50,prepare=()=>{}}={}){
   {home:'industry',payAccount:'worker-pay:industry',workers:2,daysPerWorker:10,committedDays:5,minimumWage:5,sites:['industry'],sectors:['transport']}
  ]
  for(const c of cohorts)f.snapshot.industrialInventory.set(c.payAccount,0)
- const ledger=new ConservationLedger(f.snapshot),posting=planFundedSectorOrders(f.snapshot,f)
+ return {...f,cohorts}
+}
+export function createSectorLaborFixture(options){
+ const f=createSectorLaborInputs(options),ledger=new ConservationLedger(f.snapshot),posting=planFundedSectorOrders(f.snapshot,f)
  commitFundedSectorOrders(ledger,'post',posting,f.capacity)
- return {...f,ledger,posting,cohorts}
+ return {...f,ledger,posting}
 }
 export function runSectorLaborFixture(options){
  const f=createSectorLaborFixture(options),match=planSectorLabor(f.ledger,'post',f.posting,f.capacity,f.cohorts)

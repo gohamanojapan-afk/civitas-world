@@ -36,10 +36,17 @@ function normalize(r){
 // Reuses the existing ledger's real industrial goods accounts (as in paid
 // tool preorders). Only a deterministic batch may share the reservation book;
 // future matching must consume/release the same physical claims, not repost.
-export function planFundedSectorOrders(snapshot,{requests,capacity,protectedGoods=new Map()}){
+export function planFundedSectorOrders(snapshot,{requests,capacity,protectedGoods=new Map(),purchaseDemand=null}){
  if(!Array.isArray(requests)||!(capacity instanceof Map)||!(protectedGoods instanceof Map))throw TypeError('order batch maps required')
+ if(purchaseDemand!==null&&!(purchaseDemand instanceof Map))throw TypeError('purchase demand map required')
+ const demandRemaining=purchaseDemand===null?null:new Map(purchaseDemand)
+ if(demandRemaining)for(const [id,n] of demandRemaining){textId(id,'demand id');amount(n,'purchase demand')}
  const candidates=requests.map(normalize),ids=new Set(candidates.map(r=>r.id))
  if(ids.size!==candidates.length)throw RangeError('duplicate sector order id')
+ for(const r of candidates){
+  if(demandRemaining){if(!demandRemaining.has(r.demandId)||!amount(r.demandUnitsPerLot,'demand units per lot'))throw RangeError('known purchase demand required')}
+  else if(r.demandId!==undefined||r.demandUnitsPerLot!==undefined)throw RangeError('purchase demand book required')
+ }
  const moneyAccounts=new Set(candidates.flatMap(r=>[r.employer,r.buyer])),escrows=new Set(candidates.flatMap(r=>[sectorPayrollEscrow(r.id),sectorBuyerEscrow(r.id)]))
  const opening=new Map(),stock=new Map(snapshot.industrialInventory),remaining=new Map(),claimsOpening=new Map()
  for(const id of moneyAccounts){if(isEscrow(id))throw RangeError('escrow used as funding account');opening.set(id,amount(stock.get(id),'real funding balance'));amount(protectedGoods.get(id)??0,'protected goods')}
@@ -58,22 +65,25 @@ export function planFundedSectorOrders(snapshot,{requests,capacity,protectedGood
  for(const r of candidates){
   const employerBudget=spendable(r.employer),buyerBudget=spendable(r.buyer)
   const limits=r.claims.map(c=>Math.floor(remaining.get(key(c.pool,c.id))/c.perLot))
+  const demandLimit=demandRemaining?Math.floor(demandRemaining.get(r.demandId)/r.demandUnitsPerLot):r.requestedLots
+  if(demandRemaining)limits.push(demandLimit)
   const lots=r.margin>0?fundedJobLotLimit({requestedLots:r.requestedLots,employerBudget,buyerBudget,employerCostPerLot:r.cost,buyerCostPerLot:r.buyerGoodsPerLot,resourceLimits:limits}):0
   if(!lots){
-   rejected.push({id:r.id,sector:r.sector,reason:r.margin<=0?'nonpositive-margin':buyerBudget<r.buyerGoodsPerLot?'buyer-unfunded':employerBudget<r.cost?'employer-unfunded':'physical-limit'})
+   rejected.push({id:r.id,sector:r.sector,reason:r.margin<=0?'nonpositive-margin':buyerBudget<r.buyerGoodsPerLot?'buyer-unfunded':employerBudget<r.cost?'employer-unfunded':!demandLimit?'demand-filled':'physical-limit'})
    continue
   }
+  if(demandRemaining)demandRemaining.set(r.demandId,amount(demandRemaining.get(r.demandId)-lots*r.demandUnitsPerLot,'remaining purchase demand'))
   const wageGoods=amount(lots*r.wage,'wage escrow'),operatingGoods=amount(lots*r.operatingGoodsPerLot,'operating escrow'),employerGoods=amount(wageGoods+operatingGoods,'employer escrow'),buyerGoods=amount(lots*r.buyerGoodsPerLot,'buyer escrow')
   const claims=r.claims.map(c=>({...c,amount:amount(c.perLot*lots,'claim amount')}))
   for(const c of claims){const k=key(c.pool,c.id);remaining.set(k,amount(remaining.get(k)-c.amount,'remaining resource'))}
   move(r.employer,sectorPayrollEscrow(r.id),employerGoods);move(r.buyer,sectorBuyerEscrow(r.id),buyerGoods)
-  orders.push({id:r.id,site:r.site,sector:r.sector,employer:r.employer,buyer:r.buyer,lots,requestedLots:r.requestedLots,workDays:amount(lots*r.workDaysPerLot,'requested worker days'),workDaysPerLot:r.workDaysPerLot,wagePerDay:r.wagePerDay,wageGoods,operatingGoods,employerGoods,buyerGoods,expectedMargin:amount(buyerGoods-employerGoods,'expected margin'),claims,employerBudget,buyerBudget})
+  orders.push({id:r.id,site:r.site,sector:r.sector,employer:r.employer,buyer:r.buyer,lots,requestedLots:r.requestedLots,workDays:amount(lots*r.workDaysPerLot,'requested worker days'),workDaysPerLot:r.workDaysPerLot,wagePerDay:r.wagePerDay,wageGoods,operatingGoods,employerGoods,buyerGoods,expectedMargin:amount(buyerGoods-employerGoods,'expected margin'),claims,employerBudget,buyerBudget,...(demandRemaining?{demandId:r.demandId,demandUnitsPerLot:r.demandUnitsPerLot}: {})})
  }
  // Preview validates exact real funds; no physical output, wage, food or
  // population moves at this stage.
  const ledger=new ConservationLedger(snapshot)
  if(operations.length)ledger.commit('funded-sector-post-preview',operations)
- return {orders,rejected,operations,opening,claimsOpening,remaining,next:ledger.snapshot()}
+ return {orders,rejected,operations,opening,claimsOpening,remaining,next:ledger.snapshot(),...(demandRemaining?{demandRemaining}: {})}
 }
 // Caller controls physical capacity: compare it again at posting, not just
 // funding. One batch's reservation book must be handed into NS005 matching.
@@ -83,6 +93,7 @@ export function commitFundedSectorOrders(ledger,requestId,plan,capacity){
  if(checkpoint.journal.some(([id])=>id===requestId))return ledger.commit(requestId,plan.operations)
  for(const [id,v] of plan.opening)if(checkpoint.state.industrialInventory.get(id)!==v)throw RangeError('funding changed since posting plan')
  for(const c of plan.claimsOpening.values())if((c.pool==='capacity'?capacity:checkpoint.state[c.pool]).get(c.id)!==c.amount)throw RangeError('physical capacity changed since posting plan')
+ for(const c of plan.marketOpening?.values()??[])if(checkpoint.state[c.pool]?.get(c.id)!==c.amount)throw RangeError('market inventory changed since posting plan')
  return ledger.commit(requestId,plan.operations)
 }
 // Cancel only a recorded posting. Return money to original depositors, never
