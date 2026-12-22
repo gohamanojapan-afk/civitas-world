@@ -1,0 +1,20 @@
+import {ecosystemStep} from './dawn-lab-ecosystem.mjs';
+import {energyDemography} from './dawn-lab-energy.mjs';
+// Detached three-level model. Energy is reference-food equivalent, not physical mass.
+export function predatorStep(s,p,dt){
+ const {animal={},predator={},carcassDecay=2,...plant}=p;
+ const {bodyN=2,intake=365,birth=.3,death=.1,starvation=1.5,maintenanceFraction=.7,reserveDays=30,birthEnergy=200,killRate=12,halfSaturation=.5,preyEnergy=60,edibleFraction=.8}=predator;
+ const preyN=animal.bodyN??1;
+ if(![s.predators,s.predatorReserve,s.carcassN,s.animals,s.reserve??0,carcassDecay,killRate,halfSaturation,preyEnergy,edibleFraction,dt].every(x=>Number.isFinite(x)&&x>=0)||!dt||!halfSaturation||edibleFraction>1||animal.energy?.bodyN!==undefined)throw RangeError('predator inputs');
+ const total=x=>.015*(x.grass+x.dryGrass)+.003*x.wood+.02*x.leaf+x.litterN+x.mineral+x.wasteN+x.animals*preyN+x.predators*bodyN+x.carcassN;
+ const returned=s.carcassN*(-Math.expm1(-carcassDecay*dt));
+ const a=ecosystemStep({...s,mineral:s.mineral+returned},{...plant,animal},dt);
+ const h=a.state.animals;
+ const kills=Math.min(h,s.predators*killRate*dt*h/(h+halfSaturation));
+ const removedReserve=h?(a.state.reserve??0)*kills/h:0;
+ const foodN=kills*preyN*edibleFraction;
+ const foodEnergy=(kills*preyEnergy+removedReserve)*edibleFraction;
+ const e=energyDemography({animals:s.predators,reserve:s.predatorReserve,foodEnergy,foodN},{bodyN,intake,birth,death,starvation,maintenanceFraction,reserveDays,birthEnergy},dt);
+ const state={...a.state,animals:h-kills,reserve:Math.max(0,(a.state.reserve??0)-removedReserve),predators:e.animals,predatorReserve:e.reserve,carcassN:s.carcassN-returned+kills*preyN-foodN+e.deaths*bodyN,wasteN:a.state.wasteN+foodN-e.births*bodyN};
+ return {state,kills,foodN,foodEnergy,removedReserve,inedibleEnergy:(kills*preyEnergy+removedReserve)*(1-edibleFraction),predatorEnergy:e,production:a.production,nResidual:total(s)+a.input-a.loss-total(state)};
+}
