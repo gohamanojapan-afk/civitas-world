@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h-6 six push workflows successful; Pages unconfirmed. DC009h-7a equilibrium-first roadmap and scoped audit recorded; full audit pending",
-  "sourceCommit": "b542d236129c1d2a2bab2513f9cea7e1614a802a",
+  "status": "DC009h-7a core design audit complete; integration adapter gates retained; next DC009h-7b",
+  "sourceCommit": "b37014dac06d23cff79d9e5bde5390b9486a1dc7",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24280,9 +24280,9 @@
   },
   "dawnParameterLab": {
     "stage": "DC009h-7a",
-    "status": "partial",
+    "status": "core-design-complete",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Complete aggregate integer and coefficient caller inventory before unit migration; preserve legacy controls",
+    "next": "DC009h-7b: isolated continuous numerical primitives and versioned normalized unit contract; test conservation and scale invariance",
     "verifiedPriorWorkflows": [
       51052862536,
       51052862485,
@@ -24290,6 +24290,12 @@
       51052862532,
       51052862483,
       51052862558
-    ]
+    ],
+    "remainingGates": [
+      "full save/load and browser roundtrip",
+      "remaining integration adapters",
+      "empirical calibration"
+    ],
+    "audit": "evaluation/dawn-parameter-lab-v1/README.md"
   }
 }
