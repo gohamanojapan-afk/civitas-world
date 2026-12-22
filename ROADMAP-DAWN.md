@@ -164,3 +164,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b-3 climate sweep: tested interference >=20 reduces oscillations in three seasonal climates; 30 recovers long-window mean after five dry years. Dry climate at 20 shows low prey regime; refine transition and initial conditions before selecting coefficients. No runtime changes.
 
 7d-4b-4 bidirectional dry-climate continuation shows persistent history-dependent branches at interference 26–35 at both 48 and 192 steps/year. Upper transition not located; investigate resource allocation, perturbation stability and matched drought controls before calibration or carcass expansion.
+
+7d-4b-5 branch budgets and upper continuation executed. Dry grass/waste nitrogen differ, wood nitrogen identical; upper transition bracket 40–45, lower 24–26. Five-year drought switches low branch to high in tested run. Next causal ablation of plant gap growth and waste recycling, matched perturbation controls and timestep refinement before carcass expansion.
