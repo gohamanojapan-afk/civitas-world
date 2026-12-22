@@ -1,7 +1,7 @@
 import {readFile,mkdir,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {runDawn,initializeDawn} from '../controller/dawn-landscape.mjs'
+import {runDawn,initializeDawn,createDawnGenesis,validateDawnState} from '../controller/dawn-landscape.mjs'
 import {createLionDiagnostics} from '../controller/dawn-lion-diagnostics.mjs'
 import {resolveLionParameters} from '../controller/dawn-lion-parameters.mjs'
 const base=new URL('../evaluation/dawn-landscape-v1/',import.meta.url)
@@ -30,6 +30,14 @@ for(const seed of [42,137]){
  assert.deepEqual(annual,previous.cases.find(x=>x.id==='death-0.015').annual)
  await save('D'+seed+'.json',{seed,arm:'D',parameters,annual:r.annual,frames:r.frames,totals:r.totals,last100:r.last100})
  await save('nature-'+seed+'.json',{schema:'civitas-dawn-nature-v1',earthSource:land.earthSource,state:r.state,humans:[]})
+ if(seed===42){
+  const restored=JSON.parse(JSON.stringify(r.state));validateDawnState(land,restored)
+  assert.deepEqual(restored,r.state)
+  const genesis=createDawnGenesis(land,restored,{scenario:'v2'})
+  assert.equal(genesis.humans.length,1);assert.equal(genesis.humans[0].population,100);assert.equal(genesis.humans[0].tileId,'hex:26433');assert.equal(genesis.humans[0].foodStockKg,0);assert.deepEqual(genesis.nature,r.state)
+  assert.throws(()=>createDawnGenesis(land,restored));assert.throws(()=>createDawnGenesis(land,{...restored,lionParameters:{...parameters,death:.03}},{scenario:'v2'}))
+  await save('genesis.json',genesis)
+ }
  summary.push({seed,initial:r.annual[0],final:r.annual.at(-1),last100:r.last100,extinctionQuarter:d.extinctionQuarter})
 }
 await save('summary.json',{schema:'civitas-dawn-landscape-v2',tiles:457,years:300,parameters,summary,hashes})

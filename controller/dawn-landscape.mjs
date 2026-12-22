@@ -187,10 +187,13 @@ export function validateDawnState(land,s){
  }
  return s
 }
-export function createDawnGenesis(land,nature,{tileId='hex:26433',population=100}={}){
+export function createDawnGenesis(land,nature,{tileId='hex:26433',population=100,scenario='v1'}={}){
  validateDawnState(land,nature)
  count(population,'founder population')
- if(nature.lionParameters!==undefined)throw Error('experimental lion parameters cannot seed canonical genesis')
+ if(scenario==='v2'){
+  const approved=resolveLionParameters({death:.015})
+  if(!nature.lionParameters||Object.keys(approved).some(k=>nature.lionParameters[k]!==approved[k])||nature.seed!==42)throw Error('v2 genesis requires approved lion parameters and seed 42')
+ }else if(scenario!=='v1'||nature.lionParameters!==undefined)throw Error('experimental lion parameters cannot seed canonical genesis')
  if(population<1||nature.quarter!==1200||nature.arm!=='D')throw Error('genesis requires 300-year state and positive population')
  const t=land.tiles.find(t=>t.id===tileId),i=t?.indices.find(i=>land.patches[i].kind==='river-bank'&&land.patches[i].water>=.5)
  // Explicit approved Nile sample tile, not all tiles with an arbitrary river.

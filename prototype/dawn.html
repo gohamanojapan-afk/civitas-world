@@ -8,10 +8,10 @@
 <header><div><h1>CIVITAS — 文明の黎明</h1><small>ナイル・サハラ | 457タイル | 自然世界の観測</small></div><a href="./">統合試作へ戻る</a></header>
 <p id="status" role="status">自然世界の観測データを読み込み中…</p>
 <section class="panel controls">
-<label>実験 <select id="arm"><option value="A">A：移動なし</option><option value="B">B：草食動物の移住</option><option value="C">C：両方の移住・肉食動物の遠征</option><option value="D" selected>D：C＋捕食回避</option><option value="D137">D：別シード137</option></select></label>
-<label>表示 <select id="layer"><option value="0">植生量 / 陸地面積</option><option value="1" selected>草食動物密度 / 陸地面積</option><option value="2">肉食動物密度 / 陸地面積</option><option value="3">狩猟資源（可食部kg）</option><option value="4">生息区画の水適性</option><option value="5">野生草食動物の捕食死亡率</option></select></label>
+<label>実験 <select id="arm"><option value="A">A：移動なし</option><option value="B">B：草食動物の移住</option><option value="C">C：両方の移住・肉食動物の遠征</option><option value="D42v2" selected>新標準：死亡率1.5%</option><option value="D137v2">新標準：別シード137</option><option value="D">旧D：C＋捕食回避</option><option value="D137">D：別シード137</option></select></label>
+<label>表示 <select id="layer"><option value="0">植生量 / 陸地面積</option><option value="1" selected>草食動物密度 / 陸地面積</option><option value="2">肉食動物密度 / 陸地面積</option><option value="3">狩猟資源（可食部kg）</option><option value="4">生息区画の水適性</option><option value="5">野生草食動物の捕食死亡率</option><option value="6">ライオン型個体数</option></select></label>
 <label>経過年 <input id="year" type="range" min="0" max="300" step="25" value="300"><strong id="yearText">300</strong></label>
-<label><input type="checkbox" id="genesis" checked>始祖部族（D・300年のみ）</label>
+<label><input type="checkbox" id="genesis" checked>始祖部族（新標準・300年のみ）</label>
 <button id="play">再生</button>
 </section>
 <section class="panel metrics" id="metrics"></section>
@@ -20,24 +20,25 @@
 <aside class="panel detail"><h2 style="margin:0;font-size:19px">タイル詳細</h2><div class="tile-row"><select id="tileSelect" aria-label="タイルを選択"></select></div><dl id="detail"></dl><small>水適性は0〜1の暫定指標。捕食死亡率は野生草食動物の四半期指標で、人の襲撃確率ではありません。</small></aside>
 </div>
 <section class="panel"><h2 style="margin:0;font-size:19px">個体数の推移</h2><label>動物 <select id="species"><option value="0">野ウサギ型</option><option value="1">ガゼル型</option><option value="2">野生ウシ型</option><option value="3">キツネ型</option><option value="4" selected>ライオン型</option></select></label><canvas id="trend" width="920" height="210" aria-label="年間個体数推移のグラフ"></canvas><small>年単位の集計、地図は25年ごとの保存データ。テスト用の生態係数による結果であり古代の頭数を再現したものではありません。</small></section>
-<section class="panel"><h2 style="margin:0;font-size:19px">文明誕生の状態</h2><p id="founder"></p><p><a href="../evaluation/dawn-landscape-v1/nature.json" download>自然世界の保存データ</a> ｜ <a href="../evaluation/dawn-landscape-v1/genesis.json" download>始祖部族を含む保存データ</a></p><small class="warning">暫定シナリオ。狩猟、防衛、農業、人間の人口動態は次工程です。ライオン型の絶滅を含め生態係数の校正は未完了です。</small></section>
+<section class="panel"><h2 style="margin:0;font-size:19px">文明誕生の状態</h2><p id="founder"></p><p><a href="../evaluation/dawn-landscape-v2/nature-42.json" download>自然世界の保存データ</a> ｜ <a href="../evaluation/dawn-landscape-v2/genesis.json" download>始祖部族を含む保存データ</a></p><small class="warning">暫定シナリオ。狩猟、防衛、農業、人間の人口動態は次工程です。新標準のライオン自然死亡率は四半期1.5%。生態係数の校正は未完了です。</small></section>
 </main>
 <script type="module">
 const base='../evaluation/dawn-landscape-v1/', $=id=>document.getElementById(id), names=['野ウサギ型','ガゼル型','野生ウシ型','キツネ型','ライオン型'], fmt=n=>Number(n).toLocaleString('ja-JP',{maximumFractionDigits:3})
-const read=async f=>{const r=await fetch(base+f);if(!r.ok)throw Error(f+' '+r.status);return r.json()}
+const revised='../evaluation/dawn-landscape-v2/'
+const read=async (f,root=base)=>{const r=await fetch(root+f);if(!r.ok)throw Error(f+' '+r.status);return r.json()}
 let map,genesis,data,selected=0,playing=null,request=0,polys=[]
 const cv=$('map'),ctx=cv.getContext('2d'),tr=$('trend'),tc=tr.getContext('2d')
-function value(r,t,l){const ha=Math.max(1,t.areaKm2);return [r[5]/ha,(r[0]+r[1]+r[2])/ha,(r[3]+r[4])/ha,r[6],r[7],r[8]][l]}
-function color(v,max,l){if(v<=0)return '#344247';const q=Math.min(1,l>=4?v/Math.max(max,1e-9):Math.log1p(v)/Math.log1p(Math.max(max,1)));const a=[66,89,75],b=[227,207,134];return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*q)).join(',')+')'}
+function value(r,t,l){const ha=Math.max(1,t.areaKm2);return [r[5]/ha,(r[0]+r[1]+r[2])/ha,(r[3]+r[4])/ha,r[6],r[7],r[8],r[4]][l]}
+function color(v,max,l){if(v<=0)return '#344247';const q=Math.min(1,(l===4||l===5)?v/Math.max(max,1e-9):Math.log1p(v)/Math.log1p(Math.max(max,1)));const a=[66,89,75],b=[227,207,134];return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*q)).join(',')+')'}
 function prep(){const coords=map.tiles.flatMap(t=>t.ring),lon=coords.map(p=>p[0]*.89),lat=coords.map(p=>p[1]),minX=Math.min(...lon),maxX=Math.max(...lon),minY=Math.min(...lat),maxY=Math.max(...lat),scale=Math.min((cv.width-36)/(maxX-minX),(cv.height-36)/(maxY-minY)), ox=(cv.width-(maxX-minX)*scale)/2,oy=(cv.height-(maxY-minY)*scale)/2
  polys=map.tiles.map(t=>{const path=new Path2D();t.ring.forEach(([x,y],i)=>{const u=ox+(x*.89-minX)*scale,v=oy+(maxY-y)*scale;i?path.lineTo(u,v):path.moveTo(u,v)});path.closePath();return {path,x:ox+(t.lon*.89-minX)*scale,y:oy+(maxY-t.lat)*scale}})
 }
 function render(){if(!data)return;const year=+$('year').value,frame=data.frames.find(f=>f.year===year),row=data.annual.find(r=>r.year===year),layer=+$('layer').value;$('yearText').textContent=year;const vals=frame.rows.map((r,i)=>value(r,map.tiles[i],layer)),max=Math.max(...vals,layer===4?1:0)
  ctx.clearRect(0,0,cv.width,cv.height);polys.forEach((p,i)=>{ctx.fillStyle=color(vals[i],max,layer);ctx.fill(p.path);ctx.strokeStyle='#23373a';ctx.lineWidth=.65;ctx.stroke(p.path)});ctx.strokeStyle='#f7edc3';ctx.lineWidth=2.5;ctx.stroke(polys[selected].path)
- const show=$('arm').value==='D'&&year===300&&$('genesis').checked,founder=genesis.humans[0]
+ const show=$('arm').value==='D42v2'&&year===300&&$('genesis').checked,founder=genesis.humans[0]
  if(show){const i=map.tiles.findIndex(t=>t.id===founder.tileId),p=polys[i];ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle='#f6f3dd';ctx.fill();ctx.strokeStyle='#8a4632';ctx.lineWidth=3;ctx.stroke();ctx.font='15px system-ui';ctx.fillStyle='#fff';ctx.fillText('始祖部族',p.x+10,p.y-8)}
- $('legendMax').textContent=fmt(max)+[' kg/km²',' 頭/km²',' 頭/km²',' kg',' 指数',' 比率'][layer]
- const metrics=[['草食動物',sum(row.animals.slice(0,3))],['肉食動物',sum(row.animals.slice(3))],['人間',show?founder.population:0],['植生量 kg',row.plantsKg]]
+ $('legendMax').textContent=fmt(max)+[' kg/km²',' 頭/km²',' 頭/km²',' kg',' 指数',' 比率',' 頭'][layer]
+ const metrics=[['草食動物',sum(row.animals.slice(0,3))],['肉食動物',sum(row.animals.slice(3))],['ライオン型',row.animals[4]],['人間',show?founder.population:0],['植生量 kg',row.plantsKg]]
  $('metrics').replaceChildren(...metrics.map(([n,v])=>{const d=document.createElement('div'),k=document.createElement('small'),s=document.createElement('strong');k.textContent=n;s.textContent=fmt(v);d.append(k,s);return d}))
  const t=map.tiles[selected],r=frame.rows[selected],items=[['タイル',t.id],['陸地面積 km²',fmt(t.areaKm2)],['生息区画面積 km²',fmt(t.forageAreaKm2)],...names.map((n,i)=>[n,fmt(r[i])+'頭']),['植生 kg',fmt(r[5])],['狩猟資源 kg',fmt(r[6])],['水適性',fmt(r[7])],['野生捕食死亡率',fmt(r[8]*100)+'%'],['人間',show&&t.id===founder.tileId?fmt(founder.population):'0']]
  $('detail').replaceChildren(...items.flatMap(([k,v])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;return [a,b]}));$('tileSelect').value=String(selected)
@@ -46,10 +47,10 @@ function render(){if(!data)return;const year=+$('year').value,frame=data.frames.
 }
 const sum=a=>a.reduce((n,x)=>n+x,0)
 function drawTrend(year){const j=+$('species').value,rows=data.annual,top=Math.max(1,...rows.map(r=>r.animals[j])),w=tr.width,h=tr.height;tc.clearRect(0,0,w,h);tc.strokeStyle='#536861';tc.fillStyle='#adbbb2';tc.font='13px system-ui';for(let k=0;k<=4;k++){const y=12+(h-43)*k/4;tc.beginPath();tc.moveTo(75,y);tc.lineTo(w-15,y);tc.stroke();tc.fillText(fmt(top*(1-k/4)),5,y+4)}tc.strokeStyle='#dfc687';tc.lineWidth=2;tc.beginPath();rows.forEach((r,i)=>{const x=75+(w-90)*r.year/300,y=12+(h-43)*(1-r.animals[j]/top);i?tc.lineTo(x,y):tc.moveTo(x,y)});tc.stroke();tc.strokeStyle='#fff';tc.beginPath();const x=75+(w-90)*year/300;tc.moveTo(x,10);tc.lineTo(x,h-30);tc.stroke();tc.fillText('0年',75,h-8);tc.fillText('300年',w-65,h-8)}
-async function changeArm(){const serial=++request;try{$('status').textContent='実験結果を読み込み中…';const d=await read($('arm').value+'.json');if(serial!==request)return;data=d;$('status').textContent='観測データ：457タイル / 300年間 / 暫定生態モデル';render()}catch(e){$('status').textContent='読み込み失敗: '+e.message}}
+async function changeArm(){const serial=++request;try{$('status').textContent='実験結果を読み込み中…';const arm=$('arm').value;const d=await (arm.endsWith('v2')?read(arm.slice(0,-2)+'.json',revised):read(arm+'.json'));if(serial!==request)return;data=d;$('status').textContent='観測データ：457タイル / 300年間 / 暫定生態モデル';render()}catch(e){$('status').textContent='読み込み失敗: '+e.message}}
 for(const id of ['layer','year','genesis','species'])$(id).addEventListener('input',render)
 $('arm').addEventListener('change',changeArm);$('tileSelect').addEventListener('change',()=>{selected=+$('tileSelect').value;render()});cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*cv.width/b.width,y=(e.clientY-b.top)*cv.height/b.height;const i=polys.findIndex(p=>ctx.isPointInPath(p.path,x,y));if(i>=0){selected=i;render()}})
 $('play').addEventListener('click',()=>{if(playing){clearInterval(playing);playing=null;$('play').textContent='再生';return}if(+$('year').value===300)$('year').value=0;render();$('play').textContent='停止';playing=setInterval(()=>{const n=+$('year').value+25;if(n>300){clearInterval(playing);playing=null;$('play').textContent='再生';return}$('year').value=n;render()},500)})
-try{[map,genesis]=await Promise.all([read('map.json'),read('genesis.json')]);prep();selected=map.tiles.findIndex(t=>t.id===genesis.humans[0].tileId);$('tileSelect').replaceChildren(...map.tiles.map((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.id;return o}));await changeArm()}catch(e){$('status').textContent='読み込み失敗: '+e.message}
+try{[map,genesis]=await Promise.all([read('map.json'),read('genesis.json',revised)]);prep();selected=map.tiles.findIndex(t=>t.id===genesis.humans[0].tileId);$('tileSelect').replaceChildren(...map.tiles.map((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t.id;return o}));await changeArm()}catch(e){$('status').textContent='読み込み失敗: '+e.message}
 </script>
 </html>

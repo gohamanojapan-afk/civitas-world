@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC008g runner implemented: approved lion mortality 0.015, deferred DC008d–f, two matched full landscape replays pending CI; DC008h publication of refreshed nature/genesis not yet implemented.",
-  "sourceCommit": "fd3c8da09e01e3fdfb3cc37c197601e1ad2ece32",
+  "status": "DC008h: revised genesis and observer implemented; DC008g CI success 51031157149; generation and publication pending",
+  "sourceCommit": "0aa5ae89c26eab753912c97d8a6b4be99dcb85c0",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24194,7 +24194,7 @@
       }
     },
     "dawnLandscapeV2": {
-      "status": "runner committed; experiment pending CI",
+      "status": "DC008g replay passed; DC008h generation pending",
       "deathPerQuarter": 0.015,
       "seeds": [
         42,
@@ -24208,7 +24208,7 @@
         "DC008e",
         "DC008f"
       ],
-      "next": "DC008h after successful replay"
+      "next": "DC009a after publication"
     }
   }
 }
