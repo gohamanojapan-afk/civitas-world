@@ -40,7 +40,7 @@ export function applyAnnualMerchantOpening(world,rows){
 }
 export function validateAnnualMerchantOpening(world,snapshot,policy='legacy'){
  for(const t of world.tiles){
-  const e=t.merchantOpeningEvidence,l=t.localEconomyEvidence,r=t.entrepreneurEvidence,n=snapshot.food.get(merchantFoodId(t.id))??0
+  const e=t.merchantOpeningEvidence,l=t.localEconomyEvidence,r=t.entrepreneurEvidence,n=(snapshot.food.get(merchantFoodId(t.id))??0)-(t.merchantHarvestEvidence?.quantity??0)
   if(!e){if(l?.merchantHandling||l?.merchantFoodPaid||r?.inventorySales||policy==='owned'&&world.year>0&&n)throw RangeError('missing merchant opening evidence');continue}
   if(policy!=='owned'||!world.year||e.year!==world.year||r?.foundingYear==null)throw RangeError('merchant opening policy')
   for(const k of ['opening','spoilage','inventory','demand','buyerCash','handling','quantity','payment','handlingWorkers','closing'])count(e[k],k)

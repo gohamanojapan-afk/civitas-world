@@ -9,7 +9,7 @@ import {roadFundId,foodFirstRoadAllocation} from './prototype-corridor-commerce.
 import {transportGrowthOrder,transportEquipmentBonus} from './prototype-transport-growth.mjs'
 import {goodsScale} from './prototype-goods-units.mjs'
 import {fraction,count} from '../engine/src/models/numeric.mjs'
-export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map(),transportDemand=new Map(),householdRows=new Map(),quarterly=null,closingClassification=null}={}){
+export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=new Map(),priceQuotes=null,dailyEnergy=2200,publicRoadGains=new Map(),transportDemand=new Map(),householdRows=new Map(),quarterly=null,closingClassification=null,merchantOptions=null}={}){
  const operations=[],investment=new Map(),infrastructure=new Map(),corridorRoadSpend=new Map(),corridorRoadAllocation=new Map(),transportGrowth=new Map()
  if(!world.prototypeInvestment)return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth}
  const scale=goodsScale(world),foodFirst=world.prototypeCorridorTrade?.allocation==='food-first',income=new Map(),payments=new Map()
@@ -56,7 +56,7 @@ export function planPrototypeInvestment(world,stock,{exchanges=[],foodEvidence=n
  }
  const entrepreneurEquipment=planEntrepreneurEquipment(world,stock,householdRows,foodEvidence,quarterly)
  operations.push(...entrepreneurEquipment.operations)
- const entrepreneurStorage=planEntrepreneurStorage(world,stock,operations,householdRows,foodEvidence,quarterly,entrepreneurEquipment,closingClassification,priceQuotes)
+ const entrepreneurStorage=planEntrepreneurStorage(world,stock,operations,householdRows,foodEvidence,quarterly,entrepreneurEquipment,closingClassification,priceQuotes,merchantOptions)
  operations.push(...entrepreneurStorage.operations)
  return {operations,investment,infrastructure,corridorRoadSpend,corridorRoadAllocation,transportGrowth,entrepreneurEquipment,entrepreneurStorage}
 }

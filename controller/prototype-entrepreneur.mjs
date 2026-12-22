@@ -68,12 +68,14 @@ export function validateEntrepreneur(w,snapshot,expected){
    if(e.account!==entrepreneurId(id)||e.contributed!==contribution||e.capitalOpening!==balance||balance<c.sellerGoods+c.wage||e.capitalClosing!==balance-c.sellerGoods-c.wage+c.buyerGoods)throw RangeError('entrepreneur contract capital')
    balance=e.capitalClosing;purchases+=c.sellerGoods;wages+=c.wage;sales+=c.buyerGoods;profit+=c.margin
   }
+  const inventoryPurchases=count(r.inventoryPurchases??0,'merchant inventory purchases')
+  if(inventoryPurchases!==(t.merchantHarvestEvidence?.payment??0))throw RangeError('merchant purchase evidence')
   const inventorySales=count(r.inventorySales??0,'merchant inventory sales')
   if(inventorySales!==(t.merchantOpeningEvidence?.payment??0))throw RangeError('merchant sales evidence')
   const spent=w.prototypeEntrepreneurEquipment?count(r.investmentSpent,'merchant investment spent'):0
   if(!w.prototypeEntrepreneurEquipment&&r.investmentSpent!==undefined)throw RangeError('unconfigured merchant investment')
   const warehouseSpent=w.prototypeEntrepreneurStorage?count(r.warehouseSpent,"warehouse spent"):0,warehouseRevenue=w.prototypeEntrepreneurStorage?count(r.warehouseRevenue,"warehouse revenue"):0
-  if(r.purchases!==purchases||r.wages!==wages||r.sales!==sales||r.profit!==profit||r.profit!==sales-purchases-wages||r.closing!==balance+inventorySales-spent-warehouseSpent+warehouseRevenue||r.closing!==r.opening+r.contributed+r.profit+inventorySales-spent-warehouseSpent+warehouseRevenue)throw RangeError('entrepreneur capital reconciliation')
+  if(r.purchases!==purchases||r.wages!==wages||r.sales!==sales||r.profit!==profit||r.profit!==sales-purchases-wages||r.closing!==balance+inventorySales-inventoryPurchases-spent-warehouseSpent+warehouseRevenue||r.closing!==r.opening+r.contributed+r.profit+inventorySales-inventoryPurchases-spent-warehouseSpent+warehouseRevenue)throw RangeError('entrepreneur capital reconciliation')
  }
 }
 

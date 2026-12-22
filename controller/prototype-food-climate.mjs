@@ -63,7 +63,13 @@ export function residentFoodLossLots(world,t,kcal){
 }
 export function merchantFoodLossLots(world,t,kcal){
  if(!world.prototypeEntrepreneurStorage||kcal.some((n,i)=>n&&i!==2&&i!==3))throw RangeError('invalid merchant grain storage')
- return climateFoodLossLots(kcal,t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor)
+ const e=t.entrepreneurStorageEvidence
+ if(!e)return climateFoodLossLots(kcal,t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor)
+ const capacity=Math.max(0,e.capacity-e.protectedGrain),covered=Array(6).fill(0)
+ covered[2]=Math.min(kcal[2],capacity);covered[3]=Math.min(kcal[3],capacity-covered[2])
+ const normal=climateFoodLossLots(kcal.map((n,i)=>n-covered[i]),t.foodClimate)
+ const protectedLoss=climateFoodLossLots(covered,t.foodClimate,world.prototypeEntrepreneurStorage.storageFactor)
+ return normal.map((n,i)=>n+protectedLoss[i])
 }
 export function climateOpening(world,ledger){
  if(!world.prototypeFoodClimate)return {ledger,operations:[],losses:new Map(),merchantLosses:new Map()}

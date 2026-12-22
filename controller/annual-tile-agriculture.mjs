@@ -1,3 +1,4 @@
+import {planAnnualMerchantHarvest,applyAnnualMerchantHarvest,validateAnnualMerchantHarvest} from './prototype-merchant-annual-harvest.mjs'
 import {appendAnnualMerchantOpening,applyAnnualMerchantOpening,validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
 import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
 import {validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
@@ -90,6 +91,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateEntrepreneurStorage(world,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',before)
  const merchantPolicy=state.scenario?.settings?.merchantInventoryPolicy??'legacy'
  validateAnnualMerchantOpening(world,before,merchantPolicy)
+ validateAnnualMerchantHarvest(world,before,merchantPolicy)
  const climate=climateOpening(world,before)
  const merchantStocks=validateMerchantAccounts(before,world.tiles.map(t=>t.id),state.scenario?.settings?.merchantInventoryPolicy??'legacy')
  const active=new Set([...before.population.keys(),...[...before.food.keys()].filter(id=>!merchantStocks.has(id))])
@@ -239,7 +241,9 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const commodityBanks=state.scenario?.kind==='provisional-fixed-earth-demo-v1'&&socialPolicy.majorEvents===true&&!finance.length&&!enterprises.length?planPrototypeCommodityBanks(world,community.next,exchanges,emergence?.bank):{operations:[],next:community.next,changed:false}
  const investmentFood=new Map(proposal.proposals.map((p,i)=>[regions[i].id,{harvest:Math.floor(p.projection.produced),openingPopulation:p.next.population-regions[i].realized.births+regions[i].realized.deaths,unmet:Math.ceil(p.projection.demand)-p.consumption.consumed}]))
  const closingClassification=world.prototypeEntrepreneurStorage?advanceFoodClassification(world,before,[...climate.operations,...proposal.operations],commodityBanks.next):null
- const investment=planPrototypeInvestment(world,commodityBanks.next,{closingClassification,exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,publicRoadGains:quarterlyWork?.jobLots?.roadGains,transportDemand:openingBarter?.transportDemand,householdRows:household.rows,quarterly:quarterlyWork})
+ const investment=planPrototypeInvestment(world,commodityBanks.next,{merchantOptions:merchantPolicy==='owned'?{classRows:classifiedFoodRows,dailyEnergy:regions[0].input.dailyEnergy}:null,closingClassification,exchanges,foodEvidence:investmentFood,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy,publicRoadGains:quarterlyWork?.jobLots?.roadGains,transportDemand:openingBarter?.transportDemand,householdRows:household.rows,quarterly:quarterlyWork})
+ const procurement=merchantPolicy==='owned'?planAnnualMerchantHarvest(world,commodityBanks.next,investment,closingClassification,household.rows,investmentFood,priceQuotes,classifiedFoodRows,regions[0].input.dailyEnergy):{operations:[],rows:new Map()}
+ investment.operations.push(...procurement.operations)
  const workerSavings=planWorkerSavings(world,commodityBanks.next,{investment,opening:openingBarter,quarterly:quarterlyWork,household,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
  const operations=[...climate.operations,...proposal.operations,...resources.operations,...toolPlan.operations,...production.operations,...ventureOutput.operations,...commodity.operations,...preorderPlan.operations,...merchantFacilityPlan.operations,...facilityPlan.operations,...household.operations,...financial.operations,...trade.operations,...community.operations,...commodityBanks.operations,...investment.operations,...workerSavings.operations]
  // All proposals have already validated every source and operation. For
@@ -316,9 +320,11 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(nextWorld.entities?.banks?.length||nextWorld.entities?.creditPairs?.length){const financialSnapshot=finalSnapshot;validatePrototypeFinance(nextWorld,financialSnapshot);updatePrototypeBankBalances(nextWorld,financialSnapshot)}
  mark('politicalEconomicAndFinanceEffects')
  applyPrototypeInvestment(nextWorld,investment)
+ applyAnnualMerchantHarvest(nextWorld,procurement)
  validateTransportGrowth(nextWorld,state.scenario?.settings?.transportGrowthPolicy??'legacy')
  applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy');validateEntrepreneur(nextWorld,finalSnapshot,state.scenario?.settings?.entrepreneurPolicy??'legacy');validateEntrepreneurEquipment(nextWorld,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy');validateEntrepreneurStorage(nextWorld,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',finalSnapshot)
  validateAnnualMerchantOpening(nextWorld,finalSnapshot,merchantPolicy)
+ validateAnnualMerchantHarvest(nextWorld,finalSnapshot,merchantPolicy)
  validateJobLots(nextWorld,finalSnapshot,state.scenario?.settings?.jobLotPolicy??'legacy')
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)

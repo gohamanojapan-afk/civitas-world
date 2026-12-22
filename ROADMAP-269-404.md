@@ -1,6 +1,6 @@
 # Civitas — Integrated 269–404 roadmap
 
-Status: proposed sequence, subject to reconciliation with existing specifications. Current implementation: 269, incomplete; opening sales are now connected to annual planning, atomic commit, shared labor, cash evidence and save/resume. Harvest procurement and shared warehouse allocation remain.
+Status: proposed sequence, subject to reconciliation with existing specifications. Current implementation: 269, both opening sales and closing procurement connected; real endogenous purchase, shared capacity and stress sale tested. Cost basis and broader validation pending.
 
 ## Principles
 Conserve physical resources; distinguish ownership, location, financial claims and cash. Persistent identities, bounded information, heterogeneous preferences, learning and path dependence. Historical outcomes emerge rather than being scripted. Permit failure, dormancy, succession and abandonment. Aggregate households where appropriate without double counting individuals. Preserve deterministic seeds and legacy behavior.
@@ -156,11 +156,12 @@ Implementation, focused tests, physical and financial reconciliation, determinis
 ## Current gate: 269
 - [x] Reconcile exact merchant food/clearing account identities at annual and checkpoint boundaries; five-year empty-account legacy regression and classified opening spoilage test.
 - [x] Connect opening sales to annual planning and commit without duplicate spoilage; verified nonzero test endowment, typed settlement, labor and capital evidence, and independent physical/purchasing-power journals.
-- [ ] Connect harvest procurement with real funding and labor.
-- [ ] Reconcile owned and leased warehouse capacity.
-- [ ] Reconcile annual food and capital evidence for both opening sale (verified) and harvest procurement (pending).
-- [ ] Run multi-year conservation and legacy regression tests.
-- [ ] Verify CI and Lab.
+- [x] Connect harvest procurement with real funding and labor; retain one annual resident food reserve and working capital.
+- [x] Reconcile owned and leased warehouse capacity; basic reserve leases first, surplus allocation by expected cash return; overflow loses protection.
+- [x] Reconcile annual food and cash evidence for opening sales and harvest procurement.
+- [ ] Track actual acquisition cost, realized inventory profit and write-down of spoiled inventory.
+- [x] Run 12-year controlled conservation and five-year empty-account legacy regression tests; additional matched scenarios and endogenous repeat sales remain to be tested.
+- [ ] Verify CI and Lab for latest revision.
 
 ## Emergence targets
 Risk-taking temporary carriers; wholesale hubs alongside bilateral trade; vertical integration; company towns; merchant investors and contagion; famine-inspired food security missions; low-return public-private projects; multigenerational construction, dormant restart, unfinished heritage, tourism revival and political factions. These must be possible, not inevitable.

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 269 IN PROGRESS: annual merchant opening sale connected and tested with nonzero endowment; 124 focused tests passed locally; harvest procurement and shared warehouse capacity pending.",
-  "sourceCommit": "6335b6fda1feea539dace2cc1827b2a1764ff866",
+  "status": "Integrated 269 IN PROGRESS: endogenous harvest procurement, opening sales, shared warehouse capacity and 12-year controlled conservation connected; 131 focused tests passed; cost basis, broader validation and publication pending.",
+  "sourceCommit": "c151afb71c33a9cd317bcadf8f0f10dc7be2cef7",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23703,9 +23703,9 @@
   },
   "merchantInventory": {
     "status": "partial",
-    "baseCommit": "6335b6fda1feea539dace2cc1827b2a1764ff866",
+    "baseCommit": "c151afb71c33a9cd317bcadf8f0f10dc7be2cef7",
     "localFocusedTests": {
-      "passed": 124,
+      "passed": 131,
       "failed": 0
     },
     "verified": [
@@ -23714,19 +23714,22 @@
       "five-year empty merchant accounts plan/commit/save/resume matches legacy economy",
       "local opening sales after ordinary trade and quarterly work, before agriculture; one existing regional quote, residual labor, typed grain and real payment",
       "actual annual commit and deterministic replay reject altered transfer; local household spending, entrepreneurial capital and worker savings reconcile",
-      "independent physical and purchasing-power journal audit and save/resume with nonzero pre-endowed merchant stock"
+      "independent physical and purchasing-power journal audit and save/resume with nonzero pre-endowed merchant stock",
+      "funded end-of-year standard grain procurement after resident consumption with one year resident reserve, shared warehouse capacity and working capital floor",
+      "resident reserve leases prioritized; uncommitted surplus leases compared to expected procurement profit, overflow uses unprotected decay",
+      "matched lease-only vs owned Lab arm; default 12-year food and purchasing-power reconciliation, endogenous stock accumulation from zero",
+      "natural year-four purchase followed by explicit next-year demand stress and real sale, exact payment and checkpoint validation"
     ],
     "remaining": [
-      "harvest procurement with actual surplus, operating reserve, funding and labor",
-      "shared leased/owned warehouse capacity and inventory overflow",
-      "purchase cost basis and realized inventory profit, full annual evidence",
-      "multi-year endogenous stock circulation, Lab and CI"
+      "acquisition cost basis, realized inventory profit and spoilage write-down",
+      "broader matched seed/condition sweeps, repeated sales without demand stress and full-world activation",
+      "latest revision CI and Pages"
     ],
     "publication": "pending for this revision",
     "previousRevisionCI": {
-      "commit": "6335b6fda1feea539dace2cc1827b2a1764ff866",
+      "commit": "c151afb71c33a9cd317bcadf8f0f10dc7be2cef7",
       "workflowRunsPassed": 11,
-      "pagesRun": 50937163213,
+      "pagesRun": 50940601629,
       "status": "success"
     },
     "openingTest": {
@@ -23737,6 +23740,25 @@
       "paymentScaledGoods": 35,
       "workerYears": 1,
       "closingKcal": 0
+    },
+    "procurementCycle": {
+      "fixture": "seed 42 Lab, genuine purchase from zero owned inventory; stress next year's demand for sale",
+      "year4": {
+        "quantityKcal": 69328000,
+        "paymentScaledGoods": 867,
+        "workerYears": 11,
+        "warehouseCapacityKcal": 280000000,
+        "residentLeaseKcal": 210672000,
+        "expectedProfitScaledGoods": 556
+      },
+      "year5": {
+        "spoilageKcal": 6210745,
+        "quantityKcal": 63117255,
+        "paymentScaledGoods": 2464,
+        "workerYears": 10,
+        "closingKcal": 0
+      },
+      "normal12Year": "purchase occurs, no sales in default conditions; stock decays; no capital profit inferred"
     }
   }
 }

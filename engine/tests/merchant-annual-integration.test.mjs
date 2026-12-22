@@ -127,3 +127,63 @@ test('annual opening market cannot sell without available handling workers or bu
  s.industrialInventory.set('goods:b',0)
  assert.equal(planLaborLimitedMerchantOpening(state.world,s,2200,labor,new Map(),q).rows.get('b').quantity,0)
 })
+
+test('endogenous procurement uses genuine merchant funds and sells naturally formed stock under a later demand shock',async()=>{
+ const {runMerchantInventoryExperiment,auditLabFoodYear}=await import('../../controller/economics-lab.mjs')
+ let state
+ const result=runMerchantInventoryExperiment({years:4,onFinalState:s=>{if(s.scenario.settings.merchantInventoryPolicy==='owned')state=s}})
+ const row=result.runs.at(-1).history.at(-1).rows.find(t=>t.id==='A')
+ const purchase=row.merchantHarvest
+ assert.ok(purchase?.quantity>0&&purchase.payment>0)
+ assert.equal(row.merchantStock,purchase.quantity)
+ assert.ok(purchase.residentStock-purchase.quantity>=purchase.annualNeed)
+ assert.ok(purchase.closing+purchase.leased<=purchase.capacity)
+ assert.ok(purchase.capital-purchase.payment>=purchase.reserve)
+ assert.equal(row.entrepreneurEvidence.inventoryPurchases,purchase.payment)
+ assert.ok(purchase.handlingWorkers>0)
+ assert.equal(result.runs.at(-1).history.at(-1).foodBalanceError,0)
+ assert.equal(result.runs.at(-1).history.at(-1).purchasingPowerReconciled,true)
+ const saved=decodeAnnualCheckpoint(encodeAnnualCheckpoint(state))
+ assert.deepEqual(saved,state)
+ const bad=structuredClone(state);bad.world.tiles.find(t=>t.id==='A').merchantHarvestEvidence.quantity++
+ assert.throws(()=>validateAnnualState(bad),/merchant/)
+ const ids=['A','B'],tiles=ids.map((id,i)=>({id,areaKm2:1000,lat:0,lon:i*.04,regionId:'lab',legalOwnerId:null,effectiveControllerId:null,neighbors:ids.filter(x=>x!==id)}))
+ const climates={A:{annualTemperatureC:20,annualPrecipitationMm:1500},B:{annualTemperatureC:25,annualPrecipitationMm:0}}
+ const geo={earth:{source:'economics-lab-v1:cargo',tiles,regions:[{id:'lab',tileIds:ids}]},runtime:{tile:id=>({surfaceFractions:{landFraction:1},climate:climates[id]}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>{const q=f(null,{climate:climates[id]});return {area:s.cultivatedKm2,fertility:s.fertility,potentialYield:q.potentialYieldPerKm2,temperatureSuitability:q.temperatureSuitability}}}}
+ // The stock above was actually bought, not injected. Explicitly stress next
+ // year's demand to exercise the existing sale path under genuine shortage.
+ saved.scenario.settings.dailyEnergy=10000
+ let emergence
+ const next=advanceScenarioState(saved,geo,1,{onEmergence:x=>{emergence=x}})
+ const t=next.world.tiles.find(t=>t.id==='A'),sale=t.merchantOpeningEvidence
+ assert.equal(sale.opening,purchase.quantity)
+ assert.ok(sale.quantity>0&&sale.payment>0)
+ assert.equal(sale.opening-sale.spoilage-sale.quantity,sale.closing)
+ assert.equal(t.entrepreneurEvidence.inventorySales,sale.payment)
+ assert.ok(emergence.purchasingPower.reconciled)
+ assert.equal(auditLabFoodYear(saved.ledgerCheckpoint,next.ledgerCheckpoint,next.world.temporaryCargoContracts).rows.find(r=>r.id==='merchant-food:A').balanceError,0)
+ validateAnnualState(next)
+ console.log({endogenousMerchantCycle:{purchase,sale}})
+})
+test('harvest procurement cannot spend the resident reserve, leased space, working capital or absent labor',async()=>{
+ const {merchantHarvestOrder}=await import('../../controller/prototype-merchant-annual-harvest.mjs')
+ const a={grain:90000000,residentStock:100000000,annualNeed:60000000,leased:60000000,capacity:80000000,owned:0,capital:10000,reserve:100,workers:10,rate:3400000,unmet:0,harvestQuote:.125,openingQuote:.5,priorQuote:.5,lossRate:.09,scale:100,baseLot:1000000}
+ assert.equal(merchantHarvestOrder(a).quantity,20000000)
+ for(const x of [{annualNeed:a.residentStock},{unmet:1},{leased:a.capacity},{capital:a.reserve},{workers:0},{harvestQuote:1}])assert.equal(merchantHarvestOrder({...a,...x}).quantity,0)
+})
+test('multi-year owned inventory lab conserves food and goods with no injected merchant stock',async()=>{
+ const {runMerchantInventoryExperiment}=await import('../../controller/economics-lab.mjs')
+ const history=runMerchantInventoryExperiment({years:12}).runs.at(-1).history
+ assert.equal(history[0].rows.every(t=>t.merchantStock===0),true)
+ assert.ok(history.some(y=>y.rows.some(t=>t.merchantHarvest?.quantity>0)))
+ assert.ok(history.slice(1).every(y=>y.foodBalanceError===0&&y.tradeBalanceError===0&&y.purchasingPowerReconciled))
+})
+
+test('warehouse wear cannot grant protected spoilage rates above actual shared capacity',async()=>{
+ const {merchantFoodLossLots,climateFoodLossLots}=await import('../../controller/prototype-food-climate.mjs')
+ const {state}=fixture(),t=state.world.tiles[0],p=state.world.prototypeEntrepreneurStorage
+ t.entrepreneurStorageEvidence={capacity:1000,protectedGrain:600}
+ const grain=[0,0,1000,0,0,0]
+ const loss=merchantFoodLossLots(state.world,t,grain)
+ assert.equal(loss[2],climateFoodLossLots([0,0,400,0,0,0],t.foodClimate,p.storageFactor)[2]+climateFoodLossLots([0,0,600,0,0,0],t.foodClimate)[2])
+})
