@@ -1,3 +1,4 @@
+import {validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
 import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
 import {validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
@@ -63,6 +64,7 @@ export function validateAnnualState(state){
  const merchantPolicy=state.scenario?.settings?.merchantInventoryPolicy??'legacy'
  if(merchantPolicy==='owned'&&!world.prototypeEntrepreneurStorage)throw RangeError('merchant inventory requires storage')
  const merchantStocks=validateMerchantAccounts(snap,[...ids],merchantPolicy)
+ validateAnnualMerchantOpening(world,snap,merchantPolicy)
  const active=new Set([...snap.population.keys(),...[...snap.food.keys()].filter(id=>!merchantStocks.has(id))])
  validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)

@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 269 IN PROGRESS: merchant account validation, classified market opening spoilage and five-year empty-account save/resume regression; 104 focused tests passed locally; opening/harvest settlement and capacity still pending.",
-  "sourceCommit": "2e518b6ac0952e5e8d23a270dc5af1ec06fdd38d",
+  "status": "Integrated 269 IN PROGRESS: annual merchant opening sale connected and tested with nonzero endowment; 124 focused tests passed locally; harvest procurement and shared warehouse capacity pending.",
+  "sourceCommit": "6335b6fda1feea539dace2cc1827b2a1764ff866",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23703,22 +23703,40 @@
   },
   "merchantInventory": {
     "status": "partial",
-    "baseCommit": "2e518b6ac0952e5e8d23a270dc5af1ec06fdd38d",
+    "baseCommit": "6335b6fda1feea539dace2cc1827b2a1764ff866",
     "localFocusedTests": {
-      "passed": 104,
+      "passed": 124,
       "failed": 0
     },
     "verified": [
       "exact owned stock and clearing namespaces and legacy rejection",
       "merchant-grade opening climate loss reconstructed by classified food market",
-      "five-year empty merchant accounts plan/commit/save/resume matches legacy economy"
+      "five-year empty merchant accounts plan/commit/save/resume matches legacy economy",
+      "local opening sales after ordinary trade and quarterly work, before agriculture; one existing regional quote, residual labor, typed grain and real payment",
+      "actual annual commit and deterministic replay reject altered transfer; local household spending, entrepreneurial capital and worker savings reconcile",
+      "independent physical and purchasing-power journal audit and save/resume with nonzero pre-endowed merchant stock"
     ],
     "remaining": [
-      "actual opening merchant sale in annual planner and commit",
-      "harvest procurement with funding and labor",
-      "shared leased/owned warehouse capacity",
-      "annual capital and food evidence, nonzero-stock conservation, Lab and CI"
+      "harvest procurement with actual surplus, operating reserve, funding and labor",
+      "shared leased/owned warehouse capacity and inventory overflow",
+      "purchase cost basis and realized inventory profit, full annual evidence",
+      "multi-year endogenous stock circulation, Lab and CI"
     ],
-    "publication": "pending for this revision"
+    "publication": "pending for this revision",
+    "previousRevisionCI": {
+      "commit": "6335b6fda1feea539dace2cc1827b2a1764ff866",
+      "workflowRunsPassed": 11,
+      "pagesRun": 50937163213,
+      "status": "success"
+    },
+    "openingTest": {
+      "fixture": "controlled stock endowment to genuine year-four Lab merchant; demand stress next year; no endogenous procurement",
+      "openingKcal": 1000000,
+      "spoilageKcal": 89583,
+      "soldKcal": 910417,
+      "paymentScaledGoods": 35,
+      "workerYears": 1,
+      "closingKcal": 0
+    }
   }
 }

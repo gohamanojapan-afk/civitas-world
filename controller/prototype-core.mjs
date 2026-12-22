@@ -1,3 +1,4 @@
+import {appendAnnualMerchantOpening,validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
 import {entrepreneurStorageSettings,validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {entrepreneurEquipmentSettings,validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
 import {entrepreneurSettings,entrepreneurEntries,validateEntrepreneur} from './prototype-entrepreneur.mjs'
@@ -211,6 +212,7 @@ export function planScenarioYear(state,geography){
  validateEntrepreneurEquipment(state.world,p.entrepreneurEquipmentPolicy)
  validateEntrepreneurStorage(state.world,p.entrepreneurStoragePolicy,ledger)
  validateMerchantAccounts(ledger,state.world.tiles.map(t=>t.id),p.merchantInventoryPolicy)
+ validateAnnualMerchantOpening(state.world,ledger,p.merchantInventoryPolicy)
  validateJobLots(state.world,ledger,p.jobLotPolicy)
  const climate=climateOpening(state.world,ledger)
  if(!!state.world.prototypeHouseholdEconomy!==(p.householdEconomyPolicy==='circulation'))throw new RangeError('scenario household economy mismatch')
@@ -230,7 +232,7 @@ export function planScenarioYear(state,geography){
  for(const g of groups){if(!groupsByTile.has(g.tileId))groupsByTile.set(g.tileId,[]);groupsByTile.get(g.tileId).push(g)}
  let sharedLabor=state.world.prototypeHouseholdEconomy?localLaborBudget(state.world,groups,[...(barter.exchanges??[]),...(barter.publicPlan?.shipments??[]),...(barter.warehousePlan?.shipments??[]),...(barter.venturePlan?.deliveries??[]),...(barter.venturePlan?.carrierShipments??[])]):null
  reserveVentureWorkers(sharedLabor,barter.venturePlan)
- if(state.world.prototypeQuarterlyWork){const work=planQuarterlyWork(state.world,climate.ledger,barter,migration,sharedLabor,p.dailyEnergy);appendQuarterlyWork(barter,work)}
+ if(state.world.prototypeQuarterlyWork){const work=planQuarterlyWork(state.world,climate.ledger,barter,migration,sharedLabor,p.dailyEnergy);appendQuarterlyWork(barter,work);if(p.merchantInventoryPolicy==='owned')sharedLabor=appendAnnualMerchantOpening(state.world,ledger,climate,barter,migration,sharedLabor,work,p.dailyEnergy).labor}
  const beforeFarm=barter.harvestEdges?structuredClone(sharedLabor):null
  function agriculturePlan(reserves=new Map(),areaCaps=new Map()){
  if(beforeFarm)sharedLabor=structuredClone(beforeFarm)

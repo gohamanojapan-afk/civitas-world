@@ -1,3 +1,4 @@
+import {appendAnnualMerchantOpening,applyAnnualMerchantOpening,validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
 import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
 import {validateEntrepreneurStorage} from './prototype-entrepreneur-storage.mjs'
 import {validateEntrepreneurEquipment} from './prototype-entrepreneur-equipment.mjs'
@@ -87,6 +88,8 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  validateEntrepreneur(world,before,state.scenario?.settings?.entrepreneurPolicy??'legacy')
  validateEntrepreneurEquipment(world,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy')
  validateEntrepreneurStorage(world,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',before)
+ const merchantPolicy=state.scenario?.settings?.merchantInventoryPolicy??'legacy'
+ validateAnnualMerchantOpening(world,before,merchantPolicy)
  const climate=climateOpening(world,before)
  const merchantStocks=validateMerchantAccounts(before,world.tiles.map(t=>t.id),state.scenario?.settings?.merchantInventoryPolicy??'legacy')
  const active=new Set([...before.population.keys(),...[...before.food.keys()].filter(id=>!merchantStocks.has(id))])
@@ -130,7 +133,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  // Existing proposal validates all transfer and local stock operations on a
  // detached ledger. Any error leaves caller-owned world and checkpoint intact.
- let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null,openingBarter=null,seasonal=null,seasonalLabor=null,quarterlyWork=null
+ let exchanges=[],authorized=[],priceQuotes=null,publicPlan=null,venturePlan=null,warehousePlan=null,classifiedFoodRows=null,openingBarter=null,seasonal=null,seasonalLabor=null,quarterlyWork=null,merchantOpeningRows=new Map()
  const migration=world.prototypePopulationMobility?planPrototypeMigration(world,before):null
  if(socialPolicy.international===true){
   if(!world.regions||!regions.every(r=>r.input.dailyEnergy===regions[0].input.dailyEnergy))throw Error('international scenario requires regions and common energy unit')
@@ -146,7 +149,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
   const groups=migration?.groups??world.entities.populationGroups,population=migration?.population??before.population,harvests=new Map()
   seasonalLabor=localLaborBudget(world,groups,[...exchanges,...(publicPlan?.shipments??[]),...(warehousePlan?.shipments??[]),...(venturePlan?.deliveries??[]),...(venturePlan?.carrierShipments??[])])
   reserveVentureWorkers(seasonalLabor,venturePlan)
-  if(world.prototypeQuarterlyWork){quarterlyWork=planQuarterlyWork(world,climate.ledger,openingBarter,migration,seasonalLabor,regions[0].input.dailyEnergy);appendQuarterlyWork(openingBarter,quarterlyWork);authorized=[...openingBarter.operations,...(migration?.operations??[])]}
+  if(world.prototypeQuarterlyWork){quarterlyWork=planQuarterlyWork(world,climate.ledger,openingBarter,migration,seasonalLabor,regions[0].input.dailyEnergy);appendQuarterlyWork(openingBarter,quarterlyWork);if(merchantPolicy==='owned'){const m=appendAnnualMerchantOpening(world,before,climate,openingBarter,migration,seasonalLabor,quarterlyWork,regions[0].input.dailyEnergy);seasonalLabor=m.labor;merchantOpeningRows=m.rows}authorized=[...openingBarter.operations,...(migration?.operations??[])]}
   for(const r of regions){
    const l=seasonalLabor.get(r.id),n=fishingByTile.get(r.id)
    if(n!==fishingWorkers(tiles.get(r.id).foodClimate,l.remaining))throw new RangeError('unverified fishing labor allocation')
@@ -222,6 +225,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
    if(x.retainedMerchantGoods)add(x.donor,'externalGoodsReceived',-x.retainedMerchantGoods)
    for(const f of x.corridorReceipts??[])add(f.tileId,'externalGoodsReceived',f.freightGoods+f.marginGoods)
   }
+  for(const [id,m] of merchantOpeningRows)if(m.payment)external.get(id).merchantFoodPaid=m.payment
   for(const r of production.results)for(const output of byRecipe.get(r.id).outputs)if(output.id.startsWith('goods:'))add(output.id.slice(6),'goodsProduced',r.batches*output.perBatch)
   commodity=planCommodityMarket(world,ventureOutput.next,{labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
   preorderPlan=planToolPreorders(world,commodity.next,{toolPlan,labor,food,priceQuotes,dailyEnergy:regions[0].input.dailyEnergy})
@@ -275,6 +279,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  }
  updateAnnualPopulationGroups(world,nextWorld,before,finalSnapshot,requests,transfers,populationPlan)
  applyLocalHouseholdEvidence(nextWorld,household.rows)
+ applyAnnualMerchantOpening(nextWorld,merchantOpeningRows)
  if(world.prototypeQuarterlyWork){applyQuarterlyWork(nextWorld,quarterlyWork);validateQuarterlyWork(nextWorld,finalSnapshot,state.scenario?.settings?.quarterlyWorkPolicy??'legacy')}
  applyToolEconomy(nextWorld,toolPlan)
  applyFacilityEconomy(nextWorld,facilityPlan)
@@ -313,6 +318,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyPrototypeInvestment(nextWorld,investment)
  validateTransportGrowth(nextWorld,state.scenario?.settings?.transportGrowthPolicy??'legacy')
  applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy');validateEntrepreneur(nextWorld,finalSnapshot,state.scenario?.settings?.entrepreneurPolicy??'legacy');validateEntrepreneurEquipment(nextWorld,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy');validateEntrepreneurStorage(nextWorld,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',finalSnapshot)
+ validateAnnualMerchantOpening(nextWorld,finalSnapshot,merchantPolicy)
  validateJobLots(nextWorld,finalSnapshot,state.scenario?.settings?.jobLotPolicy??'legacy')
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)

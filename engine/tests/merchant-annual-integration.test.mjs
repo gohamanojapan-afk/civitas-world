@@ -61,3 +61,69 @@ test('classified opening price market reconciles nonzero merchant grain after ex
  assert.ok(opening.merchantLosses.get('a')[2]>0)
  assert.equal(market.rows.get('a').classes[2].openingStock,5000-opening.losses.get('a')[2])
 })
+
+test('nonzero merchant grain settles in the annual journal with shared labor and exact capital',async()=>{
+ const {runMerchantStorageExperiment,auditLabFoodYear}=await import('../../controller/economics-lab.mjs')
+ const {initializeMerchantCheckpoint}=await import('../../controller/prototype-merchant-checkpoint.mjs')
+ const {commitAnnualTileAgriculture}=await import('../../controller/annual-tile-agriculture.mjs')
+ let state
+ runMerchantStorageExperiment({years:4,onFinalState:s=>{if(s.world.prototypeEntrepreneurStorage)state=s}})
+ const ids=['A','B'],tiles=ids.map((id,i)=>({id,areaKm2:1000,lat:0,lon:i*.04,regionId:'lab',legalOwnerId:null,effectiveControllerId:null,neighbors:ids.filter(x=>x!==id)}))
+ const climates={A:{annualTemperatureC:20,annualPrecipitationMm:1500},B:{annualTemperatureC:25,annualPrecipitationMm:0}}
+ const geo={earth:{source:'economics-lab-v1:cargo',tiles,regions:[{id:'lab',tileIds:ids}]},runtime:{tile:id=>({surfaceFractions:{landFraction:1},climate:climates[id]}),reference:{get:()=>null}},adapter:{agriculturalInput:(id,s,f)=>{const q=f(null,{climate:climates[id]});return {area:s.cultivatedKm2,fertility:s.fertility,potentialYield:q.potentialYieldPerKm2,temperatureSuitability:q.temperatureSuitability}}}}
+ const t=state.world.tiles.find(t=>t.id==='A'),stock=1000000
+ assert.ok(t.entrepreneurEvidence.foundingYear&&t.entrepreneurStorageUnits)
+ // Explicit test endowment after the existing lab generates a genuine
+ // entrepreneur. No endogenous merchant purchase is claimed by this fixture.
+ state.scenario.settings.merchantInventoryPolicy='owned'
+ state.ledgerCheckpoint=initializeMerchantCheckpoint(state.ledgerCheckpoint,ids)
+ state.ledgerCheckpoint.state.food.set('merchant-food:A',stock)
+ state.world.prototypeFoodClassification.food.push({id:'merchant-food:A',kcal:[0,0,600000,400000,0,0]})
+ t.merchantOpeningEvidence={year:state.world.year,opening:stock,spoilage:0,inventory:stock,demand:0,buyerCash:0,handling:0,quote:t.regionalPriceEvidence.foodQuote,quantity:0,payment:0,handlingWorkers:0,closing:stock}
+ // Stress demand only in the next year, so the merchant has a local buyer.
+ state.scenario.settings.dailyEnergy=10000
+ validateAnnualState(state)
+ const before=structuredClone(state),plan=planScenarioYear(state,geo)
+ const sale=plan.transfers.find(op=>op.kind==='dispatchFood'&&op.from==='merchant-food:A')
+ assert.ok(sale?.amount>0)
+ const bad=structuredClone(plan);bad.transfers.find(op=>op.kind==='dispatchFood'&&op.from==='merchant-food:A').amount--
+ assert.throws(()=>commitAnnualTileAgriculture(state,state.world.year,bad.requests,bad.transfers,bad.economy,bad.environment,bad.dynamics,bad.populationPlan,bad.socialPolicy),/unverified/)
+ assert.deepEqual(state,before)
+ let emergence
+ const next=advanceScenarioState(state,geo,1,{onEmergence:x=>{emergence=x}}),after=next.world.tiles.find(t=>t.id==='A'),e=after.merchantOpeningEvidence
+ assert.ok(e.payment>0&&e.handlingWorkers>0)
+ assert.equal(e.quantity,sale.amount)
+ assert.equal(e.closing,stock-e.spoilage-e.quantity)
+ assert.equal(after.entrepreneurEvidence.inventorySales,e.payment)
+ assert.equal(after.localEconomyEvidence.merchantHandling,e.handlingWorkers)
+ assert.equal(after.localEconomyEvidence.merchantFoodPaid,e.payment)
+ assert.equal(after.workerSavingsEvidence.foodPaid,after.localEconomyEvidence.externalGoodsPaid+e.payment)
+ assert.equal(emergence.purchasingPower.reconciled,true)
+ const audit=auditLabFoodYear(before.ledgerCheckpoint,next.ledgerCheckpoint,next.world.temporaryCargoContracts,new Map([['merchant-food:A',[e.spoilage]],...next.world.tiles.map(t=>[t.id,t.annualFoodClimateEvidence.openingSpoilage])]))
+ assert.equal(audit.rows.find(r=>r.id==='merchant-food:A').balanceError,0)
+ assert.equal(audit.rows.find(r=>r.id==='merchant-food:A').preHarvestExports,e.quantity)
+ const tampered=structuredClone(next);tampered.world.tiles.find(t=>t.id==='A').merchantOpeningEvidence.payment++
+ assert.throws(()=>validateAnnualState(tampered),/merchant opening evidence/)
+ assert.equal(next.ledgerCheckpoint.state.inTransit.get('merchant-clearing:A'),0)
+ assert.deepEqual(decodeAnnualCheckpoint(encodeAnnualCheckpoint(next)),next)
+ console.log({merchantOpening:e})
+})
+
+test('annual opening market cannot sell without available handling workers or buyer goods',async()=>{
+ const {planLaborLimitedMerchantOpening}=await import('../../controller/prototype-merchant-opening-market.mjs')
+ const {state}=fixture()
+ const s=state.ledgerCheckpoint.state
+ s.food.set('merchant-food:b',5000000)
+ s.industrialInventory.set('goods:b',10000)
+ const labor=new Map([['a',{remaining:0}],['b',{remaining:0}]])
+ const q=createRegionalPriceQuotes(state.world,s,2200)
+ const zero=planLaborLimitedMerchantOpening(state.world,s,2200,labor,new Map(),q)
+ assert.equal(zero.rows.get('b').quantity,0)
+ labor.get('b').remaining=1
+ const limited=planLaborLimitedMerchantOpening(state.world,s,2200,labor,new Map(),q)
+ assert.equal(limited.rows.get('b').quantity,state.world.prototypeFoodCommerce.perWorkingAgeKcal)
+ assert.equal(limited.labor.get('b').remaining,0)
+ assert.equal(labor.get('b').remaining,1)
+ s.industrialInventory.set('goods:b',0)
+ assert.equal(planLaborLimitedMerchantOpening(state.world,s,2200,labor,new Map(),q).rows.get('b').quantity,0)
+})
