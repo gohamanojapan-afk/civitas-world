@@ -15,7 +15,7 @@ export function energyDemography({animals, reserve, foodEnergy, foodN},p,dt){
  const remaining=reserve-draw;
  const deadReserve=animals?remaining*deaths/animals:remaining;
  const capacity=(survivors+births)*intake*maintenanceFraction*reserveDays/365;
- const nextReserve=Math.min(capacity,remaining-deadReserve+surplus-reproduction);
+ const nextReserve=Math.max(0,Math.min(capacity,remaining-deadReserve+surplus-reproduction));
  const dissipated=Math.max(0,remaining-deadReserve+surplus-reproduction-nextReserve);
  return {animals:survivors+births,reserve:nextReserve,births,deaths,maintenance,deficit,draw,reproduction,deadReserve,dissipated,energyResidual:reserve+foodEnergy-maintenance-reproduction-deadReserve-dissipated-nextReserve};
 }
