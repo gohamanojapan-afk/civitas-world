@@ -1,0 +1,2 @@
+# DC009g
+Private per-tribe snapshots, home initially known, adjacent targets only. Survey cost ceil(40+8 sqrt(area km²)) worker-hours, confidence half-life four quarters; exact snapshot at survey, no passive refresh. Allocated but unused survey hours reserved, no partial progress. Reuses DC009a shared labor and DC009c food settlement; counterfactual removes exploration request. Water proxy not actual potable water. No route distance, travel food, danger, autonomous target selection, or calendar advance. Six allocations on canonical genesis. CI pending.

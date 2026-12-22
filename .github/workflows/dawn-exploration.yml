@@ -1,0 +1,20 @@
+name: Dawn exploration experiment
+on:
+  push:
+    paths:
+      - 'controller/dawn-exploration.mjs'
+      - 'engine/src/models/dawn-exploration.mjs'
+      - 'engine/tests/dawn-exploration.test.mjs'
+      - 'scripts/run-dawn-exploration.mjs'
+      - '.github/workflows/dawn-exploration.yml'
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engine/tests/dawn-exploration.test.mjs
+      - run: node scripts/run-dawn-exploration.mjs

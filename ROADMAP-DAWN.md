@@ -89,3 +89,5 @@ DC008d restored for fishing. DC008e–f: crocodile/hippopotamus, snake/hyena and
 Future live wildlife economy: capture with actual wild-stock depletion, live transport with feed/water and mortality, ownership and sale as live goods, arena demand (abstract), zoo establishment and operation with enclosure, staffing, welfare, maintenance and visitor revenue. No implementation yet; distinguish captive from wild stocks and avoid double counting. Link to DC010b and later trade/enterprise milestones.
 
 DC009f: population settlement implemented; CI pending. DC009e dedicated CI and Pages verified.
+
+DC009g: exploration and private knowledge implemented; CI pending. DC009f dedicated CI and Pages verified.
