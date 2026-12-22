@@ -146,3 +146,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-3b edible grass litter separation, bounded intake redistribution and coupled waste nitrogen mineralization committed; 100-year ledger test ae675b5c028d9b51b427dd8656c809f0f1f0b146. Execution and matched 100/1000-year density/refinement experiments pending. Legacy engine unchanged; empirical calibration and endogenous soil feedback open.
 
 7d-3c independent Node matched-density experiment executed: all positive initial densities approach zero at both resolutions. Diagnose low-density invasion and seasonal diet/energy before predator coupling. No coefficient tuning; repository script and CI pending verification.
+
+7d-3d opt-in quality-first feeding with density access implemented; actual JS isolate invasion experiment demonstrates positive 1000-year persistence at K0/10/50, baseline declines. Seasonal minima, initial density sensitivity, energy and empirical calibration remain open before predators.
