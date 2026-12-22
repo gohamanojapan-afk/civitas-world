@@ -11,9 +11,9 @@ Companion to NILE-SAHARA-FIRST-RELEASE.md. The global ROADMAP-269-404.md remains
 - Separate active simulation from historical archives; bounded agent, cohort, contract and event processing.
 
 ## Phase 0 — baseline and scope
-NS001 inventory existing implementations and tests; distinguish isolated helpers from annual integration.
+NS001 **Complete:** inventory existing implementations and tests; distinguish isolated helpers from annual integration (NILE-SAHARA-LABOR-BASELINE.md).
 NS002 freeze scenario manifest and boundary; decide external genesis tiles, initial date, technology and population.
-NS003 reproducible small fixtures and baseline measurements; record performance and conservation.
+NS003 **Baseline complete:** four-region synthetic matched fixture, conservation and deterministic replay tests; stressed variants and performance targets remain for NS008/NS031.
 Gate: reproducible baseline and explicit scenario configuration.
 
 ## Phase 1 — labor circulation (first implementation priority)
@@ -77,4 +77,4 @@ Gate: a user can start, observe, understand, save and resume the world without d
 Initial target is an observation game. Player intervention, exact start era, technology progression depth, military detail, religion and full-world expansion are open or deferred. Numerical thresholds, scoring weights, review cadence, performance budgets and political overflow cap are provisional and require calibration. No claim that any new phase is implemented by this document.
 
 ## Next action
-NS001 and NS003: inspect actual labor, job-lot, migration, household, mining and production code; establish small fixture; implement missing funded seasonal labor circulation before another 203-tile experiment.
+NS002: freeze actual release scope. NS004–005: build funded sector hiring and shared person-day accounting on the existing engine; compare against the NS003 four-region baseline before another 203-tile experiment.

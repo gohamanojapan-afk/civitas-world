@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "Integrated 269 IN PROGRESS: reproduced 203-tile Nile/Sahara 20-year matched experiment, no merchant founding or owned stock; non-mutating remote opening preview exposes funding, route and formation barriers; 145 focused tests pass; annual remote integration remains.",
-  "sourceCommit": "892a2996dbc1262de0037aeb6ac662635619e2c7",
+  "status": "NS001/NS003 baseline complete: four-region synthetic matched annual labor fixture; 64 regression tests pass; NS002 and NS004-006 open; global 269 remote annual integration remains.",
+  "sourceCommit": "e64563fd978969adee6854eb586c7210dba82eb8",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -23898,5 +23898,29 @@
       },
       "limits": "Remote shadow opening is observation only, not annual treatment. Identical hunger does not demonstrate ineffectiveness of remote trade; no owned stock existed. Resident surplus and positive-room paths are diagnostic not sell offers; funded quantity is a price/cash bound, not actual settlement."
     }
+  },
+  "nileSaharaRelease": {
+    "roadmap": "ROADMAP-NILE-SAHARA.md",
+    "baseline": "NILE-SAHARA-LABOR-BASELINE.md",
+    "completed": [
+      "NS001",
+      "NS003 baseline"
+    ],
+    "open": [
+      "NS002",
+      "NS004",
+      "NS005",
+      "NS006"
+    ],
+    "seed": 42,
+    "years": 5,
+    "serviceContracts": 20,
+    "serviceDays": 4836,
+    "textileLots": 13,
+    "textileDays": 1170,
+    "wagesGoods": 115.34,
+    "closingSavingsGoods": 23.36,
+    "focusedTestsPassed": 64,
+    "limitations": "Synthetic generous food stocks; funded seasonal farm/mine work and explicit migration costs not implemented; no new 203-tile integration."
   }
 }

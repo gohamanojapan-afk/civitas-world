@@ -8,6 +8,9 @@ import {ConservationLedger} from '../engine/src/engine/conservation.mjs'
 import {count} from '../engine/src/models/numeric.mjs'
 import {validateAnnualState} from './annual-state-validation.mjs'
 import {workerSavingsId} from './prototype-worker-market.mjs'
+import {initializeFacilityEconomy} from './prototype-facility-economy.mjs'
+import {toolId} from './prototype-tool-economy.mjs'
+import {encodeAnnualCheckpoint,decodeAnnualCheckpoint} from './annual-checkpoint.mjs'
 import {foodClasses} from './prototype-food-classification.mjs'
 
 const base=Object.freeze({initialPopulation:100,initialAgeProfile:'distributed',waterSupplyPolicy:'rain-only',majorEvents:false,stateFormationReview:false,populationMobility:false,genesis:false,initialOre:0,annualExtraction:0,potentialYieldPerKm2:2e9,cultivatedFraction:.002,fertility:.5,farmAreaPerWorkingAgeKm2:.005,dailyEnergy:2200,foodStorageYears:2})
@@ -19,6 +22,7 @@ const pair=(a,b)=>JSON.stringify([a,b].sort())
 export const labCases=Object.freeze({
  population:[{id:'A',name:'多雨農業地',rain:1500,temp:20},{id:'B',name:'半乾燥地',rain:500,temp:30},{id:'C',name:'砂漠',rain:0,temp:35}],
  cargo:[{id:'A',name:'余剰食料供給地',rain:1500,temp:20},{id:'B',name:'食料不足都市',rain:0,temp:25}],
+ circulation:[{id:'farm',name:'農業地',rain:1500,temp:20},{id:'mine',name:'鉱山',rain:0,temp:30},{id:'workers',name:'労働者供給地',rain:0,temp:25},{id:'industry',name:'工業集落',rain:1200,temp:20}],
  worker:[{id:'A',name:'西の雇用都市',rain:1500,temp:20},{id:'B',name:'出稼ぎ集落',rain:0,temp:25},{id:'C',name:'東の雇用都市',rain:1500,temp:20}],
  trade:[{id:'A',name:'穀倉地帯',rain:1500,temp:20},{id:'B',name:'中継地 B',rain:0,temp:25},{id:'C',name:'中継地 C',rain:0,temp:25},{id:'D',name:'中継地 D',rain:0,temp:25},{id:'E',name:'食料不足地 E',rain:0,temp:25}]
 })
@@ -215,3 +219,53 @@ export const runHarvestCapacityExperiment=options=>runMerchantEquipmentExperimen
 
 export const runMerchantStorageExperiment=options=>runMerchantEquipmentExperiment({...options,flexHarvest:true,merchantStorage:true})
 export const runMerchantInventoryExperiment=options=>runMerchantStorageExperiment({...options,merchantInventory:true})
+
+// NS003: four fictional tiles, same opening physical stocks in each arm.
+// Only existing hiring switches differ. No funded seasonal farm/mine
+// contracts, travel subsistence or separate ore freight implied by this fixture.
+export function createLaborCirculationFixture({seed=42,hiring=true}={}){
+ const geo=syntheticGeography('circulation'),ids=labCases.circulation.map(c=>c.id)
+ const population=[150,30,20,250],foodResidents=[400,60,60,300],capital=[100000,0,0,100000]
+ const state=initializeScenarioState(geo,{...settings,seed,activeTiles:4,initialAgeProfile:'founders20',initialOre:100,annualExtraction:4,commodityMarketPolicy:'contracts',publicFinancePolicy:'governors',toolEconomyPolicy:'durable',facilityEconomyPolicy:'expandable',quarterlyWorkPolicy:hiring?'quarterly':'legacy',workerMarketPolicy:hiring?'competitive':'legacy',jobLotPolicy:hiring?'market':'legacy',householdServiceGoodsPerDay:.01,householdServiceDaysPerResident:12},{initialPopulationByTile:new Map(ids.map((id,i)=>[id,population[i]]))})
+ state.world.mineralDeposits[0].tileId='mine'
+ initializeFacilityEconomy(state.world,4)
+ const snap=structuredClone(state.ledgerCheckpoint.state)
+ for(let i=0;i<ids.length;i++){
+  const id=ids[i]
+  snap.food.set(id,annualEnergy*foodResidents[i])
+  snap.industrialInventory.set('goods:'+id,capital[i])
+ }
+ snap.industrialInventory.set(toolId('mine'),4)
+ snap.industrialInventory.set('merchant-capital:industry',50000)
+ for(const p of ['wool','dye'])snap.industrialInventory.set('trade-product:'+p+':industry',50)
+ state.world.prototypeFoodClassification.food=ids.map(id=>({id,kcal:foodClasses.map((_,i)=>i===2?snap.food.get(id):0)}))
+ state.world.prototypeTransportLinks=ids.slice(1).map((b,i)=>({id:pair(ids[i],b),a:ids[i],b,distanceKm:4.4478,capacity:120000000}))
+ state.ledgerCheckpoint=new ConservationLedger(snap).checkpoint()
+ validateAnnualState(state)
+ return {geo,state}
+}
+export function runLaborCirculationBaseline({seed=42,years=5}={}){
+ count(years,'experiment years');if(!years||years>20)throw RangeError('experiment years 1–20')
+ const runs=[false,true].map(hiring=>{
+  const {geo,state}=createLaborCirculationFixture({seed,hiring})
+  let s=state
+  const history=[snapshot(s)]
+  for(let y=1;y<=years;y++){
+   const previous=s.ledgerCheckpoint
+   let emergence
+   s=advanceScenarioState(s,geo,1,{onEmergence:x=>emergence=x})
+   const b=snapshot(s,emergence),a=history.at(-1)
+   b.foodBalanceError=a.foodStock+sum(b.rows.map(r=>r.harvest-r.consumed-r.discarded))-b.foodStock
+   b.tradeBalanceError=sum(b.rows.map(r=>r.imports-r.exports))
+   if(b.foodBalanceError||b.tradeBalanceError||!b.purchasingPowerReconciled)throw Error('circulation baseline conservation')
+   b.foodAudit=auditLabFoodYear(previous,s.ledgerCheckpoint,[],new Map(s.world.tiles.map(t=>[t.id,t.annualFoodClimateEvidence?.openingSpoilage??[]])))
+   b.jobs=s.world.jobLotContracts??[]
+   b.sectors=s.world.tiles.map(t=>({id:t.id,labor:t.localEconomyEvidence,tools:t.toolEconomyEvidence,facility:t.facilityEvidence}))
+   validateAnnualState(s)
+   s=decodeAnnualCheckpoint(encodeAnnualCheckpoint(s))
+   history.push(b)
+  }
+  return {id:hiring?'existing-quarterly':'no-quarterly',history}
+ })
+ return {schema:'civitas-four-region-baseline-v1',seed,years,cells:labCases.circulation,runs}
+}
