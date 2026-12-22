@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-2 predator regulation comparison executed",
-  "sourceCommit": "efbc340c1c862c62ed6bf826e48c7b9e17ecdca9",
+  "status": "7d-4b-3 climate sweep executed; dry regime transition unresolved",
+  "sourceCommit": "261e0149323ea0737275eaaae39e853e8ed00450",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-2",
+    "stage": "DC009h-7d-4b-3",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; sweep interference and test climate/drought robustness and finite-area calibration before carcass expansion",
+    "next": "Verify CI; refine dry-climate interference transition with multiple initial conditions and matched drought controls; retain finite-area and calibration gates",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
