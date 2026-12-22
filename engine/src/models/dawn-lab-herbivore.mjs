@@ -7,7 +7,15 @@ export function herbivoreStep(s,p,dt){
  const demand=s.animals*intake*dt;
  const weights=keys.map((k,i)=>s[k]*preference[i]*quality[i]),sum=a=>a.reduce((x,y)=>x+y,0);
  const total=sum(weights);
- const eaten=keys.map((k,i)=>total?Math.min(s[k],demand*weights[i]/total):0);
+ const eaten=[0,0,0];
+ let remaining=demand;
+ for(let pass=0;pass<3&&remaining>0;pass++){
+  const active=weights.map((w,i)=>s[keys[i]]>eaten[i]?w:0),den=sum(active);
+  if(!den)break;
+  const add=keys.map((k,i)=>Math.min(s[k]-eaten[i],remaining*active[i]/den));
+  add.forEach((v,i)=>eaten[i]+=v);
+  remaining=Math.max(0,remaining-sum(add));
+ }
  const foodN=sum(eaten.map((x,i)=>x*q[i]));
  const nutrition=demand?Math.min(1,sum(eaten.map((x,i)=>x*quality[i]))/demand):0;
  const deaths=s.animals*(-Math.expm1(-(death+starvation*(1-nutrition))*dt));
