@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-3 climate sweep executed; dry regime transition unresolved",
-  "sourceCommit": "261e0149323ea0737275eaaae39e853e8ed00450",
+  "status": "7d-4b-4 history-dependent branches observed",
+  "sourceCommit": "ecfc9c312feb7cd1eaf46b26fd7a248f6149bcca",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-3",
+    "stage": "DC009h-7d-4b-4",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; refine dry-climate interference transition with multiple initial conditions and matched drought controls; retain finite-area and calibration gates",
+    "next": "Inspect resource and energy budgets on both branches; extend upper sweep, perturb branches and compare matched drought controls; retain finite-area and empirical calibration gates",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
