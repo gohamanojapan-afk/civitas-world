@@ -159,7 +159,7 @@ Implementation, focused tests, physical and financial reconciliation, determinis
 - [x] Connect harvest procurement with real funding and labor; retain one annual resident food reserve and working capital.
 - [x] Reconcile owned and leased warehouse capacity; basic reserve leases first, surplus allocation by expected cash return; overflow loses protection.
 - [x] Reconcile annual food and cash evidence for opening sales and harvest procurement.
-- [ ] Track actual acquisition cost, realized inventory profit and write-down of spoiled inventory.
+- [x] Track actual acquisition cost, realized inventory profit and write-down of spoiled inventory; weighted-average historical cost, unknown legacy stock, independent annual journal replay, working assets and checkpoint validation.
 - [x] Run 12-year controlled conservation and five-year empty-account legacy regression tests; additional matched scenarios and endogenous repeat sales remain to be tested.
 - [ ] Verify CI and Lab for latest revision.
 

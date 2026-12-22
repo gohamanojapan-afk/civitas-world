@@ -95,6 +95,9 @@ test('nonzero merchant grain settles in the annual journal with shared labor and
  assert.equal(e.quantity,sale.amount)
  assert.equal(e.closing,stock-e.spoilage-e.quantity)
  assert.equal(after.entrepreneurEvidence.inventorySales,e.payment)
+ assert.equal(after.merchantInventoryAccounting.openingCost,null)
+ assert.equal(after.merchantInventoryAccounting.inventoryProfit,null)
+ assert.equal(after.merchantInventoryAccounting.closingCost,0)
  assert.equal(after.localEconomyEvidence.merchantHandling,e.handlingWorkers)
  assert.equal(after.localEconomyEvidence.merchantFoodPaid,e.payment)
  assert.equal(after.workerSavingsEvidence.foodPaid,after.localEconomyEvidence.externalGoodsPaid+e.payment)
@@ -140,6 +143,9 @@ test('endogenous procurement uses genuine merchant funds and sells naturally for
  assert.ok(purchase.closing+purchase.leased<=purchase.capacity)
  assert.ok(purchase.capital-purchase.payment>=purchase.reserve)
  assert.equal(row.entrepreneurEvidence.inventoryPurchases,purchase.payment)
+ assert.equal(row.merchantAccounting.closingCost,purchase.payment)
+ assert.equal(row.merchantAccounting.inventoryProfit,0)
+ assert.equal(row.merchantAccounting.closingQuantity,purchase.quantity)
  assert.ok(purchase.handlingWorkers>0)
  assert.equal(result.runs.at(-1).history.at(-1).foodBalanceError,0)
  assert.equal(result.runs.at(-1).history.at(-1).purchasingPowerReconciled,true)
@@ -160,6 +166,20 @@ test('endogenous procurement uses genuine merchant funds and sells naturally for
  assert.ok(sale.quantity>0&&sale.payment>0)
  assert.equal(sale.opening-sale.spoilage-sale.quantity,sale.closing)
  assert.equal(t.entrepreneurEvidence.inventorySales,sale.payment)
+ const accounting=t.merchantInventoryAccounting
+ assert.equal(accounting.openingCost,purchase.payment)
+ assert.equal(accounting.costOfSales+accounting.spoilageCost,purchase.payment)
+ assert.equal(accounting.inventoryProfit,sale.payment-purchase.payment)
+ assert.equal(accounting.closingCost,0)
+ assert.equal(accounting.workingAssetsChange,accounting.closingWorkingAssets-accounting.openingWorkingAssets)
+ const forged=structuredClone(next);forged.world.tiles.find(t=>t.id==='A').merchantInventoryAccounting.costOfSales++
+ assert.throws(()=>validateAnnualState(forged),/merchant inventory accounting/)
+ // A pre-accounting save has no cost evidence; recover the basis directly
+ // from its actual journal and compare next year's exact result.
+ const historical=structuredClone(saved);delete historical.world.prototypeMerchantInventoryAccounting
+ for(const tile of historical.world.tiles)delete tile.merchantInventoryAccounting
+ assert.deepEqual(advanceScenarioState(historical,geo,1),next)
+ console.log({inventoryAccounting:accounting})
  assert.ok(emergence.purchasingPower.reconciled)
  assert.equal(auditLabFoodYear(saved.ledgerCheckpoint,next.ledgerCheckpoint,next.world.temporaryCargoContracts).rows.find(r=>r.id==='merchant-food:A').balanceError,0)
  validateAnnualState(next)
@@ -177,6 +197,13 @@ test('multi-year owned inventory lab conserves food and goods with no injected m
  assert.equal(history[0].rows.every(t=>t.merchantStock===0),true)
  assert.ok(history.some(y=>y.rows.some(t=>t.merchantHarvest?.quantity>0)))
  assert.ok(history.slice(1).every(y=>y.foodBalanceError===0&&y.tradeBalanceError===0&&y.purchasingPowerReconciled))
+ let prior=0
+ for(const y of history.slice(1)){
+  const a=y.rows.find(t=>t.id==='A').merchantAccounting
+  if(a){assert.equal(a.openingCost,prior);assert.equal(a.openingCost+a.purchaseCost-a.spoilageCost-a.costOfSales,a.closingCost);prior=a.closingCost}
+  else assert.equal(prior,0)
+ }
+ assert.ok(history.some(y=>y.rows.some(t=>t.merchantAccounting?.inventoryProfit<0)))
 })
 
 test('warehouse wear cannot grant protected spoilage rates above actual shared capacity',async()=>{

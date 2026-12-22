@@ -1,3 +1,4 @@
+import {applyMerchantInventoryAccounting,validateMerchantInventoryAccounting} from './prototype-merchant-inventory-accounting.mjs'
 import {planAnnualMerchantHarvest,applyAnnualMerchantHarvest,validateAnnualMerchantHarvest} from './prototype-merchant-annual-harvest.mjs'
 import {appendAnnualMerchantOpening,applyAnnualMerchantOpening,validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
 import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
@@ -92,6 +93,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  const merchantPolicy=state.scenario?.settings?.merchantInventoryPolicy??'legacy'
  validateAnnualMerchantOpening(world,before,merchantPolicy)
  validateAnnualMerchantHarvest(world,before,merchantPolicy)
+ validateMerchantInventoryAccounting(world,ledgerCheckpoint,merchantPolicy)
  const climate=climateOpening(world,before)
  const merchantStocks=validateMerchantAccounts(before,world.tiles.map(t=>t.id),state.scenario?.settings?.merchantInventoryPolicy??'legacy')
  const active=new Set([...before.population.keys(),...[...before.food.keys()].filter(id=>!merchantStocks.has(id))])
@@ -267,7 +269,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyAnnualTileDynamics(world,nextWorld,dynamics)
  // All ledger operations are finished. Reuse one isolated closing snapshot
  // for read-only consumers instead of cloning each physical map repeatedly.
- const finalSnapshot=ledger.snapshot()
+ const finalSnapshot=ledger.snapshot(),finalCheckpoint=ledger.checkpoint()
  if(world.prototypeFoodClassification!==undefined)nextWorld.prototypeFoodClassification=advanceFoodClassification(world,before,compact,finalSnapshot)
  const tileProposals=proposal.proposals.map((p,i)=>({...p,id:regions[i].id}))
  // Last committed harvest, consumption, realized shipment and opening population
@@ -325,6 +327,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  applyWorkerSavings(nextWorld,workerSavings);validateWorkerMarket(nextWorld,finalSnapshot,state.scenario?.settings?.workerMarketPolicy??'legacy');validateEntrepreneur(nextWorld,finalSnapshot,state.scenario?.settings?.entrepreneurPolicy??'legacy');validateEntrepreneurEquipment(nextWorld,state.scenario?.settings?.entrepreneurEquipmentPolicy??'legacy');validateEntrepreneurStorage(nextWorld,state.scenario?.settings?.entrepreneurStoragePolicy??'legacy',finalSnapshot)
  validateAnnualMerchantOpening(nextWorld,finalSnapshot,merchantPolicy)
  validateAnnualMerchantHarvest(nextWorld,finalSnapshot,merchantPolicy)
+ applyMerchantInventoryAccounting(nextWorld,finalCheckpoint,merchantPolicy)
  validateJobLots(nextWorld,finalSnapshot,state.scenario?.settings?.jobLotPolicy??'legacy')
  if(world.prototypeScience)applyPrototypeScience(world,nextWorld,finalSnapshot.population)
  if(migration)recordPrototypeMigration(nextWorld,migration.operations)
@@ -334,7 +337,7 @@ export function commitAnnualTileAgriculture(state,expectedYear,requests,transfer
  if(shareImmutableHistory&&state.scenario?.kind==='provisional-fixed-earth-demo-v1')sealScenarioChronicle(nextWorld)
  mark('investmentScienceSettlementHistory')
  const {world:oldWorld,ledgerCheckpoint:oldLedger,...metadata}=state
- const output={state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:ledger.checkpoint()},proposals:proposal.proposals,production:production.results,trades:trade.results}
+ const output={state:{...structuredClone(metadata),world:nextWorld,ledgerCheckpoint:finalCheckpoint},proposals:proposal.proposals,production:production.results,trades:trade.results}
  mark('closingCheckpoint');if(onProfile)onProfile(stages)
  if(onEmergence){
   let investmentGoods=0n

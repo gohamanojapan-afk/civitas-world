@@ -1,3 +1,4 @@
+import {validateMerchantInventoryAccounting} from './prototype-merchant-inventory-accounting.mjs'
 import {validateAnnualMerchantHarvest} from './prototype-merchant-annual-harvest.mjs'
 import {validateAnnualMerchantOpening} from './prototype-merchant-annual-opening.mjs'
 import {validateMerchantAccounts} from './prototype-merchant-checkpoint.mjs'
@@ -67,6 +68,7 @@ export function validateAnnualState(state){
  const merchantStocks=validateMerchantAccounts(snap,[...ids],merchantPolicy)
  validateAnnualMerchantOpening(world,snap,merchantPolicy)
  validateAnnualMerchantHarvest(world,snap,merchantPolicy)
+ validateMerchantInventoryAccounting(world,ledgerCheckpoint,merchantPolicy)
  const active=new Set([...snap.population.keys(),...[...snap.food.keys()].filter(id=>!merchantStocks.has(id))])
  validateFoodClassification(world,snap,state.scenario?.settings?.foodClassificationPolicy)
  validateFoodClimate(world,state.scenario?.settings?.foodClassificationPolicy)
