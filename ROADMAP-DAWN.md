@@ -48,7 +48,7 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h-5 | All CI and Pages verified | Processing vs raw transport, opportunity costs and specialization |
 | DC009h-6 | Six push workflows verified; Pages unconfirmed | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
 | DC009h-7a | Core audit complete; integration adapter gates retained | Continuous quantities, normalized units and equilibrium-first validation |
-| DC009h-7b | Open | Unit contracts and continuous numerical primitives |
+| DC009h-7b | Implemented; CI pending | Unit contracts and continuous numerical primitives |
 | DC009h-7c | Open | Parameter registry and reproducible experiment harness |
 | DC009h-7d | Open | Single-region vegetation, soil, herbivore and predator tests |
 | DC009h-7e | Open | Single-region human population and subsistence equilibrium |
@@ -124,3 +124,5 @@ DC009h-6 source 880c069a3d2d168a9c59956bd528abff7cc044a0: six successful push wo
 DC009h-7a core audit: [migration inventory and coefficient values](evaluation/dawn-parameter-lab-v1/README.md). Remaining adapters must be audited before migration; no engine changes in this step.
 
 DC009h-7a: core design audit complete for isolated primitive development; full save/load and remaining integration adapters remain explicit gates. Supplemental inventory includes fish, movement, wildlife risk, labor and checkpoint contracts. Next DC009h-7b. No runtime changes or new CI evidence.
+
+DC009h-7b: isolated engine/src/models/dawn-aggregate.mjs and engine/tests/dawn-aggregate.test.mjs. PU/FU/LU conversion, fractional population and transfers, interval loss, relative ledger checks and JSON split-run tests. Physical conversion examples are provisional, not calibration. Full checkpoint adapters, coupled scale invariance and Pages remain unverified. Test commit b816118edc08b86ea2201854b7c4761b5f76c2f8; numerical CI 51061805636 and browser CI 51061805617 in progress.
