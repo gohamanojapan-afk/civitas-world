@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h-7d-1 vegetation soil kernel implemented; CI pending; independent equation reproduction recorded",
-  "sourceCommit": "edc6c66e19eb35f7a03980d7e4828c01a2210643",
+  "status": "7d-2 fixed-forcing bifurcation analyzed; seasonal diagnostics and empirical evidence open",
+  "sourceCommit": "94f2de728e9fbd192da1228b698ba7eaa7ca6557",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,13 +24279,15 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-1",
-    "status": "implemented-ci-pending",
+    "stage": "DC009h-7d-2",
+    "status": "partial",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; examine low-soil attractor and seasonal diagnostics before herbivore coupling",
+    "next": "Seasonal within-year diagnostics and empirical coefficient evidence before herbivore coupling",
     "verifiedPriorWorkflows": [
-      51061805636,
-      51061805617
+      51063891447,
+      51063891438,
+      51065300818,
+      51065300786
     ],
     "remainingGates": [
       "full save/load and browser roundtrip",
