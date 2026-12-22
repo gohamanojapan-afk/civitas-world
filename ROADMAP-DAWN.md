@@ -44,8 +44,8 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h | Dedicated, numerical, ecology CI and Pages verified; browser pending | Expeditions, transport and return |
 | DC009h-2 | Dedicated, harvest, expedition, ecology, browser and Pages verified | Carcass disassembly, meat and nonfood materials, mass and cargo conservation |
 | DC009h-3 | All CI and Pages verified | On-site processing, drying, weight reduction, processing facilities and labor |
-| DC009h-4 | Implemented; CI pending | Bone/antler and leather goods, tools, productivity and wear |
-| DC009h-5 | Open | Processing vs raw transport, opportunity costs and specialization |
+| DC009h-4 | All CI and Pages verified | Bone/antler and leather goods, tools, productivity and wear |
+| DC009h-5 | Implemented; CI pending | Processing vs raw transport, opportunity costs and specialization |
 | DC009i | Open | New settlements, tribal fission and migration |
 | DC009j | Open | 100-year integrated human experiment and visualization |
 
