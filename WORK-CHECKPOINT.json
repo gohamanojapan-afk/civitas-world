@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-4 history-dependent branches observed",
-  "sourceCommit": "ecfc9c312feb7cd1eaf46b26fd7a248f6149bcca",
+  "status": "7d-4b-5 branch budgets and upper transition observed",
+  "sourceCommit": "477dd00420f1e985bd3cce9fa52de17c697863d3",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-4",
+    "stage": "DC009h-7d-4b-5",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Inspect resource and energy budgets on both branches; extend upper sweep, perturb branches and compare matched drought controls; retain finite-area and empirical calibration gates",
+    "next": "Causal ablation of plant gap growth and waste recycling, matched perturbation controls and timestep refinement; retain finite-area and empirical calibration gates",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
