@@ -154,3 +154,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-3f opt-in energy budget and reserve experiment implemented; 300-year comparisons and energy/N ledgers verified in JS isolate. Native CI and empirical calibration pending. Next survival boundary refinement and predator coupling design.
 
 7d-3g low-density growth boundary explored across 45 climate/maintenance/reserve/resolution combinations; 192-to-768 threshold differences below .2%. No runtime changes. Next 7d-4 isolated predator coupling; empirical calibration and finite-density boundary checks remain open.
+
+7d-4a detached predator coupling implemented; 1000-year runs show positive predator density and trophic cascade under tested parameters, but large oscillations and finite-window timestep sensitivity remain. Next cycle analysis and carcass energy design; no production integration.
