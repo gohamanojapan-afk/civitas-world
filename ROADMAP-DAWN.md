@@ -91,3 +91,5 @@ Future live wildlife economy: capture with actual wild-stock depletion, live tra
 DC009f: population settlement implemented; CI pending. DC009e dedicated CI and Pages verified.
 
 DC009g: exploration and private knowledge implemented; CI pending. DC009f dedicated CI and Pages verified.
+
+DC009h: expedition transaction implemented; CI pending. DC009g dedicated CI and Pages verified.

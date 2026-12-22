@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009f dedicated CI, ecology, browser and Pages verified; DC009g exploration implemented; CI pending",
-  "sourceCommit": "f326362464f1e47d457d9bfe7f69c890b3e4b4ad",
+  "status": "DC009g dedicated CI, ecology, browser and Pages verified; DC009h expedition transaction implemented; CI pending",
+  "sourceCommit": "fa863d4e3e065e342963e3af50cea5199f85013b",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24250,8 +24250,12 @@
       "next": "DC009g"
     },
     "dawnExploration": {
-      "status": "implemented; CI pending",
+      "status": "dedicated CI, ecology, browser and Pages verified",
       "next": "DC009h"
+    },
+    "dawnExpedition": {
+      "status": "implemented; CI pending",
+      "next": "DC009i"
     }
   }
 }
