@@ -140,3 +140,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-2d isolated nitrogen-limited grass/litter/mineral cycle implemented and independently reproduced in Python; mixed forage and slow soil coupling, empirical calibration and CI remain open. Test commit 1f7abf45ca79d49f8fdbe62bc8673ec2867a4938.
 
 7d-2e shared nitrogen plant prototype implemented; Python reproduction recorded. Edible grass litter separation, endogenous soil feedback and empirical calibration remain open. Test commit a15a72498b44613e050df34c80d38b4e9accb1a8. Next restore edible litter and verify CI before herbivore coupling.
+
+7d-3a detached herbivore intake, nutrition-dependent demography and nitrogen return kernel committed. Tests added; CI pending. Integrated edible litter separation and waste mineralization remain prerequisites for coupled seasonal experiments. Parameters illustrative, no energy or animal mass ledger yet.
