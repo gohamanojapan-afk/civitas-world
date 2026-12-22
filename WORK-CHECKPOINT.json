@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h-7a core design audit complete; integration adapter gates retained; next DC009h-7b",
-  "sourceCommit": "b37014dac06d23cff79d9e5bde5390b9486a1dc7",
+  "status": "DC009h-7b isolated aggregate primitives and tests implemented; CI pending",
+  "sourceCommit": "b816118edc08b86ea2201854b7c4761b5f76c2f8",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7a",
-    "status": "core-design-complete",
+    "stage": "DC009h-7b",
+    "status": "implemented-ci-pending",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "DC009h-7b: isolated continuous numerical primitives and versioned normalized unit contract; test conservation and scale invariance",
+    "next": "Verify numerical and browser CI; then DC009h-7c parameter registry and reproducible harness",
     "verifiedPriorWorkflows": [
       51052862536,
       51052862485,
@@ -24296,6 +24296,10 @@
       "remaining integration adapters",
       "empirical calibration"
     ],
-    "audit": "evaluation/dawn-parameter-lab-v1/README.md"
+    "audit": "evaluation/dawn-parameter-lab-v1/README.md",
+    "workflows": [
+      51061805636,
+      51061805617
+    ]
   }
 }
