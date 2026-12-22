@@ -168,3 +168,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b-5 branch budgets and upper continuation executed. Dry grass/waste nitrogen differ, wood nitrogen identical; upper transition bracket 40–45, lower 24–26. Five-year drought switches low branch to high in tested run. Next causal ablation of plant gap growth and waste recycling, matched perturbation controls and timestep refinement before carcass expansion.
 
 7d-4b-6 experimental grass growth and waste recycling ablation: seeded/logistic alternatives remove observed branch separation in tested setting, slow waste recycling removes high branch; seeded predator result strongly timestep-sensitive. No production changes. Next explicit plant regeneration reserve and productivity-matched plant-only validation before trophic integration.
+
+7d-4b-7 detached root/seed regeneration prototype implemented; 4/6-month wet seasons recover after five-year drought, 2-month case declines even before drought. Next calibration and matched controls, harvest and timestep checks before trophic integration.
