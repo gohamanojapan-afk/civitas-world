@@ -14,7 +14,7 @@ A human-free ecological spin-up precedes the Nile-only human genesis in the appr
 | DC007 | Prototype data/observer implemented | Annual totals, 25-year map frames, exact ecology checkpoint/resume, six layers and browser controls; interactive CI pending. Biological calibration and climate trend remain open. |
 | DC008 | Provisional genesis verified | Add one 100-person aggregate founder tribe at known Nile-valley river patch after 300-year D state, unchanged natural state, no human years or fabricated stock. |
 
-## Revised implementation sequence (40 units; 38 prioritized, 2 deferred)
+## Revised implementation sequence (50 units; 48 prioritized, 2 deferred)
 
 One unit per development iteration: implement, test, run a scoped experiment, update checkpoint, commit and verify Pages deployment. Preserve prior controls. Coefficients remain provisional; natural security demand should emerge from actual losses and willingness to pay, not scripted occupations. A unit can be split if validation exceeds the available budget.
 
@@ -46,7 +46,17 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h-3 | All CI and Pages verified | On-site processing, drying, weight reduction, processing facilities and labor |
 | DC009h-4 | All CI and Pages verified | Bone/antler and leather goods, tools, productivity and wear |
 | DC009h-5 | All CI and Pages verified | Processing vs raw transport, opportunity costs and specialization |
-| DC009h-6 | Implemented; CI pending | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
+| DC009h-6 | Six push workflows verified; Pages unconfirmed | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
+| DC009h-7a | Design and scoped audit recorded; full audit open | Continuous quantities, normalized units and equilibrium-first validation |
+| DC009h-7b | Open | Unit contracts and continuous numerical primitives |
+| DC009h-7c | Open | Parameter registry and reproducible experiment harness |
+| DC009h-7d | Open | Single-region vegetation, soil, herbivore and predator tests |
+| DC009h-7e | Open | Single-region human population and subsistence equilibrium |
+| DC009h-7f | Open | Labor, production, storage and capital experiments |
+| DC009h-7g | Open | Multi-region seasonal movement and transport |
+| DC009h-7h | Open | Sensitivity, external observations and disturbance response |
+| DC009h-7i | Open | Integrate validated models without replacing frozen controls |
+| DC009h-7j | Open | Matched 100/1000-year comparisons and conservation |
 | DC009i | Open | New settlements, tribal fission and migration |
 | DC009j | Open | 100-year integrated human experiment and visualization |
 
@@ -98,3 +108,15 @@ DC009f: population settlement implemented; CI pending. DC009e dedicated CI and P
 DC009g: exploration and private knowledge implemented; CI pending. DC009f dedicated CI and Pages verified.
 
 DC009h: expedition transaction implemented; CI pending. DC009g dedicated CI and Pages verified.
+
+## DC009h-7 — Equilibrium-first Parameter Lab
+
+Design baseline: pre-intensive human societies may coexist sustainably with their ecosystems. This is a testable reference scenario, not a claim that all prehistoric societies were sustainable. Population is an outcome, never a target. Healthy desert is not degraded grassland: separate climate-dependent potential capacity from relative ecological condition. Zero local residence and seasonal multi-region cycles are valid. Do not force survival, prosperity, or environmental collapse. Keep technology-driven changes endogenous.
+
+Internal aggregate quantities use continuous nonnegative values; integer display is observational only. Population unit is not yet a person count; food unit is annual baseline subsistence for one population unit. Calibrate physical conversions jointly, preserving mass, energy and nutritional distinctions. Discrete IDs, time indices and named agents remain discrete. Preserve legacy controls and version new schemas.
+
+Scoped audit (not exhaustive): engine/src/models/numeric.mjs count rejects fractional quantities; retain for indices but migrate aggregate callers deliberately. engine/src/models/ecosystem.mjs replenishment and resource sharing already continuous; integerExpectation and populationAfterEcology enforce integer animal flows. controller/dawn-ecology.mjs floors initial animals, rounds kills/births/deaths, gates births at two survivors, uses absolute density denominators and provisional habitat coefficients. Audit scale-dependent thresholds before migration. engine/src/models/dawn-capital.mjs already permits fractional capital and resource-limited investment; preserve this behavior. Remaining human, patch, logistics and production callers require systematic inventory before conversion.
+
+For each coefficient or interacting group: isolate one region or minimal connected regions; record units, range, evidence, dependencies and uncertainty; test fixed forcing, multiple initial states, seasonal cycles, shocks, timestep refinement and conservation ledgers; compare with independent observations where available. Distinguish numerical verification from empirical calibration. Allow extinction, non-equilibrium and alternative attractors when justified. Do not tune solely for human persistence. Gate integration on documented results; run matched 100/1000-year tests. Existing 300-year ecology and economic controls remain unchanged.
+
+DC009h-6 source 880c069a3d2d168a9c59956bd528abff7cc044a0: six successful push workflows (51052862536, 51052862485, 51052862547, 51052862532, 51052862483, 51052862558); Pages not independently confirmed.
