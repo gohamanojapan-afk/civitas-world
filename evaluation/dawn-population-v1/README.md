@@ -1,0 +1,2 @@
+# DC009f
+Quarter-end aggregate stochastic population ledger. Provisional birth 1%, natural death 0.6%, hunger death up to 15% times squared deficit, birth scaled by squared coverage, recovery 75% times coverage. Existing injuries and new injuries approximated as disjoint, no individual ages or sex, no water mortality, no defense settlement, no ecology clock. Injury labor loss applied by next budget. Extinction absorbing. Five coverage cases ×1000 seeds and actual genesis experiment. CI pending.

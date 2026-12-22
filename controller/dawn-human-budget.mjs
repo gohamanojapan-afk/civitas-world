@@ -9,6 +9,9 @@ export function planDawnHumanQuarter(land,genesis,{parameters=humanDefaults,requ
   if(seen.has(h.id)||!land.patches.some(p=>p.id===h.patchId&&p.tileId===h.tileId))throw Error('invalid tribe location or duplicate')
   seen.add(h.id)
   const budget=humanQuarterBudget(h.population,parameters)
+  const loss=h.injuryLostHours??0
+  if(!Number.isSafeInteger(loss)||loss<0||loss>budget.workerHours)throw Error('invalid injury labor loss')
+  budget.workerHours-=loss
   return {id:h.id,tileId:h.tileId,patchId:h.patchId,...budget,work:allocateHumanHours(budget,requestsByTribe[h.id]??[]),waterSupplyLiters:null,foodSupplyKcal:null}
  })
 }
