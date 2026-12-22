@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "DC009h-7b isolated aggregate primitives and tests implemented; CI pending",
-  "sourceCommit": "b816118edc08b86ea2201854b7c4761b5f76c2f8",
+  "status": "DC009h-7c initial parameter harness implemented; CI pending; 7b numerical/browser CI passed",
+  "sourceCommit": "5695703e9f1acb377acd5e0b8794dc70e4669aac",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,17 +24279,13 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7b",
+    "stage": "DC009h-7c",
     "status": "implemented-ci-pending",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify numerical and browser CI; then DC009h-7c parameter registry and reproducible harness",
+    "next": "Verify 7c CI then implement isolated vegetation and soil model under 7d",
     "verifiedPriorWorkflows": [
-      51052862536,
-      51052862485,
-      51052862547,
-      51052862532,
-      51052862483,
-      51052862558
+      51061805636,
+      51061805617
     ],
     "remainingGates": [
       "full save/load and browser roundtrip",
