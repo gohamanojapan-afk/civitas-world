@@ -49,8 +49,8 @@ One unit per development iteration: implement, test, run a scoped experiment, up
 | DC009h-6 | Six push workflows verified; Pages unconfirmed | Continuous equipment capital, incremental investment, maintenance, depreciation and comparison |
 | DC009h-7a | Core audit complete; integration adapter gates retained | Continuous quantities, normalized units and equilibrium-first validation |
 | DC009h-7b | Numerical and browser CI verified; Pages unconfirmed | Unit contracts and continuous numerical primitives |
-| DC009h-7c | Numerical CI passed; browser pending | Parameter registry and reproducible experiment harness |
-| DC009h-7d | 7d-1 vegetation/soil implemented; CI pending | Single-region vegetation, soil, herbivore and predator tests |
+| DC009h-7c | Numerical and browser CI verified; Pages unconfirmed | Parameter registry and reproducible experiment harness |
+| DC009h-7d | 7d-1 CI verified; 7d-2 fixed-forcing bifurcation analyzed; seasonal diagnostics open | Single-region vegetation, soil, herbivore and predator tests |
 | DC009h-7e | Open | Single-region human population and subsistence equilibrium |
 | DC009h-7f | Open | Labor, production, storage and capital experiments |
 | DC009h-7g | Open | Multi-region seasonal movement and transport |
@@ -130,3 +130,5 @@ DC009h-7b: isolated engine/src/models/dawn-aggregate.mjs and engine/tests/dawn-a
 DC009h-7c: detached deterministic registry/harness with six illustrative vegetation parameters, validated overrides, annual history, forcing, sweeps and tail diagnostics. Analytic relaxation smoke tests only; full coefficient inventory, empirical evidence, calibration history, seasonal diagnostics and conservation integration remain future gates. Test commit 5695703e9f1acb377acd5e0b8794dc70e4669aac. DC009h-7b numerical and browser CI succeeded (51061805636, 51061805617).
 
 DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows, four illustrative capacities (10/40/100/180). Independent Python reproduction of equations: 300y initial (.8,1) -> (.9999999925,.9999999933); (.1,.1) -> (.194672,.195924); seasonal moisture and pressure .02 at 100y 48 vs 192 steps/year -> (.902751,.983670) vs (.902984,.983750). Not empirical validation; capacity-only regional differentiation and annual snapshots cannot establish seasonal stability. Next verify CI and investigate alternative attractors before herbivores. Test commit edc6c66e19eb35f7a03980d7e4828c01a2210643.
+
+7d-2 fixed-forcing equilibrium analysis and reproducible sweep recorded; default gamma=.005 is a saddle-node threshold, not a robust low stable equilibrium. 7d-1 numerical/browser CI passed (51065300818,51065300786); 7c both passed (51063891447,51063891438). Next seasonal diagnostics and coefficient evidence before herbivores. Pages unconfirmed.
