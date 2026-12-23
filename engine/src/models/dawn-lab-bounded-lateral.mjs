@@ -9,8 +9,9 @@ export function boundedLateral(nodes,edges,dt){
  let u=i,v=j;if(a(u,g[u]).head<a(v,g[v]).head)[u,v]=[v,u];
  const d=a(u,g[u]).head-a(v,g[v]).head;
  // Optional donor saturated thickness proxy; legacy edges unchanged.
- const thickness=Math.max(0,a(u,g[u]).head-nodes[u].base);
- const k=e.saturatedThickness===true?nominal*thickness/30:nominal;
+ const interfaceBase=e.sharedInterface===true?Math.max(nodes[u].base,nodes[v].base):nodes[u].base;
+ const thickness=Math.max(0,a(u,g[u]).head-interfaceBase);
+ const k=e.saturatedThickness===true||e.sharedInterface===true?nominal*thickness/30:nominal;
  if(d===0||k===0)continue;
  let lo=0,hi=Math.min(g[u],a(v,g[v]).capacity-g[v]);
  const diff=q=>a(u,g[u]-q).head-a(v,g[v]+q).head;
