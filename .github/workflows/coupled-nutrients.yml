@@ -31,12 +31,17 @@ jobs:
             let s=initial;
             for(let i=0;i<9600;i++){
               const moisture=dry&&i>=960&&i<1440?0:.5;
-              const r=step(s,{plantDemand:.01*moisture,plantDeath:s.plant*.001,microbialDeath:s.microbes*.002,consumption:s.microbes*moisture*.05});
+              const r=step(s,{plantDemand:.01*moisture,plantDeath:s.plant*.001,microbialDeath:s.microbes*.002,consumption:s.microbes*moisture*.05,humification:.2,humusDecayFraction:moisture*.0002});
               s=r.state;
               assert.ok(Object.values(r.residual).every(v=>Math.abs(v)<1e-12));
-              assert.ok([s.plant,s.microbes,...Object.values(s.detritus),...Object.values(s.mineral)].every(v=>Number.isFinite(v)&&v>=0));
+              assert.ok([s.plant,s.microbes,...Object.values(s.detritus),...Object.values(s.mineral),...Object.values(s.humus)].every(v=>Number.isFinite(v)&&v>=0));
             }
             console.log({dry,years:100,state:s});
           }
-          console.log({alone,shared,rich});
+          const h=step({...initial,humus:{C:1,N:.1,P:.01}},{humusDecayFraction:.1});
+          assert.ok(Math.abs(h.state.humus.C-.9)<1e-12);
+          assert.ok(Math.abs(h.state.mineral.N-.02)<1e-12);
+          assert.ok(Math.abs(h.respiration-.1)<1e-12);
+          assert.ok(Object.values(h.residual).every(v=>Math.abs(v)<1e-12));
+          console.log({alone,shared,rich,h});
           JS
