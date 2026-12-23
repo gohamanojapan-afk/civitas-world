@@ -21,3 +21,18 @@ export function distributedAquiferStep(bands,base,yieldFraction,ground,recharge,
  const b=distributedAquifer(bands,base,yieldFraction,a.ground-q);
  return {...b,lake:lake+a.overflow+q,overflow:a.overflow,seepage:q,residual:ground+recharge+lake-b.ground-(lake+a.overflow+q)};
 }
+
+// Explicit immutable geometry snapshot; rebuild after terrain changes.
+export function prepareAquifer(bands,base,sy){
+ const zero=distributedAquifer(bands,base,sy,0);
+ const sorted=[...bands].sort((a,b)=>a.z-b.z);
+ let area=sorted.reduce((s,b)=>s+b.area,0),head=base,wet=0;
+ const segments=sorted.map(b=>{const slope=area*1e6*sy,need=(b.z-head)*slope;
+ const seg={head,slope,need,z:b.z,wet,area:b.area};head=b.z;area-=b.area;wet+=b.area;return seg;});
+ return volume=>{
+ if(!Number.isFinite(volume)||volume<0)throw RangeError('volume');
+ let remaining=Math.min(volume,zero.capacity),head=base,wet=0;
+ for(const s of segments){if(remaining<s.need){head=s.head+remaining/s.slope;break;}remaining-=s.need;head=s.z;wet+=s.area;}
+ return {head,ground:Math.min(volume,zero.capacity),overflow:Math.max(0,volume-zero.capacity),capacity:zero.capacity,saturatedArea:wet};
+ };
+}
