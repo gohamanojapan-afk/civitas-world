@@ -1,0 +1,35 @@
+name: Humus water feedback
+on:
+  push:
+    paths:
+      - '.github/workflows/humus-water.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        gain: [0, 0.5, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {humusWaterCapacity,resizeSoilWater} from './engine/src/models/dawn-lab-humus-water.mjs';
+          assert.equal(humusWaterCapacity(100,0),100);
+          assert.equal(humusWaterCapacity(100,1),125);
+          assert.ok(humusWaterCapacity(100,1000)<150);
+          assert.deepEqual(resizeSoilWater({soil:120,surface:3},100),{soil:100,surface:23});
+          assert.deepEqual(resizeSoilWater({soil:50,surface:3},150),{soil:50,surface:3});
+          JS
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 result.json 0 diverse seed-bank dormancy storage 0.05 organic ${{ matrix.gain }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: humus-${{ matrix.gain }}
+          path: result.json
+          if-no-files-found: error
