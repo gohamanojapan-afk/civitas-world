@@ -32,7 +32,7 @@ export function rainNetworkStep(nodes,edges,dt){
  }else z=x.soilMaxStep===undefined?soilWaterStep({...x.soil,ground:0},params,dt):refinedSoilWaterStep({...x.soil,ground:0},{...params,maxStep:x.soilMaxStep,surfaceCapacity:50},dt);
  if(params.rootDepth&&!(x.capillary&&x.capillaryMaxStep!==undefined)){const root=rootGroundwaterUptake(x,z.transpiration,dt);x={...x,ground:root.ground};rootGroundwater+=root.q;z.transpiration+=root.q/scale;z.et+=root.q/scale;}
  const prePlantMoisture=z.state.soil;
- let guilds=x.plantGuilds,organic=x.organic,organicObservation,nutrients=x.nutrients,nutrientObservation;
+ let guilds=x.plantGuilds,organic=x.organic,organicObservation,nutrients=x.nutrients,nutrientObservation,coupledObservation;
  if(competing){
  const pet=params.pet??600;
  const plants=guilds.map(p=>({...p,access:p.rootDepth?rootGroundwaterUptake({...x,soilParams:{...params,rootDepth:p.rootDepth,rootAccess:1,vegetationCover:1}},0,dt).weight:0}));
@@ -43,7 +43,6 @@ export function rainNetworkStep(nodes,edges,dt){
  const capacity=params.capacity??100;
  const mode=x.organicParams?.moistureMode??'end';
  const exposure=Math.min(1,Math.max(0,(x.capillary&&x.capillaryMaxStep!==undefined?moistureIntegral/dt:(x.soil.soil+prePlantMoisture)/2)/capacity));
- let coupledObservation;
  const growthLimit=coupled? (gains,losses)=>{const plantDemand=gains.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0);const plantDeath=Math.min(coupled.plant,losses.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0));const moisture=exposure;const m=microbialCycleStep({detritus:coupled.detritus.C,microbes:coupled.microbes},{litter:plantDeath,moisture,dt});coupledObservation=coupledNutrientStep(coupled,{plantDemand,plantDeath,microbialDeath:m.death,consumption:m.consumed,humification:.2,humusDecayFraction:-Math.expm1(-.02*moisture*dt)});return plantDemand?Math.min(1,coupledObservation.assimilation/plantDemand):1;}:nutrients?gains=>{const demand=gains.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0);return demand?Math.min(1,nutrients.N.mineral/(demand*ratios.N),nutrients.P.mineral/(demand*ratios.P)):1;}:undefined;
  const result=plantCompetitionStep(plants,{growthLimit,soilWater:z.state.soil,groundWater:x.ground/scale,pet,dt,seedMoisture:z.state.soil/(params.capacity??100)});
  z.state.soil=Math.min(result.soilWater,params.capacity??100);
