@@ -1,0 +1,40 @@
+name: Vegetation storage
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-storage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {plantCompetitionStep} from './engine/src/models/dawn-lab-plant-competition.mjs';
+          let p={cover:.5,access:0,cost:.1,growth:0,mortality:1,seedRate:0,bodyWater:0,waterCapacity:40};
+          for(const soilWater of [100,0,0,0]){
+            const z=plantCompetitionStep([p],{soilWater,groundWater:0,pet:60,dt:.25,seedMoisture:soilWater?1:0});
+            const n=z.plants[0];
+            assert.ok(Math.abs(soilWater+p.bodyWater-z.soilWater-z.transpiration-n.bodyWater)<1e-10);
+            assert.ok(n.bodyWater>=0&&n.bodyWater<=n.cover*40+1e-10);
+            if(soilWater)assert.ok(n.bodyWater>0);else assert.ok(n.bodyWater<=p.bodyWater);
+            p=n;
+          }
+          const q={...p,cover:.5,bodyWater:20};
+          const z=plantCompetitionStep([q],{soilWater:0,groundWater:0,pet:100,dt:1});
+          assert.ok(z.plants[0].cover>.5*Math.exp(-1));
+          console.log('Tissue water conservation and drought buffering verified');
+          JS
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 storage.json 0 diverse seed-bank dormancy storage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storage
+          path: storage.json
+          if-no-files-found: error
