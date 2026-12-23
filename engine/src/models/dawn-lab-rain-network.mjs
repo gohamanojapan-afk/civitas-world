@@ -1,4 +1,4 @@
-import {soilWaterStep} from './dawn-lab-soil-water.mjs';
+import {soilWaterStep,refinedSoilWaterStep} from './dawn-lab-soil-water.mjs';
 import {distributedNetworkStep} from './dawn-lab-distributed-network.mjs';
 // Fixed land and basin footprints; dry basin rain goes to basin storage, not soil.
 export function rainNetworkStep(nodes,edges,dt){
@@ -8,8 +8,9 @@ export function rainNetworkStep(nodes,edges,dt){
  const basin=x.lb.reduce((s,b)=>s+b.area,0),area=x.bands.reduce((s,b)=>s+b.area,0);
  if(!Number.isFinite(x.landArea)||x.landArea<=0||Math.abs(x.landArea+basin-area)>1e-9||!Number.isFinite(x.rain)||x.rain<0)throw RangeError('area or rain');
  const scale=x.landArea*1000;
- const z=soilWaterStep({...x.soil,ground:0},{...x.soilParams,rain:x.rain,baseflow:0},dt);
- const q=Math.max(0,z.state.surface-50);z.state.surface-=q;
+ const params={...x.soilParams,rain:x.rain,baseflow:0};
+ const z=x.soilMaxStep===undefined?soilWaterStep({...x.soil,ground:0},params,dt):refinedSoilWaterStep({...x.soil,ground:0},{...params,maxStep:x.soilMaxStep,surfaceCapacity:50},dt);
+ const overflow=Math.max(0,z.state.surface-50);z.state.surface-=overflow;const q=(z.runoff??0)+overflow;
  rain+=x.rain*area*1000*dt;landEvap+=z.evaporation*scale;et+=z.et*scale;drain+=z.drained*scale;runoff+=q*scale;
  return {...x,soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
  });
