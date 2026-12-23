@@ -1,0 +1,31 @@
+name: Organic pools
+on:
+  push:
+    paths:
+      - '.github/workflows/organic-pools.yml'
+      - 'engine/src/models/dawn-lab-organic-pools.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {organicPoolStep as step,poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          const initial=Object.fromEntries(poolNames.map(p=>[p,{C:1,N:.025,P:.002}]));
+          const t=step(initial,{dt:1,transfers:{structural:{labile:.1}}});
+          assert.equal(t.released.C,0);assert.ok(t.pools.labile.C>1);
+          assert.deepEqual(step(initial,{dt:1,exposure:0,rates:{labile:1}}).pools,initial);
+          const rates={labile:.2,structural:.02,stabilized:.002,refractory:.0002};
+          let s=initial,release={C:0,N:0,P:0};
+          for(let i=0;i<9600;i++){
+            const z=step(s,{dt:1/96,rates});
+            for(const k of ['C','N','P']){assert.ok(Math.abs(z.residual[k])<1e-12);release[k]+=z.released[k];}
+            s=z.pools;
+            if([96,960,2880,9600].includes(i+1))console.log(JSON.stringify({year:(i+1)/96,pools:s,release}));
+          }
+          for(const p of poolNames)assert.ok(Math.abs(s[p].C-Math.exp(-100*rates[p]))<1e-10);
+          for(const k of ['C','N','P'])assert.ok(Math.abs(poolNames.reduce((a,p)=>a+s[p][k]-initial[p][k],0)+release[k])<1e-10);
+          JS
