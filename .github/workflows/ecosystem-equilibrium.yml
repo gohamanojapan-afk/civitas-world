@@ -1,0 +1,27 @@
+name: Ecosystem equilibrium
+on:
+  push:
+    paths:
+      - '.github/workflows/ecosystem-equilibrium.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  equilibrium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 100 96 result.json 0 diverse seed-bank dormancy storage 0.05 organic 0.5 exposure control microbes coupled > annual.log
+      - run: node evaluation/dawn-parameter-lab-v1/equilibrium-report.mjs result.json equilibrium-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-equilibrium-100y
+          path: |
+            result.json
+            annual.log
+            equilibrium-report.json
+          if-no-files-found: error
