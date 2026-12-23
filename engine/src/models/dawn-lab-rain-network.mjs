@@ -6,12 +6,15 @@ export function rainNetworkStep(nodes,edges,dt){
  let rain=0,landEvap=0,et=0,drain=0,runoff=0,capillary=0;
  const sum=xs=>xs.reduce((s,x)=>s+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil)*x.landArea*1000,0);
  const next=nodes.map(original=>{
- let x=original;if(x.capillary){const u=capillaryTransfer(x,dt);capillary+=u.q;x={...x,ground:u.ground,soil:u.soil};}
+ let x=original;if(x.capillary&&x.capillaryMaxStep===undefined){const u=capillaryTransfer(x,dt);capillary+=u.q;x={...x,ground:u.ground,soil:u.soil};}
  const basin=x.lb.reduce((s,b)=>s+b.area,0),area=x.bands.reduce((s,b)=>s+b.area,0);
  if(!Number.isFinite(x.landArea)||x.landArea<=0||Math.abs(x.landArea+basin-area)>1e-9||!Number.isFinite(x.rain)||x.rain<0)throw RangeError('area or rain');
  const scale=x.landArea*1000;
  const params={...x.soilParams,rain:x.rain,baseflow:0};
- const z=x.soilMaxStep===undefined?soilWaterStep({...x.soil,ground:0},params,dt):refinedSoilWaterStep({...x.soil,ground:0},{...params,maxStep:x.soilMaxStep,surfaceCapacity:50},dt);
+ let z;if(x.capillary&&x.capillaryMaxStep!==undefined){
+ const max=x.capillaryMaxStep;if(!Number.isFinite(max)||max<=0)throw RangeError('capillary step');const n=Math.ceil(dt/Math.min(max,x.soilMaxStep??max));if(n>1000000)throw RangeError('capillary substeps');const h=dt/n;let state={...x.soil},ground=x.ground;z={evaporation:0,et:0,drained:0,runoff:0};
+ for(let i=0;i<n;i++){const u=capillaryTransfer({...x,ground,soil:state},h);ground=u.ground;capillary+=u.q;const v=soilWaterStep({...u.soil,ground:0},params,h);state={surface:v.state.surface,soil:v.state.soil};const overflow=Math.max(0,state.surface-50);state.surface-=overflow;z.runoff+=overflow;for(const k of ['evaporation','et','drained'])z[k]+=v[k];}z.state=state;x={...x,ground};
+ }else z=x.soilMaxStep===undefined?soilWaterStep({...x.soil,ground:0},params,dt):refinedSoilWaterStep({...x.soil,ground:0},{...params,maxStep:x.soilMaxStep,surfaceCapacity:50},dt);
  const overflow=Math.max(0,z.state.surface-50);z.state.surface-=overflow;const q=(z.runoff??0)+overflow;
  rain+=x.rain*area*1000*dt;landEvap+=z.evaporation*scale;et+=z.et*scale;drain+=z.drained*scale;runoff+=q*scale;
  return {...x,soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
