@@ -1,8 +1,8 @@
-import {distributedAquifer} from './dawn-lab-distributed-aquifer.mjs';
+import {prepareAquifer} from './dawn-lab-distributed-aquifer.mjs';
 // Pairwise bounded relaxation; symmetric sweep reduces ordering bias.
 export function boundedLateral(nodes,edges,dt){
  if(!Number.isFinite(dt)||dt<=0)throw RangeError('dt');
- const g=nodes.map(x=>x.ground),a=(i,v)=>distributedAquifer(nodes[i].bands,nodes[i].base,nodes[i].sy,v);
+ const g=nodes.map(x=>x.ground),queries=nodes.map(x=>prepareAquifer(x.bands,x.base,x.sy)),a=(i,v)=>queries[i](v);
  let moved=0,maxReversal=0;
  for(const e of [...edges,...[...edges].reverse()]){
  const {i,j,k}=e;if(!nodes[i]||!nodes[j]||i===j||!Number.isFinite(k)||k<0)throw RangeError('edge');
