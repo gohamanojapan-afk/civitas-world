@@ -1,0 +1,26 @@
+name: Organic convergence
+on:
+  push:
+    paths:
+      - '.github/workflows/organic-convergence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        mode: [end, exposure]
+        steps: [384, 768, 1536]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 ${{ matrix.steps }} result.json 0 diverse seed-bank dormancy storage 0.05 organic 0.5 ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: convergence-${{ matrix.mode }}-${{ matrix.steps }}
+          path: result.json
+          if-no-files-found: error
