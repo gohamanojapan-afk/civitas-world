@@ -72,3 +72,9 @@ jobs:
           console.log('Root uptake, vegetation and competition passed');
           JS
       - run: node evaluation/dawn-parameter-lab-v1/compare-history-y6.mjs history-y6-output
+
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plant-competition-real
+          path: plant-competition-real.json
