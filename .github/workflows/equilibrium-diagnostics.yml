@@ -1,0 +1,33 @@
+name: Equilibrium diagnostics
+on:
+  push:
+    paths:
+      - '.github/workflows/equilibrium-diagnostics.yml'
+      - 'evaluation/dawn-parameter-lab-v1/equilibrium-diagnostics.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {equilibriumDiagnostics as d} from './evaluation/dawn-parameter-lab-v1/equilibrium-diagnostics.mjs';
+          const tile=(id,ground)=>({id,ground,soil:1,organic:{live:1,detritus:1,humus:1,microbes:1},coupledNutrients:{mineral:{N:1,P:1}},cover:[.1,.2]});
+          const years=Array.from({length:20},(_,i)=>({year:i+1,tiles:[tile('a',1),tile('b',3)]}));
+          assert.equal(d(years).stable,true);
+          assert.equal(d(years.slice(0,19)).ready,false);
+          const shifted=years.map((y,i)=>i<10?y:{...y,tiles:[tile('b',1),tile('a',3)]});
+          const r=d(shifted);
+          assert.equal(r.stable,false);
+          assert.ok(Math.abs(r.metrics.ground.relativeSpatialChange-2/3)<1e-12);
+          assert.equal(r.metrics.ground.changingTileFraction,1);
+          assert.throws(()=>d(years.map((y,i)=>i===19?{...y,tiles:[tile('a',1),tile('a',3)]}:y)));
+          console.log(r);
+          JS
