@@ -180,3 +180,5 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4b-11 detached regeneration predator coupling executed; stable tail coexistence across tested competition and initial densities. Next matched grass-only legacy predator control and continuation/drought checks before carcass expansion.
 
 7d-4b-12 matched climate/continuation/drought comparison executed. Regeneration alone does not eliminate oscillations; alpha30 provisional reference, severe drought persistence unresolved. Proceed to 7d-4c explicit carcass/scavenger accounting; spatial refuges/migration and empirical calibration remain open.
+
+7d-4c-1 explicit carcass/scavenger prototype implemented and animal energy/N ledgers checked. Scavenger persistence not demonstrated; next invasion growth, carcass budget sensitivity and drought pulse tests.
