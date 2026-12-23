@@ -1,0 +1,33 @@
+name: Vegetation equilibrium
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-equilibrium.yml'
+      - 'evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - years: 30
+            steps: 48
+          - years: 6
+            steps: 96
+          - years: 6
+            steps: 192
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs ${{ matrix.years }} ${{ matrix.steps }} vegetation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vegetation-${{ matrix.years }}y-${{ matrix.steps }}steps
+          path: vegetation.json
+          if-no-files-found: error
