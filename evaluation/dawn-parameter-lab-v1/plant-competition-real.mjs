@@ -14,9 +14,10 @@ const traits=diverse?[
  {name:'riparian-tree',rootDepth:8,cost:.3,growth:.5,mortality:.4,seedRate:.0005,droughtTolerance:.4},
  {name:'succulent',rootDepth:.5,cost:.12,growth:.25,mortality:.2,seedRate:.0005,droughtTolerance:.95}
 ]:[{rootDepth:.5,cost:.1,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance},{rootDepth:5,cost:.3,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance}];
+const seedBankEnabled=process.argv[7]==='seed-bank';
 const results={};
 for(const name of ['normal','wet']){
- let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length}))}));
+ let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length,...(seedBankEnabled?{seedBank:.12,seedDecay:p.name==='annual'?.08:.15,seedProduction:p.name==='annual'?2:.3,germinationRate:2,germinationThreshold:.2}:{})}))}));
  const edges=links.map(x=>({...x,interfaceSill:Math.max(s[x.i].base,s[x.j].base)+5,k:100*365*30*Math.sqrt((rows[x.i].areaKm2+rows[x.j].areaKm2)/2)/x.distanceKm}));
  const stock=xs=>xs.reduce((a,x)=>a+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil)*x.landArea*1000,0);
  const initial=stock(s);let balance=initial,err=0;const annual=[];
@@ -24,7 +25,7 @@ for(const name of ['normal','wet']){
   s.forEach((x,i)=>x.rain=rows[i].monthlyPrecipitationMm[Math.floor((t%steps)/(steps/12))]*12*(name==='wet'&&t<steps?10:1));
   const z=rainNetworkStep(s,edges,1/steps);s=z.state;balance+=z.rain-z.evap-z.et-z.landEvap-z.outlet;err=Math.max(err,Math.abs(balance-stock(s)));
   if(err>.1||s.some(x=>!Number.isFinite(x.ground)||x.ground<0||x.soil.soil<0||x.plantGuilds.some(p=>!Number.isFinite(p.cover)||p.cover<0)||x.plantGuilds.reduce((a,p)=>a+p.cover,0)>1+1e-12))throw Error('budget or cover');
-  if((t+1)%steps===0){const area=s.reduce((a,x)=>a+x.landArea,0);annual.push({year:(t+1)/steps,ground:s.reduce((a,x)=>a+x.ground,0),cover:traits.map((_,j)=>s.reduce((a,x)=>a+x.landArea*x.plantGuilds[j].cover,0)/area),err,tiles:s.map(x=>({id:x.id,ground:x.ground,soil:x.soil.soil,cover:x.plantGuilds.map(p=>p.cover)}))});}
+  if((t+1)%steps===0){const area=s.reduce((a,x)=>a+x.landArea,0);annual.push({year:(t+1)/steps,ground:s.reduce((a,x)=>a+x.ground,0),cover:traits.map((_,j)=>s.reduce((a,x)=>a+x.landArea*x.plantGuilds[j].cover,0)/area),err,tiles:s.map(x=>({id:x.id,ground:x.ground,soil:x.soil.soil,cover:x.plantGuilds.map(p=>p.cover),...(seedBankEnabled?{seedBank:x.plantGuilds.map(p=>p.seedBank)}:{})}))});}
  }
  results[name]=annual;
 }
