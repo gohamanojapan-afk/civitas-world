@@ -42,7 +42,7 @@ export function plantCompetitionStep(plants,{soilWater,groundWater,pet,dt,seedMo
  const vacant=Math.max(0,1-total+sum(rows.map(p=>p.loss)));
  const rate=sum(rows.map(p=>p.growthRate));
  const potentialGain=vacant*(-Math.expm1(-rate*dt));
- const factor=growthLimit?growthLimit(rows.map(p=>rate?potentialGain*p.growthRate/rate:0)):1;
+ const factor=growthLimit?growthLimit(rows.map(p=>rate?potentialGain*p.growthRate/rate:0),rows.map(p=>p.loss)):1;
  if(!valid(factor)||factor>1)throw RangeError('growth limit');
  const gain=potentialGain*factor;
  let released=0;
