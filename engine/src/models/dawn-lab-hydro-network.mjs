@@ -1,9 +1,10 @@
+import {lakeAquiferExchange} from './dawn-lab-lake-aquifer.mjs';
 import {soilWaterStep} from './dawn-lab-soil-water.mjs';
 import {groundwaterStep} from './dawn-lab-groundwater.mjs';
 import {basinGeometry,terrainSpillStep} from './dawn-lab-terrain-spill.mjs';
 // Soil column retains fixed footprint; groundwater is held exclusively in aquifer.
 // Pending surface transfers are explicit stocks. Lake seepage enters aquifer.
-export function hydroNetworkStep(nodes,edges,dt){
+export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false}={}){
  const ids=new Map(nodes.map((x,i)=>[x.id,i]));
  if(ids.size!==nodes.length)throw RangeError('duplicate');
  let rain=0,evap=0,outlet=0;
@@ -16,12 +17,21 @@ export function hydroNetworkStep(nodes,edges,dt){
   const runoff=Math.max(0,a.state.surface-50);a.state.surface-=runoff;
   let lake=x.lake+x.pending+x.rain*g.area*1000*dt+runoff*scale;
   const e=Math.min(lake,500*g.area*1000*dt);lake-=e;
-  const seep=lake*(-Math.expm1(-x.seep*dt));lake-=seep;
+  const seep=bidirectional?0:lake*(-Math.expm1(-x.seep*dt));lake-=seep;
   rain+=x.rain*scale*dt;evap+=e+(a.et+a.evaporation)*scale;
   return {...x,soil:{surface:a.state.surface,soil:a.state.soil},lake,pending:0,recharge:a.drained*scale+seep};
  });
  const z=groundwaterStep(next,edges,dt);
- const state=z.state.map((x,i)=>({...x,lake:x.lake+z.springs[i]}));
+ const exchange=[];
+ const state=z.state.map((x,i)=>{
+  if(!bidirectional)return {...x,lake:x.lake+z.springs[i]};
+  // Return threshold discharge to local pair before exchange; cap only once after exchange.
+  const p=lakeAquiferExchange(x.bands,x.lake,x.volume+z.springs[i],x.base,x.area*1e6*x.yield,x.lakeK,dt);
+  const cap=(x.surface-x.base)*x.area*1e6*x.yield;
+  const excess=Math.max(0,p.ground-cap);
+  exchange.push(p.flux);
+  return {...x,lake:p.lake+excess,volume:p.ground-excess};
+ });
  const incoming=state.map(()=>0);
  for(let i=0;i<state.length;i++){
   const x=state[i];if(x.sill===null)continue;
@@ -29,5 +39,5 @@ export function hydroNetworkStep(nodes,edges,dt){
   if(x.downstream===null)outlet+=q.spill;else{const j=ids.get(x.downstream);if(j===undefined||j===i)throw RangeError('downstream');incoming[j]+=q.spill;}
  }
  state.forEach((x,i)=>x.pending=incoming[i]);
- return {state,rain,evap,outlet,springs:z.springs,residual:total(nodes)+rain-evap-outlet-total(state)};
+ return {state,rain,evap,outlet,springs:bidirectional?null:z.springs,exchange,residual:total(nodes)+rain-evap-outlet-total(state)};
 }
