@@ -14,7 +14,7 @@ A human-free ecological spin-up precedes the Nile-only human genesis in the appr
 | DC007 | Prototype data/observer implemented | Annual totals, 25-year map frames, exact ecology checkpoint/resume, six layers and browser controls; interactive CI pending. Biological calibration and climate trend remain open. |
 | DC008 | Provisional genesis verified | Add one 100-person aggregate founder tribe at known Nile-valley river patch after 300-year D state, unchanged natural state, no human years or fabricated stock. |
 
-## Revised implementation sequence (50 units; 48 prioritized, 2 deferred)
+## Revised implementation sequence (56 units; 54 prioritized, 2 deferred)
 
 One unit per development iteration: implement, test, run a scoped experiment, update checkpoint, commit and verify Pages deployment. Preserve prior controls. Coefficients remain provisional; natural security demand should emerge from actual losses and willingness to pay, not scripted occupations. A unit can be split if validation exceeds the available budget.
 
@@ -184,3 +184,23 @@ DC009h-7d-1: climate-relative vegetation and soil kernel, bounded split subflows
 7d-4c-1 explicit carcass/scavenger prototype implemented and animal energy/N ledgers checked. Scavenger persistence not demonstrated; next invasion growth, carcass budget sensitivity and drought pulse tests.
 
 7d-4c-2 scavenger invasion sensitivity and matched drought pulse executed. Viable provisional specialist under normal climate, transient drought benefit followed by collapse. Next carcass budget and alternative food/spatial access before human subsistence.
+
+
+## Approved 2026-12-23 — Coupled ecology, soil and climate extension
+
+User-approved direction: retain fixed modern climate as a calibration/control mode (option 1), then use modern observations as initial/reference conditions for a human-free coupled natural spin-up (option 2). This is a hypothetical pre-civilization equilibrium under specified modern geography and external forcing, not a reconstruction of primordial Earth. Do not force convergence to modern climate, a unique attractor, or human survival. Preserve existing 457-tile scope and frozen controls.
+
+The following six additional prioritized units are inserted after DC009h-7d and before DC009h-7e. IDs and subdivision are implementation choices; existing milestones and historical evidence remain unchanged.
+
+| Unit | Status | Acceptance scope |
+|---|---|---|
+| DC009h-7d-4d | Open | Complete detrital loop: carcass, dung, litter, scavengers, decomposers; resource-dependent processing, bounded mineralization, waste inhibition only with justified mechanisms; mass/N/energy ledgers |
+| DC009h-7d-5a | Open | Dynamic soil organic matter, mineral nutrients, erosion, soil depth and water holding; fixed-climate matched controls and timestep refinement |
+| DC009h-7d-5b | Open | Detached local land-atmosphere coupling: evapotranspiration, albedo, sensible/latent heat, temperature and atmospheric moisture; fixed forcing switch and water/energy budgets |
+| DC009h-7d-5c | Open | Conservative intertile atmospheric moisture transport, precipitation, runoff and boundary fluxes; no double counting of vegetation effects already embedded in observed precipitation |
+| DC009h-7d-5d | Open | Human-free coupled spin-up, multiple initial states, seasonal equilibrium/alternative attractors, modern observation comparison with uncertainty; 100/1000-year tests |
+| DC009h-7d-5e | Open | Matched fixed/coupled climate five-year drought and recovery, local extinction, migration/refugia, soil degradation and hysteresis; checkpoint and observer integration |
+
+Mandatory regression: retain existing five-year zero-water-supply extreme test with precisely documented forcing semantics; add partial precipitation deficits as distinct experiments. Recovery is not a pass criterion; conservation, numerical stability and defensible mechanisms are. Distinguish precipitation suppression from removal of stored water or external river inflow. Keep external radiation, circulation and boundary water fluxes explicit. Do not add recycled rainfall directly to observed total rainfall without partitioning/calibrating external moisture supply. Soil fertility is derived from stocks and processes, not an arbitrary target score. Energy is dissipated, not recycled as matter.
+
+Current next step remains 7d-4c-3 carcass budget and alternative food/spatial access; then the extension above. Human agriculture, grazing, deforestation, irrigation and settlement subsequently modify the same soil and climate state, not a separate scripted climate system. Existing human prototypes and controls remain intact. Each new unit requires implementation, tests, scoped experiments, checkpoint, CI and Pages verification before claiming completion. No runtime implementation is implied by this roadmap amendment.
