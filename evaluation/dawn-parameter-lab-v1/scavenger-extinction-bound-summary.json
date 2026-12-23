@@ -1,0 +1,626 @@
+[
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 0,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 8.526512829121202e-14,
+    "year5": [
+      0,
+      0.1383405286768678
+    ],
+    "year30": [
+      0,
+      0.1383405286768678
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 0,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 8.526512829121202e-14,
+    "year5": [
+      0.008253550971282152,
+      0.1383405286768678
+    ],
+    "year30": [
+      0,
+      0.1383405286768678
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 0,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.32102502553636764
+    ],
+    "year30": [
+      0,
+      0.5452842442535676
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 0,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      0,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0.008253584284428194,
+      0.32102502553636764
+    ],
+    "year30": [
+      0.19987516506219052,
+      0.5452842442535676
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 0,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.3295863061109743
+    ],
+    "year30": [
+      0,
+      0.5746449439266322
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 0,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      0,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0.008253594068448321,
+      0.3295863061109743
+    ],
+    "year30": [
+      0.5942718911391047,
+      0.5746449439266322
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 12,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      1,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 8.526512829121202e-14,
+    "year5": [
+      0,
+      0.15105173798194488
+    ],
+    "year30": [
+      0.07599377810764606,
+      0.09799863676057605
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 12,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      1,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.1514794708747565
+    ],
+    "year30": [
+      0.07608104237982732,
+      0.09835431630051167
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 12,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      1,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.5247018160855967
+    ],
+    "year30": [
+      0.5498640196892548,
+      0.4186667183077486
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 12,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      1,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.5247018160855967
+    ],
+    "year30": [
+      0.5498640196892548,
+      0.4186667183077486
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 12,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      1,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.5393865556411549
+    ],
+    "year30": [
+      0.8153311916455579,
+      0.4653657891081449
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "local-drought",
+    "rate": 12,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      1,
+      0
+    ],
+    "recolonizations": [
+      1,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 1.1368683772161603e-13,
+    "year5": [
+      0,
+      0.5393865556411549
+    ],
+    "year30": [
+      0.8153311916455579,
+      0.4653657891081449
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 0,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0,
+      0
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 0,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0.008253550971282152,
+      0.008253550971282152
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 0,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0,
+      0
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 0,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      0,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0.008253584284428194,
+      0.008253584284428194
+    ],
+    "year30": [
+      0.19987516506219052,
+      0.19987516506219052
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 0,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0,
+      0
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 0,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      0,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0.008253594068448321,
+      0.008253594068448321
+    ],
+    "year30": [
+      0.5942718911391047,
+      0.5942718911391047
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 12,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0,
+      0
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 12,
+    "plantDiet": 0,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0.008253550971282152,
+      0.008253550971282152
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 12,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0,
+      0
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 12,
+    "plantDiet": 0.5,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      0,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0.008253584284428194,
+      0.008253584284428194
+    ],
+    "year30": [
+      0.19987516506219052,
+      0.19987516506219052
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 12,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 100,
+    "events": [
+      1,
+      1
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.4210854715202004e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0,
+      0
+    ],
+    "year30": [
+      0,
+      0
+    ]
+  },
+  {
+    "n": 768,
+    "scenario": "regional-drought",
+    "rate": 12,
+    "plantDiet": 1,
+    "mode": "diet",
+    "area": 10000,
+    "events": [
+      0,
+      0
+    ],
+    "recolonizations": [
+      0,
+      0
+    ],
+    "maxN": 1.7763568394002505e-14,
+    "maxE": 5.684341886080802e-14,
+    "year5": [
+      0.008253594068448321,
+      0.008253594068448321
+    ],
+    "year30": [
+      0.5942718911391047,
+      0.5942718911391047
+    ]
+  }
+]
