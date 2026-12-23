@@ -54,6 +54,21 @@ jobs:
             const v=waterVegetationStep(cover,water,600,dt);
             assert.ok(v.cover>=0&&v.cover<=1);
           }
-          console.log('Root uptake and vegetation dynamics passed');
+          const {plantCompetitionStep}=await import('./engine/src/models/dawn-lab-plant-competition.mjs');
+          const plants=[{cover:.3,access:0,cost:.1,growth:1,mortality:1,seedRate:0},{cover:.3,access:1,cost:.3,growth:1,mortality:1,seedRate:0}];
+          for(const soilWater of [0,100,600])for(const groundWater of [0,100,600]){
+            const env={soilWater,groundWater,pet:600,dt:1};
+            const z=plantCompetitionStep(plants,env), rev=plantCompetitionStep([...plants].reverse(),env);
+            assert.ok(Math.abs(soilWater+groundWater-z.soilWater-z.groundWater-z.transpiration)<1e-9);
+            assert.ok(z.plants.reduce((s,p)=>s+p.cover,0)<=1+1e-12);
+            assert.ok(z.plants.every(p=>p.cover>=0));
+            assert.ok(Math.abs(z.plants[0].cover-rev.plants[1].cover)<1e-12);
+          }
+          const wet=plantCompetitionStep(plants,{soilWater:600,groundWater:600,pet:600,dt:1});
+          const dry=plantCompetitionStep(plants,{soilWater:0,groundWater:600,pet:600,dt:1});
+          assert.ok(wet.plants[0].cover>wet.plants[1].cover);
+          assert.ok(dry.plants[0].cover<dry.plants[1].cover);
+          console.log(JSON.stringify({wet:wet.plants.map(p=>p.cover),dry:dry.plants.map(p=>p.cover)}));
+          console.log('Root uptake, vegetation and competition passed');
           JS
       - run: node evaluation/dawn-parameter-lab-v1/compare-history-y6.mjs history-y6-output
