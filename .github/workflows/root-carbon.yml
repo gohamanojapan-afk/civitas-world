@@ -1,0 +1,35 @@
+name: Root carbon allocation
+on:
+  push:
+    paths:
+      - '.github/workflows/root-carbon.yml'
+      - 'engine/src/models/dawn-lab-root-carbon.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {rootCarbonStep as step} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          const initial={plant:1,reserve:.1,atmosphericC:2,labileC:0,ammonium:.1,phosphate:.01};
+          const a=step(initial,{dt:1,assimilation:.2,exudateFraction:0});
+          const b=step(initial,{dt:1,assimilation:.2,exudateFraction:.2});
+          assert.ok(b.exudate>0&&b.growth<a.growth);
+          assert.equal(step(initial,{dt:1,assimilation:0}).exudate,0);
+          assert.equal(step({...initial,ammonium:0},{dt:1,assimilation:.2}).growth,0);
+          assert.equal(step({...initial,atmosphericC:0},{dt:1,assimilation:.2}).fixed,0);
+          assert.ok(step({...initial,reserve:0},{dt:1,assimilation:0}).unmetMaintenance>0);
+          for(const exudateFraction of [0,.1,.2,.4]){
+            let s={...initial},maxError=0;
+            for(let i=0;i<9600;i++){
+              const z=step(s,{dt:1/96,assimilation:(i%96<48?.12:0)*s.plant/96,exudateFraction});
+              s=z.state;
+              assert.ok(Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-12);maxError=Math.max(maxError,Math.abs(v));}
+            }
+            console.log(JSON.stringify({exudateFraction,state:s,maxError}));
+          }
+          JS
