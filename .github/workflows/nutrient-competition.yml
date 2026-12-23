@@ -1,0 +1,43 @@
+name: Nutrient competition
+on:
+  push:
+    paths:
+      - '.github/workflows/nutrient-competition.yml'
+      - 'engine/src/models/dawn-lab-nutrient-competition.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {nutrientCompetition} from './engine/src/models/dawn-lab-nutrient-competition.mjs';
+          const base={mineral:{N:.025,P:.01},plantDemand:1,microbialDemand:1};
+          const a=nutrientCompetition(base);
+          assert.ok(Math.abs(a.factor-.2)<1e-12);
+          assert.ok(Math.abs(a.mineral.N)<1e-12);
+          const b=nutrientCompetition({...base,microbialDemand:0});
+          assert.equal(b.plantGrowth,1);
+          const c=nutrientCompetition({...base,mineral:{N:1,P:.001}});
+          assert.ok(Math.abs(c.factor-1/12)<1e-12);
+          const d=nutrientCompetition({...base,mineral:{N:0,P:0}});
+          assert.equal(d.factor,0);
+          const e=nutrientCompetition({...base,substrateRelease:{N:.1,P:.002}});
+          assert.equal(e.factor,1);
+          for(let i=0;i<10000;i++){
+            const z=nutrientCompetition({mineral:{N:i/100000,P:(i%97)/100000},plantDemand:(i%19)/10,microbialDemand:(i%23)/10});
+            for(const k of ['N','P']){
+              assert.ok(Math.abs(z.residual[k])<1e-12);
+              assert.ok(z.mineral[k]>=0);
+            }
+            assert.ok(z.factor>=0&&z.factor<=1);
+          }
+          console.log({competition:a,plantOnly:b,phosphorusLimited:c,release:e});
+          JS
