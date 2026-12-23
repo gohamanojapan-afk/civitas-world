@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+const source=readFileSync('docs/wet-history/index.html','utf8');
+const match=source.match(/const data=(\[.*?\]);const \$=/s);
+if(!match)throw Error('geometry missing');
+const geometry=JSON.parse(match[1]);
+const result=JSON.parse(readFileSync(process.argv[2]??'vegetation.json','utf8'));
+const years=result.normal.length;
+if(!years||result.wet.length!==years||geometry.length!==457||new Set(geometry.map(t=>t.id)).size!==457)throw Error('shape');
+const maps=['normal','wet'].map(a=>result[a].map((y,i)=>{if(y.year!==i+1||y.tiles.length!==457||new Set(y.tiles.map(t=>t.id)).size!==457)throw Error('year tiles');return new Map(y.tiles.map(t=>[t.id,t]));}));
+const data=geometry.map(({id,lat,lon,ring})=>({id,lat,lon,ring,values:maps.map(arm=>arm.map(m=>{const v=m.get(id);if(!v||v.cover.length!==2||!v.cover.every(x=>Number.isFinite(x)&&x>=0)||v.cover[0]+v.cover[1]>1+1e-12)throw Error('tile cover');return [100*v.cover[0],100*v.cover[1],100*(v.cover[0]+v.cover[1])];}))}));
+let html=source.replace(match[1],JSON.stringify(data)).replaceAll('湿潤期の記憶','植生の地理分布').replace(/<p>457タイル.*?<\/p>/,'<p>457タイル・通常群と湿潤期経験群。乾燥耐性0の基準実験。1年目のみ湿潤群の降雨10倍。</p>').replace(/<select id="year">.*?<\/select>/s,'<select id="year">'+Array.from({length:years},(_,i)=>'<option value="'+i+'"'+(i===years-1?' selected':'')+'>'+(i+1)+'年目</option>').join('')+'</select>').replace(/<select id="metric">.*?<\/select>/s,'<select id="metric"><option value="2">合計植生</option><option value="0">浅根性植生</option><option value="1">深根性植生</option></select>').replace(/<p>青＝正.*?<\/p>/,'<p>青＝正、橙＝負。平方根尺度。全期間・比較条件で固定。差はパーセントポイント。</p>').replace('const maxima=[0,1].map','const maxima=[0,1,2].map').replace('[0,1,2,3,4,5].map(y=>Math.abs','Array.from({length:'+years+'},(_,i)=>i).map(y=>Math.abs').replaceAll("+' mm'","+' %'").replaceAll("+' mm |","+' % |");
+new Function(html.match(/<script>(.*)<\/script>/s)[1]);
+mkdirSync('docs/vegetation',{recursive:true});writeFileSync('docs/vegetation/index.html',html);
+console.log('457 tiles, '+years+' years, matched geometry and fixed scales verified');
