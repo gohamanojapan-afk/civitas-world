@@ -1,0 +1,16 @@
+{
+  "tiles": 3,
+  "links": 2,
+  "tests": [
+    {
+      "initialDepth": 0,
+      "equal": true,
+      "err": 3.259629011154175e-9
+    },
+    {
+      "initialDepth": 10,
+      "equal": true,
+      "err": 0.0000057220458984375
+    }
+  ]
+}
