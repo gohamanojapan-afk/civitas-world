@@ -1,0 +1,25 @@
+name: Nutrient network
+on:
+  push:
+    paths:
+      - '.github/workflows/nutrient-network.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        mode: [control, nutrients]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 6 96 result.json 0 diverse seed-bank dormancy storage 0.05 organic 0.5 exposure ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nutrient-${{ matrix.mode }}
+          path: result.json
+          if-no-files-found: error
