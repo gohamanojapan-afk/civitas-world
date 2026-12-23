@@ -27,7 +27,9 @@ export function plantCompetitionStep(plants,{soilWater,groundWater,pet,dt,seedMo
  const satisfaction=demands[i]?Math.min(1,(soil[i]+ground[i]+draw[i])/demands[i]):0;
  // Optional drought tolerance reduces mortality, not water demand or water use.
  const stress=Math.max(0,1-satisfaction-(p.droughtTolerance??0))/(1-(p.droughtTolerance??0));
- const loss=p.cover*(-Math.expm1(-p.mortality*stress*activity[i]*dt));
+ const basal=p.basalMortality??0;
+ if(!valid(basal))throw RangeError('basal mortality');
+ const loss=p.cover*(-Math.expm1(-(p.mortality*stress*activity[i]+basal)*dt));
  const bank=p.seedBank;
  if(bank!==undefined&&(![bank,p.seedDecay,p.seedProduction,p.germinationRate,p.germinationThreshold].every(valid)||p.germinationThreshold>=1))throw RangeError('seed bank');
  const decay=bank===undefined?0:bank*(-Math.expm1(-p.seedDecay*dt));
