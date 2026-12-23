@@ -17,9 +17,11 @@ const traits=diverse?[
 const seedBankEnabled=process.argv[7]==='seed-bank';
 const dormancyEnabled=process.argv[8]==='dormancy';
 const storageEnabled=process.argv[9]==='storage';
+const basalMortality=Number(process.argv[10]??0);
+if(!Number.isFinite(basalMortality)||basalMortality<0)throw Error('basal mortality');
 const results={};
 for(const name of ['normal','wet']){
- let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length,...(storageEnabled?{bodyWater:0,waterCapacity:p.name==='succulent'?40:2}:{}),...(dormancyEnabled?{activity:1,dormancyThreshold:.2,minimumActivity:p.name==='annual'?.5:.05,activityRate:12}:{}),...(seedBankEnabled?{seedBank:.12,seedDecay:p.name==='annual'?.08:.15,seedProduction:p.name==='annual'?2:.3,germinationRate:2,germinationThreshold:.2}:{})}))}));
+ let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length,basalMortality,...(storageEnabled?{bodyWater:0,waterCapacity:p.name==='succulent'?40:2}:{}),...(dormancyEnabled?{activity:1,dormancyThreshold:.2,minimumActivity:p.name==='annual'?.5:.05,activityRate:12}:{}),...(seedBankEnabled?{seedBank:.12,seedDecay:p.name==='annual'?.08:.15,seedProduction:p.name==='annual'?2:.3,germinationRate:2,germinationThreshold:.2}:{})}))}));
  const edges=links.map(x=>({...x,interfaceSill:Math.max(s[x.i].base,s[x.j].base)+5,k:100*365*30*Math.sqrt((rows[x.i].areaKm2+rows[x.j].areaKm2)/2)/x.distanceKm}));
  const stock=xs=>xs.reduce((a,x)=>a+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil+(x.plantGuilds??[]).reduce((a,p)=>a+(p.bodyWater??0),0))*x.landArea*1000,0);
  const initial=stock(s);let balance=initial,err=0;const annual=[];
