@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/coupled-network.yml'
+      - 'engine/src/models/dawn-lab-rain-network.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,6 +11,7 @@ jobs:
   compare:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         mode: [control, coupled]
     steps:
