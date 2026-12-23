@@ -1,0 +1,97 @@
+{
+  "test": [
+    {
+      "initial": 100000,
+      "ground": [
+        100000,
+        0
+      ],
+      "moved": 0,
+      "maxReversal": 0
+    },
+    {
+      "initial": 500000,
+      "ground": [
+        500000,
+        0
+      ],
+      "moved": 0,
+      "maxReversal": 0
+    },
+    {
+      "initial": 900000,
+      "ground": [
+        500000.0000000014,
+        399999.9999999986
+      ],
+      "moved": 399999.9999999986,
+      "maxReversal": 0
+    }
+  ],
+  "summary": [
+    {
+      "initialDepth": 0,
+      "sillOffset": 0,
+      "initialStock": 0,
+      "conductivity": 100,
+      "rain": 37760695822.02634,
+      "evap": 34442313600.80013,
+      "outlet": 0,
+      "lateral": 422548.9882557408,
+      "stock": 3318382221.2262406,
+      "ground": 34320324.629095726,
+      "lake": 10417623.362992762,
+      "dryGround": 276.4232841717397,
+      "err": 0.00000762939453125,
+      "maxDepth": 0.21146954566329657
+    },
+    {
+      "initialDepth": 0,
+      "sillOffset": 5,
+      "initialStock": 0,
+      "conductivity": 100,
+      "rain": 37760695822.02634,
+      "evap": 34442313600.80013,
+      "outlet": 0,
+      "lateral": 0,
+      "stock": 3318382221.2262435,
+      "ground": 34320324.62909578,
+      "lake": 10417623.36299276,
+      "dryGround": 0,
+      "err": 0.000007152557373046875,
+      "maxDepth": 0.22412655675423734
+    },
+    {
+      "initialDepth": 10,
+      "sillOffset": 0,
+      "initialStock": 2181610384634.2961,
+      "conductivity": 100,
+      "rain": 37760695822.02634,
+      "evap": 34442313600.800125,
+      "outlet": 0,
+      "lateral": 30835457651.29917,
+      "stock": 2184928766855.5215,
+      "ground": 2181644704958.9233,
+      "lake": 10417623.362992607,
+      "dryGround": 77800369562.50151,
+      "err": 0.005615234375,
+      "maxDepth": 1111.7037116006336
+    },
+    {
+      "initialDepth": 10,
+      "sillOffset": 5,
+      "initialStock": 2181610384634.2961,
+      "conductivity": 100,
+      "rain": 37760695822.02634,
+      "evap": 34442313600.800125,
+      "outlet": 0,
+      "lateral": 15426377404.848026,
+      "stock": 2184928766855.5232,
+      "ground": 2181644704958.925,
+      "lake": 10417623.362992592,
+      "dryGround": 77584652718.69841,
+      "err": 0.004638671875,
+      "maxDepth": 1055.9720100912632
+    }
+  ]
+}
