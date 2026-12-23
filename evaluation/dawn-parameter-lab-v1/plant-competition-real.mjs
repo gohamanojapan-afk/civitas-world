@@ -5,9 +5,10 @@ const cp=JSON.parse(readFileSync(new URL('normal-history-y4-checkpoint.json',imp
 const [rate,, ,rows,links]=JSON.parse(cp.config);
 const years=Number(process.argv[2]??6), steps=Number(process.argv[3]??48);
 if(!Number.isInteger(years)||years<1||!Number.isInteger(steps)||steps<12||steps%12)throw Error('experiment duration');
+const tolerance=Number(process.argv[5]??0);if(!Number.isFinite(tolerance)||tolerance<0||tolerance>=1)throw Error('tolerance');
 const results={};
 for(const name of ['normal','wet']){
- let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:[{cover:.3,rootDepth:.5,cost:.1,growth:1,mortality:1,seedRate:.001},{cover:.3,rootDepth:5,cost:.3,growth:1,mortality:1,seedRate:.001}]}));
+ let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:[{cover:.3,rootDepth:.5,cost:.1,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance},{cover:.3,rootDepth:5,cost:.3,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance}]}));
  const edges=links.map(x=>({...x,interfaceSill:Math.max(s[x.i].base,s[x.j].base)+5,k:100*365*30*Math.sqrt((rows[x.i].areaKm2+rows[x.j].areaKm2)/2)/x.distanceKm}));
  const stock=xs=>xs.reduce((a,x)=>a+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil)*x.landArea*1000,0);
  const initial=stock(s);let balance=initial,err=0;const annual=[];
