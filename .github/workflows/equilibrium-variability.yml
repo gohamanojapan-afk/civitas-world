@@ -1,0 +1,35 @@
+name: Equilibrium variability
+on:
+  push:
+    paths:
+      - '.github/workflows/equilibrium-variability.yml'
+      - 'evaluation/dawn-parameter-lab-v1/equilibrium-variability.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {variabilityDiagnostics as d} from './evaluation/dawn-parameter-lab-v1/equilibrium-variability.mjs';
+          const series=f=>Array.from({length:20},(_,i)=>({year:i+1,tiles:[{id:'a',ground:f(i),soil:1,organic:{live:1,detritus:1,humus:1,microbes:1},coupledNutrients:{mineral:{N:1,P:1}},cover:[.1,.2]}]}));
+          assert.equal(d(series(()=>100)).stable,true);
+          const cycle=i=>[1,-1,-1,1,0,0,1,-1,-1,1][i%10];
+          const stable=d(series(i=>100+10*cycle(i)));
+          assert.equal(stable.stable,true);
+          const growing=d(series(i=>100+(i<10?1:20)*cycle(i)));
+          assert.equal(growing.meanStable,true);
+          assert.equal(growing.stable,false);
+          const drift=d(series(i=>100+(i%10-4.5)*2));
+          assert.equal(drift.meanStable,true);
+          assert.equal(drift.stable,false);
+          assert.equal(d(series(()=>100).slice(0,19)).ready,false);
+          console.log({stable:stable.metrics.ground,growing:growing.metrics.ground,drift:drift.metrics.ground});
+          JS
