@@ -1,0 +1,39 @@
+name: Abiotic decay
+on:
+  push:
+    paths:
+      - '.github/workflows/abiotic-decay.yml'
+      - 'engine/src/models/dawn-lab-abiotic-decay.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {abioticDecay as decay} from './engine/src/models/dawn-lab-abiotic-decay.mjs';
+          import {separatedNutrientStep as step} from './engine/src/models/dawn-lab-separated-nutrients.mjs';
+          import {microbialCycleStep} from './engine/src/models/dawn-lab-microbial-cycle.mjs';
+          const initial={plant:1,microbes:.01,detritus:{C:1,N:.025,P:.002},mineral:{N:0,P:0}};
+          const f=decay(initial,{dt:1,fragmentationRate:.2});
+          assert.equal(f.respiration,0);assert.equal(f.state.mineral.N,0);assert.ok(f.state.labile.C>0);
+          const z=decay({...initial,plant:0,microbes:0},{dt:1,mineralizationRate:.01});
+          assert.ok(z.respiration>0&&z.state.mineral.N>0);
+          assert.deepEqual(decay(initial,{dt:1,exposure:0,mineralizationRate:1}).state.detritus,initial.detritus);
+          for(const rate of [0,.001,.01,.05]){
+            let s=structuredClone(initial),maxError=0;
+            for(let i=0;i<9600;i++){
+              const dt=1/96;
+              const a=decay(s,{dt,mineralizationRate:rate});
+              const plantDeath=s.plant*(-Math.expm1(-.05*dt));
+              const m=microbialCycleStep({detritus:a.state.detritus.C,microbes:s.microbes},{litter:plantDeath,moisture:.5,dt});
+              const b=step(a.state,{plantDemand:.2*s.plant*dt,plantDeath,microbialDeath:m.death,consumption:m.consumed,humification:.2,humusDecayFraction:-Math.expm1(-.01*dt)});
+              for(const k of ['C','N','P']){const e=Math.abs(a.residual[k]+b.residual[k]);assert.ok(e<1e-10);maxError=Math.max(maxError,e);}
+              s=b.state;
+              for(const v of [s.plant,s.microbes,...Object.values(s.detritus),...Object.values(s.mineral),...Object.values(s.humus)])assert.ok(Number.isFinite(v)&&v>=-1e-12);
+              if([96,960,2880,9600].includes(i+1))console.log(JSON.stringify({rate,year:(i+1)/96,state:s,maxError}));
+            }
+          }
+          JS
