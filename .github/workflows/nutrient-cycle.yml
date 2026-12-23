@@ -1,0 +1,46 @@
+name: Nutrient cycle
+on:
+  push:
+    paths:
+      - '.github/workflows/nutrient-cycle.yml'
+      - 'engine/src/models/dawn-lab-nutrient-cycle.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {nutrientCycleStep} from './engine/src/models/dawn-lab-nutrient-cycle.mjs';
+          const initial={N:{live:.025,organic:0,mineral:.025},P:{live:.002,organic:0,mineral:.0002}};
+          const z=nutrientCycleStep(initial,{growthDemand:1});
+          assert.ok(Math.abs(z.growth-.1)<1e-12);
+          assert.equal(z.state.P.mineral,0);
+          const dry=nutrientCycleStep(initial,{litterFraction:1,decayFraction:0});
+          assert.equal(dry.state.N.organic,.025);
+          const wet=nutrientCycleStep(dry.state,{decayFraction:1});
+          assert.equal(wet.state.N.organic,0);
+          assert.equal(wet.state.N.mineral,.05);
+          for(const open of [false,true]){
+            let s=initial;
+            const balance={N:.05,P:.0022};
+            for(let i=0;i<9600;i++){
+              const r=nutrientCycleStep(s,{growthDemand:.01,litterFraction:.001,decayFraction:i%96<24?.01:0,inputs:open?{N:1e-6,P:1e-7}:{},lossFractions:open?{N:.001,P:.0001}:{}});
+              s=r.state;
+              for(const k of ['N','P']){
+                balance[k]+=r.flux[k].input-r.flux[k].loss;
+                assert.ok(Math.abs(r.flux[k].residual)<1e-12);
+                assert.ok(Object.values(s[k]).every(v=>Number.isFinite(v)&&v>=0));
+                assert.ok(Math.abs(balance[k]-s[k].live-s[k].organic-s[k].mineral)<1e-10);
+              }
+            }
+            console.log({open,years:100,state:s,balance});
+          }
+          JS
