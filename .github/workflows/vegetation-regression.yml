@@ -1,0 +1,54 @@
+name: Vegetation regression
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-regression.yml'
+      - 'engine/src/models/dawn-lab-plant-competition.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  traits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {plantCompetitionStep} from './engine/src/models/dawn-lab-plant-competition.mjs';
+          let p={cover:.5,access:0,cost:.1,growth:2,mortality:.2,seedRate:0};
+          for(let i=0;i<5;i++){
+            p=plantCompetitionStep([p],{soilWater:0,groundWater:0,pet:600,dt:1}).plants[0];
+            assert.equal(p.growth,2);assert.equal(p.growthRate,0);
+          }
+          const z=plantCompetitionStep([p],{soilWater:1000,groundWater:0,pet:600,dt:1,seedMoisture:1});
+          assert.equal(z.plants[0].growth,2);assert.ok(z.plants[0].cover>p.cover);
+          assert.ok(Math.abs(z.soilWater+z.transpiration-1000)<1e-10);
+          console.log('Persistent growth trait and post-drought recovery verified');
+          JS
+  compare:
+    runs-on: ubuntu-latest
+    needs: traits
+    strategy:
+      matrix:
+        mode: [baseline, seed, dormancy]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          case "${{ matrix.mode }}" in
+            baseline) args=();;
+            seed) args=(seed-bank);;
+            dormancy) args=(seed-bank dormancy);;
+          esac
+          node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 result.json 0 diverse "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrected-${{ matrix.mode }}
+          path: result.json
+          if-no-files-found: error
