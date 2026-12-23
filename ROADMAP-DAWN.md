@@ -373,3 +373,9 @@ Goal: autonomous material cycling, no enforced survival or coexistence. Retain e
 - W3-49f: phosphorus speciation, sorption, microbial solubilization and finite rock weathering stock.
 - W3-49g: matched ablations, invasion and extinction tests, nutrient-limited and drought conditions, temporal resolution and conservation.
 - W3-50: integrate into 457 tiles after interface and regression audits; short controls before 100/300-year equilibrium experiments, map publication and history convergence. Do not claim ecological calibration from synthetic rates.
+
+## W3-49h — Finite atmosphere and gas exchange
+- h1: shared dry atmospheric N2, O2, CO2 and Ar inventory in kg gas; elemental C/N ledgers and mole fractions derived, never clamped to modern composition. Regional experiments use an explicitly sized atmospheric domain.
+- h2: local soil gas inventories and conservative exchange with atmosphere; moisture-dependent pore volume and diffusion, dissolved gases later.
+- h3: couple photosynthesis, respiration, nitrification, denitrification and fixation to gas budgets; simultaneous competing demands; account for water and redox products before claiming full elemental oxygen closure.
+- h4: regional boundary exchange, global scaling, geological burial, weathering and volcanic fluxes; long-term atmospheric evolution without forced 78% N2. Retain water-cycle compartments and W3-49c–g priorities. Modern composition is an optional initial condition, not a target.
