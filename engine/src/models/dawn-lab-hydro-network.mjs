@@ -1,10 +1,11 @@
+import {saturateAquifer} from './dawn-lab-aquifer-saturation.mjs';
 import {lakeAquiferExchange} from './dawn-lab-lake-aquifer.mjs';
 import {soilWaterStep} from './dawn-lab-soil-water.mjs';
 import {groundwaterStep} from './dawn-lab-groundwater.mjs';
 import {basinGeometry,terrainSpillStep} from './dawn-lab-terrain-spill.mjs';
 // Soil column retains fixed footprint; groundwater is held exclusively in aquifer.
 // Pending surface transfers are explicit stocks. Lake seepage enters aquifer.
-export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false,headSeepage=false}={}){
+export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false,headSeepage=false,unconfined=false}={}){
  const ids=new Map(nodes.map((x,i)=>[x.id,i]));
  if(ids.size!==nodes.length)throw RangeError('duplicate');
  let rain=0,evap=0,outlet=0;
@@ -38,6 +39,11 @@ export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false,headSeepage
    // Bounded by joint equilibrium, not merely the initial head difference.
    const q=lakeAquiferExchange(x.bands,p.lake,p.ground,x.base,storage,k,dt);
    excess=Math.min(Math.max(0,-q.flux),Math.max(0,p.ground-(threshold-x.base)*storage)*(-Math.expm1(-k*dt/storage)));
+  }
+  if(unconfined){
+   const u=saturateAquifer(x.bands,p.lake+excess,p.ground-excess,x.base,x.surface,x.area*1e6*x.yield);
+   exchange.push(p.flux);capDischarge.push(excess+u.overflow);
+   return {...x,lake:u.lake,volume:u.ground};
   }
   exchange.push(p.flux);capDischarge.push(excess);
   return {...x,lake:p.lake+excess,volume:p.ground-excess};
