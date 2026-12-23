@@ -15,11 +15,18 @@ export function terrainSpillStep(bands,volume,sill,dt,rate=12){
 }
 
 function smoothGeometry(bands,volume){
- const bottom=Math.min(...bands.map(b=>b.z)),top=Math.max(...bands.map(b=>b.z+(b.rise??0))),full=bands.reduce((s,b)=>s+b.area,0);
- const topV=volumeAtLevel(bands,top);
- let level=bottom;
- if(volume>=topV&&volume>0)level=top+(volume-topV)/(full*1e6);
- else if(volume>0){let lo=bottom,hi=top;for(let i=0;i<48;i++){const m=(lo+hi)/2;if(volumeAtLevel(bands,m)<volume)lo=m;else hi=m;}level=(lo+hi)/2;}
- const area=volume===0?0:bands.reduce((s,b)=>s+b.area*((b.rise??0)>0?Math.min(1,Math.max(0,(level-b.z)/b.rise)):Number(level>=b.z)),0);
- return {level,area};
+ const knots=[...new Set(bands.flatMap(b=>[b.z,b.z+(b.rise??0)]))].sort((a,b)=>a-b);
+ for(const b of bands)if(!Number.isFinite(b.rise??0)||(b.rise??0)<0)throw RangeError('rise');
+ if(volume===0)return {level:knots[0],area:0};
+ const areaAt=h=>bands.reduce((s,b)=>s+b.area*((b.rise??0)>0?Math.min(1,Math.max(0,(h-b.z)/b.rise)):Number(h>=b.z)),0);
+ for(let i=0;i<knots.length-1;i++){
+  const lo=knots[i],hi=knots[i+1],v0=volumeAtLevel(bands,lo),v1=volumeAtLevel(bands,hi);
+  if(volume>v1||v1===v0)continue;
+  const a=areaAt(lo),s=bands.reduce((t,b)=>t+((b.rise??0)>0&&lo>=b.z&&lo<b.z+b.rise?b.area/b.rise:0),0);
+  const d=(volume-v0)/1e6,x=2*d/(a+Math.sqrt(a*a+2*s*d));
+  const level=lo+Math.min(hi-lo,x);
+  return {level,area:areaAt(level)};
+ }
+ const top=knots.at(-1),area=areaAt(top);
+ return {level:top+(volume-volumeAtLevel(bands,top))/(area*1e6),area};
 }
