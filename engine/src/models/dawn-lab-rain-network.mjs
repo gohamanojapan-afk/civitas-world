@@ -1,3 +1,4 @@
+import {waterVegetationStep} from './dawn-lab-water-vegetation.mjs';
 import {rootGroundwaterUptake} from './dawn-lab-root-groundwater.mjs';
 import {capillaryTransfer} from './dawn-lab-capillary.mjs';
 import {soilWaterStep,refinedSoilWaterStep} from './dawn-lab-soil-water.mjs';
@@ -19,7 +20,8 @@ export function rainNetworkStep(nodes,edges,dt){
  if(params.rootDepth&&!(x.capillary&&x.capillaryMaxStep!==undefined)){const root=rootGroundwaterUptake(x,z.transpiration,dt);x={...x,ground:root.ground};rootGroundwater+=root.q;z.transpiration+=root.q/scale;z.et+=root.q/scale;}
  const overflow=Math.max(0,z.state.surface-50);z.state.surface-=overflow;const q=(z.runoff??0)+overflow;
  rain+=x.rain*area*1000*dt;landEvap+=z.evaporation*scale;et+=z.et*scale;soilEvaporation+=z.soilEvaporation*scale;transpiration+=z.transpiration*scale;drain+=z.drained*scale;runoff+=q*scale;
- return {...x,soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
+ const vegetation=x.vegetationDynamics?waterVegetationStep(params.vegetationCover??0,z.transpiration,params.pet??600,dt,{...x.vegetationDynamics,seedMoisture:z.state.soil/(params.capacity??100)}):null;
+ return {...x,...(vegetation?{soilParams:{...x.soilParams,vegetationCover:vegetation.cover},vegetationObservation:vegetation}:{}),soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
  });
  const z=distributedNetworkStep(next,edges,dt,{bounded:true});
  return {...z,rain,landEvap,et,soilEvaporation,transpiration,rootGroundwater,drain,runoff,capillary,residual:sum(nodes)+rain-landEvap-et-z.evap-z.outlet-sum(z.state)};
