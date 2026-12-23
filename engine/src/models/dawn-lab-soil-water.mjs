@@ -5,11 +5,17 @@ export function soilWaterStep(s,p,dt){
  const input=rain*dt;let surface=s.surface+input,soil=s.soil,ground=s.ground;
  const infiltrated=Math.min(surface,capacity-soil,infiltration*dt);surface-=infiltrated;soil+=infiltrated;
  const evaporation=Math.min(surface,surfaceEvap*dt);surface-=evaporation;
- const et=Math.min(soil,pet*dt*soil/capacity);soil-=et;
+ // Optional vegetation partitions potential ET; omitted parameters preserve legacy flux.
+ const cover=p.vegetationCover??0, access=p.rootAccess??1;
+ if(![cover,access].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw RangeError('vegetation inputs');
+ const demand=pet*dt*soil/capacity;
+ const soilEvaporation=Math.min(soil,demand*(1-cover));
+ const transpiration=Math.min(soil-soilEvaporation,demand*cover*access);
+ const et=soilEvaporation+transpiration;soil-=et;
  const drained=Math.min(soil,Math.max(0,soil-capacity*fieldFraction)*(-Math.expm1(-drainage*dt)));soil-=drained;ground+=drained;
  const out=ground*(-Math.expm1(-baseflow*dt));ground-=out;
  const state={surface,soil,ground};
- return {state,input,infiltrated,evaporation,et,drained,out,residual:s.surface+s.soil+s.ground+input-surface-soil-ground-evaporation-et-out};
+ return {state,input,infiltrated,evaporation,et,soilEvaporation,transpiration,drained,out,residual:s.surface+s.soil+s.ground+input-surface-soil-ground-evaporation-et-out};
 }
 
 // Refined wrapper: bounded surface storage, explicit runoff, fixed maximum internal step.
@@ -19,7 +25,7 @@ export function refinedSoilWaterStep(s,p,dt){
  if(!Number.isFinite(dt)||dt<=0||!Number.isFinite(maxStep)||maxStep<=0||!Number.isFinite(surfaceCapacity)||surfaceCapacity<0)throw RangeError('refinement inputs');
  const n=Math.ceil(dt/maxStep),h=dt/n;
  if(n>1000000)throw RangeError('too many substeps');
- let state={...s},tot={input:0,infiltrated:0,evaporation:0,et:0,drained:0,out:0,runoff:0};
+ let state={...s},tot={input:0,infiltrated:0,evaporation:0,et:0,soilEvaporation:0,transpiration:0,drained:0,out:0,runoff:0};
  for(let i=0;i<n;i++){
   const z=soilWaterStep(state,base,h);state=z.state;
   const runoff=Math.max(0,state.surface-surfaceCapacity);state.surface-=runoff;
