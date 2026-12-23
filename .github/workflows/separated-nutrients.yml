@@ -1,0 +1,36 @@
+name: Separated nutrient cycling
+on:
+  push:
+    paths:
+      - '.github/workflows/separated-nutrients.yml'
+      - 'engine/src/models/dawn-lab-separated-nutrients.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {coupledNutrientStep as old} from './engine/src/models/dawn-lab-coupled-nutrients.mjs';
+          import {separatedNutrientStep as revised} from './engine/src/models/dawn-lab-separated-nutrients.mjs';
+          import {microbialCycleStep} from './engine/src/models/dawn-lab-microbial-cycle.mjs';
+          const initial={plant:1,microbes:.01,detritus:{C:1,N:.025,P:.002},mineral:{N:0,P:0}};
+          const opts={plantDemand:.1,consumption:.01,humification:.2};
+          assert.equal(old(initial,opts).consumed,0);
+          const z=revised(initial,opts);
+          assert.equal(z.consumed,.01);assert.ok(z.respiration>0);
+          for(const fn of [old,revised]){
+            let s=structuredClone(initial),maxError=0;
+            for(let i=0;i<9600;i++){
+              const dt=1/96,plantDeath=s.plant*(-Math.expm1(-.05*dt));
+              const m=microbialCycleStep({detritus:s.detritus.C,microbes:s.microbes},{litter:plantDeath,moisture:.5,dt});
+              const a=fn(s,{plantDemand:.2*s.plant*dt,plantDeath,microbialDeath:m.death,consumption:m.consumed,humification:.2,humusDecayFraction:-Math.expm1(-.01*dt)});
+              for(const v of Object.values(a.residual)){assert.ok(Math.abs(v)<1e-10);maxError=Math.max(maxError,Math.abs(v));}
+              s=a.state;
+              for(const v of [s.plant,s.microbes,...Object.values(s.detritus),...Object.values(s.mineral),...Object.values(s.humus)])assert.ok(Number.isFinite(v)&&v>=-1e-12);
+              if([96,960,2880,9600].includes(i+1))console.log(JSON.stringify({model:fn.name,year:(i+1)/96,state:s,maxError}));
+            }
+          }
+          JS
