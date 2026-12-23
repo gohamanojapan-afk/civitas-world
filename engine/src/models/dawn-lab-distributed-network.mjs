@@ -15,7 +15,11 @@ export function distributedNetworkStep(nodes,edges,dt,{bounded=false}={}){
  if(bounded){const b=boundedLateral(nodes,edges,dt);for(let i=0;i<nodes.length;i++)delta[i]=b.ground[i]-nodes[i].ground;lateral=b.moved;}
  let evap=0,outlet=0,recharge=0;const pending=nodes.map(()=>0);
  const state=nodes.map((x,i)=>{
- const z=distributedLakeStep(x.bands,x.base,x.sy,x.lb,Math.max(0,x.ground+delta[i]),x.lake+x.pending,x.recharge*dt,x.k,dt,x.sill,x.pet);
+ const tau=x.riverResidence;
+ if(tau!==undefined&&(!Number.isFinite(tau)||tau<=0))throw RangeError('river residence');
+ const arrival=tau===undefined?x.pending:x.pending*(-Math.expm1(-dt/tau));
+ pending[i]+=x.pending-arrival;
+ const z=distributedLakeStep(x.bands,x.base,x.sy,x.lb,Math.max(0,x.ground+delta[i]),x.lake+arrival,x.recharge*dt,x.k,dt,x.sill,x.pet);
  recharge+=x.recharge*dt;evap+=z.evap;
  if(x.downstream===null)outlet+=z.spill;else pending[x.downstream]+=z.spill;
  return {...x,ground:z.ground,lake:z.lake,head:z.head,wet:z.saturatedArea,pending:0};
