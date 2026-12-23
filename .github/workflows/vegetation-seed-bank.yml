@@ -1,0 +1,37 @@
+name: Vegetation seed bank
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-seed-bank.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {plantCompetitionStep} from './engine/src/models/dawn-lab-plant-competition.mjs';
+          let p={cover:0,access:0,cost:.1,growth:1,mortality:1,seedRate:0,seedBank:1,seedDecay:.08,seedProduction:2,germinationRate:2,germinationThreshold:.2};
+          for(let i=0;i<5;i++){
+            const z=plantCompetitionStep([p],{soilWater:0,groundWater:0,pet:600,dt:1,seedMoisture:0}).plants[0];
+            assert.equal(z.cover,0);assert.equal(z.germination,0);assert.ok(z.seedBank>0);
+            assert.ok(Math.abs(p.seedBank-z.seedDecayLoss-z.germination+z.seedProductionGain-z.seedBank)<1e-12);p=z;
+          }
+          const z=plantCompetitionStep([p],{soilWater:100,groundWater:0,pet:600,dt:.1,seedMoisture:1}).plants[0];
+          assert.ok(z.cover>0&&z.seedBank<p.seedBank);
+          assert.ok(Math.abs(p.seedBank-z.seedDecayLoss-z.germination+z.seedProductionGain-z.seedBank)<1e-12);
+          console.log('Seed persistence and germination verified',z);
+          JS
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 seed-bank.json 0 diverse seed-bank
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed-bank
+          path: seed-bank.json
+          if-no-files-found: error
