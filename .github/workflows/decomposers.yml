@@ -1,0 +1,33 @@
+name: Decomposer guild
+on:
+  push:
+    paths:
+      - '.github/workflows/decomposers.yml'
+      - 'engine/src/models/dawn-lab-decomposers.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {decomposerStep as step} from './engine/src/models/dawn-lab-decomposers.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          const initial={pools:Object.fromEntries(poolNames.map(p=>[p,{C:1,N:.1,P:.01}])),biomass:.01,ammonium:0,phosphate:0,co2:0,oxygen:20};
+          const a=step(initial,{dt:1/96});
+          assert.ok(a.netMineralN>0&&a.netMineralP>0);
+          assert.ok(a.consumed.every((v,i)=>i===0||v<a.consumed[i-1]));
+          for(const s of [{...initial,oxygen:0},{...initial,biomass:0}])assert.ok(step(s,{dt:1}).consumed.every(v=>v===0));
+          assert.ok(step(initial,{dt:1,moisture:0}).consumed.every(v=>v===0));
+          for(const ratio of [.005,.025,.1]){
+            let s={...initial,pools:Object.fromEntries(poolNames.map(p=>[p,{C:1,N:ratio,P:ratio/10}]))},maxError=0;
+            for(let i=0;i<9600;i++){
+              const z=step(s,{dt:1/96});s=z.state;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-12);maxError=Math.max(maxError,Math.abs(v));}
+              assert.ok([...Object.values(s).filter(v=>typeof v==='number'),...Object.values(s.pools).flatMap(Object.values)].every(v=>Number.isFinite(v)&&v>=0));
+              if([96,960,9600].includes(i+1))console.log(JSON.stringify({ratio,year:(i+1)/96,state:s,maxError}));
+            }
+          }
+          JS
