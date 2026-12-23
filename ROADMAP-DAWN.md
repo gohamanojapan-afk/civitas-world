@@ -358,3 +358,18 @@ W3-42j interactive wet-history map docs/wet-history/index.html commit 3d54879b55
 W3-42k annual restart implementation 1c09c5e6d42584b4cd1018b7721d81d579ed06bd, full year1 checkpoint 39eaab36ccac194e4ef48fd97b565a61693aa41e. Three real tiles continuous 3 years vs 1+JSON+2 exactly equal final checkpoint; full457 wet history resumed through year3, annual observations and full checkpoint saved. User confirmed wet-history Pages opens. Config checks include rows, links and forcing, not engine version. Native CI not verified. Continue matched normal control and longer dry transition before map update; no new milestone completion.
 
 W3-42l matched normal and wet history 457 tiles through year4 (three post-wet years). Normal checkpoint 6e56274e2525af3d3a692d9f6bb9f59cfe422734, wet checkpoint 8199f51d802025a386422735415a9d9fd4be5ea4; annual observations ea735f3e235936d879ac165aaa2d8539fb4d808c and b56ec85efd6be48162d733dc691778cb769dcfd0. Ground normal162.825698 million m3, wet8632.478022 million m3, gap8469.652324 million m3. Max residual .000314713m3. Continue matched to year6 (five post-wet years); no equilibrium or calibrated geology claim. CI and map extension pending.
+
+## W3-48/49/50 — Ecosystem integrity and emergent metabolic cooperation
+
+Goal: autonomous material cycling, no enforced survival or coexistence. Retain extinction as a valid outcome. Distinguish conservation from functional correctness.
+- W3-48a/b: audit topology, hydraulic transport, actual seasonal fluxes, river routing, units, state overwrites, convergence and regression. Graph audit CI 51464961821: 457 nodes, 1255 edges, all connected and individually transmissive under saturated pulse; no river routing.
+- W3-48c-1/2/3/4: reproduce nutrient deadlock, separate decomposition from growth, abiotic transformations, four organic pools. Independent CI successes 51466061818, 51466252430, 51466415118; regional integration pending. Rates provisional.
+- W3-48c-5: microbial viability controls without plants, competition, stoichiometry, maintenance, mortality and dormancy.
+- W3-49a: nitrogen species stocks (organic N, ammonium, nitrite, nitrate, atmospheric N2); mass in kg N, not compound mass; explicit fluxes, plant uptake preferences, no implicit creation.
+- W3-49b: decomposers, ammonia oxidizers, nitrite oxidizers, denitrifiers and nitrogen fixers; separate energy substrates, biomass, environmental limitations and mortality. No forced population floors.
+- W3-49c: root exudation from actual photosynthetic carbon budget; distinguish exudation from biomass growth, no double counting.
+- W3-49d: mycorrhizal nutrient acquisition and carbon exchange with explicit costs and conservation; test whether cooperation emerges rather than enforce it.
+- W3-49e: nitrogen fixation and gaseous losses with atmospheric ledger, energy costs and oxygen constraints.
+- W3-49f: phosphorus speciation, sorption, microbial solubilization and finite rock weathering stock.
+- W3-49g: matched ablations, invasion and extinction tests, nutrient-limited and drought conditions, temporal resolution and conservation.
+- W3-50: integrate into 457 tiles after interface and regression audits; short controls before 100/300-year equilibrium experiments, map publication and history convergence. Do not claim ecological calibration from synthetic rates.
