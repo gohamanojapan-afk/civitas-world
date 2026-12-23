@@ -1,6 +1,6 @@
 // Standalone competition kernel. Water quantities are mm per step.
 // Simultaneous proportional allocation avoids ordering advantages.
-export function plantCompetitionStep(plants,{soilWater,groundWater,pet,dt,seedMoisture=0}){
+export function plantCompetitionStep(plants,{soilWater,groundWater,pet,dt,seedMoisture=0,growthLimit}){
  const valid=x=>Number.isFinite(x)&&x>=0;
  if(![soilWater,groundWater,pet,dt,seedMoisture].every(valid)||dt===0||seedMoisture>1||!plants.length)throw RangeError('water inputs');
  const total=plants.reduce((s,p)=>s+p.cover,0);
@@ -41,7 +41,10 @@ export function plantCompetitionStep(plants,{soilWater,groundWater,pet,dt,seedMo
  });
  const vacant=Math.max(0,1-total+sum(rows.map(p=>p.loss)));
  const rate=sum(rows.map(p=>p.growthRate));
- const gain=vacant*(-Math.expm1(-rate*dt));
+ const potentialGain=vacant*(-Math.expm1(-rate*dt));
+ const factor=growthLimit?growthLimit(rows.map(p=>rate?potentialGain*p.growthRate/rate:0)):1;
+ if(!valid(factor)||factor>1)throw RangeError('growth limit');
+ const gain=potentialGain*factor;
  let released=0;
  const next=rows.map((p,i)=>{const cover=p.cover-p.loss+(rate?gain*p.growthRate/rate:0);const remaining=stores[i]-draw[i]+refill[i];const afterDeath=remaining*(p.cover>0?Math.max(0,1-p.loss/p.cover):1);const bodyWater=Math.min(afterDeath,(p.waterCapacity??0)*cover);released+=remaining-bodyWater;return {...p,cover,...(p.waterCapacity===undefined?{}:{bodyWater}),...(p.seedBank===undefined?{}:{seedBank:p.seedBank-p.seedDecayLoss-p.germination+p.seedProductionGain})};});
  return {plants:next,soilWater:Math.max(0,soilWater-sum(soil)-sum(refill))+released,groundWater:Math.max(0,groundWater-sum(ground)),transpiration:sum(soil)+sum(ground)+sum(draw),bodyWaterRelease:released};
