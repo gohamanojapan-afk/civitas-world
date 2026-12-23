@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-11 regeneration predator integration executed",
-  "sourceCommit": "495e4247ec0a10c05f3334891e5e77d72ef56094",
+  "status": "7d-4b-12 matched climate comparison executed",
+  "sourceCommit": "a51c7e1f22f18813fbf21391d880934bc35c515b",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-11",
-    "status": "partial-validation",
+    "stage": "DC009h-7d-4b-12",
+    "status": "provisional-reference",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Verify CI; matched grass-only legacy predator control, bidirectional continuation and drought/climate checks, then carcass/scavenger",
+    "next": "DC009h-7d-4c explicit carcass and scavenger accounting; retain severe drought and spatial persistence as open gates",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
