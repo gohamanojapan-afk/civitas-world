@@ -1,0 +1,42 @@
+name: Coupled nutrients
+on:
+  push:
+    paths:
+      - '.github/workflows/coupled-nutrients.yml'
+      - 'engine/src/models/dawn-lab-coupled-nutrients.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {coupledNutrientStep as step} from './engine/src/models/dawn-lab-coupled-nutrients.mjs';
+          const initial={plant:.1,microbes:.01,detritus:{C:1,N:.001,P:.0001},mineral:{N:.01,P:.001}};
+          const alone=step(initial,{plantDemand:.1});
+          const shared=step(initial,{plantDemand:.1,consumption:1});
+          assert.ok(shared.assimilation<alone.assimilation);
+          assert.ok(shared.state.mineral.N<alone.state.mineral.N);
+          const rich=step({...initial,detritus:{C:1,N:.2,P:.02}},{plantDemand:.1,consumption:1});
+          assert.equal(rich.factor,1);
+          assert.ok(rich.state.mineral.N>initial.mineral.N);
+          for(const dry of [false,true]){
+            let s=initial;
+            for(let i=0;i<9600;i++){
+              const moisture=dry&&i>=960&&i<1440?0:.5;
+              const r=step(s,{plantDemand:.01*moisture,plantDeath:s.plant*.001,microbialDeath:s.microbes*.002,consumption:s.microbes*moisture*.05});
+              s=r.state;
+              assert.ok(Object.values(r.residual).every(v=>Math.abs(v)<1e-12));
+              assert.ok([s.plant,s.microbes,...Object.values(s.detritus),...Object.values(s.mineral)].every(v=>Number.isFinite(v)&&v>=0));
+            }
+            console.log({dry,years:100,state:s});
+          }
+          console.log({alone,shared,rich});
+          JS
