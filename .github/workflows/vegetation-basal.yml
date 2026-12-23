@@ -1,0 +1,34 @@
+name: Vegetation background mortality
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-basal.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sensitivity:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        basal: [0, 0.02, 0.05, 0.1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {plantCompetitionStep} from './engine/src/models/dawn-lab-plant-competition.mjs';
+          const p={cover:.5,access:0,cost:.1,growth:0,mortality:0,seedRate:0,basalMortality:.1,bodyWater:20,waterCapacity:40,dormancyThreshold:.2,minimumActivity:0,activity:0};
+          const z=plantCompetitionStep([p],{soilWater:0,groundWater:0,pet:600,dt:1});
+          assert.ok(Math.abs(z.plants[0].cover-.5*Math.exp(-.1))<1e-12);
+          assert.ok(Math.abs(z.soilWater+z.transpiration+z.plants[0].bodyWater-20)<1e-10);
+          JS
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 result.json 0 diverse seed-bank dormancy storage ${{ matrix.basal }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basal-${{ matrix.basal }}
+          path: result.json
+          if-no-files-found: error
