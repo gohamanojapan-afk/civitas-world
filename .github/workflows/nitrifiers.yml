@@ -1,0 +1,36 @@
+name: Nitrifier guilds
+on:
+  push:
+    paths:
+      - '.github/workflows/nitrifiers.yml'
+      - 'engine/src/models/dawn-lab-nitrifiers.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {nitrifierStep as step} from './engine/src/models/dawn-lab-nitrifiers.mjs';
+          const initial={ammonium:.1,nitrite:0,nitrate:0,organicN:0,organicC:0,organicP:0,phosphate:.01,co2:1,oxygen:1,biomass:[.001,.001]};
+          const a=step(initial,{dt:1/96});
+          assert.ok(a.flux[0]>0);assert.equal(a.flux[1],0);
+          assert.ok(step(a.state,{dt:1/96}).flux[1]>0);
+          assert.deepEqual(step({...initial,oxygen:0},{dt:1}).flux,[0,0]);
+          assert.deepEqual(step(initial,{dt:1,moisture:0}).flux,[0,0]);
+          assert.deepEqual(step({...initial,biomass:[0,0]},{dt:1}).flux,[0,0]);
+          assert.deepEqual(step({...initial,phosphate:0},{dt:1}).growth,[0,0]);
+          for(const biomass of [[.001,.001],[.001,0],[0,.001],[0,0]]){
+            let s={...initial,biomass},maxError=0;
+            for(let i=0;i<9600;i++){
+              const z=step(s,{dt:1/96});s=z.state;
+              assert.ok([...s.biomass,...Object.values(s).filter(v=>typeof v==='number')].every(v=>Number.isFinite(v)&&v>=0));
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-12);maxError=Math.max(maxError,Math.abs(v));}
+              if([96,960,9600].includes(i+1))console.log(JSON.stringify({initialBiomass:biomass,year:(i+1)/96,state:s,maxError}));
+            }
+            if(biomass[1]===0||biomass[0]===0)assert.equal(s.nitrate,0);
+            else assert.ok(s.nitrate>0);
+          }
+          JS
