@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4b-12 matched climate comparison executed",
-  "sourceCommit": "a51c7e1f22f18813fbf21391d880934bc35c515b",
+  "status": "7d-4c-1 explicit carcass and scavenger prototype",
+  "sourceCommit": "b658aa82add9079f0f1fda6853d0e23c391e8938",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4b-12",
-    "status": "provisional-reference",
+    "stage": "DC009h-7d-4c-1",
+    "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "DC009h-7d-4c explicit carcass and scavenger accounting; retain severe drought and spatial persistence as open gates",
+    "next": "Scavenger invasion growth, carcass budget sensitivity, drought pulse and CI verification",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
