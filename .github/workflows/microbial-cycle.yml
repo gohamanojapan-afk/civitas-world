@@ -1,0 +1,41 @@
+name: Microbial cycle
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-cycle.yml'
+      - 'engine/src/models/dawn-lab-microbial-cycle.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conservation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {microbialCycleStep} from './engine/src/models/dawn-lab-microbial-cycle.mjs';
+          const initial={detritus:1,microbes:.05};
+          const dry=microbialCycleStep(initial,{moisture:0,dt:1});
+          assert.equal(dry.consumed,0);
+          assert.ok(dry.state.microbes<initial.microbes);
+          const wet=microbialCycleStep(dry.state,{moisture:1,dt:.01});
+          assert.ok(wet.state.microbes>dry.state.microbes);
+          assert.equal(microbialCycleStep({detritus:1,microbes:0},{moisture:1,dt:1}).growth,0);
+          for(const drought of [false,true]){
+            let s=initial,balance=1.05;
+            for(let i=0;i<9600;i++){
+              const year=i/96,moisture=drought&&year>=10&&year<15?0:.5,litter=.02/96;
+              const r=microbialCycleStep(s,{moisture,litter,dt:1/96});
+              s=r.state;balance+=litter-r.respiration;
+              assert.ok(Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              assert.ok(Math.abs(r.residual)<1e-12);
+              assert.ok(Math.abs(balance-s.detritus-s.microbes)<1e-10);
+              if([960,1440,1536,1920,9600].includes(i+1))console.log({drought,year:(i+1)/96,...s,balance});
+            }
+          }
+          JS
