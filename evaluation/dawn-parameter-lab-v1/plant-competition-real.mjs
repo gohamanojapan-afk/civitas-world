@@ -19,17 +19,23 @@ const dormancyEnabled=process.argv[8]==='dormancy';
 const storageEnabled=process.argv[9]==='storage';
 const basalMortality=Number(process.argv[10]??0);
 if(!Number.isFinite(basalMortality)||basalMortality<0)throw Error('basal mortality');
+const organicEnabled=process.argv[11]==='organic';
+const densities=[.2,.5,1.5,5,1];
 const results={};
 for(const name of ['normal','wet']){
  let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length,basalMortality,...(storageEnabled?{bodyWater:0,waterCapacity:p.name==='succulent'?40:2}:{}),...(dormancyEnabled?{activity:1,dormancyThreshold:.2,minimumActivity:p.name==='annual'?.5:.05,activityRate:12}:{}),...(seedBankEnabled?{seedBank:.12,seedDecay:p.name==='annual'?.08:.15,seedProduction:p.name==='annual'?2:.3,germinationRate:2,germinationThreshold:.2}:{})}))}));
+ if(organicEnabled)s=s.map(x=>{const plantGuilds=x.plantGuilds.map((p,i)=>({...p,carbonDensity:densities[i]}));return {...x,plantGuilds,organic:{live:plantGuilds.reduce((a,p)=>a+p.cover*p.carbonDensity,0),detritus:0,humus:0}};});
+ const carbonStock=xs=>xs.reduce((a,x)=>a+(x.organic?x.organic.live+x.organic.detritus+x.organic.humus:0)*x.landArea*1e6,0);
+ let carbonBalance=carbonStock(s),carbonError=0;
  const edges=links.map(x=>({...x,interfaceSill:Math.max(s[x.i].base,s[x.j].base)+5,k:100*365*30*Math.sqrt((rows[x.i].areaKm2+rows[x.j].areaKm2)/2)/x.distanceKm}));
  const stock=xs=>xs.reduce((a,x)=>a+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil+(x.plantGuilds??[]).reduce((a,p)=>a+(p.bodyWater??0),0))*x.landArea*1000,0);
  const initial=stock(s);let balance=initial,err=0;const annual=[];
  for(let t=0;t<steps*years;t++){
   s.forEach((x,i)=>x.rain=rows[i].monthlyPrecipitationMm[Math.floor((t%steps)/(steps/12))]*12*(name==='wet'&&t<steps?10:1));
   const z=rainNetworkStep(s,edges,1/steps);s=z.state;balance+=z.rain-z.evap-z.et-z.landEvap-z.outlet;err=Math.max(err,Math.abs(balance-stock(s)));
+  if(organicEnabled){carbonBalance+=s.reduce((a,x)=>a+(x.organicObservation.assimilation-x.organicObservation.respiration)*x.landArea*1e6,0);carbonError=Math.max(carbonError,Math.abs(carbonBalance-carbonStock(s)));if(carbonError>Math.max(.01,Math.abs(carbonBalance)*1e-10))throw Error('carbon budget');}
   if(err>.1||s.some(x=>!Number.isFinite(x.ground)||x.ground<0||x.soil.soil<0||x.plantGuilds.some(p=>!Number.isFinite(p.cover)||p.cover<0)||x.plantGuilds.reduce((a,p)=>a+p.cover,0)>1+1e-12))throw Error('budget or cover');
-  if((t+1)%steps===0){const area=s.reduce((a,x)=>a+x.landArea,0);annual.push({year:(t+1)/steps,ground:s.reduce((a,x)=>a+x.ground,0),cover:traits.map((_,j)=>s.reduce((a,x)=>a+x.landArea*x.plantGuilds[j].cover,0)/area),err,bodyWater:s.reduce((a,x)=>a+x.landArea*1000*x.plantGuilds.reduce((b,p)=>b+(p.bodyWater??0),0),0),tiles:s.map(x=>({id:x.id,ground:x.ground,soil:x.soil.soil,cover:x.plantGuilds.map(p=>p.cover),...(storageEnabled?{bodyWater:x.plantGuilds.map(p=>p.bodyWater)}:{}),...(dormancyEnabled?{activity:x.plantGuilds.map(p=>p.activity)}:{}),...(seedBankEnabled?{seedBank:x.plantGuilds.map(p=>p.seedBank)}:{})}))});}
+  if((t+1)%steps===0){const area=s.reduce((a,x)=>a+x.landArea,0);annual.push({year:(t+1)/steps,ground:s.reduce((a,x)=>a+x.ground,0),cover:traits.map((_,j)=>s.reduce((a,x)=>a+x.landArea*x.plantGuilds[j].cover,0)/area),err,carbonError,...(organicEnabled?{carbon:Object.fromEntries(['live','detritus','humus'].map(k=>[k,s.reduce((a,x)=>a+x.organic[k]*x.landArea*1e6,0)]))}:{}),bodyWater:s.reduce((a,x)=>a+x.landArea*1000*x.plantGuilds.reduce((b,p)=>b+(p.bodyWater??0),0),0),tiles:s.map(x=>({id:x.id,ground:x.ground,soil:x.soil.soil,...(organicEnabled?{organic:x.organic}:{}),cover:x.plantGuilds.map(p=>p.cover),...(storageEnabled?{bodyWater:x.plantGuilds.map(p=>p.bodyWater)}:{}),...(dormancyEnabled?{activity:x.plantGuilds.map(p=>p.activity)}:{}),...(seedBankEnabled?{seedBank:x.plantGuilds.map(p=>p.seedBank)}:{})}))});}
  }
  results[name]=annual;
 }
