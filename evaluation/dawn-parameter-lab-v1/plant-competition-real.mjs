@@ -22,11 +22,13 @@ if(!Number.isFinite(basalMortality)||basalMortality<0)throw Error('basal mortali
 const organicEnabled=process.argv[11]==='organic';
 const humusGain=Number(process.argv[12]??0);
 if(!Number.isFinite(humusGain)||humusGain<0||humusGain&&!organicEnabled)throw Error('humus gain');
+const moistureMode=process.argv[13]??'end';
+if(!['end','exposure'].includes(moistureMode))throw Error('moisture mode');
 const densities=[.2,.5,1.5,5,1];
 const results={};
 for(const name of ['normal','wet']){
  let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length,basalMortality,...(storageEnabled?{bodyWater:0,waterCapacity:p.name==='succulent'?40:2}:{}),...(dormancyEnabled?{activity:1,dormancyThreshold:.2,minimumActivity:p.name==='annual'?.5:.05,activityRate:12}:{}),...(seedBankEnabled?{seedBank:.12,seedDecay:p.name==='annual'?.08:.15,seedProduction:p.name==='annual'?2:.3,germinationRate:2,germinationThreshold:.2}:{})}))}));
- if(organicEnabled)s=s.map(x=>{const plantGuilds=x.plantGuilds.map((p,i)=>({...p,carbonDensity:densities[i]}));return {...x,...(humusGain?{humusWater:{maxGain:humusGain,halfSaturation:1}}:{}),plantGuilds,organic:{live:plantGuilds.reduce((a,p)=>a+p.cover*p.carbonDensity,0),detritus:0,humus:0}};});
+ if(organicEnabled)s=s.map(x=>{const plantGuilds=x.plantGuilds.map((p,i)=>({...p,carbonDensity:densities[i]}));return {...x,...(humusGain?{humusWater:{maxGain:humusGain,halfSaturation:1}}:{}),plantGuilds,organicParams:{moistureMode},organic:{live:plantGuilds.reduce((a,p)=>a+p.cover*p.carbonDensity,0),detritus:0,humus:0}};});
  const carbonStock=xs=>xs.reduce((a,x)=>a+(x.organic?x.organic.live+x.organic.detritus+x.organic.humus:0)*x.landArea*1e6,0);
  let carbonBalance=carbonStock(s),carbonError=0;
  const edges=links.map(x=>({...x,interfaceSill:Math.max(s[x.i].base,s[x.j].base)+5,k:100*365*30*Math.sqrt((rows[x.i].areaKm2+rows[x.j].areaKm2)/2)/x.distanceKm}));
