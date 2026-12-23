@@ -1,0 +1,33 @@
+name: Extend wet history map
+on:
+  push:
+    paths:
+      - '.github/workflows/extend-wet-history-map.yml'
+      - 'evaluation/dawn-parameter-lab-v1/extend-wet-history-map.mjs'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/extend-wet-history-map.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wet-history-map
+          path: docs/wet-history/index.html
+      - name: Commit validated map
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/wet-history/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated six-year wet history map"
+            git push
+          fi
