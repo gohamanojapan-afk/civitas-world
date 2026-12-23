@@ -1,0 +1,39 @@
+{
+  "tiles": 457,
+  "edges": 1255,
+  "landAreaKm2": 2181610.3846342964,
+  "boundaryTiles": 113,
+  "elevation": 457,
+  "relief": 457,
+  "rain": 457,
+  "hydrography": 457,
+  "basin": 0,
+  "areaRange": [
+    3847.1165456345416,
+    5849.569331759541
+  ],
+  "elevationRange": [
+    -61.67,
+    1878.63
+  ],
+  "reliefRange": [
+    6.831488400697708,
+    1476.4071922302246
+  ],
+  "rainRange": [
+    0,
+    110
+  ],
+  "weightedRain": 17.30863406591099,
+  "riverTiles": 13,
+  "lakeTiles": 0,
+  "monthlyComplete": 457,
+  "coastalTiles": 9,
+  "sourceBlobs": {
+    "terrain": "6104ccb49b598f9879e8d0bd21ccdc68eb6027d9",
+    "hydro-links": "eaaf23af653f7dce2934d270383f3c9b569ae16d",
+    "earth": "cd6e84dc3c0492d240d91824b8426051afe30c1a",
+    "climate": "27974822a840bc4e8efb46237d2ef2d1c10285b4",
+    "surface-fractions": "a70fc0c5468156412e7c33bbc8eb1b6fa4577d52"
+  }
+}
