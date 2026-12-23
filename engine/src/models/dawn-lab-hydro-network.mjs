@@ -22,14 +22,14 @@ export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false}={}){
   return {...x,soil:{surface:a.state.surface,soil:a.state.soil},lake,pending:0,recharge:a.drained*scale+seep};
  });
  const z=groundwaterStep(next,edges,dt);
- const exchange=[];
+ const exchange=[],capDischarge=[];
  const state=z.state.map((x,i)=>{
   if(!bidirectional)return {...x,lake:x.lake+z.springs[i]};
   // Return threshold discharge to local pair before exchange; cap only once after exchange.
   const p=lakeAquiferExchange(x.bands,x.lake,x.volume+z.springs[i],x.base,x.area*1e6*x.yield,x.lakeK,dt);
   const cap=(x.surface-x.base)*x.area*1e6*x.yield;
   const excess=Math.max(0,p.ground-cap);
-  exchange.push(p.flux);
+  exchange.push(p.flux);capDischarge.push(excess);
   return {...x,lake:p.lake+excess,volume:p.ground-excess};
  });
  const incoming=state.map(()=>0);
@@ -39,5 +39,5 @@ export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false}={}){
   if(x.downstream===null)outlet+=q.spill;else{const j=ids.get(x.downstream);if(j===undefined||j===i)throw RangeError('downstream');incoming[j]+=q.spill;}
  }
  state.forEach((x,i)=>x.pending=incoming[i]);
- return {state,rain,evap,outlet,springs:bidirectional?null:z.springs,exchange,residual:total(nodes)+rain-evap-outlet-total(state)};
+ return {state,rain,evap,outlet,springs:bidirectional?null:z.springs,exchange,capDischarge,residual:total(nodes)+rain-evap-outlet-total(state)};
 }
