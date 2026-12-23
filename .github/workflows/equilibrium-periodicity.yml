@@ -1,0 +1,27 @@
+name: Equilibrium periodicity
+on:
+  push:
+    paths:
+      - '.github/workflows/equilibrium-periodicity.yml'
+      - 'evaluation/dawn-parameter-lab-v1/equilibrium-periodicity.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {detectPeriod as d} from './evaluation/dawn-parameter-lab-v1/equilibrium-periodicity.mjs';
+          const s=f=>Array.from({length:100},(_,i)=>f(i));
+          assert.equal(d(s(i=>100+10*Math.sin(i*2*Math.PI/5))).period,5);
+          assert.equal(d(s(i=>i)).period,null);
+          assert.equal(d(s(()=>100)).period,null);
+          assert.equal(d(s(i=>Math.sin(i*2*Math.PI/(i<50?5:7)))).period,null);
+          assert.equal(d([1,2,1,2]).ready,false);
+          console.log(d(s(i=>100+10*Math.sin(i*2*Math.PI/5))));
+          JS
