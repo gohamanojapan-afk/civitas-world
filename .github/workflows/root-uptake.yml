@@ -36,6 +36,15 @@ jobs:
           const full=soilWaterStep(s,{...p,vegetationCover:1},dt);
           assert.equal(full.et,bare.et);
           assert.equal(full.transpiration,bare.et);
+          const {rootGroundwaterUptake}=await import('./engine/src/models/dawn-lab-root-groundwater.mjs');
+          const x={bands:[{z:10,area:1}],base:0,sy:.1,ground:500000,landArea:1,soilParams:{pet:600,vegetationCover:1,rootDepth:1}};
+          const shallow=rootGroundwaterUptake(x,0,dt);
+          const deep=rootGroundwaterUptake({...x,soilParams:{...x.soilParams,rootDepth:20}},0,dt);
+          assert.ok(deep.q>shallow.q);
+          assert.ok(deep.q<=600*dt*1000);
+          assert.ok(Math.abs(x.ground-deep.ground-deep.q)<1e-8);
+          assert.equal(rootGroundwaterUptake({...x,ground:0},0,dt).q,0);
+          assert.equal(rootGroundwaterUptake(x,600*dt,dt).q,0);
           console.log('Root uptake partition and conservation passed');
           JS
       - run: node evaluation/dawn-parameter-lab-v1/compare-history-y6.mjs history-y6-output
