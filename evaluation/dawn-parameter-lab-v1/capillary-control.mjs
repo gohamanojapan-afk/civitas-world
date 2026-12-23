@@ -1,0 +1,4 @@
+import {realHydroNode} from '../../engine/src/models/dawn-lab-real-hydro-node.mjs';
+import {rainNetworkStep} from '../../engine/src/models/dawn-lab-rain-network.mjs';
+export function compareCapillary(){const out=[];for(const n of [48,192])for(const rate of [0,100,1000]){let x=realHydroNode({id:'test',areaKm2:1,bands:[{z:0,rise:0,area:1}]},{depth:3,pet:600});x.ground=200000;x.capillary={reach:3,rate,bands:[{z:0,rise:0,area:1}]};let cap=0,evap=0,err=0;for(let i=0;i<n;i++){let z=rainNetworkStep([x],[],1/n);x=z.state[0];cap+=z.capillary;evap+=z.evap+z.et+z.landEvap;err=Math.max(err,Math.abs(200000-evap-x.ground-x.lake-x.pending-(x.soil.surface+x.soil.soil)*x.landArea*1000));}if(err>1e-6||x.ground<0)throw Error('budget');out.push({n,rate,cap,evap,ground:x.ground,soil:x.soil.soil,head:x.head,err});}return out;}
+console.log(JSON.stringify(compareCapillary()));
