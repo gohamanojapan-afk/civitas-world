@@ -31,10 +31,10 @@ export function plantCompetitionStep(plants,{soilWater,groundWater,pet,dt,seedMo
  const moisture=Math.max(0,(seedMoisture-(p.germinationThreshold??0))/(1-(p.germinationThreshold??0)));
  const germination=bank===undefined?0:available*(-Math.expm1(-p.germinationRate*moisture*dt));
  const growth=p.growth*p.cover*activity[i]*Math.max(0,satisfaction-p.cost)+(bank===undefined?p.seedRate*seedMoisture:germination/dt);
- return {...p,...(p.dormancyThreshold===undefined?{}:{activity:activityState[i].end}),soilUptake:soil[i],groundUptake:ground[i],satisfaction,loss,growth,...(bank===undefined?{}:{seedDecayLoss:decay,germination,seedProductionGain:p.seedProduction*p.cover*activity[i]*satisfaction*dt})};
+ return {...p,...(p.dormancyThreshold===undefined?{}:{activity:activityState[i].end}),soilUptake:soil[i],groundUptake:ground[i],satisfaction,loss,growthRate:growth,...(bank===undefined?{}:{seedDecayLoss:decay,germination,seedProductionGain:p.seedProduction*p.cover*activity[i]*satisfaction*dt})};
  });
  const vacant=Math.max(0,1-total+sum(rows.map(p=>p.loss)));
- const rate=sum(rows.map(p=>p.growth));
+ const rate=sum(rows.map(p=>p.growthRate));
  const gain=vacant*(-Math.expm1(-rate*dt));
- return {plants:rows.map(p=>({...p,cover:p.cover-p.loss+(rate?gain*p.growth/rate:0),...(p.seedBank===undefined?{}:{seedBank:p.seedBank-p.seedDecayLoss-p.germination+p.seedProductionGain})})),soilWater:Math.max(0,soilWater-sum(soil)),groundWater:Math.max(0,groundWater-sum(ground)),transpiration:sum(soil)+sum(ground)};
+ return {plants:rows.map(p=>({...p,cover:p.cover-p.loss+(rate?gain*p.growthRate/rate:0),...(p.seedBank===undefined?{}:{seedBank:p.seedBank-p.seedDecayLoss-p.germination+p.seedProductionGain})})),soilWater:Math.max(0,soilWater-sum(soil)),groundWater:Math.max(0,groundWater-sum(ground)),transpiration:sum(soil)+sum(ground)};
 }
