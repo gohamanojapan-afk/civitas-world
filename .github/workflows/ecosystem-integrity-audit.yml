@@ -1,0 +1,37 @@
+name: Ecosystem integrity audit
+on:
+  push:
+    paths:
+      - '.github/workflows/ecosystem-integrity-audit.yml'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {realHydroNode} from './engine/src/models/dawn-lab-real-hydro-node.mjs';
+          import {prepareAquifer} from './engine/src/models/dawn-lab-distributed-aquifer.mjs';
+          import {boundedLateral} from './engine/src/models/dawn-lab-bounded-lateral.mjs';
+          import {coupledNutrientStep} from './engine/src/models/dawn-lab-coupled-nutrients.mjs';
+          const cp=JSON.parse(readFileSync('evaluation/dawn-parameter-lab-v1/normal-history-y4-checkpoint.json'));
+          const [rate,,,rows,links]=JSON.parse(cp.config);
+          assert.equal(rows.length,457);assert.equal(new Set(rows.map(r=>r.id)).size,457);
+          const nodes=rows.map(r=>realHydroNode(r,{depth:3}));
+          const seen=new Set(),edges=links.map(e=>{assert.ok(Number.isInteger(e.i)&&Number.isInteger(e.j)&&nodes[e.i]&&nodes[e.j]&&e.i!==e.j&&e.distanceKm>0);const key=[e.i,e.j].sort((a,b)=>a-b).join(':');assert.ok(!seen.has(key),'duplicate edge');seen.add(key);return {...e,interfaceSill:Math.max(nodes[e.i].base,nodes[e.j].base)+5,k:100*365*30*Math.sqrt((rows[e.i].areaKm2+rows[e.j].areaKm2)/2)/e.distanceKm};});
+          const components=es=>{const adj=nodes.map(()=>[]);for(const e of es){adj[e.i].push(e.j);adj[e.j].push(e.i);}const visited=new Set(),sizes=[];for(let i=0;i<nodes.length;i++){if(visited.has(i))continue;const q=[i];visited.add(i);for(let j=0;j<q.length;j++)for(const v of adj[q[j]])if(!visited.has(v)){visited.add(v);q.push(v);}sizes.push(q.length);}return sizes.sort((a,b)=>b-a);};
+          const aquifers=nodes.map(n=>prepareAquifer(n.bands,n.base,n.sy));
+          const caps=aquifers.map(a=>a(0).capacity);
+          const heads=aquifers.map((a,i)=>a(caps[i]).head);
+          const possible=edges.filter(e=>Math.max(heads[e.i],heads[e.j])>e.interfaceSill);
+          const full=nodes.map((n,i)=>({...n,ground:caps[i]}));
+          const active=[];let moved=0;
+          for(const e of possible){let u=heads[e.i]>=heads[e.j]?e.i:e.j,v=u===e.i?e.j:e.i;const pair=[full[u],{...full[v],ground:0}];const z=boundedLateral(pair,[{...e,i:0,j:1}],1/96);if(z.moved>0){active.push(e);moved+=z.moved;}}
+          console.log(JSON.stringify({tiles:nodes.length,edges:edges.length,topologicalComponents:components(edges),possibleEdges:possible.length,possibleComponents:components(possible),pulseActiveEdges:active.length,pulseComponents:components(active),pulseMoved:moved,riverConnected:nodes.filter(n=>n.downstream!==null).length}));
+          const z=coupledNutrientStep({plant:1,microbes:.01,detritus:{C:1,N:.025,P:.002},mineral:{N:0,P:0}},{plantDemand:.1,consumption:.01,humification:.2});
+          console.log(JSON.stringify({zeroMineralTest:{factor:z.factor,consumed:z.consumed,respiration:z.respiration,residual:z.residual}}));
+          assert.equal(z.consumed,0);
+          JS
