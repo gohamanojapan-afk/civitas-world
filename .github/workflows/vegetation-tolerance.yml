@@ -1,0 +1,25 @@
+name: Vegetation drought tolerance
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-tolerance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        tolerance: [0, 0.5, 0.9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 vegetation.json ${{ matrix.tolerance }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tolerance-${{ matrix.tolerance }}
+          path: vegetation.json
+          if-no-files-found: error
