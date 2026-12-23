@@ -1,0 +1,33 @@
+name: Finite atmosphere
+on:
+  push:
+    paths:
+      - '.github/workflows/atmosphere.yml'
+      - 'engine/src/models/dawn-lab-atmosphere.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {gases,initialAtmosphere,atmosphereComposition,exchangeAtmosphere,elementalGasStock} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          const air=initialAtmosphere(10332),zero={N2:0,O2:0,CO2:0,Ar:0};
+          assert.ok(Math.abs(atmosphereComposition(air).N2-.7808)<1e-12);
+          assert.ok(Math.abs(Object.values(air).reduce((a,b)=>a+b,0)-10332)<1e-10);
+          const a=exchangeAtmosphere({...zero,N2:1},[zero,zero],[{N2:2},{N2:2}]);
+          assert.equal(a.locals[0].N2,.5);assert.equal(a.locals[1].N2,.5);assert.equal(a.atmosphere.N2,0);
+          const b=exchangeAtmosphere(zero,[{...zero,N2:1},zero],[{N2:-2},{N2:2}]);
+          assert.equal(b.atmosphere.N2,1);assert.equal(b.locals[1].N2,0);
+          let s=air,local=[zero,zero],maxError=0;
+          for(let i=0;i<9600;i++){
+            const z=exchangeAtmosphere(s,local,[{N2:.01*Math.sin(i),O2:.02,CO2:-.001},{N2:.02,O2:-.01,CO2:.001}]);
+            s=z.atmosphere;local=z.locals;
+            for(const k of gases){assert.ok(Math.abs(z.residual[k])<1e-10);maxError=Math.max(maxError,Math.abs(z.residual[k]));assert.ok([s[k],...local.map(x=>x[k])].every(v=>v>=0));}
+          }
+          for(const k of gases)assert.ok(Math.abs(s[k]+local.reduce((a,x)=>a+x[k],0)-air[k])<1e-8);
+          assert.notEqual(atmosphereComposition(s).N2,atmosphereComposition(air).N2);
+          console.log(JSON.stringify({initial:air,initialElements:elementalGasStock(air),final:s,composition:atmosphereComposition(s),maxError}));
+          JS
