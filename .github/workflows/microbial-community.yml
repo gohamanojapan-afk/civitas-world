@@ -1,0 +1,34 @@
+name: Microbial community
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-community.yml'
+      - 'engine/src/models/dawn-lab-microbial-community.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {microbialCommunityStep as step} from './engine/src/models/dawn-lab-microbial-community.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          const initial={pools:Object.fromEntries(poolNames.map(p=>[p,{C:.2,N:.02,P:.002}])),biomass:{decomposer:.01,ammonia:.001,nitrite:.001,denitrifier:.001},ammonium:0,nitrite:0,nitrate:0,phosphate:0,co2:.1,oxygen:1,atmosphere:0};
+          const a=step(initial,{dt:1/96});
+          assert.ok(a.state.ammonium>0);assert.equal(a.flux.ammoniaOxidation,0);
+          const b=step(a.state,{dt:1/96});assert.ok(b.flux.ammoniaOxidation>0);
+          for(const mode of ['all','noDecomposer','noAmmonia','noNitrite','noDenitrifier']){
+            const absent={noDecomposer:'decomposer',noAmmonia:'ammonia',noNitrite:'nitrite',noDenitrifier:'denitrifier'}[mode];
+            let s={...initial,biomass:{...initial.biomass,...(absent?{[absent]:0}:{})}},maxError=0;
+            for(let i=0;i<9600;i++){
+              const z=step(s,{dt:1/96});s=z.state;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-12);maxError=Math.max(maxError,Math.abs(v));}
+              assert.ok([...Object.values(s).filter(v=>typeof v==='number'),...Object.values(s.biomass),...Object.values(s.pools).flatMap(Object.values)].every(v=>Number.isFinite(v)&&v>=-1e-14));
+              if([96,960,9600].includes(i+1))console.log(JSON.stringify({mode,year:(i+1)/96,state:s,maxError}));
+            }
+            if(mode==='all')assert.ok(s.atmosphere>0);
+            if(mode==='noAmmonia'||mode==='noNitrite'||mode==='noDenitrifier')assert.equal(s.atmosphere,0);
+          }
+          JS
