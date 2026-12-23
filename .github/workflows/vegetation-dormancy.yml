@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/vegetation-dormancy.yml'
+      - 'engine/src/models/dawn-lab-plant-competition.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +27,9 @@ jobs:
           const wet={...dry,soilWater:1000,seedMoisture:1};
           const z=plantCompetitionStep([a],wet);
           assert.ok(z.plants[0].activity>.99&&z.plants[0].cover>a.cover);
+          const expected=.05+.95*(-Math.expm1(-12))/12;
+          assert.ok(Math.abs(a.cover-.5*Math.exp(-expected))<1e-12);
+          console.log({dry:a,wet:z.plants[0]});
           assert.ok(Math.abs(z.soilWater+z.transpiration-1000)<1e-10);
           JS
       - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 dormancy.json 0 diverse seed-bank dormancy
