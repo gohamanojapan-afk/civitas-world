@@ -4,7 +4,7 @@ import {groundwaterStep} from './dawn-lab-groundwater.mjs';
 import {basinGeometry,terrainSpillStep} from './dawn-lab-terrain-spill.mjs';
 // Soil column retains fixed footprint; groundwater is held exclusively in aquifer.
 // Pending surface transfers are explicit stocks. Lake seepage enters aquifer.
-export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false}={}){
+export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false,headSeepage=false}={}){
  const ids=new Map(nodes.map((x,i)=>[x.id,i]));
  if(ids.size!==nodes.length)throw RangeError('duplicate');
  let rain=0,evap=0,outlet=0;
@@ -28,7 +28,17 @@ export function hydroNetworkStep(nodes,edges,dt,{bidirectional=false}={}){
   // Return threshold discharge to local pair before exchange; cap only once after exchange.
   const p=lakeAquiferExchange(x.bands,x.lake,x.volume+z.springs[i],x.base,x.area*1e6*x.yield,x.lakeK,dt);
   const cap=(x.surface-x.base)*x.area*1e6*x.yield;
-  const excess=Math.max(0,p.ground-cap);
+  let excess=Math.max(0,p.ground-cap);
+  if(headSeepage){
+   // A finite-conductance seepage face, suppressed by lake backwater.
+   const storage=x.area*1e6*x.yield;
+   const threshold=Math.max(x.surface,basinGeometry(x.bands,p.lake).level);
+   const k=x.springK??x.lakeK;
+   if(!Number.isFinite(k)||k<0)throw RangeError('spring conductance');
+   // Bounded by joint equilibrium, not merely the initial head difference.
+   const q=lakeAquiferExchange(x.bands,p.lake,p.ground,x.base,storage,k,dt);
+   excess=Math.min(Math.max(0,-q.flux),Math.max(0,p.ground-(threshold-x.base)*storage)*(-Math.expm1(-k*dt/storage)));
+  }
   exchange.push(p.flux);capDischarge.push(excess);
   return {...x,lake:p.lake+excess,volume:p.ground-excess};
  });
