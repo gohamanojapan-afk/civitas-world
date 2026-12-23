@@ -7,7 +7,7 @@ import {distributedNetworkStep} from './dawn-lab-distributed-network.mjs';
 // Fixed land and basin footprints; dry basin rain goes to basin storage, not soil.
 export function rainNetworkStep(nodes,edges,dt){
  let rain=0,landEvap=0,et=0,soilEvaporation=0,transpiration=0,rootGroundwater=0,drain=0,runoff=0,capillary=0;
- const sum=xs=>xs.reduce((s,x)=>s+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil)*x.landArea*1000,0);
+ const sum=xs=>xs.reduce((s,x)=>s+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil+(x.plantGuilds??[]).reduce((a,p)=>a+(p.bodyWater??0),0))*x.landArea*1000,0);
  const next=nodes.map(original=>{
  let x=original;if(x.capillary&&x.capillaryMaxStep===undefined){const u=capillaryTransfer(x,dt);capillary+=u.q;x={...x,ground:u.ground,soil:u.soil};}
  const basin=x.lb.reduce((s,b)=>s+b.area,0),area=x.bands.reduce((s,b)=>s+b.area,0);
@@ -27,7 +27,8 @@ export function rainNetworkStep(nodes,edges,dt){
  const pet=params.pet??600;
  const plants=guilds.map(p=>({...p,access:p.rootDepth?rootGroundwaterUptake({...x,soilParams:{...params,rootDepth:p.rootDepth,rootAccess:1,vegetationCover:1}},0,dt).weight:0}));
  const result=plantCompetitionStep(plants,{soilWater:z.state.soil,groundWater:x.ground/scale,pet,dt,seedMoisture:z.state.soil/(params.capacity??100)});
- z.state.soil=result.soilWater;
+ z.state.soil=Math.min(result.soilWater,params.capacity??100);
+ z.state.surface+=result.soilWater-z.state.soil;
  const qGround=x.ground-result.groundWater*scale;
  x={...x,ground:result.groundWater*scale};
  rootGroundwater+=qGround;z.transpiration+=result.transpiration;z.et+=result.transpiration;
