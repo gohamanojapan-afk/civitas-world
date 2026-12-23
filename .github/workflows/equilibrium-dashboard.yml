@@ -1,0 +1,39 @@
+name: Equilibrium dashboard
+on:
+  workflow_run:
+    workflows: ["Ecosystem equilibrium"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful equilibrium run ID
+        required: true
+        default: '51462899043'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  dashboard:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ecosystem-equilibrium-100y
+          run-id: ${{ github.event.workflow_run.id || inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: node evaluation/dawn-parameter-lab-v1/equilibrium-dashboard.mjs equilibrium-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: equilibrium-dashboard
+          path: docs/equilibrium/index.html
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/equilibrium/index.html
+          git diff --cached --quiet || (git commit -m "Publish equilibrium dashboard" && git pull --rebase && git push)
