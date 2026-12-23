@@ -1,7 +1,7 @@
 {
   "phase": "02",
-  "status": "7d-4c-1 explicit carcass and scavenger prototype",
-  "sourceCommit": "b658aa82add9079f0f1fda6853d0e23c391e8938",
+  "status": "7d-4c-2 scavenger invasion and drought executed",
+  "sourceCommit": "201432cc0983d3e05cc339585dccd4a678813990",
   "candidateCount": 578,
   "implemented": [
     "world generator",
@@ -24279,10 +24279,10 @@
     }
   },
   "dawnParameterLab": {
-    "stage": "DC009h-7d-4c-1",
+    "stage": "DC009h-7d-4c-2",
     "status": "partial-validation",
     "roadmap": "ROADMAP-DAWN.md",
-    "next": "Scavenger invasion growth, carcass budget sensitivity, drought pulse and CI verification",
+    "next": "Carcass budget and alternative food/spatial access comparison before human subsistence",
     "verifiedPriorWorkflows": [
       51063891447,
       51063891438,
