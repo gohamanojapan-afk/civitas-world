@@ -22,11 +22,13 @@ export function rainNetworkStep(nodes,edges,dt){
  // Competition replaces the vegetated share of ET; bare soil retains its share.
  const competing=Array.isArray(x.plantGuilds);
  if(competing){if(x.vegetationDynamics)throw Error('exclusive vegetation modes');params.vegetationCover=x.plantGuilds.reduce((a,p)=>a+p.cover,0);params.rootAccess=0;params.rootDepth=0;}
+ let moistureIntegral=0;
  let z;if(x.capillary&&x.capillaryMaxStep!==undefined){
  const max=x.capillaryMaxStep;if(!Number.isFinite(max)||max<=0)throw RangeError('capillary step');const n=Math.ceil(dt/Math.min(max,x.soilMaxStep??max));if(n>1000000)throw RangeError('capillary substeps');const h=dt/n;let state={...x.soil},ground=x.ground;z={evaporation:0,et:0,soilEvaporation:0,transpiration:0,drained:0,runoff:0};
- for(let i=0;i<n;i++){const u=capillaryTransfer({...x,ground,soil:state},h);ground=u.ground;capillary+=u.q;const v=soilWaterStep({...u.soil,ground:0},params,h);state={surface:v.state.surface,soil:v.state.soil};if(params.rootDepth){const root=rootGroundwaterUptake({...x,ground},v.transpiration,h);ground=root.ground;rootGroundwater+=root.q;v.transpiration+=root.q/scale;v.et+=root.q/scale;}const overflow=Math.max(0,state.surface-50);state.surface-=overflow;z.runoff+=overflow;for(const k of ['evaporation','et','soilEvaporation','transpiration','drained'])z[k]+=v[k];}z.state=state;x={...x,ground};
+ for(let i=0;i<n;i++){const u=capillaryTransfer({...x,ground,soil:state},h);ground=u.ground;capillary+=u.q;const v=soilWaterStep({...u.soil,ground:0},params,h);moistureIntegral+=(u.soil.soil+v.state.soil)/2*h;state={surface:v.state.surface,soil:v.state.soil};if(params.rootDepth){const root=rootGroundwaterUptake({...x,ground},v.transpiration,h);ground=root.ground;rootGroundwater+=root.q;v.transpiration+=root.q/scale;v.et+=root.q/scale;}const overflow=Math.max(0,state.surface-50);state.surface-=overflow;z.runoff+=overflow;for(const k of ['evaporation','et','soilEvaporation','transpiration','drained'])z[k]+=v[k];}z.state=state;x={...x,ground};
  }else z=x.soilMaxStep===undefined?soilWaterStep({...x.soil,ground:0},params,dt):refinedSoilWaterStep({...x.soil,ground:0},{...params,maxStep:x.soilMaxStep,surfaceCapacity:50},dt);
  if(params.rootDepth&&!(x.capillary&&x.capillaryMaxStep!==undefined)){const root=rootGroundwaterUptake(x,z.transpiration,dt);x={...x,ground:root.ground};rootGroundwater+=root.q;z.transpiration+=root.q/scale;z.et+=root.q/scale;}
+ const prePlantMoisture=z.state.soil;
  let guilds=x.plantGuilds,organic=x.organic,organicObservation;
  if(competing){
  const pet=params.pet??600;
@@ -44,7 +46,10 @@ export function rainNetworkStep(nodes,edges,dt){
  if(Math.abs(live-organic.live)>1e-9)throw Error('live carbon mismatch');
  const litter=guilds.reduce((a,p)=>a+p.loss*density(p),0);
  const assimilation=guilds.reduce((a,p,i)=>a+Math.max(0,p.cover-plants[i].cover+p.loss)*density(p),0);
- organicObservation=organicCycleStep(organic,{...x.organicParams,assimilation,litter,moisture:z.state.soil/(params.capacity??100),dt});
+ const capacity=params.capacity??100;
+ const mode=x.organicParams?.moistureMode??'end';
+ const moisture=mode==='exposure'?Math.min(1,Math.max(0,(x.capillary&&x.capillaryMaxStep!==undefined?moistureIntegral/dt:(x.soil.soil+prePlantMoisture)/2)/capacity)):z.state.soil/capacity;
+ organicObservation=organicCycleStep(organic,{...x.organicParams,assimilation,litter,moisture,dt});
  organic=organicObservation.state;
  }
  }
