@@ -1,0 +1,25 @@
+name: Organic network
+on:
+  push:
+    paths:
+      - '.github/workflows/organic-network.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coupled:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        basal: [0.02, 0.05]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 organic.json 0 diverse seed-bank dormancy storage ${{ matrix.basal }} organic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: organic-${{ matrix.basal }}
+          path: organic.json
+          if-no-files-found: error
