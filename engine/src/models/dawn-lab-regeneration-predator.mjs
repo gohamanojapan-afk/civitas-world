@@ -21,5 +21,5 @@ export function regenerationPredatorStep(s,p,dt){
  const foodEnergy=(kills*preyEnergy+removedReserve)*edibleFraction;
  const e=energyDemography({animals:s.predators,reserve:s.predatorReserve,foodEnergy,foodN},{bodyN,intake,birth,death,starvation,maintenanceFraction,reserveDays,birthEnergy},dt);
  const state={...a.state,animals:h-kills,reserve:Math.max(0,(a.state.reserve??0)-removedReserve),predators:e.animals,predatorReserve:e.reserve,carcassN:s.carcassN-returned+kills*preyN-foodN+e.deaths*bodyN,wasteN:a.state.wasteN+foodN-e.births*bodyN};
- return {state,kills,foodN,foodEnergy,removedReserve,inedibleEnergy:(kills*preyEnergy+removedReserve)*(1-edibleFraction),predatorEnergy:e,production:a.production,nResidual:total(s)-total(state)};
+ return {state,kills,foodN,foodEnergy,removedReserve,inedibleEnergy:(kills*preyEnergy+removedReserve)*(1-edibleFraction),predatorEnergy:e,production:a.production,herbivoreEnergy:a.herbivoreEnergy,eaten:a.eaten,nResidual:total(s)-total(state)};
 }
