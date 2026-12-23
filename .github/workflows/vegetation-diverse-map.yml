@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 diverse.json 0 diverse
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 30 96 diverse.json 0 diverse seed-bank dormancy
       - run: node evaluation/dawn-parameter-lab-v1/diverse-vegetation-map.mjs diverse.json
       - uses: actions/upload-artifact@v4
         with:
