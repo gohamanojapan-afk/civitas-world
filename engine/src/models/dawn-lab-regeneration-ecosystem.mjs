@@ -12,5 +12,5 @@ export function regenerationEcosystemStep(s,p,dt){
  const dryGrass=Math.min(a.state.litter,(s.dryGrass+deadShoot)*Math.exp(-(plant.decay??1.5)*dt));
  const b=herbivoreStep({grass:a.state.shoot,dryGrass,leaf:0,animals:s.animals,reserve:s.reserve??0,mineral:a.state.mineral,wasteN:s.wasteN-returned},animal,dt);
  const state={...a.state,shoot:b.state.grass,litter:Math.max(0,a.state.litter-b.eaten[1]),dryGrass:b.state.dryGrass,animals:b.state.animals,reserve:b.state.reserve,wasteN:b.state.wasteN,mineral:b.state.mineral};
- return {state,production:a.production,eaten:b.eaten,nResidual:total(s)-total(state)};
+ return {state,production:a.production,eaten:b.eaten,herbivoreEnergy:b.energy,nResidual:total(s)-total(state)};
 }
