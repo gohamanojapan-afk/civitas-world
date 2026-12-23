@@ -6,9 +6,17 @@ const [rate,, ,rows,links]=JSON.parse(cp.config);
 const years=Number(process.argv[2]??6), steps=Number(process.argv[3]??48);
 if(!Number.isInteger(years)||years<1||!Number.isInteger(steps)||steps<12||steps%12)throw Error('experiment duration');
 const tolerance=Number(process.argv[5]??0);if(!Number.isFinite(tolerance)||tolerance<0||tolerance>=1)throw Error('tolerance');
+const diverse=process.argv[6]==='diverse';
+const traits=diverse?[
+ {name:'annual',rootDepth:.3,cost:.08,growth:2,mortality:1.5,seedRate:.002,droughtTolerance:.2},
+ {name:'perennial',rootDepth:1,cost:.15,growth:1,mortality:.7,seedRate:.001,droughtTolerance:.5},
+ {name:'desert-shrub',rootDepth:3,cost:.25,growth:.35,mortality:.3,seedRate:.0005,droughtTolerance:.9},
+ {name:'riparian-tree',rootDepth:8,cost:.3,growth:.5,mortality:.4,seedRate:.0005,droughtTolerance:.4},
+ {name:'succulent',rootDepth:.5,cost:.12,growth:.25,mortality:.2,seedRate:.0005,droughtTolerance:.95}
+]:[{rootDepth:.5,cost:.1,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance},{rootDepth:5,cost:.3,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance}];
 const results={};
 for(const name of ['normal','wet']){
- let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:[{cover:.3,rootDepth:.5,cost:.1,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance},{cover:.3,rootDepth:5,cost:.3,growth:1,mortality:1,seedRate:.001,droughtTolerance:tolerance}]}));
+ let s=rows.map(r=>({...realHydroNode(r,{depth:3}),capillary:{reach:3,rate,bands:r.bands},capillaryMaxStep:1/1536,plantGuilds:traits.map(p=>({...p,cover:.6/traits.length}))}));
  const edges=links.map(x=>({...x,interfaceSill:Math.max(s[x.i].base,s[x.j].base)+5,k:100*365*30*Math.sqrt((rows[x.i].areaKm2+rows[x.j].areaKm2)/2)/x.distanceKm}));
  const stock=xs=>xs.reduce((a,x)=>a+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil)*x.landArea*1000,0);
  const initial=stock(s);let balance=initial,err=0;const annual=[];
@@ -16,7 +24,7 @@ for(const name of ['normal','wet']){
   s.forEach((x,i)=>x.rain=rows[i].monthlyPrecipitationMm[Math.floor((t%steps)/(steps/12))]*12*(name==='wet'&&t<steps?10:1));
   const z=rainNetworkStep(s,edges,1/steps);s=z.state;balance+=z.rain-z.evap-z.et-z.landEvap-z.outlet;err=Math.max(err,Math.abs(balance-stock(s)));
   if(err>.1||s.some(x=>!Number.isFinite(x.ground)||x.ground<0||x.soil.soil<0||x.plantGuilds.some(p=>!Number.isFinite(p.cover)||p.cover<0)||x.plantGuilds.reduce((a,p)=>a+p.cover,0)>1+1e-12))throw Error('budget or cover');
-  if((t+1)%steps===0){const area=s.reduce((a,x)=>a+x.landArea,0);annual.push({year:(t+1)/steps,ground:s.reduce((a,x)=>a+x.ground,0),cover:[0,1].map(j=>s.reduce((a,x)=>a+x.landArea*x.plantGuilds[j].cover,0)/area),err,tiles:s.map(x=>({id:x.id,ground:x.ground,soil:x.soil.soil,cover:x.plantGuilds.map(p=>p.cover)}))});}
+  if((t+1)%steps===0){const area=s.reduce((a,x)=>a+x.landArea,0);annual.push({year:(t+1)/steps,ground:s.reduce((a,x)=>a+x.ground,0),cover:traits.map((_,j)=>s.reduce((a,x)=>a+x.landArea*x.plantGuilds[j].cover,0)/area),err,tiles:s.map(x=>({id:x.id,ground:x.ground,soil:x.soil.soil,cover:x.plantGuilds.map(p=>p.cover)}))});}
  }
  results[name]=annual;
 }
