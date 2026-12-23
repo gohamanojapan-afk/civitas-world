@@ -1,0 +1,37 @@
+name: Ecosystem map
+on:
+  workflow_run:
+    workflows: ["Coupled network"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  map:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: coupled-coupled
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - if: github.event_name == 'workflow_dispatch'
+        run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 6 96 result.json 0 diverse seed-bank dormancy storage 0.05 organic 0.5 exposure control microbes coupled
+      - run: node evaluation/dawn-parameter-lab-v1/ecosystem-map.mjs result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecosystem-map
+          path: docs/ecosystem/index.html
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/ecosystem/index.html
+          git diff --cached --quiet || (git commit -m "Publish validated ecosystem map" && git pull --rebase && git push)
