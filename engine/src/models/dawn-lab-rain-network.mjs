@@ -1,3 +1,5 @@
+import {coupledNutrientStep} from './dawn-lab-coupled-nutrients.mjs';
+import {microbialCycleStep} from './dawn-lab-microbial-cycle.mjs';
 import {nutrientCycleStep} from './dawn-lab-nutrient-cycle.mjs';
 import {humusWaterCapacity,resizeSoilWater} from './dawn-lab-humus-water.mjs';
 import {organicCycleStep} from './dawn-lab-organic-cycle.mjs';
@@ -36,7 +38,13 @@ export function rainNetworkStep(nodes,edges,dt){
  const plants=guilds.map(p=>({...p,access:p.rootDepth?rootGroundwaterUptake({...x,soilParams:{...params,rootDepth:p.rootDepth,rootAccess:1,vegetationCover:1}},0,dt).weight:0}));
  const ratios={N:.025,P:.002};
  if(nutrients&&!organic)throw Error('nutrients require carbon state');
- const growthLimit=nutrients?gains=>{const demand=gains.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0);return demand?Math.min(1,nutrients.N.mineral/(demand*ratios.N),nutrients.P.mineral/(demand*ratios.P)):1;}:undefined;
+ const coupled=x.coupledNutrients;
+ if(coupled&&(!organic||nutrients))throw Error('exclusive coupled mode');
+ const capacity=params.capacity??100;
+ const mode=x.organicParams?.moistureMode??'end';
+ const exposure=Math.min(1,Math.max(0,(x.capillary&&x.capillaryMaxStep!==undefined?moistureIntegral/dt:(x.soil.soil+prePlantMoisture)/2)/capacity));
+ let coupledObservation;
+ const growthLimit=coupled? (gains,losses)=>{const plantDemand=gains.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0);const plantDeath=Math.min(coupled.plant,losses.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0));const moisture=exposure;const m=microbialCycleStep({detritus:coupled.detritus.C,microbes:coupled.microbes},{litter:plantDeath,moisture,dt});coupledObservation=coupledNutrientStep(coupled,{plantDemand,plantDeath,microbialDeath:m.death,consumption:m.consumed,humification:.2,humusDecayFraction:-Math.expm1(-.02*moisture*dt)});return plantDemand?Math.min(1,coupledObservation.assimilation/plantDemand):1;}:nutrients?gains=>{const demand=gains.reduce((a,g,i)=>a+g*plants[i].carbonDensity,0);return demand?Math.min(1,nutrients.N.mineral/(demand*ratios.N),nutrients.P.mineral/(demand*ratios.P)):1;}:undefined;
  const result=plantCompetitionStep(plants,{growthLimit,soilWater:z.state.soil,groundWater:x.ground/scale,pet,dt,seedMoisture:z.state.soil/(params.capacity??100)});
  z.state.soil=Math.min(result.soilWater,params.capacity??100);
  z.state.surface+=result.soilWater-z.state.soil;
@@ -50,10 +58,8 @@ export function rainNetworkStep(nodes,edges,dt){
  if(Math.abs(live-organic.live)>1e-9)throw Error('live carbon mismatch');
  const litter=guilds.reduce((a,p)=>a+p.loss*density(p),0);
  const assimilation=guilds.reduce((a,p,i)=>a+Math.max(0,p.cover-plants[i].cover+p.loss)*density(p),0);
- const capacity=params.capacity??100;
- const mode=x.organicParams?.moistureMode??'end';
  const moisture=mode==='exposure'?Math.min(1,Math.max(0,(x.capillary&&x.capillaryMaxStep!==undefined?moistureIntegral/dt:(x.soil.soil+prePlantMoisture)/2)/capacity)):z.state.soil/capacity;
- organicObservation=organicCycleStep(organic,{...x.organicParams,assimilation,litter,moisture,dt});
+ organicObservation=coupledObservation?{...coupledObservation,state:{live:coupledObservation.state.plant,detritus:coupledObservation.state.detritus.C,humus:coupledObservation.state.humus.C,microbes:coupledObservation.state.microbes}}:organicCycleStep(organic,{...x.organicParams,assimilation,litter,moisture,dt});
  if(nutrients){
  // Only respired carbon releases nutrients; stabilized organic matter retains them.
  const mineralizedFraction=organic.detritus+organic.humus+litter>0?organicObservation.respiration/(organic.detritus+organic.humus+litter):0;
@@ -67,7 +73,7 @@ export function rainNetworkStep(nodes,edges,dt){
  const overflow=Math.max(0,z.state.surface-50);z.state.surface-=overflow;const q=(z.runoff??0)+overflow;
  rain+=x.rain*area*1000*dt;landEvap+=z.evaporation*scale;et+=z.et*scale;soilEvaporation+=z.soilEvaporation*scale;transpiration+=z.transpiration*scale;drain+=z.drained*scale;runoff+=q*scale;
  const vegetation=x.vegetationDynamics?waterVegetationStep(params.vegetationCover??0,z.transpiration,params.pet??600,dt,{...x.vegetationDynamics,seedMoisture:z.state.soil/(params.capacity??100)}):null;
- return {...x,...(x.humusWater?{soilParams:baseSoilParams,effectiveCapacity:params.capacity}:{}),...(organicObservation?{organic,organicObservation}:{}),...(nutrientObservation?{nutrients,nutrientObservation}:{}),...(competing?{plantGuilds:guilds}:{}),...(vegetation?{soilParams:{...x.soilParams,vegetationCover:vegetation.cover},vegetationObservation:vegetation}:{}),soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
+ return {...x,...(x.humusWater?{soilParams:baseSoilParams,effectiveCapacity:params.capacity}:{}),...(organicObservation?{organic,organicObservation}:{}),...(coupledObservation?{coupledNutrients:coupledObservation.state}:{}),...(nutrientObservation?{nutrients,nutrientObservation}:{}),...(competing?{plantGuilds:guilds}:{}),...(vegetation?{soilParams:{...x.soilParams,vegetationCover:vegetation.cover},vegetationObservation:vegetation}:{}),soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
  });
  const z=distributedNetworkStep(next,edges,dt,{bounded:true});
  return {...z,rain,landEvap,et,soilEvaporation,transpiration,rootGroundwater,drain,runoff,capillary,residual:sum(nodes)+rain-landEvap-et-z.evap-z.outlet-sum(z.state)};
