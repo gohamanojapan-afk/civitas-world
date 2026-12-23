@@ -11,3 +11,19 @@ export function soilWaterStep(s,p,dt){
  const state={surface,soil,ground};
  return {state,input,infiltrated,evaporation,et,drained,out,residual:s.surface+s.soil+s.ground+input-surface-soil-ground-evaporation-et-out};
 }
+
+// Refined wrapper: bounded surface storage, explicit runoff, fixed maximum internal step.
+// Overflow occurs after each internal flux step; rain rate held constant within caller step.
+export function refinedSoilWaterStep(s,p,dt){
+ const {surfaceCapacity=50,maxStep=1/3072,...base}=p;
+ if(!Number.isFinite(dt)||dt<=0||!Number.isFinite(maxStep)||maxStep<=0||!Number.isFinite(surfaceCapacity)||surfaceCapacity<0)throw RangeError('refinement inputs');
+ const n=Math.ceil(dt/maxStep),h=dt/n;
+ if(n>1000000)throw RangeError('too many substeps');
+ let state={...s},tot={input:0,infiltrated:0,evaporation:0,et:0,drained:0,out:0,runoff:0};
+ for(let i=0;i<n;i++){
+  const z=soilWaterStep(state,base,h);state=z.state;
+  const runoff=Math.max(0,state.surface-surfaceCapacity);state.surface-=runoff;
+  for(const k of Object.keys(tot))tot[k]+=k==='runoff'?runoff:z[k];
+ }
+ return {state,...tot,residual:s.surface+s.soil+s.ground+tot.input-state.surface-state.soil-state.ground-tot.evaporation-tot.et-tot.out-tot.runoff};
+}
