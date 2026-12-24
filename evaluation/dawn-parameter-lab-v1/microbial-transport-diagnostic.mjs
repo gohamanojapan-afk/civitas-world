@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {loadFixedScenarioGeography} from '../../controller/prototype-simulation.mjs';
+import {auditHydroGeography} from '../../engine/src/models/dawn-lab-hydro-geography.mjs';
+import {regionalGeometry,regionalGroundStep} from '../../engine/src/models/dawn-lab-regional-geometry.mjs';
+const scope=JSON.parse(await readFile(new URL('../../world/scenarios/nile-sahara-scope-v2.json',import.meta.url),'utf8'));
+const {rows,edges:adj,summary}=auditHydroGeography(await loadFixedScenarioGeography(),scope);
+const by=new Map(rows.map(r=>[r.id,r]));
+const distance=(a,b)=>{const rad=Math.PI/180,p=a.lat*rad,q=b.lat*rad,h=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b.lon-a.lon)*rad/2)**2;return 6371000*2*Math.asin(Math.sqrt(Math.min(1,h)));};
+// SI area, elevation and depth. Uniform provisional aquifer; no inferred lithology.
+const nodes=rows.map(r=>({id:r.id,area:r.landAreaKm2*1e6,elevation:r.terrain?.elevationM,thickness:30,yield:.1,conductivity:1000,outlet:null}));
+const links=adj.map(([a,b])=>({a,b,distance:distance(by.get(a),by.get(b)),width:Math.sqrt(Math.min(by.get(a).landAreaKm2,by.get(b).landAreaKm2)*1e6)}));
+const {geometry,edges}=regionalGeometry(nodes,links);
+const sum=d=>nodes.reduce((a,n)=>a+d[n.id]*n.area,0);
+import {rootWaterStep} from '../../engine/src/models/dawn-lab-root-water.mjs';
+import {strategyCompetitionStep} from '../../engine/src/models/dawn-lab-plant-strategy-competition.mjs';
+import {necromassStep} from '../../engine/src/models/dawn-lab-microbial-necromass.mjs';
+import {autonomousSurvivalStep} from '../../engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+const area=nodes.reduce((a,v)=>a+v.area,0);
+const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'],frames=[];
+const total=s=>{const p=s.plants.p,r=s.resources,b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);return [p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0)+r.co2+r.labileC+b+s.deadC,p.nitrogen+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.phosphorus+r.phosphate+b*.01+s.deadP]};
+
+import {habitatTransport} from '../../engine/src/models/dawn-lab-microbial-habitat-transport.mjs';
+const cases=['deepWetLowMetabolism','deepWetLowMetabolismDormancy','deepWetLowMetabolismDormancySolute','deepWetLowMetabolismDormancyMobile'];
+const test={resources:{labileC:1,ammonium:1,nitrite:0,nitrate:0,phosphate:1},guilds:{decomposer:{active:1,dormant:0}}};
+const empty={resources:{labileC:0,ammonium:0,nitrite:0,nitrate:0,phosphate:0},guilds:{decomposer:{active:0,dormant:0}}};
+const check=habitatTransport(empty,test,{up:.1,down:0,surfaceWater:.1,deepWater:.2,mobile:.2});
+assert.ok(Math.abs(check.surface.guilds.decomposer.active-.1)<1e-12);
+assert.equal(check.surface.resources.labileC,.5);
+assert.equal(check.surface.guilds.decomposer.active+check.deep.guilds.decomposer.active,1);
+
+const sample=[...rows].sort((a,b)=>a.climate.annualPrecipitationMm-b.climate.annualPrecipitationMm);
+const chosen=[0,.5,1].map(q=>sample[Math.round(q*(sample.length-1))]);
+const stock=()=>({plants:{p:{carbon:.01,reserveC:.002,rootC:.004,nitrogen:.0005,phosphorus:.00005}},guilds:Object.fromEntries(names.map(k=>[k,{active:.001,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003,resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:1}});
+const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
+const split=(s,f)=>({plants:Object.fromEntries(Object.entries(s.plants).map(([k,p])=>[k,Object.fromEntries(Object.entries(p).map(([a,v])=>[a,v*f]))])),guilds:Object.fromEntries(Object.entries(s.guilds).map(([k,g])=>[k,{active:g.active*f,dormant:g.dormant*f}])),deadC:s.deadC*f,deadN:s.deadN*f,deadP:s.deadP*f,resources:Object.fromEntries(Object.entries(s.resources).map(([k,v])=>[k,v*f]))});
+for(const n of [384,768])for(const r of chosen)for(const mode of cases){
+ const dt=1/n,g=geometry[r.id],deep=mode.startsWith('deep'),base=stock();
+ if(mode==='moreN'){base.resources.ammonium+=.003;base.resources.n2-=.003;}if(mode==='moreP'){base.resources.phosphate+=base.deadP;base.deadP=0;}if(mode==='moreC'){base.resources.labileC+=.01;base.deadC-=.01;}let s={...split(base,deep?.8:1),water:{surface:.02,deep:.3,runoff:0,vapor:0}},sub=deep?split(base,.2):null;
+ // All plants remain at surface; only microbial and chemical inventories are partitioned.
+ if(deep){s.plants=base.plants;sub.plants={p:Object.fromEntries(Object.keys(base.plants.p).map(k=>[k,0]))};}
+ const totals=()=>total(s).map((v,k)=>v+(sub?total(sub)[k]:0)),initial=totals();let rain=0,err=0,werr=0,downC=0,upC=0;
+ const flux={released:0,death:0,growth:0,maintenance:0,unmet:0,moisture:0,dormant:0,ammonium:0,phosphate:0,labile:0};
+ function biology(x,moisture,below=false){
+  const h=necromassStep(x,{dt,moisture,rate:mode==='fastHydrolysis'?80:20});
+  const m=autonomousSurvivalStep(h.state,{dt,...((mode==='slowMaintenance'||(below&&mode.includes('LowMetabolism')))?{activeMaintenance:.005,dormantMaintenance:.00025}:{}),...(mode==='slowMortality'?{activeMortality:.0125,dormantMortality:.00125,starvationMortality:.5}:{}),...(mode==='noDormancy'?{enterRate:0}:{} ),...((mode==='dryDormancy'||mode.includes('Dormancy'))?{environmentStress:1-moisture}:{})});
+  const y=strategyCompetitionStep(m.state,{dt,maintenance:m.maintenance,moisture,scaleBids:true}).state;
+  flux.released+=h.released.C;flux.death+=Object.values(m.deadByGuild).reduce((a,v)=>a+v,0);flux.growth+=biomass(y)-biomass(m.state);
+  for(const a of m.maintenance){flux.maintenance+=a.supplied;flux.unmet+=a.unmet;}
+  flux.moisture+=moisture*dt;flux.dormant+=Object.values(y.guilds).reduce((a,v)=>a+v.dormant,0)*dt;flux.ammonium+=y.resources.ammonium*dt;flux.phosphate+=y.resources.phosphate*dt;flux.labile+=y.resources.labileC*dt;
+  return y;
+ }
+ for(let i=0;i<10*n;i++){
+  const input=r.climate.annualPrecipitationMm*.001*dt*(i%n>=n/2&&i%n<3*n/4?4:0);rain+=input;
+  const before=s.water;const z=rootWaterStep(s,{dt,rain:input,traits:{p:{rootTarget:.4}},surfaceCapacity:.1,deepCapacity:g.deepCapacity,percolation:1,demandRate:4,evaporationRate:.5,transmission:.7,simultaneous:true,infiltrationMode:'bounded',hydrology:{...g,capillaryRate:.1,capillaryLength:.5}});
+  s=z.state;const p=s.plants.p,assimilation=Math.min(s.resources.co2,p.carbon*.8*dt*z.moisture.p);s.resources={...s.resources,co2:s.resources.co2-assimilation,oxygen:.003};p.reserveC+=assimilation;
+  const moisture=mode==='wetActivity'?1:Math.min(1,(mode==='postWater'?s.water.surface:z.preUptakeSurface)/.05);
+  if(sub&&(mode.endsWith('Solute')||mode.endsWith('Mobile'))){
+   const t=habitatTransport(s,sub,{down:z.infiltration,up:z.capillary,surfaceWater:before.surface+input,deepWater:before.deep+z.infiltration,mobile:mode.endsWith('Mobile')?.1:0});
+   s=t.surface;sub=t.deep;downC+=t.downC;upC+=t.upC;
+  }
+  s=biology(s,moisture);
+  if(sub){sub.resources.oxygen=.0003;sub=biology(sub,mode.includes('Wet')?(s.water.deep>0?1:0):Math.min(1,s.water.deep/g.deepCapacity),true);}
+  err=Math.max(err,...totals().map((v,k)=>Math.abs(v-initial[k])));werr=Math.max(werr,Math.abs(Object.values(s.water).reduce((a,v)=>a+v,0)-.32-rain));
+ }
+ assert.ok(err<1e-10&&werr<1e-10);console.log(JSON.stringify({n,id:r.id,rain:r.climate.annualPrecipitationMm,mode,biomass:biomass(s)+(sub?biomass(sub):0),deep:sub?biomass(sub):0,litter:s.deadC+(sub?.deadC??0),flux,err,werr,downC,upC}));
+}
