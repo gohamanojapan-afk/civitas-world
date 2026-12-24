@@ -6,7 +6,8 @@ const n=Number(process.env.RESOLUTION||384),dt=1/n,k=Number(process.env.GRID||4)
 const base={escapeScale:.0003,refugeFraction:.5,switchScale:2,carrionHalfSaturation:.0001,scavengerHalfSaturation:1e-5,scavengerMaintenance:.3,mineralHalfSaturation:.001};
 const warm=initialLocal(),step=prepareLocalStepper(dt,[.2,.6],base);
 for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>12000)throw Error('warm budget');}
-const ts=Array.from({length:k*k},()=>structuredClone(warm)),edges=[],offers={offer:0},react=prepareLocalStepper(dt,[.2,.6],{...base,boundaryHunt:offers});
+const strip=process.env.STRIP==='1',rows=strip?1:k;
+const ts=Array.from({length:k*rows},()=>structuredClone(warm)),edges=[],offers={offer:0},react=prepareLocalStepper(dt,[.2,.6],{...base,boundaryHunt:offers});
 for(let i=0;i<ts.length;i++){if(i%k<k-1)edges.push([i,i+1]);if(i+k<ts.length)edges.push([i,i+k]);}
 const avg=()=>ts.reduce((a,s)=>localTotals(s).map((x,j)=>a[j]+x/ts.length),[0,0,0]),before=avg(),series=[],log={cost:0,depart:0,predatorDepart:0,encounter:0};let max=0,warn=false;
 const forecast=500+ts.length*n*years*.008,t=performance.now();
@@ -18,4 +19,4 @@ for(let i=0;i<years*n;i++){
  if((i+1)%n===0){const halves=[0,1].map(h=>['grazer','predator','scavenger'].map(g=>ts.reduce((a,s,j)=>{const f=Math.max(0,Math.min(1,k/2-j%k));return a+s[g].body*(h?1-f:f)*2/ts.length;},0)));series.push({year:(i+1)/n,halves});}
  const elapsed=performance.now()-t;if(elapsed>forecast*1.5&&!warn){warn=true;console.log({warning:elapsed,forecast});}if(elapsed>forecast*2||performance.now()-start>12000){console.error({i,k,mode,max,series});throw Error('budget');}
 }
-console.log(JSON.stringify({n,k,mode,D,resourceBias,matchedBudget,years,repeat,series,log,max,ms:performance.now()-start}));
+console.log(JSON.stringify({n,k,mode,D,resourceBias,matchedBudget,years,repeat,strip,series,log,max,ms:performance.now()-start}));
