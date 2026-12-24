@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/microbial-private-fixation.yml'
+      - 'engine/src/models/dawn-lab-microbial-private-fixation.mjs'
   workflow_dispatch:
 jobs:
   test:
