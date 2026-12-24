@@ -78,3 +78,10 @@ for(const scenario of ['mixed','independent-layout']){
  assert.deepEqual(a.initialTotal,b.initialTotal);assert.ok(Object.values(a.migrationFlux).every(v=>v===0));assert.ok(Object.values(b.migrationFlux).every(v=>v>0));
  console.log(JSON.stringify({migrationPilot:scenario,flux:b.migrationFlux,control:a.history,connected:b.history,maxCNP:b.maxGlobal,water:b.waterError,ms:[a.ms,b.ms]}));
 }
+
+// Diagnose collapse without forcing persistence or changing coefficients.
+for(const [arm,extra] of [['no-feeding',{landGrazing:false,waterGrazing:false}],['no-land-feeding',{landGrazing:false}],['no-water-feeding',{waterGrazing:false}],['fine',{migration:true}]]){
+ const options={years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:arm==='fine'?2:4,riparian:true,scavengers:true,...extra};
+ const z=run('mixed','both',arm==='fine'?384:96,true,options);
+ console.log(JSON.stringify({collapseDiagnosis:arm,history:z.history,foodFlux:z.foodFlux,groups:z.groups,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
+}
