@@ -1,0 +1,33 @@
+name: Dissolved gas partition
+on:
+  push:
+    paths:
+      - '.github/workflows/dissolved-gas.yml'
+      - 'engine/src/models/dawn-lab-dissolved-gas.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {dissolvedGasStep as step,gasWaterRatio as ratios} from './engine/src/models/dawn-lab-dissolved-gas.mjs';
+          const keys=Object.keys(ratios),initial={N2:.05,O2:.02,CO2:.001,Ar:.001},zero=Object.fromEntries(keys.map(k=>[k,0]));
+          for(const saturation of [.1,.5,.9,.99]){
+            const gasVolume=.135*(1-saturation),waterVolume=.135*saturation;
+            const z=step(initial,zero,{gasVolume,waterVolume,dt:1,rate:365});
+            for(const k of keys)assert.ok(Math.abs(z.water[k]/waterVolume/(z.gas[k]/gasVolume)-ratios[k])<1e-10);
+            console.log(JSON.stringify({saturation,dissolved:z.water}));
+          }
+          let gas=initial,water=zero,maxError=0;
+          for(let i=0;i<19200;i++){
+            const saturation=[.1,.5,.99,1,.5,0][i%6];
+            const z=step(gas,water,{gasVolume:.135*(1-saturation),waterVolume:.135*saturation,dt:1/192});gas=z.gas;water=z.water;
+            for(const k of keys){assert.ok(gas[k]>=0&&water[k]>=0);maxError=Math.max(maxError,Math.abs(gas[k]+water[k]-initial[k]));}
+          }
+          assert.ok(maxError<1e-12);
+          assert.deepEqual(step(initial,zero,{gasVolume:0,waterVolume:.135,dt:1}).water,zero);
+          console.log(JSON.stringify({steps:19200,maxError}));
+          JS
