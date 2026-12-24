@@ -12,8 +12,8 @@ export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,co
  }
  const delta=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,[0,0]]))),log={depart:0,cost:0,hunt:0,predatorDepart:0};
  for(const m of moves){const {i,j,g}=m,a=ts[i][g],q=m.q*Math.min(1,a.body/out[i][g]),e=a.reserve*q/a.body;
- const distance=dist.mean,fee=mode===0?0:costPerKm*(mode===1?distance:Math.max(0,distance-routine)),c=Math.min(e,q*fee);
- delta[i][g][0]-=q;delta[i][g][1]-=e;delta[j][g][0]+=q;delta[j][g][1]+=e-c;ts[i].mineral[0]+=c;log.depart+=q;log.cost+=c;if(g==='predator')log.predatorDepart+=q;
+ const span=2*dist.mean,excess=span?Math.max(0,span-routine)**2/(2*span):0,fee=mode===0?0:costPerKm*(mode===1?dist.mean:excess),c=Math.min(e,q*fee),b=Math.min(q,Math.max(0,q*fee-c));
+ delta[i][g][0]-=q;delta[i][g][1]-=e;delta[j][g][0]+=q-b;delta[j][g][1]+=e-c;ts[i].mineral[0]+=c+b;ts[i].mineral[1]+=.1*b;ts[i].mineral[2]+=.01*b;log.depart+=q;log.cost+=c+b;if(g==='predator')log.predatorDepart+=q;
  }
  for(let i=0;i<ts.length;i++)for(const g of guilds){ts[i][g].body+=delta[i][g][0];ts[i][g].reserve+=delta[i][g][1];}
  // Boundary encounter proxy: only co-directional migrating prey can be eaten.
