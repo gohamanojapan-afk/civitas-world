@@ -5,9 +5,14 @@ export function totals(s){
  const b=s.active+s.dormant+s.dead;
  return [s.co2+b,2*s.h2+2*s.sulfate+2*s.sulfide+3*s.ferric+2*s.ferrous+2*s.water+2*b,2*s.o2+4*s.sulfate+3*s.ferric+2*s.ferrous+s.water+2*s.co2+b,s.sulfate+s.sulfide,s.ferric+s.ferrous,s.n+.1*b,s.p+.01*b,Object.entries(energy).reduce((a,[k,v])=>a+s[k]*v,0)];
 }
-export function anaerobicStep(s,{dt,rate=2,maintenance=10,enter=4,wake=2,dormantActivity=0}){
- const x={...s};let available=0;
- const potential=(x.active+x.dormant*dormantActivity)*rate*dt;
+// Dimensionless water activity is supplied by the environment, not inferred from bulk water.
+export function moistureResponse(aw=1,minimum=.85){
+ if(!Number.isFinite(aw)||aw<0||aw>1||!Number.isFinite(minimum)||minimum<0||minimum>=1)throw new RangeError('water activity');
+ return Math.max(0,(aw-minimum)/(1-minimum));
+}
+export function anaerobicStep(s,{dt,rate=2,maintenance=10,enter=4,wake=2,dormantActivity=0,aw=1,minimumAw=.85,dryDeath=.2}){
+ const x={...s};let available=0;const moisture=moistureResponse(aw,minimumAw),dry=1-moisture;
+ const potential=(x.active+x.dormant*dormantActivity)*rate*dt*moisture;
  // H2 + 2 Fe(OH)3 -> 2 Fe(OH)2 + 2 H2O
  // 4 H2 + H2SO4 -> H2S + 4 H2O
  const reactions={};
@@ -20,9 +25,9 @@ export function anaerobicStep(s,{dt,rate=2,maintenance=10,enter=4,wake=2,dormant
  const fixed=Math.min(x.co2,x.h2/2,x.n/.1,x.p/.01,(available-used)/500);
  x.h2-=2*fixed;x.co2-=fixed;x.water+=fixed;x.active+=fixed;x.n-=.1*fixed;x.p-=.01*fixed;
  x.heat+=available-6*fixed;
- const sleep=x.active*(-Math.expm1(-enter*stress*dt)),awake=x.dormant*(-Math.expm1(-wake*(1-stress)*dt));
+ const sleep=x.active*(-Math.expm1(-enter*Math.max(stress,dry)*dt)),awake=x.dormant*(-Math.expm1(-wake*(1-stress)*moisture*dt));
  x.active+=awake-sleep;x.dormant+=sleep-awake;
- const da=x.active*(-Math.expm1(-(.05+stress)*dt)),dd=x.dormant*(-Math.expm1(-(.005+.05*stress)*dt));
+ const da=x.active*(-Math.expm1(-(.05+stress+dryDeath*dry)*dt)),dd=x.dormant*(-Math.expm1(-(.005+.05*stress+.1*dryDeath*dry)*dt));
  x.active-=da;x.dormant-=dd;x.dead+=da+dd;
- return {state:x,reactions,fixed,used,unmet:demand-used,death:da+dd};
+ return {state:x,reactions,fixed,used,unmet:demand-used,death:da+dd,sleep,awake,moisture};
 }
