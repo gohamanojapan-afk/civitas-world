@@ -15,3 +15,9 @@ jobs:
         with:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/real-regional-ground.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-ground-map
+          path: |
+            regional-ground.geojson
+            regional-ground.html
