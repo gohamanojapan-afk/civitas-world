@@ -1,0 +1,37 @@
+name: Microbial necromass recycling
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-necromass.yml'
+      - 'engine/src/models/dawn-lab-microbial-*.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP+r.phosphate];};
+          let maxError=0,count=0;
+          for(const n of [96,192,384])for(const rate of [0,20])for(const moisture of [0,1])for(const active of [0,.01]){
+            let s={resources:{oxygen:1,labileC:0,ammonium:0,nitrite:0,nitrate:0,co2:.1,n2:0,phosphate:0},guilds:Object.fromEntries(names.map(k=>[k,{active:k==='decomposer'?active:.01,dormant:0}])),deadC:.1,deadN:.01,deadP:.001};
+            const initial=total(s);let released=0,growth=0;
+            for(let i=0;i<n;i++){
+              const h=necromassStep(s,{dt:1/n,rate,moisture});released+=h.released.C;
+              const m=autonomousSurvivalStep(h.state,{dt:1/n}),z=growthBudgetStep(m.state,{dt:1/n,maintenance:m.maintenance});s=z.state;growth+=z.growth.decomposer;
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxError<1e-10&&Object.values(s.resources).every(v=>v>=0&&Number.isFinite(v))&&[s.deadC,s.deadN,s.deadP].every(v=>v>=0));
+            }
+            if(!rate||!moisture||!active){assert.equal(released,0);assert.equal(growth,0);}
+            else {assert.ok(released>0);assert.ok(growth>0);}
+            console.log(JSON.stringify({n,rate,moisture,active,released,growth,deadC:s.deadC,co2:s.resources.co2,maxError}));count++;
+          }
+          console.log(JSON.stringify({count,maxError}));
+          JS
