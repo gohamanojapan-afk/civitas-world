@@ -4,6 +4,8 @@ on:
     paths:
       - 'engine/src/models/dawn-lab-rock-redox.mjs'
       - 'evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs'
+      - 'engine/src/models/dawn-lab-rock-anaerobic.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs'
       - '.github/workflows/rock-redox.yml'
   workflow_dispatch:
 jobs:
@@ -15,3 +17,5 @@ jobs:
         with:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs
+
+      - run: node evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs
