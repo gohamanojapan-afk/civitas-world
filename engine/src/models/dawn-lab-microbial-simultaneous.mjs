@@ -19,14 +19,14 @@ export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation
  for(const k of poolNames){const d=u['dec:'+k][k],fraction=stock[k]?d/stock[k]:0;dec+=d;releaseN+=s.pools[k].N*fraction;releaseP+=s.pools[k].P*fraction;next.pools[k].N*=1-fraction;next.pools[k].P*=1-fraction;next.pools[k].C=rem[k];}
  const aa=u.ammonia.ammonium,nn=u.nitrite.nitrite,zz=u.denitrifier.nitrate,ff=u.fixer.n2,mm=u.solubilizer.mineral+u.solubilizer.sorbed;
  next.ammonium=rem.ammonium+releaseN+ff;next.nitrite=rem.nitrite+aa;next.nitrate=rem.nitrate+nn;next.atmosphere=rem.n2+zz;next.phosphate+=releaseP+mm;
- next.co2+=dec+u.denitrifier.labile+u.fixer.labile+u.solubilizer.labile;next.oxygen=rem.oxygen;
+ next.co2+=u.denitrifier.labile+u.fixer.labile+u.solubilizer.labile;next.oxygen=rem.oxygen;
  if(s.phosphorus)next.phosphorus={mineral:rem.mineral,sorbed:rem.sorbed};
  // Growth uses products of reaction stage, but no growth products are reused.
- // Decomposer/denitrifier growth draws labile carbon; autotrophs draw CO2.
+ // Decomposer growth uses released carbon; denitrifier uses labile carbon; autotrophs use CO2.
  const g=[dec*.4,aa*.08,nn*.04,zz*.08,fixation?2*(b.fixer??0)*moisture*dt*.2:0, s.phosphorus?2*(b.solubilizer??0)*moisture*dt*.2:0];
- const gs={labile:next.pools.labile.C,co2:next.co2,oxygen:next.oxygen,N:next.ammonium,P:next.phosphate};
- const ga=allocate(gs,names.map((id,i)=>({id,demand:{N:g[i]*.1,P:g[i]*.01,...(i===1||i===2?{co2:g[i]}:i>=4?{labile:g[i]*5,oxygen:g[i]*4*o}:{labile:g[i]})}})));
- next.ammonium=ga.remaining.N;next.phosphate=ga.remaining.P;next.co2=ga.remaining.co2;next.oxygen=ga.remaining.oxygen;next.pools.labile.C=ga.remaining.labile;
- for(const row of ga.allocations){const i=names.indexOf(row.id),growth=g[i]*row.fraction,death=(b[row.id]??0)*(-Math.expm1(-mortality*dt));if(i>=4)next.co2+=row.used.labile-growth;next.biomass[row.id]=(b[row.id]??0)-death+growth;next.pools.labile.C+=death;next.pools.labile.N+=death*.1;next.pools.labile.P+=death*.01;}
+ const gs={released:dec,labile:next.pools.labile.C,co2:next.co2,oxygen:next.oxygen,N:next.ammonium,P:next.phosphate};
+ const ga=allocate(gs,names.map((id,i)=>({id,demand:{N:g[i]*.1,P:g[i]*.01,...(i===0?{released:g[i]}:i===1||i===2?{co2:g[i]}:i>=4?{labile:g[i]*5,oxygen:g[i]*4*o}:{labile:g[i]})}})));
+ next.ammonium=ga.remaining.N;next.phosphate=ga.remaining.P;next.co2=ga.remaining.co2+ga.remaining.released;next.oxygen=ga.remaining.oxygen;next.pools.labile.C=ga.remaining.labile;
+ for(const row of ga.allocations){const i=names.indexOf(row.id),growth=g[i]*row.fraction,death=(b[row.id]??0)*(-Math.expm1(-mortality*dt));if(i===0)next.oxygen+=growth*o;if(i>=4)next.co2+=row.used.labile-growth;next.biomass[row.id]=(b[row.id]??0)-death+growth;next.pools.labile.C+=death;next.pools.labile.N+=death*.1;next.pools.labile.P+=death*.01;}
  return {state:next,flux:{decomposition:dec,ammoniaOxidation:aa,nitriteOxidation:nn,denitrification:zz,fixation:ff,mobilized:mm},allocation, growthAllocation:ga};
 }
