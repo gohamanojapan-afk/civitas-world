@@ -3,10 +3,10 @@ import {dynamicSymbioticExchange} from './dawn-lab-symbiotic-dynamic.mjs';
 import {plantUptakeDemand} from './dawn-lab-plant-uptake.mjs';
 import {growthBudgetStep} from './dawn-lab-microbial-growth-budget.mjs';
 import {plantSurvivalStep} from './dawn-lab-plant-survival.mjs';
-export function strategyCompetitionStep(s,{dt,maintenance,rate=.2,moisture=1,targets={},storageBuildCost=0,storageMaintenance=0,scaleBids=false,costs={ammonium:2,nitrate:4,phosphate:5}}){
+export function strategyCompetitionStep(s,{dt,maintenance,rate=.2,moisture=1,targets={},storageBuildCost=0,storageMaintenance=0,scaleBids=false,tradeWidth=0,costs={ammonium:2,nitrate:4,phosphate:5}}){
  const ids=Object.keys(s.plants).sort(),plants={...s.plants},r=s.resources,cost=8;
  const total=ids.reduce((v,id)=>v+plants[id].carbon,0);
- const bids=ids.map(id=>{const p=plants[id],f=scaleBids?Math.max(1e-15,p.carbon/.1):1;return {id,z:dynamicSymbioticExchange({...s,plant:p},{dt,rate:scaleBids?(total?rate*p.carbon/total:0):rate,cost,nitrogenHalf:.001*f,reserveHalf:.01*f})};});
+ const bids=ids.map(id=>{const p=plants[id],f=scaleBids?Math.max(1e-15,p.carbon/.1):1;return {id,z:dynamicSymbioticExchange({...s,plant:p},{dt,rate:scaleBids?(total?rate*p.carbon/total:0):rate,cost,tradeWidth,nitrogenHalf:.001*f,reserveHalf:.01*f})};});
  const cap=rate*s.guilds.fixer.active*dt*r.oxygen/(.001+r.oxygen)*.01/(.01+r.oxygen);
  const a=allocateResources({capacity:cap,n2:r.n2,oxygen:r.oxygen},bids.map(({id,z})=>({id,demand:{capacity:z.nitrogen,n2:z.nitrogen,oxygen:z.nitrogen*cost*32/12}})));
  let fixed=0,paid=0;
