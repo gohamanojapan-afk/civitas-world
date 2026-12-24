@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         resolution: [384, 768]
-        group: [net, gross]
+        group: [diagnostic]
     env:
       RESOLUTION: ${{ matrix.resolution }}
       GROUP: ${{ matrix.group }}
