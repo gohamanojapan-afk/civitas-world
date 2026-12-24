@@ -1,0 +1,27 @@
+name: Local spatial convergence
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/local-spatial-convergence.mjs'
+      - '.github/workflows/local-spatial-convergence.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [384,768]
+        mode: [0,2]
+        eco: ['0','1']
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      MODE: ${{ matrix.mode }}
+      ECO: ${{ matrix.eco }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-spatial-convergence.mjs
