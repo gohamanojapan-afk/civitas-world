@@ -37,6 +37,7 @@ jobs:
           import {basinWaterStep} from './engine/src/models/dawn-lab-basin-water.mjs';
           import {basinFloodplainStep} from './engine/src/models/dawn-lab-basin-floodplain.mjs';
           import {basinSedimentStep} from './engine/src/models/dawn-lab-basin-sediment.mjs';
+          {const s={water:{surface:.2,deep:0,vapor:0,runoff:0},plants:{}};const run=n=>{let a=s;for(let i=0;i<n;i++)a=rootWaterStep(a,{dt:1/n,rain:.4/n,infiltrationMode:'continuous',surfaceCapacity:2}).state;return a.water;};const a=run(1),b=run(192);assert.ok(Math.abs(a.surface-b.surface)<1e-12);assert.ok(Math.abs(a.deep-b.deep)<1e-12);assert.ok(Math.abs(a.surface+a.deep-.6)<1e-12);}
           const seed=.1,patchy=true,mode='baseline';
           function initialTile(){
             let s={water:{surface:.2,deep:1,vapor:0,runoff:0},plants:Object.fromEntries(['low','tall','storage','deep','leaf'].map(k=>[k,plant(seed/5)])),guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03+.12*(1-seed),deadN:.003+.005*(1-seed),deadP:.0003+.002*(1-seed),resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:0}};
