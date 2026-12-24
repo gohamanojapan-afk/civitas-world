@@ -379,3 +379,19 @@ Goal: autonomous material cycling, no enforced survival or coexistence. Retain e
 - h2: local soil gas inventories and conservative exchange with atmosphere; moisture-dependent pore volume and diffusion, dissolved gases later.
 - h3: couple photosynthesis, respiration, nitrification, denitrification and fixation to gas budgets; simultaneous competing demands; account for water and redox products before claiming full elemental oxygen closure.
 - h4: regional boundary exchange, global scaling, geological burial, weathering and volcanic fluxes; long-term atmospheric evolution without forced 78% N2. Retain water-cycle compartments and W3-49c–g priorities. Modern composition is an optional initial condition, not a target.
+
+## W3-M — Microbial habitats, refugia and niche construction
+
+Goal: emergent persistence and cycling, not enforced survival. Extend W3-49/50 without duplicating existing kernels. Baseline ten-year CI 51535649297: vegetation 16→16.278, microbial C 6→0.680, litter C 30→38.879 gC/m²; microbial resolution sensitivity 23.1% (96→192 steps/year). Synthetic wet season and provisional rates; not ecological calibration.
+
+- W3-M01: diagnose existing active/dormant guilds, maintenance, mortality, substrate accessibility, moisture sampling and nutrient/energy constraints; inspect 384-step CI and compare matched controls, annual and seasonal fluxes.
+- W3-M02: separate surface and deep soil/accessible aquifer habitats; distinguish water storage from habitable pore volume and water potential; partition existing CNP and biomass without duplication; local oxygen/redox and substrate limitations. Test dry-season refugia with matched total initial stocks.
+- W3-M03: conservative transport of dissolved substrates and suspended microbes with actual water flux, attachment/detachment and filtration; upward transport only where physically supported; test recolonization without spontaneous seeding.
+- W3-M04: EPS/biofilm stock, carbon and energy costs, degradation, bound water and evaporation effects; compare investment strategies without mandatory protection or invented water.
+- W3-M05: rhizosphere and mycorrhiza, reuse W3-49c/d exudation and exchange kernels; explicit host costs and spatial access; compare with non-host controls.
+- W3-M06: phototrophic biocrusts, light and water budgets, soil aggregation and erosion; allow crust-specific infiltration effects in either direction.
+- W3-M07: rock pores and fracture habitats, low-energy anaerobic metabolism, finite electron donors/acceptors (H2, Fe, S etc.), redox and gas ledgers; no free chemical energy; link to geological weathering later.
+- W3-M08: animal gut/skin habitats, host resource budgets, excretion and dispersal; defer until animal model integration.
+- W3-M09: regional 457-tile integration, 10/100/1000-year milestone tests only after short controls; drought/recovery, seasonal stability, spatial extinction and recolonization, maps of habitat-specific active/dormant biomass, EPS and fluxes.
+
+Acceptance gates: finite nonnegative stocks, explicit boundary fluxes, C/N/P/water conservation (and redox/gas budgets as introduced), matched initial inventories, timestep refinement with absolute and relative errors, no forced population floor or artificial recolonization. Separate numerical convergence from ecological equilibrium; report provisional parameters and compare habitat-free controls. Use small synthetic tests first, regional tests at milestones. Long geological integration is downstream, not a prerequisite for surface ecology.
