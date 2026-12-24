@@ -278,3 +278,9 @@ ESA CCI Biomass v7（地上木質C）、MOD17A3HGF v6.1 NPP、MOD15A2H v6.1 LAI�
 - ec06bd9, c11436a: 旧捕食応答の相互干渉を現行炭素密度へ移植（分母 b+K+I*a、I=1は暫定無次元係数、旧30の直移植ではない）。陸上採食の低密度アクセスを追加の stock/(stock+K) で制限。既存W3 energyDemographyと摂食上限を維持。既定値は旧挙動。
 - [4de3567](https://github.com/gohamanojapan-afk/civitas-world/commit/4de3567beac4f8fe8654894ef8d7375f35d07a07): 混在・独立転置それぞれ10年、同初期総CNPのcontrol/access/interference/combined/fine（96×4、細384×2）を追加。保存検証は既存run、年次履歴を出力。CI未確認、定量結果未取得。固定holdout未変更・未実行。
 - 根/種子再生、動物備蓄（移動・捕食・死亡時の保存を含む）、全餌共通予算、腐肉分離は未実装。riparianの予算引数のみ追加し未接続。次回CI確認後にこれらを独立pulseで実装する。生存強制なし。
+
+
+### ECO-002/004/005 再利用第二段階
+- 2d67a34,40e3386: 旧regenerationの根・種子からの移送と新規地上部成長の25%根/5%種子配分をopt-in実装。CNP植物総量を保持、種子Cを台帳に追加。種子死亡・休眠・根維持費の独立検証は未完。
+- 4def980: 既存energyDemographyを用いた独立consumerBudget、全餌比例配分上限、60日備蓄、死体CNP台帳を追加。ネットワーク未接続、移動/捕食時の備蓄移送、腐肉分解と腐肉食は次工程。酸素制限下の未使用備蓄と死亡時配分は要監査。
+- d02a7c5: 根種子pulse、2餌/半期飢餓96/384/768のCNP保存pulse、10年両配置の同初期量再生on/offと細刻み比較。CI未確認、結果未取得。前回CI 51666460903は確認時実行中。holdout不変、未実行。
