@@ -12,7 +12,7 @@ export function basinFloodplainStep(tiles,channel,pond,geometry,{dt,enabled=true
  for(const id of Object.keys(next).sort()){
  const s=next[id],v=p[id];if(!Number.isFinite(v)||v<0)throw RangeError('pond stock');
  exposure[id]=v/(v+.05);
- const q=Math.min(v*-Math.expm1(-3*dt),Math.max(0,2-s.water.deep));p[id]-=q;s.water.deep+=q;recharge+=q;
+ const q=Math.min(v*-Math.expm1(-3*(geometry[id].conductivity??1)*dt),Math.max(0,(geometry[id].deepCapacity??2)-s.water.deep));p[id]-=q;s.water.deep+=q;recharge+=q;
  const d=p[id]*-Math.expm1(-4*dt);p[id]-=d;incoming[id]=d;drain+=d;
  if(stress&&exposure[id]>0){s.plants=structuredClone(s.plants);const f=-Math.expm1(-.5*exposure[id]*dt);for(const a of Object.values(s.plants)){for(const k of ['carbon','reserveC','supportC','rootC','nitrogen','phosphorus']){const x=(a[k]??0)*f;a[k]=(a[k]??0)-x;const pool=k==='nitrogen'?'deadN':k==='phosphorus'?'deadP':'deadC';s[pool]+=x;if(pool==='deadC')lossC+=x;}}}
  }
