@@ -5,7 +5,7 @@ export function plantSurvivalStep(s,{dt,maintenanceRate=.1,baseMortality=.02,sta
  const support=p.supportC??0,root=p.rootC??0;
  const demand=(p.carbon+support+root)*(maintenanceRate+storageMaintenance*reserveTarget)*dt,resp=Math.min(p.reserveC,demand),stress=demand?1-resp/demand:0;
  const f=-Math.expm1(-(baseMortality+starvationMortality*stress)*dt);
- const litter={C:(p.carbon+support+p.reserveC-resp)*f,N:p.nitrogen*f,P:p.phosphorus*f};
+ const litter={C:(p.carbon+support+root+p.reserveC-resp)*f,N:p.nitrogen*f,P:p.phosphorus*f};
  const carbon=p.carbon*(1-f),reserve=(p.reserveC-resp)*(1-f),nitrogen=p.nitrogen*(1-f),phosphorus=p.phosphorus*(1-f);
  const growth=Math.min(Math.max(0,reserve-reserveTarget*carbon)/(1+storageBuildCost*reserveTarget),Math.max(0,plantCN*nitrogen-carbon),Math.max(0,plantCP*phosphorus-carbon),carbon*growthRate*dt);
  const buildResp=growth*storageBuildCost*reserveTarget;
