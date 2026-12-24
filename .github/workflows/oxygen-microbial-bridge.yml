@@ -4,6 +4,9 @@ on:
     paths:
       - '.github/workflows/oxygen-microbial-bridge.yml'
       - 'engine/src/models/dawn-lab-oxygen-microbial-bridge.mjs'
+      - 'engine/src/models/dawn-lab-oxygen-coupled.mjs'
+      - 'engine/src/models/dawn-lab-oxygen-competition.mjs'
+      - 'engine/src/models/dawn-lab-microbial-simultaneous.mjs'
   workflow_dispatch:
 jobs:
   test:
