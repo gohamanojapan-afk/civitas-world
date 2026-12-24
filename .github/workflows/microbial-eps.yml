@@ -4,6 +4,7 @@ on:
     paths:
       - 'engine/src/models/dawn-lab-microbial-eps.mjs'
       - 'evaluation/dawn-parameter-lab-v1/microbial-eps-test.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/microbial-eps-carbon-test.mjs'
       - '.github/workflows/microbial-eps.yml'
   workflow_dispatch:
 jobs:
@@ -15,3 +16,5 @@ jobs:
         with:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/microbial-eps-test.mjs
+
+      - run: node evaluation/dawn-parameter-lab-v1/microbial-eps-carbon-test.mjs
