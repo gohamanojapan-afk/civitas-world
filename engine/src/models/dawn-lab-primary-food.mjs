@@ -6,7 +6,7 @@ import {energyDemography} from './dawn-lab-energy.mjs';
 export const phytoN=.1,phytoP=.01,animalN=.1,animalP=.01,energyPerC=39e6;
 export function foodTotals(s){
  const p=s.phyto??{body:0,reserve:0},a=s.grazer??{body:0};
- return [p.body+p.reserve+a.body,p.body*phytoN+a.body*animalN,p.body*phytoP+a.body*animalP];
+ return [p.body+p.reserve+a.body+(s.predator?.body??0),p.body*phytoN+(a.body+(s.predator?.body??0))*animalN,p.body*phytoP+(a.body+(s.predator?.body??0))*animalP];
 }
 const oPerC=31.9988/12.011;
 export function primaryStep(s,{dt,volume,area,surface,temp,light,mixedDepth=Infinity}){
@@ -69,3 +69,13 @@ export function seedFood(soil,habitat,{producer=false}={}){
   soil.guilds.decomposer.active-=.00005;habitat.guilds.decomposer.active+=.00005;
  }
 }
+
+// One higher trophic guild: fish in water, carnivore on land.
+export function predatorStep(s,{dt,temp,wet=true}){
+ const a=s.predator.body,b=s.grazer.body,r=s.resources,h=dt*2**((temp-20)/10);
+ const food=wet?Math.min(b,a*4*h*b/(b+.0001),r.oxygen/oPerC):0;
+ const z=energyDemography({animals:a,reserve:0,foodEnergy:food,foodN:food*animalN},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},h);
+ const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
+ return {state:{...s,predator:{body:z.animals},grazer:{body:b-food},resources:{...r,co2:r.co2+resp,oxygen:Math.max(0,r.oxygen-oxygen),ammonium:r.ammonium+(food-z.births)*animalN,phosphate:r.phosphate+(food-z.births)*animalP},deadC:s.deadC+z.deaths,deadN:s.deadN+z.deaths*animalN,deadP:s.deadP+z.deaths*animalP},food,births:z.births,deaths:z.deaths,resp,oxygen,heat:resp*energyPerC,energyResidual:z.energyResidual*energyPerC};
+}
+export function seedPredator(soil,habitat){const body=.000005;soil.deadC-=body;soil.deadN-=body*animalN;soil.deadP-=body*animalP;habitat.predator={body};}
