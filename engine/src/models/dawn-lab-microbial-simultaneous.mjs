@@ -1,16 +1,16 @@
 import {allocateResources as allocate} from './dawn-lab-resource-allocation.mjs';
 import {poolNames} from './dawn-lab-organic-pools.mjs';
 // Experimental two-stage kernel; elemental kg/m2, oxygen kg O2/m2.
-export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation=true,plantGrowthDemand=0}={}){
+export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation=true,plantGrowthDemand=0,oxygenActivity=s.oxygen}={}){
  const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'], b=s.biomass, sat=(x,h)=>x/(h+x), o=32/12;
- if(![dt,moisture,mortality,plantGrowthDemand,...names.map(k=>b[k]??0)].every(x=>Number.isFinite(x)&&x>=0)||!dt||moisture>1)throw RangeError('inputs');
+ if(![dt,moisture,mortality,plantGrowthDemand,oxygenActivity,...names.map(k=>b[k]??0)].every(x=>Number.isFinite(x)&&x>=0)||!dt||moisture>1)throw RangeError('inputs');
  const next={...s,biomass:{...b},pools:Object.fromEntries(poolNames.map(k=>[k,{...s.pools[k]}]))};
  const stock={...Object.fromEntries(poolNames.map(k=>[k,s.pools[k].C])),oxygen:s.oxygen,ammonium:s.ammonium,nitrite:s.nitrite,nitrate:s.nitrate,n2:s.atmosphere,mineral:s.phosphorus?.mineral??0,sorbed:s.phosphorus?.sorbed??0};
  const req=[],add=(id,demand)=>req.push({id,demand});
  for(const [i,k] of poolNames.entries()){const d=[8,2,.1,.001][i]*(b.decomposer??0)*moisture*sat(stock[k],.01)*dt;add('dec:'+k,{[k]:d,oxygen:d*o});}
- const a=20*(b.ammonia??0)*moisture*sat(s.ammonium,.001)*dt,n=20*(b.nitrite??0)*moisture*sat(s.nitrite,.001)*dt,z=20*(b.denitrifier??0)*moisture*sat(s.nitrate,.001)*sat(stock.labile,.01)*.001/(.001+s.oxygen)*dt;
+ const a=20*(b.ammonia??0)*moisture*sat(s.ammonium,.001)*dt,n=20*(b.nitrite??0)*moisture*sat(s.nitrite,.001)*dt,z=20*(b.denitrifier??0)*moisture*sat(s.nitrate,.001)*sat(stock.labile,.01)*.001/(.001+oxygenActivity)*dt;
  add('ammonia',{ammonium:a,oxygen:a*48/14});add('nitrite',{nitrite:n,oxygen:n*16/14});add('denitrifier',{nitrate:z,labile:z*15/14});
- const f=fixation?2*(b.fixer??0)*moisture*sat(s.oxygen,.001)*.01/(.01+s.oxygen)*dt/(1+s.ammonium/.001):0;
+ const f=fixation?2*(b.fixer??0)*moisture*sat(oxygenActivity,.001)*.01/(.01+oxygenActivity)*dt/(1+s.ammonium/.001):0;
  add('fixer',{n2:f,labile:f*6,oxygen:f*6*o});
  const accessible=stock.sorbed+.1*stock.mineral,m=2*(b.solubilizer??0)*moisture*dt*sat(accessible,.01)/(1+s.phosphate/.001),mf=accessible?.1*stock.mineral/accessible:0;
  add('solubilizer',{mineral:m*mf,sorbed:m*(1-mf),labile:m*10,oxygen:m*10*o});
