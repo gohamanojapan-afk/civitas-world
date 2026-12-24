@@ -23,3 +23,15 @@ export function biocrustRefined(s,opts,{maxDt=1/3072,symmetric=true}={}){
  }
  return {state,gross,cost};
 }
+
+export function biocrustAdaptive(s,opts,{tol=1e-3,maxDepth=10}={}){
+ let calls=0,limited=0;
+ const step=(s,o)=>{calls++;return biocrustStep(s,{...o,symmetric:true});};
+ function solve(s,o,depth){
+  const a=step(s,o),half={...o,dt:o.dt/2,rain:o.rain/2},b=step(s,half),c=step(b.state,half);
+  const err=Math.max(...['water','biomass','eps','co2','runoff','vapor','exported'].map(k=>Math.abs(a.state[k]-c.state[k])/(1e-6+Math.max(Math.abs(a.state[k]-s[k]),Math.abs(c.state[k]-s[k])))));
+  if(err<=tol||depth===maxDepth){if(err>tol)limited++;return {state:c.state,gross:b.gross+c.gross,cost:b.cost+c.cost};}
+  const l=solve(s,half,depth+1),h=solve(l.state,half,depth+1);return {state:h.state,gross:l.gross+h.gross,cost:l.cost+h.cost};
+ }
+ return {...solve(s,opts,0),calls,limited};
+}
