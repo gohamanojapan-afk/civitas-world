@@ -29,7 +29,7 @@ export function implicitUptake(m,vdt,h){
  const remaining=b>=0?2*m*h/(disc+b):(disc-b)/2;
  return Math.max(0,Math.min(m,m-remaining));
 }
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0,implicitMineral=false,migrationFractions=null,predatorRate=4,predatorInterference=1,predatorMaintenance=.7,predatorIntake=2,predatorBirth=2,simplePredation=false}={}){
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0,implicitMineral=false,migrationFractions=null,predatorRate=4,predatorInterference=1,predatorMaintenance=.7,predatorIntake=2,predatorBirth=2,simplePredation=false,boundaryHunt=null}={}){
  const mineralBefore=s.mineral[0];
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
@@ -49,7 +49,7 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=t
  };
  const plantOffer=Math.min(p.carbon,s.grazer.body*forageRate*dt*wet*p.carbon/(p.carbon+.001)),pf=plantOffer/(p.carbon+p.rootC+p.seedC||1);
  feed('grazer',[[plantOffer,p.nitrogen*pf,p.phosphorus*pf]],[plantTake]);
- const prey=s.grazer,preyC=prey.body+prey.reserve,accessible=preyC*(1-refugeFraction),escape=escapeScale>0?preyC/(preyC+escapeScale):1,preference=switchScale>0&&(legacyPreference||carrionEnabled&&predation)?(legacyPreference?preyC:accessible)/((legacyPreference?preyC:accessible)+switchScale*s.carcass[0]+1e-30):predation?1:0,preyOffer=predation?Math.min(accessible,s.predator.body*predatorRate*dt*(simplePredation?preyC/.001:accessible/(accessible+.0001+predatorInterference*s.predator.body)*escape*preference)):0,f=preyC?preyOffer/preyC:0;
+ const prey=s.grazer,preyC=prey.body+prey.reserve,accessible=preyC*(1-refugeFraction),escape=escapeScale>0?preyC/(preyC+escapeScale):1,preference=switchScale>0&&(legacyPreference||carrionEnabled&&predation)?(legacyPreference?preyC:accessible)/((legacyPreference?preyC:accessible)+switchScale*s.carcass[0]+1e-30):predation?1:0,preyOffer=predation?Math.min(accessible,Math.max(0,boundaryHunt?.offer??0)+s.predator.body*predatorRate*dt*(simplePredation?preyC/.001:accessible/(accessible+.0001+predatorInterference*s.predator.body)*escape*preference)):0,f=preyC?preyOffer/preyC:0;
  const stock=s.carcass[0],availability=carrionHalfSaturation>0?stock/(stock+carrionHalfSaturation):1,rawCarr=carrionEnabled?Math.min(stock,s.predator.body*dt*availability*(switchScale>0?1+3*(1-preference):1)):0;
  // Cap predator's combined bids before competition; unused allocation is not reassigned.
  const cap=s.predator.body*predatorIntake*dt,scale=preyOffer+rawCarr?Math.min(1,cap/(preyOffer+rawCarr)):0;
