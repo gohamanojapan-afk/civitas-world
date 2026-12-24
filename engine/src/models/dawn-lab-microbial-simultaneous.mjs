@@ -1,7 +1,7 @@
 import {allocateResources as allocate} from './dawn-lab-resource-allocation.mjs';
 import {poolNames} from './dawn-lab-organic-pools.mjs';
 // Experimental two-stage kernel; elemental kg/m2, oxygen kg O2/m2.
-export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation=true,plantGrowthDemand=0,oxygenActivity=s.oxygen,oxygenBudgets=null}={}){
+export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation=true,plantGrowthDemand=0,oxygenActivity=s.oxygen,oxygenBudgets=null,growthOxygenBudgets=null}={}){
  const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'], b=s.biomass, sat=(x,h)=>x/(h+x), o=32/12;
  if(![dt,moisture,mortality,plantGrowthDemand,oxygenActivity,...names.map(k=>b[k]??0)].every(x=>Number.isFinite(x)&&x>=0)||!dt||moisture>1)throw RangeError('inputs');
  const next={...s,biomass:{...b},pools:Object.fromEntries(poolNames.map(k=>[k,{...s.pools[k]}]))};
@@ -37,9 +37,11 @@ export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation
  const gs={released:dec,labile:next.pools.labile.C,co2:next.co2,oxygen:next.oxygen,N:next.ammonium,P:next.phosphate};
  const plantN=Math.min(next.nitrate,plantGrowthDemand*.025*.5);
  gs.nitrate=next.nitrate;
- const ga=allocate(gs,[...names.map((id,i)=>({id,demand:{N:g[i]*.1,P:g[i]*.01,...(i===0?{released:g[i]}:i===1||i===2?{co2:g[i]}:i>=4?{labile:g[i]*5,oxygen:g[i]*4*o}:{labile:g[i]})}})),{id:'plant',demand:{N:plantGrowthDemand*.025-plantN,nitrate:plantN,P:plantGrowthDemand*.002}}]);
+ const growthRequests=[...names.map((id,i)=>({id,demand:{N:g[i]*.1,P:g[i]*.01,...(i===0?{released:g[i]}:i===1||i===2?{co2:g[i]}:i>=4?{labile:g[i]*5,oxygen:g[i]*4*o}:{labile:g[i]})}})),{id:'plant',demand:{N:plantGrowthDemand*.025-plantN,nitrate:plantN,P:plantGrowthDemand*.002}}];
+ if(growthOxygenBudgets)for(const row of growthRequests){if(!('oxygen' in row.demand))continue;const cap=growthOxygenBudgets[row.id]??0;if(!Number.isFinite(cap)||cap<0)throw RangeError('growth oxygen budget');const fraction=row.demand.oxygen?Math.min(1,cap/row.demand.oxygen):1;for(const k of Object.keys(row.demand))row.demand[k]*=fraction;}
+ const ga=allocate(gs,growthRequests);
  next.nitrate=ga.remaining.nitrate;next.ammonium=ga.remaining.N;next.phosphate=ga.remaining.P;next.co2=ga.remaining.co2+ga.remaining.released;next.oxygen=ga.remaining.oxygen;next.pools.labile.C=ga.remaining.labile;
  let plantGrowth=0;
- for(const row of ga.allocations){if(row.id==='plant'){plantGrowth=plantGrowthDemand*row.fraction;continue;}const i=names.indexOf(row.id),growth=g[i]*row.fraction,death=(b[row.id]??0)*(-Math.expm1(-mortality*dt));if(i===0)next.oxygen+=growth*o;if(i>=4)next.co2+=row.used.labile-growth;next.biomass[row.id]=(b[row.id]??0)-death+growth;next.pools.labile.C+=death;next.pools.labile.N+=death*.1;next.pools.labile.P+=death*.01;}
+ for(const row of ga.allocations){if(row.id==='plant'){plantGrowth=plantGrowthDemand*row.fraction;continue;}const i=names.indexOf(row.id),growth=row.used.N/.1,death=(b[row.id]??0)*(-Math.expm1(-mortality*dt));if(i===0)next.oxygen+=growth*o;if(i>=4)next.co2+=row.used.labile-growth;next.biomass[row.id]=(b[row.id]??0)-death+growth;next.pools.labile.C+=death;next.pools.labile.N+=death*.1;next.pools.labile.P+=death*.01;}
  return {state:next,plantGrowth,flux:{decomposition:dec,ammoniaOxidation:aa,nitriteOxidation:nn,denitrification:zz,fixation:ff,mobilized:mm},allocation, growthAllocation:ga};
 }
