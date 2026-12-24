@@ -1,4 +1,4 @@
-import {foodTotals,primaryStep,grazeStep,seedFood,predatorStep,seedPredator,riparianTransfer,scavengerStep,seedScavenger,migrateGuild} from '../../engine/src/models/dawn-lab-primary-food.mjs';
+import {foodTotals,primaryStep,grazeStep,seedFood,predatorStep,seedPredator,riparianTransfer,scavengerStep,seedScavenger,migrateGuild,regeneratePlant,protectGrowth} from '../../engine/src/models/dawn-lab-primary-food.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {pathToFileURL} from 'node:url';
@@ -25,7 +25,7 @@ const group=(i,independent=false)=>names[Math.floor((independent?i:(i%5)*5+Math.
 const mean=(xs)=>xs.reduce((a,b)=>a+b,0)/xs.length;
 const avgClimate=Object.fromEntries(Object.keys(climate.dry).map(k=>[k,mean(Array.from({length:25},(_,i)=>climate[group(i)][k]))]));
 const area=2e6;
-const plantC=s=>{const p=s.plants.p;return p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0);};
+const plantC=s=>{const p=s.plants.p;return p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0)+(p.seedC??0);};
 const microbial=(s,phase)=>Object.values(s.guilds).reduce((a,g)=>a+g[phase],0);
 const totals=s=>{const p=s.plants.p,r=s.resources,b=microbial(s,'active')+microbial(s,'dormant');return [plantC(s)+r.co2+r.labileC+b+s.deadC,p.nitrogen+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.phosphorus+r.phosphate+b*.01+s.deadP];};
 const cover=s=>-Math.expm1(-plantC(s)/.1); // provisional shared carbon-to-cover relation, not LAI calibration
@@ -42,7 +42,7 @@ function check(s){
  const vals=[...Object.values(s.plants.p),...Object.values(s.resources),s.deadC,s.deadN,s.deadP,...Object.values(s.guilds).flatMap(g=>[g.active,g.dormant])];
  assert.ok(vals.every(v=>Number.isFinite(v)&&v>=0),'nonnegative CNP');
 }
-export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false,primary=false,dark=false,grazing=false,photic=false,phytoMobile=0,aquaticSubsteps=1,predators=false,riparian=false,scavengers=false,migration=false,landGrazing=grazing,waterGrazing=grazing,intakeCap=false,access=false,interference=0}={}){ // synchronized water and reactions n/year; finite O2 replenishment
+export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false,primary=false,dark=false,grazing=false,photic=false,phytoMobile=0,aquaticSubsteps=1,predators=false,riparian=false,scavengers=false,migration=false,landGrazing=grazing,waterGrazing=grazing,intakeCap=false,access=false,interference=0,regeneration=false}={}){ // synchronized water and reactions n/year; finite O2 replenishment
  const nodes=[],edges=[],weights=[],forcing=[],states=[],labels=[];
  for(let y=0;y<5;y++)for(let x=0;x<5;x++){
   const i=5*y+x,base=elev[y][x],closed=x>=3,terminal=closed?23:20;
@@ -110,7 +110,9 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
    const substeps=adaptive&&stressful?Math.max(1,Math.ceil(dt*768)):1;
    reactionSteps+=substeps;
    for(let sub=0;sub<substeps;sub++){
-   const p=s.plants.p,r=s.resources,localDt=dt/substeps;
+   const localDt=dt/substeps;
+   if(regeneration)s=regeneratePlant(s,{dt:localDt,moisture:Math.min(1,m)});
+   const p=s.plants.p,r=s.resources;
    assert.ok(m>=0&&m<=1+1e-12);
    // Q10 is a provisional climatic multiplier; moisture fraction is NOT measured water activity.
    const thermal=2**((c.temp-20)/10),h=localDt*thermal;
@@ -126,6 +128,7 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
    const decomposed=necromassStep(s,{dt:h,moisture:m});
    const survival=autonomousSurvivalStep(decomposed.state,{dt:h,environmentStress:1-m});
    s=strategyCompetitionStep(survival.state,{dt:h,maintenance:survival.maintenance,moisture:m,rate:.2*m,microbialGrowthRate:m,scaleBids:true}).state;
+   if(regeneration)s=protectGrowth(s,s.plants.p.carbon-p.carbon);
    if(primary&&landGrazing){const g=grazeStep(s,{dt:localDt,temp:c.temp,wet:m>0,intakeCap,access});s=g.state;record('land',g);}
    if(primary&&landGrazing&&predators){const g=predatorStep(s,{dt:localDt,temp:c.temp,wet:m>0,intakeCap,interference});s=g.state;record('landPredator',g);}
    if(scavengers){const g=scavengerStep(s,{dt:localDt,temp:c.temp,wet:m>0,intakeCap});s=g.state;scavengerFood+=g.food*area;}
