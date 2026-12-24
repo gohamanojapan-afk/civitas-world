@@ -1,0 +1,36 @@
+name: Phosphorus ledger
+on:
+  push:
+    paths:
+      - '.github/workflows/phosphorus.yml'
+      - 'engine/src/models/dawn-lab-phosphorus.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {phosphorusStep as step} from './engine/src/models/dawn-lab-phosphorus.mjs';
+          const initial={mineral:1,dissolved:.001,sorbed:0,organic:.02};
+          const total=s=>Object.values(s).reduce((a,b)=>a+b,0);
+          assert.deepEqual(step(initial,{dt:1,moisture:0}).state,initial);
+          assert.equal(step({...initial,mineral:0},{dt:1}).flux.weathered,0);
+          assert.equal(step(initial,{dt:1,capacity:0}).flux.adsorbed,0);
+          for(const resolution of [96,192])for(const weathering of [0,.001,.01])for(const capacity of [0,.1]){
+            let s={...initial},maxError=0,weathered=0;
+            for(let i=0;i<100*resolution;i++){
+              const z=step(s,{dt:1/resolution,moisture:.5,weathering,capacity});s=z.state;
+              maxError=Math.max(maxError,Math.abs(z.residual));weathered+=z.flux.weathered;
+              assert.ok(Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              assert.ok(s.sorbed<=capacity+1e-14);
+              assert.ok(Math.abs(z.residual)<1e-12);
+            }
+            assert.ok(Math.abs(total(s)-total(initial))<1e-10);
+            assert.ok(Math.abs(weathered-(1-s.mineral))<1e-10);
+            assert.ok(Math.abs(s.mineral-Math.exp(-weathering*50))<1e-10);
+            console.log(JSON.stringify({resolution,weathering,capacity,state:s,weathered,maxError,globalError:total(s)-total(initial)}));
+          }
+          JS
