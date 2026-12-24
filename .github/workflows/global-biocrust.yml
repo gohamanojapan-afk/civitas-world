@@ -1,0 +1,18 @@
+name: Global biocrust
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-biocrust.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/global-biocrust-screen.mjs'
+      - '.github/workflows/global-biocrust.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs
+      - run: node evaluation/dawn-parameter-lab-v1/global-biocrust-screen.mjs
