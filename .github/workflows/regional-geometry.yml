@@ -1,0 +1,31 @@
+name: Regional geometry
+on:
+  push:
+    paths:
+      - '.github/workflows/regional-geometry.yml'
+      - 'engine/src/models/dawn-lab-regional-geometry.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {regionalGeometry,regionalGroundStep} from './engine/src/models/dawn-lab-regional-geometry.mjs';
+          for(const count of [9,457]){
+            const nodes=Array.from({length:count},(_,i)=>({id:String(i),area:1+i%3,elevation:4-i*.001,thickness:4,yield:.1+i%2*.1,conductivity:.05+i%2*.5,outlet:String(count-1)}));
+            const links=nodes.slice(1).map((n,i)=>({a:String(i),b:n.id,width:1,distance:1}));
+            const {geometry,edges}=regionalGeometry(nodes,links);
+            const sum=d=>nodes.reduce((a,n)=>a+d[n.id]*n.area,0);
+            for(const n of [192,384]){
+              let d=Object.fromEntries(nodes.map((v,i)=>[v.id,i===0?.35:.1])),initial=sum(d),error=0,exchanged=0;
+              for(let i=0;i<n;i++){const z=regionalGroundStep(d,geometry,edges,1/n);d=z.depth;exchanged+=z.exchanged;error=Math.max(error,Math.abs(sum(d)-initial));assert.ok(Object.entries(d).every(([id,v])=>v>=-1e-12&&v<=geometry[id].deepCapacity+1e-12));}
+              assert.ok(error<1e-9&&exchanged>0);console.log(JSON.stringify({count,n,error,exchanged,initial,final:sum(d)}));
+            }
+          }
+          JS
