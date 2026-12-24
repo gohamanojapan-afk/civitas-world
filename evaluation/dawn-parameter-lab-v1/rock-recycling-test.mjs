@@ -71,3 +71,29 @@ for(const steps of [96,192,384])for(const recycle of [false,true])for(const rech
  // Provisional acceptance for integrated fluxes only; near-zero biomass is reported separately.
  if(row.steps===384)for(const k of ['fixed','fermented','unmet','heat'])assert.ok(relative[k]<.05,mode+' '+k+' convergence '+relative[k]);
  }}
+
+ // Water activity is an independent environmental boundary condition.
+ const moistureRuns=[];
+ for(const steps of [192,384,768])for(const minimumAw of [.65,.85,.95])for(const mode of ['control','dry','rewet']){
+ let s={h2:.05,o2:0,ferric:.2,sulfate:.1,ferrous:0,sulfide:0,water:10,co2:1,active:.01,dormant:0,dead:.02,fermenter:.001,fermenterDormant:0,n:.1,p:.01,heat:0};
+ let reservoir=0,fixed=0,fermented=0,death=0,sleep=0,awake=0,err=0,before,after;
+ const total=()=>recyclingTotals({...s,water:s.water+reservoir});const initial=total();
+ for(let i=0;i<30*steps;i++){
+ const dry=mode!=='control'&&i>=5*steps&&(mode==='dry'||i<15*steps);
+ if(i===5*steps&&mode!=='control'){reservoir+=s.water*.9;s.water*=.1;}
+ if(i===15*steps){before={...s};if(mode==='rewet'){s.water+=reservoir;reservoir=0;}}
+ const z=recyclingStep(s,{dt:1/steps,aw:dry?.8:1,minimumAw,fermenterMinimumAw:minimumAw});s=z.state;
+ fixed+=z.fixed;fermented+=z.fermented;death+=z.redoxDeath+z.fermenterDeath;sleep+=z.redoxSleep+z.fermenterSleep;awake+=z.redoxAwake+z.fermenterAwake;
+ if(i===16*steps-1)after={...s};
+ err=Math.max(err,...total().map((v,k)=>Math.abs(v-initial[k])));
+ assert.ok(err<1e-8);assert.ok(reservoir>=0&&Object.values(s).every(v=>Number.isFinite(v)&&v>=-1e-14));
+ }
+ const row={steps,minimumAw,mode,fixed,fermented,death,sleep,awake,heat:s.heat,active:s.active,dormant:s.dormant,fermenter:s.fermenter,fermenterDormant:s.fermenterDormant,before,after,err};
+ moistureRuns.push(row);console.log(JSON.stringify({experiment:'moisture-physiology',...row}));
+ }
+ for(const row of moistureRuns.filter(r=>r.steps===384)){
+ const ref=moistureRuns.find(r=>r.steps===768&&r.mode===row.mode&&r.minimumAw===row.minimumAw);
+ const relative=Object.fromEntries(['fixed','fermented','death','sleep','awake','heat','active','dormant','fermenter','fermenterDormant'].map(k=>[k,Math.abs(row[k]-ref[k])/Math.max(Math.abs(ref[k]),1e-8)]));
+ console.log(JSON.stringify({experiment:'moisture-convergence',mode:row.mode,minimumAw:row.minimumAw,relative}));
+ for(const k of ['fixed','fermented','death','sleep','awake','heat'])assert.ok(relative[k]<.05,k+' '+JSON.stringify(row));
+ }
