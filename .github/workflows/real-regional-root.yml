@@ -5,6 +5,8 @@ on:
       - 'evaluation/dawn-parameter-lab-v1/real-regional-root.mjs'
       - '.github/workflows/real-regional-root.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,3 +16,18 @@ jobs:
         with:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/real-regional-root.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-time-data
+          path: regional-time.json
+      - name: Publish verified simulation data
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp regional-time.json docs/time-series/data.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/time-series/data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified regional time series"
+          git pull --rebase origin main
+          git push origin main
