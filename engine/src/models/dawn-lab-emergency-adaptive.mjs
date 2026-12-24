@@ -9,12 +9,12 @@ function metabolism(a,t,travel){
  a.body-=d;a.reserve-=r;return {e,b,d,r};
 }
 function funding(a,c){const e=Math.min(a.reserve,c*a.body),b=c*a.body-e;return {e,b};}
-export function prediction(a,travel,destination,dt,c=cost){
+export function prediction(a,travel,destination,dt,c=cost,coarse=true){
  const p={body:1,reserve:a.reserve/Math.max(a.body,1e-300)},f=funding(p,c);
  if(f.b>.3)return 0;p.body-=f.b;p.reserve-=f.e;
  // Same transit update as actual cohorts, including the final partial step.
  // Aggregate forecast; actual transit retains fine steps. Validate against fine prediction.
- const h=Math.min(duration,Math.max(dt,.025));for(let left=duration;left>1e-14;){const t=Math.min(h,left);metabolism(p,t,travel);left-=t;}
+ const h=Math.min(duration,coarse?Math.max(dt,.025):dt);for(let left=duration;left>1e-14;){const t=Math.min(h,left);metabolism(p,t,travel);left-=t;}
  return p.body*Math.exp(-destination*(1-duration));
 }
 export function plansFor(ts,wet,edges,knowledge,y,dt,{decay=0,oracle=false,cheap=false,explore=0}={}){
@@ -32,12 +32,12 @@ export function plansFor(ts,wet,edges,knowledge,y,dt,{decay=0,oracle=false,cheap
 }
 const ledger=(log,key)=>log[key]??=( {depart:0,arrive:0,dead:0,bodyCost:0,reserveCost:0,bodyMetabolism:0,reserveMetabolism:0,deadReserve:0,originCarrion:0,destinationCarrion:0});
 export function launchAdaptive(ts,p,plans,dt,log){
- for(let i=0;i<ts.length;i++)for(const g of guilds){const z=plans[i][g];if(!z)continue;const a=ts[i][g],f=-Math.expm1(-2*z.bid*dt),body=a.body*f,reserve=a.reserve*f;if(!body)continue;
+ for(let i=0;i<ts.length;i++)for(const g of guilds){const zs=plans[i][g];if(!zs)continue;const a=ts[i][g],initialBody=a.body,initialReserve=a.reserve,arr=Array.isArray(zs)?zs:[zs],sum=arr.reduce((s,z)=>s+z.bid,0);for(const z of arr){const f=sum?(-Math.expm1(-2*sum*dt))*z.bid/sum:0,body=Math.min(a.body,initialBody*f),reserve=Math.min(a.reserve,initialReserve*f);if(!body)continue;
  const q={i,j:z.j,g,body,reserve,remaining:duration,travel:z.travel},v=funding(q,z.c);if(v.b>.3*body)continue;
  a.body-=body;a.reserve-=reserve;q.body-=v.b;q.reserve-=v.e;
  const m=ts[i].mineral;m[0]+=v.e+v.b;m[1]+=.1*v.b;m[2]+=.01*v.b;
  const l=ledger(log,i+':'+z.j+':'+g);l.depart+=body;l.bodyCost+=v.b;l.reserveCost+=v.e;p.push(q);
- }
+ }}
 }
 export function advanceAdaptive(ts,p,dt,knowledge,wet,y,log){
  for(let k=p.length-1;k>=0;k--){const a=p[k],t=Math.min(dt,a.remaining),origin=a.remaining>.05,s=ts[origin?a.i:a.j],v=metabolism(a,t,a.travel),key=a.i+':'+a.j+':'+a.g,l=ledger(log,key);
