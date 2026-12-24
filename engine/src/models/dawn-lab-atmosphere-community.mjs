@@ -1,3 +1,4 @@
+import {oxygenMicrobialStep} from './dawn-lab-oxygen-microbial-bridge.mjs';
 import {simultaneousMicrobialStep} from './dawn-lab-microbial-simultaneous.mjs';
 import {phosphorusStep} from './dawn-lab-phosphorus.mjs';
 import {phosphorusSolubilizationStep} from './dawn-lab-phosphorus-solubilization.mjs';
@@ -11,13 +12,14 @@ import {poolNames} from './dawn-lab-organic-pools.mjs';
 const cMass=12.011/44.0095,oPerC=31.9988/12.011;
 // Single 1 m2 column. Air and soil gas kg; biotic stocks kg elemental / m2.
 // Photosynthesis/plant maintenance use aboveground air; microbes use soil gas.
-export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={},simultaneous=false,plantCompetition=false,poreDisplacement=false,aqueous=false,concentrationKinetics=false}){
+export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={},simultaneous=false,plantCompetition=false,poreDisplacement=false,aqueous=false,concentrationKinetics=false,coupledFloodOxygen=false}){
  if(geometry.area!==1)throw RangeError('unit column required');
  const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2+(x.waterGas?.CO2??0))*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2+(x.waterGas?.N2??0),P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate+(x.phosphorus?.mineral??0)+(x.phosphorus?.sorbed??0)};};
  const before=totals(s),b=s.bio;
  let air={...s.air},soil={...s.soil},waterGas={...(s.waterGas??{N2:0,O2:0,CO2:0,Ar:0})};
  if(aqueous&&(!poreDisplacement||!simultaneous))throw RangeError('aqueous requires simultaneous and displacement');
  if(!aqueous&&s.waterGas)throw RangeError('cannot discard dissolved inventory');
+ if(coupledFloodOxygen&&!aqueous)throw RangeError('coupled flood oxygen requires aqueous mode');
  const poreVolume=geometry.area*geometry.depth*geometry.porosity*(1-geometry.saturation);
  const waterVolume=geometry.area*geometry.depth*geometry.porosity*geometry.saturation;
  if(aqueous&&waterVolume===0){for(const k of Object.keys(waterGas)){soil[k]+=waterGas[k];waterGas[k]=0;}}
@@ -33,8 +35,10 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
  const death=p.plant*mortality,reserveDeath=p.reserve*mortality;
  pools.structural.C+=death;pools.structural.N+=death*.025;pools.structural.P+=death*.002;pools.labile.C+=reserveDeath;
  if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
+ const floodCoupled=coupledFloodOxygen&&exchange&&poreVolume===0&&waterVolume>0;
+ let floodRates;
  const aqueousExchange=()=>{if(!aqueous||!waterVolume)return;
- if(exchange&&poreVolume===0){const z=aqueousGasStep(air,[waterGas],[geometry],{dt:dt/2});air=z.atmosphere;waterGas=z.locals[0];}
+ if(exchange&&poreVolume===0){const z=aqueousGasStep(air,[waterGas],[geometry],{dt:dt/2});if(floodCoupled){const d=z.diagnostics[0];const rate=-Math.log1p(-d.fraction.O2)/(dt/2);floodRates={a:air.O2?rate*d.target.O2/air.O2:0,b:rate};const oldAir=air.O2,oldWater=waterGas.O2;air={...z.atmosphere,O2:oldAir};waterGas={...z.locals[0],O2:oldWater};}else{air=z.atmosphere;waterGas=z.locals[0];}}
  if(poreVolume>0){const z=dissolvedGasStep(soil,waterGas,{gasVolume:poreVolume,waterVolume,dt:dt/2});soil=z.gas;waterGas=z.water;}
  };
  aqueousExchange();
@@ -45,7 +49,9 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
  if(simultaneous){
   let phosphate=plantCompetition?b.phosphate:p.phosphate;
   if(phosphorus){const z=phosphorusStep({...phosphorus,dissolved:phosphate,organic:0},{...phosphorusOptions,dt,moisture:geometry.saturation,solubilization:0});phosphorus={mineral:z.state.mineral,sorbed:z.state.sorbed};phosphate=z.state.dissolved;weathered=z.flux.weathered;}
-  micro=simultaneousMicrobialStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:plantCompetition?b.ammonium:p.ammonium,nitrate:plantCompetition?b.nitrate:p.nitrate,phosphate,co2:metabolicGas.CO2*cMass,oxygen:metabolicGas.O2,atmosphere:metabolicGas.N2,phosphorus},{dt,moisture:geometry.saturation,fixation,oxygenActivity,plantGrowthDemand:plantCompetition?Math.min(p.reserve-reserveDeath,Math.max(0,root.fixed-Math.min(root.fixed,root.maintenance))*(.9-exudateFraction)):0});
+  const microbialInput={...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:plantCompetition?b.ammonium:p.ammonium,nitrate:plantCompetition?b.nitrate:p.nitrate,phosphate,co2:metabolicGas.CO2*cMass,oxygen:metabolicGas.O2,atmosphere:metabolicGas.N2,phosphorus};
+  const microbialOptions={dt,moisture:geometry.saturation,fixation,oxygenActivity,plantGrowthDemand:plantCompetition?Math.min(p.reserve-reserveDeath,Math.max(0,root.fixed-Math.min(root.fixed,root.maintenance))*(.9-exudateFraction)):0};
+  if(floodCoupled){micro=oxygenMicrobialStep(microbialInput,air.O2,{...microbialOptions,...floodRates,half:.001*waterVolume*gasWaterRatio.O2/.0675});air.O2=micro.supply;}else micro=simultaneousMicrobialStep(microbialInput,microbialOptions);
   ({co2,oxygen,atmosphere,phosphorus,...bio}=micro.state);fixed=micro.flux.fixation;mobilized=micro.flux.mobilized;if(plantCompetition){bio.plant+=micro.plantGrowth;bio.reserve-=micro.plantGrowth;}
  }else{
  micro=microbialCommunityStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:p.ammonium,nitrate:p.nitrate,phosphate:p.phosphate,co2:metabolicGas.CO2*cMass,oxygen:metabolicGas.O2,atmosphere:metabolicGas.N2},{dt,moisture:geometry.saturation});
