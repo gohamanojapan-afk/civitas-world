@@ -102,3 +102,19 @@ export function scavengerStep(s,{dt,temp,wet=true}){
  return {state:{...s,scavenger:{body:z.animals},resources:{...r,co2:r.co2+resp,oxygen:Math.max(0,r.oxygen-oxygen),ammonium:r.ammonium+Math.max(0,N-z.births*animalN),phosphate:r.phosphate+Math.max(0,P-z.births*animalP)},deadC:s.deadC-food+z.deaths,deadN:s.deadN-N+z.deaths*animalN,deadP:s.deadP-P+z.deaths*animalP},food,oxygen};
 }
 export function seedScavenger(s){const body=.000005;s.deadC-=body;s.deadN-=body*animalN;s.deadP-=body*animalP;s.scavenger={body};}
+
+// Snapshot-based movement on explicit undirected links, common reference area.
+// Each donor has one bounded departure budget, shared among better destinations.
+export function migrateGuild(habitats,links,guild,score,dt,rate=.5){
+ const stock=habitats.map(s=>s[guild]?.body??0),scores=habitats.map(score),delta=stock.map(()=>0),adj=stock.map(()=>[]);
+ for(const [i,j] of links){adj[i].push(j);adj[j].push(i);}
+ let moved=0;
+ for(let i=0;i<stock.length;i++){
+  const bids=adj[i].map(j=>[j,Math.max(0,scores[j]-scores[i])]).filter(x=>x[1]>0),sum=bids.reduce((a,x)=>a+x[1],0);
+  if(!sum)continue;
+  const q=stock[i]*(-Math.expm1(-rate*dt))*Math.min(1,sum);
+  delta[i]-=q;moved+=q;for(const [j,w] of bids)delta[j]+=q*w/sum;
+ }
+ for(let i=0;i<stock.length;i++)if(habitats[i][guild])habitats[i][guild]={body:stock[i]+delta[i]};
+ return {delta,moved};
+}
