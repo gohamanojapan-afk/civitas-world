@@ -1,0 +1,34 @@
+name: Fixation community
+on:
+  push:
+    paths:
+      - '.github/workflows/fixation-community.yml'
+      - 'engine/src/models/dawn-lab-atmosphere-community.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {atmosphereCommunityStep as step} from './engine/src/models/dawn-lab-atmosphere-community.mjs';
+          import {initialAtmosphere} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          for(const resolution of [96,192])for(const profile of ['constant','flood'])for(const fixation of [false,true]){
+            let s={air:initialAtmosphere(10332),soil:{N2:0,O2:0,CO2:0,Ar:0},bio:{plant:1,reserve:.1,ammonium:.001,phosphate:.0001,nitrite:0,nitrate:.01,pools:Object.fromEntries(poolNames.map(p=>[p,{C:.2,N:.02,P:.002}])),biomass:{decomposer:.001,ammonia:.001,nitrite:.001,denitrifier:.001,fixer:fixation?.001:0}}};
+            if(!fixation){s.bio.pools.labile.C+=.001;s.bio.pools.labile.N+=.0001;s.bio.pools.labile.P+=.00001;}
+            let fixed=0,denit=0,maxError=0,meanPlant=0;
+            for(let i=0;i<30*resolution;i++){
+              const saturation=profile==='constant'?.5:(i%resolution<resolution/4?.99:(.5-.25*.99)/.75);
+              const z=step(s,{dt:1/resolution,assimilation:.2*s.bio.plant/resolution,geometry:{area:1,depth:.3,porosity:.45,saturation},fixation});s=z.state;
+              fixed+=z.flux.fixation;denit+=z.flux.denitrification;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-10);maxError=Math.max(maxError,Math.abs(v));}
+              assert.ok([...Object.values(s.air),...Object.values(s.soil),...Object.values(s.bio.biomass),...Object.values(s.bio.pools).flatMap(Object.values)].every(v=>Number.isFinite(v)&&v>=0));
+              if(i>=29*resolution)meanPlant+=s.bio.plant/resolution;
+            }
+            assert.equal(fixed>0,fixation);
+            console.log(JSON.stringify({resolution,profile,fixation,fixed,denit,meanPlant,fixer:s.bio.biomass.fixer,maxError}));
+          }
+          JS
