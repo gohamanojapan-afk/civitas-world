@@ -22,3 +22,39 @@ export function diffuseInstant(ts,edges,D,dt,g,gross=false){
  }
  for(let i=0;i<ts.length;i++){ts[i][g].body+=delta[i][0];ts[i][g].reserve+=delta[i][1];}
 }
+
+
+// Expected structural carbon leaving under launchAdaptive's shared bounded
+// donor hazard. For c<=.3, every departure can be funded by body/reserve.
+export function departureMass(ts,plans,dt,g,scale=1){
+ let q=0;
+ for(let i=0;i<ts.length;i++){
+  const arr=plans[i][g]??[],sum=arr.reduce((s,z)=>s+z.bid,0);
+  q+=ts[i][g].body*(-Math.expm1(-2*sum*scale*dt));
+ }
+ return q;
+}
+
+// Experimental global intensity matching, NOT a proposed animal decision
+// mechanism. Preserve directional weights; never create a missing direction.
+// Each edge's hazard is capped at maxD (yr^-1); unattainable targets remain
+// explicit shortfalls. Match structural C, not per-capita rate or reserves.
+export function matchDeparture(ts,plans,dt,target,maxD=1){
+ const result={};
+ for(const g of guilds){
+  let largest=0;
+  for(const p of plans)for(const z of p[g]??[])largest=Math.max(largest,z.bid);
+  let lo=0,hi=largest?maxD/(2*largest):0;
+  const capacity=departureMass(ts,plans,dt,g,hi);
+  // Bisection on a monotone sum of donor departures.
+  if(target[g]>=capacity)lo=hi;
+  else for(let k=0;k<26;k++){
+   const mid=(lo+hi)/2;
+   if(departureMass(ts,plans,dt,g,mid)<target[g])lo=mid;else hi=mid;
+  }
+  const scale=target[g]===0?0:(lo+hi)/2;
+  for(const p of plans)for(const z of p[g]??[])z.bid*=scale;
+  result[g]={target:target[g],capacity,planned:departureMass(ts,plans,dt,g)};
+ }
+ return result;
+}

@@ -1,0 +1,41 @@
+name: Dispersal diagnostic controls
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-diffusion.mjs'
+      - 'engine/src/models/dawn-lab-emergency-adaptive.mjs'
+      - 'engine/src/models/dawn-lab-local-food.mjs'
+      - 'engine/src/models/dawn-lab-primary-food.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-dispersal-diagnostics.mjs'
+      - '.github/workflows/local-dispersal-diagnostics.yml'
+  workflow_dispatch:
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [384, 768]
+        control: [pair, matched, common, cost01, cost23, cost45, M3coarse, M3fine, M3sync]
+        include:
+          - resolution: 1536
+            control: M3coarse
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      CONTROL: ${{ matrix.control }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: bash
+        run: |
+          case "$CONTROL" in
+            cost01) export GROUP=cost ARM=0,1 ;;
+            cost23) export GROUP=cost ARM=2,3 ;;
+            cost45) export GROUP=cost ARM=4,5 ;;
+            M3*) export GROUP=M3 ARM="${CONTROL#M3}" ;;
+            *) export GROUP="$CONTROL" ;;
+          esac
+          timeout 20s node evaluation/dawn-parameter-lab-v1/local-dispersal-diagnostics.mjs

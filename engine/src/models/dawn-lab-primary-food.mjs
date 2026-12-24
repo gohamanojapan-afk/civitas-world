@@ -141,5 +141,6 @@ export function consumerBudget({body,reserve=0,carcassC=0,carcassN=0,carcassP=0}
  const usable=Math.min(reserve,Math.max(0,oxygen/oPerC-C));
  const migrationEnergy=Math.max(0,C-body*2*maintenanceFraction*dt)*Math.min(1,Math.max(0,migrationFraction));
  const z=energyDemography({animals:body,reserve:usable,foodEnergy:C-migrationEnergy,foodN:Math.min(N,P/animalP*animalN)},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction,reserveDays,birthEnergy:1},dt);
- return {body:z.animals,reserve:reserve-usable+z.reserve+migrationEnergy,migrationEnergy,carcassC:carcassC+z.deaths+z.deadReserve,carcassN:carcassN+z.deaths*animalN,carcassP:carcassP+z.deaths*animalP,consumed,resp:z.maintenance+z.dissipated,wasteN:N-z.births*animalN,wasteP:P-z.births*animalP,energyResidual:z.energyResidual,maintenance:z.maintenance,births:z.births,deaths:z.deaths};
+ return {body:z.animals,reserve:reserve-usable+z.reserve+migrationEnergy,migrationEnergy,carcassC:carcassC+z.deaths+z.deadReserve,carcassN:carcassN+z.deaths*animalN,carcassP:carcassP+z.deaths*animalP,consumed,resp:z.maintenance+z.dissipated,wasteN:N-z.births*animalN,wasteP:P-z.births*animalP,energyResidual:z.energyResidual,maintenance:z.maintenance,births:z.births,deaths:z.deaths,need:body*2*maintenanceFraction*dt,starvationDeaths:z.deaths*(2*z.deficit)/(.2+2*z.deficit),naturalDeaths:z.deaths*.2/(.2+2*z.deficit)};
 }
+
