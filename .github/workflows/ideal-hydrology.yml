@@ -7,6 +7,7 @@ on:
       - 'evaluation/dawn-parameter-lab-v1/ideal-ocean-network.mjs'
       - 'evaluation/dawn-parameter-lab-v1/ideal-region-25.mjs'
       - 'evaluation/dawn-parameter-lab-v1/ideal-region-climate.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/ideal-region-ecosystem.mjs'
       - '.github/workflows/ideal-hydrology.yml'
   workflow_dispatch:
 jobs:
@@ -24,3 +25,5 @@ jobs:
       - run: node evaluation/dawn-parameter-lab-v1/ideal-region-25.mjs
 
       - run: node evaluation/dawn-parameter-lab-v1/ideal-region-climate.mjs
+
+      - run: node evaluation/dawn-parameter-lab-v1/ideal-region-ecosystem.mjs
