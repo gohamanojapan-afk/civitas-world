@@ -1,0 +1,36 @@
+name: Microbial survival fixation
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-survival-fixation.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          import {survivalFixationStep} from './engine/src/models/dawn-lab-microbial-survival-fixation.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
+          const total=s=>{const b=biomass(s),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP+r.phosphate];};
+          for(const n of [96,192])for(const flux of [.03])for(const rate of [0,.2])for(const seed of [.001,.01]){
+            let s={resources:{oxygen:.1,labileC:.03,ammonium:.03,nitrite:0,nitrate:.03,co2:.1,n2:0,phosphate:.003},guilds:Object.fromEntries(names.map(k=>[k,{active:seed,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003};
+            const shift=6*(.01-seed);s.deadC+=shift;s.deadN+=shift*.1;s.deadP+=shift*.01;
+            const initial=total(s);assert.ok(initial.every((v,i)=>Math.abs(v-[.22,.069,.0039][i])<1e-12));let maxError=0,annual=[],fixed=0;
+            for(let i=0;i<10*n;i++){
+              s.resources.labileC+=flux/n;
+              s.resources.oxygen+=flux*4/n;
+              const h=necromassStep(s,{dt:1/n}),m=autonomousSurvivalStep(h.state,{dt:1/n}),z=survivalFixationStep(m.state,{dt:1/n,maintenance:m.maintenance,rate}),g=growthBudgetStep(z.state,{dt:1/n,maintenance:m.maintenance});s=g.state;fixed+=z.fixed;
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j]-(j===0?flux*(i+1)/n:0))));
+              assert.ok(maxError<1e-9&&Object.values(s.resources).every(v=>Number.isFinite(v)&&v>=0));
+              if((i+1)%n===0)annual.push({biomass:biomass(s),active:Object.values(s.guilds).reduce((a,g)=>a+g.active,0),deadC:s.deadC,labileC:s.resources.labileC,ammonium:s.resources.ammonium,nitrate:s.resources.nitrate,phosphate:s.resources.phosphate});
+            }
+            assert.ok(rate?fixed>0:fixed===0);console.log(JSON.stringify({n,flux,seed,rate,fixed,annual,guilds:s.guilds,resources:s.resources,maxError}));
+          }
+          JS
