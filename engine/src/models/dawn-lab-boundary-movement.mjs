@@ -3,10 +3,11 @@ import {guilds} from './dawn-lab-local-migration.mjs';
 export function boundaryDistance(width,reach){const span=Math.min(width,reach);return {fraction:span/width,mean:span/2};}
 // Equal-area cells; density units kg/m². Instant crossing is ordinary activity,
 // not a fasting transit. Extra cost is charged only beyond routine travel.
-export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,costPerKm=.001,mode=0,integrated=false,physicalCost=false}={}){
+export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,costPerKm=.001,mode=0,integrated=false,physicalCost=false,resourceBias=0,wet=null}={}){
  const dist=boundaryDistance(width,reach),rate=D/(width*width),moves=[],out=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,0])));
  for(const [u,v] of edges)for(const [i,j] of [[u,v],[v,u]])for(const g of guilds){
  const a=ts[i][g],b=ts[j][g];let q=rate*dt*Math.max(0,a.body-b.body);
+ if(resourceBias>0&&wet){const food=(s,k)=>g==='grazer'?wet[k]*s.plants.p.carbon/(s.plants.p.carbon+.001):g==='predator'?s.grazer.body/(s.grazer.body+.0001)+s.carcass[0]/(s.carcass[0]+.0001):s.carcass[0]/(s.carcass[0]+.00001);const diff=food(ts[j],j)-food(ts[i],i);q=rate*dt*Math.max(0,a.body*Math.exp(resourceBias*diff/2)-b.body*Math.exp(-resourceBias*diff/2));}
  if(mode>=4&&g==='predator')q+=rate*dt*a.body*Math.max(0,ts[j].grazer.body-ts[i].grazer.body)/(ts[j].grazer.body+ts[i].grazer.body+1e-30);
  if(q>0){moves.push({i,j,g,q});out[i][g]+=q;}
  }
