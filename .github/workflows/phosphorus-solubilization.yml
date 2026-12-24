@@ -1,0 +1,36 @@
+name: Phosphorus solubilization
+on:
+  push:
+    paths:
+      - '.github/workflows/phosphorus-solubilization.yml'
+      - 'engine/src/models/dawn-lab-phosphorus-solubilization.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {phosphorusSolubilizationStep as step} from './engine/src/models/dawn-lab-phosphorus-solubilization.mjs';
+          const base={mineral:.1,sorbed:.05,dissolved:0,labileC:.2,co2:0,oxygen:1,ammonium:.02,biomass:.001,deadC:0,deadN:0,deadP:0};
+          const total=x=>[x.labileC+x.co2+x.biomass+x.deadC,x.ammonium+x.biomass*.1+x.deadN,x.mineral+x.sorbed+x.dissolved+x.biomass*.01+x.deadP];
+          for(const k of ['labileC','oxygen','biomass'])assert.equal(step({...base,[k]:0},{dt:1}).mobilized,0);
+          assert.equal(step({...base,mineral:0,sorbed:0},{dt:1}).mobilized,0);
+          assert.equal(step(base,{dt:1,moisture:0}).mobilized,0);
+          assert.ok(step(base,{dt:1}).mobilized>step({...base,dissolved:.1},{dt:1}).mobilized);
+          for(const resolution of [96,192])for(const carbonCost of [5,10,20])for(const labileC of [0,.2]){
+            let s={...base,labileC},initial=total(s),mobilized=0,maxError=0;
+            for(let i=0;i<30*resolution;i++){
+              const z=step(s,{dt:1/resolution,carbonCost,moisture:.5});s=z.state;mobilized+=z.mobilized;
+              assert.ok(Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-12);maxError=Math.max(maxError,Math.abs(v));}
+            }
+            const globalError=Math.max(...total(s).map((v,i)=>Math.abs(v-initial[i])));
+            assert.ok(globalError<1e-10);
+            assert.ok(Math.abs(mobilized-(base.mineral+base.sorbed-s.mineral-s.sorbed))<1e-10);
+            assert.equal(mobilized>0,labileC>0);
+            console.log(JSON.stringify({resolution,carbonCost,labileC,mobilized,state:s,maxError,globalError}));
+          }
+          JS
