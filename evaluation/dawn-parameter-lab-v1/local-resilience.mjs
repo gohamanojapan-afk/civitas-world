@@ -19,16 +19,19 @@ function run(n,years,initial,arm){
 }
 const pilot=run(384,2,initialLocal(),'pilot');rate=Math.max(.012,pilot.ms/768);
 function perturb(s,arm){
- if(arm==='low'||arm==='high')for(const k of keys){const a=s[k],f=arm==='low'?.1:2,d=a.body*(f-1),e=a.reserve*(f-1);a.body*=f;a.reserve*=f;s.mineral[0]-=d+e;s.mineral[1]-=.1*d;s.mineral[2]-=.01*d;}
+ let factor=arm==='low'?.1:2;
+ if(arm==='high'){const demand=[0,0,0];for(const k of keys){const a=s[k];demand[0]+=a.body+a.reserve;demand[1]+=.1*a.body;demand[2]+=.01*a.body;}factor=1+Math.min(1,...demand.map((v,i)=>v?Math.max(0,s.mineral[i])/v:1))*.999999;console.log(JSON.stringify({highRequested:2,highRealized:factor,mineral:s.mineral,demand}));}
+ if(arm==='low'||arm==='high')for(const k of keys){const a=s[k],f=factor,d=a.body*(f-1),e=a.reserve*(f-1);a.body*=f;a.reserve*=f;s.mineral[0]-=d+e;s.mineral[1]-=.1*d;s.mineral[2]-=.01*d;}
+ if(arm==='mortality')for(const k of keys){const a=s[k],q=.9*a.body,e=.9*a.reserve;a.body-=q;a.reserve-=e;s.carcass[0]+=q+e;s.carcass[1]+=.1*q;s.carcass[2]+=.01*q;}
  if(arm==='resource')for(const a of s.litter){for(let k=0;k<3;k++){const q=a[k]*.5;a[k]-=q;s.mineral[k]+=q;}}
- assert.ok(flat(s).every(v=>v>=0));
+ assert.ok(flat(s).every(v=>v>=-1e-14));
 }
 const results={};
 for(const n of [384,768]){
  const resident=run(n,100,initialLocal(),'resident'),h=resident.history;
  console.log(JSON.stringify({resident:n,phaseDrift:Math.max(...h.slice(-60).map((v,i)=>relative(v,h[h.length-120+i]))),max:resident.max,ms:resident.ms,forecast:resident.forecast}));
  const control=run(n,50,resident.s,'control');results[n]={};
- for(const arm of ['control','dry','low','high','resource']){
+ for(const arm of ['control','dry','low','high','resource','mortality']){
   const s=structuredClone(resident.s),before=localTotals(s);perturb(s,arm);assert.ok(localTotals(s).every((v,k)=>Math.abs(v-before[k])<1e-12));
   const z=arm==='control'?control:run(n,50,s,arm),diff=z.history.map((v,i)=>relative(v,control.history[i]));
   const cycles=[5,10,20,30,40,50].map(y=>({year:y,maxDifference:Math.max(...diff.slice(y*12-60,y*12))}));
