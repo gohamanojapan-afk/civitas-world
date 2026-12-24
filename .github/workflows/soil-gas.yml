@@ -1,0 +1,35 @@
+name: Soil gas diffusion
+on:
+  push:
+    paths:
+      - '.github/workflows/soil-gas.yml'
+      - 'engine/src/models/dawn-lab-soil-gas.mjs'
+      - 'engine/src/models/dawn-lab-atmosphere.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {soilGasStep as step} from './engine/src/models/dawn-lab-soil-gas.mjs';
+          import {initialAtmosphere,gases} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          const air=initialAtmosphere(10332),zero={N2:0,O2:0,CO2:0,Ar:0};
+          const geometry=[0,.5,.9,.99,1].map(saturation=>({area:1,depth:.3,porosity:.45,saturation}));
+          const a=step(air,geometry.map(()=>zero),geometry,{dt:1/365});
+          for(let i=1;i<geometry.length;i++)assert.ok(a.locals[i].O2<a.locals[i-1].O2);
+          assert.equal(a.locals[4].O2,0);
+          console.log(JSON.stringify({daily:geometry.map((g,i)=>({saturation:g.saturation,oxygen:a.locals[i].O2,fraction:a.diagnostics[i].fraction.O2}))}));
+          const b=step(air,[{...zero,CO2:1}],[geometry[0]],{dt:1/365});
+          assert.ok(b.actual[0].CO2<0);
+          let s=air,locals=geometry.map(()=>({...zero})),maxError=0;
+          for(let i=0;i<9600;i++){
+            const z=step(s,locals,geometry.map((g,j)=>({...g,saturation:j===4?1:Math.min(.999,Math.max(0,g.saturation+.1*Math.sin(i/96)))})),{dt:1/96});
+            s=z.atmosphere;locals=z.locals;
+            for(const k of gases){assert.ok(Math.abs(z.residual[k])<1e-10);maxError=Math.max(maxError,Math.abs(z.residual[k]));assert.ok([s[k],...locals.map(x=>x[k])].every(v=>v>=0));}
+          }
+          for(const k of gases)assert.ok(Math.abs(s[k]+locals.reduce((a,x)=>a+x[k],0)-air[k])<1e-8);
+          console.log(JSON.stringify({maxError,locals}));
+          JS
