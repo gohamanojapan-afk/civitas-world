@@ -11,14 +11,23 @@ export function foodTotals(s){
 const oPerC=31.9988/12.011;
 export function primaryStep(s,{dt,volume,area,surface,temp,light}){
  const p=s.phyto,r=s.resources;
- if(![dt,volume,area,surface,light,p.body,p.reserve].every(v=>Number.isFinite(v)&&v>=0)||!dt||!area||!Number.isFinite(temp))throw RangeError('primary');
+ if(![dt,volume,area,surface,light,p.body,p.reserve].every(v=>Number.isFinite(v)&&v>=0)||!dt||!area||!Number.isFinite(temp))throw RangeError('primary '+JSON.stringify({dt,volume,area,surface,light,p,temp}));
  const wet=volume>0&&surface>0,depth=wet?volume/surface:0,thermal=2**((temp-20)/10);
  // Depth-averaged Beer-Lambert light; finite incident energy over wetted area.
  const attenuation=wet?-Math.expm1(-depth)/depth:0;
  const incident=wet?3e9*light*surface/area*dt:0;
  const potential=Math.min(p.body*4*thermal*dt*light*attenuation,incident*.02/energyPerC);
  const z=rootCarbonStep({plant:p.body,reserve:p.reserve,atmosphericC:r.co2,labileC:r.labileC,ammonium:r.ammonium,nitrate:r.nitrate,phosphate:r.phosphate},{dt:dt*thermal,assimilation:potential,maintenanceRate:.2,nRatio:phytoN,pRatio:phytoP,oxygenBudget:r.oxygen});
- const q=z.state,excess=Math.max(0,q.reserve-.25*q.plant),reserve=q.reserve-excess;
+ const q=z.state;
+ // W3 subtraction may leave a negative reserve at roundoff (e.g. -2.6e-23).
+ // Correct only that rounding error, debiting the same C from finite CO2/labile C.
+ if(q.reserve<0){
+  const correction=-q.reserve;
+  if(correction>1e-15||q.atmosphericC+q.labileC<correction)throw RangeError('negative producer reserve');
+  const gas=Math.min(q.atmosphericC,correction);
+  q.reserve=0;q.atmosphericC-=gas;q.labileC-=correction-gas;
+ }
+ const excess=Math.max(0,q.reserve-.25*q.plant),reserve=q.reserve-excess;
  const frac=-Math.expm1(-(wet?.35:1.5)*thermal*dt),death=q.plant*frac,deadReserve=reserve*frac;
  const oxygen=(z.fixed-z.maintenance)*oPerC;
  const state={...s,phyto:{body:q.plant-death,reserve:reserve-deadReserve},resources:{...r,co2:q.atmosphericC,labileC:q.labileC+excess,ammonium:q.ammonium,nitrate:q.nitrate,phosphate:q.phosphate,oxygen:Math.max(0,r.oxygen+oxygen)},deadC:s.deadC+death+deadReserve,deadN:s.deadN+death*phytoN,deadP:s.deadP+death*phytoP};
