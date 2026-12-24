@@ -40,7 +40,7 @@ export function primaryStep(s,{dt,volume,area,surface,temp,light,mixedDepth=Infi
 export function grazeStep(s,{dt,temp,wet=true,aquatic=false,intakeCap=false,access=false}){
  const a=s.grazer.body,r=s.resources,p=aquatic?s.phyto:s.plants.p;
  const edible=aquatic?p.body:p.carbon;
- const total=aquatic?p.body:p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0);
+ const total=aquatic?p.body:p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0)+(p.seedC??0);
  const availableN=aquatic?edible*phytoN:p.nitrogen,availableP=aquatic?edible*phytoP:p.phosphorus;
  const h=dt*2**((temp-20)/10);
  const food=wet?Math.min(edible,a*8*h*edible/(edible+.001)*(access&&!aquatic?edible/(edible+.001):1),intakeCap?a*2*h:Infinity,r.oxygen/oPerC):0;
@@ -117,4 +117,16 @@ export function migrateGuild(habitats,links,guild,score,dt,rate=.5){
  }
  for(let i=0;i<stock.length;i++)if(habitats[i][guild])habitats[i][guild]={body:stock[i]+delta[i]};
  return {delta,moved};
+}
+
+// ECO-004: mobilize protected root and seed carbon, retaining tissue N/P in plant pool.
+export function regeneratePlant(s,{dt,moisture}){
+ const p=s.plants.p,root=p.rootC??0,seed=p.seedC??0;
+ const sprout=seed*(-Math.expm1(-4*moisture*dt)),mobilized=root*(-Math.expm1(-3*moisture*dt));
+ return {...s,plants:{...s.plants,p:{...p,carbon:p.carbon+sprout+mobilized,rootC:root-mobilized,seedC:seed-sprout}}};
+}
+// Allocate newly available shoot carbon to protected tissues; no external carbon.
+export function protectGrowth(s,growth){
+ const p=s.plants.p,q=Math.min(p.carbon,Math.max(0,growth));
+ return {...s,plants:{...s.plants,p:{...p,carbon:p.carbon-.3*q,rootC:(p.rootC??0)+.25*q,seedC:(p.seedC??0)+.05*q}}};
 }
