@@ -1,0 +1,32 @@
+name: Microbial maintenance pathways
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-maintenance-pathways.yml'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {maintenancePathwayStep as step,maintenancePathways as paths} from './engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs';
+          let maxError=0,count=0;
+          for(const guild of Object.keys(paths))for(const oxygen of [0,.001,1])for(const labileC of [0,.001,1])for(const nitrogen of [0,.001,1]){
+            const s={labileC,oxygen,ammonium:nitrogen,nitrite:nitrogen,nitrate:nitrogen,co2:0,n2:0};
+            const z=step(s,{guild,demand:.01}),q=z.state;
+            const C=x=>x.labileC+x.co2,N=x=>x.ammonium+x.nitrite+x.nitrate+x.n2;
+            maxError=Math.max(maxError,Math.abs(C(q)-C(s)),Math.abs(N(q)-N(s)));
+            assert.ok(maxError<1e-12&&Object.values(q).every(v=>v>=0&&Number.isFinite(v)));
+            assert.ok(z.supplied>=0&&z.supplied<=.01&&z.unmet>=0);
+            if(Object.keys(paths[guild].inputs).some(k=>s[k]===0))assert.equal(z.supplied,0);
+            else assert.ok(z.supplied>0);
+            if(guild==='denitrifier')assert.equal(q.oxygen,oxygen);
+            if(['ammonia','nitrite'].includes(guild))assert.equal(q.labileC,labileC);
+            count++;
+          }
+          console.log(JSON.stringify({count,maxError}));
+          JS
