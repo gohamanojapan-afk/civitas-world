@@ -51,7 +51,7 @@ for(const n of [192,384])for(const r of chosen)for(const mode of cases)for(const
  const flux={released:0,death:0,growth:0,maintenance:0,unmet:0,moisture:0,dormant:0,ammonium:0,phosphate:0,labile:0};
  function biology(x,moisture,below=false){
   const bioDt=dt*(climateMode==='thermal'||climateMode!=='uniform'?Math.min(3,Math.pow(2,((below?r.climate.annualTemperatureC:temperature)-20)/10)):1);
-  const h=necromassStep(x,{dt:bioDt,moisture,rate:mode==='fastHydrolysis'?80:20});
+  let h;try{h=necromassStep(x,{dt:bioDt,moisture,rate:mode==='fastHydrolysis'?80:20});}catch(e){console.error(JSON.stringify({id:r.id,n,climateMode,below,bioDt,moisture,deadC:x.deadC,deadN:x.deadN,deadP:x.deadP,resources:x.resources,guilds:x.guilds}));throw e;}
   const m=autonomousSurvivalStep(h.state,{dt:bioDt,...((mode==='slowMaintenance'||(below&&mode.includes('LowMetabolism')))?{activeMaintenance:.005,dormantMaintenance:.00025}:{}),...(mode==='slowMortality'?{activeMortality:.0125,dormantMortality:.00125,starvationMortality:.5}:{}),...(mode==='noDormancy'?{enterRate:0}:{} ),...((mode==='dryDormancy'||mode.includes('Dormancy'))?{environmentStress:1-moisture}:{})});
   const y=strategyCompetitionStep(m.state,{dt:bioDt,maintenance:m.maintenance,moisture,scaleBids:true}).state;
   flux.released+=h.released.C;flux.death+=Object.values(m.deadByGuild).reduce((a,v)=>a+v,0);flux.growth+=biomass(y)-biomass(m.state);
@@ -86,7 +86,8 @@ for(const n of [192,384])for(const r of chosen)for(const mode of cases)for(const
     for(const k of ['carbon','rootC','supportC','nitrogen','phosphorus']){const v=(p[k]??0)*lossFraction;p[k]=(p[k]??0)-v;if(k==='nitrogen')s.deadN+=v;else if(k==='phosphorus')s.deadP+=v;else s.deadC+=v;}
     plantLitter+=loss;
     const growth=Math.min(p.reserveC*.5*dt,s.resources.ammonium/.05,s.resources.phosphate/.005);
-    p.reserveC-=growth;p.carbon+=growth;p.nitrogen+=growth*.05;p.phosphorus+=growth*.005;s.resources.ammonium-=growth*.05;s.resources.phosphate-=growth*.005;plantGrowth+=growth;
+    const nUsed=Math.min(s.resources.ammonium,growth*.05),pUsed=Math.min(s.resources.phosphate,growth*.005);
+    p.reserveC-=growth;p.carbon+=growth;p.nitrogen+=nUsed;p.phosphorus+=pUsed;s.resources.ammonium-=nUsed;s.resources.phosphate-=pUsed;plantGrowth+=growth;
    }
   }
   const moisture=mode==='wetActivity'?1:Math.min(1,(mode==='postWater'?s.water.surface:z.preUptakeSurface)/.05);
