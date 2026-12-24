@@ -35,8 +35,8 @@ function run(n,years,ts,arm,h=.001,implicit=false){
  const y=i/n,w=Math.floor(y)%5===0&&i%n>=n/2?0:1;
  const wet=ts.map((_,j)=>arm==='resident'?w:j===0&&y<5?0:j===1&&y<5&&['blocked','allDry'].includes(arm)?0:j===2&&y<5&&arm==='allDry'?0:j===1&&y<3?.5:w);
  const edges=arm==='resident'||arm==='isolated'?[]:arm==='blocked'&&y<5?[[0,1]]:[[0,1],[1,2]];
- const allocations=migrationAllocations(ts,edges,wet);
- for(let j=0;j<ts.length;j++){for(const g of guilds)alloc[g]=allocations[j][g]??0;step(ts[j],wet[j]);}
+ const allocations=edges.length?migrationAllocations(ts,edges,wet):ts.map(()=>({}));
+ for(let j=0;j<ts.length;j++){for(const g of guilds)alloc[g]=allocations[j][g]??0;try{step(ts[j],wet[j]);}catch(e){console.error(JSON.stringify({reactionFailure:arm,n,i,j,state:ts[j],alloc}));throw e;}}
  for(const f of migrateLocal(ts,edges,wet,1/n,{rate:arm==='sink'?5:1,cost:.02})){cost+=f.cost;const k=[y<5?'dry':'recovery',f.i,f.j,f.g].join(':');flows[k]=(flows[k]??0)+f.body;}
  max=Math.max(max,residual(before,totals(ts)));assert.ok(max<1e-11&&ts.every(s=>guilds.every(g=>s[g].body>=-1e-14&&s[g].reserve>=-1e-14)));
  for(let j=0;j<ts.length;j++)for(let k=0;k<3;k++)min[j][k]=Math.min(min[j][k],ts[j][guilds[k]].body);
