@@ -1,0 +1,20 @@
+name: Regional seasonal vegetation
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/real-regional-seasonal.mjs'
+      - '.github/workflows/real-regional-seasonal.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/real-regional-seasonal.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-seasonal
+          path: regional-seasonal.json
