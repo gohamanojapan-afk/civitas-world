@@ -21,3 +21,4 @@ jobs:
           path: |
             regional-ground.geojson
             regional-ground.html
+            regional-ground-time.html
