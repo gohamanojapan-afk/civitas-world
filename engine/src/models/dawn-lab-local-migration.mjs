@@ -17,7 +17,7 @@ export function migrateLocal(tiles,edges,wet,dt,{rate=1,cost=.02}={}){
    const a=tiles[i][g];if(!a.body)continue;
    const bids=edges.flatMap(([u,v])=>u===i?[v]:v===i?[u]:[]).map(j=>[j,Math.max(0,score[j]-score[i])]).filter(x=>x[1]>0);
    const sum=bids.reduce((s,x)=>s+x[1],0);if(!sum)continue;
-   const fraction=Math.min(-Math.expm1(-rate*dt)*Math.min(1,sum),cost>0?a.reserve/(a.reserve+cost*a.body):1);
+   const fraction=Math.min(-Math.expm1(-rate*dt)*Math.min(1,sum),cost>0?(a.reserve/(a.reserve+cost*a.body))*(1-1e-12):1);
    if(!fraction)continue;
    for(const [j,w] of bids){const b=a.body*fraction*w/sum,e=a.reserve*fraction*w/sum,c=cost*b;
     delta[i][k][0]-=b;delta[i][k][1]-=e+c;delta[j][k][0]+=b;delta[j][k][1]+=e;resp[i]+=c;flux.push({i,j,g,body:b,reserve:e,cost:c});}
