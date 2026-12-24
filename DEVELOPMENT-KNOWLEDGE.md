@@ -131,3 +131,7 @@ CI 51670354940 success: matched history through drought end 273.494 mgC/m² graz
 0740f23/86f5f13: 干ばつ前から逃避・隠れ場所・餌切替を個別/併用、基準と併用の捕食者腐肉off対照、捕食者腐肉摂取量を記録。異率2区分を保持し固定dt・湿潤度0/1の指数分解率を事前計算、CNP直接移送。384/768収束5%ゲート、8回交互速度比較、等価性1e-10、予測750ms/停止1500ms維持。キャッシュは固定刻み・離散湿潤度専用、一般環境未対応。CI結果未確認、大規模/holdout/公開ゲーム未変更。
 
 CI 51670601361 success: year2 grazer/predator/scavenger mgC/m² base 41.637/359.444/222.485, escape188.991/310.680/222.485, refuge123.073/342.854/222.485, switch307.154/444.969/172.448, combined448.593/408.866/148.825, combinedNoCarrion592.279/14.658/222.485, baseNoCarrion39.324/127.679/222.485. Combined predator carrion940.894 mgC/m² cumulative, predation241.961; noCarrion predation122.542. Caveat switch preference still responds to inaccessible carrion in combinedNoCarrion; next isolate availability-aware preference, sequential priority vs simultaneous bids. Combined drought end410.198→448.593. Max convergence .342%, CNP3.61e-16. Cached two-pool exactMax0 sampled history, median4.01093→3.57174ms (-10.95%), noisy timings, total517.220ms/750ms. Cache restricted fixed dt wet0/1, validate key and fallback before general use. No large runs. https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51670601361
+
+
+### 腐肉同時配分
+1c4fd80/11caf21: 草食反応後の腐肉スナップショットを捕食者・腐肉食・微生物で比例配分、捕食者共通摂食上限を事前適用、新規死亡は次の競合まで保留。未利用配分の再配分なし。利用不能餌を選好から除外。キャッシュdt・湿潤度・分解率・区分数照合、不一致は直接計算。順序反転・枯渇・余剰・餌off・フォールバック試験、従来7対照再実行、750ms予測/1500ms停止。CI未確認。大規模・holdout未実行。
