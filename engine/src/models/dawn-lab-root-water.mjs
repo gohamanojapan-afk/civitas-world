@@ -1,8 +1,19 @@
-export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null,hydrology=null}){
+export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null,hydrology=null,infiltrationMode='legacy'}){
  const w=s.water;if(![dt,rain,surfaceCapacity,deepCapacity,percolation,demandRate,evaporationRate,transmission,waterHalf,energyRate,w.surface,w.deep,w.vapor,w.runoff].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('water inputs');
  if(transmission>1||waterHalf===0)throw RangeError('transmission');
  let surface=w.surface+rain,deep=w.deep,runoff=w.runoff;
- const infiltration=Math.min(surface,Math.max(0,deepCapacity-deep),Math.max(0,surface-surfaceCapacity)+surface*-Math.expm1(-percolation*dt));surface-=infiltration;deep+=infiltration;
+ if(!['legacy','continuous'].includes(infiltrationMode))throw RangeError('infiltration mode');
+ let infiltration;
+ if(infiltrationMode==='continuous'){
+  // Uniform input over dt, exact linear drainage before capacity clipping.
+  const x=percolation*dt, decay=-Math.expm1(-x), retained=x?decay/x:1;
+  const initial=Math.min(w.surface,surfaceCapacity), excess=w.surface-initial;
+  const unconstrained=initial*(1-decay)+rain*retained;
+  // Drainage is limited by the receiving stock and surface capacity.
+  const potential=Math.max(0,initial+rain-unconstrained);
+  infiltration=Math.min(surface,Math.max(0,deepCapacity-deep),potential);
+ }else infiltration=Math.min(surface,Math.max(0,deepCapacity-deep),Math.max(0,surface-surfaceCapacity)+surface*-Math.expm1(-percolation*dt));
+ surface-=infiltration;deep+=infiltration;
  const spill=Math.max(0,surface-surfaceCapacity);surface-=spill;runoff+=spill;
  const depth=()=>hydrology?Math.max(0,hydrology.surfaceElevation-hydrology.base-deep/hydrology.yield):0;
  if(hydrology&&(![hydrology.surfaceElevation,hydrology.base,hydrology.yield,hydrology.capillaryRate,hydrology.capillaryLength].every(Number.isFinite)||hydrology.yield<=0||hydrology.capillaryRate<0||hydrology.capillaryLength<=0))throw RangeError('hydrology');
@@ -27,5 +38,5 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const residual=requests.map(q=>({...q,shallow:q.demand*scale,deepDemand:q.demand*(1-scale)*q.access}));
  const d=residual.reduce((a,b)=>a+b.deepDemand,0),ds=d?Math.min(1,deep/d):0,moisture={};let used=0,deepUsed=0;
  for(const q of residual){const v=q.deepDemand*ds;surface-=q.shallow;deep-=v;deepUsed+=v;used+=q.shallow+v;moisture[q.id]=q.demand?Math.min(1,(q.shallow+v)/q.demand):1;}
- return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,deepUsed,evaporation,capillary,preUptakeSurface,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
+ return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,deepUsed,evaporation,capillary,infiltration,preUptakeSurface,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
 }
