@@ -7,17 +7,19 @@ const base={escapeScale:.0003,refugeFraction:.5,switchScale:2,carrionHalfSaturat
 const warm=initialLocal(),step=prepareLocalStepper(dt,[.2,.6],base);
 for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>12000)throw Error('warm budget');}
 const observationYears=Number(process.env.OBSERVATION_YEARS||0),resourceMemory={};
-const strip=process.env.STRIP==='1',rows=strip?1:k;
+const asymmetric=process.env.ASYMMETRIC==='1',strip=process.env.STRIP==='1',rows=strip?1:k;
+assert.ok(!asymmetric||!strip);
+const dryFraction=j=>Math.max(0,Math.min(1,k/2-j%k+(asymmetric?(Math.floor(j/k)<k/2?1:-1):0)));
 const ts=Array.from({length:k*rows},()=>structuredClone(warm)),edges=[],offers={offer:0},react=prepareLocalStepper(dt,[.2,.6],{...base,boundaryHunt:offers});
 for(let i=0;i<ts.length;i++){if(i%k<k-1)edges.push([i,i+1]);if(i+k<ts.length)edges.push([i,i+k]);}
 const avg=()=>ts.reduce((a,s)=>localTotals(s).map((x,j)=>a[j]+x/ts.length),[0,0,0]),before=avg(),series=[],log={cost:0,depart:0,predatorDepart:0,encounter:0};let max=0,warn=false;
 const forecast=500+ts.length*n*years*.008,t=performance.now();
 for(let i=0;i<years*n;i++){
- const y=i/n,dry=repeat?y%25<5:y<5,w=Math.floor(y)%5===0&&i%n>=n/2?0:1,wetField=ts.map((_,j)=>dry?w*(1-Math.max(0,Math.min(1,k/2-j%k))):w),z=boundaryMove(ts,edges,dt,{width,D,mode,integrated:true,physicalCost:true,resourceBias,matchedBudget,resourceMemory,observationYears,wet:wetField});
+ const y=i/n,dry=repeat?y%25<5:y<5,w=Math.floor(y)%5===0&&i%n>=n/2?0:1,wetField=ts.map((_,j)=>dry?w*(1-dryFraction(j)):w),z=boundaryMove(ts,edges,dt,{width,D,mode,integrated:true,physicalCost:true,resourceBias,matchedBudget,resourceMemory,observationYears,wet:wetField});
  for(const key of ['cost','depart','predatorDepart'])log[key]+=z[key]/ts.length;
- for(let j=0;j<ts.length;j++){const x=j%k,frac=Math.max(0,Math.min(1,k/2-x)),wet=dry?w*(1-frac):w;offers.offer=z.offers[j];log.encounter+=offers.offer/ts.length;react(ts[j],wet);}
+ for(let j=0;j<ts.length;j++){const x=j%k,frac=dryFraction(j),wet=dry?w*(1-frac):w;offers.offer=z.offers[j];log.encounter+=offers.offer/ts.length;react(ts[j],wet);}
  max=Math.max(max,...avg().map((x,j)=>Math.abs(x-before[j])));assert.ok(max<1e-11&&ts.every(s=>['grazer','predator','scavenger'].every(g=>s[g].body>=0&&s[g].reserve>=0)));
- if((i+1)%n===0){const halves=[0,1].map(h=>['grazer','predator','scavenger'].map(g=>ts.reduce((a,s,j)=>{const f=Math.max(0,Math.min(1,k/2-j%k));return a+s[g].body*(h?1-f:f)*2/ts.length;},0)));series.push({year:(i+1)/n,halves});}
+ if((i+1)%n===0){const halves=[0,1].map(h=>['grazer','predator','scavenger'].map(g=>ts.reduce((a,s,j)=>{const f=dryFraction(j);return a+s[g].body*(h?1-f:f)*2/ts.length;},0)));series.push({year:(i+1)/n,halves});}
  const elapsed=performance.now()-t;if(elapsed>forecast*1.5&&!warn){warn=true;console.log({warning:elapsed,forecast});}if(elapsed>forecast*2||performance.now()-start>12000){console.error({i,k,mode,max,series});throw Error('budget');}
 }
-console.log(JSON.stringify({n,k,mode,D,resourceBias,matchedBudget,years,repeat,strip,observationYears,series,log,max,ms:performance.now()-start}));
+console.log(JSON.stringify({n,k,mode,D,resourceBias,matchedBudget,years,repeat,strip,asymmetric,observationYears,series,log,max,ms:performance.now()-start}));
