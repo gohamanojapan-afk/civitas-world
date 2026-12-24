@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - '.github/workflows/local-drought-reaction-diagnostics.yml'
+      - 'engine/src/models/dawn-lab-*.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs'
   workflow_dispatch:
 jobs:
   local:
