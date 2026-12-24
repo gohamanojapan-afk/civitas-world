@@ -7,6 +7,8 @@ const geo=await loadFixedScenarioGeography();
 const local=localIds.map(id=>{const t=geo.earth.tiles.find(t=>t.id===id);assert.ok(t,id);return {id,lat:t.lat,lon:t.lon,areaKm2:t.areaKm2,landFraction:geo.runtime.tile(id).surfaceFractions.landFraction,region:'nile-local',role:'primary'};});
 assert.equal(global.length,24);assert.equal(global.filter(x=>x.role==='holdout').length,6);
 const rows=[...local,...global].map(({id,lat,lon,areaKm2,landFraction,region,role})=>({id,lat,lon,areaKm2,landFraction,region,role}));
+const geometry=rows.filter((r,i)=>rows.findIndex(x=>x.id===r.id)===i).map(r=>({id:r.id,ring:geo.earth.tiles.find(t=>t.id===r.id).ring,landFraction:r.landFraction,role:r.role}));
+await writeFile('vegetation-observation-geometry.json',JSON.stringify(geometry));
 const metrics={agb:{unit:'kg C/m2',scope:'aboveground woody vegetation',convert:v=>v*.1*.47},npp:{unit:'kg C/m2/year',scope:'annual net primary production',convert:v=>v},lai:{unit:'m2/m2',scope:'annual day-weighted mean LAI',convert:v=>v},cover:{unit:'fraction',scope:'tree plus non-tree vegetation cover',convert:v=>v/100}};
 const normalize=(metric,v)=>{assert.ok(Number.isFinite(v)&&v>=0);if(metric==='cover')assert.ok(v<=100);return metrics[metric].convert(v);};
 assert.ok(Math.abs(normalize('agb',100)-4.7)<1e-12);assert.equal(normalize('cover',25),.25);
