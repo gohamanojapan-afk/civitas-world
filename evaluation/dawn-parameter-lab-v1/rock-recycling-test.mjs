@@ -40,3 +40,34 @@ for(const steps of [96,192,384])for(const recycle of [false,true])for(const rech
  }
  console.log(JSON.stringify({experiment:'closed-hydrogen-cycle',steps,results,deltaFixed:results[1].fixed-results[0].fixed,deltaUnmet:results[1].unmet-results[0].unmet}));
  }
+
+ // Water limitation is imposed by moving water to an explicitly conserved reservoir.
+ // This isolates chemical water limitation, not soil moisture physiology.
+ const waterRuns=[];
+ for(const steps of [96,192,384,768]){
+ for(const mode of ['control','dry','rewet']){
+ let s={h2:.05,o2:0,ferric:.2,sulfate:.1,ferrous:0,sulfide:0,water:10,co2:1,active:.01,dormant:0,dead:.02,fermenter:.001,n:.1,p:.01,heat:0};
+ let reservoir=0, fixed=0, fermented=0, unmet=0, deaths=0, err=0, before, after;
+ const total=()=>recyclingTotals({...s,water:s.water+reservoir});
+ const initial=total();
+ for(let i=0;i<30*steps;i++){
+ if(i===5*steps && mode!=='control'){reservoir+=s.water;s.water=0;}
+ if(i===15*steps){before={...s};if(mode==='rewet'){s.water+=reservoir;reservoir=0;}}
+ const z=recyclingStep(s,{dt:1/steps});s=z.state;
+ if(mode!=='control' && (mode==='dry'||i<15*steps) && i>=5*steps){reservoir+=s.water;s.water=0;}
+ fixed+=z.fixed;fermented+=z.fermented;unmet+=z.unmet;deaths+=z.fermenterDeath;
+ if(i===16*steps-1)after={...s};
+ err=Math.max(err,...total().map((v,k)=>Math.abs(v-initial[k])));
+ assert.ok(err<1e-8);assert.ok(reservoir>=0&&Object.values(s).every(v=>Number.isFinite(v)&&v>=-1e-14));
+ }
+ const result={steps,mode,fixed,fermented,unmet,deaths,heat:s.heat,active:s.active,dormant:s.dormant,fermenter:s.fermenter,dead:s.dead,before,after,err};
+ waterRuns.push(result);console.log(JSON.stringify({experiment:'water-reservoir',...result}));
+ }}
+ for(const mode of ['control','dry','rewet']){
+ const rows=waterRuns.filter(r=>r.mode===mode),ref=rows.at(-1);
+ for(const row of rows.slice(0,-1)){
+ const relative=Object.fromEntries(['fixed','fermented','unmet','heat','active','dormant','fermenter','deaths'].map(k=>[k,Math.abs(row[k]-ref[k])/Math.max(Math.abs(ref[k]),1e-8)]));
+ console.log(JSON.stringify({experiment:'water-convergence',mode,steps:row.steps,reference:ref.steps,relative}));
+ // Provisional acceptance for integrated fluxes only; near-zero biomass is reported separately.
+ if(row.steps===384)for(const k of ['fixed','fermented','unmet','heat'])assert.ok(relative[k]<.05,mode+' '+k+' convergence '+relative[k]);
+ }}
