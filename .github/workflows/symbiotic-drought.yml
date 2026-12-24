@@ -1,0 +1,43 @@
+name: Symbiotic drought
+on:
+  push:
+    paths:
+      - '.github/workflows/symbiotic-drought.yml'
+      - 'engine/src/models/dawn-lab-symbiotic-*.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {dynamicSymbioticExchange as exchange} from './engine/src/models/dawn-lab-symbiotic-dynamic.mjs';
+          // Reduced open-system experiment: prescribed photosynthetic input, fixed fixer biomass.
+          const total=s=>[s.plant.carbon+s.plant.reserveC+s.resources.co2+s.resources.labileC,s.plant.nitrogen+s.resources.n2+s.resources.ammonium];
+          for(const n of [96,192,384])for(const rate of [0,.2])for(const drought of [false,true]){
+            let s={plant:{carbon:.1,reserveC:.02,nitrogen:.005},guilds:{fixer:{active:.01}},resources:{n2:1,oxygen:.003,labileC:0,ammonium:0,co2:0}};
+            const initial=total(s);let input=0,maxError=0,annual=[],fixed=0;
+            for(let i=0;i<9*n;i++){
+              const dry=drought&&i>=2*n&&i<7*n,dt=1/n;
+              const c=(dry?.001:.08)*dt;input+=c;s.plant.reserveC+=c;
+              // Prescribed oxygen buffer and respiration of shared labile carbon.
+              s.resources.oxygen=.003;
+              const z=exchange(s,{dt,rate});s=z.state;fixed+=z.nitrogen;
+              const resp=s.resources.labileC*(-Math.expm1(-2*dt));s.resources.labileC-=resp;s.resources.co2+=resp;
+              const maintenance=Math.min(s.plant.reserveC,.01*dt);s.plant.reserveC-=maintenance;s.resources.co2+=maintenance;
+              const growth=Math.min(s.plant.reserveC,Math.max(0,20*s.plant.nitrogen-s.plant.carbon),.08*dt);
+              s.plant.reserveC-=growth;s.plant.carbon+=growth;
+              const t=total(s);maxError=Math.max(maxError,Math.abs(t[0]-initial[0]-input),Math.abs(t[1]-initial[1]));
+              assert.ok(maxError<1e-10);assert.ok([...Object.values(s.plant),...Object.values(s.resources)].every(v=>v>=0));
+              if((i+1)%n===0){annual.push({year:(i+1)/n,fixed,plant:s.plant.carbon,reserve:s.plant.reserveC});fixed=0;}
+            }
+            if(!rate)assert.ok(annual.every(a=>a.fixed===0));
+            if(rate)assert.ok(annual.some(a=>a.fixed>0));
+            console.log(JSON.stringify({n,rate,drought,annual,maxError}));
+          }
+          JS
