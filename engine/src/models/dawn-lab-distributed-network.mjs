@@ -21,7 +21,7 @@ export function distributedNetworkStep(nodes,edges,dt,{bounded=false}={}){
  pending[i]+=x.pending-arrival;
  const z=distributedLakeStep(x.bands,x.base,x.sy,x.lb,Math.max(0,x.ground+delta[i]),x.lake+arrival,x.recharge*dt,x.k,dt,x.sill,x.pet);
  recharge+=x.recharge*dt;evap+=z.evap;
- if(x.downstream===null)outlet+=z.spill;else pending[x.downstream]+=z.spill;
+ if(x.closedBasin===true){if(x.downstream!==null)throw RangeError('closed basin downstream');z.lake+=z.spill;}else if(x.downstream===null)outlet+=z.spill;else pending[x.downstream]+=z.spill;
  return {...x,ground:z.ground,lake:z.lake,head:z.head,wet:z.saturatedArea,pending:0};
  });
  state.forEach((x,i)=>x.pending=pending[i]);
