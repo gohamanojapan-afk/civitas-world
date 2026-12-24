@@ -1,0 +1,35 @@
+name: Local century drought refinement
+on:
+  push:
+    paths:
+      - '.github/workflows/local-drought-long-refine.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [384,768]
+        bias: [0,2,4]
+        repeat: ['0','1']
+        matched: ['0','1']
+        exclude:
+          - bias: 0
+            matched: '1'
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      GRID: 4
+      BIAS: ${{ matrix.bias }}
+      MATCHED: ${{ matrix.matched }}
+      REPEAT: ${{ matrix.repeat }}
+      YEARS: 100
+      DIFFUSION: 95.22
+      MODE: 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs
