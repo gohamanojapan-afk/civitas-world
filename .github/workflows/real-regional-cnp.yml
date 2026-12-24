@@ -1,0 +1,20 @@
+name: Regional ten-year CNP
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/real-regional-cnp.mjs'
+      - '.github/workflows/real-regional-cnp.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/real-regional-cnp.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regional-cnp
+          path: regional-cnp.json
