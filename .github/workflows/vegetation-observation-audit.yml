@@ -17,6 +17,7 @@ jobs:
       - run: node evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs
       - run: pip install rasterio shapely pyproj numpy
       - run: python evaluation/dawn-parameter-lab-v1/test-extract-vegetation.py
+      - run: python evaluation/dawn-parameter-lab-v1/mod17-decode.py
       - run: python evaluation/dawn-parameter-lab-v1/discover-mod17.py
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
