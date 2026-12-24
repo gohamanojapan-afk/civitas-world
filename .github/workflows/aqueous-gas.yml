@@ -1,0 +1,35 @@
+name: Aqueous gas diffusion
+on:
+  push:
+    paths:
+      - '.github/workflows/aqueous-gas.yml'
+      - 'engine/src/models/dawn-lab-aqueous-gas.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {aqueousGasStep as step} from './engine/src/models/dawn-lab-aqueous-gas.mjs';
+          import {initialAtmosphere,gases} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          const air=initialAtmosphere(10332),zero=Object.fromEntries(gases.map(k=>[k,0])),g={area:1,depth:.3,porosity:.45,saturation:1};
+          const z=step(air,[zero],[g],{dt:1/365.25});
+          assert.ok(z.locals[0].O2>0);
+          assert.equal(step(air,[zero],[{...g,exposed:false}],{dt:1}).locals[0].O2,0);
+          assert.equal(step(air,[zero],[{...g,saturation:0}],{dt:1}).locals[0].O2,0);
+          console.log(JSON.stringify({dailyOxygen:z.locals[0].O2,target:z.diagnostics[0].target.O2}));
+          for(const resolution of [192,384])for(const demand of [0,.0001,.001]){
+            let a=air,w={...z.diagnostics[0].target},used=0,maxError=0;
+            const initial=gases.map(k=>a[k]+w[k]);
+            for(let i=0;i<30*resolution;i++){
+              const v=step(a,[w],[g],{dt:1/resolution});a=v.atmosphere;w=v.locals[0];
+              const q=Math.min(w.O2,demand/resolution);w.O2-=q;used+=q;
+              for(const [j,k] of gases.entries()){assert.ok(a[k]>=0&&w[k]>=0);maxError=Math.max(maxError,Math.abs(a[k]+w[k]+(k==='O2'?used:0)-initial[j]));}
+            }
+            assert.ok(maxError<1e-8);if(demand===.001)assert.ok(w.O2<1e-8);
+            console.log(JSON.stringify({resolution,demand,oxygen:w.O2,used,maxError}));
+          }
+          JS
