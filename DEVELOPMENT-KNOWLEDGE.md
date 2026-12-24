@@ -1,0 +1,90 @@
+# CIVITAS — 過去の議論・解決策ナレッジベース
+更新: 2026-12-25 JST。正式順序は [ROADMAP.md](ROADMAP.md)、既存資産の全体索引は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)。
+本台帳は過去と同じ失敗をゼロから調べ直さないための、症状別の検索入口。過去の係数をそのまま採用することを意味しない。
+
+## 証拠の区分・使い方
+- **CI確認**: 指定CIの成功を確認した記録（今回再取得と、以前の記録からの引用は明記）。CI成功=保存/実行等の指定合格であり、現実の生態的妥当性や収束すべてを意味しない。
+- **再現記録**: 旧実験のソース、出力、ローカル/独立JS実行報告。CI未確認ならそのまま残す。
+- **議論/仮説**: チャット検索または設計文書の提案。検証済みとしない。
+- **未解決**: 症状が残る、別境界・単位・条件では未確認、または証拠未取得。
+- 再開時は症状・キーワード・旧DC/W3番号でここを検索→原文、実験コード、保存台帳、同初期状態の対照を読む→現行インタフェースと単位を確認→最小の回帰試験→必要なら統合試験。既存対照/holdoutを変更しない。
+- 各開発回で新しい症状、原因候補、解決/不成功、条件・定量結果・証拠、残課題、再利用先を追記する。同じ問題への新しい証拠は既存IDに追記し、古い結論を消さない。原文参照は固定コミットやCIを優先。承認済み仕様の変更は別途ユーザー承認が必要。
+
+## A. 今回の10年食物網の崩壊（最優先）
+**ECO-001｜過食・植生枯渇・草食減少・捕食者の残存・魚類減少**
+- 現行25タイル人工世界、10年、移動あり。旧基準 [CI 51575777641](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51575777641)（以前の検証記録）。診断 [CI 51579246223](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51579246223)、摂食上限対照 [CI 51579449863](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51579449863) は今回run・jobログを再取得し両方 success（job 159416879065 / 159417569973）。
+- 年10の生体炭素 kgC（内陸魚のみ、海洋魚を含まない）。丸め表示。全てモデル値、観測値ではない。
+
+| 条件 | 陸上植生 | 草食 | 肉食 | 内陸魚 | 腐食 |
+|---|---:|---:|---:|---:|---:|
+| 基準・移動あり（混在） | 5056 | 0.18171 | 6560 | 0.01804 | 18308 |
+| 陸上摂食反応停止 | 1046345 | 2500* | 250* | 0.86745 | 17593 |
+| 水域摂食反応停止 | 23484 | 22445 | 2734 | 500* | 18499 |
+| 全摂食反応停止 | 1046285 | 2500* | 250* | 500* | 17593 |
+| 細刻み移動あり (384×水域2) | 5080 | 0.16959 | 6590 | 0.01804 | 18251 |
+| intake上限あり・混在 (96×水域4) | 962762 | 3669.74 | 440.86 | 0.01804 | 69016 |
+| intake上限あり・独立転置 | 920998 | 3538.00 | 425.75 | 1.16e-15 | 76261 |
+
+*反応を停止した動物在庫は固定。自然の飢餓・生存実験ではない。摂食停止腕は移動等の設定も異なり、単独因子の厳密な比較は実験コードで確認する。*
+- 細刻みでも崩壊するため、単なる粗い時間刻みの問題では説明しにくい。ただし草食の小残量差約6.7%、他の刻み・長期/統計量・独立配置の収束未確認。
+- W3 energyDemographyの基準intake=2は従来維持需要計算のみ。草食8・肉食/腐食4の取得上限と不整合。[`e80d810`](https://github.com/gohamanojapan-afk/civitas-world/commit/e80d81084edff745945a1668736090c9901f9a7e) の実験オプションは2を実摂食上限とした。陸草食累積摂食は細刻み無上限683510 kgCに対し上限混在115277 kgC（刻みも違うため参考）。混在/独立転置の上限付き最大全世界CNP絶対誤差7.23e-7/1.34e-7/9.61e-10 kg、水2.63e-6 m³以下（2条件）。診断4条件ではCNP最大1.23e-6/3.21e-7/4.28e-9 kg、水1.04e-5 m³以下。
+- **判定：陸上過食の有力な緩和策をCI確認、根本的な平衡・物理エネルギー収支は未解決。** 魚類は改善なし、腐食は増加。上限は暫定で標準採用未決。補助魚食も同じ摂食/維持予算へ統合すること、植物の可食/根/種子の区分、餌へのアクセスと消化/同化効率、捕食者相互干渉、腐肉と落葉分離をBの旧実験から再利用候補とする。単独の機構を比較し、結果を固定しない。
+- 現行コード入口 [ideal-region-primary.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs), [ideal-region-transport.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-transport.mjs)。既存上限on/off、移動on/off、独立転置を保存。100/300年は短期の予算・収束の診断後。シベリア/豪州holdoutは固定・今回未実行。
+
+## B. 過去に類似現象を解いた、または有力な改善が得られた実験
+詳細原文: [DC009h Parameter Lab の定量記録](evaluation/dawn-parameter-lab-v1/README.md)、[ROADMAP-DAWN.md](ROADMAP-DAWN.md)。以下は当時のモデル内数値であり、kgCの現行25タイルとそのまま比較不可。
+
+### ECO-002｜餌はあるのに草食が絶滅する／低密度侵入
+- DC009h-7d-3c/d/e/f/g、旧草食の無差別比例摂食で1000年後ほぼゼロ。緑の食物を品質優先で選び、資源密度に依存するアクセス stock/(stock+K) を導入。成熟植生、K10、48/192刻みで年1000の密度2.320673/2.314835頭/ha相当、3初期密度から同じ水準。N最大ステップ残差1.42e-14。K200ではほぼ絶滅。
+- 旧エネルギー実験: 維持需要と出生、備蓄を分け、0/30/60/120日備蓄を比較。60と120の差はほぼなし、5年干ばつ後の個体数は約.25頭/ha相当。丸めによる負の備蓄は修正し再実行、エネルギー残差2.85e-14。低密度増殖率の境界（稀少導入）を192/768刻みで比較し閾値差0.2%未満（対象条件）。
+- **再現記録**: [herbivore-invasion](evaluation/dawn-parameter-lab-v1/herbivore-invasion.mjs)、[herbivore-resilience](evaluation/dawn-parameter-lab-v1/herbivore-resilience.mjs)、[herbivore-energy](evaluation/dawn-parameter-lab-v1/herbivore-energy.mjs)、[herbivore-survival-boundary](evaluation/dawn-parameter-lab-v1/herbivore-survival-boundary.mjs)。関連旧energy CI両成功との記録あり、各新規実験のCI未再取得。植物質・採食可能部分、最大摂食、備蓄の分離を今回再利用。係数は未校正、全世界熱台帳ではない。
+
+### ECO-003｜草食・肉食の大振幅周期と絶滅
+- DC009h-7d-4a/b/b-2/b-3/b-4。2000年の旧試験: 768刻み、捕食能力6/12/24のピーク間隔66.8/51.9/58.3年。捕食者同士の競合（interference）と餌密度応答を比較。192刻み、基準の捕食者最小/最大 .0000249/.14032 に対し競合30で .04332/.04662。2種類初期密度でも終盤統計一致。狩猟エネルギー上限だけの当時の対照は振動悪化。競合20以上で2/4/6か月雨季の試験の最大/最小比1.082未満。
+- **再現記録** [predator-cycles](evaluation/dawn-parameter-lab-v1/predator-cycles.mjs), [predator-stability](evaluation/dawn-parameter-lab-v1/predator-stability.mjs), [predator-climate-sweep](evaluation/dawn-parameter-lab-v1/predator-climate-sweep.mjs); 実験コミット [`023e404`](https://github.com/gohamanojapan-afk/civitas-world/commit/023e40438325b25c23dab0e8d516bb7acdba60ba)。先行捕食CI [CI 51075807231](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51075807231)/[CI 51075807291](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51075807291) は旧記録上成功。係数30を現行kgC世界に直輸入しない。
+- 別の枝では同じ乾燥気候と競合30で草食 .289/1.736 の二つの長期平均が出た（[predator-hysteresis](evaluation/dawn-parameter-lab-v1/predator-hysteresis.mjs)）。有限期間・履歴依存であり正式な吸引域証明ではない。年末値のみで安定判定せず、周期、最小値、複数初期条件、独立した再開/擾乱を検証。
+
+### ECO-004｜植生を食い尽くすと再生できない／根・種子・栄養の回収
+- DC009h-7d-4b-6〜12。単純ロジスティック型は生産不足と絶滅を生じ、根・種子・地上部・リター・無機Nの明示的なプールで再生を試験。768刻みの4か月雨季5年干ばつ後、根70.64/種子13.81、地上部4.27e-12 kg DM/ha（旧プロトタイプ）。N閉鎖。
+- 収穫で外へNを持ち出すと回復が長期化、即時還元との差を記録。7d-4b-9の輸出需要100/300/600/1200のN累積損失19.51/12.73/4.18/3.18 kg N/ha、95%生産回復100年以内なし/なし/29/29年。還元対照2/26/29/29年。需要と実現収穫は違う。根・種子再生単独では捕食振動未解決（4/6か月条件の競合なしで大振幅）。強い干ばつにも未解決。
+- **再現記録** [plant-regeneration](evaluation/dawn-parameter-lab-v1/plant-regeneration.mjs), [plant-harvest-recycling](evaluation/dawn-parameter-lab-v1/plant-harvest-recycling.mjs), [regeneration-predator](evaluation/dawn-parameter-lab-v1/regeneration-predator.mjs), [regeneration-final-comparison](evaluation/dawn-parameter-lab-v1/regeneration-final-comparison.mjs)。統合前の植生生産/可食部/地下備蓄を分離し、CNP・エネルギー予算で接続する。旧W3-43植物モデルにも根・種子・貯蔵の資産がある（HANDOFF、旧457 CI [CI 51441929038](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51441929038)）。
+
+### ECO-005｜死体の山・腐食者の過大増加/乾燥後崩壊
+- DC009h-7d-4c-1/2。構造体・備蓄エネルギーを死体に移し、腐肉・自然死・捕食残渣・分解・腐肉食を別台帳。入手の半飽和Kと維持費の組合せで侵入増殖の符号が変わる。腐肉分解2/年・K2・維持.4で年末密度.13834（768）/.13939（192）。5年干ばつで腐肉ピーク20.93 vs対照7.16、腐食者増加後に年30で4.06e-13。エネルギー残差1.14e-13（局所参照単位）。
+- **再現記録** [scavenger-invasion-drought](evaluation/dawn-parameter-lab-v1/scavenger-invasion-drought.mjs)。植生リター全量を大型腐肉食の餌にする仮定を再検討。複数の餌種・競合、微生物分解との同時予算を別対照。自然災害後の一時的増加を平衡と誤認しない。
+
+### ECO-006｜移動と有限面積、見かけの絶滅回避
+- DC009h-7d-4c-3d/e/f。食性依存移動で干ばつ避難地密度.52459 vs .40013（食性.5）、30年後被災地.54036 vs .32469（1536刻み、旧独立JS実験）。過渡密度の刻み感度あり。1km²の孤立被災域では年末の期待1頭閾値により全食性絶滅、100km²では雑食が残った。除去体N/エネルギーを腐肉へ戻す。移入のみ再定着は診断の一案であり、年末切断は任意、微小移入を消す可能性あり。
+- **再現記録** [scavenger-diet-movement](evaluation/dawn-parameter-lab-v1/scavenger-diet-movement.mjs), [scavenger-finite-area-risk](evaluation/dawn-parameter-lab-v1/scavenger-finite-area-risk.mjs), [scavenger-extinction-bound](evaluation/dawn-parameter-lab-v1/scavenger-extinction-bound.mjs)。旧CI/Pages未確認。集約モデルの連続量と有限個体の確率的絶滅を混同しない。移動コスト、混雑、可食資源競合、初期在庫を共通化し比較する。
+
+### ECO-007｜ライオン型の絶滅、餌不足とは限らない
+- DC006/DC008b/c/g。457タイル300年、旧離散群。観察のみのexact replayからDの食料充足94.1%、水99.2%、縄張り係数21.8%、出生303、自然死832、資源ストレス死112と特定。死亡率3→1.5%/四半期の感度対照で年300の31/30頭（seed42/137）、縄張り30→15km²でも33/9。餌必要量の変更では両seed絶滅時期不変。旧DC008gの承認済み死亡率変更は [CI 51031157149](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51031157149) 成功の記録。
+- **再現記録と旧CI記録** [診断](evaluation/dawn-lion-diagnostics-v1/README.md)、[感度](evaluation/dawn-lion-sensitivity-v1/README.md)。今回の別モデルに死亡率を合わせるのではなく「食料満足度・自然/飢餓死・繁殖制約・占有面積を分解して診断」を再利用。
+
+### ECO-008｜魚の枯渇、過剰な漁獲
+- DC008d: C=B*(-expm1(-q*H/K)) の指数型逓減で漁獲を有限在庫内に制限し、成長なしの分割労働で総漁獲一致（極端な努力量で丸めにより全量となる場合あり）。核は [旧魚実験](evaluation/dawn-fish-v1/README.md)。旧CI 51038016284/Pages 51038012801成功とROADMAP-DAWN記録。漁業の努力量に対する既存モデルであり、生物間捕食の餌遭遇式とは別。現在の魚類には生産・消費・O2・水域容量・複数捕食者の予算を診断し、低餌密度時の遭遇制約候補を検証。
+- 光層の導入で海洋一次生産の過小・水域刻み依存は改善（旧 [CI 51571608001](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51571608001) / [CI 51571690596](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51571690596)）。混在/独立の植物プランクトン誤差.353/.312%、水域草食.469/2.120%。魚の長期絶滅はなお未解決。
+
+## C. 他領域の再利用索引
+| ID / 症状 | 確立済み対策・再利用先 | 証拠・制限 |
+|---|---|---|
+| HYD-001 地理が孤立/流れない | 457グラフ・飽和パルス全1255辺伝導 | W3-48a/b、旧 [CI 51464961821](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51464961821)。全連結でも河道方向は別。 |
+| HYD-002 過湿で地域差が消える/閉鎖湖深過大 | 有限海洋を水台帳へ、降水勾配・蒸発感度・湖面拡張・標高越流の対照 | 旧 [CI 51556845480](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556845480): 40.213→9.620→3.218 m、土壌3.876–99.495 mm。複合条件、間欠流21.91%刻み差、未校正。 |
+| HYD-003 水移送で元素が失われる/微生物が隔離 | 実水流束とドナー水量をトレースして溶質・活性/休眠群を同時保存移送、毛管・有限水域反応 | 旧 [CI 51560400968](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51560400968), [CI 51562387702](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702)。等面積・境界O2仮定、非等面積/付着未完。 |
+| MIC-001 分解停止で養分が循環しない | 分解と増殖分離、非生物分解、4有機プール | W3-48c-1〜4、旧 [CI 51466061818](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51466061818), [CI 51466252430](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51466252430), [CI 51466415118](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51466415118)。地域連成と率校正未完。 |
+| MIC-002 競争・乾燥で微生物消失 | 有限基質/水分活性、休眠・深部避難域、再給水、輸送・付着/EPS、根圏/菌根・炭素費用 | W3-M01–07、旧 [CI 51545340799](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51545340799) の岩石aw制約、水素閉鎖循環 [CI 51544947405](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51544947405)。土壌aw変換/実地域連成未完。過去チャットに100年干ばつ後の回復報告（5年後通常の1.73倍、100年で38.16gC/m²）があるが今回原ログ照合未実施。 |
+| MIC-003 N/P・エネルギー二重計上 | N化学種ごとに元素量、硝化/脱窒/固定、可溶P・有限鉱物、根分泌費用、有限気体・電子供与体 | W3-49a–h、[ROADMAP-DAWN](ROADMAP-DAWN.md)。チャットの11経路/同時資源配分1万条件順序不変等は過去報告、今回CI未照合。 |
+| NUM-001 刻み依存・負値 | 同時有限在庫・分野別刻み・局所適応、絶対/相対尺度、微小丸めを保存的に戻す | 旧 [CI 51560400968](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51560400968): 両輸送局所反応81546 vs96000評価、4主要指標5%未満、同化5.53%未達。旧 [CI 51567310074](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51567310074): 貯蔵C丸め負の保存修正。 |
+| OBS-001 豪州内陸の植生過大、欠測 | W3-GV固定24/holdout6、同一式、維持費/水資源律速、部分画素面積QC | 旧 [CI 51548253815](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51548253815) 成功だが旧Auditの豪州/アマゾン指標119.76%。過大未解決、holdout調整禁止。MOD17 CI [CI 51549594631](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51549594631) 人工ラスタ・metadataのみ、実観測抽出0。 |
+| HUM-001 資源を得るだけでは食料循環しない | DC009a–h: 食料水・労働制約、狩猟採集漁業、腐敗、負傷死亡、探索と認識の分離、遠征と輸送/戻りコスト | [ROADMAP-DAWN](ROADMAP-DAWN.md)、旧各専用CI/Pages記録。自然系との年次連成は未完。 |
+| ECOFIN-001 設備の単位が粗い、分業が先に決まる | DC009h-2〜6 資源解体・乾燥・道具・設備連続量、共通労働/原料予算、加工と運搬の採算比較 | [ROADMAP-DAWN](ROADMAP-DAWN.md)、[資本実験](evaluation/dawn-capital-v1/README.md)、[統合チェーン](evaluation/dawn-chain-v1/README.md)。個別CI記録、全時系列統合未完。 |
+| ECOFIN-002 企業・銀行が発生しない | Integrated229/230: 観察専用first-exitによる条件脱落診断、同一seed再現 | [創発診断](evaluation/EMERGENCE-DIAGNOSTICS.md)、旧 [CI 50483264891](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/50483264891)。企業候補797736中606988交易収入不足、銀行309全件現物資本不足、75年以降取引0。原因の解決自体は未確認、成立を強制しない。 |
+
+## D. 過去チャットの復元状態
+今回過去会話の検索で関連する12/23–24の発言を取得。タイトル別入口は「Civitas開発状況確認」「Civitas開発継続」「干ばつの実例と検証」「干ばつ開発の継続」が関連候補。実際の全会話本文・恒久会話URLは検索で取得できていないためリンクを捏造せず、具体的事例は対応するGitHub資料・実験・CIに紐付けた。元の会話上の成功報告とリポジトリのCI・局所計算記録を区別する。元チャットの復元範囲を全件と主張しない。
+要件索引のSM-01-021〜028（フィードバック、複数安定状態、規模、尺度/係数）、SM-02-035〜038（刻みと保存・資源枯渇等）、DS-02-019〜024（経路/地理独立管理）、SM-05-056〜063（経済・循環）は検索された既存設計項目。semantic_pendingで実装確認ではない。正式な承認ソースと1,767件の範囲はHANDOFF・references/source.jsonを参照。
+
+## E. 再開ゲート
+1. ECO-001をECO-002〜008と照合し、捕食/採食・植物の可食部分/再生備蓄・腐肉/落葉・水域魚の低密度摂食、全餌共通の摂食/維持/備蓄/消化エネルギー制約について、既存実験カーネルの単位と境界を監査。まず1タイル/水域で対照、次に理想25（混在/独立転置・移動有無・同一初期量）へ。摂食上限は暫定opt-inを維持。
+2. 保存/非負、粗細刻み、複数初期値、長期統計、稀少侵入・乾燥回復の各ゲートを分ける。動物の生存・増殖を強制しない。量的閾値は単位・面積付きで記録。
+3. 現実地理D/V/H、全球24固定（シベリア/豪州holdout6）、457の統合節目、観測取得をmasterの順序で保持。今回は設計/記録のみ、モデル・係数・地理・CIコードは変更しない。
