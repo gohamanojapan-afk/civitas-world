@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/local-drought-long-refine.yml'
+      - 'engine/src/models/dawn-lab-boundary-movement.mjs'
   workflow_dispatch:
 jobs:
   local:
