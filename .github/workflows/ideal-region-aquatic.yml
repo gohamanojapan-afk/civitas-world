@@ -1,0 +1,23 @@
+name: Ideal aquatic ecology
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-aquatic-metabolism.mjs'
+      - 'engine/src/models/dawn-lab-aqueous-network.mjs'
+      - 'engine/src/models/dawn-lab-rain-network.mjs'
+      - 'engine/src/models/dawn-lab-capillary.mjs'
+      - 'engine/src/models/dawn-lab-microbial-*.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/ideal-region-transport.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/ideal-region-aquatic.mjs'
+      - '.github/workflows/ideal-region-aquatic.yml'
+  workflow_dispatch:
+jobs:
+  aquatic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/ideal-region-aquatic.mjs

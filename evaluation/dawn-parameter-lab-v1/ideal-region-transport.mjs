@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
+import {pathToFileURL} from 'node:url';
+import {reactiveHabitat,aquaticTotals,aquaticMetabolismStep} from '../../engine/src/models/dawn-lab-aquatic-metabolism.mjs';
 import {emptyHabitat,mobileTotals,advectNetwork} from '../../engine/src/models/dawn-lab-aqueous-network.mjs';
 import {oceanNetworkStep,landWater} from '../../engine/src/models/dawn-lab-ocean-network.mjs';
 import {basinGeometry} from '../../engine/src/models/dawn-lab-terrain-spill.mjs';
@@ -21,7 +23,7 @@ const cases=[['mixed','off'],['uniform-climate','off'],['mixed','solute'],['mixe
 const group=(i,independent=false)=>names[Math.floor((independent?i:(i%5)*5+Math.floor(i/5))*4/25)];
 const mean=(xs)=>xs.reduce((a,b)=>a+b,0)/xs.length;
 const avgClimate=Object.fromEntries(Object.keys(climate.dry).map(k=>[k,mean(Array.from({length:25},(_,i)=>climate[group(i)][k]))]));
-const area=2e6,years=5;
+const area=2e6;
 const plantC=s=>{const p=s.plants.p;return p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0);};
 const microbial=(s,phase)=>Object.values(s.guilds).reduce((a,g)=>a+g[phase],0);
 const totals=s=>{const p=s.plants.p,r=s.resources,b=microbial(s,'active')+microbial(s,'dormant');return [plantC(s)+r.co2+r.labileC+b+s.deadC,p.nitrogen+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.phosphorus+r.phosphate+b*.01+s.deadP];};
@@ -39,7 +41,7 @@ function check(s){
  const vals=[...Object.values(s.plants.p),...Object.values(s.resources),s.deadC,s.deadN,s.deadP,...Object.values(s.guilds).flatMap(g=>[g.active,g.dormant])];
  assert.ok(vals.every(v=>Number.isFinite(v)&&v>=0),'nonnegative CNP');
 }
-function run(scenario,mode,n,adaptive=false){ // synchronized water and reactions n/year; finite O2 replenishment
+export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false}={}){ // synchronized water and reactions n/year; finite O2 replenishment
  const nodes=[],edges=[],weights=[],forcing=[],states=[],labels=[];
  for(let y=0;y<5;y++)for(let x=0;x<5;x++){
   const i=5*y+x,base=elev[y][x],closed=x>=3,terminal=closed?23:20;
@@ -48,20 +50,23 @@ function run(scenario,mode,n,adaptive=false){ // synchronized water and reaction
   const s=init(i,scenario==='uniform-minerals');states.push(s);
   // Finite sill overflow in the second basin; same geometry and water budgets in all arms.
   nodes.push({base,bands:[{z:base+2,area:1},{z:base+5,area:2}],sy:.2,lb:[{z:base+2,area:.2,rise:.5},{z:base+2.5,area:.8,rise:2}],ground:2e5,lake:0,pending:0,k:4,sill:closed&&i===terminal?base+4.5:base+2.05,pet:c.pet*.55,downstream:i===terminal?(closed?22:null):y<4?i+5:i-1,recharge:0,riverResidence:.1,landArea:2,soil:{surface:0,soil:50},soilParams:{capacity:100,infiltration:1800,pet:c.pet,drainage:12,surfaceEvap:c.pet*.3,vegetationCover:cover(s),rootDepth:1},rain:0});
+  if(capillary)nodes[i].capillary={reach:3,rate:180,bands:[{z:base+5,area:2,rise:0}]};
   weights.push(c.rain);
   if(y<4)edges.push({i,j:i+5,k:200000});
   if(x<4&&x!==2)edges.push({i,j:i+1,k:200000});
  }
  const initial=states.map(totals),initialTotal=initial[0].map((_,j)=>initial.reduce((a,t)=>a+t[j]*area,0));
  let water={nodes,ocean:8e8,air:0},w0=landWater(nodes)+water.ocean;
- const waters=nodes.map(()=>Object.fromEntries(['ground','lake','river'].map(k=>[k,emptyHabitat(guildNames)])));
- let sea=emptyHabitat(guildNames);
- const expected=initial.map(v=>v.slice()),transported={lateral:[0,0,0,0],drain:[0,0,0,0],arrival:[0,0,0,0],exchange:[0,0,0,0],spill:[0,0,0,0]};
- const tileTotal=i=>totals(states[i]).map((v,j)=>v+Object.values(waters[i]).reduce((a,h)=>a+mobileTotals(h)[j],0));
+ const make=()=>aquatic?reactiveHabitat(guildNames):emptyHabitat(guildNames);
+ const waters=nodes.map(()=>Object.fromEntries(['ground','lake','river'].map(k=>[k,make()])));
+ let sea=make();
+ const expected=initial.map(v=>v.slice()),transported={lateral:[0,0,0,0],drain:[0,0,0,0],arrival:[0,0,0,0],exchange:[0,0,0,0],spill:[0,0,0,0],capillary:[0,0,0,0]};
+ const aqFlux=Object.fromEntries(['ground','lake','river','ocean'].map(k=>[k,{growth:0,death:0,released:0,maintained:0,exchange:0,consumed:0}]));
+ const tileTotal=i=>totals(states[i]).map((v,j)=>v+Object.values(waters[i]).reduce((a,h)=>a+aquaticTotals(h)[j],0));
  const trace=mode!=='off',weightSum=weights.reduce((a,b)=>a+b,0);
  let reactionSteps=0,waterError=0,maxLocal=[0,0,0],maxGlobal=[0,0,0],oxygenExchange=0,oxygenConsumed=0;
  const sumMoist=nodes.map(()=>0),gross=nodes.map(()=>0),rain=nodes.map(()=>0);
- const flux={rain:0,et:0,outlet:0,runoff:0,rootGroundwater:0};
+ const flux={rain:0,et:0,outlet:0,runoff:0,rootGroundwater:0,capillary:0};
  const start=performance.now();
  for(let step=0;step<years*n;step++){
   const moisture=nodes.map(()=>0),dt=1/n;
@@ -73,8 +78,8 @@ function run(scenario,mode,n,adaptive=false){ // synchronized water and reaction
    water.nodes.forEach((v,i)=>{moisture[i]+=(prior[i].soil.soil+v.soil.soil)/200;rain[i]+=z.precipitation*weights[i]/weightSum/(3e6)*1000;});
    if(trace){
     const sum=xs=>xs.reduce((a,e)=>a+e.q,0);
-    for(const [q,v] of [[sum(z.transfers.lateral),z.lateral],[sum(z.soilDrain),z.drain],[sum(z.transfers.spills.filter(e=>e.to===null)),z.outlet]])assert.ok(Math.abs(q-v)<1e-8*Math.max(1,v));
-    const adv=advectNetwork(states,waters,sea,z,{mobile:mode==='both'?.1:0});sea=adv.ocean;
+    for(const [q,v] of [[sum(z.transfers.lateral),z.lateral],[sum(z.soilDrain),z.drain],[sum(z.capillaryRise??[]),z.capillary],[sum(z.transfers.spills.filter(e=>e.to===null)),z.outlet]])assert.ok(Math.abs(q-v)<1e-8*Math.max(1,v));
+    const adv=advectNetwork(states,waters,sea,z,{mobile:mode==='both'?.1:0,returnSolutes,capillaryMobile:mode==='both'?capillaryMobile:0});sea=adv.ocean;
     adv.net.forEach((v,i)=>v.forEach((q,j)=>expected[i][j]+=q));
     for(const k of Object.keys(transported))adv.moved[k].forEach((q,j)=>transported[k][j]+=q*area);
    }
@@ -111,18 +116,36 @@ function run(scenario,mode,n,adaptive=false){ // synchronized water and reaction
    tileTotal(i).forEach((v,j)=>{maxLocal[j]=Math.max(maxLocal[j],Math.abs(v-expected[i][j]));});
    if(scenario!=='fixed-cover')water.nodes[i]={...water.nodes[i],soilParams:{...water.nodes[i].soilParams,vegetationCover:cover(s)}};
   }
-  initialTotal.forEach((v,j)=>{maxGlobal[j]=Math.max(maxGlobal[j],Math.abs(states.reduce((a,s,i)=>a+tileTotal(i)[j]*area,0)+mobileTotals(sea)[j]*area-v));});
+  if(aquatic){
+   function react(s,kind,volume,temp){
+    const a=aquaticMetabolismStep(s,{dt,volume,area,temp,kind});
+    for(const k of Object.keys(aqFlux[kind]))aqFlux[kind][k]+=a[k]*area;
+    return a.state;
+   }
+   for(let i=0;i<25;i++){
+    const v=water.nodes[i],c=forcing[i];
+    for(const [kind,volume] of [['ground',v.ground],['lake',v.lake],['river',v.pending]])waters[i][kind]=react(waters[i][kind],kind,volume,c.temp);
+    tileTotal(i).forEach((v,j)=>{maxLocal[j]=Math.max(maxLocal[j],Math.abs(v-expected[i][j]));});
+   }
+   sea=react(sea,'ocean',water.ocean,20);
+  }
+  initialTotal.forEach((v,j)=>{maxGlobal[j]=Math.max(maxGlobal[j],Math.abs(states.reduce((a,s,i)=>a+tileTotal(i)[j]*area,0)+aquaticTotals(sea)[j]*area-v));});
   assert.ok(maxLocal.every(e=>e<1e-10));
   assert.ok(maxGlobal.every((e,j)=>e/initialTotal[j]<1e-10));
  }
  assert.ok(Math.abs(oxygenExchange-oxygenConsumed+states.reduce((a,s)=>a+(.003-s.resources.oxygen)*area,0))<1e-6);
- const tiles=states.map((s,i)=>({i,group:labels[i],temp:forcing[i].temp,rain:rain[i]/years,moisture:sumMoist[i]/years,soil:water.nodes[i].soil.soil,plant:plantC(s)*1000,active:microbial(s,'active')*1000,dormant:microbial(s,'dormant')*1000,litter:s.deadC*1000,mineralN:(s.resources.ammonium+s.resources.nitrite+s.resources.nitrate)*1000,phosphate:s.resources.phosphate*1000,gross:gross[i]*1000/years,cover:cover(s),lake:water.nodes[i].lake,depth:basinGeometry(water.nodes[i].lb,water.nodes[i].lake).level-(water.nodes[i].base+2)}));
+ if(aquatic){
+  const oxygen=waters.reduce((a,w)=>a+Object.values(w).reduce((b,h)=>b+h.resources.oxygen*area,0),sea.resources.oxygen*area);
+  const net=Object.values(aqFlux).reduce((a,f)=>a+f.exchange-f.consumed,0);
+  assert.ok(Math.abs(oxygen-net)<1e-7*Math.max(1,oxygen));
+ }
+ const tiles=states.map((s,i)=>({i,group:labels[i],temp:forcing[i].temp,rain:rain[i]/years,moisture:sumMoist[i]/years,soil:water.nodes[i].soil.soil,plant:plantC(s)*1000,active:microbial(s,'active')*1000,dormant:microbial(s,'dormant')*1000,litter:s.deadC*1000,mineralN:(s.resources.ammonium+s.resources.nitrite+s.resources.nitrate)*1000,phosphate:s.resources.phosphate*1000,gross:gross[i]*1000/years,cover:cover(s),lake:water.nodes[i].lake,aquatic: Object.values(waters[i]).reduce((a,h)=>a+mobileTotals(h)[3]*1000,0),depth:basinGeometry(water.nodes[i].lb,water.nodes[i].lake).level-(water.nodes[i].base+2)}));
  const metrics=['rain','moisture','soil','plant','active','dormant','litter','mineralN','phosphate','gross','cover','lake','depth'];
  const groups=Object.fromEntries(names.map(label=>[label,Object.fromEntries(metrics.map(k=>[k,mean(tiles.filter(t=>t.group===label).map(t=>t[k]))]))]));
- return {n,scenario,mode,adaptive,reactionSteps,transported,sea:mobileTotals(sea).map(v=>v*area),aquatic:waters.reduce((a,w)=>a+Object.values(w).reduce((b,h)=>b+mobileTotals(h)[3]*area,0),0),ms:performance.now()-start,initialTotal,maxLocal,maxGlobal,waterError,oxygenExchange,oxygenConsumed,flux,groups,tiles};
+ return {n,scenario,mode,adaptive,years,capillary,returnSolutes,capillaryMobile,aquaticReactions:aquatic,aqFlux,reactionSteps,transported,sea:aquaticTotals(sea).map(v=>v*area),aquatic:waters.reduce((a,w)=>a+Object.values(w).reduce((b,h)=>b+mobileTotals(h)[3]*area,0),0),ms:performance.now()-start,initialTotal,maxLocal,maxGlobal,waterError,oxygenExchange,oxygenConsumed,flux,groups,tiles};
 }
 const metrics=['moisture','soil','plant','active','dormant','litter','mineralN','phosphate','gross','cover','lake','depth'];
-const errors=(a,b)=>Object.fromEntries(metrics.map(k=>{
+export const errors=(a,b)=>Object.fromEntries(metrics.map(k=>{
  const dif=b.tiles.map((t,i)=>Math.abs(t[k]-a.tiles[i][k]));
  const scale=Math.max(1e-12,...b.tiles.map(t=>Math.abs(t[k])));
  return [k,{maxAbs:Math.max(...dif),normalized:Math.max(...dif)/scale}];
@@ -148,6 +171,7 @@ function pulse(){
  assert.equal(z.ocean.resources.nitrate,1);assert.equal(waters[1].lake.resources.nitrate,1);
  console.log(JSON.stringify({pulse:'passed'}));
 }
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 pulse();
 let mixedInitial,mixedReference,uniformReference,bothReference,independentReference;
 for(const [scenario,mode] of cases){
@@ -171,4 +195,5 @@ for(const ref of [mixedReference,uniformReference,bothReference,independentRefer
  const pilot=run(ref.scenario,ref.mode,192,true);
  const fine=errors(pilot,ref);
  console.log(JSON.stringify({pilot:ref.scenario,mode:ref.mode,fine,referenceSteps:ref.reactionSteps,reactionSteps:pilot.reactionSteps,ms:pilot.ms,maxWater:pilot.waterError,maxCNP:pilot.maxLocal}));
+}
 }

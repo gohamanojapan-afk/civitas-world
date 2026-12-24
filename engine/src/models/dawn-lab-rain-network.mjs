@@ -11,15 +11,15 @@ import {soilWaterStep,refinedSoilWaterStep} from './dawn-lab-soil-water.mjs';
 import {distributedNetworkStep} from './dawn-lab-distributed-network.mjs';
 // Fixed land and basin footprints; dry basin rain goes to basin storage, not soil.
 export function rainNetworkStep(nodes,edges,dt,{trace=false}={}){
- const soilDrain=[];
+ const soilDrain=[],capillaryRise=[];
  let infiltration=0,rain=0,landEvap=0,et=0,soilEvaporation=0,transpiration=0,rootGroundwater=0,drain=0,runoff=0,capillary=0;
  const sum=xs=>xs.reduce((s,x)=>s+x.ground+x.lake+x.pending+(x.soil.surface+x.soil.soil+(x.plantGuilds??[]).reduce((a,p)=>a+(p.bodyWater??0),0))*x.landArea*1000,0);
  const next=nodes.map((original,i)=>{
- if(trace&&(original.soilMaxStep!==undefined||original.capillary||original.plantGuilds))throw RangeError("trace currently requires standard soil bucket");
+ if(trace&&(original.soilMaxStep!==undefined||original.capillaryMaxStep!==undefined||original.plantGuilds))throw RangeError("trace currently requires standard soil bucket");
  let x=original;
  const baseSoilParams=x.soilParams;
  if(x.humusWater){if(!x.organic)throw Error('humus water requires organic state');const capacity=humusWaterCapacity(baseSoilParams.capacity??100,x.organic.humus,x.humusWater);x={...x,soilParams:{...baseSoilParams,capacity},soil:resizeSoilWater(x.soil,capacity)};}
- if(x.capillary&&x.capillaryMaxStep===undefined){const u=capillaryTransfer(x,dt);capillary+=u.q;x={...x,ground:u.ground,soil:u.soil};}
+ if(x.capillary&&x.capillaryMaxStep===undefined){const u=capillaryTransfer(x,dt);capillary+=u.q;if(trace&&u.q>0)capillaryRise.push({from:i,to:i,source:"ground",target:"soil",q:u.q,donorWater:x.ground});x={...x,ground:u.ground,soil:u.soil};}
  const basin=x.lb.reduce((s,b)=>s+b.area,0),area=x.bands.reduce((s,b)=>s+b.area,0);
  if(!Number.isFinite(x.landArea)||x.landArea<=0||Math.abs(x.landArea+basin-area)>1e-9||!Number.isFinite(x.rain)||x.rain<0)throw RangeError('area or rain');
  const scale=x.landArea*1000;
@@ -78,6 +78,6 @@ export function rainNetworkStep(nodes,edges,dt,{trace=false}={}){
  return {...x,...(x.humusWater?{soilParams:baseSoilParams,effectiveCapacity:params.capacity}:{}),...(organicObservation?{organic,organicObservation}:{}),...(coupledObservation?{coupledNutrients:coupledObservation.state}:{}),...(nutrientObservation?{nutrients,nutrientObservation}:{}),...(competing?{plantGuilds:guilds}:{}),...(vegetation?{soilParams:{...x.soilParams,vegetationCover:vegetation.cover},vegetationObservation:vegetation}:{}),soil:{surface:z.state.surface,soil:z.state.soil},recharge:z.drained*scale/dt,lake:x.lake+q*scale+x.rain*basin*1000*dt};
  });
  const z=distributedNetworkStep(next,edges,dt,{bounded:true,trace});
- return {...z,...(trace?{soilDrain}:{}),infiltration,rain,landEvap,et,soilEvaporation,transpiration,rootGroundwater,drain,runoff,capillary,residual:sum(nodes)+rain-landEvap-et-z.evap-z.outlet-sum(z.state)};
+ return {...z,...(trace?{soilDrain,capillaryRise}:{}),infiltration,rain,landEvap,et,soilEvaporation,transpiration,rootGroundwater,drain,runoff,capillary,residual:sum(nodes)+rain-landEvap-et-z.evap-z.outlet-sum(z.state)};
 }
 
