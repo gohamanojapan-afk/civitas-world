@@ -17,7 +17,11 @@ export function allocateCarrion(stock,bids){
  return Object.fromEntries(Object.entries(bids).map(([k,v])=>[k,v*scale]));
 }
 export function makeDecayCache(dt,rates){return {dt,rates:[...rates],fractions:[0,1].map(w=>rates.map(k=>-Math.expm1(-k*w*dt)))};}
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null}={}){
+export function prepareLocalStepper(dt,rates,options={}){
+ const fixed=Object.freeze([...rates]),cache=makeDecayCache(dt,fixed);
+ return (s,wet)=>localStep(s,dt,wet,{...options,litterRates:fixed,decayCache:cache,preparedFractions:s.litter.length===fixed.length&&(wet===0||wet===1)?cache.fractions[wet]:null});
+}
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false}={}){
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
  const growth=Math.min(s.mineral[0],s.mineral[1]/animalN,s.mineral[2]/animalP,p.carbon*2*wet*dt);
@@ -34,21 +38,23 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=t
  };
  const plantOffer=Math.min(p.carbon,s.grazer.body*forageRate*dt*wet*p.carbon/(p.carbon+.001)),pf=plantOffer/(p.carbon+p.rootC+p.seedC||1);
  feed('grazer',[[plantOffer,p.nitrogen*pf,p.phosphorus*pf]],[plantTake]);
- const prey=s.grazer,preyC=prey.body+prey.reserve,accessible=preyC*(1-refugeFraction),escape=escapeScale>0?preyC/(preyC+escapeScale):1,preference=switchScale>0&&carrionEnabled&&predation?accessible/(accessible+switchScale*s.carcass[0]+1e-30):predation?1:0,preyOffer=predation?Math.min(accessible,s.predator.body*4*dt*accessible/(accessible+.0001+s.predator.body)*escape*preference):0,f=preyC?preyOffer/preyC:0;
+ const prey=s.grazer,preyC=prey.body+prey.reserve,accessible=preyC*(1-refugeFraction),escape=escapeScale>0?preyC/(preyC+escapeScale):1,preference=switchScale>0&&(legacyPreference||carrionEnabled&&predation)?(legacyPreference?preyC:accessible)/((legacyPreference?preyC:accessible)+switchScale*s.carcass[0]+1e-30):predation?1:0,preyOffer=predation?Math.min(accessible,s.predator.body*4*dt*accessible/(accessible+.0001+s.predator.body)*escape*preference):0,f=preyC?preyOffer/preyC:0;
  const stock=s.carcass[0],rawCarr=carrionEnabled?Math.min(stock,s.predator.body*dt*(switchScale>0?1+3*(1-preference):1)):0;
  // Cap predator's combined bids before competition; unused allocation is not reassigned.
  const cap=s.predator.body*2*dt,scale=preyOffer+rawCarr?Math.min(1,cap/(preyOffer+rawCarr)):0;
  const hunt=preyOffer*scale,hf=preyC?hunt/preyC:0;
- const allocation=allocateCarrion(stock,{predator:rawCarr*scale,scavenger:Math.min(stock,s.scavenger.body*2*dt),microbe:stock*(-Math.expm1(-wet*dt))});
+ const bids={predator:rawCarr*scale,scavenger:Math.min(stock,s.scavenger.body*2*dt),microbe:stock*(-Math.expm1(-wet*dt))};
+ const allocation=priorityAllocation?{predator:Math.min(stock,bids.predator),...allocateCarrion(Math.max(0,stock-bids.predator),{scavenger:bids.scavenger,microbe:bids.microbe})}:allocateCarrion(stock,bids);
  const portion=q=>s.carcass.map(x=>stock?x*q/stock:0);
  const pc=portion(allocation.predator),sc=portion(allocation.scavenger),mc=portion(allocation.microbe);
  // Debit the common snapshot before any consumer returns new carcasses.
  for(let k=0;k<3;k++)s.carcass[k]=Math.max(0,s.carcass[k]-pc[k]-sc[k]-mc[k]);
  add(s.mineral,mc);
  if(diagnostic)diagnostic.microbialCarrion=(diagnostic.microbialCarrion??0)+mc[0];
- feed('predator',[[hunt,prey.body*animalN*hf,prey.body*animalP*hf],pc],[q=>{const f=preyC?q/preyC:0;prey.body*=1-f;prey.reserve*=1-f;},()=>{}]);
- feed('scavenger',[sc],[()=>{}]);
- const validCache=decayCache?.dt===dt&&(wet===0||wet===1)&&decayCache.rates.length===s.litter.length&&decayCache.rates.every((k,i)=>k===(litterRates?.[i]??.4));
- for(const [i,a] of s.litter.entries()){const fraction=validCache?decayCache.fractions[wet][i]:-Math.expm1(-(litterRates?.[i]??.4)*wet*dt);if(validCache){for(let k=0;k<3;k++){const q=a[k]*fraction;a[k]-=q;s.mineral[k]+=q;}}else add(s.mineral,take(a,a[0]*fraction));}
+ const predatorReaction=()=>feed('predator',[[hunt,prey.body*animalN*hf,prey.body*animalP*hf],pc],[q=>{const f=preyC?q/preyC:0;prey.body*=1-f;prey.reserve*=1-f;},()=>{}]);
+ const scavengerReaction=()=>feed('scavenger',[sc],[()=>{}]);
+ if(reverseConsumers){scavengerReaction();predatorReaction();}else{predatorReaction();scavengerReaction();}
+ const validCache=preparedFractions!==null||decayCache?.dt===dt&&(wet===0||wet===1)&&decayCache.rates.length===s.litter.length&&decayCache.rates.every((k,i)=>k===(litterRates?.[i]??.4));
+ for(const [i,a] of s.litter.entries()){const fraction=validCache?(preparedFractions??decayCache.fractions[wet])[i]:-Math.expm1(-(litterRates?.[i]??.4)*wet*dt);if(validCache){for(let k=0;k<3;k++){const q=a[k]*fraction;a[k]-=q;s.mineral[k]+=q;}}else add(s.mineral,take(a,a[0]*fraction));}
  return s;
 }
