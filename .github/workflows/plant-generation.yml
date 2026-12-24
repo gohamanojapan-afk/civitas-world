@@ -59,7 +59,7 @@ jobs:
               const t=total(s);maxError=Math.max(maxError,...t.map((v,k)=>Math.abs(v-initial[k]-(k===0?input:0))));
               assert.ok(maxError<1e-10);assert.ok(Object.values(s.resources).every(v=>v>=0));
               for(const p of Object.values(s.plants)){assert.ok(Object.values(p).every(v=>v>=0));assert.ok(p.reserveC<=.6*p.carbon+1e-12);}
-              if((i+1)%n===0){const plants=Object.fromEntries(Object.entries(s.plants).map(([id,p])=>[id,{...p,height:p.carbon?10*(p.supportC??0)/p.carbon:0,lai:p.carbon*traits[id].leafAreaPerC}]));annual.push({year:(i+1)/n,plants,seeds:s.seeds,cover:light.canopyCover,transmission,water:{...s.water},resources:{...s.resources},dead:[s.deadC,s.deadN,s.deadP],guilds:structuredClone(s.guilds),fixed,flows:structuredClone(flows),evaporation,transpiration});fixed=0;flows={};}
+              if((i+1)%n===0){const plants=Object.fromEntries(Object.entries(s.plants).map(([id,p])=>[id,{...p,height:p.carbon?10*(p.supportC??0)/p.carbon:0,lai:p.carbon*traits[id].leafAreaPerC}]));annual.push({year:(i+1)/n,plants,seeds:structuredClone(s.seeds),cover:light.canopyCover,transmission,water:{...s.water},resources:{...s.resources},dead:[s.deadC,s.deadN,s.deadP],guilds:structuredClone(s.guilds),fixed,flows:structuredClone(flows),evaporation,transpiration});fixed=0;flows={};}
             }
             console.log(JSON.stringify({n,rainRate,seed,pattern,patchy,annual:annual.filter(y=>y.year%5===0),maxError,waterError}));
           }
