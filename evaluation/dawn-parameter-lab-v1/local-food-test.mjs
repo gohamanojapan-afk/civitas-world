@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {initialLocal,localTotals,localStep,allocateCarrion,makeDecayCache,prepareLocalStepper} from '../../engine/src/models/dawn-lab-local-food.mjs';
 import {performance} from 'node:perf_hooks';
-const predictionMs=1800,budgetMs=3000,start=performance.now();
+const predictionMs=3500,budgetMs=7000,start=performance.now();
 let last=null,warning=false;
 function guard(now=performance.now()){
  const elapsed=now-start;
@@ -23,7 +23,7 @@ function run(n,reduced,scenario,options={},years=2){
   if((i+1)%(n/4)===0)history.push([s.plants.p.carbon,s.plants.p.rootC+s.plants.p.seedC,s.grazer.body,s.grazer.reserve,s.predator.body,s.scavenger.body,s.carcass[0],s.litter.reduce((a,b)=>a+b[0],0)]);
   last={n,reduced,scenario,step:i+1,max,state:s};guard();
  }
- return {history,max,stockIntegral,initialCarrion,ms:performance.now()-t,steps:years*n,litterEvaluations:years*n*s.litter.length};
+ return {history,max,stockIntegral,initialCarrion,state:s,ms:performance.now()-t,steps:years*n,litterEvaluations:years*n*s.litter.length};
 }
 const error=(a,b)=>Math.max(...a.flatMap((row,i)=>row.map((v,j)=>Math.abs(v-b[i][j])/Math.max(1e-8,Math.abs(b[i][j])))));
 // Exercise the actual stop path with a synthetic elapsed time, without waiting.
@@ -148,5 +148,26 @@ for(const [arm,scenario,initialFactors] of [['modified','drought',{}],['recurren
  if(forecast>remaining){console.log(JSON.stringify({resilienceDeferred:arm}));break;}
  const a=ledger(384,scenario,{...modified,initialFactors},30),b=ledger(768,scenario,{...modified,initialFactors},30);
  console.log(JSON.stringify({resilience:arm,annual:a.history.filter((_,i)=>[3,7,19,39,79,119].includes(i)),fineEnd:b.history.at(-1),convergence:Math.max(...scaledError(a.history,b.history)),stockError:Math.abs(a.history.at(-1)[6]-b.history.at(-1)[6])/Math.max(1e-30,b.history.at(-1)[6]),fluxError:Math.abs(a.consumed-b.consumed)/b.consumed,residence:[a.residence,b.residence],max:Math.max(a.max,b.max),ms:a.ms+b.ms}));
+}
+// Independent scavenger controls and rare invasion into a resident-only community.
+const arms=[['base',{}],['encounter',{scavengerHalfSaturation:.00001}],['maintenance',{scavengerMaintenance:.3}],['predatorCarrionOff',{carrionEnabled:false}],['microbeOff',{microbialCarrionRate:0}],['combined',{scavengerHalfSaturation:.00001,scavengerMaintenance:.3}]];
+for(const [arm,opts] of arms){
+ const forecast=newPilot.ms*15*3*1.5,remaining=budgetMs-(performance.now()-start);
+ if(forecast>remaining){console.log(JSON.stringify({scavengerDeferred:arm,forecast,remaining}));break;}
+ const d={},a=run(384,false,'drought',{...modified,...opts,diagnostic:d},30),b=run(768,false,'drought',{...modified,...opts},30);
+ console.log(JSON.stringify({scavengerControl:arm,forecast,ms:a.ms+b.ms,end:a.history.at(-1),fineEnd:b.history.at(-1),convergence:Math.max(...scaledError(a.history,b.history)),max:Math.max(a.max,b.max),intakePerBodyYear:d.scavengerIntake/d.scavengerExposure,maintenanceCoverage:d.maintenance/d.scavengerNeed,birthRate:d.births/d.scavengerExposure,deathRate:d.deaths/d.scavengerExposure}));
+}
+for(const n of [384,768]){
+ const resident=run(n,false,'drought',{...modified,initialFactors:{scavenger:0}},30);
+ const initial=localTotals(resident.state);
+ for(const [arm,opts] of arms){
+  const s=structuredClone(resident.state),seed=1e-8,d={};s.scavenger.body=seed;s.mineral[0]-=seed;s.mineral[1]-=seed*.1;s.mineral[2]-=seed*.01;
+  const step=prepareLocalStepper(1/n,[.2,.6],{...modified,...opts,diagnostic:d});let max=0;const t=performance.now();
+  for(let i=0;i<n;i++){step(s,1);max=Math.max(max,...localTotals(s).map((v,k)=>Math.abs(v-initial[k])));assert.ok(max<1e-12);last={arm,n,step:i+1,max,state:s};guard();}
+  console.log(JSON.stringify({invasion:arm,n,logGrowth:Math.log(s.scavenger.body/seed),end:s.scavenger.body,coverage:d.maintenance/d.scavengerNeed,max,ms:performance.now()-t}));
+ }
+ const cyc=run(n,false,'recurrent',modified,30);
+ const phases=[0,1,2,3,4].map(j=>({phase:j+1,year20:cyc.history[4*(16+j)-1],year25:cyc.history[4*(21+j)-1],year30:cyc.history[4*(26+j)-1]}));
+ console.log(JSON.stringify({phaseMatched:n,phases,max:cyc.max}));
 }
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
