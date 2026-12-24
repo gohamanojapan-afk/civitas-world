@@ -1,0 +1,76 @@
+name: Basin vegetation
+on:
+  push:
+    paths:
+      - '.github/workflows/basin-vegetation.yml'
+      - 'engine/src/models/dawn-lab-plant-strategy-competition.mjs'
+      - 'engine/src/models/dawn-lab-layered-canopy.mjs'
+      - 'engine/src/models/dawn-lab-root-water.mjs'
+      - 'engine/src/models/dawn-lab-plant-generation.mjs'
+      - 'engine/src/models/dawn-lab-plant-survival.mjs'
+      - 'engine/src/models/dawn-lab-seed-dispersal.mjs'
+      - 'engine/src/models/dawn-lab-basin-water.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {generationStep} from './engine/src/models/dawn-lab-plant-generation.mjs';
+          import {strategyCompetitionStep as step} from './engine/src/models/dawn-lab-plant-strategy-competition.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {layeredCanopyStep as canopyLightStep} from './engine/src/models/dawn-lab-layered-canopy.mjs';
+          import {rootWaterStep} from './engine/src/models/dawn-lab-root-water.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),p=[...Object.values(s.plants),...Object.values(s.seeds??{})],r=s.resources;return [p.reduce((a,g)=>a+g.carbon+(g.reserveC??0)+(g.supportC??0)+(g.rootC??0),0)+r.co2+r.labileC+b+s.deadC,p.reduce((a,g)=>a+g.nitrogen,0)+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.reduce((a,g)=>a+g.phosphorus,0)+r.phosphate+b*.01+s.deadP]};
+          const plant=f=>({carbon:.1*f,reserveC:.02*f,nitrogen:.005*f,phosphorus:.002*f});
+          import {seedDispersalStep} from './engine/src/models/dawn-lab-seed-dispersal.mjs';
+          import {basinWaterStep} from './engine/src/models/dawn-lab-basin-water.mjs';
+          const seed=.1,patchy=true,mode='baseline';
+          function initialTile(){
+            let s={water:{surface:.2,deep:1,vapor:0,runoff:0},plants:Object.fromEntries(['low','tall','storage','deep','leaf'].map(k=>[k,plant(seed/5)])),guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03+.12*(1-seed),deadN:.003+.005*(1-seed),deadP:.0003+.002*(1-seed),resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:0}};
+            s.plants=Object.fromEntries(Object.entries(s.plants).map(([k,p])=>[k+':mature',p]));s.seeds={};
+
+            return s;
+          }
+            const base={low:{supportTarget:0,leafAreaPerC:10,rootTarget:0},tall:{supportTarget:.4,leafAreaPerC:10,rootTarget:0},storage:{supportTarget:0,leafAreaPerC:10,rootTarget:0},deep:{supportTarget:0,leafAreaPerC:10,rootTarget:.4},leaf:{supportTarget:0,leafAreaPerC:16,rootTarget:0}};
+            const traits=Object.fromEntries(Object.entries(base).flatMap(([id,t])=>['young','mature','old'].map(age=>[id+':'+age,{...t,supportTarget:age==='young'?0:t.supportTarget}])));const targets=Object.fromEntries(Object.keys(traits).map(k=>[k,k.startsWith('storage:')?.4:0]));
+
+          const rates={},geometry={},adj=[],edges=[];for(let y=0;y<3;y++)for(let x=0;x<3;x++){const id=x+':'+y;rates[id]=y===0?1.5:.15;geometry[id]={base:1-y*.3+Math.abs(x-1)*.1,yield:.5,downstream:x===1&&y<2?'1:'+(y+1):null};for(const [dx,dy] of [[1,0],[0,1]])if(x+dx<3&&y+dy<3){const to=(x+dx)+':'+(y+dy);adj.push([id,to,.1]);edges.push({from:id,to,rate:.2},{from:to,to:id,rate:.2});}}
+          const sum=t=>Object.values(t).reduce((a,s)=>a.map((v,k)=>v+total(s)[k]),[0,0,0]);
+          const waterSum=t=>Object.values(t).reduce((v,s)=>v+Object.values(s.water).reduce((a,b)=>a+b,0),0);
+          for(const n of [192,384,768])for(const modeWater of ['none','both']){
+            const connected=true,loss=false;let pending=Object.fromEntries(Object.keys(rates).map(id=>[id,0])),channel={'1:0':0,'1:1':0,'1:2':0},riverTotal=0,groundTotal=0,seepTotal=0;let tiles=Object.fromEntries(Object.keys(rates).map(id=>[id,initialTile()]));const initial=sum(tiles),initialWater=waterSum(tiles);
+            let input=0,rainTotal=0,maxError=0,waterError=0,evaporation=0,transpiration=0,fixed=0,flows={},annual=[],moved=0;
+            for(let i=0;i<10*n;i++){
+              const dt=1/n;
+              if(loss&&i===20*n){const s=tiles.d;for(const p of [...Object.values(s.plants),...Object.values(s.seeds)])for(const k of Object.keys(p)){s[k==='nitrogen'?'deadN':k==='phosphorus'?'deadP':'deadC']+=p[k];p[k]=0;}}
+              const fresh={};for(const id of Object.keys(rates)){let s=tiles[id];const oldRunoff=s.water.runoff;const rain=rates[id]*dt+pending[id];rainTotal+=rates[id]*dt;
+              const beforeMoisture=s.water.surface;const lai=Object.entries(s.plants).reduce((v,[id,p])=>v+p.carbon*(traits[id].leafAreaPerC??10),0);const preview=canopyLightStep(s,{dt,traits,continuous:true,patchy,investSupport:false});const transmission=preview.transmitted/preview.incoming;const absorbedFractions=Object.fromEntries(Object.entries(preview.absorbedBy).map(([k,v])=>[k,v/preview.incoming]));
+              const water=rootWaterStep(s,{dt,rain,traits,evaporationRate:1,transmission,absorbedFractions,simultaneous:true,energyRate:2});assert.ok(water.evaporation+water.used<=2*dt+1e-12);evaporation+=water.evaporation;transpiration+=water.used;
+              s=water.state;const moisture=Math.min(1,(mode==='meanMoisture'?(beforeMoisture+s.water.surface)/2:s.water.surface)/.05);const genOpts={dt:dt/2,traits:base,light:Object.fromEntries(Object.keys(base).map(k=>[k,transmission])),moisture:Object.fromEntries(Object.keys(base).map(k=>[k,moisture]))};
+              const light=canopyLightStep(s,{dt,plantMoisture:water.moisture,traits,continuous:true,patchy,investSupport:false});assert.ok(light.absorbed<=light.incoming&&light.carbon<=light.incoming*.1+1e-15);assert.ok(Math.abs(light.absorbed+light.transmitted-light.incoming)<1e-12);input+=light.carbon;s=light.state;const invested=canopyLightStep(s,{dt,incident:0,traits,continuous:true,patchy});s=invested.state;
+              s.resources.oxygen=.003;
+              if(mode==='halfGeneration')s=generationStep(s,genOpts).state;const h=necromassStep(s,{dt,moisture}),m=autonomousSurvivalStep(h.state,{dt});
+              const opts={dt,rate:.2,maintenance:m.maintenance,moisture,targets,scaleBids:true,storageBuildCost:.1,storageMaintenance:.01};
+              const z=step(m.state,opts);
+                            s=z.state;fixed+=z.fixed;const gen=generationStep(s,{dt:mode==='halfGeneration'?dt/2:dt,traits:base,light:Object.fromEntries(Object.keys(base).map(k=>[k,transmission])),moisture:Object.fromEntries(Object.keys(base).map(k=>[k,moisture]))});s=gen.state;for(const [id,e] of Object.entries(gen.events)){flows[id]??={};for(const [k,v] of Object.entries(e))flows[id][k]=(flows[id][k]??0)+v;}
+
+                tiles[id]=s;fresh[id]=s.water.runoff-oldRunoff;
+              }
+              const h=basinWaterStep(tiles,channel,geometry,adj,{dt,fresh,river:modeWater==='both',ground:modeWater==='both',infiltration:modeWater==='both'});tiles=h.tiles;channel=h.channel;pending=h.incoming;riverTotal+=h.routed;groundTotal+=h.exchanged;seepTotal+=h.seeped;
+              const transport=seedDispersalStep(tiles,connected?edges:[],{dt});tiles=transport.tiles;moved+=transport.moved;
+              maxError=Math.max(maxError,...sum(tiles).map((v,k)=>Math.abs(v-initial[k]-(k===0?input:0))));waterError=Math.max(waterError,Math.abs(waterSum(tiles)+Object.values(channel).reduce((a,b)=>a+b,0)+Object.values(pending).reduce((a,b)=>a+b,0)-initialWater-rainTotal));assert.ok(maxError<1e-10);assert.ok(waterError<1e-10);
+              if((i+1)%n===0)annual.push({year:(i+1)/n,tiles:Object.fromEntries(Object.entries(tiles).map(([id,s])=>[id,{carbon:Object.values(s.plants).reduce((v,p)=>v+p.carbon,0),seed:Object.values(s.seeds).reduce((v,p)=>v+p.carbon,0),plants:s.plants,water:s.water,guilds:s.guilds,dead:[s.deadC,s.deadN,s.deadP],resources:s.resources}])),moved,riverTotal,groundTotal,seepTotal,channel,pending});
+            }
+            if(loss&&!connected)assert.equal(annual.at(-1).tiles.d.carbon,0);if(loss&&connected)assert.ok(annual.at(-1).tiles.d.carbon>0);
+            console.log(JSON.stringify({n,modeWater,maxError,waterError,annual}));
+          }
+          JS
