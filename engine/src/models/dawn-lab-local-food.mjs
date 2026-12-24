@@ -21,7 +21,7 @@ export function prepareLocalStepper(dt,rates,options={}){
  const fixed=Object.freeze([...rates]),cache=makeDecayCache(dt,fixed);
  return (s,wet)=>localStep(s,dt,wet,{...options,litterRates:fixed,decayCache:cache,preparedFractions:s.litter.length===fixed.length&&(wet===0||wet===1)?cache.fractions[wet]:null});
 }
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false}={}){
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0}={}){
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
  const growth=Math.min(s.mineral[0],s.mineral[1]/animalN,s.mineral[2]/animalP,p.carbon*2*wet*dt);
@@ -34,16 +34,16 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=t
   const a=s[key],z=consumerBudget(a,offers.map(b=>({C:b[0],N:b[1],P:b[2]})),{dt,reserveDays});
   if(diagnostic){diagnostic[key+'Intake']=(diagnostic[key+'Intake']??0)+z.consumed.reduce((a,b)=>a+b.C,0);diagnostic[key+'NetBody']=(diagnostic[key+'NetBody']??0)+z.body-a.body;if(key==='predator'){diagnostic.predation=(diagnostic.predation??0)+z.consumed[0].C;diagnostic.predatorCarrion=(diagnostic.predatorCarrion??0)+z.consumed[1].C;}}
   z.consumed.forEach((b,i)=>debit[i](b.C));
-  s[key]={body:z.body,reserve:z.reserve};add(s.carcass,[z.carcassC,z.carcassN,z.carcassP]);add(s.mineral,[z.resp,z.wasteN,z.wasteP]);
+  s[key]={body:z.body,reserve:z.reserve};add(s.carcass,[z.carcassC,z.carcassN,z.carcassP]);if(diagnostic)diagnostic.carrionGenerated=(diagnostic.carrionGenerated??0)+z.carcassC;add(s.mineral,[z.resp,z.wasteN,z.wasteP]);
  };
  const plantOffer=Math.min(p.carbon,s.grazer.body*forageRate*dt*wet*p.carbon/(p.carbon+.001)),pf=plantOffer/(p.carbon+p.rootC+p.seedC||1);
  feed('grazer',[[plantOffer,p.nitrogen*pf,p.phosphorus*pf]],[plantTake]);
  const prey=s.grazer,preyC=prey.body+prey.reserve,accessible=preyC*(1-refugeFraction),escape=escapeScale>0?preyC/(preyC+escapeScale):1,preference=switchScale>0&&(legacyPreference||carrionEnabled&&predation)?(legacyPreference?preyC:accessible)/((legacyPreference?preyC:accessible)+switchScale*s.carcass[0]+1e-30):predation?1:0,preyOffer=predation?Math.min(accessible,s.predator.body*4*dt*accessible/(accessible+.0001+s.predator.body)*escape*preference):0,f=preyC?preyOffer/preyC:0;
- const stock=s.carcass[0],rawCarr=carrionEnabled?Math.min(stock,s.predator.body*dt*(switchScale>0?1+3*(1-preference):1)):0;
+ const stock=s.carcass[0],availability=carrionHalfSaturation>0?stock/(stock+carrionHalfSaturation):1,rawCarr=carrionEnabled?Math.min(stock,s.predator.body*dt*availability*(switchScale>0?1+3*(1-preference):1)):0;
  // Cap predator's combined bids before competition; unused allocation is not reassigned.
  const cap=s.predator.body*2*dt,scale=preyOffer+rawCarr?Math.min(1,cap/(preyOffer+rawCarr)):0;
  const hunt=preyOffer*scale,hf=preyC?hunt/preyC:0;
- const bids={predator:rawCarr*scale,scavenger:Math.min(stock,s.scavenger.body*2*dt),microbe:stock*(-Math.expm1(-wet*dt))};
+ const bids={predator:rawCarr*scale,scavenger:Math.min(stock,s.scavenger.body*2*dt*availability),microbe:stock*(-Math.expm1(-wet*dt))};
  const allocation=priorityAllocation?{predator:Math.min(stock,bids.predator),...allocateCarrion(Math.max(0,stock-bids.predator),{scavenger:bids.scavenger,microbe:bids.microbe})}:allocateCarrion(stock,bids);
  const portion=q=>s.carcass.map(x=>stock?x*q/stock:0);
  const pc=portion(allocation.predator),sc=portion(allocation.scavenger),mc=portion(allocation.microbe);
