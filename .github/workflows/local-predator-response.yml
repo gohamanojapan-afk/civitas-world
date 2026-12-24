@@ -1,0 +1,25 @@
+name: Local predator response
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/local-predator-response.mjs'
+      - '.github/workflows/local-predator-response.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [384, 768]
+        arm: [0,1,2,3,4,5,6,7,8,9]
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      ARM: ${{ matrix.arm }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-predator-response.mjs
