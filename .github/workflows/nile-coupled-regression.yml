@@ -1,0 +1,20 @@
+name: Nile coupled plant regression
+on:
+  push:
+    paths:
+      - '.github/workflows/nile-coupled-regression.yml'
+      - 'evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs 3 96 nile-coupled.json 0 diverse seed-bank dormancy storage 0 organic 0 exposure off microbes coupled nile-sample
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nile-coupled
+          path: nile-coupled.json
