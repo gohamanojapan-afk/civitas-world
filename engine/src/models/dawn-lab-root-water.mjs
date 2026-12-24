@@ -42,11 +42,14 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const potential=evaporationRate*transmission*dt;
  let evaporation=simultaneous?Math.min(potential,energyRate*transmission*dt)*surface/(surface+waterHalf):Math.min(surface,potential);
  if(!simultaneous)surface-=evaporation;
- const ids=Object.keys(s.plants).sort(),plants={},requests=[];
+ const ids=Object.keys(s.plants).sort(),plants={},requests=[];let rootRespiration=0;
  for(const id of ids){const p=s.plants[id],target=traits[id]?.rootTarget??0,root=p.rootC??0;
  if(![target,root,p.carbon,p.reserveC].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('root inputs');
- const invest=Math.min(Math.max(0,p.reserveC-.1*(p.carbon+(p.supportC??0)+root)*dt),Math.max(0,target*p.carbon-root),.5*p.carbon*dt);
- plants[id]={...p,rootC:root+invest,reserveC:p.reserveC-invest};
+ const resistance=rootHabitat?.growthResistance??0;if(!Number.isFinite(resistance)||resistance<0)throw RangeError('growth resistance');
+ const cost=1+resistance*(1-(rootHabitat?.fractureAccess??0))*Math.max(0,1-(rootHabitat?.soilDepth??1)/(.15+4*target));
+ const invest=Math.min(Math.max(0,p.reserveC-.1*(p.carbon+(p.supportC??0)+root)*dt)/cost,Math.max(0,target*p.carbon-root),.5*p.carbon*dt);
+ rootRespiration+=invest*(cost-1);
+ plants[id]={...p,rootC:root+invest,reserveC:p.reserveC-invest*cost};
  const demand=absorbedFractions?Math.min(demandRate*p.carbon*dt,energyRate*dt*(absorbedFractions[id]??0)):demandRate*p.carbon*dt,rootRatio=p.carbon?(root+invest)/p.carbon:0,reach=.15+4*rootRatio,access=hydrology?Math.min(1,.15+rootRatio/.4)*Math.exp(-Math.max(0,depth()-reach)/.2):Math.min(1,rootRatio/.4);
  const habitatAccess=rootHabitat&&hydrology?Math.min(1,.15+rootRatio/.4)*rootHabitatAccess(reach,depth(),rootHabitat.soilDepth,rootHabitat.fractureAccess):access;
  requests.push({id,demand,access:habitatAccess,reach});
@@ -59,5 +62,5 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const residual=requests.map(q=>({...q,shallow:q.demand*scale,deepDemand:q.demand*(1-scale)*q.access}));
  const d=residual.reduce((a,b)=>a+b.deepDemand,0),ds=d?Math.min(1,deep/d):0,moisture={};let used=0,deepUsed=0;
  for(const q of residual){const v=q.deepDemand*ds;surface-=q.shallow;deep-=v;deepUsed+=v;used+=q.shallow+v;moisture[q.id]=q.demand?Math.min(1,(q.shallow+v)/q.demand):1;}
- return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,deepUsed,evaporation,capillary,infiltration,preUptakeSurface,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
+ return {state:{...s,...(rootRespiration?{resources:{...s.resources,co2:s.resources.co2+rootRespiration}}:{}),plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,rootRespiration,used,deepUsed,evaporation,capillary,infiltration,preUptakeSurface,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
 }
