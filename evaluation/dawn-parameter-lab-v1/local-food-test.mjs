@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {initialLocal,localTotals,localStep,allocateCarrion,makeDecayCache,prepareLocalStepper} from '../../engine/src/models/dawn-lab-local-food.mjs';
 import {performance} from 'node:perf_hooks';
-const predictionMs=1100,budgetMs=2000,start=performance.now();
+const predictionMs=1800,budgetMs=3000,start=performance.now();
 let last=null,warning=false;
 function guard(now=performance.now()){
  const elapsed=now-start;
@@ -9,18 +9,21 @@ function guard(now=performance.now()){
  if(elapsed>budgetMs){console.error(JSON.stringify({stop:'budget exceeded',elapsed,last,memory:process.memoryUsage()}));throw Error('local budget exceeded');}
 }
 function run(n,reduced,scenario,options={},years=2){
- const s=initialLocal(reduced),initial=localTotals(s),t=performance.now(),history=[];let max=0;
+ const s=initialLocal(reduced),t=performance.now(),history=[];let max=0,stockIntegral=0;
+ for(const key of ['grazer','predator','scavenger']){const a=s[key],f=options.initialFactors?.[key]??1,delta=a.body*(f-1),reserve=a.reserve*(f-1);a.body*=f;a.reserve*=f;s.mineral[0]-=delta+reserve;s.mineral[1]-=delta*.1;s.mineral[2]-=delta*.01;}
+ const initial=localTotals(s),initialCarrion=s.carcass[0];
  const prepared=options.prepared?prepareLocalStepper(1/n,options.litterRates??[.2,.6],options):null;
  for(let i=0;i<years*n;i++){
-  const wet=scenario==='drought'&&i>=n/2&&i<n?0:1;
+  const wet=(scenario==='drought'&&i>=n/2&&i<n||scenario==='recurrent'&&Math.floor(i/n)%5===0&&i%n>=n/2)?0:1;
   if(prepared)prepared(s,wet);else localStep(s,1/n,wet,options.afterDrought?(i<n?{}:options.afterDrought):options);
+  stockIntegral+=s.carcass[0]/n;
   const totals=localTotals(s);max=Math.max(max,...totals.map((v,k)=>Math.abs(v-initial[k])));
   assert.ok(max<1e-12);
   for(const v of [s.plants.p.carbon,s.plants.p.rootC,s.plants.p.seedC,s.plants.p.nitrogen,s.plants.p.phosphorus,...s.carcass,...s.litter.flat(),...s.mineral,...[s.grazer,s.predator,s.scavenger].flatMap(a=>[a.body,a.reserve])])assert.ok(Number.isFinite(v)&&v>=-1e-14);
   if((i+1)%(n/4)===0)history.push([s.plants.p.carbon,s.plants.p.rootC+s.plants.p.seedC,s.grazer.body,s.grazer.reserve,s.predator.body,s.scavenger.body,s.carcass[0],s.litter.reduce((a,b)=>a+b[0],0)]);
   last={n,reduced,scenario,step:i+1,max,state:s};guard();
  }
- return {history,max,ms:performance.now()-t,steps:years*n,litterEvaluations:years*n*s.litter.length};
+ return {history,max,stockIntegral,initialCarrion,ms:performance.now()-t,steps:years*n,litterEvaluations:years*n*s.litter.length};
 }
 const error=(a,b)=>Math.max(...a.flatMap((row,i)=>row.map((v,j)=>Math.abs(v-b[i][j])/Math.max(1e-8,Math.abs(b[i][j])))));
 // Exercise the actual stop path with a synthetic elapsed time, without waiting.
@@ -116,5 +119,34 @@ for(const years of [10,30]){
  const convergence=Math.max(...scaledError(coarse.history,fine.history));
  console.log(JSON.stringify({longYears:years,annual:coarse.history.filter((_,i)=>i%4===3),fineEnd:fine.history.at(-1),convergence,max:Math.max(coarse.max,fine.max),ms:coarse.ms+fine.ms}));
  if(convergence>=.05){console.log(JSON.stringify({longDeferred:years===10?30:null,reason:'convergence gate'}));break;}
+}
+// Constant source, finite linear removal: exact CNP reference versus step-end injection.
+for(const n of [96,384,768,1536]){
+ const dt=1/n,g=.001,k=20,initial=.002,years=2;
+ let legacy=initial,exact=initial,instant=initial,flux=0,integral=0;
+ for(let i=0;i<years*n;i++){legacy=Math.max(0,legacy-.01*dt)+g*dt;instant=instant*Math.exp(-k*dt)+g*dt;const next=exact*Math.exp(-k*dt)+g*(-Math.expm1(-k*dt))/k;const q=exact+g*dt-next;flux+=q;integral+=q/k;exact=next;}
+ const ref=initial*Math.exp(-k*years)+g*(-Math.expm1(-k*years))/k;
+ assert.ok(Math.abs(exact-ref)<1e-14);
+ for(const ratio of [1,.1,.01])assert.ok(Math.abs((exact+flux-initial-g*years)*ratio)<1e-12);
+ console.log(JSON.stringify({singleCarrion:n,legacy,instant,exact,flux,residence:integral/flux}));
+}
+const modified={...combined,litterRates:[.2,.6],prepared:true,carrionHalfSaturation:.0001};
+function ledger(n,scenario,opts,years){
+ const diagnostic={},z=run(n,false,scenario,{...opts,diagnostic},years);
+ const consumed=(diagnostic.predatorCarrion??0)+(diagnostic.scavengerIntake??0)+(diagnostic.microbialCarrion??0),generated=diagnostic.carrionGenerated??0,end=z.history.at(-1)[6];
+ assert.ok(Math.abs(z.initialCarrion+generated-consumed-end)<1e-12);
+ return {...z,generated,consumed,residence:z.stockIntegral/consumed};
+}
+for(const half of [0,.0001]){
+ const a=ledger(384,'drought',{...modified,carrionHalfSaturation:half},2),b=ledger(768,'drought',{...modified,carrionHalfSaturation:half},2),c=ledger(1536,'drought',{...modified,carrionHalfSaturation:half},2);
+ console.log(JSON.stringify({carrionResolution:half,rows:[a,b,c].map(z=>({end:z.history.at(-1)[6],generated:z.generated,consumed:z.consumed,residence:z.residence,max:z.max,ms:z.ms}))}));
+}
+const newPilot=ledger(384,'drought',modified,2);
+for(const [arm,scenario,initialFactors] of [['modified','drought',{}],['recurrent','recurrent',{}],['low','drought',{grazer:.25,predator:.25,scavenger:.25}],['high','drought',{grazer:4,predator:4,scavenger:4}]]){
+ const forecast=newPilot.ms*15*3*1.5,remaining=budgetMs-(performance.now()-start);
+ console.log(JSON.stringify({resilienceForecast:arm,forecast,remaining}));
+ if(forecast>remaining){console.log(JSON.stringify({resilienceDeferred:arm}));break;}
+ const a=ledger(384,scenario,{...modified,initialFactors},30),b=ledger(768,scenario,{...modified,initialFactors},30);
+ console.log(JSON.stringify({resilience:arm,annual:a.history.filter((_,i)=>[3,7,19,39,79,119].includes(i)),fineEnd:b.history.at(-1),convergence:Math.max(...scaledError(a.history,b.history)),stockError:Math.abs(a.history.at(-1)[6]-b.history.at(-1)[6])/Math.max(1e-30,b.history.at(-1)[6]),fluxError:Math.abs(a.consumed-b.consumed)/b.consumed,residence:[a.residence,b.residence],max:Math.max(a.max,b.max),ms:a.ms+b.ms}));
 }
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
