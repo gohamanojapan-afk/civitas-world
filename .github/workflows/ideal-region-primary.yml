@@ -14,13 +14,29 @@ on:
       - 'evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs'
       - '.github/workflows/ideal-region-primary.yml'
   workflow_dispatch:
+    inputs:
+      long:
+        description: 'Run full historical suite (explicit opt-in)'
+        type: boolean
+        default: false
 jobs:
   aquatic:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs
+      - run: timeout 30s node evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs
+  historical:
+    if: github.event_name == 'workflow_dispatch' && inputs.long
+    needs: aquatic
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 30m node evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs --long
