@@ -17,15 +17,3 @@ export function layeredCanopyStep(s,{dt,incident=.8,extinction=1,efficiency=.1,m
  }
  return {state:{...s,plants},incoming,absorbed:incoming-remaining,transmitted:remaining,carbon,invested,absorbedBy};
 }
-// Structural tissue follows the same fractional mortality as living tissue.
-// Call after the existing survival step; transfer dead support to litter.
-export function recycleSupport(before,after,dt){
- let deadC=after.deadC;const plants={...after.plants};
- for(const id of Object.keys(plants).sort()){
-  const p=before.plants[id],q=plants[id],support=p.supportC??0;
-  // Recover mortality fraction from total plant N after survival only if known;
-  // instead use explicit survival fraction supplied by competition step.
-  const f=after.plantMortality[id];const lost=support*f;deadC+=lost;plants[id]={...q,supportC:support-lost};
- }
- return {...after,plants,deadC};
-}
