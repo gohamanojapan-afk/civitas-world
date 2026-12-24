@@ -20,6 +20,8 @@ jobs:
         with:
           name: regional-time-data
           path: regional-time.json
+      - name: Log validated data for publication recovery
+        run: node -e 'const d=require("./regional-time.json"); console.log(JSON.stringify({schema:d.schema,scenario:d.scenario,ids:d.ids,layers:d.layers})); for(const f of d.frames)console.log(JSON.stringify(f))'
       - name: Publish verified simulation data
         if: github.ref == 'refs/heads/main'
         run: |
