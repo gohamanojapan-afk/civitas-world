@@ -14,7 +14,8 @@ assert.ok(!fixedGeometry||(asymmetric&&!strip&&k%4===0));
 const offset=fixedGeometry?k/4:1;
 const dryFraction=j=>Math.max(0,Math.min(1,k/2-j%k+(asymmetric?(Math.floor(j/k)<k/2?offset:-offset):0)));
 if(fixedGeometry){assert.equal(offset*width,17.25);assert.equal(Array.from({length:k*k},(_,j)=>dryFraction(j)).reduce((a,b)=>a+b,0)*width*width,69*69/2);}
-const ts=Array.from({length:k*rows},()=>structuredClone(warm)),edges=[],offers={offer:0},react=prepareLocalStepper(dt,[.2,.6],{...base,boundaryHunt:offers});
+const reactionDiagnostic=process.env.REACTION_DIAGNOSTIC==='1', reactionTotals={};
+const ts=Array.from({length:k*rows},()=>structuredClone(warm)),edges=[],offers={offer:0},react=prepareLocalStepper(dt,[.2,.6],{...base,boundaryHunt:offers,diagnostic:reactionDiagnostic?reactionTotals:null});
 for(let i=0;i<ts.length;i++){if(i%k<k-1)edges.push([i,i+1]);if(i+k<ts.length)edges.push([i,i+k]);}
 const avg=()=>ts.reduce((a,s)=>localTotals(s).map((x,j)=>a[j]+x/ts.length),[0,0,0]),before=avg(),series=[],log={cost:0,depart:0,predatorDepart:0,encounter:0};let max=0,warn=false;
 const diagnostic=process.env.DIAGNOSTIC==='1', annualDiagnostics=[];let yearly={transport:0,predatorTransport:0,cost:0,localBodyChange:[0,0,0]};
@@ -25,7 +26,7 @@ for(let i=0;i<years*n;i++){
  if(diagnostic){yearly.transport+=z.depart*width/ts.length;yearly.predatorTransport+=z.predatorDepart*width/ts.length;yearly.cost+=z.cost/ts.length;}
  for(let j=0;j<ts.length;j++){const x=j%k,frac=dryFraction(j),wet=dry?w*(1-frac):w;offers.offer=z.offers[j];log.encounter+=offers.offer/ts.length;const prior=diagnostic?['grazer','predator','scavenger'].map(g=>ts[j][g].body):null;react(ts[j],wet);if(diagnostic)['grazer','predator','scavenger'].forEach((g,i)=>yearly.localBodyChange[i]+=(ts[j][g].body-prior[i])/ts.length);}
  max=Math.max(max,...avg().map((x,j)=>Math.abs(x-before[j])));assert.ok(max<1e-11&&ts.every(s=>['grazer','predator','scavenger'].every(g=>s[g].body>=0&&s[g].reserve>=0)));
- if((i+1)%n===0){const halves=[0,1].map(h=>['grazer','predator','scavenger'].map(g=>ts.reduce((a,s,j)=>{const f=dryFraction(j);return a+s[g].body*(h?1-f:f)*2/ts.length;},0)));series.push({year:(i+1)/n,halves});if(diagnostic){annualDiagnostics.push({year:(i+1)/n,...yearly});yearly={transport:0,predatorTransport:0,cost:0,localBodyChange:[0,0,0]};}}
+ if((i+1)%n===0){const halves=[0,1].map(h=>['grazer','predator','scavenger'].map(g=>ts.reduce((a,s,j)=>{const f=dryFraction(j);return a+s[g].body*(h?1-f:f)*2/ts.length;},0)));series.push({year:(i+1)/n,halves});if(diagnostic){annualDiagnostics.push({year:(i+1)/n,...yearly,...(reactionDiagnostic?{reaction:Object.fromEntries(Object.entries(reactionTotals).map(([key,value])=>[key,value/ts.length]))}:{})});if(reactionDiagnostic)for(const key of Object.keys(reactionTotals))reactionTotals[key]=0;yearly={transport:0,predatorTransport:0,cost:0,localBodyChange:[0,0,0]};}}
  const elapsed=performance.now()-t;if(elapsed>forecast*1.5&&!warn){warn=true;console.log({warning:elapsed,forecast});}if(elapsed>forecast*2||performance.now()-start>12000){console.error({i,k,mode,max,series});throw Error('budget');}
 }
 console.log(JSON.stringify({n,k,mode,D,resourceBias,matchedBudget,years,repeat,strip,asymmetric,fixedGeometry,offsetKm:offset*width,observationYears,series,log,...(diagnostic?{annualDiagnostics}:{}),max,ms:performance.now()-start}));
