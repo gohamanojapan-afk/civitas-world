@@ -1,0 +1,46 @@
+name: Symbiotic plant survival
+on:
+  push:
+    paths:
+      - '.github/workflows/symbiotic-plant-survival.yml'
+      - 'engine/src/models/dawn-lab-plant-survival.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {dynamicSymbioticExchange as exchange} from './engine/src/models/dawn-lab-symbiotic-dynamic.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
+          const total=s=>[s.plant.carbon+s.plant.reserveC+s.resources.co2+s.resources.labileC+biomass(s)+s.deadC,s.plant.nitrogen+s.resources.n2+s.resources.ammonium+s.resources.nitrite+s.resources.nitrate+biomass(s)*.1+s.deadN,s.plant.phosphorus+s.resources.phosphate+biomass(s)*.01+s.deadP];
+          for(const n of [96,192,384])for(const rate of [0,.2])for(const drought of [false,true]){
+            let s={plant:{carbon:.1,reserveC:.02,nitrogen:.005,phosphorus:.002},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003,resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:0,phosphate:.003,co2:0}};
+            const initial=total(s);let input=0,maxError=0,annual=[],fixed=0;
+            for(let i=0;i<9*n;i++){
+              const dry=drought&&i>=2*n&&i<7*n,dt=1/n;
+              const c=(dry?.001:.08)*dt*s.plant.carbon/.1;input+=c;s.plant.reserveC+=c;
+              // Prescribed oxygen buffer and respiration of shared labile carbon.
+              s.resources.oxygen=.003;
+              const z=exchange(s,{dt,rate});s=z.state;fixed+=z.nitrogen;
+              const h=necromassStep(s,{dt,moisture:dry?.1:1}),m=autonomousSurvivalStep(h.state,{dt}),g=growthBudgetStep(m.state,{dt,maintenance:m.maintenance});s=g.state;
+              const u=plantSurvivalStep(s,{dt});s=u.state;
+              const t=total(s);maxError=Math.max(maxError,Math.abs(t[0]-initial[0]-input),Math.abs(t[1]-initial[1]),Math.abs(t[2]-initial[2]));
+              assert.ok(maxError<1e-10);assert.ok([...Object.values(s.plant),...Object.values(s.resources)].every(v=>v>=0));
+              if((i+1)%n===0){annual.push({year:(i+1)/n,fixed,plant:s.plant.carbon,reserve:s.plant.reserveC,active:s.guilds.fixer.active,dormant:s.guilds.fixer.dormant,biomass:biomass(s),stress:u.stress,deadC:s.deadC,deadN:s.deadN,deadP:s.deadP});fixed=0;}
+            }
+            if(!rate)assert.ok(annual.every(a=>a.fixed===0));
+            // Extinction and absence of exchange are valid outcomes.
+            console.log(JSON.stringify({n,rate,drought,annual,maxError}));
+          }
+          JS
