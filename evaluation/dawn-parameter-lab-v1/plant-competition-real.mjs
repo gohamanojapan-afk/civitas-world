@@ -2,7 +2,15 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {realHydroNode} from '../../engine/src/models/dawn-lab-real-hydro-node.mjs';
 import {rainNetworkStep} from '../../engine/src/models/dawn-lab-rain-network.mjs';
 const cp=JSON.parse(readFileSync(new URL('normal-history-y4-checkpoint.json',import.meta.url),'utf8'));
-const [rate,, ,rows,links]=JSON.parse(cp.config);
+const [rate,, ,allRows,allLinks]=JSON.parse(cp.config);
+// Optional local isolated-tile regression; full 457 remains the default.
+const local=process.argv[17]==='nile-sample';
+const ids=new Set(['hex:25888','hex:25887','hex:25793','hex:26433','hex:26432','hex:26344']);
+const indices=allRows.map((r,i)=>i).filter(i=>!local||ids.has(allRows[i].id));
+if(local&&indices.length!==6)throw Error('Nile sample coverage');
+const remap=new Map(indices.map((i,j)=>[i,j]));
+const rows=indices.map(i=>allRows[i]);
+const links=local?[]:allLinks;
 const years=Number(process.argv[2]??6), steps=Number(process.argv[3]??48);
 if(!Number.isInteger(years)||years<1||!Number.isInteger(steps)||steps<12||steps%12)throw Error('experiment duration');
 const tolerance=Number(process.argv[5]??0);if(!Number.isFinite(tolerance)||tolerance<0||tolerance>=1)throw Error('tolerance');
