@@ -1,0 +1,18 @@
+name: Local mineral convergence
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/local-mineral.mjs'
+      - '.github/workflows/local-mineral.yml'
+      - 'engine/src/models/dawn-lab-local-food.mjs'
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-mineral.mjs
