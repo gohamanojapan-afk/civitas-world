@@ -13,7 +13,7 @@ export function strategyCompetitionStep(s,{dt,maintenance,rate=.2,moisture=1,tar
  for(const {id,z} of bids){const n=a.allocations.find(x=>x.id===id).used.n2,c=n*z.price;plants[id]={...plants[id],reserveC:Math.max(0,plants[id].reserveC-c),nitrogen:plants[id].nitrogen+n};fixed+=n;paid+=c;}
  const resources={...r,n2:a.remaining.n2,oxygen:a.remaining.oxygen,co2:r.co2+fixed*cost,labileC:r.labileC+Math.max(0,paid-fixed*cost)};
  // Aggregate plant demands compete with microbial growth, then split realized uptake proportionally.
- const keys=['ammonium','nitrate','phosphate'],demands=ids.map(id=>{const p=plants[id],d=plantUptakeDemand({...s,resources,plant:p},{dt,moisture});const bill=keys.reduce((v,k)=>v+d[k]*costs[k],0),scale=bill?Math.min(1,Math.max(0,p.reserveC-p.carbon*(.1+storageMaintenance*(targets[id]??0))*dt)/bill):1;return Object.fromEntries(keys.map(k=>[k,d[k]*scale]));});
+ const keys=['ammonium','nitrate','phosphate'],demands=ids.map(id=>{const p=plants[id],d=plantUptakeDemand({...s,resources,plant:p},{dt,moisture});const bill=keys.reduce((v,k)=>v+d[k]*costs[k],0),scale=bill?Math.min(1,Math.max(0,p.reserveC-(p.carbon+(p.supportC??0))*(.1+storageMaintenance*(targets[id]??0))*dt)/bill):1;return Object.fromEntries(keys.map(k=>[k,d[k]*scale]));});
  const demand=Object.fromEntries(keys.map(k=>[k,demands.reduce((v,d)=>v+d[k],0)]));
  const dummy={carbon:0,reserveC:0,nitrogen:0,phosphorus:0};
  const g=growthBudgetStep({...s,resources,plant:dummy},{dt,maintenance,plantUptake:demand});
