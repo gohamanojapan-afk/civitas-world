@@ -1,0 +1,13 @@
+name: Seasonal gas community
+on:
+  push:
+    paths:
+      - '.github/workflows/seasonal-gas-community.yml'
+      - 'evaluation/dawn-parameter-lab-v1/seasonal-gas-community.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node evaluation/dawn-parameter-lab-v1/seasonal-gas-community.mjs
