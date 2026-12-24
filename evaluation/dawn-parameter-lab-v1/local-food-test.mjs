@@ -69,4 +69,19 @@ for(const input of [0,.1]){
 const timings=[[],[]];for(let i=0;i<8;i++){for(const reduced of (i%2?[true,false]:[false,true])){const z=run(384,reduced,'drought',{litterRates:reduced?[.4]:[.2,.6]});timings[+reduced].push(z.ms);}}
 const median=a=>{a=[...a].sort((x,y)=>x-y);return (a[3]+a[4])/2;};
 console.log(JSON.stringify({benchmark:timings,median:timings.map(median)}));
+const combined={escapeScale:.0003,refugeFraction:.5,switchScale:2};
+for(const [arm,opts] of [['base',{}],['escape',{escapeScale:.0003}],['refuge',{refugeFraction:.5}],['switch',{switchScale:2}],['combined',combined],['combinedNoCarrion',{...combined,carrionEnabled:false}],['baseNoCarrion',{carrionEnabled:false}]]){
+ const diagnostic={},z=run(384,false,'drought',{...opts,diagnostic,litterRates:[.2,.6]}),fine=run(768,false,'drought',{...opts,litterRates:[.2,.6]});
+ const convergence=Math.max(...scaledError(z.history,fine.history));assert.ok(convergence<.05);
+ console.log(JSON.stringify({persistent:arm,history:z.history,diagnostic,convergence,max:z.max}));
+}
+const cache=n=>[0,1].map(w=>[.2,.6].map(k=>-Math.expm1(-k*w/n)));
+const exactTimings=[[],[]];let exactMax=0;
+for(let i=0;i<8;i++){let results=[];for(const fast of (i%2?[true,false]:[false,true])){
+ const z=run(384,false,'drought',{litterRates:[.2,.6],...(fast?{decayCache:cache(384)}:{})});results[+fast]=z;exactTimings[+fast].push(z.ms);
+ }exactMax=Math.max(exactMax,Math.max(...scaledError(results[0].history,results[1].history)));}
+assert.ok(exactMax<1e-10);
+const exactFine=run(768,false,'drought',{litterRates:[.2,.6],decayCache:cache(768)}),exactCoarse=run(384,false,'drought',{litterRates:[.2,.6],decayCache:cache(384)});
+const exactConvergence=Math.max(...scaledError(exactCoarse.history,exactFine.history));assert.ok(exactConvergence<.05);
+console.log(JSON.stringify({exactBenchmark:exactTimings,median:exactTimings.map(median),exactMax,exactConvergence,max:Math.max(exactFine.max,exactCoarse.max)}));
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
