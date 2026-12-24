@@ -27,3 +27,12 @@ export function soilGasStep(air,locals,geometry,{dt,pressure=101325}={}){
  });
  return {...exchangeAtmosphere(air,locals,requests),diagnostics};
 }
+
+// Expel gas proportionally when gas-filled pore volume shrinks; expansion creates no gas.
+export function displacePoreGas(air,local,previousVolume,volume){
+ if(![previousVolume,volume,...gases.map(k=>air[k]),...gases.map(k=>local[k])].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('pore displacement');
+ const fraction=volume===0?1:previousVolume>volume?1-volume/previousVolume:0;
+ const atmosphere={...air},soil={...local},expelled={};
+ for(const k of gases){expelled[k]=local[k]*fraction;soil[k]=local[k]-expelled[k];atmosphere[k]+=expelled[k];}
+ return {atmosphere,soil,expelled};
+}
