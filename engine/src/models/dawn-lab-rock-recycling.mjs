@@ -3,7 +3,7 @@ import {anaerobicStep,totals} from './dawn-lab-rock-anaerobic.mjs';
 // Fermenter growth retains substrate carbon, with no additional energy creation.
 export function recyclingTotals(s){return totals({...s,dead:s.dead+s.fermenter});}
 export function recyclingStep(s,{dt,recycle=true,maintenance=10}){
- const z=anaerobicStep(s,{dt,maintenance}),x=z.state;
+ const z=anaerobicStep(s,{dt,maintenance,dormantActivity:.02}),x=z.state;
  const q=recycle?Math.min(x.dead,x.water,x.fermenter*2*dt):0;
  x.dead-=q;x.water-=q;x.co2+=q;x.h2+=2*q;
  const available=6*q, demand=x.fermenter*.1*dt, used=Math.min(available,demand);
