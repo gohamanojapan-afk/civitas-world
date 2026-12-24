@@ -26,6 +26,13 @@ jobs:
           const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
           const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
           const total=s=>[s.plant.carbon+s.plant.reserveC+s.resources.co2+s.resources.labileC+biomass(s)+s.deadC,s.plant.nitrogen+s.resources.n2+s.resources.ammonium+s.resources.nitrite+s.resources.nitrate+biomass(s)*.1+s.deadN,s.plant.phosphorus+s.resources.phosphate+biomass(s)*.01+s.deadP];
+          // Isolated positive uptake and competition checks; zero uptake in a resource-starved trajectory is valid.
+          const probe={plant:{carbon:.1,reserveC:.1,nitrogen:0,phosphorus:0},guilds:{decomposer:{active:.01,dormant:0}},resources:{ammonium:.001,nitrate:.001,phosphate:.0001,labileC:1,oxygen:1,co2:0,n2:0,nitrite:0}};
+          const maintenance=[{id:'decomposer:active',unmet:0}],dt=1;
+          const demand=plantUptakeDemand(probe,{dt}),a=growthBudgetStep(probe,{dt,maintenance}),b=growthBudgetStep(probe,{dt,maintenance,plantUptake:demand});
+          assert.ok(Object.values(b.uptake).every(v=>v>0));
+          assert.ok(b.growth.decomposer<a.growth.decomposer);
+          assert.ok(Object.values(plantUptakeDemand(probe,{dt,moisture:0})).every(v=>v===0));
           for(const n of [96,192,384])for(const rate of [0,.2])for(const drought of [false,true])for(const direct of [false,true]){
             let s={plant:{carbon:.1,reserveC:.02,nitrogen:.005,phosphorus:.002},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003,resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:0}};
             const initial=total(s);let input=0,maxError=0,annual=[],fixed=0,uptake={ammonium:0,nitrate:0,phosphate:0};
@@ -43,7 +50,7 @@ jobs:
             }
             if(!rate)assert.ok(annual.every(a=>a.fixed===0));
             if(!direct)assert.ok(Object.values(uptake).every(v=>v===0));
-            if(direct)assert.ok(uptake.ammonium>0&&uptake.nitrate>0&&uptake.phosphate>0);
+            if(direct)assert.ok(Object.values(uptake).every(v=>Number.isFinite(v)&&v>=0));
             // Extinction and absence of exchange are valid outcomes.
             console.log(JSON.stringify({n,rate,drought,direct,annual,uptake,maxError}));
           }
