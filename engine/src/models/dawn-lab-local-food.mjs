@@ -29,7 +29,7 @@ export function implicitUptake(m,vdt,h){
  const remaining=b>=0?2*m*h/(disc+b):(disc-b)/2;
  return Math.max(0,Math.min(m,m-remaining));
 }
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0,implicitMineral=false}={}){
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0,implicitMineral=false,migrationFractions=null}={}){
  const mineralBefore=s.mineral[0];
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
@@ -42,7 +42,7 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=t
  const litter=plantTake(p.carbon*(-Math.expm1(-(.2+1-wet)*dt)));
  for(const a of s.litter)add(a,litter.map(x=>x/s.litter.length));
  const feed=(key,offers,debit)=>{
-  const a=s[key],z=consumerBudget(a,offers.map(b=>({C:b[0],N:b[1],P:b[2]})),{dt,reserveDays,maintenanceFraction:key==='scavenger'?scavengerMaintenance:.7});
+  const a=s[key],z=consumerBudget(a,offers.map(b=>({C:b[0],N:b[1],P:b[2]})),{dt,reserveDays,maintenanceFraction:key==='scavenger'?scavengerMaintenance:.7,migrationFraction:migrationFractions?.[key]??0});
   if(diagnostic){if(key==='scavenger'){for(const k of ['maintenance','births','deaths'])diagnostic[k]=(diagnostic[k]??0)+z[k];diagnostic.scavengerExposure=(diagnostic.scavengerExposure??0)+a.body*dt;diagnostic.scavengerNeed=(diagnostic.scavengerNeed??0)+a.body*2*scavengerMaintenance*dt;}diagnostic[key+'Intake']=(diagnostic[key+'Intake']??0)+z.consumed.reduce((a,b)=>a+b.C,0);diagnostic[key+'NetBody']=(diagnostic[key+'NetBody']??0)+z.body-a.body;if(key==='predator'){diagnostic.predation=(diagnostic.predation??0)+z.consumed[0].C;diagnostic.predatorCarrion=(diagnostic.predatorCarrion??0)+z.consumed[1].C;}}
   z.consumed.forEach((b,i)=>debit[i](b.C));
   s[key]={body:z.body,reserve:z.reserve};add(s.carcass,[z.carcassC,z.carcassN,z.carcassP]);if(diagnostic)diagnostic.carrionGenerated=(diagnostic.carrionGenerated??0)+z.carcassC;add(s.mineral,[z.resp,z.wasteN,z.wasteP]);
