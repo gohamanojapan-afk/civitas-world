@@ -1,0 +1,28 @@
+name: Seed dispersal
+on:
+  push:
+    paths:
+      - '.github/workflows/seed-dispersal.yml'
+      - 'engine/src/models/dawn-lab-seed-dispersal.mjs'
+      - 'engine/src/models/dawn-lab-plant-generation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {seedDispersalStep as disperse} from './engine/src/models/dawn-lab-seed-dispersal.mjs';
+          import {generationStep} from './engine/src/models/dawn-lab-plant-generation.mjs';
+          const empty=()=>({plants:{},seeds:{},deadC:0,deadN:0,deadP:0,water:{surface:.2,deep:1}});
+          const initial={a:empty(),b:empty(),c:empty(),isolated:empty()};initial.a.seeds.x={carbon:.1,nitrogen:.005,phosphorus:.0005};
+          const total=t=>Object.values(t).reduce((a,s)=>{a[0]+=s.deadC;a[1]+=s.deadN;a[2]+=s.deadP;for(const p of [...Object.values(s.plants),...Object.values(s.seeds)]){a[0]+=(p.carbon??0)+(p.reserveC??0)+(p.supportC??0)+(p.rootC??0);a[1]+=p.nitrogen??0;a[2]+=p.phosphorus??0;}return a;},[0,0,0]);
+          const edges=[{from:'a',to:'b',rate:.3},{from:'b',to:'c',rate:.2},{from:'b',to:'a',rate:.1}];
+          const first=disperse(initial,edges,{dt:1});assert.equal(first.tiles.c.seeds.x,undefined);assert.deepEqual(first,disperse(initial,[...edges].reverse(),{dt:1}));
+          for(const n of [192,384,768])for(const connected of [false,true]){let t=structuredClone(initial),maxError=0,annual=[];for(let i=0;i<10*n;i++){t=disperse(t,connected?edges:[],{dt:1/n}).tiles;for(const id of Object.keys(t)){t[id]=generationStep(t[id],{dt:1/n,traits:{x:{}},light:{x:1},moisture:{x:1}}).state;assert.deepEqual(t[id].water,initial[id].water);}maxError=Math.max(maxError,...total(t).map((v,k)=>Math.abs(v-total(initial)[k])));assert.ok(maxError<1e-12);if((i+1)%n===0)annual.push({year:(i+1)/n,tiles:Object.fromEntries(Object.entries(t).map(([id,s])=>[id,{seed:s.seeds.x?.carbon??0,plant:Object.values(s.plants).reduce((v,p)=>v+p.carbon,0)}]))});}assert.equal(annual.at(-1).tiles.isolated.plant,0);assert.equal(annual.at(-1).tiles.c.plant>0,connected);console.log(JSON.stringify({n,connected,maxError,annual}));}
+          JS
