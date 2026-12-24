@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {run,errors} from './ideal-region-transport.mjs';
 import {reactiveHabitat,aquaticTotals,aquaticMetabolismStep} from '../../engine/src/models/dawn-lab-aquatic-metabolism.mjs';
-import {primaryStep,grazeStep,foodTotals,energyPerC} from '../../engine/src/models/dawn-lab-primary-food.mjs';
+import {primaryStep,grazeStep,foodTotals,energyPerC,riparianTransfer} from '../../engine/src/models/dawn-lab-primary-food.mjs';
 const totals=s=>aquaticTotals(s).slice(0,3).map((x,j)=>x+foodTotals(s)[j]);
 const closed=(a,b)=>assert.ok(totals(a).every((x,j)=>Math.abs(x-totals(b)[j])<1e-12));
 const seed=()=>{let s=reactiveHabitat(['decomposer']);Object.assign(s.resources,{co2:.01,ammonium:.001,phosphate:.0001,oxygen:.01});s.phyto={body:.001,reserve:0};s.grazer={body:.0001};s.guilds.decomposer.active=.001;return s;};
@@ -16,6 +16,13 @@ const energy=primaryStep(a,{...params,surface:1e-7,volume:1e-7});assert.ok(energ
 const g=grazeStep(lit.state,{dt:.1,temp:20,aquatic:true});assert.ok(g.food>0&&g.births>0);closed(lit.state,g.state);
 const d=aquaticMetabolismStep(g.state,{dt:.1,volume:100,area:100,temp:20,kind:'lake'});assert.ok(d.released>0);closed(g.state,d.state);
 console.log(JSON.stringify({pulse:'passed',lit:lit.growth,dark:0,energyLimited:energy.fixed,grazed:g.food,decay:d.released}));
+const shore=seed(),fish=seed();shore.predator={body:.001};fish.predator={body:.002};
+const pairBefore=totals(shore).map((v,j)=>v+totals(fish)[j]);
+const cross=riparianTransfer(shore,fish,{dt:.1});
+assert.ok(cross.food>0);
+assert.ok(pairBefore.every((v,j)=>Math.abs(v-totals(cross.land)[j]-totals(cross.water)[j])<1e-12));
+assert.equal(riparianTransfer(shore,fish,{dt:.1,wet:false}).food,0);
+console.log(JSON.stringify({riparianPulse:cross.food,oxygen:cross.oxygen}));
 const arms=[['mixed','dark',true,false],['mixed','producer',false,false],['mixed','food-web',false,true],['independent-layout','food-web',false,true]];
 let initial;
 for(const [scenario,arm,dark,grazing] of arms){
