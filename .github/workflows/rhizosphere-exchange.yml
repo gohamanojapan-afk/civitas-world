@@ -1,0 +1,17 @@
+name: Rhizosphere exchange
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-rhizosphere-exchange.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/rhizosphere-exchange-test.mjs'
+      - '.github/workflows/rhizosphere-exchange.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/rhizosphere-exchange-test.mjs
