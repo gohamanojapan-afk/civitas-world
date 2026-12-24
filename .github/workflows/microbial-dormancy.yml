@@ -1,0 +1,32 @@
+name: Microbial dormancy
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-dormancy.yml'
+      - 'engine/src/models/dawn-lab-microbial-dormancy.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {microbialDormancyStep as step} from './engine/src/models/dawn-lab-microbial-dormancy.mjs';
+          const ratio=31.9988/12.011;
+          for(const n of [96,192,384])for(const substrate of [0,.03,1])for(const enterRate of [0,4]){
+            let s={active:.01,dormant:0,substrate,oxygen:1,co2:0,deadC:0,deadN:0,deadP:0},maxError=0,survival=0,activeAtRecovery=0;
+            for(let i=0;i<7*n;i++){
+              const z=step(s,{dt:1/n,stress:i>=n&&i<6*n?1:0,enterRate});s=z.state;
+              const b=s.active+s.dormant;
+              maxError=Math.max(maxError,Math.abs(b+s.deadC+s.substrate+s.co2-.01-substrate),Math.abs(b*.1+s.deadN-.001),Math.abs(b*.01+s.deadP-.0001),Math.abs(s.oxygen+s.co2*ratio-1));
+              assert.ok(maxError<1e-10&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              if(i===6*n-1)survival=b;
+              if(i===7*n-1)activeAtRecovery=s.active;
+            }
+            if(enterRate)assert.ok(s.active>s.dormant);else assert.equal(s.dormant,0);
+            if(!substrate)assert.equal(s.co2,0);
+            console.log(JSON.stringify({n,substrate,enterRate,survival,activeAtRecovery,maintenance:s.co2,maxError}));
+          }
+          JS
