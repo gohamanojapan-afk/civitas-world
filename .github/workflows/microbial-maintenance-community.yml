@@ -1,0 +1,41 @@
+name: Microbial maintenance community
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-maintenance-community.yml'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-community.mjs'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {maintenanceCommunityStep as step} from './engine/src/models/dawn-lab-microbial-maintenance-community.mjs';
+          const guilds=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const requests=guilds.map(id=>({id,guild:id,demand:.01}));
+          let maxError=0,count=0;
+          const C=s=>s.labileC+s.co2,N=s=>s.ammonium+s.nitrite+s.nitrate+s.n2;
+          for(const oxygen of [0,.001,1])for(const labileC of [0,.001,1])for(const ammonium of [0,.001,1])for(const nitrite of [0,.001,1])for(const nitrate of [0,.001,1]){
+            const s={oxygen,labileC,ammonium,nitrite,nitrate,co2:0,n2:0},z=step(s,requests);
+            assert.deepEqual(z,step(s,[...requests].reverse()));
+            assert.ok(Object.values(z.state).every(v=>v>=0&&Number.isFinite(v)));
+            maxError=Math.max(maxError,Math.abs(C(z.state)-C(s)),Math.abs(N(z.state)-N(s)),...Object.values(z.allocation.residual).map(Math.abs));
+            assert.ok(maxError<1e-12);
+            count++;
+          }
+          let s={oxygen:1,labileC:1,ammonium:.03,nitrite:0,nitrate:0,co2:0,n2:0};
+          for(let i=0;i<3;i++){
+            const z=step(s,requests);s=z.state;
+            const used=Object.fromEntries(z.results.map(r=>[r.id,r.supplied]));
+            if(i===0){assert.equal(used.nitrite,0);assert.equal(used.denitrifier,0);}
+            if(i===1){assert.ok(used.nitrite>0);assert.equal(used.denitrifier,0);}
+            if(i===2)assert.ok(used.denitrifier>0);
+            console.log(JSON.stringify({step:i+1,used,state:s}));
+          }
+          console.log(JSON.stringify({count,maxError}));
+          JS
