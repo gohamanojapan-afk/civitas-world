@@ -12,7 +12,7 @@ export function localTotals(s){
 }
 const add=(a,b)=>{for(let k=0;k<3;k++)a[k]+=b[k];};
 const take=(a,q)=>{const f=a[0]?Math.min(1,q/a[0]):0,b=a.map(x=>x*f);for(let k=0;k<3;k++)a[k]-=b[k];return b;};
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60}={}){
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null}={}){
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
  const growth=Math.min(s.mineral[0],s.mineral[1]/animalN,s.mineral[2]/animalP,p.carbon*2*wet*dt);
@@ -23,12 +23,13 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60}={}){
  for(const a of s.litter)add(a,litter.map(x=>x/s.litter.length));
  const feed=(key,offers,debit)=>{
   const a=s[key],z=consumerBudget(a,offers.map(b=>({C:b[0],N:b[1],P:b[2]})),{dt,reserveDays});
+  if(diagnostic){diagnostic[key+'Intake']=(diagnostic[key+'Intake']??0)+z.consumed.reduce((a,b)=>a+b.C,0);diagnostic[key+'NetBody']=(diagnostic[key+'NetBody']??0)+z.body-a.body;if(key==='predator')diagnostic.predation=(diagnostic.predation??0)+z.consumed[0].C;}
   z.consumed.forEach((b,i)=>debit[i](b.C));
   s[key]={body:z.body,reserve:z.reserve};add(s.carcass,[z.carcassC,z.carcassN,z.carcassP]);add(s.mineral,[z.resp,z.wasteN,z.wasteP]);
  };
- const plantOffer=Math.min(p.carbon,s.grazer.body*8*dt*wet*p.carbon/(p.carbon+.001)),pf=plantOffer/(p.carbon+p.rootC+p.seedC||1);
+ const plantOffer=Math.min(p.carbon,s.grazer.body*forageRate*dt*wet*p.carbon/(p.carbon+.001)),pf=plantOffer/(p.carbon+p.rootC+p.seedC||1);
  feed('grazer',[[plantOffer,p.nitrogen*pf,p.phosphorus*pf]],[plantTake]);
- const prey=s.grazer,preyC=prey.body+prey.reserve,preyOffer=Math.min(preyC,s.predator.body*4*dt*preyC/(preyC+.0001+s.predator.body)),f=preyC?preyOffer/preyC:0;
+ const prey=s.grazer,preyC=prey.body+prey.reserve,preyOffer=predation?Math.min(preyC,s.predator.body*4*dt*preyC/(preyC+.0001+s.predator.body)):0,f=preyC?preyOffer/preyC:0;
  const carrOffer=Math.min(s.carcass[0],s.predator.body*dt),cf=s.carcass[0]?carrOffer/s.carcass[0]:0;
  feed('predator',[[preyOffer,prey.body*animalN*f,prey.body*animalP*f],s.carcass.map(x=>x*cf)],[q=>{const f=preyC?q/preyC:0;prey.body*=1-f;prey.reserve*=1-f;},q=>take(s.carcass,q)]);
  // Simultaneous carcass bids, bounded by shared stock. Microbial mineralization is a coarse flux.
@@ -36,6 +37,6 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60}={}){
  const q=sc*scale,m=micro*scale,frac=stock?q/stock:0,offer=s.carcass.map(x=>x*frac);
  const mineral=take(s.carcass,m);add(s.mineral,mineral);
  feed('scavenger',[offer],[q=>take(s.carcass,q)]);
- for(const a of s.litter)add(s.mineral,take(a,a[0]*(-Math.expm1(-.4*wet*dt))));
+ for(const [i,a] of s.litter.entries())add(s.mineral,take(a,a[0]*(-Math.expm1(-(litterRates?.[i]??.4)*wet*dt))));
  return s;
 }
