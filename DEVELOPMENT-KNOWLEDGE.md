@@ -166,3 +166,5 @@ CI 51672274929 success: h30 mgC/m² m.525/.55/.575 lambda384=-.016203/-.066208/-
 
 ### 外乱耐性・連成最小反応
 2e6ffbf/43347a4/42b05f8: 100年周期住民から50年対照、5年連続乾燥、全動物0.1倍/2倍、落葉半量鉱物化を独立比較。CNP閉鎖、月次全状態、5年同位相最大相対差、以後5%以内の回復判定（周期開始年表示）、384/768末端比較。12秒全体予算、個別予測1.5倍警告/2倍停止。CH2O+O2→CO2+H2Oの有限酸素・水依存反応を別試験、固定触媒で微生物増殖なし、C/H/O原子保存。既存生態系には未連成。CI未確認。大規模なし。
+
+CI 51672491874 failed at high perturbation nonnegative assertion: mineral donor insufficient, not runtime. Partial384 resident monthly all-stock drift .7409%, 50y dry grazer6.478 mgC/m² predator/scavenger effectively zero; low mineral transfer grazer16.302 predator.2036 scavenger11470.689 mgC/m²; neither recovered. 592ab60 caps requested doubling by available CNP, reports realized factor; adds independent 90% mortality transfer to carcass vs mineral transfer. Same budget, no forced survival. Rerun pending; partial results not full verification. https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51672491874
