@@ -1,0 +1,47 @@
+import {guilds} from './dawn-lab-local-migration.mjs';
+import {hazard} from './dawn-lab-emergency-coupled.mjs';
+const duration=.1, cost=.05, prior=1;
+export function estimate(obs,y,decay){return obs?prior+(obs.value-prior)*Math.exp(-decay*(y-obs.y)):prior;}
+function metabolism(a,t,travel){
+ const need=a.body*.5*t,e=Math.min(a.reserve,need),b=Math.min(a.body,need-e);
+ a.reserve-=e;a.body-=b;
+ const f=-Math.expm1(-(travel+2*(need?b/need:0))*t),d=a.body*f,r=a.reserve*f;
+ a.body-=d;a.reserve-=r;return {e,b,d,r};
+}
+function funding(a,c){const e=Math.min(a.reserve,c*a.body),b=c*a.body-e;return {e,b};}
+export function prediction(a,travel,destination,dt,c=cost){
+ const p={body:1,reserve:a.reserve/Math.max(a.body,1e-300)},f=funding(p,c);
+ if(f.b>.3)return 0;p.body-=f.b;p.reserve-=f.e;
+ // Same transit update as actual cohorts, including the final partial step.
+ for(let left=duration;left>1e-14;){const t=Math.min(dt,left);metabolism(p,t,travel);left-=t;}
+ return p.body*Math.exp(-destination*(1-duration));
+}
+export function plansFor(ts,wet,edges,knowledge,y,dt,{decay=0,oracle=false,cheap=false,explore=0}={}){
+ const plans=ts.map(()=>({})),alloc=ts.map(()=>({}));
+ for(let i=0;i<ts.length;i++)for(const g of guilds){
+ const a=ts[i][g];if(!a.body)continue;const stay=Math.exp(-hazard(ts[i],g,wet[i]));let best=0;
+ for(const [u,v] of edges){const j=u===i?v:v===i?u:-1;if(j<0)continue;
+ const key=i+':'+j+':'+g,obs=knowledge[key],destination=oracle?hazard(ts[j],g,wet[j]):estimate(obs,y,decay),travel=.5+1.5*(1-(wet[i]+wet[j])/2),c=cheap?0:cost;
+ const adv=prediction(a,travel,destination,dt,c)-stay;
+ const uncertainty=obs?1-Math.exp(-decay*(y-obs.y)):1;
+ const bid=Math.max(0,adv)+explore*uncertainty;
+ if(bid>best){best=bid;plans[i][g]={j,travel,c,bid};}
+ }alloc[i][g]=.5*Math.min(1,best);
+ }return {plans,alloc};
+}
+const ledger=(log,key)=>log[key]??=( {depart:0,arrive:0,dead:0,bodyCost:0,reserveCost:0,bodyMetabolism:0,reserveMetabolism:0,deadReserve:0,originCarrion:0,destinationCarrion:0});
+export function launchAdaptive(ts,p,plans,dt,log){
+ for(let i=0;i<ts.length;i++)for(const g of guilds){const z=plans[i][g];if(!z)continue;const a=ts[i][g],f=-Math.expm1(-2*z.bid*dt),body=a.body*f,reserve=a.reserve*f;if(!body)continue;
+ const q={i,j:z.j,g,body,reserve,remaining:duration,travel:z.travel},v=funding(q,z.c);if(v.b>.3*body)continue;
+ a.body-=body;a.reserve-=reserve;q.body-=v.b;q.reserve-=v.e;
+ const m=ts[i].mineral;m[0]+=v.e+v.b;m[1]+=.1*v.b;m[2]+=.01*v.b;
+ const l=ledger(log,i+':'+z.j+':'+g);l.depart+=body;l.bodyCost+=v.b;l.reserveCost+=v.e;p.push(q);
+ }
+}
+export function advanceAdaptive(ts,p,dt,knowledge,wet,y,log){
+ for(let k=p.length-1;k>=0;k--){const a=p[k],t=Math.min(dt,a.remaining),origin=a.remaining>.05,s=ts[origin?a.i:a.j],v=metabolism(a,t,a.travel),key=a.i+':'+a.j+':'+a.g,l=ledger(log,key);
+ s.mineral[0]+=v.e+v.b;s.mineral[1]+=.1*v.b;s.mineral[2]+=.01*v.b;s.carcass[0]+=v.d+v.r;s.carcass[1]+=.1*v.d;s.carcass[2]+=.01*v.d;
+ l.dead+=v.d;l.deadReserve+=v.r;l.bodyMetabolism+=v.b;l.reserveMetabolism+=v.e;l[origin?'originCarrion':'destinationCarrion']+=v.d+v.r;
+ a.remaining-=t;if(a.remaining<=1e-14){const z=ts[a.j][a.g];z.body+=a.body;z.reserve+=a.reserve;l.arrive+=a.body;if(a.body>0)knowledge[key]={value:hazard(ts[a.j],a.g,wet[a.j]),y};p.splice(k,1);}
+ }
+}
