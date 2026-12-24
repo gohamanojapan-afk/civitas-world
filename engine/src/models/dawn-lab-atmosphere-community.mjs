@@ -5,13 +5,13 @@ import {nitrogenFixationStep} from './dawn-lab-nitrogen-fixation.mjs';
 import {rootCarbonStep} from './dawn-lab-root-carbon.mjs';
 import {microbialCommunityStep} from './dawn-lab-microbial-community.mjs';
 import {aqueousGasStep} from './dawn-lab-aqueous-gas.mjs';
-import {dissolvedGasStep} from './dawn-lab-dissolved-gas.mjs';
+import {dissolvedGasStep,gasWaterRatio} from './dawn-lab-dissolved-gas.mjs';
 import {soilGasStep,displacePoreGas} from './dawn-lab-soil-gas.mjs';
 import {poolNames} from './dawn-lab-organic-pools.mjs';
 const cMass=12.011/44.0095,oPerC=31.9988/12.011;
 // Single 1 m2 column. Air and soil gas kg; biotic stocks kg elemental / m2.
 // Photosynthesis/plant maintenance use aboveground air; microbes use soil gas.
-export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={},simultaneous=false,plantCompetition=false,poreDisplacement=false,aqueous=false}){
+export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={},simultaneous=false,plantCompetition=false,poreDisplacement=false,aqueous=false,concentrationKinetics=false}){
  if(geometry.area!==1)throw RangeError('unit column required');
  const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2+(x.waterGas?.CO2??0))*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2+(x.waterGas?.N2??0),P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate+(x.phosphorus?.mineral??0)+(x.phosphorus?.sorbed??0)};};
  const before=totals(s),b=s.bio;
@@ -39,11 +39,13 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
  };
  aqueousExchange();
  const metabolicGas=aqueous&&waterVolume>0?waterGas:soil;
+ // Reference gas volume 0.0675 m3/m2 preserves legacy half-saturated gas thresholds.
+ const oxygenActivity=concentrationKinetics&&aqueous&&waterVolume>0?waterGas.O2/waterVolume/gasWaterRatio.O2*.0675:metabolicGas.O2;
  let co2,oxygen,atmosphere,bio,phosphorus=s.phosphorus?{...s.phosphorus}:undefined,weathered=0,mobilized=0,fixed=0,micro;
  if(simultaneous){
   let phosphate=plantCompetition?b.phosphate:p.phosphate;
   if(phosphorus){const z=phosphorusStep({...phosphorus,dissolved:phosphate,organic:0},{...phosphorusOptions,dt,moisture:geometry.saturation,solubilization:0});phosphorus={mineral:z.state.mineral,sorbed:z.state.sorbed};phosphate=z.state.dissolved;weathered=z.flux.weathered;}
-  micro=simultaneousMicrobialStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:plantCompetition?b.ammonium:p.ammonium,nitrate:plantCompetition?b.nitrate:p.nitrate,phosphate,co2:metabolicGas.CO2*cMass,oxygen:metabolicGas.O2,atmosphere:metabolicGas.N2,phosphorus},{dt,moisture:geometry.saturation,fixation,plantGrowthDemand:plantCompetition?Math.min(p.reserve-reserveDeath,Math.max(0,root.fixed-Math.min(root.fixed,root.maintenance))*(.9-exudateFraction)):0});
+  micro=simultaneousMicrobialStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:plantCompetition?b.ammonium:p.ammonium,nitrate:plantCompetition?b.nitrate:p.nitrate,phosphate,co2:metabolicGas.CO2*cMass,oxygen:metabolicGas.O2,atmosphere:metabolicGas.N2,phosphorus},{dt,moisture:geometry.saturation,fixation,oxygenActivity,plantGrowthDemand:plantCompetition?Math.min(p.reserve-reserveDeath,Math.max(0,root.fixed-Math.min(root.fixed,root.maintenance))*(.9-exudateFraction)):0});
   ({co2,oxygen,atmosphere,phosphorus,...bio}=micro.state);fixed=micro.flux.fixation;mobilized=micro.flux.mobilized;if(plantCompetition){bio.plant+=micro.plantGrowth;bio.reserve-=micro.plantGrowth;}
  }else{
  micro=microbialCommunityStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:p.ammonium,nitrate:p.nitrate,phosphate:p.phosphate,co2:metabolicGas.CO2*cMass,oxygen:metabolicGas.O2,atmosphere:metabolicGas.N2},{dt,moisture:geometry.saturation});
