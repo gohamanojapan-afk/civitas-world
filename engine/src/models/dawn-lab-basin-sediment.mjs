@@ -2,7 +2,7 @@
 const keys=['mass','C','N','P'];
 const zero=()=>({mass:0,C:0,N:0,P:0});
 const add=(a,b,f=1)=>{for(const k of keys)a[k]+=b[k]*f;};
-export function basinSedimentStep(tiles,stock,geometry,{dt,runoff={},channelBefore={},channelAfter={},floodBefore={},floodAfter={},enabled=true,protect=true,erosionRate=.2,settlingRate=4}){
+export function basinSedimentStep(tiles,stock,geometry,{dt,runoff={},flows={},spills={},enabled=true,protect=true,erosionRate=.2,settlingRate=4}){
  if(![dt,erosionRate,settlingRate].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('sediment inputs');
  const next=Object.fromEntries(Object.entries(tiles).map(([id,s])=>[id,{...s}])),soil=structuredClone(stock.soil),river=structuredClone(stock.river),exported={...stock.exported},eroded=zero(),deposited=zero();
  for(const id of Object.keys(next).sort()){
@@ -16,16 +16,16 @@ export function basinSedimentStep(tiles,stock,geometry,{dt,runoff={},channelBefo
  }
  const old=structuredClone(river);
  for(const id of Object.keys(old).sort()){
- const g=geometry[id],v=old[id],before=channelBefore[id]??0,after=channelAfter[id]??0;
+ const g=geometry[id],v=old[id];
  // Settling and advective export compete for the same suspended stock.
- const settle=-Math.expm1(-settlingRate*dt),adv=-Math.expm1(-12*dt);
- const flood=Math.max(0,(floodAfter[id]??0)-(floodBefore[id]??0));
+ const settle=-Math.expm1(-settlingRate*dt),a=flows[id],adv=a?.water>0?Math.min(1,a.flow/a.water):0;
+ const flood=spills[id];
  const targets=g.floodTargets??[];
- const ff=targets.length&&before>0?Math.min(1,flood/before):0;
+ const ff=targets.length&&flood?.water>0?Math.min(1,flood.flow/flood.water):0;
  const deposit=(to,f)=>{const x=zero();add(x,v,f);soil[to]+=x.mass;next[to].deadC+=x.C;next[to].deadN+=x.N;next[to].deadP+=x.P;add(deposited,x);add(river[id],x,-1);};
- for(const to of targets)deposit(to,ff/targets.length);
- deposit(id,(1-ff)*settle);
- const fraction=(1-ff)*(1-settle)*adv*(before+after>0?1:0);
+ for(const to of targets)deposit(to,(1-adv)*ff/targets.length);
+ deposit(id,(1-adv)*(1-ff)*settle);
+ const fraction=adv;
  add(river[id],v,-fraction);if(g.downstream!=null)add(river[g.downstream],v,fraction);else add(exported,v,fraction);
  }
  return {tiles:next,stock:{soil,river,exported},eroded,deposited};
