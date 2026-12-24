@@ -1,0 +1,18 @@
+name: Adaptive emergency evacuation
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-emergency-adaptive.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-emergency-adaptive.mjs'
+      - '.github/workflows/local-emergency-adaptive.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-emergency-adaptive.mjs
