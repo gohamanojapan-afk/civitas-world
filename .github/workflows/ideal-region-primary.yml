@@ -4,6 +4,8 @@ on:
     paths:
       - 'engine/src/models/dawn-lab-aquatic-metabolism.mjs'
       - 'engine/src/models/dawn-lab-primary-food.mjs'
+      - 'engine/src/models/dawn-lab-local-food.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-food-test.mjs'
       - 'engine/src/models/dawn-lab-root-carbon.mjs'
       - 'engine/src/models/dawn-lab-energy.mjs'
       - 'engine/src/models/dawn-lab-aqueous-network.mjs'
@@ -29,6 +31,7 @@ jobs:
         with:
           node-version: '22'
       - run: timeout 30s node evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs
+      - run: timeout 5s node evaluation/dawn-parameter-lab-v1/local-food-test.mjs
   historical:
     if: github.event_name == 'workflow_dispatch' && inputs.long
     needs: aquatic
