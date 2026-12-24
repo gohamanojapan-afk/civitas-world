@@ -9,12 +9,13 @@ import {poolNames} from './dawn-lab-organic-pools.mjs';
 const cMass=12.011/44.0095,oPerC=31.9988/12.011;
 // Single 1 m2 column. Air and soil gas kg; biotic stocks kg elemental / m2.
 // Photosynthesis/plant maintenance use aboveground air; microbes use soil gas.
-export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={},simultaneous=false}){
+export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={},simultaneous=false,plantCompetition=false}){
  if(geometry.area!==1)throw RangeError('unit column required');
  const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2)*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2,P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate+(x.phosphorus?.mineral??0)+(x.phosphorus?.sorbed??0)};};
  const before=totals(s),b=s.bio;
  let air={...s.air},soil={...s.soil};
- const root=rootCarbonStep({plant:b.plant,reserve:b.reserve,atmosphericC:air.CO2*cMass,labileC:b.pools.labile.C,ammonium:b.ammonium,nitrate:b.nitrate,phosphate:b.phosphate},{dt,assimilation,exudateFraction,oxygenBudget:air.O2});
+ if(plantCompetition&&!simultaneous)throw RangeError('plant competition requires simultaneous mode');
+ const root=rootCarbonStep({plant:b.plant,reserve:b.reserve,atmosphericC:air.CO2*cMass,labileC:b.pools.labile.C,ammonium:plantCompetition?0:b.ammonium,nitrate:plantCompetition?0:b.nitrate,phosphate:plantCompetition?0:b.phosphate},{dt,assimilation,exudateFraction,oxygenBudget:air.O2});
  const p=root.state;
  air.CO2=p.atmosphericC/cMass;air.O2=Math.max(0,air.O2+(root.fixed-root.maintenance)*oPerC);
  const pools=Object.fromEntries(poolNames.map(k=>[k,{...b.pools[k]}]));
@@ -26,10 +27,10 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
  if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
  let co2,oxygen,atmosphere,bio,phosphorus=s.phosphorus?{...s.phosphorus}:undefined,weathered=0,mobilized=0,fixed=0,micro;
  if(simultaneous){
-  let phosphate=p.phosphate;
+  let phosphate=plantCompetition?b.phosphate:p.phosphate;
   if(phosphorus){const z=phosphorusStep({...phosphorus,dissolved:phosphate,organic:0},{...phosphorusOptions,dt,moisture:geometry.saturation,solubilization:0});phosphorus={mineral:z.state.mineral,sorbed:z.state.sorbed};phosphate=z.state.dissolved;weathered=z.flux.weathered;}
-  micro=simultaneousMicrobialStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:p.ammonium,nitrate:p.nitrate,phosphate,co2:soil.CO2*cMass,oxygen:soil.O2,atmosphere:soil.N2,phosphorus},{dt,moisture:geometry.saturation,fixation});
-  ({co2,oxygen,atmosphere,phosphorus,...bio}=micro.state);fixed=micro.flux.fixation;mobilized=micro.flux.mobilized;
+  micro=simultaneousMicrobialStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:plantCompetition?b.ammonium:p.ammonium,nitrate:plantCompetition?b.nitrate:p.nitrate,phosphate,co2:soil.CO2*cMass,oxygen:soil.O2,atmosphere:soil.N2,phosphorus},{dt,moisture:geometry.saturation,fixation,plantGrowthDemand:plantCompetition?Math.min(p.reserve-reserveDeath,Math.max(0,root.fixed-Math.min(root.fixed,root.maintenance))*(.9-exudateFraction)):0});
+  ({co2,oxygen,atmosphere,phosphorus,...bio}=micro.state);fixed=micro.flux.fixation;mobilized=micro.flux.mobilized;if(plantCompetition){bio.plant+=micro.plantGrowth;bio.reserve-=micro.plantGrowth;}
  }else{
  micro=microbialCommunityStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:p.ammonium,nitrate:p.nitrate,phosphate:p.phosphate,co2:soil.CO2*cMass,oxygen:soil.O2,atmosphere:soil.N2},{dt,moisture:geometry.saturation});
  ({co2,oxygen,atmosphere,...bio}=micro.state);
@@ -57,5 +58,5 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
  soil={...soil,CO2:co2/cMass,O2:oxygen,N2:atmosphere};
  if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
  const state={air,soil,bio,...(phosphorus?{phosphorus}:{})},after=totals(state);
- return {state,root,flux:{...micro.flux,fixation:fixed,weathered,mobilized},residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
+ return {state,root,flux:{...micro.flux,fixation:fixed,weathered,mobilized,plantGrowth:plantCompetition?micro.plantGrowth:root.growth},residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
 }
