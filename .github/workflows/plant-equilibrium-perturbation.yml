@@ -1,0 +1,91 @@
+name: Plant equilibrium perturbation
+on:
+  push:
+    paths:
+      - '.github/workflows/plant-equilibrium-perturbation.yml'
+      - 'engine/src/models/dawn-lab-plant-strategy-competition.mjs'
+      - 'engine/src/models/dawn-lab-layered-canopy.mjs'
+      - 'engine/src/models/dawn-lab-root-water.mjs'
+      - 'engine/src/models/dawn-lab-plant-survival.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {strategyCompetitionStep as step} from './engine/src/models/dawn-lab-plant-strategy-competition.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {layeredCanopyStep as canopyLightStep} from './engine/src/models/dawn-lab-layered-canopy.mjs';
+          import {rootWaterStep} from './engine/src/models/dawn-lab-root-water.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),p=Object.values(s.plants),r=s.resources;return [p.reduce((a,g)=>a+g.carbon+g.reserveC+(g.supportC??0)+(g.rootC??0),0)+r.co2+r.labileC+b+s.deadC,p.reduce((a,g)=>a+g.nitrogen,0)+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.reduce((a,g)=>a+g.phosphorus,0)+r.phosphate+b*.01+s.deadP]};
+          const plant=f=>({carbon:.1*f,reserveC:.02*f,nitrogen:.005*f,phosphorus:.002*f});
+          for(const n of [192,384])for(const dryYears of [2])for(const share of [.5])for(const fee of [0])for(const mode of ['combined'])for(const seed of [.1,1])for(const wet of [false,true])for(const evap of [1])for(const pulse of ['none','rain','vegetation']){
+            let s={water:{surface:.2,deep:1,vapor:0,runoff:0},plants:{growth:plant(share*seed),storage:plant((1-share)*seed)},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03+.12*(1-seed),deadN:.003+.005*(1-seed),deadP:.0003+.002*(1-seed),resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:0}};
+            // Compare identical strategies split into unequal groups, with nonzero exchange.
+            if(seed===.1&&!wet&&pulse==='none'){
+              const p={carbon:.1,reserveC:.08,nitrogen:.001,phosphorus:.002};
+              const one={...s,resources:{...s.resources,ammonium:0,labileC:.001},plants:{a:p}},two={...one,plants:Object.fromEntries([.2,.8].map((f,i)=>[String(i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*f]))]))};
+              const opts={dt:.01,scaleBids:true,maintenance:names.map(k=>({id:k+':active',unmet:0}))};
+              const a=step(one,opts),b=step(two,opts);
+              assert.ok(a.fixed>0);assert.ok(Math.abs(a.fixed-b.fixed)<1e-12);
+              for(const k of Object.keys(p))assert.ok(Math.abs(a.state.plants.a[k]-Object.values(b.state.plants).reduce((v,q)=>v+q[k],0))<1e-12,k);
+              assert.ok(Math.abs(canopyLightStep(one,{dt:.01}).carbon-canopyLightStep(two,{dt:.01}).carbon)<1e-12);
+              console.log('split invariance passed',a.fixed,b.fixed);
+            }
+            const initial=total(s);
+            const traits={growth:{supportTarget:['height','combined'].includes(mode)?.4:0,leafAreaPerC:10,rootTarget:['root','combined'].includes(mode)?.4:0},storage:{supportTarget:0,leafAreaPerC:['leaf','combined'].includes(mode)?12:10,rootTarget:0}};
+            if(seed===.1&&!wet&&pulse==='none'){
+              const p={carbon:.1,reserveC:.08,supportC:.04,nitrogen:.005,phosphorus:.002};
+              const a=canopyLightStep({...s,plants:{a:p}},{dt:.01,traits:{a:{supportTarget:.5}}});
+              const b=canopyLightStep({...s,plants:{a:Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*.2])),b:Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*.8]))}},{dt:.01,traits:{a:{supportTarget:.5},b:{supportTarget:.5}}});
+              assert.ok(Math.abs(a.carbon-b.carbon)<1e-12);
+              assert.ok(Math.abs(a.invested-b.invested)<1e-12);
+              const shade=canopyLightStep({...s,plants:{a:p,b:{...p,supportC:0}}},{dt:.01});
+              assert.ok(shade.absorbedBy.a>shade.absorbedBy.b);
+              console.log('layered split and shade passed',shade.absorbedBy);
+            }const initialWater=Object.values(s.water).reduce((a,b)=>a+b,0);let evaporation=0,transpiration=0,rainTotal=0,waterError=0,input=0,maxError=0,annual=[],fixed=0;
+            for(let i=0;i<80*n;i++){
+              const dt=1/n,dry=Math.floor(i/n)%10>=10-dryYears;
+              const year=Math.floor(i/n);
+              const rainRate=year<20?(wet?[1.5,1.2,.6,.3]:[.3,.6,1.2,1.5])[Math.floor(year/5)]:.9+(pulse==='rain'&&year===50?.9:0);
+              if(pulse==='vegetation'&&i===50*n){
+                for(const p of Object.values(s.plants)){
+                  for(const k of ['carbon','reserveC','supportC','rootC']){const loss=(p[k]??0)*.5;s.deadC+=loss;if(p[k]!==undefined)p[k]-=loss;}
+                  s.deadN+=p.nitrogen*.5;s.deadP+=p.phosphorus*.5;p.nitrogen*=.5;p.phosphorus*=.5;
+                }
+              }
+              const rain=rainRate*dt;rainTotal+=rain;
+              const lai=Object.entries(s.plants).reduce((v,[id,p])=>v+p.carbon*(traits[id].leafAreaPerC??10),0);const transmission=Math.exp(-lai);
+              const water=rootWaterStep(s,{dt,rain,traits,evaporationRate:evap,transmission,simultaneous:true,energyRate:2});assert.ok(water.evaporation+water.used<=2*dt+1e-12);evaporation+=water.evaporation;transpiration+=water.used;
+              if(i===0){
+                const p={carbon:.1,reserveC:.08,rootC:.04},one={...s,plants:{a:p}},two={...s,plants:Object.fromEntries([.2,.8].map((f,i)=>[String(i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*f]))]))};
+                const a=rootWaterStep(one,{dt,evaporationRate:evap,transmission,simultaneous:true,energyRate:2,traits:{a:{rootTarget:.5}}}),b=rootWaterStep(two,{dt,evaporationRate:evap,transmission,simultaneous:true,energyRate:2,traits:{0:{rootTarget:.5},1:{rootTarget:.5}}});
+                assert.ok(Math.abs(a.used-b.used)<1e-12);assert.ok(Math.abs(a.evaporation-b.evaporation)<1e-12);
+                assert.ok(Math.abs(a.state.plants.a.rootC-Object.values(b.state.plants).reduce((v,p)=>v+p.rootC,0))<1e-12);
+              }
+              s=water.state;waterError=Math.max(waterError,Math.abs(Object.values(s.water).reduce((a,b)=>a+b,0)-initialWater-rainTotal));assert.ok(waterError<1e-10);
+              const light=canopyLightStep(s,{dt,plantMoisture:water.moisture,traits});assert.ok(light.absorbed<=light.incoming&&light.carbon<=light.incoming*.1+1e-15);assert.ok(Math.abs(light.absorbed+light.transmitted-light.incoming)<1e-12);input+=light.carbon;s=light.state;
+              s.resources.oxygen=.003;
+              const h=necromassStep(s,{dt,moisture:Math.min(1,s.water.surface/.05)}),m=autonomousSurvivalStep(h.state,{dt});
+              const opts={dt,maintenance:m.maintenance,moisture:Math.min(1,s.water.surface/.05),targets:{growth:0,storage:['storage','combined'].includes(mode)?.4:0},scaleBids:true,storageBuildCost:fee,storageMaintenance:fee*.1};
+              const z=step(m.state,opts);
+              if(i===0){const rev=step({...m.state,plants:Object.fromEntries(Object.entries(m.state.plants).reverse())},opts);assert.deepEqual(z,rev);}
+              s=z.state;fixed+=z.fixed;
+              const t=total(s);maxError=Math.max(maxError,...t.map((v,k)=>Math.abs(v-initial[k]-(k===0?input:0))));
+              assert.ok(maxError<1e-10);assert.ok(Object.values(s.resources).every(v=>v>=0));
+              for(const p of Object.values(s.plants)){assert.ok(Object.values(p).every(v=>v>=0));assert.ok(p.reserveC<=.6*p.carbon+1e-12);}
+              if(share===0)assert.equal(s.plants.growth.carbon,0);
+              if(share===1)assert.equal(s.plants.storage.carbon,0);
+              if((i+1)%n===0){annual.push({year:(i+1)/n,rainRate,growth:s.plants.growth.carbon,storage:s.plants.storage.carbon,fixed,support:s.plants.growth.supportC,root:s.plants.growth.rootC,water:s.water,evaporation,transpiration,dead:[s.deadC,s.deadN,s.deadP],resources:{...s.resources},guilds:structuredClone(s.guilds),plants:structuredClone(s.plants)});fixed=0;}
+            }
+            console.log(JSON.stringify({n,seed,wet,pulse,annual:annual.filter(y=>y.year%5===0||y.year===51),maxError,waterError}));
+          }
+          JS
