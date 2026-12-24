@@ -6,7 +6,7 @@ import {energyDemography} from './dawn-lab-energy.mjs';
 export const phytoN=.1,phytoP=.01,animalN=.1,animalP=.01,energyPerC=39e6;
 export function foodTotals(s){
  const p=s.phyto??{body:0,reserve:0},a=s.grazer??{body:0};
- return [p.body+p.reserve+a.body+(s.predator?.body??0),p.body*phytoN+(a.body+(s.predator?.body??0))*animalN,p.body*phytoP+(a.body+(s.predator?.body??0))*animalP];
+ return [p.body+p.reserve+a.body+((s.predator?.body??0)+(s.scavenger?.body??0)),p.body*phytoN+(a.body+((s.predator?.body??0)+(s.scavenger?.body??0)))*animalN,p.body*phytoP+(a.body+((s.predator?.body??0)+(s.scavenger?.body??0)))*animalP];
 }
 const oPerC=31.9988/12.011;
 export function primaryStep(s,{dt,volume,area,surface,temp,light,mixedDepth=Infinity}){
@@ -91,3 +91,14 @@ export function riparianTransfer(land,water,{dt,wet=true,rate=.5}){
  const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
  return {land:{...land,predator:{body:z.animals},resources:{...land.resources,co2:land.resources.co2+resp,oxygen:Math.max(0,land.resources.oxygen-oxygen),ammonium:land.resources.ammonium+(food-z.births)*animalN,phosphate:land.resources.phosphate+(food-z.births)*animalP},deadC:land.deadC+z.deaths,deadN:land.deadN+z.deaths*animalN,deadP:land.deadP+z.deaths*animalP},water:{...water,predator:{body:fish-food}},food,oxygen};
 }
+
+// Coarse detritivore/scavenger: shared dead organic pool, not exclusively carcasses.
+export function scavengerStep(s,{dt,temp,wet=true}){
+ const a=s.scavenger.body,r=s.resources,h=dt*2**((temp-20)/10);
+ const food=wet?Math.min(s.deadC,a*4*h*s.deadC/(s.deadC+.001),r.oxygen/oPerC):0;
+ const f=s.deadC?food/s.deadC:0,N=s.deadN*f,P=s.deadP*f;
+ const z=energyDemography({animals:a,reserve:0,foodEnergy:food,foodN:Math.min(N,P/animalP*animalN)},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},h);
+ const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
+ return {state:{...s,scavenger:{body:z.animals},resources:{...r,co2:r.co2+resp,oxygen:Math.max(0,r.oxygen-oxygen),ammonium:r.ammonium+Math.max(0,N-z.births*animalN),phosphate:r.phosphate+Math.max(0,P-z.births*animalP)},deadC:s.deadC-food+z.deaths,deadN:s.deadN-N+z.deaths*animalN,deadP:s.deadP-P+z.deaths*animalP},food,oxygen};
+}
+export function seedScavenger(s){const body=.000005;s.deadC-=body;s.deadN-=body*animalN;s.deadP-=body*animalP;s.scavenger={body};}
