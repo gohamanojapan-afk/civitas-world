@@ -38,4 +38,12 @@ for(const n of [384,768]){
  for(const key of keys){const a=run(n,30,opts,key),seed=1e-8;const before=a.history.at(-1);transfer(a.s,key,seed);const b=run(n,1,opts,null,a.s);console.log(JSON.stringify({reciprocal:key,n,before,lambda:Math.log(b.s[key].body/seed),max:Math.max(a.max,b.max)}));}
  const a=run(n,30,opts,null,null,true);console.log(JSON.stringify({cycle:n,previous:a.history.slice(20,25),last:a.history.slice(25),max:a.max,ms:a.ms,forecast:a.forecast}));
 }
+// Refine the observed boundary and check longer periodic trajectories.
+for(const m of [.525,.55,.575]){const a=evaluate(3e-5,m,384),b=evaluate(3e-5,m,768);console.log(JSON.stringify({boundary:m,lambda:[a.lambda,b.lambda],end:[a.end,b.end]}));}
+for(const n of [384,768]){
+ const opts={...base,scavengerHalfSaturation:1e-5,scavengerMaintenance:.3};
+ const a=run(n,100,opts,null,null,true);
+ const cycles=[30,50,75,100].map(y=>({year:y,values:a.history.slice(y-5,y),relative:a.history.slice(y-5,y).map((v,i)=>v.map((x,j)=>Math.abs(x-a.history[y-10+i][j])/Math.max(x,1e-12)))}));
+ console.log(JSON.stringify({extendedCycle:n,cycles,max:a.max,ms:a.ms,forecast:a.forecast}));
+}
 console.log(JSON.stringify({totalMs:performance.now()-start,budget,pilotMs:pilot.ms}));
