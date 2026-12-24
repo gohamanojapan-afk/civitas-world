@@ -1,0 +1,30 @@
+name: Nonlinear oxygen solver
+on:
+  push:
+    paths:
+      - '.github/workflows/nonlinear-oxygen.yml'
+      - 'engine/src/models/dawn-lab-oxygen-nonlinear.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {nonlinearOxygenStep as step} from './engine/src/models/dawn-lab-oxygen-nonlinear.mjs';
+          const initial={air:1,water:.001};
+          for(const a of [0,.001,.01])for(const vmax of [0,.001,.01]){
+            const p={a,b:1,vmax,half:.001};
+            let ref=initial,used=0;
+            for(let i=0;i<4096;i++){const z=step(ref,{...p,dt:1/4096,tolerance:1e-13});ref=z;used+=z.consumed;}
+            for(const tolerance of [1e-6,1e-8]){
+              const z=step(initial,{...p,dt:1,tolerance});
+              const error=Math.max(Math.abs(z.air-ref.air),Math.abs(z.water-ref.water),Math.abs(z.consumed-used));
+              const balance=Math.abs(z.air+z.water+z.consumed-1.001);
+              assert.ok(z.air>=0&&z.water>=0&&z.consumed>=0&&balance<1e-12&&error<5*tolerance);
+              console.log(JSON.stringify({a,vmax,tolerance,error,balance,evaluations:z.evaluations,accepted:z.accepted,water:z.water,consumed:z.consumed}));
+            }
+          }
+          JS
