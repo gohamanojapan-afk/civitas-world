@@ -1,0 +1,35 @@
+name: Microbial annual flux diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-flux-diagnostic.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
+          const total=s=>{const b=biomass(s),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP+r.phosphate];};
+          for(const n of [96,192])for(const flux of [0,.03])for(const seed of [.001,.01]){
+            let s={resources:{oxygen:.1,labileC:.03,ammonium:.03,nitrite:0,nitrate:.03,co2:.1,n2:0,phosphate:.003},guilds:Object.fromEntries(names.map(k=>[k,{active:seed,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003};
+            const shift=6*(.01-seed);s.deadC+=shift;s.deadN+=shift*.1;s.deadP+=shift*.01;
+            const initial=total(s);assert.ok(initial.every((v,i)=>Math.abs(v-[.22,.069,.0039][i])<1e-12));let maxError=0,annual=[],start=biomass(s),ledger={}; const reset=()=>Object.fromEntries(names.map(k=>[k,{growth:0,death:0,maintenance:0,unmet:0}]));ledger=reset();let recycled=0;
+            for(let i=0;i<30*n;i++){
+              s.resources.labileC+=flux/n;
+              s.resources.oxygen+=flux*4/n;
+              const h=necromassStep(s,{dt:1/n}),m=autonomousSurvivalStep(h.state,{dt:1/n}),g=growthBudgetStep(m.state,{dt:1/n,maintenance:m.maintenance});s=g.state;recycled+=h.released.C;for(const k of names){const row=ledger[k];row.growth+=g.growth[k];row.death+=m.deadByGuild[k];for(const v of m.maintenance.filter(v=>v.id.startsWith(k+':'))){row.maintenance+=v.supplied;row.unmet+=v.unmet;}}
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j]-(j===0?flux*(i+1)/n:0))));
+              assert.ok(maxError<1e-9&&Object.values(s.resources).every(v=>Number.isFinite(v)&&v>=0));
+              if((i+1)%n===0){const net=Object.values(ledger).reduce((a,v)=>a+v.growth-v.death,0);assert.ok(Math.abs(biomass(s)-start-net)<1e-10);annual.push({year:(i+1)/n,biomass:biomass(s),ledger,recycled,resources:{...s.resources}});start=biomass(s);ledger=reset();recycled=0;}
+            }
+            console.log(JSON.stringify({n,flux,seed,annual:annual.filter(a=>[1,5,10,20,30].includes(a.year)),guilds:s.guilds,resources:s.resources,maxError}));
+          }
+          JS
