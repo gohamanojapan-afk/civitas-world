@@ -27,6 +27,26 @@ const migrants=[{grazer:{body:1}},{grazer:{body:0}},{grazer:{body:0}}];
 const move=migrateGuild(migrants,[[0,1]],'grazer',(s,i)=>i,.5);
 assert.ok(move.moved>0&&migrants[1].grazer.body>0&&migrants[2].grazer.body===0);
 assert.ok(Math.abs(migrants.reduce((a,s)=>a+s.grazer.body,0)-1)<1e-12);
+// Isolated conservation and common intake tests, before network integration.
+const plant={plants:{p:{carbon:0,rootC:.004,seedC:.001,reserveC:0,nitrogen:.0005,phosphorus:.00005}}};
+const sprouted=regeneratePlant(plant,{dt:.1,moisture:1});
+assert.ok(sprouted.plants.p.carbon>0);
+const protectedPlant=protectGrowth(sprouted,sprouted.plants.p.carbon);
+assert.ok(Math.abs(['carbon','rootC','seedC'].reduce((a,k)=>a+protectedPlant.plants.p[k],0)-.005)<1e-12);
+for(const n of [96,384,768]){
+ let s={body:.001,reserve:0,carcassC:0,carcassN:0,carcassP:0},resp=0,food=0,wasteN=0,wasteP=0;
+ for(let i=0;i<n;i++){
+  const q=i<n/2?.004/n:0,z=consumerBudget(s,[{C:q,N:q*.1,P:q*.01},{C:q,N:q*.1,P:q*.01}],{dt:1/n});
+  const c=z.consumed.reduce((a,x)=>a+x.C,0);assert.ok(c<=s.body*2/n+1e-15);food+=c;resp+=z.resp;wasteN+=z.wasteN;wasteP+=z.wasteP;s=z;
+  assert.ok(Math.abs(.001+food-s.body-s.reserve-s.carcassC-resp)<1e-12);
+  assert.ok(Math.abs(.0001+food*.1-s.body*.1-s.carcassN-wasteN)<1e-12);
+  assert.ok(Math.abs(.00001+food*.01-s.body*.01-s.carcassP-wasteP)<1e-12);
+ }
+ console.log(JSON.stringify({reservePulse:n,body:s.body,reserve:s.reserve,carcass:s.carcassC,food,resp}));
+}
+
+console.log(JSON.stringify({stage:'local',status:'passed'}));
+if(process.argv.includes('--long')){
 const arms=[['mixed','dark',true,false],['mixed','producer',false,false],['mixed','food-web',false,true],['independent-layout','food-web',false,true]];
 let initial;
 for(const [scenario,arm,dark,grazing] of arms){
@@ -102,23 +122,6 @@ for(const scenario of ['mixed','independent-layout']){
  }
 }
 
-// Isolated conservation and common intake tests, before network integration.
-const plant={plants:{p:{carbon:0,rootC:.004,seedC:.001,reserveC:0,nitrogen:.0005,phosphorus:.00005}}};
-const sprouted=regeneratePlant(plant,{dt:.1,moisture:1});
-assert.ok(sprouted.plants.p.carbon>0);
-const protectedPlant=protectGrowth(sprouted,sprouted.plants.p.carbon);
-assert.ok(Math.abs(['carbon','rootC','seedC'].reduce((a,k)=>a+protectedPlant.plants.p[k],0)-.005)<1e-12);
-for(const n of [96,384,768]){
- let s={body:.001,reserve:0,carcassC:0,carcassN:0,carcassP:0},resp=0,food=0,wasteN=0,wasteP=0;
- for(let i=0;i<n;i++){
-  const q=i<n/2?.004/n:0,z=consumerBudget(s,[{C:q,N:q*.1,P:q*.01},{C:q,N:q*.1,P:q*.01}],{dt:1/n});
-  const c=z.consumed.reduce((a,x)=>a+x.C,0);assert.ok(c<=s.body*2/n+1e-15);food+=c;resp+=z.resp;wasteN+=z.wasteN;wasteP+=z.wasteP;s=z;
-  assert.ok(Math.abs(.001+food-s.body-s.reserve-s.carcassC-resp)<1e-12);
-  assert.ok(Math.abs(.0001+food*.1-s.body*.1-s.carcassN-wasteN)<1e-12);
-  assert.ok(Math.abs(.00001+food*.01-s.body*.01-s.carcassP-wasteP)<1e-12);
- }
- console.log(JSON.stringify({reservePulse:n,body:s.body,reserve:s.reserve,carcass:s.carcassC,food,resp}));
-}
 for(const scenario of ['mixed','independent-layout']){
  const options={years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true,scavengers:true,migration:true,intakeCap:true,access:true,interference:1};
  let initial;
@@ -126,4 +129,6 @@ for(const scenario of ['mixed','independent-layout']){
  const z=run(scenario,'both',n,true,{...options,...extra});if(initial)assert.deepEqual(z.initialTotal,initial);else initial=z.initialTotal;
  console.log(JSON.stringify({regenerationPilot:scenario,arm,n,history:z.history,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
  }
+}
+
 }
