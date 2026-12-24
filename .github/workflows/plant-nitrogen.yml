@@ -1,0 +1,37 @@
+name: Plant nitrogen uptake
+on:
+  push:
+    paths:
+      - '.github/workflows/plant-nitrogen.yml'
+      - 'engine/src/models/dawn-lab-root-carbon.mjs'
+      - 'engine/src/models/dawn-lab-root-community.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {rootCarbonStep as step} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          import {rootCommunityStep as coupled} from './engine/src/models/dawn-lab-root-community.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          const base={plant:1,reserve:0,atmosphericC:10,labileC:0,ammonium:.1,nitrate:.1,phosphate:.1};
+          for(const nitratePreference of [0,.5,1])for(const [ammonium,nitrate] of [[.1,0],[0,.1],[.1,.1],[0,0]]){
+            const z=step({...base,ammonium,nitrate},{dt:1,assimilation:.2,nitratePreference});
+            assert.ok(Math.abs(z.residual.N)<1e-12);
+            assert.ok(z.state.ammonium>=0&&z.state.nitrate>=0);
+            assert.equal(z.growth>0,ammonium+nitrate>0);
+            if(ammonium&&nitrate)assert.ok(Math.abs(z.nitrateUsed-z.growth*.025*nitratePreference)<1e-12);
+          }
+          for(const nitratePreference of [0,.5,1]){
+            let s={plant:1,reserve:.1,co2:10,oxygen:20,ammonium:.001,phosphate:.0001,nitrite:0,nitrate:0,atmosphere:0,pools:Object.fromEntries(poolNames.map(p=>[p,{C:.2,N:.02,P:.002}])),biomass:{decomposer:.001,ammonia:.001,nitrite:.001,denitrifier:.001}};
+            let maxError=0,uptake=0;
+            for(let i=0;i<9600;i++){
+              const z=coupled(s,{dt:1/96,assimilation:.2*s.plant/96,nitratePreference,moisture:.5});s=z.state;uptake+=z.root.nitrateUsed;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-11);maxError=Math.max(maxError,Math.abs(v));}
+            }
+            assert.ok(uptake>0);console.log(JSON.stringify({nitratePreference,plant:s.plant,uptake,maxError}));
+          }
+          JS
