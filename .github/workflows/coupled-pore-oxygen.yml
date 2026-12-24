@@ -36,6 +36,6 @@ jobs:
             }
             const globalError=Math.max(...total(s).map((v,i)=>Math.abs(v-initial[i])));
             assert.ok(globalError<1e-8);
-            console.log(JSON.stringify({coupledFloodOxygen,climate,concentrationKinetics,aqueous,poreDisplacement,plantCompetition,resolution,substeps,effectiveResolution:resolution*substeps,fixer,solubilizer,fixed,denit,mobilized,weathered,meanPlant,oxygenMin,oxygenMax,waterGas:s.waterGas,biomass:s.bio.biomass,phosphorus:s.phosphorus,maxError,globalError}));
+            console.log(JSON.stringify({coupledFloodOxygen:coupledPoreOxygen,coupledPoreOxygen,climate,concentrationKinetics,aqueous,poreDisplacement,plantCompetition,resolution,substeps,effectiveResolution:resolution*substeps,fixer,solubilizer,fixed,denit,mobilized,weathered,meanPlant,oxygenMin,oxygenMax,waterGas:s.waterGas,biomass:s.bio.biomass,phosphorus:s.phosphorus,maxError,globalError}));
           }
           JS
