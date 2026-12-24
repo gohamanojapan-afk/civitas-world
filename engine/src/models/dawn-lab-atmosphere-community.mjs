@@ -1,0 +1,29 @@
+import {rootCarbonStep} from './dawn-lab-root-carbon.mjs';
+import {microbialCommunityStep} from './dawn-lab-microbial-community.mjs';
+import {soilGasStep} from './dawn-lab-soil-gas.mjs';
+import {poolNames} from './dawn-lab-organic-pools.mjs';
+const cMass=12.011/44.0095,oPerC=31.9988/12.011;
+// Single 1 m2 column. Air and soil gas kg; biotic stocks kg elemental / m2.
+// Photosynthesis/plant maintenance use aboveground air; microbes use soil gas.
+export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true}){
+ if(geometry.area!==1)throw RangeError('unit column required');
+ const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2)*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2,P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate};};
+ const before=totals(s),b=s.bio;
+ let air={...s.air},soil={...s.soil};
+ const root=rootCarbonStep({plant:b.plant,reserve:b.reserve,atmosphericC:air.CO2*cMass,labileC:b.pools.labile.C,ammonium:b.ammonium,nitrate:b.nitrate,phosphate:b.phosphate},{dt,assimilation,exudateFraction,oxygenBudget:air.O2});
+ const p=root.state;
+ air.CO2=p.atmosphericC/cMass;air.O2=Math.max(0,air.O2+(root.fixed-root.maintenance)*oPerC);
+ const pools=Object.fromEntries(poolNames.map(k=>[k,{...b.pools[k]}]));
+ pools.labile.C=p.labileC;
+ const demand=root.maintenance+root.unmetMaintenance;
+ const mortality=-Math.expm1(-(.05+(demand?root.unmetMaintenance/demand:0))*dt);
+ const death=p.plant*mortality,reserveDeath=p.reserve*mortality;
+ pools.structural.C+=death;pools.structural.N+=death*.025;pools.structural.P+=death*.002;pools.labile.C+=reserveDeath;
+ if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
+ const micro=microbialCommunityStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:p.ammonium,nitrate:p.nitrate,phosphate:p.phosphate,co2:soil.CO2*cMass,oxygen:soil.O2,atmosphere:soil.N2},{dt,moisture:geometry.saturation});
+ const {co2,oxygen,atmosphere,...bio}=micro.state;
+ soil={...soil,CO2:co2/cMass,O2:oxygen,N2:atmosphere};
+ if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
+ const state={air,soil,bio},after=totals(state);
+ return {state,root,flux:micro.flux,residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
+}
