@@ -13,10 +13,15 @@ jobs:
         resolution: [384,768]
         mode: [0,2]
         eco: ['0','1']
+        physical: ['0','1']
+        exclude:
+          - mode: 0
+            physical: '1'
     env:
       RESOLUTION: ${{ matrix.resolution }}
       MODE: ${{ matrix.mode }}
       ECO: ${{ matrix.eco }}
+      PHYSICAL: ${{ matrix.physical }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
