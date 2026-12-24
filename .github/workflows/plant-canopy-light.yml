@@ -1,0 +1,59 @@
+name: Plant canopy light
+on:
+  push:
+    paths:
+      - '.github/workflows/plant-canopy-light.yml'
+      - 'engine/src/models/dawn-lab-plant-strategy-competition.mjs'
+      - 'engine/src/models/dawn-lab-canopy-light.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {strategyCompetitionStep as step} from './engine/src/models/dawn-lab-plant-strategy-competition.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {canopyLightStep} from './engine/src/models/dawn-lab-canopy-light.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),p=Object.values(s.plants),r=s.resources;return [p.reduce((a,g)=>a+g.carbon+g.reserveC,0)+r.co2+r.labileC+b+s.deadC,p.reduce((a,g)=>a+g.nitrogen,0)+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.reduce((a,g)=>a+g.phosphorus,0)+r.phosphate+b*.01+s.deadP]};
+          const plant=f=>({carbon:.1*f,reserveC:.02*f,nitrogen:.005*f,phosphorus:.002*f});
+          for(const n of [96,192])for(const dryYears of [0,2,5])for(const share of [.1,.5,.9])for(const fee of [0,.5]){
+            let s={plants:{growth:plant(share),storage:plant(1-share)},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003,resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:0}};
+            // Compare identical strategies split into unequal groups, with nonzero exchange.
+            if(share===.5&&fee===0&&dryYears===0){
+              const p={carbon:.1,reserveC:.08,nitrogen:.001,phosphorus:.002};
+              const one={...s,plants:{a:p}},two={...s,plants:Object.fromEntries([.2,.8].map((f,i)=>[String(i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*f]))]))};
+              const opts={dt:.01,scaleBids:true,maintenance:names.map(k=>({id:k+':active',unmet:0}))};
+              const a=step(one,opts),b=step(two,opts);
+              assert.ok(a.fixed>0);assert.ok(Math.abs(a.fixed-b.fixed)<1e-12);
+              for(const k of Object.keys(p))assert.ok(Math.abs(a.state.plants.a[k]-Object.values(b.state.plants).reduce((v,q)=>v+q[k],0))<1e-12,k);
+              assert.ok(Math.abs(canopyLightStep(one,{dt:.01}).carbon-canopyLightStep(two,{dt:.01}).carbon)<1e-12);
+              console.log('split invariance passed',a.fixed,b.fixed);
+            }
+            const initial=total(s);let input=0,maxError=0,annual=[],fixed=0;
+            for(let i=0;i<20*n;i++){
+              const dt=1/n,dry=Math.floor(i/n)%10>=10-dryYears;
+              const light=canopyLightStep(s,{dt,moisture:dry?.0125:1});assert.ok(light.absorbed<=light.incoming&&light.carbon<=light.incoming*.1+1e-15);assert.ok(Math.abs(light.absorbed+light.transmitted-light.incoming)<1e-12);input+=light.carbon;s=light.state;
+              s.resources.oxygen=.003;
+              const h=necromassStep(s,{dt,moisture:dry?.1:1}),m=autonomousSurvivalStep(h.state,{dt});
+              const opts={dt,maintenance:m.maintenance,moisture:dry?.1:1,targets:{growth:0,storage:.4},scaleBids:true,storageBuildCost:fee,storageMaintenance:fee*.1};
+              const z=step(m.state,opts);
+              if(i===0){const rev=step({...m.state,plants:Object.fromEntries(Object.entries(m.state.plants).reverse())},opts);assert.deepEqual(z,rev);}
+              s=z.state;fixed+=z.fixed;
+              const t=total(s);maxError=Math.max(maxError,...t.map((v,k)=>Math.abs(v-initial[k]-(k===0?input:0))));
+              assert.ok(maxError<1e-10);assert.ok(Object.values(s.resources).every(v=>v>=0));
+              for(const p of Object.values(s.plants)){assert.ok(Object.values(p).every(v=>v>=0));assert.ok(p.reserveC<=.6*p.carbon+1e-12);}
+              if(share===0)assert.equal(s.plants.growth.carbon,0);
+              if(share===1)assert.equal(s.plants.storage.carbon,0);
+              if((i+1)%n===0){annual.push({year:(i+1)/n,growth:s.plants.growth.carbon,storage:s.plants.storage.carbon,fixed});fixed=0;}
+            }
+            console.log(JSON.stringify({n,dryYears,share,fee,annual,maxError}));
+          }
+          JS
