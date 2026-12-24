@@ -9,12 +9,13 @@ export function foodTotals(s){
  return [p.body+p.reserve+a.body,p.body*phytoN+a.body*animalN,p.body*phytoP+a.body*animalP];
 }
 const oPerC=31.9988/12.011;
-export function primaryStep(s,{dt,volume,area,surface,temp,light}){
+export function primaryStep(s,{dt,volume,area,surface,temp,light,mixedDepth=Infinity}){
  const p=s.phyto,r=s.resources;
  if(![dt,volume,area,surface,light,p.body,p.reserve].every(v=>Number.isFinite(v)&&v>=0)||!dt||!area||!Number.isFinite(temp))throw RangeError('primary '+JSON.stringify({dt,volume,area,surface,light,p,temp}));
  const wet=volume>0&&surface>0,depth=wet?volume/surface:0,thermal=2**((temp-20)/10);
  // Depth-averaged Beer-Lambert light; finite incident energy over wetted area.
- const attenuation=wet?-Math.expm1(-depth)/depth:0;
+ const illuminated=Math.min(depth,mixedDepth);
+ const attenuation=wet?-Math.expm1(-illuminated)/illuminated:0;
  const incident=wet?3e9*light*surface/area*dt:0;
  const potential=Math.min(p.body*4*thermal*dt*light*attenuation,incident*.02/energyPerC);
  const z=rootCarbonStep({plant:p.body,reserve:p.reserve,atmosphericC:r.co2,labileC:r.labileC,ammonium:r.ammonium,nitrate:r.nitrate,phosphate:r.phosphate},{dt:dt*thermal,assimilation:potential,maintenanceRate:.2,nRatio:phytoN,pRatio:phytoP,oxygenBudget:r.oxygen});
