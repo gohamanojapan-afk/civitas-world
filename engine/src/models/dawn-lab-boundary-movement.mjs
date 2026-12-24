@@ -5,13 +5,16 @@ export function boundaryDistance(width,reach){const span=Math.min(width,reach);r
 // not a fasting transit. Extra cost is charged only beyond routine travel.
 export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,costPerKm=.001,mode=0,integrated=false,physicalCost=false,resourceBias=0,wet=null,matchedBudget=false}={}){
  const dist=boundaryDistance(width,reach),rate=D/(width*width),moves=[],out=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,0])));
+ const foods=resourceBias>0&&wet?ts.map((s,k)=>({grazer:wet[k]*s.plants.p.carbon/(s.plants.p.carbon+.001),predator:s.grazer.body/(s.grazer.body+.0001)+s.carcass[0]/(s.carcass[0]+.0001),scavenger:s.carcass[0]/(s.carcass[0]+.00001)})):null;
+ const target=matchedBudget?ts.map(()=>Object.fromEntries(guilds.map(g=>[g,0]))):null;
  for(const [u,v] of edges)for(const [i,j] of [[u,v],[v,u]])for(const g of guilds){
  const a=ts[i][g],b=ts[j][g];let q=rate*dt*Math.max(0,a.body-b.body);
- if(resourceBias>0&&wet){const food=(s,k)=>g==='grazer'?wet[k]*s.plants.p.carbon/(s.plants.p.carbon+.001):g==='predator'?s.grazer.body/(s.grazer.body+.0001)+s.carcass[0]/(s.carcass[0]+.0001):s.carcass[0]/(s.carcass[0]+.00001);const diff=food(ts[j],j)-food(ts[i],i);q=rate*dt*Math.max(0,a.body*Math.exp(resourceBias*diff/2)-b.body*Math.exp(-resourceBias*diff/2));}
+ if(target)target[i][g]+=q;
+ if(foods){const diff=foods[j][g]-foods[i][g];q=rate*dt*Math.max(0,a.body*Math.exp(resourceBias*diff/2)-b.body*Math.exp(-resourceBias*diff/2));}
  if(mode>=4&&g==='predator')q+=rate*dt*a.body*Math.max(0,ts[j].grazer.body-ts[i].grazer.body)/(ts[j].grazer.body+ts[i].grazer.body+1e-30);
  if(q>0){moves.push({i,j,g,q});out[i][g]+=q;}
  }
- if(matchedBudget){const target=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,0])));for(const [u,v] of edges)for(const [i,j] of [[u,v],[v,u]])for(const g of guilds)target[i][g]+=rate*dt*Math.max(0,ts[i][g].body-ts[j][g].body);for(const m of moves)m.q*=Math.min(ts[m.i][m.g].body,target[m.i][m.g])/out[m.i][m.g];for(const a of out)for(const g of guilds)a[g]=0;for(const m of moves)out[m.i][m.g]+=m.q;}
+ if(matchedBudget){for(const m of moves)m.q*=Math.min(ts[m.i][m.g].body,target[m.i][m.g])/out[m.i][m.g];for(const a of out)for(const g of guilds)a[g]=0;for(const m of moves)out[m.i][m.g]+=m.q;}
  const delta=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,[0,0]]))),log={depart:0,cost:0,hunt:0,predatorDepart:0};
  for(const m of moves){const {i,j,g}=m,a=ts[i][g],q=m.q>0?m.q*Math.min(1,a.body/out[i][g]):0,e=a.body?a.reserve*q/a.body:0;
  const span=2*dist.mean,excess=span?Math.max(0,span-routine)**2/(2*span):0,fee=mode===0?0:costPerKm*(physicalCost?width*(mode===1?1:.25):mode===1?dist.mean:excess),c=Math.min(e,q*fee),b=Math.min(q,Math.max(0,q*fee-c));
