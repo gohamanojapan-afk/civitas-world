@@ -1,3 +1,5 @@
+import {phosphorusStep} from './dawn-lab-phosphorus.mjs';
+import {phosphorusSolubilizationStep} from './dawn-lab-phosphorus-solubilization.mjs';
 import {nitrogenFixationStep} from './dawn-lab-nitrogen-fixation.mjs';
 import {rootCarbonStep} from './dawn-lab-root-carbon.mjs';
 import {microbialCommunityStep} from './dawn-lab-microbial-community.mjs';
@@ -6,9 +8,9 @@ import {poolNames} from './dawn-lab-organic-pools.mjs';
 const cMass=12.011/44.0095,oPerC=31.9988/12.011;
 // Single 1 m2 column. Air and soil gas kg; biotic stocks kg elemental / m2.
 // Photosynthesis/plant maintenance use aboveground air; microbes use soil gas.
-export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true}){
+export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true,phosphorusOptions={}}){
  if(geometry.area!==1)throw RangeError('unit column required');
- const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2)*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2,P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate};};
+ const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2)*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2,P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate+(x.phosphorus?.mineral??0)+(x.phosphorus?.sorbed??0)};};
  const before=totals(s),b=s.bio;
  let air={...s.air},soil={...s.soil};
  const root=rootCarbonStep({plant:b.plant,reserve:b.reserve,atmosphericC:air.CO2*cMass,labileC:b.pools.labile.C,ammonium:b.ammonium,nitrate:b.nitrate,phosphate:b.phosphate},{dt,assimilation,exudateFraction,oxygenBudget:air.O2});
@@ -33,8 +35,18 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
   bio.biomass.fixer=q.biomass;bio.ammonium=q.ammonium;bio.phosphate=q.phosphate;
   co2=q.co2;oxygen=q.oxygen;atmosphere=q.n2;
  }
+ let phosphorus=s.phosphorus?{...s.phosphorus}:undefined,weathered=0,mobilized=0;
+ if(phosphorus){
+  const z=phosphorusStep({...phosphorus,dissolved:bio.phosphate,organic:0},{...phosphorusOptions,dt,moisture:geometry.saturation,solubilization:0});
+  phosphorus={mineral:z.state.mineral,sorbed:z.state.sorbed};bio.phosphate=z.state.dissolved;weathered=z.flux.weathered;
+  if(bio.biomass.solubilizer!==undefined){
+   const l=bio.pools.labile;
+   const q=phosphorusSolubilizationStep({...phosphorus,dissolved:bio.phosphate,labileC:l.C,co2,oxygen,ammonium:bio.ammonium,biomass:bio.biomass.solubilizer,deadC:0,deadN:0,deadP:0},{dt,moisture:geometry.saturation});
+   const v=q.state;mobilized=q.mobilized;phosphorus={mineral:v.mineral,sorbed:v.sorbed};bio.phosphate=v.dissolved;bio.ammonium=v.ammonium;bio.biomass.solubilizer=v.biomass;l.C=v.labileC+v.deadC;l.N+=v.deadN;l.P+=v.deadP;co2=v.co2;oxygen=v.oxygen;
+  }
+ }
  soil={...soil,CO2:co2/cMass,O2:oxygen,N2:atmosphere};
  if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
- const state={air,soil,bio},after=totals(state);
- return {state,root,flux:{...micro.flux,fixation:fixed},residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
+ const state={air,soil,bio,...(phosphorus?{phosphorus}:{})},after=totals(state);
+ return {state,root,flux:{...micro.flux,fixation:fixed,weathered,mobilized},residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
 }
