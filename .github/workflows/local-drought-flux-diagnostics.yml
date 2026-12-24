@@ -1,0 +1,38 @@
+name: Local drought flux diagnostics
+on:
+  push:
+    paths:
+      - '.github/workflows/local-drought-flux-diagnostics.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [768]
+        grid: [4,8]
+        lag: [0,1]
+        bias: [0,4]
+        exclude:
+          - bias: 0
+            lag: 1
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      GRID: ${{ matrix.grid }}
+      OBSERVATION_YEARS: ${{ matrix.lag }}
+      BIAS: ${{ matrix.bias }}
+      ASYMMETRIC: '1'
+      FIXED_GEOMETRY: '1'
+      DIAGNOSTIC: '1'
+      REPEAT: '0'
+      YEARS: 15
+      DIFFUSION: 95.22
+      MODE: 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs
