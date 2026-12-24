@@ -5,6 +5,8 @@ on:
       - 'evaluation/dawn-parameter-lab-v1/real-regional-seasonal.mjs'
       - '.github/workflows/real-regional-seasonal.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,3 +20,14 @@ jobs:
         with:
           name: regional-seasonal
           path: regional-seasonal.json
+      - name: Publish verified seasonal scenario
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp regional-seasonal.json docs/time-series/seasonal.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/time-series/seasonal.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish validated seasonal vegetation frames"
+          git pull --rebase origin main
+          git push origin main
