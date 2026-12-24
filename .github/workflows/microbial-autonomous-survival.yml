@@ -1,0 +1,39 @@
+name: Microbial autonomous survival
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-autonomous-survival.yml'
+      - 'engine/src/models/dawn-lab-microbial-*.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {autonomousSurvivalStep as step} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP];};
+          let maxError=0,count=0;
+          for(const n of [96,192,384])for(const oxygen of [0,.001,1])for(const carbon of [0,.001,1]){
+            let s={resources:{oxygen,labileC:carbon,ammonium:.1,nitrite:.1,nitrate:.1,co2:0,n2:0},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:0,deadN:0,deadP:0};
+            const initial=total(s);
+            let before;
+            for(let i=0;i<2*n;i++){
+              if(i===n){before=s.guilds.decomposer; s={...s,resources:{...s.resources,oxygen:s.resources.oxygen+1,labileC:s.resources.labileC+1}};initial[0]+=1;}
+              const z=step(s,{dt:1/n});
+              if(i===0){assert.deepEqual(z,step({...s,guilds:Object.fromEntries(Object.entries(s.guilds).reverse())},{dt:1/n}));if(!oxygen)assert.equal(z.stress.decomposer,1);if(!carbon)assert.equal(z.stress.denitrifier,1);if(oxygen===1&&carbon===1)assert.ok(Object.values(z.stress).every(x=>x===0));}
+              if(i===n)assert.equal(z.stress.decomposer,0);
+              s=z.state;
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxError<1e-10&&Object.values(s.resources).every(v=>v>=0&&Number.isFinite(v)));
+            }
+            if(!oxygen||!carbon)assert.ok(s.guilds.decomposer.active/(s.guilds.decomposer.active+s.guilds.decomposer.dormant)>before.active/(before.active+before.dormant));
+            console.log(JSON.stringify({n,oxygen,carbon,before,after:s.guilds.decomposer,maxError}));
+            count++;
+          }
+          console.log(JSON.stringify({count,maxError}));
+          JS
