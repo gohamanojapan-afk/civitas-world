@@ -1,0 +1,17 @@
+name: Local resilience
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/local-resilience.mjs'
+      - '.github/workflows/local-resilience.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-resilience.mjs
