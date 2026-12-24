@@ -19,10 +19,14 @@ export function migrateLocal(tiles,edges,wet,dt,{rate=1,cost=.02}={}){
    const sum=bids.reduce((s,x)=>s+x[1],0);if(!sum)continue;
    const fraction=Math.min(-Math.expm1(-rate*dt)*Math.min(1,sum),cost>0?(a.reserve/(a.reserve+cost*a.body))*(1-1e-12):1);
    if(!fraction)continue;
-   for(const [j,w] of bids){const b=a.body*fraction*w/sum,e=a.reserve*fraction*w/sum,c=cost*b;
+   let remaining=a.reserve,remainingBody=a.body;
+   for(const [j,w] of bids){const b=Math.min(remainingBody,a.body*fraction*w/sum),c=cost*b,e=Math.min(a.reserve*fraction*w/sum,Math.max(0,remaining-c));
+    if(!b||c>remaining||cost>0&&c===0)continue;
+    if(c+e>remaining)continue;
+    remaining-=c+e;remainingBody-=b;
     delta[i][k][0]-=b;delta[i][k][1]-=e+c;delta[j][k][0]+=b;delta[j][k][1]+=e;resp[i]+=c;flux.push({i,j,g,body:b,reserve:e,cost:c});}
   }
  }
- for(let i=0;i<tiles.length;i++){for(const [k,g] of guilds.entries()){tiles[i][g].body+=delta[i][k][0];tiles[i][g].reserve+=delta[i][k][1];}tiles[i].mineral[0]+=resp[i];}
+ for(let i=0;i<tiles.length;i++){for(const [k,g] of guilds.entries()){tiles[i][g].body+=delta[i][k][0];const next=tiles[i][g].reserve+delta[i][k][1];if(next<0&&next<-Number.MIN_VALUE*4)throw Error('migration reserve debit');tiles[i][g].reserve=Math.max(0,next);}tiles[i].mineral[0]+=resp[i];}
  return flux;
 }
