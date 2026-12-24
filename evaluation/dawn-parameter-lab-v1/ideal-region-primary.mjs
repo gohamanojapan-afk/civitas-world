@@ -90,3 +90,14 @@ for(const scenario of ['mixed','independent-layout']){
  const z=run(scenario,'both',96,true,{years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true,scavengers:true,migration:true,intakeCap:true});
  console.log(JSON.stringify({intakeDiagnosis:scenario,history:z.history,foodFlux:z.foodFlux,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
 }
+
+// ECO-002/003: matched inventory, separate mechanism arms and finer combined reference.
+for(const scenario of ['mixed','independent-layout']){
+ const options={years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true,scavengers:true,migration:true,intakeCap:true};
+ let initial;
+ for(const [arm,n,extra] of [['control',96,{}],['access',96,{access:true}],['interference',96,{interference:1}],['combined',96,{access:true,interference:1}],['fine',384,{access:true,interference:1,aquaticSubsteps:2}]]){
+  const z=run(scenario,'both',n,true,{...options,...extra});
+  if(initial)assert.deepEqual(z.initialTotal,initial);else initial=z.initialTotal;
+  console.log(JSON.stringify({reusePilot:scenario,arm,n,history:z.history,foodFlux:z.foodFlux,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
+ }
+}
