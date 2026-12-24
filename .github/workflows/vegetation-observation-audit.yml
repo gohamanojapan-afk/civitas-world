@@ -15,6 +15,11 @@ jobs:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs
       - run: node evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs
+      - run: pip install rasterio shapely pyproj numpy
+      - run: |
+          echo '[]' > empty-manifest.json
+          python evaluation/dawn-parameter-lab-v1/extract-vegetation.py vegetation-observation-geometry.json empty-manifest.json observations.json
+          node evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs observations.json
       - uses: actions/upload-artifact@v4
         with:
           name: vegetation-observation-audit
