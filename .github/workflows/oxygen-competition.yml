@@ -1,0 +1,33 @@
+name: Oxygen competition
+on:
+  push:
+    paths:
+      - '.github/workflows/oxygen-competition.yml'
+      - 'engine/src/models/dawn-lab-oxygen-competition.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {oxygenCompetition as step} from './engine/src/models/dawn-lab-oxygen-competition.mjs';
+          const guilds=[{id:'high',vmax:.002,half:.0001},{id:'low',vmax:.002,half:.002},{id:'third',vmax:.001,half:.001}];
+          for(const a of [0,.001,.01])for(const water of [0,.001,.01]){
+            const s={air:1,water},p={a,b:1,dt:1,guilds,tolerance:1e-8};
+            const z=step(s,p);
+            assert.deepEqual(z,step(s,{...p,guilds:[...guilds].reverse()}));
+            const total=Object.values(z.used).reduce((a,b)=>a+b,0);
+            assert.ok(Math.abs(z.air+z.water+total-1-water)<1e-12);
+            assert.ok(Object.values(z.used).every(v=>v>=0)&&z.used.high>=z.used.low);
+            let y=[1,water,0,0,0],h=1/16384;
+            const f=x=>{const q=guilds.map(g=>g.vmax*x[1]/(g.half+x[1]));return [-a*x[0]+x[1],a*x[0]-x[1]-q.reduce((a,b)=>a+b,0),...q]};
+            const add=(x,k,t)=>x.map((v,i)=>v+t*k[i]);
+            for(let i=0;i<16384;i++){const k=f(y),l=f(add(y,k,h/2)),m=f(add(y,l,h/2)),n=f(add(y,m,h));y=y.map((v,j)=>v+h*(k[j]+2*l[j]+2*m[j]+n[j])/6);}
+            const error=Math.max(Math.abs(z.air-y[0]),Math.abs(z.water-y[1]),...guilds.map((g,i)=>Math.abs(z.used[g.id]-y[i+2])));
+            assert.ok(error<5e-8);
+            console.log(JSON.stringify({a,water,used:z.used,error,evaluations:z.evaluations}));
+          }
+          JS
