@@ -26,6 +26,11 @@ for(const n of [384,768,1536]){
  const clone=structuredClone(ts);assert.equal(migrateLocal(ts,[],[0,1],1).length,0);assert.deepEqual(ts,clone);
  console.log(JSON.stringify({twoTile:f,body:body(ts),residual:residual(before,totals(ts))}));
 }
+{
+ const ts=[initialLocal(),initialLocal()];ts[0].scavenger.reserve=Number.MIN_VALUE;
+ const before=totals(ts);migrateLocal(ts,[[0,1]],[0,1],1,{rate:1,cost:.02});
+ assert.ok(ts[0].scavenger.reserve>=0&&residual(before,totals(ts))<1e-12);
+}
 let rate=.03;
 function run(n,years,ts,arm,h=.001,implicit=false){
  ts=structuredClone(ts);const t=performance.now(),forecast=Math.max(20,rate*n*years*ts.length*1.5),before=totals(ts),d={},alloc={},step=prepareLocalStepper(1/n,[.2,.6],{...base,mineralHalfSaturation:h,implicitMineral:implicit,diagnostic:d,migrationFractions:alloc});
