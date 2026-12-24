@@ -3,6 +3,8 @@
 // Consumed oxygen is a separate ledger, not elemental oxygen closure.
 export function coupledOxygenStep({air,water},{dt,a,b,c}){
  if(![air,water,dt,a,b,c].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('oxygen inputs');
+ // Exact disconnected empty-water boundary: no oxygen can reach the sink.
+ if(water===0&&(a===0||air===0))return {air,water:0,consumed:0};
  const total=air+water;
  const h=(a+b+c)/2, d=Math.hypot((b+c-a)/2,Math.sqrt(a)*Math.sqrt(b));
  if(h===0||dt===0)return {air,water,consumed:0};
