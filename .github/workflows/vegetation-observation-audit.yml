@@ -1,0 +1,21 @@
+name: Vegetation observation audit
+on:
+  push:
+    paths:
+      - '.github/workflows/vegetation-observation-audit.yml'
+      - 'evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs'
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs
+      - run: node evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vegetation-observation-audit
+          path: vegetation-observation-*.json
