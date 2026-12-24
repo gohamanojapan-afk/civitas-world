@@ -5,9 +5,9 @@ export function totals(s){
  const b=s.active+s.dormant+s.dead;
  return [s.co2+b,2*s.h2+2*s.sulfate+2*s.sulfide+3*s.ferric+2*s.ferrous+2*s.water+2*b,2*s.o2+4*s.sulfate+3*s.ferric+2*s.ferrous+s.water+2*s.co2+b,s.sulfate+s.sulfide,s.ferric+s.ferrous,s.n+.1*b,s.p+.01*b,Object.entries(energy).reduce((a,[k,v])=>a+s[k]*v,0)];
 }
-export function anaerobicStep(s,{dt,rate=2,maintenance=10,enter=4,wake=2}){
+export function anaerobicStep(s,{dt,rate=2,maintenance=10,enter=4,wake=2,dormantActivity=0}){
  const x={...s};let available=0;
- const potential=x.active*rate*dt;
+ const potential=(x.active+x.dormant*dormantActivity)*rate*dt;
  // H2 + 2 Fe(OH)3 -> 2 Fe(OH)2 + 2 H2O
  // 4 H2 + H2SO4 -> H2S + 4 H2O
  const reactions={};
