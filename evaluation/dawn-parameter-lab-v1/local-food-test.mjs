@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {initialLocal,localTotals,localStep} from '../../engine/src/models/dawn-lab-local-food.mjs';
+import {initialLocal,localTotals,localStep,allocateCarrion,makeDecayCache} from '../../engine/src/models/dawn-lab-local-food.mjs';
 import {performance} from 'node:perf_hooks';
 const predictionMs=750,budgetMs=1500,start=performance.now();
 let last=null,warning=false;
@@ -75,7 +75,7 @@ for(const [arm,opts] of [['base',{}],['escape',{escapeScale:.0003}],['refuge',{r
  const convergence=Math.max(...scaledError(z.history,fine.history));assert.ok(convergence<.05);
  console.log(JSON.stringify({persistent:arm,history:z.history,diagnostic,convergence,max:z.max}));
 }
-const cache=n=>[0,1].map(w=>[.2,.6].map(k=>-Math.expm1(-k*w/n)));
+const cache=n=>makeDecayCache(1/n,[.2,.6]);
 const exactTimings=[[],[]];let exactMax=0;
 for(let i=0;i<8;i++){let results=[];for(const fast of (i%2?[true,false]:[false,true])){
  const z=run(384,false,'drought',{litterRates:[.2,.6],...(fast?{decayCache:cache(384)}:{})});results[+fast]=z;exactTimings[+fast].push(z.ms);
@@ -84,4 +84,13 @@ assert.ok(exactMax<1e-10);
 const exactFine=run(768,false,'drought',{litterRates:[.2,.6],decayCache:cache(768)}),exactCoarse=run(384,false,'drought',{litterRates:[.2,.6],decayCache:cache(384)});
 const exactConvergence=Math.max(...scaledError(exactCoarse.history,exactFine.history));assert.ok(exactConvergence<.05);
 console.log(JSON.stringify({exactBenchmark:exactTimings,median:exactTimings.map(median),exactMax,exactConvergence,max:Math.max(exactFine.max,exactCoarse.max)}));
+for(const stock of [0,1,10]){
+ const a=allocateCarrion(stock,{predator:2,scavenger:3,microbe:4}),b=allocateCarrion(stock,{microbe:4,scavenger:3,predator:2});
+ assert.deepEqual(a,b);assert.ok(Math.abs(Object.values(a).reduce((x,y)=>x+y,0)-Math.min(stock,9))<1e-12);
+}
+for(const [dt,wet,rates] of [[1/384,.3,[.2,.6]],[1/768,1,[.2,.6]],[1/384,1,[.3,.6]],[1/384,0,[.2,.6]]]){
+ const a=initialLocal(),b=initialLocal();localStep(a,dt,wet,{litterRates:rates});localStep(b,dt,wet,{litterRates:rates,decayCache:cache(384)});assert.deepEqual(a,b);
+}
+const a=run(384,false,'drought',{...combined,carrionEnabled:false}),b=run(384,false,'drought',{...combined,switchScale:0,carrionEnabled:false});assert.deepEqual(a.history,b.history);
+console.log(JSON.stringify({allocationOrder:'passed',cacheFallback:'passed',unavailableFood:'passed'}));
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
