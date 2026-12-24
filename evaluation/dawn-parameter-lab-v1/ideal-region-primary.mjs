@@ -46,3 +46,10 @@ for(const scenario of ['mixed','independent-layout']){
  for(const k of ['phyto','waterGrazer']){const d=Math.max(...b.tiles.map((t,i)=>Math.abs(t[k]-a.tiles[i][k])));fine[k]={maxAbs:d,normalized:d/Math.max(1e-12,...b.tiles.map(t=>t[k]))};}
  console.log(JSON.stringify({photicPilot:scenario,fine,seaFood:b.seaFood,foodFlux:b.foodFlux,maxCNP:b.maxGlobal,water:b.waterError,ms:[a.ms,b.ms]}));
 }
+
+for(const scenario of ['mixed','independent-layout']){
+ const options={years:3,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4};
+ const a=run(scenario,'both',96,true,options),b=run(scenario,'both',96,true,{...options,riparian:true});
+ assert.deepEqual(a.initialTotal,b.initialTotal);assert.equal(a.riparianFood,0);assert.ok(b.riparianFood>0);
+ console.log(JSON.stringify({riparianPilot:scenario,food:b.riparianFood,maxCNP:b.maxGlobal,water:b.waterError,control:a.foodFlux,connected:b.foodFlux}));
+}
