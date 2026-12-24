@@ -40,7 +40,7 @@ for(const [scenario,arm,dark,grazing] of arms){
 
 // Independent layout is not used to select parameters.
 for(const scenario of ['mixed','independent-layout']){
- const options={years:3,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1};
+ const options={years:3,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true};
  const a=run(scenario,'both',96,true,{...options,aquaticSubsteps:4}),b=run(scenario,'both',384,true,{...options,aquaticSubsteps:2});
  const fine=errors(a,b);
  for(const k of ['phyto','waterGrazer']){const d=Math.max(...b.tiles.map((t,i)=>Math.abs(t[k]-a.tiles[i][k])));fine[k]={maxAbs:d,normalized:d/Math.max(1e-12,...b.tiles.map(t=>t[k]))};}
