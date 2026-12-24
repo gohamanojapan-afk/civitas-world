@@ -13,7 +13,8 @@ export function prediction(a,travel,destination,dt,c=cost){
  const p={body:1,reserve:a.reserve/Math.max(a.body,1e-300)},f=funding(p,c);
  if(f.b>.3)return 0;p.body-=f.b;p.reserve-=f.e;
  // Same transit update as actual cohorts, including the final partial step.
- for(let left=duration;left>1e-14;){const t=Math.min(dt,left);metabolism(p,t,travel);left-=t;}
+ // Aggregate forecast; actual transit retains fine steps. Validate against fine prediction.
+ const h=Math.min(duration,Math.max(dt,.025));for(let left=duration;left>1e-14;){const t=Math.min(h,left);metabolism(p,t,travel);left-=t;}
  return p.body*Math.exp(-destination*(1-duration));
 }
 export function plansFor(ts,wet,edges,knowledge,y,dt,{decay=0,oracle=false,cheap=false,explore=0}={}){
