@@ -1,0 +1,26 @@
+name: Local boundary movement
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-boundary-movement.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-boundary-movement.mjs'
+      - '.github/workflows/local-boundary-movement.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [384, 768]
+        mode: [0,1,2,3,4]
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      MODE: ${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-boundary-movement.mjs
