@@ -42,7 +42,7 @@ function check(s){
  const vals=[...Object.values(s.plants.p),...Object.values(s.resources),s.deadC,s.deadN,s.deadP,...Object.values(s.guilds).flatMap(g=>[g.active,g.dormant])];
  assert.ok(vals.every(v=>Number.isFinite(v)&&v>=0),'nonnegative CNP');
 }
-export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false,primary=false,dark=false,grazing=false,photic=false,phytoMobile=0,aquaticSubsteps=1,predators=false,riparian=false,scavengers=false,migration=false}={}){ // synchronized water and reactions n/year; finite O2 replenishment
+export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false,primary=false,dark=false,grazing=false,photic=false,phytoMobile=0,aquaticSubsteps=1,predators=false,riparian=false,scavengers=false,migration=false,landGrazing=grazing,waterGrazing=grazing}={}){ // synchronized water and reactions n/year; finite O2 replenishment
  const nodes=[],edges=[],weights=[],forcing=[],states=[],labels=[];
  for(let y=0;y<5;y++)for(let x=0;x<5;x++){
   const i=5*y+x,base=elev[y][x],closed=x>=3,terminal=closed?23:20;
@@ -126,8 +126,8 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
    const decomposed=necromassStep(s,{dt:h,moisture:m});
    const survival=autonomousSurvivalStep(decomposed.state,{dt:h,environmentStress:1-m});
    s=strategyCompetitionStep(survival.state,{dt:h,maintenance:survival.maintenance,moisture:m,rate:.2*m,microbialGrowthRate:m,scaleBids:true}).state;
-   if(primary&&grazing){const g=grazeStep(s,{dt:localDt,temp:c.temp,wet:m>0});s=g.state;record('land',g);}
-   if(primary&&grazing&&predators){const g=predatorStep(s,{dt:localDt,temp:c.temp,wet:m>0});s=g.state;record('landPredator',g);}
+   if(primary&&landGrazing){const g=grazeStep(s,{dt:localDt,temp:c.temp,wet:m>0});s=g.state;record('land',g);}
+   if(primary&&landGrazing&&predators){const g=predatorStep(s,{dt:localDt,temp:c.temp,wet:m>0});s=g.state;record('landPredator',g);}
    if(scavengers){const g=scavengerStep(s,{dt:localDt,temp:c.temp,wet:m>0});s=g.state;scavengerFood+=g.food*area;}
    oxygenConsumed+=(oxygenBefore-s.resources.oxygen)*area;
    check(s);
@@ -147,8 +147,8 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
     if(primary&&kind!=='ground'){
      const p=primaryStep(x,{dt:localDt,volume,area,surface,temp,light:dark?0:light,mixedDepth:photic?5:Infinity});
      x=p.state;record(kind,p);aqFlux[kind].consumed-=p.oxygen*area;
-     if(grazing){const g=grazeStep(x,{dt:localDt,temp,wet:volume>0,aquatic:true});x=g.state;record(kind,g);aqFlux[kind].consumed+=g.oxygen*area;}
-     if(grazing&&predators){const g=predatorStep(x,{dt:localDt,temp,wet:volume>0});x=g.state;record(kind+'Predator',g);aqFlux[kind].consumed+=g.oxygen*area;}
+     if(waterGrazing){const g=grazeStep(x,{dt:localDt,temp,wet:volume>0,aquatic:true});x=g.state;record(kind,g);aqFlux[kind].consumed+=g.oxygen*area;}
+     if(waterGrazing&&predators){const g=predatorStep(x,{dt:localDt,temp,wet:volume>0});x=g.state;record(kind+'Predator',g);aqFlux[kind].consumed+=g.oxygen*area;}
     }
     }
     return x;
@@ -156,7 +156,7 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
    for(let i=0;i<25;i++){
     const v=water.nodes[i],c=forcing[i];
     for(const [kind,volume] of [['ground',v.ground],['lake',v.lake],['river',v.pending]])waters[i][kind]=react(waters[i][kind],kind,volume,c.temp,kind==='lake'?basinGeometry(v.lb,v.lake).area*1e6:kind==='river'?(photic?2e4:Math.min(2e4,volume)):0,c.light);
-    if(riparian&&predators){for(const [kind,volume] of [['lake',v.lake],['river',v.pending]]){const z=riparianTransfer(states[i],waters[i][kind],{dt,wet:volume>0});states[i]=z.land;waters[i][kind]=z.water;riparianFood+=z.food*area;oxygenConsumed+=z.oxygen*area;}}
+    if(riparian&&predators&&landGrazing&&waterGrazing){for(const [kind,volume] of [['lake',v.lake],['river',v.pending]]){const z=riparianTransfer(states[i],waters[i][kind],{dt,wet:volume>0});states[i]=z.land;waters[i][kind]=z.water;riparianFood+=z.food*area;oxygenConsumed+=z.oxygen*area;}}
     tileTotal(i).forEach((v,j)=>{maxLocal[j]=Math.max(maxLocal[j],Math.abs(v-expected[i][j]));});
    }
    sea=react(sea,'ocean',water.ocean,20,2e7,.8);
