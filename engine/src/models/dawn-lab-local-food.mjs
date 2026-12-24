@@ -21,10 +21,13 @@ export function prepareLocalStepper(dt,rates,options={}){
  const fixed=Object.freeze([...rates]),cache=makeDecayCache(dt,fixed);
  return (s,wet)=>localStep(s,dt,wet,{...options,litterRates:fixed,decayCache:cache,preparedFractions:s.litter.length===fixed.length&&(wet===0||wet===1)?cache.fractions[wet]:null});
 }
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1}={}){
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0}={}){
+ const mineralBefore=s.mineral[0];
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
- const growth=Math.min(s.mineral[0],s.mineral[1]/animalN,s.mineral[2]/animalP,p.carbon*2*wet*dt);
+ const available=Math.min(s.mineral[0],s.mineral[1]/animalN,s.mineral[2]/animalP);
+ const growth=Math.min(available,p.carbon*2*wet*dt*(mineralHalfSaturation>0?available/(available+mineralHalfSaturation):1));
+ if(diagnostic)diagnostic.mineralUptake=(diagnostic.mineralUptake??0)+growth;
  add(s.mineral,[-growth,-growth*animalN,-growth*animalP]);p.carbon+=growth;p.nitrogen+=growth*animalN;p.phosphorus+=growth*animalP;
  if(regeneration){s.plants=protectGrowth(s,growth).plants;p=s.plants.p;}
  const plantTake=q=>{const f=q/(p.carbon+p.rootC+p.seedC||1),b=[q,p.nitrogen*f,p.phosphorus*f];p.carbon-=q;p.nitrogen-=b[1];p.phosphorus-=b[2];return b;};
@@ -56,5 +59,6 @@ export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=t
  if(reverseConsumers){scavengerReaction();predatorReaction();}else{predatorReaction();scavengerReaction();}
  const validCache=preparedFractions!==null||decayCache?.dt===dt&&(wet===0||wet===1)&&decayCache.rates.length===s.litter.length&&decayCache.rates.every((k,i)=>k===(litterRates?.[i]??.4));
  for(const [i,a] of s.litter.entries()){const fraction=validCache?(preparedFractions??decayCache.fractions[wet])[i]:-Math.expm1(-(litterRates?.[i]??.4)*wet*dt);if(validCache){for(let k=0;k<3;k++){const q=a[k]*fraction;a[k]-=q;s.mineral[k]+=q;}}else add(s.mineral,take(a,a[0]*fraction));}
+ if(diagnostic){diagnostic.mineralSupply=(diagnostic.mineralSupply??0)+s.mineral[0]-mineralBefore+growth;}
  return s;
 }
