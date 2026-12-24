@@ -37,13 +37,13 @@ export function primaryStep(s,{dt,volume,area,surface,temp,light,mixedDepth=Infi
  const energyResidual=captured-heat+(p.body+p.reserve-state.phyto.body-state.phyto.reserve-death-deadReserve-z.exudate-excess)*energyPerC;
  return {state,fixed:z.fixed,growth:z.growth,death,exudate:z.exudate+excess,maintenance:z.maintenance,incident,captured,heat,uncaptured,oxygen,energyResidual};
 }
-export function grazeStep(s,{dt,temp,wet=true,aquatic=false}){
+export function grazeStep(s,{dt,temp,wet=true,aquatic=false,intakeCap=false}){
  const a=s.grazer.body,r=s.resources,p=aquatic?s.phyto:s.plants.p;
  const edible=aquatic?p.body:p.carbon;
  const total=aquatic?p.body:p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0);
  const availableN=aquatic?edible*phytoN:p.nitrogen,availableP=aquatic?edible*phytoP:p.phosphorus;
  const h=dt*2**((temp-20)/10);
- const food=wet?Math.min(edible,a*8*h*edible/(edible+.001),r.oxygen/oPerC):0;
+ const food=wet?Math.min(edible,a*8*h*edible/(edible+.001),intakeCap?a*2*h:Infinity,r.oxygen/oPerC):0;
  const fraction=total?food/total:0,foodN=availableN*fraction,foodP=availableP*fraction;
  // Use W3 energy demography in kg C-equivalent (no animal reserve at this stage).
  const z=energyDemography({animals:a,reserve:0,foodEnergy:food,foodN:Math.min(foodN,foodP/animalP*animalN)}, {intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},h);
@@ -71,9 +71,9 @@ export function seedFood(soil,habitat,{producer=false}={}){
 }
 
 // One higher trophic guild: fish in water, carnivore on land.
-export function predatorStep(s,{dt,temp,wet=true}){
+export function predatorStep(s,{dt,temp,wet=true,intakeCap=false}){
  const a=s.predator.body,b=s.grazer.body,r=s.resources,h=dt*2**((temp-20)/10);
- const food=wet?Math.min(b,a*4*h*b/(b+.0001),r.oxygen/oPerC):0;
+ const food=wet?Math.min(b,a*4*h*b/(b+.0001),intakeCap?a*2*h:Infinity,r.oxygen/oPerC):0;
  const z=energyDemography({animals:a,reserve:0,foodEnergy:food,foodN:food*animalN},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},h);
  const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
  return {state:{...s,predator:{body:z.animals},grazer:{body:b-food},resources:{...r,co2:r.co2+resp,oxygen:Math.max(0,r.oxygen-oxygen),ammonium:r.ammonium+(food-z.births)*animalN,phosphate:r.phosphate+(food-z.births)*animalP},deadC:s.deadC+z.deaths,deadN:s.deadN+z.deaths*animalN,deadP:s.deadP+z.deaths*animalP},food,births:z.births,deaths:z.deaths,resp,oxygen,heat:resp*energyPerC,energyResidual:z.energyResidual*energyPerC};
@@ -93,9 +93,9 @@ export function riparianTransfer(land,water,{dt,wet=true,rate=.5}){
 }
 
 // Coarse detritivore/scavenger: shared dead organic pool, not exclusively carcasses.
-export function scavengerStep(s,{dt,temp,wet=true}){
+export function scavengerStep(s,{dt,temp,wet=true,intakeCap=false}){
  const a=s.scavenger.body,r=s.resources,h=dt*2**((temp-20)/10);
- const food=wet?Math.min(s.deadC,a*4*h*s.deadC/(s.deadC+.001),r.oxygen/oPerC):0;
+ const food=wet?Math.min(s.deadC,a*4*h*s.deadC/(s.deadC+.001),intakeCap?a*2*h:Infinity,r.oxygen/oPerC):0;
  const f=s.deadC?food/s.deadC:0,N=s.deadN*f,P=s.deadP*f;
  const z=energyDemography({animals:a,reserve:0,foodEnergy:food,foodN:Math.min(N,P/animalP*animalN)},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},h);
  const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
