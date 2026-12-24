@@ -1,0 +1,32 @@
+name: Pore gas displacement
+on:
+  push:
+    paths:
+      - '.github/workflows/pore-gas-displacement.yml'
+      - 'engine/src/models/dawn-lab-soil-gas.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {displacePoreGas as step,soilGasStep} from './engine/src/models/dawn-lab-soil-gas.mjs';
+          import {initialAtmosphere,gases} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          let air=initialAtmosphere(10332),soil={N2:.05,O2:.02,CO2:.001,Ar:.001};
+          const half=step(air,soil,.1,.05);
+          for(const k of gases)assert.equal(half.soil[k],soil[k]/2);
+          assert.deepEqual(step(air,soil,.05,.1).soil,soil);
+          assert.ok(Object.values(step(air,soil,0,0).soil).every(v=>v===0));
+          const initial=gases.map(k=>air[k]+soil[k]);let maxError=0,previous=.135;
+          for(let i=0;i<9600;i++){
+            const saturation=[0,.5,.99,1,.5,0][i%6],volume=.135*(1-saturation);
+            const d=step(air,soil,previous,volume);air=d.atmosphere;soil=d.soil;previous=volume;
+            const z=soilGasStep(air,[soil],[{area:1,depth:.3,porosity:.45,saturation}],{dt:1/96});air=z.atmosphere;soil=z.locals[0];
+            if(saturation===1)assert.ok(Object.values(soil).every(v=>v===0));
+            for(const [j,k] of gases.entries()){assert.ok(air[k]>=0&&soil[k]>=0);maxError=Math.max(maxError,Math.abs(air[k]+soil[k]-initial[j]));}
+          }
+          assert.ok(maxError<1e-8);console.log(JSON.stringify({steps:9600,maxError}));
+          JS
