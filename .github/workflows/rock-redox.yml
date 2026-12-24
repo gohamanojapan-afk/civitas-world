@@ -6,6 +6,8 @@ on:
       - 'evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs'
       - 'engine/src/models/dawn-lab-rock-anaerobic.mjs'
       - 'evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs'
+      - 'engine/src/models/dawn-lab-rock-recycling.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs'
       - '.github/workflows/rock-redox.yml'
   workflow_dispatch:
 jobs:
@@ -19,3 +21,5 @@ jobs:
       - run: node evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs
 
       - run: node evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs
+
+      - run: node evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs
