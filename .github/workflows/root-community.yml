@@ -1,0 +1,31 @@
+name: Root community
+on:
+  push:
+    paths:
+      - '.github/workflows/root-community.yml'
+      - 'engine/src/models/dawn-lab-root-community.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {rootCommunityStep as step} from './engine/src/models/dawn-lab-root-community.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          for(const microbes of [false,true])for(const exudateFraction of [0,.1,.2,.4])for(const resolution of [96,192]){
+            let s={plant:1,reserve:.1,co2:10,oxygen:20,ammonium:.001,phosphate:.0001,nitrite:0,nitrate:0,atmosphere:0,pools:Object.fromEntries(poolNames.map(p=>[p,{C:.2,N:.02,P:.002}])),biomass:Object.fromEntries(['decomposer','ammonia','nitrite','denitrifier'].map(k=>[k,microbes?.001:0]))};
+            let maxError=0,exudate=0,growth=0;
+            for(let i=0;i<100*resolution;i++){
+              const z=step(s,{dt:1/resolution,assimilation:.2*s.plant/resolution,exudateFraction,moisture:.5});s=z.state;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-11);maxError=Math.max(maxError,Math.abs(v));}
+              assert.ok([...Object.values(s).filter(v=>typeof v==='number'),...Object.values(s.biomass),...Object.values(s.pools).flatMap(Object.values)].every(v=>Number.isFinite(v)&&v>=-1e-14));
+              exudate+=z.root.exudate;growth+=z.root.growth;
+              if([resolution,10*resolution,100*resolution].includes(i+1))console.log(JSON.stringify({microbes,exudateFraction,resolution,year:(i+1)/resolution,state:s,exudate,growth,maxError}));
+            }
+            if(!microbes)assert.ok(Object.values(s.biomass).every(v=>v===0));
+            if(exudateFraction===0)assert.equal(exudate,0);
+          }
+          JS
