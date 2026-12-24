@@ -58,3 +58,5 @@
 - ESA CCI Biomass v7 (https://climate.esa.int/en/projects/biomass/) 木質地上部乾燥重量 Mg/ha→kg C/m2 ×0.1×暫定炭素率0.47。根・草本を含む総炭素と直接比較禁止。NASA MOD17A3HGF v6.1 NPP 500m、MOD15A2H v6.1 LAI 500m 8日、MOD44B v6.1 tree/non-tree cover 250m。製品QC・scale/offset適用後、陸域ポリゴン面積加重、LAI日数加重、欠測をゼロにしない。80%有効面積を暫定基準。
 - 観測対象manifest・単位変換・同一scope/年/陸域面積基準の比較契約 09d9487、CI e79a2c2。実ラスタ取得・ポリゴン抽出・QC・モデル出力対応は未実装。観測値なしは欠測として明示。次にデータアクセスと実地理境界抽出を実装、局所で係数検証、固定後全球holdout、457統合。NPPはGPP-全植物呼吸、LAIは葉炭素/SLA、木質AGBは地上木質区分が必要。
 - ナイル局所CI 51548714689 成功（既存連成基準）。
+
+- 観測CI 51549088589 成功、30所属/28固有/holdout6、実観測0。永久境界ring出力 7d756b8、HTTPS/sha256付き取得・等積投影ラスタの部分画素面積加重抽出 a08bc90。入力は製品QC・スケール・年LAI日数加重済みラスタと整列陸域マスクを要求。生HDF/CCI取得URL・認証・製品別QC・モザイク作成は未実装、実測0のまま。CIは空manifest経路のみ、実画素テスト次段階。ナイル6優先、全球24/holdout固定、457統合維持。
