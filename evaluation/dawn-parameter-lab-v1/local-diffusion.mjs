@@ -19,8 +19,8 @@ const base={escapeScale:.0003,refugeFraction:.5,switchScale:2,carrionHalfSaturat
 const warm=initialLocal(),step=prepareLocalStepper(dt,[.2,.6],base);
 for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>budget)throw Error('warm budget');}
 const total=(ts,p)=>ts.reduce((a,s)=>localTotals(s).map((x,k)=>x+a[k]),transitTotals(p));
-const arms=process.env.GROUP==='gross'?[['gross',.05],['gross',.2],['gross',1],['gross',.2,0]]:[['net',.05],['net',.2],['net',1],['resource',.2],['resource',1],['M3',0]];
-for(const [mode,D,c=.05] of arms){
+const arms=process.env.GROUP==='diagnostic'?[['gross',.2,.05,'normal'],['gross',.2,.05,'noAllocation'],['gross',.2,0,'noAllocation'],['gross',.2,0,'instant']]:process.env.GROUP==='gross'?[['gross',.05],['gross',.2],['gross',1],['gross',.2,0]]:[['net',.05],['net',.2],['net',1],['resource',.2],['resource',1],['M3',0]];
+for(const [mode,D,c=.05,variant='normal'] of arms){
  const ts=Array.from({length:3},()=>structuredClone(warm)),p=[],knowledge={},alloc={},logs={},diags=ts.map(()=>({})),edges=[[0,1],[1,2]],react=diags.map(diagnostic=>prepareLocalStepper(dt,[.2,.6],{...base,migrationFractions:alloc,diagnostic}));
  const before=total(ts,p),t=performance.now(),forecast=n===384?900:2300;
  if(t-start+forecast>budget)throw Error('forecast budget');
@@ -28,14 +28,14 @@ for(const [mode,D,c=.05] of arms){
  for(let i=0;i<15*n;i++){
  const y=i/n,w=Math.floor(y)%5===0&&i%n>=n/2?0:1,wet=[y<5?0:w,y<3?.5:w,w];
  const z=mode==='M3'?plansFor(ts,wet,edges,knowledge,y,dt,{decay:1,explore:.01}):edgePlans(ts,wet,edges,D,mode,c);
- for(let j=0;j<3;j++){for(const g of guilds)alloc[g]=z.alloc[j][g]??0;react[j](ts[j],wet[j]);}
- launchAdaptive(ts,p,z.plans,dt,logs);advanceAdaptive(ts,p,dt,knowledge,wet,y,logs);
+ for(let j=0;j<3;j++){for(const g of guilds)alloc[g]=variant==='normal'?(z.alloc[j][g]??0):0;react[j](ts[j],wet[j]);}
+ if(variant==='instant'){for(const g of guilds)diffuseInstant(ts,edges,D,dt,g,true);}else{launchAdaptive(ts,p,z.plans,dt,logs);advanceAdaptive(ts,p,dt,knowledge,wet,y,logs);}
  max=Math.max(max,...total(ts,p).map((x,k)=>Math.abs(x-before[k])));
  assert.ok(max<1e-11&&ts.every(s=>guilds.every(g=>s[g].body>=0&&s[g].reserve>=0)));
  if(i+1===5*n){dry=ts.map(s=>guilds.map(g=>s[g].body));flows=structuredClone(logs);}
  const elapsed=performance.now()-t;if(elapsed>forecast*1.5&&!warn){warn=true;console.log({warning:mode,n,elapsed,forecast});}
  if(elapsed>forecast*2||performance.now()-start>budget){console.error({mode,n,i,max,ts,transit:p.length});throw Error('budget');}
  }
- console.log(JSON.stringify({mode,D,c,n,dry,end:ts.map(s=>guilds.map(g=>s[g].body)),flows,logs,diags,max,ms:performance.now()-t}));
+ console.log(JSON.stringify({mode,D,c,variant,n,dry,end:ts.map(s=>guilds.map(g=>s[g].body)),flows,logs,diags,max,ms:performance.now()-t}));
 }
 console.log(JSON.stringify({totalMs:performance.now()-start,budget}));
