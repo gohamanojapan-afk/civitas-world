@@ -11,11 +11,11 @@ export function generationStep(s,{dt,traits={},light={},moisture={},seedRate=.1,
  for(const id of Object.keys(traits).sort()){
   const j=plants[id+':young']??=empty(),m=plants[id+':mature']??=empty(),o=plants[id+':old']??=empty(),b=seeds[id]??=empty();
   const l=light[id]??0,w=moisture[id]??0;if(![l,w].every(v=>Number.isFinite(v)&&v>=0&&v<=1))throw RangeError('germination conditions');
-  litter(b,frac(seedDecay));const germ=b.carbon*frac(germRate*l*w);transfer(b,j,frac(germRate*l*w));
-  litter(o,frac(oldRate));transfer(m,o,frac(senescence));transfer(j,m,frac(matureRate));
+  const seedDeath=b.carbon*frac(seedDecay);litter(b,frac(seedDecay));const germ=b.carbon*frac(germRate*l*w);transfer(b,j,frac(germRate*l*w));
+  const oldDeath=o.carbon*frac(oldRate);litter(o,frac(oldRate));const aging=m.carbon*frac(senescence);transfer(m,o,frac(senescence));const maturation=j.carbon*frac(matureRate);transfer(j,m,frac(matureRate));
   // Seed carbon comes from reserves, N/P from parental stocks; no structural tissue transfer.
   let produced=0;for(const p of [m,o]){const x=Math.min(p.reserveC*frac(seedRate),p.nitrogen*20,p.phosphorus*200);p.reserveC-=x;p.nitrogen-=x/20;p.phosphorus-=x/200;b.carbon+=x;b.nitrogen+=x/20;b.phosphorus+=x/200;produced+=x;}
-  events[id]={germ,produced};
+  events[id]={germ,produced,seedDeath,oldDeath,aging,maturation};
  }
  return {state:{...s,plants,seeds,deadC,deadN,deadP},events};
 }
