@@ -13,3 +13,13 @@ export function biocrustStep(s,{dt,rain,light,temperature,investment=.2,protecti
  const erosion=Math.min(x.sediment,runoff*2*(1-.8*cover));x.sediment-=erosion;x.exported+=erosion;
  return {state:x,gross,cost,death,cover,evap,runoff,erosion};
 }
+
+// Matched forcing, bounded substeps; symmetric rain splitting and exponential unconstrained growth.
+export function biocrustRefined(s,opts,{maxDt=1/3072,symmetric=true}={}){
+ const count=Math.max(1,Math.ceil(opts.dt/maxDt));let state=s,gross=0,cost=0;
+ for(let i=0;i<count;i++){
+  const dt=opts.dt/count,rain=opts.rain/count;
+  const z=biocrustStep(state,{...opts,dt,rain,symmetric});state=z.state;gross+=z.gross;cost+=z.cost;
+ }
+ return {state,gross,cost};
+}
