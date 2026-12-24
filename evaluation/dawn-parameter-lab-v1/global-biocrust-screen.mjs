@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {biocrustStep} from '../../engine/src/models/dawn-lab-biocrust.mjs';
 const {rows}=JSON.parse(await readFile('global-validation-sample.json','utf8'));
-for(const r of rows)for(const n of [192,384,768])for(const investment of [0,.2,.5])for(const protection of [false,true]){
+for(const r of rows)for(const n of [192,384,768,1536])for(const investment of [0,.2,.5])for(const protection of [false,true]){
  const dt=1/n;let s={water:.01,runoff:0,vapor:0,co2:.1,biomass:.002,eps:0,n:.01,p:.001,sediment:10,exported:0},rain=0,gross=0,cost=0,err=0;
  for(let i=0;i<3*n;i++){
   const m=Math.floor(i%n*12/n),temperature=r.climate.monthlyTemperatureC[m],input=r.climate.monthlyPrecipitationMm[m]*.012*dt;
@@ -12,5 +12,5 @@ for(const r of rows)for(const n of [192,384,768])for(const investment of [0,.2,.
   err=Math.max(err,Math.abs(s.co2+s.biomass+s.eps-.102),Math.abs(s.n+s.biomass*.1-.0102),Math.abs(s.p+s.biomass*.01-.00102),Math.abs(s.water+s.runoff+s.vapor-.01-rain),Math.abs(s.sediment+s.exported-10));
   assert.ok(Object.values(s).every(v=>Number.isFinite(v)&&v>=-1e-14));assert.ok(err<1e-10);
  }
- console.log(JSON.stringify({region:r.region,id:r.id,n,investment,protection,...s,rain,gross,cost,err}));
+ console.log(JSON.stringify({region:r.region,id:r.id,stepsPerYear:n,investment,protection,...s,rain,gross,cost,err}));
 }
