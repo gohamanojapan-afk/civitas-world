@@ -1,0 +1,19 @@
+name: Local metacommunity
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/local-metacommunity.mjs'
+      - 'engine/src/models/dawn-lab-local-migration.mjs'
+      - 'engine/src/models/dawn-lab-local-food.mjs'
+      - '.github/workflows/local-metacommunity.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-metacommunity.mjs
