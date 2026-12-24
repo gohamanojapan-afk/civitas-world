@@ -1,0 +1,34 @@
+name: Simultaneous microbial community
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-simultaneous.yml'
+      - 'engine/src/models/dawn-lab-microbial-simultaneous.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {simultaneousMicrobialStep as step} from './engine/src/models/dawn-lab-microbial-simultaneous.mjs';
+          const base={pools:Object.fromEntries(['labile','structural','stabilized','refractory'].map(k=>[k,{C:.2,N:.02,P:.002}])),biomass:Object.fromEntries(['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'].map(k=>[k,.001])),ammonium:.001,nitrite:.001,nitrate:.01,phosphate:.001,co2:.1,oxygen:.1,atmosphere:.1,phosphorus:{mineral:.1,sorbed:.05}};
+          const total=s=>{const b=Object.values(s.biomass).reduce((a,v)=>a+v,0),p=k=>Object.values(s.pools).reduce((a,v)=>a+v[k],0);return [b+p('C')+s.co2,b*.1+p('N')+s.ammonium+s.nitrite+s.nitrate+s.atmosphere,b*.01+p('P')+s.phosphate+s.phosphorus.mineral+s.phosphorus.sorbed]};
+          const reverse=o=>Object.fromEntries(Object.entries(o).reverse());
+          assert.deepEqual(step(base,{dt:1/96}),step({...base,biomass:reverse(base.biomass),pools:reverse(base.pools)},{dt:1/96}));
+          for(const resolution of [96,192])for(const oxygen of [0,.005,.1]){
+            let s={...base,oxygen},initial=total(s),maxError=0,flux={};
+            for(let i=0;i<30*resolution;i++){
+              const z=step(s,{dt:1/resolution,moisture:.5});s=z.state;
+              for(const [k,v] of Object.entries(z.flux))flux[k]=(flux[k]??0)+v;
+              const values=[...Object.values(s.biomass),...Object.values(s.pools).flatMap(Object.values),...Object.values(s.phosphorus),s.ammonium,s.nitrite,s.nitrate,s.phosphate,s.co2,s.oxygen,s.atmosphere];
+              assert.ok(values.every(v=>Number.isFinite(v)&&v>=0));
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxError<1e-10);
+            }
+            console.log(JSON.stringify({resolution,oxygen,flux,biomass:s.biomass,maxError}));
+          }
+          JS
