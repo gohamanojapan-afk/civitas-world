@@ -4,6 +4,7 @@ on:
     paths:
       - 'engine/src/models/dawn-lab-biocrust.mjs'
       - 'evaluation/dawn-parameter-lab-v1/global-biocrust-screen.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/global-biocrust-refinement.mjs'
       - '.github/workflows/global-biocrust.yml'
   workflow_dispatch:
 jobs:
@@ -16,3 +17,5 @@ jobs:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs
       - run: node evaluation/dawn-parameter-lab-v1/global-biocrust-screen.mjs
+
+      - run: node evaluation/dawn-parameter-lab-v1/global-biocrust-refinement.mjs
