@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {initialLocal,localTotals,localStep} from '../../engine/src/models/dawn-lab-local-food.mjs';
 import {performance} from 'node:perf_hooks';
-const predictionMs=250,budgetMs=500,start=performance.now();
+const predictionMs=500,budgetMs=1000,start=performance.now();
 let last=null,warning=false;
 function guard(now=performance.now()){
  const elapsed=now-start;
@@ -33,5 +33,17 @@ for(const scenario of ['normal','drought']){
  const scaled=scaledError(r.history,fine.history);assert.ok(Math.max(...scaled)<.05);
  const equivalence=error(d.history,r.history);assert.ok(equivalence<1e-9);
  console.log(JSON.stringify({scenario,d,r,fine,coarse,control,equivalence,scaled,regenOff:regenOff.history.at(-1),reserveOff:reserveOff.history.at(-1),convergence: error(r.history,fine.history),coarseError:error(coarse.history,fine.history)}));
+}
+// Independent drought diagnostics and heterogeneous litter reduction.
+for(const [arm,options] of [['baseline',{}],['predationOff',{predation:false}],['forageHalf',{forageRate:4}],['forageDouble',{forageRate:16}]]){
+ const diagnostic={};const z=run(384,true,'drought',{...options,diagnostic});
+ console.log(JSON.stringify({cause:arm,diagnostic,history:z.history,max:z.max,ms:z.ms}));
+}
+for(const scenario of ['normal','drought']){
+ const detailed=run(384,false,scenario,{litterRates:[.2,.6]});
+ const reduced=run(384,true,scenario,{litterRates:[.4]});
+ const fine=run(768,false,scenario,{litterRates:[.2,.6]});
+ const difference=scaledError(reduced.history,detailed.history),convergence=scaledError(detailed.history,fine.history);
+ console.log(JSON.stringify({heterogeneous:scenario,difference,convergence,accepted:Math.max(...difference)<.05&&Math.max(...convergence)<.05,detailMs:detailed.ms,reducedMs:reduced.ms,max:Math.max(detailed.max,reduced.max,fine.max)}));
 }
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
