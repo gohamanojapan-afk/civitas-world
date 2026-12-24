@@ -5,6 +5,8 @@ on:
       - 'evaluation/dawn-parameter-lab-v1/real-regional-cnp.mjs'
       - '.github/workflows/real-regional-cnp.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,3 +20,14 @@ jobs:
         with:
           name: regional-cnp
           path: regional-cnp.json
+      - name: Publish verified ten-year frames
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cp regional-cnp.json docs/time-series/cnp.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/time-series/cnp.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified ten-year CNP frames"
+          git pull --rebase origin main
+          git push origin main
