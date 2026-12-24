@@ -21,12 +21,20 @@ export function prepareLocalStepper(dt,rates,options={}){
  const fixed=Object.freeze([...rates]),cache=makeDecayCache(dt,fixed);
  return (s,wet)=>localStep(s,dt,wet,{...options,litterRates:fixed,decayCache:cache,preparedFractions:s.litter.length===fixed.length&&(wet===0||wet===1)?cache.fractions[wet]:null});
 }
-export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0}={}){
+// Backward Euler for frozen maximum uptake, no change to biological half saturation.
+export function implicitUptake(m,vdt,h){
+ if(m<=0||vdt<=0)return 0;
+ if(h<=0)return Math.min(m,vdt);
+ const b=h+vdt-m,disc=Math.hypot(b,2*Math.sqrt(m*h));
+ const remaining=b>=0?2*m*h/(disc+b):(disc-b)/2;
+ return Math.max(0,Math.min(m,m-remaining));
+}
+export function localStep(s,dt,wet,{regeneration=true,reserveDays=60,predation=true,forageRate=8,diagnostic=null,litterRates=null,escapeScale=0,refugeFraction=0,switchScale=0,carrionEnabled=true,decayCache=null,preparedFractions=null,reverseConsumers=false,priorityAllocation=false,legacyPreference=false,carrionHalfSaturation=0,scavengerHalfSaturation=carrionHalfSaturation,scavengerMaintenance=.7,microbialCarrionRate=1,mineralHalfSaturation=0,implicitMineral=false}={}){
  const mineralBefore=s.mineral[0];
  if(regeneration)s.plants=regeneratePlant(s,{dt,moisture:wet}).plants;
  let p=s.plants.p;
  const available=Math.min(s.mineral[0],s.mineral[1]/animalN,s.mineral[2]/animalP);
- const growth=Math.min(available,p.carbon*2*wet*dt*(mineralHalfSaturation>0?available/(available+mineralHalfSaturation):1));
+ const growth=implicitMineral?implicitUptake(available,p.carbon*2*wet*dt,mineralHalfSaturation):Math.min(available,p.carbon*2*wet*dt*(mineralHalfSaturation>0?available/(available+mineralHalfSaturation):1));
  if(diagnostic)diagnostic.mineralUptake=(diagnostic.mineralUptake??0)+growth;
  add(s.mineral,[-growth,-growth*animalN,-growth*animalP]);p.carbon+=growth;p.nitrogen+=growth*animalN;p.phosphorus+=growth*animalP;
  if(regeneration){s.plants=protectGrowth(s,growth).plants;p=s.plants.p;}
