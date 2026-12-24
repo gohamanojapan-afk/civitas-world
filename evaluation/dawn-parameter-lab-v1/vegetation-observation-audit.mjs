@@ -10,7 +10,7 @@ const rows=[...local,...global].map(({id,lat,lon,areaKm2,landFraction,region,rol
 const geometry=rows.filter((r,i)=>rows.findIndex(x=>x.id===r.id)===i).map(r=>({id:r.id,ring:geo.earth.tiles.find(t=>t.id===r.id).ring,landFraction:r.landFraction,role:r.role}));
 await writeFile('vegetation-observation-geometry.json',JSON.stringify(geometry));
 const metrics={agb:{unit:'kg C/m2',scope:'aboveground woody vegetation',convert:v=>v*.1*.47},npp:{unit:'kg C/m2/year',scope:'annual net primary production',convert:v=>v},lai:{unit:'m2/m2',scope:'annual day-weighted mean LAI',convert:v=>v},cover:{unit:'fraction',scope:'tree plus non-tree vegetation cover',convert:v=>v/100}};
-const normalize=(metric,v)=>{assert.ok(Number.isFinite(v)&&v>=0);if(metric==='cover')assert.ok(v<=100);return metrics[metric].convert(v);};
+const normalize=(metric,v)=>{assert.ok(Number.isFinite(v)&&(metric==='npp'||v>=0));if(metric==='cover')assert.ok(v<=100);return metrics[metric].convert(v);};
 assert.ok(Math.abs(normalize('agb',100)-4.7)<1e-12);assert.equal(normalize('cover',25),.25);
 const input=process.argv[2]?JSON.parse(await readFile(process.argv[2],'utf8')):[];
 const model=process.argv[3]?JSON.parse(await readFile(process.argv[3],'utf8')):[];
@@ -19,7 +19,7 @@ const out=rows.map(row=>({...row,metrics:Object.fromEntries(Object.entries(metri
  const p=model.find(x=>x.id===row.id&&x.metric===key&&x.year===2020);
  if(o){assert.ok(o.source&&o.version&&o.scope===m.scope&&o.areaBasis==='land'&&o.method==='polygon-area-weighted');assert.ok(o.validFraction>=0&&o.validFraction<=1);}
  const observed=o&&o.validFraction>=.8?normalize(key,o.value):null;
- const predicted=p&&p.unit===m.unit&&p.scope===m.scope&&p.areaBasis==='land'&&Number.isFinite(p.value)&&p.value>=0?p.value:null;
+ const predicted=p&&p.unit===m.unit&&p.scope===m.scope&&p.areaBasis==='land'&&Number.isFinite(p.value)&&(key==='npp'||p.value>=0)?p.value:null;
  return [key,{unit:m.unit,scope:m.scope,observed,predicted,validFraction:o?.validFraction??null,source:o?.source??null,status:observed===null?'missing-or-low-coverage':predicted===null?'model-not-comparable':'compared',bias:observed!==null&&predicted!==null?predicted-observed:null}];
 }))}));
 await writeFile('vegetation-observation-targets.json',JSON.stringify({year:2020,rows},null,2));
