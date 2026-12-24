@@ -133,12 +133,12 @@ export function protectGrowth(s,growth){
 
 // ECO-002/005 isolated reserve and carcass ledger; carbon-equivalent energy.
 // Body and reserve are distinct; carcass is not plant litter.
-export function consumerBudget({body,reserve=0,carcassC=0,carcassN=0,carcassP=0},offers,{dt,reserveDays=60,oxygen=Infinity}){
+export function consumerBudget({body,reserve=0,carcassC=0,carcassN=0,carcassP=0},offers,{dt,reserveDays=60,oxygen=Infinity,maintenanceFraction=.7}){
  const cap=Math.min(body*2*dt,oxygen/oPerC),sum=offers.reduce((a,x)=>a+x.C,0),f=sum?Math.min(1,cap/sum):0;
  const consumed=offers.map(x=>({C:x.C*f,N:x.N*f,P:x.P*f}));
  const [C,N,P]=['C','N','P'].map(k=>consumed.reduce((a,x)=>a+x[k],0));
  // Reserve oxidation also requires oxygen. Limit usable reserve, keep remainder.
  const usable=Math.min(reserve,Math.max(0,oxygen/oPerC-C));
- const z=energyDemography({animals:body,reserve:usable,foodEnergy:C,foodN:Math.min(N,P/animalP*animalN)},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays,birthEnergy:1},dt);
- return {body:z.animals,reserve:reserve-usable+z.reserve,carcassC:carcassC+z.deaths+z.deadReserve,carcassN:carcassN+z.deaths*animalN,carcassP:carcassP+z.deaths*animalP,consumed,resp:z.maintenance+z.dissipated,wasteN:N-z.births*animalN,wasteP:P-z.births*animalP,energyResidual:z.energyResidual};
+ const z=energyDemography({animals:body,reserve:usable,foodEnergy:C,foodN:Math.min(N,P/animalP*animalN)},{intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction,reserveDays,birthEnergy:1},dt);
+ return {body:z.animals,reserve:reserve-usable+z.reserve,carcassC:carcassC+z.deaths+z.deadReserve,carcassN:carcassN+z.deaths*animalN,carcassP:carcassP+z.deaths*animalP,consumed,resp:z.maintenance+z.dissipated,wasteN:N-z.births*animalN,wasteP:P-z.births*animalP,energyResidual:z.energyResidual,maintenance:z.maintenance,births:z.births,deaths:z.deaths};
 }
