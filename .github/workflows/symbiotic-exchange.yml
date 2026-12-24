@@ -1,0 +1,32 @@
+name: Symbiotic exchange
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-symbiotic-exchange.mjs'
+      - '.github/workflows/symbiotic-exchange.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {symbioticExchange} from './engine/src/models/dawn-lab-symbiotic-exchange.mjs';
+          let count=0,maxError=0;
+          const total=s=>[s.plant.carbon+s.plant.reserveC+s.resources.co2+s.resources.labileC,s.plant.nitrogen+s.resources.n2];
+          for(const price of [0,8,9,12,19,20,30])for(const oxygen of [0,.003,1])for(const reserveC of [0,.1])for(const nitrogen of [0,.1])for(const b of [0,.01])for(const n2 of [0,.1]){
+            let s={plant:{carbon:.1,reserveC,nitrogen},guilds:{fixer:{active:b}},resources:{n2,oxygen,labileC:0,co2:0}};
+            const initial=total(s),z=symbioticExchange(s,{dt:.1,price});
+            const e=Math.max(...total(z.state).map((v,i)=>Math.abs(v-initial[i])));maxError=Math.max(maxError,e);assert.ok(e<1e-12);
+            assert.ok([...Object.values(z.state.plant),...Object.values(z.state.resources)].every(v=>v>=0));
+            if(price<=8||price>=20||!oxygen||!reserveC||nitrogen||!b||!n2)assert.equal(z.nitrogen,0);
+            else {assert.ok(z.nitrogen>0);assert.ok(z.netMicrobialCarbon>0);assert.ok(z.nitrogen*20>z.carbon);}
+            count++;
+          }
+          console.log(JSON.stringify({count,maxError}));
+          JS
