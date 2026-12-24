@@ -1,13 +1,14 @@
 // All stocks kg elemental C,N,P per m2. Oxygen and gas coupling deferred.
 // Gross assimilation is a potential transfer from atmospheric carbon, not free carbon.
-export function rootCarbonStep(s,{dt,assimilation,maintenanceRate=.05,exudateFraction=.2,storageFraction=.1,nRatio=.025,pRatio=.002,nitratePreference=.5}={}){
+export function rootCarbonStep(s,{dt,assimilation,maintenanceRate=.05,exudateFraction=.2,storageFraction=.1,nRatio=.025,pRatio=.002,nitratePreference=.5,oxygenBudget=Infinity}={}){
  const valid=x=>Number.isFinite(x)&&x>=0;
  const keys=['plant','reserve','atmosphericC','labileC','ammonium','phosphate'];
  const nitrate=s.nitrate??0;
  if(!valid(nitrate)||!valid(nitratePreference)||nitratePreference>1||!keys.every(k=>valid(s[k]))||![dt,assimilation,maintenanceRate,exudateFraction,storageFraction,nRatio,pRatio].every(valid)||!dt||exudateFraction+storageFraction>1)throw RangeError('root carbon inputs');
  const fixed=Math.min(s.atmosphericC,assimilation);
  const maintenanceDemand=s.plant*maintenanceRate*dt;
- const maintenance=Math.min(fixed+s.reserve,maintenanceDemand);
+ if(!(oxygenBudget>=0))throw RangeError('oxygen budget');
+ const maintenance=Math.min(fixed+s.reserve,maintenanceDemand,oxygenBudget*12.011/31.9988+fixed);
  const fromFixed=Math.min(fixed,maintenance),fromReserve=maintenance-fromFixed;
  const available=fixed-fromFixed;
  const exudate=available*exudateFraction;
