@@ -1,0 +1,38 @@
+name: Coupled oxygen analytic
+on:
+  push:
+    paths:
+      - '.github/workflows/coupled-oxygen.yml'
+      - 'engine/src/models/dawn-lab-oxygen-coupled.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {coupledOxygenStep as step} from './engine/src/models/dawn-lab-oxygen-coupled.mjs';
+          const initial={air:1,water:.001};
+          let maxError=0,maxDifference=0;
+          for(const a of [0,.001,1])for(const b of [0,.5,365])for(const c of [0,.5,365]){
+            const exact=step(initial,{a,b,c,dt:30});
+            for(const n of [96,192,384]){
+              let s=initial,used=0;
+              for(let i=0;i<30*n;i++){
+                const z=step(s,{a,b,c,dt:1/n});s=z;used+=z.consumed;
+                assert.ok(s.air>=0&&s.water>=0&&z.consumed>=0);
+              }
+              const error=Math.abs(s.air+s.water+used-1.001);
+              const diff=Math.max(Math.abs(s.air-exact.air),Math.abs(s.water-exact.water),Math.abs(used-exact.consumed));
+              maxError=Math.max(maxError,error);maxDifference=Math.max(maxDifference,diff);
+              assert.ok(error<1e-9&&diff<1e-9);
+            }
+          }
+          const z=step({air:0,water:1},{a:0,b:0,c:2,dt:1});
+          assert.ok(Math.abs(z.water-Math.exp(-2))<1e-12);
+          const q=step({air:1,water:0},{a:1,b:1,c:0,dt:1});
+          assert.ok(Math.abs(q.water-(1-Math.exp(-2))/2)<1e-12);
+          console.log(JSON.stringify({conditions:81,steps:27*30*(96+192+384),maxError,maxDifference}));
+          JS
