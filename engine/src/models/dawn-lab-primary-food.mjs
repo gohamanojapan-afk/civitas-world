@@ -81,12 +81,13 @@ export function predatorStep(s,{dt,temp,wet=true}){
 export function seedPredator(soil,habitat){const body=.000005;soil.deadC-=body;soil.deadN-=body*animalN;soil.deadP-=body*animalP;habitat.predator={body};}
 
 // Riparian predator consumes a bounded fraction of local fish. Transfer prey
-// into the terrestrial detrital pool before consumption in a separate ledger.
+// into terrestrial predator biomass and metabolic products in a separate ledger.
+// Supplemental feeding uses positive maintenance allocation; no second mortality charge.
 export function riparianTransfer(land,water,{dt,wet=true,rate=.5}){
  const fish=water.predator?.body??0, hunter=land.predator?.body??0;
  const food=wet?Math.min(fish,hunter*rate*dt,land.resources.oxygen/oPerC):0;
  if(!food)return {land,water,food:0,oxygen:0};
- const z=energyDemography({animals:hunter,reserve:0,foodEnergy:food,foodN:food*animalN},{intake:2,birth:2,death:0,starvation:0,bodyN:animalN,maintenanceFraction:0,reserveDays:0,birthEnergy:1},dt);
+ const z=energyDemography({animals:hunter,reserve:0,foodEnergy:food,foodN:food*animalN},{intake:2,birth:2,death:0,starvation:0,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},dt);
  const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
  return {land:{...land,predator:{body:z.animals},resources:{...land.resources,co2:land.resources.co2+resp,oxygen:Math.max(0,land.resources.oxygen-oxygen),ammonium:land.resources.ammonium+(food-z.births)*animalN,phosphate:land.resources.phosphate+(food-z.births)*animalP},deadC:land.deadC+z.deaths,deadN:land.deadN+z.deaths*animalN,deadP:land.deadP+z.deaths*animalP},water:{...water,predator:{body:fish-food}},food,oxygen};
 }
