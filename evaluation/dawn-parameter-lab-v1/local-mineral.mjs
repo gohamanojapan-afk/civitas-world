@@ -11,9 +11,9 @@ for(const n of [384,768,1536]){
  uptake+=q;supply+=G*dt;integral+=stock*dt;assert.ok(stock>=0&&Math.abs(stock+uptake-supply)<1e-12);}
  console.log(JSON.stringify({single:mode,n,stock,uptake,supply,residence:integral/uptake}));
  }}
-let rate=.02;
+let rate=.04;
 function run(n,years,initial,h,dry=0,perturb=0){
- const s=structuredClone(initial),total=localTotals(s),t=performance.now(),forecast=rate*n*years*1.5,d={},step=prepareLocalStepper(1/n,[.2,.6],{...base,mineralHalfSaturation:h,diagnostic:d});let max=0,warn=false;const history=[];
+ const s=structuredClone(initial),total=localTotals(s),t=performance.now(),forecast=Math.max(200,rate*n*years*1.5),d={},step=prepareLocalStepper(1/n,[.2,.6],{...base,mineralHalfSaturation:h,diagnostic:d});let max=0,warn=false;const history=[];
  if(t-start+forecast>budget)throw Error('forecast exceeds remaining budget');
  if(perturb){for(const k of keys){const a=s[k],q=a.body*perturb,e=a.reserve*perturb;a.body+=q;a.reserve+=e;s.mineral[0]-=q+e;s.mineral[1]-=.1*q;s.mineral[2]-=.01*q;}assert.ok(s.mineral.every(x=>x>=0));}
  const initialMineral=s.mineral[0];
@@ -22,14 +22,16 @@ function run(n,years,initial,h,dry=0,perturb=0){
  assert.ok(Math.abs(initialMineral+d.mineralSupply-d.mineralUptake-s.mineral[0])<1e-10);
  return {s,history,max,ms:performance.now()-t,forecast,uptake:d.mineralUptake,supply:d.mineralSupply};
 }
-const pilot=run(384,2,initialLocal(),.0001);rate=Math.max(.006,pilot.ms/768);
+const pilot=run(384,2,initialLocal(),.0001);rate=Math.max(.006,Math.min(.04,pilot.ms/768));
 const residents={},warmRates=[];
-for(const n of [384,768,1536])for(const h of [0,.001]){const a=run(n,100,initialLocal(),h);console.log(JSON.stringify({resident:n,h,mineral:a.s.mineral,end:a.history.at(-1),uptake:a.uptake,supply:a.supply,max:a.max,ms:a.ms,forecast:a.forecast}));if(h){residents[n]=a.s;warmRates.push(a.ms/(n*100));}}
+for(const n of [384,768,1536])for(const h of [0,.001]){if(process.env.RESOLUTION&&h===0&&n!==Number(process.env.RESOLUTION))continue;const a=run(n,100,initialLocal(),h);console.log(JSON.stringify({resident:n,h,mineral:a.s.mineral,end:a.history.at(-1),uptake:a.uptake,supply:a.supply,max:a.max,ms:a.ms,forecast:a.forecast}));warmRates.push(a.ms/(n*100));rate=Math.max(.006,...warmRates)*1.2;if(h)residents[n]=a.s;}
 rate=Math.max(...warmRates)*1.2;
 const factor=Math.min(.02,...Object.values(residents).map(s=>{const d=[0,0,0];for(const k of keys){d[0]+=s[k].body+s[k].reserve;d[1]+=.1*s[k].body;d[2]+=.01*s[k].body;}return Math.min(...d.map((v,i)=>v?s.mineral[i]/v:1))*.99;}));
 console.log(JSON.stringify({matchedIncrease:factor}));
-for(const n of [384,768,1536]){
+const stressResolutions=process.env.RESOLUTION?[Number(process.env.RESOLUTION)]:[384,768,1536];
+assert.ok(stressResolutions.every(n=>[384,768,1536].includes(n)));
+for(const n of stressResolutions){
  const control=run(n,50,residents[n],.001);
- for(const dry of [0,.5,1,2,3,5]){const a=run(n,50,residents[n],.001,dry,dry===0?factor:0);const end=a.history.at(-1),ref=control.history.at(-1),error=end.map((v,i)=>Math.abs(v-ref[i])/Math.max(1e-12,ref[i]));const diffs=a.history.map((v,i)=>Math.max(...v.map((x,j)=>Math.abs(x-control.history[i][j])/Math.max(1e-12,control.history[i][j]))));const recovery=Array.from({length:10},(_,i)=>i).find(i=>diffs.slice(i*60).every(x=>x<.05));console.log(JSON.stringify({recoveryYear:recovery===undefined?null:recovery*5,stress:n,dry,perturb:dry===0?factor:0,end,error,max:a.max,ms:a.ms,forecast:a.forecast}));}
+ for(const dry of process.env.STRESS_GROUP==='early'?[0,.5,1]:process.env.STRESS_GROUP==='late'?[2,3,5]:[0,.5,1,2,3,5]){const a=run(n,50,residents[n],.001,dry,dry===0?factor:0);const end=a.history.at(-1),ref=control.history.at(-1),error=end.map((v,i)=>Math.abs(v-ref[i])/Math.max(1e-12,ref[i]));const diffs=a.history.map((v,i)=>Math.max(...v.map((x,j)=>Math.abs(x-control.history[i][j])/Math.max(1e-12,control.history[i][j]))));const recovery=Array.from({length:10},(_,i)=>i).find(i=>diffs.slice(i*60).every(x=>x<.05));console.log(JSON.stringify({recoveryYear:recovery===undefined?null:recovery*5,stress:n,dry,perturb:dry===0?factor:0,end,error,max:a.max,ms:a.ms,forecast:a.forecast}));}
 }
 console.log(JSON.stringify({totalMs:performance.now()-start,budget}));

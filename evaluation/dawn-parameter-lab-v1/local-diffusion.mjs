@@ -19,10 +19,11 @@ const base={escapeScale:.0003,refugeFraction:.5,switchScale:2,carrionHalfSaturat
 const warm=initialLocal(),step=prepareLocalStepper(dt,[.2,.6],base);
 for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>budget)throw Error('warm budget');}
 const total=(ts,p)=>ts.reduce((a,s)=>localTotals(s).map((x,k)=>x+a[k]),transitTotals(p));
-const arms=process.env.GROUP==='diagnostic'?[['gross',.2,.05,'normal'],['gross',.2,.05,'noAllocation'],['gross',.2,0,'noAllocation'],['gross',.2,0,'instant']]:process.env.GROUP==='gross'?[['gross',.05],['gross',.2],['gross',1],['gross',.2,0]]:[['net',.05],['net',.2],['net',1],['resource',.2],['resource',1],['M3',0]];
+const diagnostic=[['gross',.2,.05,'normal'],['gross',.2,.05,'noAllocation'],['gross',.2,0,'noAllocation'],['gross',.2,0,'instant']];
+const arms=process.env.GROUP==='diagnostic-a'?diagnostic.slice(0,2):process.env.GROUP==='diagnostic-b'?diagnostic.slice(2):process.env.GROUP==='diagnostic'?diagnostic:process.env.GROUP==='gross'?[['gross',.05],['gross',.2],['gross',1],['gross',.2,0]]:[['net',.05],['net',.2],['net',1],['resource',.2],['resource',1],['M3',0]];
 for(const [mode,D,c=.05,variant='normal'] of arms){
  const ts=Array.from({length:3},()=>structuredClone(warm)),p=[],knowledge={},alloc={},logs={},diags=ts.map(()=>({})),edges=[[0,1],[1,2]],react=diags.map(diagnostic=>prepareLocalStepper(dt,[.2,.6],{...base,migrationFractions:alloc,diagnostic}));
- const before=total(ts,p),t=performance.now(),forecast=n===384?900:2300;
+ const before=total(ts,p),t=performance.now(),forecast=process.env.GROUP?.startsWith('diagnostic')?(n===384?1500:3500):(n===384?900:2300);
  if(t-start+forecast>budget)throw Error('forecast budget');
  let max=0,dry,flows,warn=false;
  for(let i=0;i<15*n;i++){

@@ -8,6 +8,14 @@ on:
   workflow_dispatch:
 jobs:
   local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [384, 768, 1536]
+        group: [early, late]
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      STRESS_GROUP: ${{ matrix.group }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
