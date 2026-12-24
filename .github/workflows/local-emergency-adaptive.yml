@@ -3,11 +3,17 @@ on:
   push:
     paths:
       - 'engine/src/models/dawn-lab-emergency-adaptive.mjs'
+      - 'engine/src/models/dawn-lab-local-food.mjs'
       - 'evaluation/dawn-parameter-lab-v1/local-emergency-adaptive.mjs'
       - '.github/workflows/local-emergency-adaptive.yml'
   workflow_dispatch:
 jobs:
   local:
+    strategy:
+      matrix:
+        resolution: [384, 768]
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
