@@ -6,8 +6,9 @@ export function oxygenMicrobialStep(s,supply,{dt,a,b,half=.001,tolerance=1e-8,mo
  const opts={dt,moisture,oxygenActivity,fixation};
  const pilot=microbial({...s,oxygen:Number.MAX_VALUE},opts);
  const guilds=pilot.allocation.allocations.filter(x=>'oxygen' in x.used).map(x=>({id:x.id,vmax:x.used.oxygen/dt,half}));
+ for(const x of pilot.growthAllocation.allocations)if('oxygen' in x.used)guilds.push({id:'growth:'+x.id,vmax:x.used.oxygen/dt,half});
  const predicted=oxygenCompetition({air:supply,water:s.oxygen},{dt,a,b,guilds,tolerance});
  const available=predicted.water+predicted.consumed;
- const z=microbial({...s,oxygen:available},{...opts,oxygenBudgets:predicted.used});
+ const z=microbial({...s,oxygen:available},{...opts,oxygenBudgets:predicted.used,growthOxygenBudgets:Object.fromEntries(Object.entries(predicted.used).filter(([k])=>k.startsWith('growth:')).map(([k,v])=>[k.slice(7),v]))});
  return {...z,supply:predicted.air,predicted,oxygenConsumed:available-z.state.oxygen};
 }
