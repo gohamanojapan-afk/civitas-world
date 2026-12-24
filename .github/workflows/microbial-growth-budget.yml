@@ -1,0 +1,37 @@
+name: Microbial growth budget
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-growth-budget.yml'
+      - 'engine/src/models/dawn-lab-microbial-*.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP+r.phosphate];};
+          let maxError=0,count=0;
+          for(const n of [96,192,384])for(const oxygen of [0,1])for(const carbon of [0,1])for(const phosphate of [0,.01]){
+            let s={resources:{oxygen,labileC:carbon,ammonium:.1,nitrite:.1,nitrate:.1,co2:.1,n2:0,phosphate},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:0,deadN:0,deadP:0};
+            const initial=total(s),growth=Object.fromEntries(names.map(k=>[k,0]));
+            for(let i=0;i<n;i++){
+              const m=autonomousSurvivalStep(s,{dt:1/n}),z=growthBudgetStep(m.state,{dt:1/n,maintenance:m.maintenance});s=z.state;
+              for(const k of names){growth[k]+=z.growth[k];if(m.maintenance.find(x=>x.id===k+':active').unmet>1e-15)assert.equal(z.growth[k],0);}
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxError<1e-10&&Object.values(s.resources).every(v=>v>=0&&Number.isFinite(v)));
+            }
+            if(!phosphate)assert.ok(Object.values(growth).every(v=>v===0));
+            if(oxygen&&carbon&&phosphate)assert.ok(Object.values(growth).every(v=>v>0));
+            if(!oxygen)assert.equal(growth.ammonia,0);
+            console.log(JSON.stringify({n,oxygen,carbon,phosphate,growth,maxError}));count++;
+          }
+          console.log(JSON.stringify({count,maxError}));
+          JS
