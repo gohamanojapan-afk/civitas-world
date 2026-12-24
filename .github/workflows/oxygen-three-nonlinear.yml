@@ -1,0 +1,35 @@
+name: Three reservoir nonlinear oxygen
+on:
+  push:
+    paths:
+      - '.github/workflows/oxygen-three-nonlinear.yml'
+      - 'engine/src/models/dawn-lab-oxygen-three-nonlinear.mjs'
+      - 'engine/src/models/dawn-lab-oxygen-three-reservoir.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {oxygenThreeCompetition as step} from './engine/src/models/dawn-lab-oxygen-three-nonlinear.mjs';
+          const guilds=[{id:'high',vmax:.002,half:.0001},{id:'low',vmax:.002,half:.002}];
+          let maxError=0,maxBalance=0;
+          for(const a of [0,.001,.01])for(const c of [0,1,365])for(const water of [0,.001,.01]){
+            const s={air:1,pore:0,water},opts={dt:1,a,b:1,c,d:1,guilds,tolerance:1e-8};
+            const z=step(s,opts);assert.deepEqual(z,step(s,{...opts,guilds:[...guilds].reverse()}));
+            let v=[1,0,water,0,0];const h=1/32768;
+            const f=([A,P,W])=>{const u=guilds.map(g=>g.vmax*W/(g.half+W));return [-a*A+P,a*A-(1+c)*P+W,c*P-W-u[0]-u[1],...u];};
+            const add=(x,y,k)=>x.map((q,i)=>q+k*y[i]);
+            for(let i=0;i<32768;i++){const k1=f(v),k2=f(add(v,k1,h/2)),k3=f(add(v,k2,h/2)),k4=f(add(v,k3,h));v=v.map((q,j)=>q+h*(k1[j]+2*k2[j]+2*k3[j]+k4[j])/6);}
+            const out=[z.air,z.pore,z.water,z.used.high,z.used.low];
+            const error=Math.max(...out.map((q,i)=>Math.abs(q-v[i]))),balance=Math.abs(out.reduce((x,y)=>x+y,0)-1-water);
+            assert.ok(out.every(q=>q>=0&&Number.isFinite(q)));assert.ok(error<5e-8&&balance<1e-10);
+            if(!water&&(!a||!c))assert.equal(z.used.high+z.used.low,0);
+            maxError=Math.max(maxError,error);maxBalance=Math.max(maxBalance,balance);
+            console.log(JSON.stringify({a,c,water,error,balance,evaluations:z.evaluations}));
+          }
+          console.log(JSON.stringify({conditions:27,maxError,maxBalance}));
+          JS
