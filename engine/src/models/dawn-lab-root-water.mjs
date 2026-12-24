@@ -6,7 +6,7 @@ export function rootHabitatAccess(reach,depth,soilDepth,fractureAccess){
  const rockPath=rockReach>0?fractureAccess*Math.exp(-Math.max(0,depth-reach)/.2):0;
  return Math.max(soilPath,rockPath);
 }
-export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null,hydrology=null,infiltrationMode='legacy',rootHabitat=null}){
+export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null,hydrology=null,infiltrationMode='legacy',rootHabitat=null,surfaceSources=null,rainSources=null}){
  const w=s.water;if(![dt,rain,surfaceCapacity,deepCapacity,percolation,demandRate,evaporationRate,transmission,waterHalf,energyRate,w.surface,w.deep,w.vapor,w.runoff].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('water inputs');
  if(transmission>1||waterHalf===0)throw RangeError('transmission');
  let surface=w.surface+rain,deep=w.deep,runoff=w.runoff;
@@ -39,6 +39,15 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  if(hydrology&&(![hydrology.surfaceElevation,hydrology.base,hydrology.yield,hydrology.capillaryRate,hydrology.capillaryLength].every(Number.isFinite)||hydrology.yield<=0||hydrology.capillaryRate<0||hydrology.capillaryLength<=0))throw RangeError('hydrology');
  const capillary=hydrology&&surfaceCapacity>0?Math.min(deep,Math.max(0,surfaceCapacity-surface),hydrology.capillaryRate*Math.exp(-depth()/hydrology.capillaryLength)*Math.max(0,1-surface/surfaceCapacity)*dt):0;deep-=capillary;surface+=capillary;
  const preUptakeSurface=surface;
+ // Last pathway tracer: well-mixed surface reservoir; capillary resets origin.
+ let sourceStock=null,sourceUptake=null,sourceEvaporation=null;
+ if(surfaceSources){
+  const keys=['rain','capillary','other'];
+  const input=rainSources??{rain,capillary:0,other:0};
+  if(Math.abs(keys.reduce((a,k)=>a+(surfaceSources[k]??0),0)-w.surface)>1e-10||Math.abs(keys.reduce((a,k)=>a+(input[k]??0),0)-rain)>1e-10)throw RangeError('source balance');
+  const before=w.surface+rain,remain=surface-capillary;
+  sourceStock=Object.fromEntries(keys.map(k=>[k,(before?(surfaceSources[k]??0)+(input[k]??0):0)*(before?remain/before:0)+(k==='capillary'?capillary:0)]));
+ }
  const potential=evaporationRate*transmission*dt;
  let evaporation=simultaneous?Math.min(potential,energyRate*transmission*dt)*surface/(surface+waterHalf):Math.min(surface,potential);
  if(!simultaneous)surface-=evaporation;
@@ -62,5 +71,6 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const residual=requests.map(q=>({...q,shallow:q.demand*scale,deepDemand:q.demand*(1-scale)*q.access}));
  const d=residual.reduce((a,b)=>a+b.deepDemand,0),ds=d?Math.min(1,deep/d):0,moisture={};let used=0,deepUsed=0;
  for(const q of residual){const v=q.deepDemand*ds;surface-=q.shallow;deep-=v;deepUsed+=v;used+=q.shallow+v;moisture[q.id]=q.demand?Math.min(1,(q.shallow+v)/q.demand):1;}
- return {state:{...s,...(rootRespiration?{resources:{...s.resources,co2:s.resources.co2+rootRespiration}}:{}),plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,rootRespiration,used,deepUsed,evaporation,capillary,infiltration,preUptakeSurface,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
+ if(sourceStock){const shallow=used-deepUsed;sourceUptake={};sourceEvaporation={};for(const k of Object.keys(sourceStock)){const fraction=preUptakeSurface?sourceStock[k]/preUptakeSurface:0;sourceUptake[k]=shallow*fraction;sourceEvaporation[k]=evaporation*fraction;sourceStock[k]=Math.max(0,sourceStock[k]-sourceUptake[k]-sourceEvaporation[k]);}}
+ return {sourceStock,sourceUptake,sourceEvaporation,state:{...s,...(rootRespiration?{resources:{...s.resources,co2:s.resources.co2+rootRespiration}}:{}),plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,rootRespiration,used,deepUsed,evaporation,capillary,infiltration,preUptakeSurface,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
 }
