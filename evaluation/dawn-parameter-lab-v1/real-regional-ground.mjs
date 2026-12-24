@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {loadFixedScenarioGeography} from '../../controller/prototype-simulation.mjs';
 import {auditHydroGeography} from '../../engine/src/models/dawn-lab-hydro-geography.mjs';
 import {regionalGeometry,regionalGroundStep} from '../../engine/src/models/dawn-lab-regional-geometry.mjs';
@@ -24,3 +24,9 @@ for(const n of [96,192,384]){
  results.push({n,depth:d,exchanged});console.log(JSON.stringify({n,summary,initial,rain,overflow,final:sum(d),error,relativeError,exchanged,min:Math.min(...Object.values(d)),max:Math.max(...Object.values(d))}));
 }
 for(let i=1;i<results.length;i++){const a=results[i-1],b=results[i];console.log(JSON.stringify({from:a.n,to:b.n,weightedDepthDifference:nodes.reduce((s,v)=>s+Math.abs(a.depth[v.id]-b.depth[v.id])*v.area,0)/nodes.reduce((s,v)=>s+v.area,0),exchangeRelativeDifference:Math.abs(a.exchanged-b.exchanged)/a.exchanged}));}
+
+const last=results.at(-1),features=rows.map(r=>({type:'Feature',geometry:{type:'Point',coordinates:[r.lon,r.lat]},properties:{id:r.id,storageDepthM:last.depth[r.id],waterTableDepthM:geometry[r.id].surfaceElevation-geometry[r.id].base-last.depth[r.id]/geometry[r.id].yield}}));
+await writeFile('regional-ground.geojson',JSON.stringify({type:'FeatureCollection',features}));
+const lo=Math.min(...features.map(f=>f.properties.storageDepthM)),hi=Math.max(...features.map(f=>f.properties.storageDepthM));
+const svg=features.map(f=>{const [x,y]=f.geometry.coordinates,t=(f.properties.storageDepthM-lo)/(hi-lo||1);return '<circle cx="'+((x+20)*14)+'" cy="'+((40-y)*14)+'" r="3" fill="hsl('+ (210-160*t)+',75%,45%)"><title>'+f.properties.id+' '+f.properties.storageDepthM.toFixed(5)+' m</title></circle>';}).join('');
+await writeFile('regional-ground.html','<!doctype html><meta charset="utf-8"><title>Groundwater storage</title><h1>457 tiles: simulated storage depth (m)</h1><p>'+lo.toFixed(5)+' to '+hi.toFixed(5)+'; blue low, yellow high. Provisional aquifer, not observations.</p><svg viewBox="0 0 1000 800" width="100%" xmlns="http://www.w3.org/2000/svg">'+svg+'</svg>');
