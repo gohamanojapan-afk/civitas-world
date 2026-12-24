@@ -162,6 +162,11 @@ U0〜U5は工程整理用の暫定ラベル。既存N1〜N5/W3/DCの試験・詳
 
 **再開順:** 汎用1タイルの共通台帳→標準人工地域I0〜I4＋O0（既存W3抽出・回帰）→I5/O1→実地理代表patchと独立類似patch/固定24/holdout→大きな457統合。粗い動植物・土壌・水/熱の機構開発は並行し、O2/O3まで完成を待たない。既存457文明目標と既存W3/DC・固定対照を維持。 
 
+
+### 2026-12-24 標準実験の初回実装
+[ideal-hydrology.mjs](evaluation/dawn-parameter-lab-v1/ideal-hydrology.mjs) を追加。既存 boundedLateral / terrainSpillStep / routeWaterStep / waterTransferStep を再利用。等水頭と異水頭、傾斜差、非等面積合流、有限の越流閾値、外部流出・有限海洋・海洋蒸発→大気→降水→河川還流の3対照。5年、96/384/1536 steps/year、全体水収支相対1e-10、主要河道量の384/1536差2%以内を試験。人工海洋初期1e7 m3、降水は直接流出とする簡易境界。閉鎖盆地は今回の水量範囲で越流しない高い有限sillによる近似で、無条件閉鎖ではない。地下水・盆地は単独試験で時間収束は未評価。河道の流向は既存固定下流・標高順、動的水面勾配・海面逆流・土壌蒸散・塩・熱は未結合。次は真の閉鎖境界、局所と接続の統合、勾配/距離依存と各過程の収束、25ノード試験。
+実装 [511b187](https://github.com/gohamanojapan-afk/civitas-world/commit/511b1875e17b9592b3c61208bcc0cc25d96f908c)、[CI 51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084) は記録時実行中。成功・観測校正を未確認。
+
 ## 6. 並行観測・校正（待ちによる開発停止を避ける）
 ESA CCI Biomass v7（地上木質C）、MOD17A3HGF v6.1 NPP、MOD15A2H v6.1 LAI、MOD44B v6.1 被覆率。2020年を暫定共通年→複数年、現代の農地/自然植生・観測時期・土地割合・単位/モデルscopeの整合。
 最新 [観測CI 51549594631](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51549594631) は成功。人工部分画素、符号付きNPP・欠測・水域除外・MOD17 scale/QC合格。CMRで主開発6の2020年granuleメタデータを取得（5固有granule、認証未設定）。HDF本体/Pixelsは未取得、実観測比較 0件。CMR検索結果を実測値と呼ばない。
