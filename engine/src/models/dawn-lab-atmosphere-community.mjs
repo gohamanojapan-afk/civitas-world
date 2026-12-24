@@ -1,3 +1,4 @@
+import {nitrogenFixationStep} from './dawn-lab-nitrogen-fixation.mjs';
 import {rootCarbonStep} from './dawn-lab-root-carbon.mjs';
 import {microbialCommunityStep} from './dawn-lab-microbial-community.mjs';
 import {soilGasStep} from './dawn-lab-soil-gas.mjs';
@@ -5,7 +6,7 @@ import {poolNames} from './dawn-lab-organic-pools.mjs';
 const cMass=12.011/44.0095,oPerC=31.9988/12.011;
 // Single 1 m2 column. Air and soil gas kg; biotic stocks kg elemental / m2.
 // Photosynthesis/plant maintenance use aboveground air; microbes use soil gas.
-export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true}){
+export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFraction=.2,exchange=true,fixation=true}){
  if(geometry.area!==1)throw RangeError('unit column required');
  const totals=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return {C:x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2)*cMass,N:x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2,P:x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate};};
  const before=totals(s),b=s.bio;
@@ -21,9 +22,19 @@ export function atmosphereCommunityStep(s,{dt,assimilation,geometry,exudateFract
  pools.structural.C+=death;pools.structural.N+=death*.025;pools.structural.P+=death*.002;pools.labile.C+=reserveDeath;
  if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
  const micro=microbialCommunityStep({...b,plant:p.plant-death,reserve:p.reserve-reserveDeath,pools,ammonium:p.ammonium,nitrate:p.nitrate,phosphate:p.phosphate,co2:soil.CO2*cMass,oxygen:soil.O2,atmosphere:soil.N2},{dt,moisture:geometry.saturation});
- const {co2,oxygen,atmosphere,...bio}=micro.state;
+ let {co2,oxygen,atmosphere,...bio}=micro.state;
+ let fixed=0;
+ if(fixation&&bio.biomass.fixer!==undefined){
+  const l=bio.pools.labile;
+  const z=nitrogenFixationStep({n2:atmosphere,labileC:l.C,co2,oxygen,ammonium:bio.ammonium,phosphate:bio.phosphate,biomass:bio.biomass.fixer,deadC:0,deadN:0,deadP:0},{dt,moisture:geometry.saturation});
+  const q=z.state;fixed=z.fixed;
+  // Carbon-only uptake represents selective consumption of labile carbohydrates.
+  l.C=q.labileC+q.deadC;l.N+=q.deadN;l.P+=q.deadP;
+  bio.biomass.fixer=q.biomass;bio.ammonium=q.ammonium;bio.phosphate=q.phosphate;
+  co2=q.co2;oxygen=q.oxygen;atmosphere=q.n2;
+ }
  soil={...soil,CO2:co2/cMass,O2:oxygen,N2:atmosphere};
  if(exchange){const z=soilGasStep(air,[soil],[geometry],{dt:dt/2});air=z.atmosphere;soil=z.locals[0];}
  const state={air,soil,bio},after=totals(state);
- return {state,root,flux:micro.flux,residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
+ return {state,root,flux:{...micro.flux,fixation:fixed},residual:Object.fromEntries(['C','N','P'].map(k=>[k,before[k]-after[k]]))};
 }
