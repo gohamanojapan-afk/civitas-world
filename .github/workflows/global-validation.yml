@@ -4,6 +4,7 @@ on:
     paths:
       - 'evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs'
       - 'evaluation/dawn-parameter-lab-v1/global-microbial-screen.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/global-seasonal-screen.mjs'
       - '.github/workflows/global-validation.yml'
   workflow_dispatch:
 jobs:
@@ -16,6 +17,7 @@ jobs:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs
       - run: node evaluation/dawn-parameter-lab-v1/global-microbial-screen.mjs
+      - run: node evaluation/dawn-parameter-lab-v1/global-seasonal-screen.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
