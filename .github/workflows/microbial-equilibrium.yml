@@ -1,0 +1,34 @@
+name: Microbial equilibrium diagnostic
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-equilibrium.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
+          const total=s=>{const b=biomass(s),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP+r.phosphate];};
+          for(const n of [96,192])for(const flux of [0,.03])for(const seed of [.001,.01]){
+            let s={resources:{oxygen:.1,labileC:.03,ammonium:.03,nitrite:0,nitrate:.03,co2:.1,n2:0,phosphate:.003},guilds:Object.fromEntries(names.map(k=>[k,{active:seed,dormant:0}])),deadC:.03,deadN:.003,deadP:.0003};
+            const initial=total(s);let maxError=0,annual=[];
+            for(let i=0;i<20*n;i++){
+              s.resources.labileC+=flux/n;
+              s.resources.oxygen+=flux*4/n;
+              const h=necromassStep(s,{dt:1/n}),m=autonomousSurvivalStep(h.state,{dt:1/n}),g=growthBudgetStep(m.state,{dt:1/n,maintenance:m.maintenance});s=g.state;
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j]-(j===0?flux*(i+1)/n:0))));
+              assert.ok(maxError<1e-9&&Object.values(s.resources).every(v=>Number.isFinite(v)&&v>=0));
+              if((i+1)%n===0)annual.push(biomass(s));
+            }
+            console.log(JSON.stringify({n,flux,seed,annual,guilds:s.guilds,resources:s.resources,maxError}));
+          }
+          JS
