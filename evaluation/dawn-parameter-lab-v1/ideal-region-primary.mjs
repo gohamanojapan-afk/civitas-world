@@ -85,3 +85,8 @@ for(const [arm,extra] of [['no-feeding',{landGrazing:false,waterGrazing:false}],
  const z=run('mixed','both',arm==='fine'?384:96,true,options);
  console.log(JSON.stringify({collapseDiagnosis:arm,history:z.history,foodFlux:z.foodFlux,groups:z.groups,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
 }
+
+for(const scenario of ['mixed','independent-layout']){
+ const z=run(scenario,'both',96,true,{years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true,scavengers:true,migration:true,intakeCap:true});
+ console.log(JSON.stringify({intakeDiagnosis:scenario,history:z.history,foodFlux:z.foodFlux,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
+}
