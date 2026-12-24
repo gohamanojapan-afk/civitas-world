@@ -22,7 +22,7 @@ const total=s=>{const p=s.plants.p,r=s.resources,b=Object.values(s.guilds).reduc
 
 import {habitatTransport} from '../../engine/src/models/dawn-lab-microbial-habitat-transport.mjs';
 const cases=['deepWetLowMetabolismDormancyMobile'];
-const climates=['freeze','energy','energySoil','energySoilDemand','energySoilMaintenance','energySoilCombined'];
+const climates=['freeze','energy','energySoil','energySoilDemand','energySoilMaintenance','energySoilCombined','energySoilTurnover'];
 const soilMode=m=>m.startsWith('energySoil');
 const test={resources:{labileC:1,ammonium:1,nitrite:0,nitrate:0,phosphate:1},guilds:{decomposer:{active:1,dormant:0}}};
 const empty={resources:{labileC:0,ammonium:0,nitrite:0,nitrate:0,phosphate:0},guilds:{decomposer:{active:0,dormant:0}}};
@@ -44,7 +44,7 @@ for(const n of [192,384])for(const r of chosen)for(const mode of cases)for(const
  if(mode==='moreN'){base.resources.ammonium+=.003;base.resources.n2-=.003;}if(mode==='moreP'){base.resources.phosphate+=base.deadP;base.deadP=0;}if(mode==='moreC'){base.resources.labileC+=.01;base.deadC-=.01;}let s={...split(base,deep?.8:1),water:{surface:.02,deep:.3,runoff:0,vapor:0}},sub=deep?split(base,.2):null;
  // All plants remain at surface; only microbial and chemical inventories are partitioned.
  if(deep){s.plants=base.plants;sub.plants={p:Object.fromEntries(Object.keys(base.plants.p).map(k=>[k,0]))};}
- const totals=()=>total(s).map((v,k)=>v+(sub?total(sub)[k]:0)),initial=totals();let rain=0,err=0,werr=0,downC=0,upC=0,snow=0,ice=0,frozenSteps=0,temperature=20,evap=0,uptake=0,deepUptake=0,infiltration=0,capillary=0,assimilationTotal=0,respirationTotal=0,originalDemand=0;
+ const totals=()=>total(s).map((v,k)=>v+(sub?total(sub)[k]:0)),initial=totals();let rain=0,err=0,werr=0,downC=0,upC=0,snow=0,ice=0,frozenSteps=0,temperature=20,evap=0,uptake=0,deepUptake=0,infiltration=0,capillary=0,assimilationTotal=0,respirationTotal=0,originalDemand=0,plantGrowth=0,plantLitter=0,unpaidMaintenance=0;
  const soil=r.soil?.soil??{},validSoil=Number.isFinite(soil.sandPercent)&&Number.isFinite(soil.clayPercent);
  const capacity=soilMode(climateMode)&&validSoil?.1*Math.max(.4,Math.min(1.5,1.2-.01*soil.sandPercent+.005*soil.clayPercent)):.1;
  const drainage=soilMode(climateMode)&&validSoil?Math.max(.5,Math.min(4,.5+.04*soil.sandPercent)):1;
@@ -73,11 +73,21 @@ for(const n of [192,384])for(const r of chosen)for(const mode of cases)for(const
   const factor=climateMode==='freeze'?1:Math.max(.05,Math.min(4,ra/25*Math.max(0,temperature+5)/25));
   const before=s.water;const z=rootWaterStep(s,{dt,rain:input,traits:{p:{rootTarget:.4}},surfaceCapacity:capacity,deepCapacity:g.deepCapacity,percolation:drainage,demandRate:4,evaporationRate:.5*factor,energyRate:2*factor,transmission:.7,simultaneous:true,infiltrationMode:'bounded',hydrology:{...g,capillaryRate:.1,capillaryLength:.5}});
   evap+=z.evaporation;uptake+=z.used;deepUptake+=z.deepUsed;infiltration+=z.infiltration;capillary+=z.capillary;
-  s=z.state;const p=s.plants.p;const demand=4*p.carbon*dt;originalDemand+=demand;const actualMoisture=demand?Math.min(1,z.used/demand):0;const demandMode=['energySoilDemand','energySoilCombined'].includes(climateMode);const assimilation=Math.min(s.resources.co2,p.carbon*.8*dt*(demandMode?actualMoisture:z.moisture.p)*(climateMode==='thermal'||climateMode!=='uniform'?Math.max(0,Math.min(1,temperature/20)):1));s.resources={...s.resources,co2:s.resources.co2-assimilation,oxygen:.003};p.reserveC+=assimilation;assimilationTotal+=assimilation;
-  if(['energySoilMaintenance','energySoilCombined'].includes(climateMode)){
+  s=z.state;const p=s.plants.p;const demand=4*p.carbon*dt;originalDemand+=demand;const actualMoisture=demand?Math.min(1,z.used/demand):0;const demandMode=['energySoilDemand','energySoilCombined','energySoilTurnover'].includes(climateMode);const assimilation=Math.min(s.resources.co2,p.carbon*.8*dt*(demandMode?actualMoisture:z.moisture.p)*(climateMode==='thermal'||climateMode!=='uniform'?Math.max(0,Math.min(1,temperature/20)):1));s.resources={...s.resources,co2:s.resources.co2-assimilation,oxygen:.003};p.reserveC+=assimilation;assimilationTotal+=assimilation;
+  if(['energySoilMaintenance','energySoilCombined','energySoilTurnover'].includes(climateMode)){
    // Provisional annual maintenance rate, common across all regions; carbon returned to CO2.
    const need=.2*(p.carbon+(p.rootC??0)+(p.supportC??0))*dt*Math.min(3,Math.pow(2,(temperature-20)/10));
-   const paid=Math.min(p.reserveC,need);p.reserveC-=paid;s.resources.co2+=paid;respirationTotal+=paid;
+   const paid=Math.min(p.reserveC,need);p.reserveC-=paid;s.resources.co2+=paid;respirationTotal+=paid;unpaidMaintenance+=need-paid;
+   if(climateMode==='energySoilTurnover'){
+    // Common provisional allocation and turnover; no regional targets.
+    const structural=p.carbon+(p.rootC??0)+(p.supportC??0);
+    const lossFraction=-Math.expm1(-(.15+2*(need?1-paid/need:0))*dt);
+    const loss=structural*lossFraction;
+    for(const k of ['carbon','rootC','supportC','nitrogen','phosphorus']){const v=(p[k]??0)*lossFraction;p[k]=(p[k]??0)-v;if(k==='nitrogen')s.deadN+=v;else if(k==='phosphorus')s.deadP+=v;else s.deadC+=v;}
+    plantLitter+=loss;
+    const growth=Math.min(p.reserveC*.5*dt,s.resources.ammonium/.05,s.resources.phosphate/.005);
+    p.reserveC-=growth;p.carbon+=growth;p.nitrogen+=growth*.05;p.phosphorus+=growth*.005;s.resources.ammonium-=growth*.05;s.resources.phosphate-=growth*.005;plantGrowth+=growth;
+   }
   }
   const moisture=mode==='wetActivity'?1:Math.min(1,(mode==='postWater'?s.water.surface:z.preUptakeSurface)/.05);
   if(sub&&(mode.endsWith('Solute')||mode.endsWith('Mobile'))){
@@ -88,5 +98,5 @@ for(const n of [192,384])for(const r of chosen)for(const mode of cases)for(const
   if(sub){sub.resources.oxygen=.0003;sub=biology(sub,mode.includes('Wet')?(s.water.deep>0?1:0):Math.min(1,s.water.deep/g.deepCapacity),true);}
   err=Math.max(err,...totals().map((v,k)=>Math.abs(v-initial[k])));werr=Math.max(werr,Math.abs(Object.values(s.water).reduce((a,v)=>a+v,0) +snow+ice-.32-rain));
  }
- assert.ok(err<1e-10&&werr<1e-10);console.log(JSON.stringify({n,region:r.region,role:r.role,climateMode,id:r.id,rain:r.climate.annualPrecipitationMm,mode,biomass:biomass(s)+(sub?biomass(sub):0),deep:sub?biomass(sub):0,litter:s.deadC+(sub?.deadC??0),flux,err,werr,downC,upC,snow,ice,frozenSteps,water:s.water,evap,uptake,deepUptake,infiltration,capillary,validSoil,soil,capacity,drainage,precipTotal:rain,assimilationTotal,respirationTotal,originalDemand,plant:s.plants.p.carbon+s.plants.p.reserveC+(s.plants.p.rootC??0)+(s.plants.p.supportC??0)}));
+ assert.ok(err<1e-10&&werr<1e-10);console.log(JSON.stringify({n,region:r.region,role:r.role,climateMode,id:r.id,rain:r.climate.annualPrecipitationMm,mode,biomass:biomass(s)+(sub?biomass(sub):0),deep:sub?biomass(sub):0,litter:s.deadC+(sub?.deadC??0),flux,err,werr,downC,upC,snow,ice,frozenSteps,water:s.water,evap,uptake,deepUptake,infiltration,capillary,validSoil,soil,capacity,drainage,precipTotal:rain,assimilationTotal,respirationTotal,originalDemand,plantGrowth,plantLitter,unpaidMaintenance,plant:s.plants.p.carbon+s.plants.p.reserveC+(s.plants.p.rootC??0)+(s.plants.p.supportC??0)}));
 }
