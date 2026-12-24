@@ -9,9 +9,12 @@ export function oxygenThreeCompetition(s,{dt,a,b,c,d,guilds,tolerance=1e-8,maxDe
  const join=(l,r)=>({...r,used:l.used.map((v,i)=>v+r.used[i])});
  const solve=(x,h,tol,depth)=>{
   const coarse=trial(x,h),l=trial(x,h/2),fine=join(l,trial(l,h/2));
-  const error=Math.max(...['air','pore','water'].map(k=>Math.abs(coarse[k]-fine[k])),...fine.used.map((v,i)=>Math.abs(v-coarse.used[i])));
+  // Air is the conserved complement of the small reservoirs and cumulative sinks.
+  // Comparing its large absolute stock directly amplifies floating-point cancellation.
+  const delta=[fine.pore-coarse.pore,fine.water-coarse.water,...fine.used.map((v,i)=>v-coarse.used[i])];
+  const error=Math.max(Math.abs(delta.reduce((u,v)=>u+v,0)),...delta.map(Math.abs));
   if(error<=tol)return fine;
-  if(depth>=maxDepth)throw RangeError('oxygen tolerance not reached');
+  if(depth>=maxDepth)throw RangeError(`oxygen tolerance not reached: error=${error}, tolerance=${tol}, dt=${h}, air=${x.air}, pore=${x.pore}, water=${x.water}`);
   const left=solve(x,h/2,tol/2,depth+1);return join(left,solve(left,h/2,tol/2,depth+1));
  };
  const z=solve(s,dt,tolerance,0);
