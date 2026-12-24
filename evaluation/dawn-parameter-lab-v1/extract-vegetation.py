@@ -11,7 +11,7 @@ from shapely.geometry import Polygon,box
 from shapely.ops import transform
 from pyproj import Transformer
 
-def extract(ds,mask,poly):
+def extract(ds,mask,poly,signed=False):
     assert ds.crs==mask.crs and ds.transform==mask.transform and ds.shape==mask.shape
     assert ds.crs.is_projected and ds.transform.b==ds.transform.d==0
     w=from_bounds(*poly.bounds,transform=ds.transform).round_offsets().round_lengths()
@@ -25,7 +25,7 @@ def extract(ds,mask,poly):
         x,y=tr*(j,i); X,Y=tr*(j+1,i+1)
         a=poly.intersection(box(min(x,X),min(y,Y),max(x,X),max(y,Y))).area
         total+=a
-        if not np.ma.is_masked(v[i,j]) and np.isfinite(v[i,j]) and v[i,j]>=0:
+        if not np.ma.is_masked(v[i,j]) and np.isfinite(v[i,j]) and (signed or v[i,j]>=0):
             valid+=a;weighted+=a*float(v[i,j])
     return weighted/valid if valid else None,valid,total
 
@@ -49,7 +49,7 @@ def main():
                 if not a.global_cohort and r['role']!='primary':continue
                 ring=r['ring']; assert all(isinstance(x,list) and len(x)==2 for x in ring)
                 poly=transform(project,Polygon(ring)); assert poly.is_valid and poly.area>0
-                try: value,valid,total=extract(ds,mask,poly)
+                try: value,valid,total=extract(ds,mask,poly,e['metric']=='npp')
                 except rasterio.errors.WindowError: continue
                 expected=poly.area*r['landFraction']
                 coverage=min(1,valid/expected) if expected else 0
