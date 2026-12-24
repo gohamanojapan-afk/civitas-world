@@ -60,3 +60,10 @@ for(const scenario of ['mixed','independent-layout']){
  assert.deepEqual(a.initialTotal,b.initialTotal);assert.equal(a.riparianFood,0);assert.ok(b.riparianFood>0);
  console.log(JSON.stringify({riparianPilot:scenario,food:b.riparianFood,maxCNP:b.maxGlobal,water:b.waterError,control:a.foodFlux,connected:b.foodFlux}));
 }
+
+for(const scenario of ['mixed','independent-layout']){
+ const options={years:3,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true};
+ const a=run(scenario,'both',96,true,options),b=run(scenario,'both',96,true,{...options,scavengers:true});
+ assert.ok(a.initialTotal.every((v,j)=>Math.abs(v-b.initialTotal[j])<1e-12*v));assert.equal(a.scavengerFood,0);assert.ok(b.scavengerFood>0);
+ console.log(JSON.stringify({scavengerPilot:scenario,food:b.scavengerFood,maxCNP:b.maxGlobal,water:b.waterError,controlLitter:a.groups,connectedLitter:b.groups}));
+}
