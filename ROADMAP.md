@@ -165,7 +165,7 @@ U0〜U5は工程整理用の暫定ラベル。既存N1〜N5/W3/DCの試験・詳
 
 ### 2026-12-24 標準実験の初回実装
 [ideal-hydrology.mjs](evaluation/dawn-parameter-lab-v1/ideal-hydrology.mjs) を追加。既存 boundedLateral / terrainSpillStep / routeWaterStep / waterTransferStep を再利用。等水頭と異水頭、傾斜差、非等面積合流、有限の越流閾値、外部流出・有限海洋・海洋蒸発→大気→降水→河川還流の3対照。5年、96/384/1536 steps/year、全体水収支相対1e-10、主要河道量の384/1536差2%以内を試験。人工海洋初期1e7 m3、降水は直接流出とする簡易境界。閉鎖盆地は今回の水量範囲で越流しない高い有限sillによる近似で、無条件閉鎖ではない。地下水・盆地は単独試験で時間収束は未評価。河道の流向は既存固定下流・標高順、動的水面勾配・海面逆流・土壌蒸散・塩・熱は未結合。次は真の閉鎖境界、局所と接続の統合、勾配/距離依存と各過程の収束、25ノード試験。
-実装 [511b187](https://github.com/gohamanojapan-afk/civitas-world/commit/511b1875e17b9592b3c61208bcc0cc25d96f908c)、[CI 51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084) は記録時実行中。成功・観測校正を未確認。
+実装 [511b187](https://github.com/gohamanojapan-afk/civitas-world/commit/511b1875e17b9592b3c61208bcc0cc25d96f908c)、[CI 51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084) は完了・成功。9条件、最大絶対水収支誤差1.062e-7 m3。384/1536主要量差最大約0.0342%。1536閉循環の最終海洋8889111.594、大気444187.595、河道666700.811 m3、合計1e7 m3。累積海洋蒸発4528531.692、降水4084344.097、河口流出3417643.286 m3。等水頭移送0、異水頭432332.358 m3、緩/急傾斜18126.925/72507.699 m3。観測校正は未実施。
 
 ## 6. 並行観測・校正（待ちによる開発停止を避ける）
 ESA CCI Biomass v7（地上木質C）、MOD17A3HGF v6.1 NPP、MOD15A2H v6.1 LAI、MOD44B v6.1 被覆率。2020年を暫定共通年→複数年、現代の農地/自然植生・観測時期・土地割合・単位/モデルscopeの整合。
