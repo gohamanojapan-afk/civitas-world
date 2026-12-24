@@ -1,0 +1,40 @@
+name: Microbial survival community
+on:
+  push:
+    paths:
+      - '.github/workflows/microbial-survival-community.yml'
+      - 'engine/src/models/dawn-lab-microbial-survival-community.mjs'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-community.mjs'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {survivalCommunityStep as step} from './engine/src/models/dawn-lab-microbial-survival-community.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const biomass=s=>Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0);
+          const total=s=>{const b=biomass(s),r=s.resources;return [b+s.deadC+r.labileC+r.co2,b*.1+s.deadN+r.ammonium+r.nitrite+r.nitrate+r.n2,b*.01+s.deadP];};
+          let maxError=0;
+          for(const n of [96,192,384])for(const oxygen of [0,1])for(const carbon of [0,1])for(const enterRate of [0,4]){
+            let s={resources:{oxygen,labileC:carbon,ammonium:.1,nitrite:.1,nitrate:.1,co2:0,n2:0},guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:0,deadN:0,deadP:0};
+            const initial=total(s);
+            for(let i=0;i<7*n;i++){
+              const stress=Object.fromEntries(names.map(k=>[k,i>=n&&i<6*n?(k==='denitrifier'?0:1):0]));
+              const opts={dt:1/n,stress,enterRate};
+              const z=step(s,opts);
+              if(i===0)assert.deepEqual(z,step({...s,guilds:Object.fromEntries(Object.entries(s.guilds).reverse())},opts));
+              s=z.state;
+              maxError=Math.max(maxError,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxError<1e-10&&Object.values(s.resources).every(v=>v>=0&&Number.isFinite(v))&&Object.values(s.guilds).every(g=>g.active>=0&&g.dormant>=0));
+            }
+            if(!oxygen&&carbon)assert.ok(s.guilds.denitrifier.active>s.guilds.decomposer.active);
+            console.log(JSON.stringify({n,oxygen,carbon,enterRate,guilds:s.guilds,maxError}));
+          }
+          console.log(JSON.stringify({conditions:24,maxError}));
+          JS
