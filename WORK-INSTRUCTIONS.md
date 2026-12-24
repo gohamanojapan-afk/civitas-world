@@ -14,3 +14,9 @@ Start each resumed development session with ROADMAP.md (consolidated master) and
 
 ## Discussion and solution register (2026-12-25)
 At every resumed development session, also read DEVELOPMENT-KNOWLEDGE.md and search by symptom and DC/W3 identifiers before duplicating any investigation. Follow its links to source code, experiment reports and CI; check compatibility of units, boundaries, resolution and evidence level before reuse. Maintain stable symptom IDs, append new verified findings and unsuccessful alternatives, explicit conditions, quantitative effects, commit/CI links and unresolved limits after each substantive experiment. Do not replace older evidence, confuse old CI with new integration, or turn chat-only recollections into verified results. The master ROADMAP remains the authority for sequence and approved scope. Keep existing geographic holdouts and frozen controls.
+
+
+## 計算予算・段階検証（2026-12-25）
+新機構は単一反応→1タイル→2–5タイル→25→457→全球/長期。各段階で実測時間・反応回数・メモリを評価し、詳細参照を保持したまま等価な要素集約・解析解・粗視化を比較する。保存則、過渡応答、絶滅/回復、振動、独立対照・固定holdoutを維持。主要連続量5%は暫定目安、現象別基準を事前設定。予想時間1.5倍で診断、2倍で原則停止し最後の正常状態・進捗・残差・計算回数を可能な範囲で保存、最小再現から原因を調べる。単純なtimeout延長は禁止。
+CI 51666460903/51666678471は15分の実行枠付近でcancelled、ログにoperation canceled。旧条件の再実行だけで約10–11分を消費、新規再生試験に到達せず。混在10年基準/アクセス/競合/併用/細刻みの年10植生 kgC 962762/970466/944387/955068/894116、草食3669.74/3692.37/4208.80/4254.39/4171.37、肉食440.86/438.89/444.72/430.02/430.64。併用の植生粗細差6.82%（細基準）、魚は改善なし。部分ログでありCI全体成功ではない。
+10fc7e3,fac3ecb: 局所pulseを先頭に移しpush時は30秒の予算、旧全条件は--longと手動workflow_dispatchで保持。長期枠30分は暫定、次回は個別条件分割・進捗/チェックポイント・プロファイルを追加し、長期実験を再実行する前に局所CIを確認。モデル係数・holdout変更なし。今回CI構成のみ、公開ゲーム変更なし。
