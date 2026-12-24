@@ -6,7 +6,7 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const spill=Math.max(0,surface-surfaceCapacity);surface-=spill;runoff+=spill;
  const depth=()=>hydrology?Math.max(0,hydrology.surfaceElevation-hydrology.base-deep/hydrology.yield):0;
  if(hydrology&&(![hydrology.surfaceElevation,hydrology.base,hydrology.yield,hydrology.capillaryRate,hydrology.capillaryLength].every(Number.isFinite)||hydrology.yield<=0||hydrology.capillaryRate<0||hydrology.capillaryLength<=0))throw RangeError('hydrology');
- const capillary=hydrology?Math.min(deep,Math.max(0,surfaceCapacity-surface),hydrology.capillaryRate*Math.exp(-depth()/hydrology.capillaryLength)*Math.max(0,1-surface/surfaceCapacity)*dt):0;deep-=capillary;surface+=capillary;
+ const capillary=hydrology&&surfaceCapacity>0?Math.min(deep,Math.max(0,surfaceCapacity-surface),hydrology.capillaryRate*Math.exp(-depth()/hydrology.capillaryLength)*Math.max(0,1-surface/surfaceCapacity)*dt):0;deep-=capillary;surface+=capillary;
  const potential=evaporationRate*transmission*dt;
  let evaporation=simultaneous?Math.min(potential,energyRate*transmission*dt)*surface/(surface+waterHalf):Math.min(surface,potential);
  if(!simultaneous)surface-=evaporation;
@@ -24,7 +24,7 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const sum=requests.reduce((a,b)=>a+b.demand,0)+(simultaneous?evaporation:0),scale=sum?Math.min(1,surface/sum):0;
  if(simultaneous){evaporation*=scale;surface-=evaporation;}
  const residual=requests.map(q=>({...q,shallow:q.demand*scale,deepDemand:q.demand*(1-scale)*q.access}));
- const d=residual.reduce((a,b)=>a+b.deepDemand,0),ds=d?Math.min(1,deep/d):0,moisture={};let used=0;
- for(const q of residual){const v=q.deepDemand*ds;surface-=q.shallow;deep-=v;used+=q.shallow+v;moisture[q.id]=q.demand?Math.min(1,(q.shallow+v)/q.demand):1;}
- return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,evaporation,capillary,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
+ const d=residual.reduce((a,b)=>a+b.deepDemand,0),ds=d?Math.min(1,deep/d):0,moisture={};let used=0,deepUsed=0;
+ for(const q of residual){const v=q.deepDemand*ds;surface-=q.shallow;deep-=v;deepUsed+=v;used+=q.shallow+v;moisture[q.id]=q.demand?Math.min(1,(q.shallow+v)/q.demand):1;}
+ return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,deepUsed,evaporation,capillary,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
 }
