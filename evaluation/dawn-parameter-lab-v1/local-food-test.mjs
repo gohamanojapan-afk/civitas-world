@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {initialLocal,localTotals,localStep} from '../../engine/src/models/dawn-lab-local-food.mjs';
 import {performance} from 'node:perf_hooks';
-const predictionMs=500,budgetMs=1000,start=performance.now();
+const predictionMs=750,budgetMs=1500,start=performance.now();
 let last=null,warning=false;
 function guard(now=performance.now()){
  const elapsed=now-start;
@@ -12,7 +12,7 @@ function run(n,reduced,scenario,options={}){
  const s=initialLocal(reduced),initial=localTotals(s),t=performance.now(),history=[];let max=0;
  for(let i=0;i<2*n;i++){
   const wet=scenario==='drought'&&i>=n/2&&i<n?0:1;
-  localStep(s,1/n,wet,options);
+  localStep(s,1/n,wet,options.afterDrought?(i<n?{}:options.afterDrought):options);
   const totals=localTotals(s);max=Math.max(max,...totals.map((v,k)=>Math.abs(v-initial[k])));
   assert.ok(max<1e-12);
   for(const v of [s.plants.p.carbon,s.plants.p.rootC,s.plants.p.seedC,s.plants.p.nitrogen,s.plants.p.phosphorus,...s.carcass,...s.litter.flat(),...s.mineral,...[s.grazer,s.predator,s.scavenger].flatMap(a=>[a.body,a.reserve])])assert.ok(Number.isFinite(v)&&v>=-1e-14);
@@ -46,4 +46,27 @@ for(const scenario of ['normal','drought']){
  const difference=scaledError(reduced.history,detailed.history),convergence=scaledError(detailed.history,fine.history);
  console.log(JSON.stringify({heterogeneous:scenario,difference,convergence,accepted:Math.max(...difference)<.05&&Math.max(...convergence)<.05,detailMs:detailed.ms,reducedMs:reduced.ms,max:Math.max(detailed.max,reduced.max,fine.max)}));
 }
+const base=run(384,true,'drought');
+for(const [arm,opts] of [['off',{predation:false}],['escape',{escapeScale:.0003}],['refuge',{refugeFraction:.5}],['switch',{switchScale:2}]]){
+ const diagnostic={},z=run(384,true,'drought',{afterDrought:{...opts,diagnostic}}),fine=run(768,true,'drought',{afterDrought:opts});
+ assert.deepEqual(z.history.slice(0,4),base.history.slice(0,4));
+ const convergence=Math.max(...scaledError(z.history,fine.history));assert.ok(convergence<.05);
+ console.log(JSON.stringify({postDrought:arm,history:z.history,diagnostic,convergence,max:z.max,ms:z.ms}));
+}
+// Exact closed pulse and constant-input solutions; no ecosystem stepping.
+const stock=(k,t,input)=>Math.exp(-k*t)+input*(-Math.expm1(-k*t))/k;
+for(const input of [0,.1]){
+ let max=0,rows=[];
+ for(let t=0;t<=300;t+=.25){
+  const d=.6*stock(.2,t,input)+.4*stock(.6,t,input),r=stock(.4,t,input),released=1+input*t-d,rr=1+input*t-r;
+  assert.ok(d>=0&&r>=0&&released>=-1e-12&&rr>=-1e-12);
+  for(const ratio of [1,.1,.01])assert.ok(Math.abs((d+released)*ratio-(1+input*t)*ratio)<1e-12);
+  max=Math.max(max,Math.abs(d-r));
+  if([1,5,10,100,300].includes(t))rows.push({t,d,r,relative:Math.abs(d-r)/d,released,rr});
+ }
+ console.log(JSON.stringify({analytic:input,maxInitialNormalized:max,rows}));
+}
+const timings=[[],[]];for(let i=0;i<8;i++){for(const reduced of (i%2?[true,false]:[false,true])){const z=run(384,reduced,'drought',{litterRates:reduced?[.4]:[.2,.6]});timings[+reduced].push(z.ms);}}
+const median=a=>{a=[...a].sort((x,y)=>x-y);return (a[3]+a[4])/2;};
+console.log(JSON.stringify({benchmark:timings,median:timings.map(median)}));
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
