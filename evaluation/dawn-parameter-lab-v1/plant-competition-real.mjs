@@ -5,10 +5,10 @@ const cp=JSON.parse(readFileSync(new URL('normal-history-y4-checkpoint.json',imp
 const [rate,, ,allRows,allLinks]=JSON.parse(cp.config);
 // Optional local isolated-tile regression; full 457 remains the default.
 const local=process.argv[17]==='nile-sample';
-const ids=new Set(['hex:25888','hex:25887','hex:25793','hex:26433','hex:26432','hex:26344']);
+const ids=new Set(['hex:26948','hex:26433','hex:26701','hex:95736','hex:25515','hex:26432']);
 const indices=allRows.map((r,i)=>i).filter(i=>!local||ids.has(allRows[i].id));
 if(local&&indices.length!==6)throw Error('Nile sample coverage');
-const remap=new Map(indices.map((i,j)=>[i,j]));
+if(local)console.log(JSON.stringify({localTiles:indices.map(i=>allRows[i].id)}));
 const rows=indices.map(i=>allRows[i]);
 const links=local?[]:allLinks;
 const years=Number(process.argv[2]??6), steps=Number(process.argv[3]??48);
