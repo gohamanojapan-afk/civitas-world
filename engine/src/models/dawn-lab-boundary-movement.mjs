@@ -1,0 +1,27 @@
+import {guilds} from './dawn-lab-local-migration.mjs';
+// Uniform distance to face, conditional on reaching it within reach km.
+export function boundaryDistance(width,reach){const span=Math.min(width,reach);return {fraction:span/width,mean:span/2};}
+// Equal-area cells; density units kg/m². Instant crossing is ordinary activity,
+// not a fasting transit. Extra cost is charged only beyond routine travel.
+export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,costPerKm=.001,mode=0}={}){
+ const dist=boundaryDistance(width,reach),rate=D/(width*width),moves=[],out=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,0])));
+ for(const [u,v] of edges)for(const [i,j] of [[u,v],[v,u]])for(const g of guilds){
+ const a=ts[i][g],b=ts[j][g];let q=rate*dt*Math.max(0,a.body-b.body);
+ if(mode>=4&&g==='predator')q+=rate*dt*a.body*Math.max(0,ts[j].grazer.body-ts[i].grazer.body)/(ts[j].grazer.body+ts[i].grazer.body+1e-30);
+ if(q>0){moves.push({i,j,g,q});out[i][g]+=q;}
+ }
+ const delta=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,[0,0]]))),log={depart:0,cost:0,hunt:0,predatorDepart:0};
+ for(const m of moves){const {i,j,g}=m,a=ts[i][g],q=m.q*Math.min(1,a.body/out[i][g]),e=a.reserve*q/a.body;
+ const distance=dist.mean,fee=mode===0?0:costPerKm*(mode===1?distance:Math.max(0,distance-routine)),c=Math.min(e,q*fee);
+ delta[i][g][0]-=q;delta[i][g][1]-=e;delta[j][g][0]+=q;delta[j][g][1]+=e-c;ts[i].mineral[0]+=c;log.depart+=q;log.cost+=c;if(g==='predator')log.predatorDepart+=q;
+ }
+ for(let i=0;i<ts.length;i++)for(const g of guilds){ts[i][g].body+=delta[i][g][0];ts[i][g].reserve+=delta[i][g][1];}
+ // Boundary encounter proxy: only co-directional migrating prey can be eaten.
+ // Credit consumed carbon to reserve, tissue nutrients to mineral; no extra births.
+ if(mode>=3)for(const m of moves.filter(m=>m.g==='predator')){
+ const prey=moves.find(x=>x.i===m.i&&x.j===m.j&&x.g==='grazer');if(!prey)continue;
+ const s=ts[m.j],a=s.grazer,p=s.predator,q=Math.min(a.body,prey.q*.1,m.q*.02);if(!q)continue;
+ const e=a.reserve*q/a.body;a.body-=q;a.reserve-=e;p.reserve+=q+e;s.mineral[1]+=.1*q;s.mineral[2]+=.01*q;log.hunt+=q;
+ }
+ return log;
+}
