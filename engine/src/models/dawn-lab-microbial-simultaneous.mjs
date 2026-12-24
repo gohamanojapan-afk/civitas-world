@@ -1,7 +1,7 @@
 import {allocateResources as allocate} from './dawn-lab-resource-allocation.mjs';
 import {poolNames} from './dawn-lab-organic-pools.mjs';
 // Experimental two-stage kernel; elemental kg/m2, oxygen kg O2/m2.
-export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation=true,plantGrowthDemand=0,oxygenActivity=s.oxygen}={}){
+export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation=true,plantGrowthDemand=0,oxygenActivity=s.oxygen,oxygenBudgets=null}={}){
  const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'], b=s.biomass, sat=(x,h)=>x/(h+x), o=32/12;
  if(![dt,moisture,mortality,plantGrowthDemand,oxygenActivity,...names.map(k=>b[k]??0)].every(x=>Number.isFinite(x)&&x>=0)||!dt||moisture>1)throw RangeError('inputs');
  const next={...s,biomass:{...b},pools:Object.fromEntries(poolNames.map(k=>[k,{...s.pools[k]}]))};
@@ -14,6 +14,16 @@ export function simultaneousMicrobialStep(s,{dt,moisture=1,mortality=.2,fixation
  add('fixer',{n2:f,labile:f*6,oxygen:f*6*o});
  const accessible=stock.sorbed+.1*stock.mineral,m=2*(b.solubilizer??0)*moisture*dt*sat(accessible,.01)/(1+s.phosphate/.001),mf=accessible?.1*stock.mineral/accessible:0;
  add('solubilizer',{mineral:m*mf,sorbed:m*(1-mf),labile:m*10,oxygen:m*10*o});
+ // Optional reaction-specific oxygen ceilings; unused oxygen remains in stock.
+ if(oxygenBudgets){
+  for(const row of req){
+   if(!('oxygen' in row.demand))continue;
+   const cap=oxygenBudgets[row.id]??0;
+   if(!Number.isFinite(cap)||cap<0)throw RangeError('oxygen budget');
+   const fraction=row.demand.oxygen?Math.min(1,cap/row.demand.oxygen):1;
+   for(const k of Object.keys(row.demand))row.demand[k]*=fraction;
+  }
+ }
  const allocation=allocate(stock,req),u=Object.fromEntries(allocation.allocations.map(r=>[r.id,r.used])),rem=allocation.remaining;
  let dec=0,releaseN=0,releaseP=0;
  for(const k of poolNames){const d=u['dec:'+k][k],fraction=stock[k]?d/stock[k]:0;dec+=d;releaseN+=s.pools[k].N*fraction;releaseP+=s.pools[k].P*fraction;next.pools[k].N*=1-fraction;next.pools[k].P*=1-fraction;next.pools[k].C=rem[k];}
