@@ -1,9 +1,12 @@
-export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null}){
+export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null,hydrology=null}){
  const w=s.water;if(![dt,rain,surfaceCapacity,deepCapacity,percolation,demandRate,evaporationRate,transmission,waterHalf,energyRate,w.surface,w.deep,w.vapor,w.runoff].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('water inputs');
  if(transmission>1||waterHalf===0)throw RangeError('transmission');
  let surface=w.surface+rain,deep=w.deep,runoff=w.runoff;
  const infiltration=Math.min(surface,Math.max(0,deepCapacity-deep),Math.max(0,surface-surfaceCapacity)+surface*-Math.expm1(-percolation*dt));surface-=infiltration;deep+=infiltration;
  const spill=Math.max(0,surface-surfaceCapacity);surface-=spill;runoff+=spill;
+ const depth=()=>hydrology?Math.max(0,hydrology.surfaceElevation-hydrology.base-deep/hydrology.yield):0;
+ if(hydrology&&(![hydrology.surfaceElevation,hydrology.base,hydrology.yield,hydrology.capillaryRate,hydrology.capillaryLength].every(Number.isFinite)||hydrology.yield<=0||hydrology.capillaryRate<0||hydrology.capillaryLength<=0))throw RangeError('hydrology');
+ const capillary=hydrology?Math.min(deep,Math.max(0,surfaceCapacity-surface),hydrology.capillaryRate*Math.exp(-depth()/hydrology.capillaryLength)*Math.max(0,1-surface/surfaceCapacity)*dt):0;deep-=capillary;surface+=capillary;
  const potential=evaporationRate*transmission*dt;
  let evaporation=simultaneous?Math.min(potential,energyRate*transmission*dt)*surface/(surface+waterHalf):Math.min(surface,potential);
  if(!simultaneous)surface-=evaporation;
@@ -12,8 +15,8 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  if(![target,root,p.carbon,p.reserveC].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('root inputs');
  const invest=Math.min(Math.max(0,p.reserveC-.1*(p.carbon+(p.supportC??0)+root)*dt),Math.max(0,target*p.carbon-root),.5*p.carbon*dt);
  plants[id]={...p,rootC:root+invest,reserveC:p.reserveC-invest};
- const demand=absorbedFractions?Math.min(demandRate*p.carbon*dt,energyRate*dt*(absorbedFractions[id]??0)):demandRate*p.carbon*dt,access=p.carbon?Math.min(1,(root+invest)/(.4*p.carbon)):0;
- requests.push({id,demand,access});
+ const demand=absorbedFractions?Math.min(demandRate*p.carbon*dt,energyRate*dt*(absorbedFractions[id]??0)):demandRate*p.carbon*dt,rootRatio=p.carbon?(root+invest)/p.carbon:0,reach=.15+4*rootRatio,access=hydrology?Math.min(1,.15+rootRatio/.4)*Math.exp(-Math.max(0,depth()-reach)/.2):Math.min(1,rootRatio/.4);
+ requests.push({id,demand,access,reach});
  }
  const demandTotal=requests.reduce((a,b)=>a+b.demand,0);
  const energyScale=simultaneous&&demandTotal?Math.min(1,energyRate*(1-transmission)*dt/demandTotal):1;
@@ -23,5 +26,5 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const residual=requests.map(q=>({...q,shallow:q.demand*scale,deepDemand:q.demand*(1-scale)*q.access}));
  const d=residual.reduce((a,b)=>a+b.deepDemand,0),ds=d?Math.min(1,deep/d):0,moisture={};let used=0;
  for(const q of residual){const v=q.deepDemand*ds;surface-=q.shallow;deep-=v;used+=q.shallow+v;moisture[q.id]=q.demand?Math.min(1,(q.shallow+v)/q.demand):1;}
- return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,evaporation};
+ return {state:{...s,plants,water:{surface:Math.max(0,surface),deep:Math.max(0,deep),runoff,vapor:w.vapor+used+evaporation}},moisture,used,evaporation,capillary,waterTableDepth:depth(),rootDepth:Object.fromEntries(requests.map(q=>[q.id,q.reach]))};
 }
