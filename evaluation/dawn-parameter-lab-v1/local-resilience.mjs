@@ -41,7 +41,7 @@ for(const arm of Object.keys(results[384]))console.log(JSON.stringify({resolutio
 // Isolated conceptual reaction: aerobic oxidation CH2O + O2 -> CO2 + H2O.
 // Units mol/m², finite oxygen and water; microbial catalyst fixed, no biomass growth.
 for(const n of [96,384,768]){
- const s={organic:1,oxygen:.4,co2:0,water:.2},initial=[1,2,1+.8+.2];
+ const s={organic:1,oxygen:.4,co2:0,water:.2},initial=[1,2.4,1+.8+.2];
  const t=performance.now();for(let i=0;i<n;i++){const q=Math.min(s.organic,s.oxygen,s.organic*(-Math.expm1(-2*s.water/n)));s.organic-=q;s.oxygen-=q;s.co2+=q;s.water+=q;}
  const atoms=[s.organic+s.co2,2*(s.organic+s.water),s.organic+2*s.oxygen+2*s.co2+s.water];assert.ok(atoms.every((v,k)=>Math.abs(v-initial[k])<1e-12));console.log(JSON.stringify({reaction:n,s,atoms,ms:performance.now()-t}));
 }
