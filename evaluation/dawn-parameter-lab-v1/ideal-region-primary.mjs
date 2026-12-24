@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {run,errors} from './ideal-region-transport.mjs';
 import {reactiveHabitat,aquaticTotals,aquaticMetabolismStep} from '../../engine/src/models/dawn-lab-aquatic-metabolism.mjs';
-import {primaryStep,grazeStep,foodTotals,energyPerC,riparianTransfer,migrateGuild} from '../../engine/src/models/dawn-lab-primary-food.mjs';
+import {primaryStep,grazeStep,foodTotals,energyPerC,riparianTransfer,migrateGuild,consumerBudget,regeneratePlant,protectGrowth} from '../../engine/src/models/dawn-lab-primary-food.mjs';
 const totals=s=>aquaticTotals(s).slice(0,3).map((x,j)=>x+foodTotals(s)[j]);
 const closed=(a,b)=>assert.ok(totals(a).every((x,j)=>Math.abs(x-totals(b)[j])<1e-12));
 const seed=()=>{let s=reactiveHabitat(['decomposer']);Object.assign(s.resources,{co2:.01,ammonium:.001,phosphate:.0001,oxygen:.01});s.phyto={body:.001,reserve:0};s.grazer={body:.0001};s.guilds.decomposer.active=.001;return s;};
@@ -99,5 +99,31 @@ for(const scenario of ['mixed','independent-layout']){
   const z=run(scenario,'both',n,true,{...options,...extra});
   if(initial)assert.deepEqual(z.initialTotal,initial);else initial=z.initialTotal;
   console.log(JSON.stringify({reusePilot:scenario,arm,n,history:z.history,foodFlux:z.foodFlux,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
+ }
+}
+
+// Isolated conservation and common intake tests, before network integration.
+const plant={plants:{p:{carbon:0,rootC:.004,seedC:.001,reserveC:0,nitrogen:.0005,phosphorus:.00005}}};
+const sprouted=regeneratePlant(plant,{dt:.1,moisture:1});
+assert.ok(sprouted.plants.p.carbon>0);
+const protectedPlant=protectGrowth(sprouted,sprouted.plants.p.carbon);
+assert.ok(Math.abs(['carbon','rootC','seedC'].reduce((a,k)=>a+protectedPlant.plants.p[k],0)-.005)<1e-12);
+for(const n of [96,384,768]){
+ let s={body:.001,reserve:0,carcassC:0,carcassN:0,carcassP:0},resp=0,food=0,wasteN=0,wasteP=0;
+ for(let i=0;i<n;i++){
+  const q=i<n/2?.004/n:0,z=consumerBudget(s,[{C:q,N:q*.1,P:q*.01},{C:q,N:q*.1,P:q*.01}],{dt:1/n});
+  const c=z.consumed.reduce((a,x)=>a+x.C,0);assert.ok(c<=s.body*2/n+1e-15);food+=c;resp+=z.resp;wasteN+=z.wasteN;wasteP+=z.wasteP;s=z;
+  assert.ok(Math.abs(.001+food-s.body-s.reserve-s.carcassC-resp)<1e-12);
+  assert.ok(Math.abs(.0001+food*.1-s.body*.1-s.carcassN-wasteN)<1e-12);
+  assert.ok(Math.abs(.00001+food*.01-s.body*.01-s.carcassP-wasteP)<1e-12);
+ }
+ console.log(JSON.stringify({reservePulse:n,body:s.body,reserve:s.reserve,carcass:s.carcassC,food,resp}));
+}
+for(const scenario of ['mixed','independent-layout']){
+ const options={years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true,scavengers:true,migration:true,intakeCap:true,access:true,interference:1};
+ let initial;
+ for(const [arm,n,extra] of [['control',96,{}],['regeneration',96,{regeneration:true}],['fine',384,{regeneration:true,aquaticSubsteps:2}]]){
+ const z=run(scenario,'both',n,true,{...options,...extra});if(initial)assert.deepEqual(z.initialTotal,initial);else initial=z.initialTotal;
+ console.log(JSON.stringify({regenerationPilot:scenario,arm,n,history:z.history,maxCNP:z.maxGlobal,water:z.waterError,ms:z.ms}));
  }
 }
