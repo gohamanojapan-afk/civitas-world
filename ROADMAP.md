@@ -321,3 +321,7 @@ CI 51670601361 success: year2 grazer/predator/scavenger mgC/m² base 41.637/359.
 1c4fd80/11caf21: 草食反応後の腐肉スナップショットを捕食者・腐肉食・微生物で比例配分、捕食者共通摂食上限を事前適用、新規死亡は次の競合まで保留。未利用配分の再配分なし。利用不能餌を選好から除外。キャッシュdt・湿潤度・分解率・区分数照合、不一致は直接計算。順序反転・枯渇・余剰・餌off・フォールバック試験、従来7対照再実行、750ms予測/1500ms停止。CI未確認。大規模・holdout未実行。
 
 CI 51670861662 success (historical skipped): allocation permutation/cache fallback/unavailable food pass. Year2 grazer/predator/scavenger mgC/m² base 41.64/359.44/222.48, escape188.99/310.68/222.48, refuge123.07/342.85/222.48, switch310.88/424.79/182.16, combined486.05/386.66/165.35, combinedNoCarrion313.75/72.53/222.48, baseNoCarrion39.32/127.68/222.48. Combined carrion flux predator947.05/scavenger552.98/microbe665.38 mgC/m². Max CNP 4.72e-16 across seven arms, convergence .342%. Cache sampled history exact, median direct5.335/cache5.455ms (+2.25%, no speed gain demonstrated); total643.876ms/750ms. Next validate full-state consumer execution permutation, scarcity stress, optimize cache validation outside hot loop, long local stability. Combined changes include preference correction so effects not isolated. No large runs. https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51670861662
+
+
+### 局所順序・長期ゲート
+7f28715/d9ff259: 捕食者/腐肉食反応順序反転、腐肉初期0/1e-12/1e-7/.001の全状態比較、CNP、優先配分×旧選好×腐肉可否の8対照（優先配分は同一スナップショット内の優先で旧逐次モデル完全再現ではない）。固定dt/ratesを準備時に確定、湿潤度/区分数は毎回確認。8回交互速度測定。10年→30年、384/768、2年pilotから予測、残予算と5%収束ゲート、全体予測1100ms/停止2000ms（追加試験分の暫定増額）。CI未確認。草食→捕食の段階順序は固定、全反応の任意順序独立性は未検証。大規模・holdout未実行。
