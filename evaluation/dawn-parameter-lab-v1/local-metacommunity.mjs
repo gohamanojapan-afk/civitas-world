@@ -38,8 +38,8 @@ function run(n,years,ts,arm,h=.001,implicit=false){
  let max=0,warn=false,cost=0,flows={},history=[],min=body(ts),preDry=null;
  for(let i=0;i<n*years;i++){
  const y=i/n,w=Math.floor(y)%5===0&&i%n>=n/2?0:1;
- const wet=ts.map((_,j)=>arm==='resident'?w:j===0&&y<5?0:j===1&&y<5&&['blocked','allDry'].includes(arm)?0:j===2&&y<5&&arm==='allDry'?0:j===1&&y<3?.5:w);
- const edges=arm==='resident'||arm==='isolated'?[]:arm==='blocked'&&y<5?[[0,1]]:[[0,1],[1,2]];
+ const wet=ts.map((_,j)=>arm==='resident'?w:j===0&&y<5?0:j===1&&y<5&&['blocked','climateOnly','allDry'].includes(arm)?0:j===2&&y<5&&arm==='allDry'?0:j===1&&y<3?.5:w);
+ const edges=['resident','isolated','zeroIsolated'].includes(arm)?[]:['blocked','edgeOnly'].includes(arm)&&y<5?[[0,1]]:[[0,1],[1,2]];
  const allocations=edges.length?migrationAllocations(ts,edges,wet):ts.map(()=>({}));
  for(let j=0;j<ts.length;j++){for(const g of guilds)alloc[g]=allocations[j][g]??0;try{step(ts[j],wet[j]);}catch(e){console.error(JSON.stringify({reactionFailure:arm,n,i,j,state:ts[j],alloc}));throw e;}}
  for(const f of migrateLocal(ts,edges,wet,1/n,{rate:arm==='sink'?5:1,cost:.02})){cost+=f.cost;const k=[y<5?'dry':'recovery',f.i,f.j,f.g].join(':');flows[k]=(flows[k]??0)+f.body;}
@@ -61,8 +61,8 @@ for(const n of [384,768,1536])for(const implicit of [false,true]){
 for(const n of [384,768]){
  const a=run(n,100,[initialLocal()],'resident');rate=Math.max(.008,a.ms/(n*100)*2);
  const ts=Array.from({length:3},()=>structuredClone(a.ts[0]));
- for(const arm of ['isolated','connected','blocked','sink','allDry','zero']){
- const initial=structuredClone(ts);if(arm==='zero')for(const g of guilds){const a=initial[0][g];initial[0].mineral[0]+=a.body+a.reserve;initial[0].mineral[1]+=.1*a.body;initial[0].mineral[2]+=.01*a.body;a.body=a.reserve=0;}const z=run(n,30,initial,arm);
+ for(const arm of ['connected','blocked','climateOnly','edgeOnly','zero','zeroIsolated']){
+ const initial=structuredClone(ts);if(['zero','zeroIsolated'].includes(arm))for(const g of guilds){const a=initial[0][g];initial[0].mineral[0]+=a.body+a.reserve;initial[0].mineral[1]+=.1*a.body;initial[0].mineral[2]+=.01*a.body;a.body=a.reserve=0;}const z=run(n,30,initial,arm);if(arm==='zeroIsolated')assert.ok(z.ts[0]&&guilds.every(g=>z.ts[0][g].body===0));if(arm==='zero')assert.ok(guilds.every(g=>z.ts[0][g].body>0)&&z.preDry[0].every(v=>v===0));
  console.log(JSON.stringify({arm,n,end:body(z.ts),dryEnd:z.preDry,min:z.min,years:[5,6,10,20,30].map(y=>({y,body:z.history[y-1]})),flows:z.flows,cost:z.cost,max:z.max,ms:z.ms,forecast:z.forecast}));
  }
 }
