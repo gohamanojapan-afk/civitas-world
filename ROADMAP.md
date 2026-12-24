@@ -458,3 +458,7 @@ CI51685309329 all24 success. 256 equivalent 768 annual safe predator minima lag0
 非対称干ばつ [CI 51686168136](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686168136)（[実装 64b4081](https://github.com/gohamanojapan-afk/civitas-world/commit/64b4081cc45b0f8ce464cff76492b0872ffac39c)）は完了・全12ジョブ成功。全ジョブログから年次結果・条件・実行時間を回収し [実験原データ](evaluation/dawn-parameter-lab-v1/results/local-drought-asymmetric-51686168136.json) に保存。69 km四方、16/64セル、384/768刻み/年、100年warming、5年干ばつ＋10年回復、D=95.22 km²/年、mode2・physicalCost、bias0/4・lag0/1年、全条件 unmatched、閉境界。768刻み・64セルの避難域年5捕食者は無方向12.3555、bias4 lag0 82.9809、lag1 90.2709 mgC/m²、年15は3.7614/17.5873/16.3875、年次最小2.1815/11.6033/12.1610。lag1は年5と年次最小が高いが年15はlag0より低く、常時有利・最適とは言えない。全12最大CNP残差3.886e-16（native kg element/m²）、最長5.646秒（全warmup込み、12秒内部上限内）。offsetが各格子の1セル（17.25/8.625 km）で物理形状が異なるため、空間収束を主張しない。非対称・100年・matched・有限個体/真のゼロからの再定着・地理校正は未検証。最小次工程は固定物理の非対称形状を用いた同条件16/64セル比較（必要なら細分化）、5年干ばつ＋10年回復を維持し、検証後に非対称長期へ。モデル既定値・ゲーム統合は変更しない。
 
 現行の次工程・分野横断の残課題は [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md)。今後の手順を [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md) に正式反映。既存工程・仕様・対照は維持し、今回モデル変更なし。
+
+
+## 固定物理形状試験 — 実装・CI待ち
+69 km四方、閉境界、固定offset 17.25 km（4/8格子で1/2セル）、乾燥面積50%をassert。旧1セル条件は維持。既存100年warming、5年干ばつ＋10年回復、384/768刻み、bias 0/4、lag 0/1、D=95.22、mode2。既存予算式・12秒上限・1.5倍診断/2倍停止を継承。主要量5%は暫定評価目安、CNP 1e-11、非負性。年次時系列で評価し年内最小とは区別。専用CI 12条件の結果・収束判定は未取得。次はCIログを集約し空間・時間差を評価、長期試験はその後。前HEAD d0d4e09 のPages 51687480465成功確認済み。
