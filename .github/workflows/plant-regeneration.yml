@@ -1,0 +1,66 @@
+name: Plant regeneration
+on:
+  push:
+    paths:
+      - '.github/workflows/plant-regeneration.yml'
+      - 'engine/src/models/dawn-lab-plant-strategy-competition.mjs'
+      - 'engine/src/models/dawn-lab-layered-canopy.mjs'
+      - 'engine/src/models/dawn-lab-root-water.mjs'
+      - 'engine/src/models/dawn-lab-plant-generation.mjs'
+      - 'engine/src/models/dawn-lab-plant-survival.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {generationStep} from './engine/src/models/dawn-lab-plant-generation.mjs';
+          import {strategyCompetitionStep as step} from './engine/src/models/dawn-lab-plant-strategy-competition.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {layeredCanopyStep as canopyLightStep} from './engine/src/models/dawn-lab-layered-canopy.mjs';
+          import {rootWaterStep} from './engine/src/models/dawn-lab-root-water.mjs';
+          const names=['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'];
+          const total=s=>{const b=Object.values(s.guilds).reduce((a,g)=>a+g.active+g.dormant,0),p=[...Object.values(s.plants),...Object.values(s.seeds??{})],r=s.resources;return [p.reduce((a,g)=>a+g.carbon+(g.reserveC??0)+(g.supportC??0)+(g.rootC??0),0)+r.co2+r.labileC+b+s.deadC,p.reduce((a,g)=>a+g.nitrogen,0)+r.n2+r.ammonium+r.nitrite+r.nitrate+b*.1+s.deadN,p.reduce((a,g)=>a+g.phosphorus,0)+r.phosphate+b*.01+s.deadP]};
+          const plant=f=>({carbon:.1*f,reserveC:.02*f,nitrogen:.005*f,phosphorus:.002*f});
+          for(const n of [192,384,768])for(const rainRate of [1.5])for(const seed of [.1])for(const pattern of ['uniform'])for(const patchy of [true])for(const loss of (n===192?[0,.5,.9,1]:[0]))for(const retainSeeds of (loss?[true,false]:[true])){
+            let s={water:{surface:.2,deep:1,vapor:0,runoff:0},plants:Object.fromEntries(['low','tall','storage','deep','leaf'].map(k=>[k,plant(seed/5)])),guilds:Object.fromEntries(names.map(k=>[k,{active:.01,dormant:0}])),deadC:.03+.12*(1-seed),deadN:.003+.005*(1-seed),deadP:.0003+.002*(1-seed),resources:{n2:1,oxygen:.003,labileC:.01,ammonium:.001,nitrite:0,nitrate:.001,phosphate:.003,co2:0}};
+            s.plants=Object.fromEntries(Object.entries(s.plants).map(([k,p])=>[k+':mature',p]));s.seeds={};
+            const initial=total(s);
+            const base={low:{supportTarget:0,leafAreaPerC:10,rootTarget:0},tall:{supportTarget:.4,leafAreaPerC:10,rootTarget:0},storage:{supportTarget:0,leafAreaPerC:10,rootTarget:0},deep:{supportTarget:0,leafAreaPerC:10,rootTarget:.4},leaf:{supportTarget:0,leafAreaPerC:16,rootTarget:0}};
+            const traits=Object.fromEntries(Object.entries(base).flatMap(([id,t])=>['young','mature','old'].map(age=>[id+':'+age,{...t,supportTarget:age==='young'?0:t.supportTarget}])));const targets=Object.fromEntries(Object.keys(traits).map(k=>[k,k.startsWith('storage:')?.4:0]));
+            const initialWater=Object.values(s.water).reduce((a,b)=>a+b,0);let evaporation=0,transpiration=0,rainTotal=0,waterError=0,input=0,maxError=0,annual=[],fixed=0,flows={};
+            for(let i=0;i<(loss?40:20)*n;i++){
+              if(i===20*n&&loss){for(const p of [...Object.values(s.plants),...(!retainSeeds?Object.values(s.seeds):[])]){const f=Object.values(s.plants).includes(p)?loss:1;for(const k of ['carbon','reserveC','supportC','rootC','nitrogen','phosphorus']){const x=(p[k]??0)*f;p[k]=(p[k]??0)-x;s[k==='nitrogen'?'deadN':k==='phosphorus'?'deadP':'deadC']+=x;}}}const dt=1/n,phase=i%n;const factor=pattern==='uniform'?1:pattern==='seasonal'?(phase<n/4?4:0):(phase%(n/12)<n/96?8:0);const rain=rainRate*dt*factor;rainTotal+=rain;if((i+1)%n===0)assert.ok(Math.abs(rainTotal-rainRate*(i+1)/n)<1e-9);
+              const lai=Object.entries(s.plants).reduce((v,[id,p])=>v+p.carbon*(traits[id].leafAreaPerC??10),0);const preview=canopyLightStep(s,{dt,traits,continuous:true,patchy,investSupport:false});const transmission=preview.transmitted/preview.incoming;const absorbedFractions=Object.fromEntries(Object.entries(preview.absorbedBy).map(([k,v])=>[k,v/preview.incoming]));
+              const water=rootWaterStep(s,{dt,rain,traits,evaporationRate:1,transmission,absorbedFractions,simultaneous:true,energyRate:2});assert.ok(water.evaporation+water.used<=2*dt+1e-12);evaporation+=water.evaporation;transpiration+=water.used;
+              if(i===0){
+                const fixture={...s,plants:{},seeds:{x:{carbon:.01,nitrogen:.0005,phosphorus:.00005}}};const a0=generationStep(fixture,{dt,traits:{x:{}},light:{x:0},moisture:{x:1}}),a1=generationStep(fixture,{dt,traits:{x:{}},light:{x:1},moisture:{x:1}});assert.equal(a0.events.x.germ,0);assert.ok(a1.events.x.germ>0);assert.ok(total(a1.state).every((v,k)=>Math.abs(v-total(fixture)[k])<1e-12));const split={...fixture,seeds:{a:{carbon:.002,nitrogen:.0001,phosphorus:.00001},b:{carbon:.008,nitrogen:.0004,phosphorus:.00004}}};const sp=generationStep(split,{dt,traits:{a:{},b:{}},light:{a:1,b:1},moisture:{a:1,b:1}});assert.ok(Math.abs(sp.events.a.germ+sp.events.b.germ-a1.events.x.germ)<1e-12);const extinct=generationStep({...fixture,seeds:{}},{dt,traits:{x:{}},light:{x:1},moisture:{x:1}});assert.equal(extinct.events.x.germ,0);
+                const p={carbon:.1,reserveC:.08,rootC:.04},one={...s,plants:{a:p}},two={...s,plants:Object.fromEntries([.2,.8].map((f,i)=>[String(i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*f]))]))};
+                const a=rootWaterStep(one,{dt,evaporationRate:1,transmission,simultaneous:true,energyRate:2,traits:{a:{rootTarget:.5}}}),b=rootWaterStep(two,{dt,evaporationRate:1,transmission,simultaneous:true,energyRate:2,traits:{0:{rootTarget:.5},1:{rootTarget:.5}}});
+                assert.ok(Math.abs(a.used-b.used)<1e-12);
+                const ca=canopyLightStep(one,{dt,patchy,continuous:true,investSupport:false}),cb=canopyLightStep(two,{dt,patchy,continuous:true,investSupport:false});assert.ok(Math.abs(ca.absorbed-cb.absorbed)<1e-12);const half=canopyLightStep({...one,plants:{a:Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*.5]))}},{dt,patchy,continuous:true,investSupport:false});assert.ok(half.transmitted>ca.transmitted);const fa={a:ca.absorbed/ca.incoming},fb=Object.fromEntries(Object.entries(cb.absorbedBy).map(([k,v])=>[k,v/cb.incoming]));const wa=rootWaterStep(one,{dt,simultaneous:true,transmission:ca.transmitted/ca.incoming,absorbedFractions:fa}),wb=rootWaterStep(two,{dt,simultaneous:true,transmission:cb.transmitted/cb.incoming,absorbedFractions:fb});assert.ok(Math.abs(wa.used-wb.used)<1e-12);assert.ok(Math.abs(a.evaporation-b.evaporation)<1e-12);
+                assert.ok(Math.abs(a.state.plants.a.rootC-Object.values(b.state.plants).reduce((v,p)=>v+p.rootC,0))<1e-12);
+              }
+              s=water.state;waterError=Math.max(waterError,Math.abs(Object.values(s.water).reduce((a,b)=>a+b,0)-initialWater-rainTotal));assert.ok(waterError<1e-10);
+              const light=canopyLightStep(s,{dt,plantMoisture:water.moisture,traits,continuous:true,patchy,investSupport:false});assert.ok(light.absorbed<=light.incoming&&light.carbon<=light.incoming*.1+1e-15);assert.ok(Math.abs(light.absorbed+light.transmitted-light.incoming)<1e-12);input+=light.carbon;s=light.state;const invested=canopyLightStep(s,{dt,incident:0,traits,continuous:true,patchy});s=invested.state;
+              s.resources.oxygen=.003;
+              const h=necromassStep(s,{dt,moisture:Math.min(1,s.water.surface/.05)}),m=autonomousSurvivalStep(h.state,{dt});
+              const opts={dt,rate:.2,maintenance:m.maintenance,moisture:Math.min(1,s.water.surface/.05),targets,scaleBids:true,storageBuildCost:.1,storageMaintenance:.01};
+              const z=step(m.state,opts);
+              if(i===0){const rev=step({...m.state,plants:Object.fromEntries(Object.entries(m.state.plants).reverse())},opts);assert.deepEqual(z,rev);}
+              s=z.state;fixed+=z.fixed;const gen=generationStep(s,{dt,traits:base,light:Object.fromEntries(Object.keys(base).map(k=>[k,transmission])),moisture:Object.fromEntries(Object.keys(base).map(k=>[k,Math.min(1,s.water.surface/.05)]))});s=gen.state;for(const [id,e] of Object.entries(gen.events)){flows[id]??={};for(const [k,v] of Object.entries(e))flows[id][k]=(flows[id][k]??0)+v;}
+              const t=total(s);maxError=Math.max(maxError,...t.map((v,k)=>Math.abs(v-initial[k]-(k===0?input:0))));
+              assert.ok(maxError<1e-10);assert.ok(Object.values(s.resources).every(v=>v>=0));
+              for(const p of Object.values(s.plants)){assert.ok(Object.values(p).every(v=>v>=0));assert.ok(p.reserveC<=.6*p.carbon+1e-12);}
+              if((i+1)%n===0){const plants=Object.fromEntries(Object.entries(s.plants).map(([id,p])=>[id,{...p,height:p.carbon?10*(p.supportC??0)/p.carbon:0,lai:p.carbon*traits[id].leafAreaPerC}]));annual.push({year:(i+1)/n,plants,seeds:s.seeds,cover:light.canopyCover,transmission,water:{...s.water},resources:{...s.resources},dead:[s.deadC,s.deadN,s.deadP],guilds:structuredClone(s.guilds),fixed,flows:structuredClone(flows),evaporation,transpiration});fixed=0;flows={};}
+            }
+            console.log(JSON.stringify({n,rainRate,seed,pattern,patchy,loss,retainSeeds,annual:annual.filter(y=>y.year%5===0),maxError,waterError}));
+          }
+          JS
