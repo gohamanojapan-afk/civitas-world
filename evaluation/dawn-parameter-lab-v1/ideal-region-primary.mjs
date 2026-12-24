@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import {run,errors} from './ideal-region-transport.mjs';
+import {reactiveHabitat,aquaticTotals,aquaticMetabolismStep} from '../../engine/src/models/dawn-lab-aquatic-metabolism.mjs';
+import {primaryStep,grazeStep,foodTotals,energyPerC} from '../../engine/src/models/dawn-lab-primary-food.mjs';
+const totals=s=>aquaticTotals(s).slice(0,3).map((x,j)=>x+foodTotals(s)[j]);
+const closed=(a,b)=>assert.ok(totals(a).every((x,j)=>Math.abs(x-totals(b)[j])<1e-12));
+const seed=()=>{let s=reactiveHabitat(['decomposer']);Object.assign(s.resources,{co2:.01,ammonium:.001,phosphate:.0001,oxygen:.01});s.phyto={body:.001,reserve:0};s.grazer={body:.0001};s.guilds.decomposer.active=.001;return s;};
+const params={dt:.1,volume:100,area:100,surface:100,temp:20,light:1};
+const a=seed(),lit=primaryStep(a,params);
+assert.ok(lit.fixed>0&&lit.growth>0&&lit.death>0&&lit.captured<=lit.incident*.02);closed(a,lit.state);
+for(const [k,change] of [['dark',s=>{}],['C',s=>s.resources.co2=0],['N',s=>s.resources.ammonium=0],['P',s=>s.resources.phosphate=0],['seed',s=>s.phyto.body=0],['dry',s=>{}]]){
+ const s=seed();change(s);const z=primaryStep(s,{...params,light:k==='dark'?0:1,volume:k==='dry'?0:100});
+ assert.equal(z.growth,0,k);if(['dark','C','seed','dry'].includes(k))assert.equal(z.fixed,0,k);closed(s,z.state);
+}
+const energy=primaryStep(a,{...params,surface:1e-7,volume:1e-7});assert.ok(energy.fixed<=energy.incident*.02/energyPerC&&energy.fixed<lit.fixed);closed(a,energy.state);
+const g=grazeStep(lit.state,{dt:.1,temp:20,aquatic:true});assert.ok(g.food>0&&g.births>0);closed(lit.state,g.state);
+const d=aquaticMetabolismStep(g.state,{dt:.1,volume:100,area:100,temp:20,kind:'lake'});assert.ok(d.released>0);closed(g.state,d.state);
+console.log(JSON.stringify({pulse:'passed',lit:lit.growth,dark:0,energyLimited:energy.fixed,grazed:g.food,decay:d.released}));
+const arms=[['mixed','dark',true,false],['mixed','producer',false,false],['mixed','food-web',false,true],['independent-layout','food-web',false,true]];
+let initial;
+for(const [scenario,arm,dark,grazing] of arms){
+ const options={years:3,capillary:true,aquatic:true,primary:true,dark,grazing};
+ const runs=[96,384].map(n=>run(scenario,'both',n,true,options)),[a,b]=runs;
+ if(initial)assert.ok(b.initialTotal.every((v,i)=>Math.abs(v-initial[i])/v<1e-12));else initial=b.initialTotal;
+ for(const z of runs){
+  const aquatic=['lake','river','ocean'].map(k=>z.foodFlux[k]);
+  if(dark)assert.ok(aquatic.every(f=>f.fixed===0&&f.growth===0));else assert.ok(aquatic.every(f=>f.fixed>0));
+  if(grazing)assert.ok(z.foodFlux.land.food>0&&aquatic.some(f=>f.food>0));
+  else assert.ok(Object.values(z.foodFlux).every(f=>f.food===0));
+  assert.ok(aquatic.every(f=>f.captured<=f.incident*.02+1e-6));
+ }
+ const fine=errors(a,b);
+ for(const k of ['phyto','landGrazer','waterGrazer']){
+  const dif=b.tiles.map((t,i)=>Math.abs(t[k]-a.tiles[i][k]));fine[k]={maxAbs:Math.max(...dif),normalized:Math.max(...dif)/Math.max(1e-12,...b.tiles.map(t=>t[k]))};
+ }
+ for(const k of ['body','reserve','grazer']){const v=Math.abs(b.seaFood[k]-a.seaFood[k]);fine['sea_'+k]={maxAbs:v,normalized:v/Math.max(1e-12,b.seaFood[k])};}
+ const gate=Object.fromEntries(Object.entries(fine).map(([k,v])=>[k,v.normalized<=.05]));
+ console.log(JSON.stringify({scenario,arm,fine,gate,runtimes:runs.map(r=>r.ms),maxWater:Math.max(a.waterError,b.waterError),maxCNP:a.maxLocal.map((v,i)=>Math.max(v,b.maxLocal[i])),fin:b}));
+}

@@ -232,3 +232,10 @@ ESA CCI Biomass v7（地上木質C）、MOD17A3HGF v6.1 NPP、MOD15A2H v6.1 LAI�
 - CI [水域生態 51562387702](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702)、[既存水循環 51562387673](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387673)、[前回輸送回帰 51562387773](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387773) 起動・確認待ち。係数は人工値で観測校正ではない。
 
 - CI [51562387702](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702) 完了・成功、既知pulseと12計算・保存・還流量・生物量をログで再現。混在active-return CI時間96/384=4.763/8.779秒。96→384は植物/無機N合格、活性/休眠/水域生物・水分/総同化は未達。追加ローカル参照（既存run関数、混在active-return 3年の384→768）：植物0.707%、活性1.534%、休眠1.484%、無機N.115%、水域生物2.646%、総同化1.741%、全出力13指標5%未満。768計算時間23.439秒（ローカル単回）、水誤差3.576e-6m3、CNP4.597e-14/1.244e-14/8.674e-17 kg/m2。追加細刻みはローカルのみ、独立転置の高精度は未評価。計算は粗視化の96で機構を診断、必要時384以上を利用。新コミット回帰確認時5/7成功、未完Ideal ecosystem transport 51562387773、Numerical engine tests 51562387883、失敗0。次は粗い水域一次生産（光・CNP制約、試験用の外部光/O2を別台帳、水域動物への橋渡し）と動物のエネルギー/元素循環、非等面積・実D/Vへの転移を段階的に進め、固定holdoutを保持する。
+
+
+### 理想25タイル：水域一次生産・陸水食物連鎖（2026-12-24）
+- 前回677dd0aの7 CI全成功（[水域生態](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702)、[輸送](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387773)、[水循環](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387673)、[数値](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387883)等）。固定全球24/holdout6（シベリア・豪州含む）・実地理D/V・将来457統合を変更せず、今回は実地理未再実行。
+- 既存rootCarbonStep（有限CO2、CNP成長・維持・貯蔵・分泌）とenergyDemography（有限餌エネルギー、維持・飢餓死亡・出生）を再利用。湖・河道・海の光、平均深度減衰、有限入射光×2%上限、有限CO2/N/P、C:N:P=1:.1:.01、熱倍率・自然死、余剰貯蔵の有機物化。初期生物・CO2・養分は既存土壌から移し、無から補充しない。死骸・排泄・分泌を既存水域微生物代謝へ。陸上草食と水域動物プランクトンを共通エネルギー/元素台帳で接続。酸素は従来の境界補給と光合成・消費を別記帳。
+- 粗視化の仮定：人工光・気候、河道の暫定投影面積2万m2以下、海洋投影面積2000万m2、深度平均光（鉛直成層なし）、生物量は固定化学量論、消費者のエネルギー備蓄なし。陸上・水域消費者はまだ機能群各1、捕食者・魚・水陸間動物移動/食餌、植物プランクトン移流・沈降・再懸濁、CO2循環連成は未実装。光/有機CのJ換算は39 MJ/kg Cの暫定化学エネルギー台帳であり、微生物・水・熱を含む全エネルギー保存とは区別。
+- 新規ideal-region-primary実験：既知量の光/暗黒/CO2/N/P/無接種/乾燥/エネルギー律速・摂食・微生物分解pulse、混在暗黒/一次生産のみ/食物連鎖、独立転置食物連鎖の3年×96/384刻み。同一初期CNP・水保存・局所輸送台帳/全体CNP・O2・光化学エネルギー、5%収束判定。対照で非摂食群は消費者在庫を固定する人工的反応遮断。定量結果とCIは追記。観測校正ではない。

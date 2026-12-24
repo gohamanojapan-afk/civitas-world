@@ -1,0 +1,61 @@
+import {rootCarbonStep} from './dawn-lab-root-carbon.mjs';
+import {energyDemography} from './dawn-lab-energy.mjs';
+
+// kg elemental C/N/P per COMMON reference m²; J per reference m².
+// Shared provisional functional groups, not regional fitting or observed rates.
+export const phytoN=.1,phytoP=.01,animalN=.1,animalP=.01,energyPerC=39e6;
+export function foodTotals(s){
+ const p=s.phyto??{body:0,reserve:0},a=s.grazer??{body:0};
+ return [p.body+p.reserve+a.body,p.body*phytoN+a.body*animalN,p.body*phytoP+a.body*animalP];
+}
+const oPerC=31.9988/12.011;
+export function primaryStep(s,{dt,volume,area,surface,temp,light}){
+ const p=s.phyto,r=s.resources;
+ if(![dt,volume,area,surface,light,p.body,p.reserve].every(v=>Number.isFinite(v)&&v>=0)||!dt||!area||!Number.isFinite(temp))throw RangeError('primary');
+ const wet=volume>0&&surface>0,depth=wet?volume/surface:0,thermal=2**((temp-20)/10);
+ // Depth-averaged Beer-Lambert light; finite incident energy over wetted area.
+ const attenuation=wet?-Math.expm1(-depth)/depth:0;
+ const incident=wet?3e9*light*surface/area*dt:0;
+ const potential=Math.min(p.body*4*thermal*dt*light*attenuation,incident*.02/energyPerC);
+ const z=rootCarbonStep({plant:p.body,reserve:p.reserve,atmosphericC:r.co2,labileC:r.labileC,ammonium:r.ammonium,nitrate:r.nitrate,phosphate:r.phosphate},{dt:dt*thermal,assimilation:potential,maintenanceRate:.2,nRatio:phytoN,pRatio:phytoP,oxygenBudget:r.oxygen});
+ const q=z.state,excess=Math.max(0,q.reserve-.25*q.plant),reserve=q.reserve-excess;
+ const frac=-Math.expm1(-(wet?.35:1.5)*thermal*dt),death=q.plant*frac,deadReserve=reserve*frac;
+ const oxygen=(z.fixed-z.maintenance)*oPerC;
+ const state={...s,phyto:{body:q.plant-death,reserve:reserve-deadReserve},resources:{...r,co2:q.atmosphericC,labileC:q.labileC+excess,ammonium:q.ammonium,nitrate:q.nitrate,phosphate:q.phosphate,oxygen:Math.max(0,r.oxygen+oxygen)},deadC:s.deadC+death+deadReserve,deadN:s.deadN+death*phytoN,deadP:s.deadP+death*phytoP};
+ // Gross fixation, respiration and all organic destinations are explicit.
+ const captured=z.fixed*energyPerC,heat=z.maintenance*energyPerC,uncaptured=incident-captured;
+ const energyResidual=captured-heat+(p.body+p.reserve-state.phyto.body-state.phyto.reserve-death-deadReserve-z.exudate-excess)*energyPerC;
+ return {state,fixed:z.fixed,growth:z.growth,death,exudate:z.exudate+excess,maintenance:z.maintenance,incident,captured,heat,uncaptured,oxygen,energyResidual};
+}
+export function grazeStep(s,{dt,temp,wet=true,aquatic=false}){
+ const a=s.grazer.body,r=s.resources,p=aquatic?s.phyto:s.plants.p;
+ const edible=aquatic?p.body:p.carbon;
+ const total=aquatic?p.body:p.carbon+p.reserveC+(p.rootC??0)+(p.supportC??0);
+ const availableN=aquatic?edible*phytoN:p.nitrogen,availableP=aquatic?edible*phytoP:p.phosphorus;
+ const h=dt*2**((temp-20)/10);
+ const food=wet?Math.min(edible,a*8*h*edible/(edible+.001),r.oxygen/oPerC):0;
+ const fraction=total?food/total:0,foodN=availableN*fraction,foodP=availableP*fraction;
+ // Use W3 energy demography in kg C-equivalent (no animal reserve at this stage).
+ const z=energyDemography({animals:a,reserve:0,foodEnergy:food,foodN:Math.min(foodN,foodP/animalP*animalN)}, {intake:2,birth:2,death:.2,starvation:2,bodyN:animalN,maintenanceFraction:.7,reserveDays:0,birthEnergy:1},h);
+ const resp=z.maintenance+z.dissipated,oxygen=resp*oPerC;
+ const state={...s,grazer:{body:z.animals},resources:{...r,co2:r.co2+resp,oxygen:Math.max(0,r.oxygen-oxygen),ammonium:r.ammonium+Math.max(0,foodN-z.births*animalN),phosphate:r.phosphate+Math.max(0,foodP-z.births*animalP)},deadC:s.deadC+z.deaths,deadN:s.deadN+z.deaths*animalN,deadP:s.deadP+z.deaths*animalP};
+ if(aquatic)state.phyto={...p,body:p.body-food};
+ else state.plants={...s.plants,p:{...p,carbon:p.carbon-food,nitrogen:p.nitrogen-foodN,phosphorus:p.phosphorus-foodP}};
+ return {state,food,births:z.births,deaths:z.deaths,resp,heat:resp*energyPerC,oxygen,energyResidual:z.energyResidual*energyPerC};
+}
+// Seed from pre-existing soil stocks only. Both experimental and control arms
+// receive identical inventories; dry beds hold the initial inoculum, no reseeding.
+export function seedFood(soil,habitat,{producer=false}={}){
+ const body=.0002,animal=.00005;
+ soil.deadC-=body*Number(producer)+animal;
+ soil.deadN-=body*phytoN*Number(producer)+animal*animalN;
+ soil.deadP-=body*phytoP*Number(producer)+animal*animalP;
+ habitat.grazer={body:animal};
+ if(producer){
+  habitat.phyto={body,reserve:0};
+  for(const [k,v] of [['co2',.002],['ammonium',.0001],['phosphate',.00002]]){
+   soil.resources[k]-=v;habitat.resources[k]+=v;
+  }
+  soil.guilds.decomposer.active-=.00005;habitat.guilds.decomposer.active+=.00005;
+ }
+}
