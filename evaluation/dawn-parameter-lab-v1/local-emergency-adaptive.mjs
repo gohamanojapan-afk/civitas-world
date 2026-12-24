@@ -8,7 +8,7 @@ const start=performance.now(),budget=12000,base={escapeScale:.0003,refugeFractio
 assert.ok(estimate({value:2.2,y:0},10,1)<1.001);
 assert.ok(prediction({body:1,reserve:.2},1,.2,1/384)>prediction({body:1,reserve:0},1,.2,1/384));
 const total=(ts,p)=>ts.reduce((a,s)=>localTotals(s).map((x,k)=>x+a[k]),transitTotals(p));
-for(const n of [384,768]){
+for(const n of (process.env.RESOLUTION?[Number(process.env.RESOLUTION)]:[384,768])){
  const warm=initialLocal(),step=prepareLocalStepper(1/n,[.2,.6],base);
  for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>budget)throw Error('warm budget');}
  for(const [count,arm,opt] of [[2,'aged',{decay:1,explore:.01}],[3,'fixed',{}],[3,'aged',{decay:1,explore:.01}],[3,'oracle',{oracle:true}],[3,'cheap',{decay:1,explore:.01,cheap:true}]]){
