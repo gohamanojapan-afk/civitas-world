@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/global-microbial-screen.mjs'
       - '.github/workflows/global-validation.yml'
   workflow_dispatch:
 jobs:
@@ -14,6 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: node evaluation/dawn-parameter-lab-v1/global-validation-sample.mjs
+      - run: node evaluation/dawn-parameter-lab-v1/global-microbial-screen.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
