@@ -1,5 +1,7 @@
 # Civitas — Dawn of Civilization
 
+> Current development position: [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md). Master order, scope and dependencies: [ROADMAP.md](ROADMAP.md). This detailed roadmap preserves prior DC/W3 design, experiments and deferred work; later evidence supersedes historical next/pending statuses.
+
 A human-free ecological spin-up precedes the Nile-only human genesis in the approved 457-tile Nile–Sahara scenario. Keep the existing 20-year economic control unchanged. Geographic scope and later economic integration remain governed by ROADMAP-NILE-SAHARA.md.
 
 | Milestone | Status | Scope |

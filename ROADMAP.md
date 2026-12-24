@@ -1,6 +1,8 @@
 # CIVITAS — 統合開発ロードマップ（2026-12-24 再構成）
 
 ## 0. 目的・読み方
+**最新の再開位置と検証状態は [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md)**。下記の詳細順序・依存関係と全履歴は保持する。歴史的な「次」「CI待ち」は後続証跡または現在のチェックポイントで上書き解釈する。
+
 数理化した物理世界に明文化された世界法則（CIVITAS CODEX）を重ね、事件・状態変化・文明史を創発させる。特定の人口、繁栄、政治体制、生物の生存、現代気候への収束を強制しない。最初のプレイ可能な対象は**ナイル・サハラ457タイルの文明観察世界**。全球実装・承認済み仕様全体の完成はその先も維持する。
 
 本ファイルは進行順・依存関係・現状の唯一の入口。既存の詳細計画や履歴を置換・破棄しない。監査証跡と現在の未解決事項は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、再構成前の記録は [履歴](roadmap-history/2026-12-24-before-reconciliation.md)。
@@ -47,7 +49,7 @@ W3-GV 固定ID（hex:）
 | 順序・詳細ID | 領域 | 現状・次の門 |
 |---|---|---|
 | N0 GEO-01〜09, NS001–003 | 固定地球・境界・旧対照 | 地理/457スコープ検証済（暫定データ）; 20年経済対照と300年旧生態対照を凍結。実地理較正・不足地理属性は並行。 |
-| N1 W3-43〜50, W3-GV, DC009h-7 | 植生・土壌・微生物（粗視化Level 0） | 局所・全球・旧457の部品/CIあり。豪州過大、単位・組織寿命・CNP/エネルギー・水制約。**最優先** 6タイルで年平均・解析的炭素プールの桁と機構を評価→24診断。 |
+| N1 W3-43〜50, W3-GV, DC009h-7 | 植生・土壌・微生物（粗視化Level 0） | 局所・全球・旧457の部品/CIあり。豪州過大、単位・組織寿命・CNP/エネルギー・水制約。当初の優先ゲート（現在の再開位置はSTATE）: 6タイルで年平均・解析的炭素プールの桁と機構を評価→24診断。 |
 | N2 W3 hydro / DC009h-7d-5a–c | 水・地形・土壌・気候連成 | 457地下水・季節・湿潤履歴の旧実験あり。河川流域/流出入口・洪水・侵食堆積・塩・三地理区画の水/熱/大気移送・上流ナイル境界は未完の統合ゲート。 |
 | N3 W3-48/49/50, W3-M01–09 | 代謝・資源循環・微生物生息域 | 既存CNP、窒素種/リン/根圏/酸素、微生物休眠、岩石代謝・biocrustの局所試験を再利用。共通台帳への接続、深部・移流・EPS・菌根・有限大気・動物宿主・457統合は未完/部分実装。 |
 | N4 DC009h-7d-4a〜d | 草食・肉食・魚・腐肉食・分解 | 既存457五動物群、魚、捕食・死骸・腐肉食の独立試験あり。植物生産・土壌・元素循環を合わせた再導入、有限面積絶滅、遺体/糞/落葉分解、移動・避難場所、回復年数の検証が必要。 |
@@ -188,7 +190,9 @@ ESA CCI Biomass v7（地上木質C）、MOD17A3HGF v6.1 NPP、MOD15A2H v6.1 LAI�
 - DC008e/f ワニ・カバ・毒蛇・ハイエナ等、動物生息域/生体捕獲・飼育・輸送・所有/展示・動物由来資源（承認済み保留・既存提案を区別）。動物宿主微生物は動物統合時。
 - 全球人口・都市・国家、詳細な家系/企業/金融/文化・政治、1万年長期、全仕様適合。初版優先のため段階的に戻す。
 
-## 9. 再開時の直近作業
+## 9. 再開時の直近作業（2026-12-24時点の履歴）
+現在の作業は [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md) を参照。以下は当時の統合計画とその後の実験履歴で、未完の広域ゲートを廃止しない。
+
 5B/5Cに従い、まず単一タイル核と人工標準接続地域（平坦→傾斜→合流→盆地→河口海洋・大気、水収支の比較）を既存W3資産で整え、同時に複数の小〜中規模接続領域の選定・計算予算・独立類似対照を監査して提案する。確定前に固定24/457を置換しない。以下の旧457早期適用は複数patchの検証後の節目に置き、457への実装目標は維持する。
 1. 既存W3水・植物・CNP・微生物の単位と状態/境界接続をU0に揃え、Level 0の汎用1タイル核を実装する。年平均水・養分・代謝・植生Cを粗く連成し解析的炭素更新で多年蓄積を比較。主開発6を用いる。
 2. 同じ核を最小接続対照、次いで既存457実地理に早期適用する。固定気候/境界の粗い短期間試験で局所・網・世界の保存と地域差を診断し、問題を1タイルまたは接続則に戻す。新規統合と既存の実験を区別する。
@@ -448,3 +452,9 @@ CI51684615242 all20 success; all ten 768 final stocks, annual safe predator mini
 CI51684996978 all18 success. Strip k4 vs full16 768 final stocks and annual minima agree to roundoff; matched4 runtime1.745 vs6.544s, max k16 runtime9.403s. 16/64/256 equivalent annual safe predator minima unbiased1.294/1.660/1.396, beta4 9.057/9.111/9.655, matched4 8.075/9.093/10.093 mgC/m². Not full trajectory convergence or general geography. 1526719/63cbf37/0d768a3 add optional perceived resource exponential lag alpha=-expm1(-dt/tau), tau0/.1/1y, initialized current scores, 64/256 equivalent,384/768, matched/unmatched beta4, repeated century,24 cases. This is temporal perception proxy, not explicit individual exploration or information acquisition; adjacent true scores still sampled each step. Fixed12s budget, no game change, CI pending.
 
 CI51685309329 all24 success. 256 equivalent 768 annual safe predator minima lag0/.1/1 unmatched9.655/10.198/13.137, matched10.093/10.433/13.954 mgC/m². Lag1 unmatched 64/256 year100 safe predator139.589/140.236, minima12.869/13.137. Max runtime10374ms, max CNP1.277e-15 (768). Lag may damp transient response, not empirical optimum. 5e6c7cf/64b4081 add full-grid asymmetric drought footprint, upper half boundary +1 cell lower half -1, affected area half; 16/64 cells,384/768, bias0 or4 lag0/1, 15y,12 cases. Physical footprint offset currently one cell, hence different physical geometry by resolution; compare robustness, not strict convergence until fixed physical offset. No strip, no forced survival, no game change. CI pending.
+
+
+### 2026-12-25 非対称実験確定と継続管理
+非対称干ばつ [CI 51686168136](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686168136)（[実装 64b4081](https://github.com/gohamanojapan-afk/civitas-world/commit/64b4081cc45b0f8ce464cff76492b0872ffac39c)）は完了・全12ジョブ成功。全ジョブログから年次結果・条件・実行時間を回収し [実験原データ](evaluation/dawn-parameter-lab-v1/results/local-drought-asymmetric-51686168136.json) に保存。69 km四方、16/64セル、384/768刻み/年、100年warming、5年干ばつ＋10年回復、D=95.22 km²/年、mode2・physicalCost、bias0/4・lag0/1年、全条件 unmatched、閉境界。768刻み・64セルの避難域年5捕食者は無方向12.3555、bias4 lag0 82.9809、lag1 90.2709 mgC/m²、年15は3.7614/17.5873/16.3875、年次最小2.1815/11.6033/12.1610。lag1は年5と年次最小が高いが年15はlag0より低く、常時有利・最適とは言えない。全12最大CNP残差3.886e-16（native kg element/m²）、最長5.646秒（全warmup込み、12秒内部上限内）。offsetが各格子の1セル（17.25/8.625 km）で物理形状が異なるため、空間収束を主張しない。非対称・100年・matched・有限個体/真のゼロからの再定着・地理校正は未検証。最小次工程は固定物理の非対称形状を用いた同条件16/64セル比較（必要なら細分化）、5年干ばつ＋10年回復を維持し、検証後に非対称長期へ。モデル既定値・ゲーム統合は変更しない。
+
+現行の次工程・分野横断の残課題は [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md)。今後の手順を [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md) に正式反映。既存工程・仕様・対照は維持し、今回モデル変更なし。

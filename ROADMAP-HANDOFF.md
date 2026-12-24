@@ -1,4 +1,6 @@
-# CIVITAS — 引継ぎ監査記録 2026-12-24（JST）
+# CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
+
+現行の再開位置は [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md)。以下の12/24当時の次工程は履歴として保存し、12/25の追補を適用する。
 
 ## 監査範囲と根拠
 今回の対象はプロジェクトの継続性であり、モデルの追加実装や1,767件の意味的全件監査ではない。過去チャットの検索で取得できた発言（全文でない部分あり）、この継続チャット、GitHub main の再構成前HEAD [3bdaac4](https://github.com/gohamanojapan-afk/civitas-world/commit/3bdaac4c1b03af6567fc08837764ae35c6830428)、再帰tree 1,677エントリ、既存設計文書・ロードマップ・実験記録、選定CIの結果を照合した。過去チャット全メッセージを漏れなく閲覧できたという意味ではない。未確認は未確認として残す。
@@ -71,4 +73,18 @@ NASA LP DAACの保護HDF URLが返ったが認証未設定のためダウンロ�
 ## 永続的な引継ぎルール
 ROADMAP.mdを最初に読む。そこから分野別詳細ROADMAPと今回の監査を読み、HEAD・CI・関連checkpointを照合する。過去の「CI待ち」表記は歴史記録として残っていても、後続の結果が最新ならそれを採用する。各作業後、完了させた項目の範囲、残る不具合・保留・次ゲート、証跡リンクをmasterまたは詳細文書に追記。大きな方針転換や見落としを補う際はここに根拠と変更履歴を記す。実行モデルの変更時は従来のCI/Pages確認を維持。文書更新のみで全機能完了・CI/Pages公開としない。
 
-次回の実装開始は **N1 Level 0植生の粗い長期蓄積モデル**。6タイルから、全球24・holdout比較、既存457へ段階的に広げる。観測の取得は並行し、未実装の水・気候・土壌・微生物・動物・人類・経済を別の領域として残す。新しいチャットでも優先順位を復元できるようにする。
+【12/24時点の次工程・履歴】次回の実装開始は **N1 Level 0植生の粗い長期蓄積モデル**。6タイルから、全球24・holdout比較、既存457へ段階的に広げる。観測の取得は並行し、未実装の水・気候・土壌・微生物・動物・人類・経済を別の領域として残す。新しいチャットでも優先順位を復元できるようにする。
+
+
+## 2026-12-25 継続性の差分監査
+対象main [bc8cd2e](https://github.com/gohamanojapan-afk/civitas-world/commit/bc8cd2e7e8c0825de31f00b31ddf0320c1eeaae0)、再帰tree 1,742エントリ（truncated=false）、最新30コミット・直近25 Runs、既存WORK-INSTRUCTIONS/ROADMAP/ROADMAP-DAWN/ROADMAP-NILE-SAHARA/ROADMAP-269-404/ROADMAP-HANDOFF/DEVELOPMENT-KNOWLEDGE、原典参照/設計/分野別checkpointを照合。既存の全履歴は保持。過去チャットは検索で取得できた部分のみ照合し、全文や1,767件の意味監査を実施したとはしない。旧repoへの変更なし。
+
+| 発見した欠落・不整合 | 対応・根拠 |
+|---|---|
+| README/旧引継ぎのN1再開指示、巨大WORK-CHECKPOINTのDC009h-7d-4c-2、engine/codexの旧統合進捗が混在。 | 最新はN4/U4 ECO-MOVE-02。小型 [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md) を新設して現行の再開位置を集約、旧分野別台帳は削除せず履歴扱い。READMEと指示書に入口を明記。 |
+| 最新非対称実験は文書上pendingのまま。 | [CI 51686168136](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686168136) 12/12成功を全job/logで確認。実装64b4081→旧HEADはROADMAP/ナレッジのみ。条件・全12年次生体量・費用・残差・時間を [原データ](evaluation/dawn-parameter-lab-v1/results/local-drought-asymmetric-51686168136.json) として保存。Pages直前HEAD [51686199598](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686199598) 成功。 |
+| 干ばつ耐性の一般化、移動方式選択・予算の記録が長い履歴に埋没。 | 動物移動のシンプル/詳細双方向比較、CNP/備蓄/費用/真のゼロ再定着、鉱物分割/干ばつ、自然回復・無強制、計算1.5x/2x停止の過去指示は既存WORK-INSTRUCTIONS/ROADMAP/ROADMAP-DAWNに確認。水総量保存と干ばつ後非resetの区別を運用指示に明記。 |
+| 400字以内と継続ボタン、毎段階の記録先・引継ぎ漏れ防止が未明文化。 | WORK-INSTRUCTIONSの冒頭に今回のユーザー指示を反映。AGENTS.mdとREADMEから状態・原典・開発命令へ。CI/Pagesの既存ゲートは維持。 |
+| 既存の自然史→人類→経済/政治→全球、将来の水/地質/他惑星等が再開時に消え得る。 | 12/24対照台帳と全詳細ROADMAPを温存し、現行stateの未解決/保留カテゴリから辿れるようにした。旧全体ロードマップ・457/24/holdoutと旧対照を変更しない。 |
+
+最新再開は非対称固定物理形状の収束診断。設計判断: 現行運用の短い状態ファイルと履歴台帳を分け、自己コミットのSHA/runは作成後に確定させる。固定offsetの次実験は今回立案した手順で未実装・未検証、既存のユーザー承認や現実校正を意味しない。記憶にない過去チャット内容を補完したふりをせず、後日追加証拠が出れば履歴・状態に追記する。今回モデル・係数・実地理・対照・公開ゲーム変更なし。

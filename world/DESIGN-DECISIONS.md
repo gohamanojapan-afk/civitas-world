@@ -1,4 +1,6 @@
 # Phase 02 design decisions — 2026-12-02
+
+> Current cross-domain design contracts, user-approved continuity and minimum sufficient complexity rules are in [ROADMAP.md](../ROADMAP.md), [WORK-INSTRUCTIONS.md](../WORK-INSTRUCTIONS.md) and their current [development state](../DEVELOPMENT-STATE.md). This file preserves the original geography/observer decisions and historical verification; later status is not inferred from the old headings.
 Status: user-approved design, not implemented. Supersedes the earlier ~3000 geographic tile target in this new repository; original repository remains read-only.
 
 ## Geography and observer

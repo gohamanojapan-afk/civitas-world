@@ -1,4 +1,5 @@
 # CIVITAS — 過去の議論・解決策ナレッジベース
+現在の再開位置と検証済みゲートは [DEVELOPMENT-STATE.md](DEVELOPMENT-STATE.md)。本台帳の「次」「pending」は各時点の履歴、後続証拠を優先。
 更新: 2026-12-25 JST。正式順序は [ROADMAP.md](ROADMAP.md)、既存資産の全体索引は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)。
 本台帳は過去と同じ失敗をゼロから調べ直さないための、症状別の検索入口。過去の係数をそのまま採用することを意味しない。
 
@@ -264,3 +265,9 @@ CI51684615242 all20 success; all ten 768 final stocks, annual safe predator mini
 CI51684996978 all18 success. Strip k4 vs full16 768 final stocks and annual minima agree to roundoff; matched4 runtime1.745 vs6.544s, max k16 runtime9.403s. 16/64/256 equivalent annual safe predator minima unbiased1.294/1.660/1.396, beta4 9.057/9.111/9.655, matched4 8.075/9.093/10.093 mgC/m². Not full trajectory convergence or general geography. 1526719/63cbf37/0d768a3 add optional perceived resource exponential lag alpha=-expm1(-dt/tau), tau0/.1/1y, initialized current scores, 64/256 equivalent,384/768, matched/unmatched beta4, repeated century,24 cases. This is temporal perception proxy, not explicit individual exploration or information acquisition; adjacent true scores still sampled each step. Fixed12s budget, no game change, CI pending.
 
 CI51685309329 all24 success. 256 equivalent 768 annual safe predator minima lag0/.1/1 unmatched9.655/10.198/13.137, matched10.093/10.433/13.954 mgC/m². Lag1 unmatched 64/256 year100 safe predator139.589/140.236, minima12.869/13.137. Max runtime10374ms, max CNP1.277e-15 (768). Lag may damp transient response, not empirical optimum. 5e6c7cf/64b4081 add full-grid asymmetric drought footprint, upper half boundary +1 cell lower half -1, affected area half; 16/64 cells,384/768, bias0 or4 lag0/1, 15y,12 cases. Physical footprint offset currently one cell, hence different physical geometry by resolution; compare robustness, not strict convergence until fixed physical offset. No strip, no forced survival, no game change. CI pending.
+
+
+### ECO-MOVE-02 非対称全格子CI結果（2026-12-25）
+非対称干ばつ [CI 51686168136](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686168136)（[実装 64b4081](https://github.com/gohamanojapan-afk/civitas-world/commit/64b4081cc45b0f8ce464cff76492b0872ffac39c)）は完了・全12ジョブ成功。全ジョブログから年次結果・条件・実行時間を回収し [実験原データ](evaluation/dawn-parameter-lab-v1/results/local-drought-asymmetric-51686168136.json) に保存。69 km四方、16/64セル、384/768刻み/年、100年warming、5年干ばつ＋10年回復、D=95.22 km²/年、mode2・physicalCost、bias0/4・lag0/1年、全条件 unmatched、閉境界。768刻み・64セルの避難域年5捕食者は無方向12.3555、bias4 lag0 82.9809、lag1 90.2709 mgC/m²、年15は3.7614/17.5873/16.3875、年次最小2.1815/11.6033/12.1610。lag1は年5と年次最小が高いが年15はlag0より低く、常時有利・最適とは言えない。全12最大CNP残差3.886e-16（native kg element/m²）、最長5.646秒（全warmup込み、12秒内部上限内）。offsetが各格子の1セル（17.25/8.625 km）で物理形状が異なるため、空間収束を主張しない。非対称・100年・matched・有限個体/真のゼロからの再定着・地理校正は未検証。最小次工程は固定物理の非対称形状を用いた同条件16/64セル比較（必要なら細分化）、5年干ばつ＋10年回復を維持し、検証後に非対称長期へ。モデル既定値・ゲーム統合は変更しない。
+
+判断: 資源指向と遅れの候補は採用確定せず比較対象として維持。旧無方向・対称strip・非対称1セルoffsetは凍結対照。一般地理ではstripを用いない。次は固定物理offsetの独立対照、次いで予算内で非対称長期とmatched比較。年次最小と年内最小、有限連続ストックと個体絶滅を区別。前回同症状を再調査する場合はこの証拠を再利用する。
