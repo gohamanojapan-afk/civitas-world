@@ -1,0 +1,32 @@
+name: Three reservoir oxygen
+on:
+  push:
+    paths:
+      - '.github/workflows/oxygen-three-reservoir.yml'
+      - 'engine/src/models/dawn-lab-oxygen-three-reservoir.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {oxygenThreeLinear as step} from './engine/src/models/dawn-lab-oxygen-three-reservoir.mjs';
+          let maxError=0,maxDifference=0;
+          for(const a of [0,.001,1])for(const c of [0,1,365])for(const sink of [0,.5,365]){
+            const s={air:1,pore:0,water:0},opts={a,b:1,c,d:1,sinks:[sink,sink/2]},ref=step(s,{...opts,dt:1});
+            for(const n of [96,192,384]){
+              let z=s,u=[0,0];
+              for(let i=0;i<n;i++){z=step(z,{...opts,dt:1/n});u=u.map((v,j)=>v+z.used[j]);}
+              const v=[z.air,z.pore,z.water,...u],r=[ref.air,ref.pore,ref.water,...ref.used];
+              assert.ok(v.every(x=>x>=0&&Number.isFinite(x)));
+              if(!a||!c)assert.equal(u[0]+u[1],0);
+              maxError=Math.max(maxError,Math.abs(v.reduce((x,y)=>x+y,0)-1));
+              maxDifference=Math.max(maxDifference,...v.map((x,j)=>Math.abs(x-r[j])));
+              assert.ok(maxError<1e-10&&maxDifference<1e-10);
+            }
+          }
+          console.log(JSON.stringify({conditions:81,maxError,maxDifference}));
+          JS
