@@ -1,4 +1,4 @@
-import {foodTotals,primaryStep,grazeStep,seedFood,predatorStep,seedPredator} from '../../engine/src/models/dawn-lab-primary-food.mjs';
+import {foodTotals,primaryStep,grazeStep,seedFood,predatorStep,seedPredator,riparianTransfer} from '../../engine/src/models/dawn-lab-primary-food.mjs';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
 import {pathToFileURL} from 'node:url';
@@ -42,7 +42,7 @@ function check(s){
  const vals=[...Object.values(s.plants.p),...Object.values(s.resources),s.deadC,s.deadN,s.deadP,...Object.values(s.guilds).flatMap(g=>[g.active,g.dormant])];
  assert.ok(vals.every(v=>Number.isFinite(v)&&v>=0),'nonnegative CNP');
 }
-export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false,primary=false,dark=false,grazing=false,photic=false,phytoMobile=0,aquaticSubsteps=1,predators=false}={}){ // synchronized water and reactions n/year; finite O2 replenishment
+export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,returnSolutes=true,capillaryMobile=.1,aquatic=false,primary=false,dark=false,grazing=false,photic=false,phytoMobile=0,aquaticSubsteps=1,predators=false,riparian=false}={}){ // synchronized water and reactions n/year; finite O2 replenishment
  const nodes=[],edges=[],weights=[],forcing=[],states=[],labels=[];
  for(let y=0;y<5;y++)for(let x=0;x<5;x++){
   const i=5*y+x,base=elev[y][x],closed=x>=3,terminal=closed?23:20;
@@ -78,6 +78,7 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
  const expected=initial.map(v=>v.slice()),transported={lateral:[0,0,0,0],drain:[0,0,0,0],arrival:[0,0,0,0],exchange:[0,0,0,0],spill:[0,0,0,0],capillary:[0,0,0,0]};
  const aqFlux=Object.fromEntries(['ground','lake','river','ocean'].map(k=>[k,{growth:0,death:0,released:0,maintained:0,exchange:0,consumed:0}]));
  const trace=mode!=='off',weightSum=weights.reduce((a,b)=>a+b,0);
+ let riparianFood=0;
  let reactionSteps=0,waterError=0,maxLocal=[0,0,0],maxGlobal=[0,0,0],oxygenExchange=0,oxygenConsumed=0;
  const sumMoist=nodes.map(()=>0),gross=nodes.map(()=>0),rain=nodes.map(()=>0);
  const flux={rain:0,et:0,outlet:0,runoff:0,rootGroundwater:0,capillary:0};
@@ -152,6 +153,7 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
    for(let i=0;i<25;i++){
     const v=water.nodes[i],c=forcing[i];
     for(const [kind,volume] of [['ground',v.ground],['lake',v.lake],['river',v.pending]])waters[i][kind]=react(waters[i][kind],kind,volume,c.temp,kind==='lake'?basinGeometry(v.lb,v.lake).area*1e6:kind==='river'?(photic?2e4:Math.min(2e4,volume)):0,c.light);
+    if(riparian&&predators){for(const [kind,volume] of [['lake',v.lake],['river',v.pending]]){const z=riparianTransfer(states[i],waters[i][kind],{dt,wet:volume>0});states[i]=z.land;waters[i][kind]=z.water;riparianFood+=z.food*area;oxygenConsumed+=z.oxygen*area;}}
     tileTotal(i).forEach((v,j)=>{maxLocal[j]=Math.max(maxLocal[j],Math.abs(v-expected[i][j]));});
    }
    sea=react(sea,'ocean',water.ocean,20,2e7,.8);
@@ -169,7 +171,7 @@ export function run(scenario,mode,n,adaptive=false,{years=5,capillary=false,retu
  const tiles=states.map((s,i)=>({i,phyto:1000*(foodTotals(waters[i].lake)[0]+foodTotals(waters[i].river)[0]-(waters[i].lake.predator?.body??0)-(waters[i].river.predator?.body??0)-(waters[i].lake.grazer?.body??0)-(waters[i].river.grazer?.body??0)),landGrazer:1000*(s.grazer?.body??0),waterGrazer:1000*((waters[i].lake.grazer?.body??0)+(waters[i].river.grazer?.body??0)),group:labels[i],temp:forcing[i].temp,rain:rain[i]/years,moisture:sumMoist[i]/years,soil:water.nodes[i].soil.soil,plant:plantC(s)*1000,active:microbial(s,'active')*1000,dormant:microbial(s,'dormant')*1000,litter:s.deadC*1000,mineralN:(s.resources.ammonium+s.resources.nitrite+s.resources.nitrate)*1000,phosphate:s.resources.phosphate*1000,gross:gross[i]*1000/years,cover:cover(s),lake:water.nodes[i].lake,aquatic: Object.values(waters[i]).reduce((a,h)=>a+mobileTotals(h)[3]*1000,0),depth:basinGeometry(water.nodes[i].lb,water.nodes[i].lake).level-(water.nodes[i].base+2)}));
  const metrics=['rain','moisture','soil','plant','active','dormant','litter','mineralN','phosphate','gross','cover','lake','depth'];
  const groups=Object.fromEntries(names.map(label=>[label,Object.fromEntries(metrics.map(k=>[k,mean(tiles.filter(t=>t.group===label).map(t=>t[k]))]))]));
- return {n,scenario,mode,adaptive,years,capillary,returnSolutes,capillaryMobile,aquaticReactions:aquatic,aqFlux,foodFlux,seaFood:sea.phyto?{...sea.phyto,grazer:sea.grazer.body}:null,reactionSteps,transported,sea:aqTotal(sea).map(v=>v*area),aquatic:waters.reduce((a,w)=>a+Object.values(w).reduce((b,h)=>b+mobileTotals(h)[3]*area,0),0),ms:performance.now()-start,initialTotal,maxLocal,maxGlobal,waterError,oxygenExchange,oxygenConsumed,flux,groups,tiles};
+ return {riparianFood,n,scenario,mode,adaptive,years,capillary,returnSolutes,capillaryMobile,aquaticReactions:aquatic,aqFlux,foodFlux,seaFood:sea.phyto?{...sea.phyto,grazer:sea.grazer.body}:null,reactionSteps,transported,sea:aqTotal(sea).map(v=>v*area),aquatic:waters.reduce((a,w)=>a+Object.values(w).reduce((b,h)=>b+mobileTotals(h)[3]*area,0),0),ms:performance.now()-start,initialTotal,maxLocal,maxGlobal,waterError,oxygenExchange,oxygenConsumed,flux,groups,tiles};
 }
 const metrics=['moisture','soil','plant','active','dormant','litter','mineralN','phosphate','gross','cover','lake','depth'];
 export const errors=(a,b)=>Object.fromEntries(metrics.map(k=>{
