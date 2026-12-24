@@ -2,8 +2,8 @@ import {oxygenCompetition} from './dawn-lab-oxygen-competition.mjs';
 import {simultaneousMicrobialStep as microbial} from './dawn-lab-microbial-simultaneous.mjs';
 // Experimental two-reservoir bridge. Pilot estimates substrate-limited reaction capacities.
 // Oxygen solver predicts transfer and ceilings, but only microbial kernel actually consumes oxygen.
-export function oxygenMicrobialStep(s,supply,{dt,a,b,half=.001,tolerance=1e-8,moisture=1,oxygenActivity=s.oxygen,fixation=true}){
- const opts={dt,moisture,oxygenActivity,fixation};
+export function oxygenMicrobialStep(s,supply,{dt,a,b,half=.001,tolerance=1e-8,moisture=1,oxygenActivity=s.oxygen,fixation=true,plantGrowthDemand=0}){
+ const opts={dt,moisture,oxygenActivity,fixation,plantGrowthDemand};
  const pilot=microbial({...s,oxygen:Number.MAX_VALUE},opts);
  const guilds=pilot.allocation.allocations.filter(x=>'oxygen' in x.used).map(x=>({id:x.id,vmax:x.used.oxygen/dt,half}));
  for(const x of pilot.growthAllocation.allocations)if('oxygen' in x.used)guilds.push({id:'growth:'+x.id,vmax:x.used.oxygen/dt,half});
