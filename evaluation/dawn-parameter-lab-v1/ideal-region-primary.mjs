@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {run,errors} from './ideal-region-transport.mjs';
 import {reactiveHabitat,aquaticTotals,aquaticMetabolismStep} from '../../engine/src/models/dawn-lab-aquatic-metabolism.mjs';
-import {primaryStep,grazeStep,foodTotals,energyPerC,riparianTransfer} from '../../engine/src/models/dawn-lab-primary-food.mjs';
+import {primaryStep,grazeStep,foodTotals,energyPerC,riparianTransfer,migrateGuild} from '../../engine/src/models/dawn-lab-primary-food.mjs';
 const totals=s=>aquaticTotals(s).slice(0,3).map((x,j)=>x+foodTotals(s)[j]);
 const closed=(a,b)=>assert.ok(totals(a).every((x,j)=>Math.abs(x-totals(b)[j])<1e-12));
 const seed=()=>{let s=reactiveHabitat(['decomposer']);Object.assign(s.resources,{co2:.01,ammonium:.001,phosphate:.0001,oxygen:.01});s.phyto={body:.001,reserve:0};s.grazer={body:.0001};s.guilds.decomposer.active=.001;return s;};
@@ -23,6 +23,10 @@ assert.ok(cross.food>0);
 assert.ok(pairBefore.every((v,j)=>Math.abs(v-totals(cross.land)[j]-totals(cross.water)[j])<1e-12));
 assert.equal(riparianTransfer(shore,fish,{dt:.1,wet:false}).food,0);
 console.log(JSON.stringify({riparianPulse:cross.food,oxygen:cross.oxygen}));
+const migrants=[{grazer:{body:1}},{grazer:{body:0}},{grazer:{body:0}}];
+const move=migrateGuild(migrants,[[0,1]],'grazer',(s,i)=>i,.5);
+assert.ok(move.moved>0&&migrants[1].grazer.body>0&&migrants[2].grazer.body===0);
+assert.ok(Math.abs(migrants.reduce((a,s)=>a+s.grazer.body,0)-1)<1e-12);
 const arms=[['mixed','dark',true,false],['mixed','producer',false,false],['mixed','food-web',false,true],['independent-layout','food-web',false,true]];
 let initial;
 for(const [scenario,arm,dark,grazing] of arms){
@@ -66,4 +70,11 @@ for(const scenario of ['mixed','independent-layout']){
  const a=run(scenario,'both',96,true,options),b=run(scenario,'both',96,true,{...options,scavengers:true});
  assert.ok(a.initialTotal.every((v,j)=>Math.abs(v-b.initialTotal[j])<1e-12*v));assert.equal(a.scavengerFood,0);assert.ok(b.scavengerFood>0);
  console.log(JSON.stringify({scavengerPilot:scenario,food:b.scavengerFood,maxCNP:b.maxGlobal,water:b.waterError,controlLitter:a.groups,connectedLitter:b.groups}));
+}
+
+for(const scenario of ['mixed','independent-layout']){
+ const options={years:10,capillary:true,aquatic:true,primary:true,grazing:true,photic:true,phytoMobile:1,predators:true,aquaticSubsteps:4,riparian:true,scavengers:true};
+ const a=run(scenario,'both',96,true,options),b=run(scenario,'both',96,true,{...options,migration:true});
+ assert.deepEqual(a.initialTotal,b.initialTotal);assert.ok(Object.values(a.migrationFlux).every(v=>v===0));assert.ok(Object.values(b.migrationFlux).every(v=>v>0));
+ console.log(JSON.stringify({migrationPilot:scenario,flux:b.migrationFlux,control:a.history,connected:b.history,maxCNP:b.maxGlobal,water:b.waterError,ms:[a.ms,b.ms]}));
 }
