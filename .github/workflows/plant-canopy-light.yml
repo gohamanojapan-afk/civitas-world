@@ -29,7 +29,7 @@ jobs:
             // Compare identical strategies split into unequal groups, with nonzero exchange.
             if(share===.5&&fee===0&&dryYears===0){
               const p={carbon:.1,reserveC:.08,nitrogen:.001,phosphorus:.002};
-              const one={...s,plants:{a:p}},two={...s,plants:Object.fromEntries([.2,.8].map((f,i)=>[String(i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*f]))]))};
+              const one={...s,resources:{...s.resources,ammonium:0,labileC:.001},plants:{a:p}},two={...one,plants:Object.fromEntries([.2,.8].map((f,i)=>[String(i),Object.fromEntries(Object.entries(p).map(([k,v])=>[k,v*f]))]))};
               const opts={dt:.01,scaleBids:true,maintenance:names.map(k=>({id:k+':active',unmet:0}))};
               const a=step(one,opts),b=step(two,opts);
               assert.ok(a.fixed>0);assert.ok(Math.abs(a.fixed-b.fixed)<1e-12);
