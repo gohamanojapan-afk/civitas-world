@@ -1,0 +1,32 @@
+name: Atmosphere community
+on:
+  push:
+    paths:
+      - '.github/workflows/atmosphere-community.yml'
+      - 'engine/src/models/dawn-lab-atmosphere-community.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {atmosphereCommunityStep as step} from './engine/src/models/dawn-lab-atmosphere-community.mjs';
+          import {initialAtmosphere} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          for(const saturation of [0,.5,.9,.99,1])for(const exchange of [false,true]){
+            let s={air:initialAtmosphere(10332),soil:{N2:0,O2:0,CO2:0,Ar:0},bio:{plant:1,reserve:.1,ammonium:.001,phosphate:.0001,nitrite:0,nitrate:.01,pools:Object.fromEntries(poolNames.map(p=>[p,{C:.2,N:.02,P:.002}])),biomass:{decomposer:.001,ammonia:.001,nitrite:.001,denitrifier:.001}}};
+            let maxError=0,flux={decomposition:0,ammoniaOxidation:0,nitriteOxidation:0,denitrification:0};
+            for(let i=0;i<9600;i++){
+              const z=step(s,{dt:1/96,assimilation:.2*s.bio.plant/96*Math.min(1,saturation/.3),geometry:{area:1,depth:.3,porosity:.45,saturation},exchange});s=z.state;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-10);maxError=Math.max(maxError,Math.abs(v));}
+              for(const k of Object.keys(flux))flux[k]+=z.flux[k];
+              assert.ok([...Object.values(s.air),...Object.values(s.soil)].every(v=>Number.isFinite(v)&&v>=0));
+            }
+            if(!exchange||saturation===1)assert.equal(flux.ammoniaOxidation,0);
+            if(exchange&&saturation===.5)assert.ok(flux.ammoniaOxidation>0);
+            console.log(JSON.stringify({saturation,exchange,plant:s.bio.plant,soilO2:s.soil.O2,flux,maxError}));
+          }
+          JS
