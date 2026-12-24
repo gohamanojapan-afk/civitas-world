@@ -1,0 +1,30 @@
+name: Oxygen microbial bridge
+on:
+  push:
+    paths:
+      - '.github/workflows/oxygen-microbial-bridge.yml'
+      - 'engine/src/models/dawn-lab-oxygen-microbial-bridge.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {oxygenMicrobialStep as step} from './engine/src/models/dawn-lab-oxygen-microbial-bridge.mjs';
+          const base={pools:Object.fromEntries(['labile','structural','stabilized','refractory'].map(k=>[k,{C:.2,N:.02,P:.002}])),biomass:Object.fromEntries(['decomposer','ammonia','nitrite','denitrifier','fixer','solubilizer'].map(k=>[k,.001])),ammonium:.001,nitrite:.001,nitrate:.01,phosphate:.001,co2:.1,oxygen:0,atmosphere:.1,phosphorus:{mineral:.1,sorbed:.05}};
+          const total=s=>{const b=Object.values(s.biomass).reduce((a,v)=>a+v,0),p=k=>Object.values(s.pools).reduce((a,v)=>a+v[k],0);return [b+p('C')+s.co2,b*.1+p('N')+s.ammonium+s.nitrite+s.nitrate+s.atmosphere,b*.01+p('P')+s.phosphate+s.phosphorus.mineral+s.phosphorus.sorbed]};
+          for(const n of [96,192,384])for(const a of [0,.001,.01]){
+            let s=base,supply=1,used=0,maxError=0,dec=0;
+            for(let i=0;i<n;i++){
+              const z=step(s,supply,{dt:1/n,a,b:1,moisture:.5});s=z.state;supply=z.supply;used+=z.oxygenConsumed;dec+=z.flux.decomposition;
+              assert.ok(s.oxygen>=0&&supply>=0&&z.oxygenConsumed>=-1e-12);
+              maxError=Math.max(maxError,Math.abs(supply+s.oxygen+used-1),...total(s).map((v,j)=>Math.abs(v-total(base)[j])));
+              assert.ok(maxError<1e-9);
+            }
+            if(!a)assert.equal(dec,0);else assert.ok(dec>0);
+            console.log(JSON.stringify({n,a,dec,used,oxygen:s.oxygen,maxError}));
+          }
+          JS
