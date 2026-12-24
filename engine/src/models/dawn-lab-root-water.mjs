@@ -2,9 +2,21 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  const w=s.water;if(![dt,rain,surfaceCapacity,deepCapacity,percolation,demandRate,evaporationRate,transmission,waterHalf,energyRate,w.surface,w.deep,w.vapor,w.runoff].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('water inputs');
  if(transmission>1||waterHalf===0)throw RangeError('transmission');
  let surface=w.surface+rain,deep=w.deep,runoff=w.runoff;
- if(!['legacy','continuous'].includes(infiltrationMode))throw RangeError('infiltration mode');
+ if(!['legacy','continuous','bounded'].includes(infiltrationMode))throw RangeError('infiltration mode');
  let infiltration;
- if(infiltrationMode==='continuous'){
+ if(infiltrationMode==='bounded'){
+  // Exact reservoir with constant input, finite drainage and a hard surface cap.
+  const initial=Math.min(w.surface,surfaceCapacity),x=percolation*dt,q=dt?rain/dt:0;
+  const decay=-Math.expm1(-x),end=initial*(1-decay)+rain*(x?decay/x:1);
+  let potential=initial+rain-end;
+  if(dt&&end>surfaceCapacity&&q>percolation*surfaceCapacity){
+   const hit=percolation?Math.log1p(percolation*(surfaceCapacity-initial)/(q-percolation*surfaceCapacity))/percolation:(surfaceCapacity-initial)/q;
+   const t=Math.max(0,Math.min(dt,hit)),d=-Math.expm1(-percolation*t);
+   const at=initial*(1-d)+q*t*(percolation*t?d/(percolation*t):1);
+   potential=initial+q*t-at+percolation*surfaceCapacity*(dt-t);
+  }
+  infiltration=Math.min(surface,Math.max(0,deepCapacity-deep),Math.max(0,potential));
+ }else if(infiltrationMode==='continuous'){
   // Uniform input over dt, exact linear drainage before capacity clipping.
   const x=percolation*dt, decay=-Math.expm1(-x), retained=x?decay/x:1;
   const initial=Math.min(w.surface,surfaceCapacity), excess=w.surface-initial;
