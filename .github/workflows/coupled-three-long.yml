@@ -1,0 +1,41 @@
+name: Long term coupled oxygen ecosystem
+on:
+  push:
+    paths:
+      - '.github/workflows/coupled-three-long.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {atmosphereCommunityStep as step} from './engine/src/models/dawn-lab-atmosphere-community.mjs';
+          import {initialAtmosphere} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          import {poolNames} from './engine/src/models/dawn-lab-organic-pools.mjs';
+          for(const plantCompetition of [true])for(const resolution of [192,384])for(const substeps of [1])for(const coupledThreeOxygen of [false,true])for(const concentrationKinetics of [true])for(const poreDisplacement of [true])for(const aqueous of [true])for(const climate of ['constant','seasonal','flood','dry'])for(const fixer of [true])for(const solubilizer of [true]){
+            let s={air:initialAtmosphere(10332),soil:{N2:0,O2:0,CO2:0,Ar:0},phosphorus:{mineral:.1,sorbed:.05},bio:{plant:1,reserve:.1,ammonium:.001,phosphate:.0001,nitrite:0,nitrate:.01,pools:Object.fromEntries(poolNames.map(p=>[p,{C:.2,N:.02,P:.002}])),biomass:{decomposer:.001,ammonia:.001,nitrite:.001,denitrifier:.001,fixer:fixer?.001:0,solubilizer:solubilizer?.001:0}}};
+            for(const enabled of [fixer,solubilizer])if(!enabled){s.bio.pools.labile.C+=.001;s.bio.pools.labile.N+=.0001;s.bio.pools.labile.P+=.00001;}
+            const total=x=>{const b=Object.values(x.bio.biomass).reduce((a,v)=>a+v,0),p=k=>poolNames.reduce((a,q)=>a+x.bio.pools[q][k],0);return [x.bio.plant+x.bio.reserve+b+p('C')+(x.air.CO2+x.soil.CO2+(x.waterGas?.CO2??0))*12.011/44.0095,x.bio.plant*.025+b*.1+p('N')+x.bio.ammonium+x.bio.nitrite+x.bio.nitrate+x.air.N2+x.soil.N2+(x.waterGas?.N2??0),x.bio.plant*.002+b*.01+p('P')+x.bio.phosphate+x.phosphorus.mineral+x.phosphorus.sorbed];};
+            const started=Date.now(),initial=total(s);let oxygenMin=Infinity,oxygenMax=0;let fixed=0,mobilized=0,weathered=0,meanPlant=0,maxError=0,denit=0;
+            for(let i=0;i<329*resolution;i++){
+              const phase=(i%resolution)/resolution;
+              const saturation=climate==='constant'?.5:climate==='seasonal'?(phase<.5?.9:.1):climate==='flood'?(phase<.25?1:1/3):(phase<.75?.35:.95);
+              const assimilation=.2*s.bio.plant/resolution/substeps;
+              for(let sub=0;sub<substeps;sub++){
+              const z=step(s,{simultaneous:true,plantCompetition,poreDisplacement,aqueous,concentrationKinetics,coupledFloodOxygen:true,coupledPoreOxygen:true,coupledThreeOxygen,dt:1/resolution/substeps,assimilation,geometry:{area:1,depth:.3,porosity:.45,saturation}});s=z.state;
+              if(poreDisplacement&&saturation===1)assert.ok(Object.values(s.soil).every(v=>v===0));
+              oxygenMin=Math.min(oxygenMin,s.waterGas.O2);oxygenMax=Math.max(oxygenMax,s.waterGas.O2);
+              denit+=z.flux.denitrification;fixed+=z.flux.fixation;mobilized+=z.flux.mobilized;weathered+=z.flux.weathered;
+              for(const v of Object.values(z.residual)){assert.ok(Math.abs(v)<1e-10);maxError=Math.max(maxError,Math.abs(v));}
+              assert.ok([...Object.values(s.phosphorus),...Object.values(s.bio.biomass),...Object.values(s.bio.pools).flatMap(Object.values),s.bio.phosphate,s.bio.reserve,s.bio.plant,s.bio.ammonium,s.bio.nitrate,...Object.values(s.waterGas??{})].every(v=>Number.isFinite(v)&&v>=0));
+              }
+              if(i>=0*resolution)meanPlant+=s.bio.plant/resolution;
+            }
+            const globalError=Math.max(...total(s).map((v,i)=>Math.abs(v-initial[i])));
+            assert.ok(globalError<1e-8);
+            console.log(JSON.stringify({coupledFloodOxygen:true,coupledPoreOxygen:true,coupledThreeOxygen,climate,concentrationKinetics,aqueous,poreDisplacement,plantCompetition,resolution,substeps,effectiveResolution:resolution*substeps,fixer,solubilizer,fixed,denit,mobilized,weathered,meanPlant,oxygenMin,oxygenMax,waterGas:s.waterGas,biomass:s.bio.biomass,phosphorus:s.phosphorus,maxError,globalError,elapsedMs:Date.now()-started}));
+          }
+          JS
