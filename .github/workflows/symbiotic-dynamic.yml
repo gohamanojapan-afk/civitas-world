@@ -1,0 +1,34 @@
+name: Dynamic symbiotic exchange
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-symbiotic-dynamic.mjs'
+      - '.github/workflows/symbiotic-dynamic.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {dynamicSymbioticExchange as step} from './engine/src/models/dawn-lab-symbiotic-dynamic.mjs';
+          const total=s=>[s.plant.carbon+s.plant.reserveC+s.resources.co2+s.resources.labileC,s.plant.nitrogen+s.resources.n2+s.resources.ammonium];
+          let count=0,maxError=0,accepted=0;
+          for(const reserveC of [0,.01,.1])for(const nitrogen of [0,.005,.1])for(const ammonium of [0,.001,.1])for(const labileC of [0,.01,.1])for(const oxygen of [0,.003,1])for(const active of [0,.01]){
+            const s={plant:{carbon:.1,reserveC,nitrogen},guilds:{fixer:{active}},resources:{n2:.1,oxygen,labileC,ammonium,co2:0}};
+            const z=step(s,{dt:.1}),e=Math.max(...total(z.state).map((v,i)=>Math.abs(v-total(s)[i])));
+            maxError=Math.max(maxError,e);assert.ok(e<1e-12);
+            assert.ok([...Object.values(z.state.plant),...Object.values(z.state.resources)].every(v=>v>=0));
+            if(z.bid<=z.ask||!active||!oxygen)assert.equal(z.nitrogen,0);
+            if(z.nitrogen){accepted++;assert.ok(z.price>z.ask&&z.price<z.bid);}
+            assert.ok(step({...s,resources:{...s.resources,ammonium:ammonium+.1}},{dt:.1}).bid<=z.bid);
+            assert.ok(step({...s,resources:{...s.resources,labileC:labileC+.1}},{dt:.1}).ask>=z.ask);
+            count++;
+          }
+          assert.ok(accepted>0);console.log(JSON.stringify({count,accepted,maxError}));
+          JS
