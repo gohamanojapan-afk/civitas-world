@@ -1,4 +1,4 @@
-export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2}){
+export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapacity=2,percolation=1,demandRate=4,evaporationRate=0,transmission=1,simultaneous=false,waterHalf=.05,energyRate=2,absorbedFractions=null}){
  const w=s.water;if(![dt,rain,surfaceCapacity,deepCapacity,percolation,demandRate,evaporationRate,transmission,waterHalf,energyRate,w.surface,w.deep,w.vapor,w.runoff].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('water inputs');
  if(transmission>1||waterHalf===0)throw RangeError('transmission');
  let surface=w.surface+rain,deep=w.deep,runoff=w.runoff;
@@ -12,7 +12,7 @@ export function rootWaterStep(s,{dt,rain=0,traits={},surfaceCapacity=1,deepCapac
  if(![target,root,p.carbon,p.reserveC].every(v=>Number.isFinite(v)&&v>=0))throw RangeError('root inputs');
  const invest=Math.min(Math.max(0,p.reserveC-.1*(p.carbon+(p.supportC??0)+root)*dt),Math.max(0,target*p.carbon-root),.5*p.carbon*dt);
  plants[id]={...p,rootC:root+invest,reserveC:p.reserveC-invest};
- const demand=demandRate*p.carbon*dt,access=p.carbon?Math.min(1,(root+invest)/(.4*p.carbon)):0;
+ const demand=absorbedFractions?Math.min(demandRate*p.carbon*dt,energyRate*dt*(absorbedFractions[id]??0)):demandRate*p.carbon*dt,access=p.carbon?Math.min(1,(root+invest)/(.4*p.carbon)):0;
  requests.push({id,demand,access});
  }
  const demandTotal=requests.reduce((a,b)=>a+b.demand,0);
