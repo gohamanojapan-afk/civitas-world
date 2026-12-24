@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {initialLocal,localTotals,localStep} from '../../engine/src/models/dawn-lab-local-food.mjs';
 import {performance} from 'node:perf_hooks';
-const predictionMs=1000,budgetMs=2000,start=performance.now();
+const predictionMs=250,budgetMs=500,start=performance.now();
 let last=null,warning=false;
 function guard(now=performance.now()){
  const elapsed=now-start;
@@ -22,9 +22,16 @@ function run(n,reduced,scenario,options={}){
  return {history,max,ms:performance.now()-t,steps:2*n,litterEvaluations:2*n*s.litter.length};
 }
 const error=(a,b)=>Math.max(...a.flatMap((row,i)=>row.map((v,j)=>Math.abs(v-b[i][j])/Math.max(1e-8,Math.abs(b[i][j])))));
+// Exercise the actual stop path with a synthetic elapsed time, without waiting.
+const oldError=console.error;let diagnostic=[];try{console.error=x=>diagnostic.push(JSON.parse(x));assert.throws(()=>guard(start+budgetMs+1),/local budget exceeded/);}finally{console.error=oldError;warning=false;}
+assert.ok(diagnostic.some(x=>x.stop==='budget exceeded'&&x.memory));
+console.log(JSON.stringify({stopPath:'passed'}));
+const scaledError=(a,b)=>a[0].map((_,j)=>{const scale=Math.max(1e-8,...b.map(row=>Math.abs(row[j])));return Math.max(...a.map((row,i)=>Math.abs(row[j]-b[i][j])/scale));});
 for(const scenario of ['normal','drought']){
  const d=run(384,false,scenario),r=run(384,true,scenario),fine=run(768,true,scenario),coarse=run(96,true,scenario),control=run(384,true,scenario,{regeneration:false,reserveDays:0});
+ const regenOff=run(384,true,scenario,{regeneration:false}),reserveOff=run(384,true,scenario,{reserveDays:0});
+ const scaled=scaledError(r.history,fine.history);assert.ok(Math.max(...scaled)<.05);
  const equivalence=error(d.history,r.history);assert.ok(equivalence<1e-9);
- console.log(JSON.stringify({scenario,d,r,fine,coarse,control,equivalence,convergence: error(r.history,fine.history),coarseError:error(coarse.history,fine.history)}));
+ console.log(JSON.stringify({scenario,d,r,fine,coarse,control,equivalence,scaled,regenOff:regenOff.history.at(-1),reserveOff:reserveOff.history.at(-1),convergence: error(r.history,fine.history),coarseError:error(coarse.history,fine.history)}));
 }
 console.log(JSON.stringify({predictionMs,budgetMs,actualMs:performance.now()-start,memory:process.memoryUsage()}));
