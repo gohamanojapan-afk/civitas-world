@@ -1392,6 +1392,7 @@
       ".github/workflows/a08a-nutrient-return.yml",
       ".github/workflows/a08b-microbial-cycle.yml",
       ".github/workflows/a08c-integrated-local.yml",
+      ".github/workflows/a08d-microbial-convergence.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
