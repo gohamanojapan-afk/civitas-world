@@ -657,3 +657,6 @@ CI51712620216、回帰51712620257、Pages51712618451成功。原データ evalua
 
 
 A02: 旧130年水循環fixtureと保存結果確認済み。新規回帰未実行、次は短縮fixture再試験。詳細は DEVELOPMENT-STATE.md。
+
+
+A02: 10年水回帰CI実装、結果待ち。詳細 DEVELOPMENT-STATE.md。既存数式変更なし。

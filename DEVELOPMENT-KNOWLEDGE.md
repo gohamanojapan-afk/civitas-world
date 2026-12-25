@@ -465,3 +465,6 @@ SINGLE-01は固定水代理で過去の詳細水文・植物循環を接続せ�
 
 
 A02: 旧130年水循環fixtureと保存結果確認済み。新規回帰未実行、次は短縮fixture再試験。詳細は DEVELOPMENT-STATE.md。
+
+
+A02: 10年水回帰CI実装、結果待ち。詳細 DEVELOPMENT-STATE.md。既存数式変更なし。

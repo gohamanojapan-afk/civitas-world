@@ -1,0 +1,41 @@
+name: A02 local water regression
+on:
+  push:
+    paths:
+      - '.github/workflows/a02-local-water.yml'
+  workflow_dispatch:
+jobs:
+  water:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing water kernel short regression
+        run: |
+          timeout 20s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {refinedSoilWaterStep} from './engine/src/models/dawn-lab-soil-water.mjs';
+          const start=performance.now();
+          let warned=false;
+          for(const alpha of [0,1,3]){
+            let s={surface:0,soil:50,ground:100},net=0,err=0,annual=[],flux={};
+            for(let i=0;i<1920;i++){
+              const rain=i%192<64?900*(i>=384&&i<1344?alpha:1):0;
+              const z=refinedSoilWaterStep(s,{rain,surfaceCapacity:10,maxStep:1/3072},1/192);
+              s=z.state;
+              for(const k of ['input','evaporation','et','out','runoff','drained','infiltrated','transpiration'])flux[k]=(flux[k]??0)+z[k];
+              net+=z.input-z.evaporation-z.et-z.out-z.runoff;
+              err=Math.max(err,Math.abs(150+net-s.surface-s.soil-s.ground),Math.abs(z.residual));
+              assert.ok(s.surface<=10+1e-9&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              if(i%192===191)annual.push({year:(i+1)/192,...s,flux:{...flux}});
+              const elapsed=performance.now()-start;
+              if(elapsed>15000&&!warned){console.log(JSON.stringify({warning:'budget',alpha,i,s,err,elapsed,memory:process.memoryUsage()}));warned=true;}
+              if(elapsed>20000){console.log(JSON.stringify({stopped:true,alpha,i,s,err,elapsed,memory:process.memoryUsage()}));throw Error('budget');}
+            }
+            assert.ok(err<1e-7);
+            console.log(JSON.stringify({alpha,err,annual,elapsedMs:performance.now()-start}));
+          }
+          JS
