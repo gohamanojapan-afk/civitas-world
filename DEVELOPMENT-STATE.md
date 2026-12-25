@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12e 供与体実装 → 16d-12f）
+## 現行最優先再開位置（EC-07chem-16d-12f 試験追加 → 16d-12g）
+
+EC-07chem-16d-12f: base `284b9d938d024561c3072ddf2ff50da1d1b84f4b`; added [donor fixture](evaluation/dawn-parameter-lab-v1/carbohydrate-electron-donor-local.mjs) and dedicated Node22 CI. 243 factorial cases (fuel 0/.5/2 mol C, water 0/.25/3 mol, demand 0/1/4 mol C, initial electron 0/2/10 mol, proton 0/3/12 mol) plus two staged water depletion pulses. C/H/O/charge, analytic extent, paired equivalents, acid ledger, no energy credit, nonnegative, immutable, zero flux and invalid inputs. Tolerance 1e-10, 3s/4.5s/6s budget. No local execution claimed; dedicated CI pending. Prior engine CI51803778463, index51803778383 and Pages51803776661 in progress at start. Next 12g retrieve CI evidence; no production coupling.
+
+### 12e 実装履歴
 
 EC-07chem-16d-12e: base `ca9df2f4dd352c1e3c2467552eb902490ed44643`; added [carbohydrateElectronDonorStep](engine/src/models/dawn-lab-carbohydrate-electron-donor.mjs) using existing carbohydrate.waterPerC and allocateResources. Finite explicit CH2O fuel and water, CO2-C and paired electron/proton equivalents, signed acid ledger, no energy credit, immutable input and validation. Legacy aerobic oxidation unchanged. Local tests not yet executed; prior index CI51803668476 and Pages51803666324 in progress at start. Next 16d-12f donor factorial and staged depletion tests, N/A for N, C/H/O/charge closure, no energy credit, 1e-10 tolerance and 3s/4.5s/6s budget. No production coupling.
 
