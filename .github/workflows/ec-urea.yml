@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/ec-urea.yml'
+      - 'engine/src/models/dawn-lab-urea.mjs'
   workflow_dispatch:
 jobs:
   test:
@@ -17,16 +18,12 @@ jobs:
           import assert from 'node:assert/strict';
           // kg elemental N in urea, kg elemental inorganic C/N, kg molecular water.
           // Lumped hydrolysis only; NH3/NH4 and CO2/bicarbonate partition deferred.
-          function hydrolyze(s,{dt,rate,activity}){
-            if(![...Object.values(s),dt,rate,activity].every(v=>Number.isFinite(v)&&v>=0)||activity>1)throw RangeError('urea');
-            const q=Math.min(s.ureaN*(-Math.expm1(-rate*activity*dt)),s.water*28/18);
-            return {...s,ureaN:s.ureaN-q,water:Math.max(0,s.water-q*18/28),inorganicC:s.inorganicC+q*12/28,ammoniacalN:s.ammoniacalN+q,reactedWater:s.reactedWater+q*18/28};
-          }
+          import {ureaHydrolysisStep} from './engine/src/models/dawn-lab-urea.mjs';
           const start=performance.now(),rows=[];
           for(const ureaN of [0,.028])for(const water of [0,.009,1])for(const activity of [0,1]){
             let s={ureaN,water,inorganicC:0,ammoniacalN:0,reactedWater:0},maxErr=0;
             for(let i=0;i<192;i++){
-              s=hydrolyze(s,{dt:1/192,rate:4,activity});
+              s=ureaHydrolysisStep(s,{dt:1/192,rate:4,activity}).state;
               maxErr=Math.max(maxErr,Math.abs(s.ureaN+s.ammoniacalN-ureaN),Math.abs(s.ureaN*12/28+s.inorganicC-ureaN*12/28),Math.abs(s.water+s.reactedWater-water));
               assert.ok(maxErr<1e-10&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
               if(performance.now()-start>4500)throw Error('budget');
