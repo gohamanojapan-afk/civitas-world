@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-06c5b 局所CI成功 → EC-06c5c）
+## 現行最優先再開位置（EC-06c5e 局所CI成功 → EC-07a）
+
+EC-06c5e: CI51753305310 success, index51753305453 success; fixture 259e5dcac470124c10d88cc174e3518e5cb21301, 8×192, max absolute residual 8.526512829121202e-14, 82.509687ms. Areas 1/2/3 m² in fixture (not km²), absolute mass conversion for soil mineral/sorbed P, zero deadCNP and plant cover; full unequal-area ecology unverified. Next EC-07a parent/child ownership audit, C/F/no-road fixed. Regression CI51752863405 and 51752863441 pending. No public game change.
+
+### 以前の記録
 
 EC-06c5b CI検証: コード 58426bb74f89fe9a2e49615985882148dd9dbf35、専用CI [51751905725](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905725) 成功（job159986515657, Node22、8条件1536刻み、最大残差 1.0658141036401503e-14 kg/m²、68.303123ms、heap 5705400bytes、legacyParity exact）。[原データ](evaluation/dawn-parameter-lab-v1/results/ec-wind-particle-p-51751905725.json)。旧風食等/非等面積再CI [51751905765](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905765)/[51751905916](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905916)、索引 [51751905835](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905835) 成功。数理全体 [51751905924](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905924)・統合ブラウザ [51751905890](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905890)・その他既存依存CIは実行中、Pages [51751903067](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751903067) 実行中（公開完了未確認）。次EC-06c5cは依存CIの失敗なしを確認後に着手。自然粒子輸送とEC生成物は別。洪水・非等面積の新粒子P・生物利用は未検証。
 
