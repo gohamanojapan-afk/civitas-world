@@ -1395,6 +1395,7 @@
       ".github/workflows/a08d-microbial-convergence.yml",
       ".github/workflows/a08e-microbial-order.yml",
       ".github/workflows/a08f-adaptive-microbial.yml",
+      ".github/workflows/a08g-adaptive-integrated.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
