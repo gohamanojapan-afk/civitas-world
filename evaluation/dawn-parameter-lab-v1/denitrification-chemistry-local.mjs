@@ -1,3 +1,4 @@
+import {nitrificationChemistryStep as nitrify} from '../../engine/src/models/dawn-lab-nitrification-chemistry.mjs';
 import assert from 'node:assert/strict';
 import {denitrificationChemistryStep as step} from '../../engine/src/models/dawn-lab-denitrification-chemistry.mjs';
 import {maintenancePathwayStep} from '../../engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs';
@@ -20,4 +21,16 @@ for(const bad of [{...s,fuelC:-1},{...s,acidEqMol:NaN},{...s,water:Infinity}])as
 assert.throws(()=>step(s,{demand:-1,protonBoundary:'prescribed'}),RangeError);
 const legacy=maintenancePathwayStep({labileC:1,nitrate:1,co2:0,n2:0},{guild:'denitrifier',demand:1});
 near(legacy.state.n2,14/15);near(legacy.state.co2,1);
+// Sequential stages, no reuse within a stage.
+for(const a of [0,1,3])for(const o of [0,1,6])for(const f of [0,1,5]){
+ const s={ammonium:a*N,nitrite:0,nitrate:0,oxygen:o*.0319988,fuelC:f*C,n2:0,co2C:0,water:0,acidEqMol:0};
+ const all=x=>{const t=totals(x);t[1]+=(x.ammonium+x.nitrite)/N;t[2]+=4*x.ammonium/N;t[3]+=2*x.nitrite/N+2*x.oxygen/.0319988;t[4]+=(x.ammonium-x.nitrite)/N;return t;};
+ const x=nitrify(s,{ammonia:a*N,nitrite:a*N});near(x.extentMol.nitrite,0);
+ const y=nitrify(x.state,{nitrite:a*N});
+ const z=step(y.state,{demand:a*N,protonBoundary:'prescribed'});
+ all(s).forEach((v,i)=>near(v,all(z.state)[i]));
+ near(z.state.water/W,x.extentMol.ammonia+1.75*z.extentMol);
+ near(z.state.acidEqMol,2*x.extentMol.ammonia-z.extentMol);
+ cases++;
+}
 const elapsedMs=performance.now()-start;console.log(JSON.stringify({cases,maxResidual,elapsedMs,heapBytes:process.memoryUsage().heapUsed}));assert.ok(elapsedMs<3000);

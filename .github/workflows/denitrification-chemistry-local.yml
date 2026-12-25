@@ -2,6 +2,7 @@ name: Denitrification chemistry local
 on:
   push:
     paths:
+      - 'engine/src/models/dawn-lab-nitrification-chemistry.mjs'
       - 'engine/src/models/dawn-lab-denitrification-chemistry.mjs'
       - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
       - 'engine/src/models/dawn-lab-resource-allocation.mjs'

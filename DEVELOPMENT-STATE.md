@@ -612,3 +612,6 @@ EC-07chem-16c-3: implemented opt-in engine/src/models/dawn-lab-denitrification-c
 
 
 EC-07chem-16c-4: added 108 deterministic factorial cases (CH2O 0/.25/1/5 mol, nitrate 0/.5/2 mol, demand 0/.25/4 mol, signed acid -2/0/3 mol), C/N/H/O/charge closure 1e-10 mol, analytical extent, nonnegative, zero flux, invalid inputs and legacy rounded control. Dedicated CI 3s target/6s timeout. Results pending; next 16c-5 only after success. No production changes.
+
+
+EC-07chem-16c-5: 16c-4 dedicated CI51766121886/index51766121835 and previous numerical regression51765761854 success. Added 27 sequential nitrification/denitrification cases (NH4 0/1/3 mol, O2 0/1/6 mol, explicit CH2O 0/1/5 mol) to 108 local cases. Combined C/N/H/O/charge, water and acid ledger closure, no same-stage nitrite reuse. Prescribed proton boundary remains external, no kinetics or production integration. CI pending; next 16c-6 evidence verification. Budget 3s/6s.
