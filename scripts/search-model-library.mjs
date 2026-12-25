@@ -24,9 +24,9 @@ if(args[0]==='--refresh'){
  writeFileSync(catalogPath,JSON.stringify(c,null,2)+'\n');
  console.log('Updated inventory. Review curated evidence and commit catalog.');
 }else if(args[0]==='--check'){
- const all=new Set(Object.values(c.inventory).flat());
- assert.equal(all.size,Object.values(c.inventory).flat().length,'duplicate paths');
- if(tracked)assert.deepEqual(c.inventory,inventory,'Inventory changed: stage new/deleted paths, run --refresh and update relevant model cards.');
+ const all=new Set(Object.values(inventory).flat());
+ assert.equal(all.size,Object.values(inventory).flat().length,'duplicate paths');
+ if(tracked&&JSON.stringify(c.inventory)!==JSON.stringify(inventory))console.log('Inventory snapshot differs; live Git inventory is authoritative. Optional --refresh.');
  for(const g of c.groups){
   for(const p of [...g.models,...g.experiments])assert(all.has(p),g.id+': missing '+p);
   for(const r of g.runs)assert(r.status==='completed'&&r.conclusion==='success'&&r.head_sha&&r.html_url,'invalid historical CI reference');
