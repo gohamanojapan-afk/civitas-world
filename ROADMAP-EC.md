@@ -353,3 +353,6 @@ EC-07chem-16d-13e (5/10): dedicated CI 51862610764 job 160340858776 success; lib
 
 
 EC-07chem-16d-13f (6/10): added engine/src/models/dawn-lab-coupled-nitrogen-assimilation.mjs sequential donor/acceptor then assimilation wrapper. Explicit NH4/NH3 stocks; nitrate product NH4 and fixation product NH3 split by extents, transient combined ammoniacalN removed from final state, no double credit. Remaining electron/H-ion/work budgets shared across stages; acceptor priority is provisional sequential policy, not biological calibration. No production changes. Next 13g aggregate conservation/competition tests. CI not verified.
+
+
+EC-07chem-16d-13g (7/10): added evaluation/dawn-parameter-lab-v1/coupled-nitrogen-assimilation-local.mjs and dedicated workflow; 648 factorial + 3 explicit cases = 651 planned checks, aggregate C/N/H/O/charge/work closure, provenance, nonnegative, immutability, depletion and no duplicate ammoniacalN stock. 3s target/6s stop. CI pending; next check result before 13h legacy regression. No production changes.
