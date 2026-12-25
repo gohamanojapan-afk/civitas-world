@@ -496,3 +496,5 @@ EC-06a第2段：既存oceanNetworkStep/advectNetworkを接続、非等面積2タ
 EC-06a実水文CI51746527977成功。
 2026-12-25T07:20:59.7886391Z {"ecWaterReal":[{"enabled":false,"drain":0,"lateral":0,"spill":0,"maxW":2.3822799670419914e-15,"maxNP":0},{"enabled":true,"drain":273657.6000080507,"lateral":27953.27302223759,"spill":69489.44909950228,"maxW":2.3822799670419914e-15,"maxNP":6.063298011819521e-16}],"elapsed":64.385434}
 次は有限大気接続、公開ゲーム不変。
+
+EC-06a有限大気初段：既存exchangeAtmosphere/elementalGasStock再利用、2非等面積、C→CO2分子質量変換、EC on/off×受取需要0/.05/2、192刻み、有限供給・C保存・非負性。合成交換要求、実風/気体拡散・生態反応未接続。予算3秒、4.5警告6停止。公開ゲーム不変、CI待ち。
