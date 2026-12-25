@@ -1,0 +1,65 @@
+name: A05 local decomposition
+on:
+  push:
+    paths:
+      - '.github/workflows/a05-local-decomposition.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 20s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {microbialCycleStep} from './engine/src/models/dawn-lab-microbial-cycle.mjs';
+          import {coupledOxygenStep} from './engine/src/models/dawn-lab-oxygen-coupled.mjs';
+          const start=performance.now();
+          let warned=false;
+          function budget(checkpoint){
+            const elapsed=performance.now()-start;
+            if(elapsed>15000&&!warned){console.log(JSON.stringify({warning:'budget',checkpoint,elapsed,memory:process.memoryUsage()}));warned=true;}
+            if(elapsed>20000){console.log(JSON.stringify({stopped:true,checkpoint,elapsed,memory:process.memoryUsage()}));throw Error('budget');}
+          }
+          for(const arm of ['wet','dry','noMicrobes']){
+            let s={guilds:{decomposer:{active:arm==='noMicrobes'?0:.01}},deadC:1,deadN:.1,deadP:.01,resources:{labileC:0,ammonium:0,phosphate:0}},err=0;
+            for(let i=0;i<192;i++){
+              s=necromassStep(s,{dt:1/192,moisture:arm==='dry'?0:1}).state;
+              err=Math.max(err,Math.abs(1-s.deadC-s.resources.labileC),Math.abs(.1-s.deadN-s.resources.ammonium),Math.abs(.01-s.deadP-s.resources.phosphate));
+              assert.ok(err<1e-12&&[s.deadC,s.deadN,s.deadP,...Object.values(s.resources)].every(v=>Number.isFinite(v)&&v>=0));
+              budget({arm,i,err,s});
+            }
+            if(arm==='wet')assert.ok(s.resources.labileC>0);else assert.equal(s.resources.labileC,0);
+            console.log(JSON.stringify({a05:'necromass',arm,err,state:s,elapsedMs:performance.now()-start}));
+          }
+          for(const n of [96,384])for(const arm of ['normal','drought','noMicrobes']){
+            let s={detritus:1,microbes:arm==='noMicrobes'?0:.01},initial=s.detritus+s.microbes,respiration=0,err=0,annual=[];
+            for(let i=0;i<10*n;i++){
+              const z=microbialCycleStep(s,{dt:1/n,moisture:arm==='drought'&&i>=2*n&&i<7*n?0:1});
+              s=z.state;respiration+=z.respiration;
+              err=Math.max(err,Math.abs(z.residual),Math.abs(initial-s.detritus-s.microbes-respiration));
+              assert.ok(err<1e-12&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              if(i%n===n-1)annual.push({year:(i+1)/n,...s,respiration});
+              budget({arm,n,i,err,s});
+            }
+            if(arm==='noMicrobes')assert.equal(respiration,0);
+            console.log(JSON.stringify({a05:'microbialC',arm,n,err,annual,elapsedMs:performance.now()-start}));
+          }
+          for(const arm of ['connected','disconnected','empty']){
+            let s={air:arm==='empty'?0:1,water:0},initial=s.air,consumed=0,err=0;
+            for(let i=0;i<384;i++){
+              const z=coupledOxygenStep(s,{dt:1/384,a:arm==='disconnected'?0:2,b:1,c:3});
+              s={air:z.air,water:z.water};consumed+=z.consumed;
+              err=Math.max(err,Math.abs(initial-s.air-s.water-consumed));
+              assert.ok(err<1e-12&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              budget({arm,i,err,s});
+            }
+            if(arm==='connected')assert.ok(consumed>0&&consumed<=initial);else assert.equal(consumed,0);
+            console.log(JSON.stringify({a05:'oxygen',arm,err,state:s,consumed,elapsedMs:performance.now()-start}));
+          }
+          JS
