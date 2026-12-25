@@ -498,3 +498,7 @@ EC-06a実水文CI51746527977成功。
 次は有限大気接続、公開ゲーム不変。
 
 EC-06a有限大気初段：既存exchangeAtmosphere/elementalGasStock再利用、2非等面積、C→CO2分子質量変換、EC on/off×受取需要0/.05/2、192刻み、有限供給・C保存・非負性。合成交換要求、実風/気体拡散・生態反応未接続。予算3秒、4.5警告6停止。公開ゲーム不変、CI待ち。
+
+EC-06a有限大気CI51746768971成功。
+2026-12-25T07:22:46.5974960Z {"ecAirAdapter":[{"enabled":false,"demand":0,"exported":0,"received":0,"airC":0,"maxErr":0},{"enabled":false,"demand":0.05,"exported":0,"received":0,"airC":0,"maxErr":0},{"enabled":false,"demand":2,"exported":0,"received":0,"airC":0,"maxErr":0},{"enabled":true,"demand":0,"exported":195477.7330919689,"received":0,"airC":195477.73309196898,"maxErr":1.940255363782247e-16},{"enabled":true,"demand":0.05,"exported":195477.7330919689,"received":99370.67118092305,"airC":96107.06191104488,"maxErr":7.761021455128988e-16},{"enabled":true,"demand":2,"exported":195477.7330919689,"received":195382.53586243006,"airC":95.19722953884501,"maxErr":1.940255363782247e-16}],"elapsed":12.943802999999996}
+次はEC-06b海洋・降雨の非揮発性溶質保持を検証。公開ゲーム不変。
