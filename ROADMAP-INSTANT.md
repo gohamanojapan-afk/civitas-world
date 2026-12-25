@@ -361,3 +361,6 @@ EC-07chem-16d-12s (19/24): coupled acceptor CI [51861281885](https://github.com/
 
 
 EC-07chem-16d-12t (20/24): added engine/src/models/dawn-lab-coupled-donor-acceptor.mjs sequential donor→shared acceptor wrapper reusing verified kernels. Explicit donorDemand kg C, no implicit energy generation, unused electron/H-ion equivalents retained as boundary ledgers, acceptor water not available retroactively to donor. This is an explicit experimental boundary sequence, not thermodynamic spontaneous oxidation or production coupling; donor may run without acceptor and accumulate equivalents, which must be assessed in 12u/v. Next 12u integrated conservation and paired oxidation tests. No new CI verified. Upper hierarchy denominators unaudited.
+
+
+EC-07chem-16d-12u (21/24): added 732-case donor/acceptor fixture and CI; aggregate C/N/H/O/charge/work closure, paired aerobic stoichiometry, initial-water constraint, zero and no-acceptor boundary accumulation. 3s target/6s stop. CI not yet verified. Next 12v CI evidence plus depletion/competition/performance stress; no production integration. Upper hierarchy denominators unaudited.
