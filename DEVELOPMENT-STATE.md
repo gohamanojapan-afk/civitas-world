@@ -4,6 +4,8 @@
 
 ## 現在位置・再開条件
 
+**最新のユーザー指定分岐: ROAD-01（独立初期道路網、CI待ち）。次はROAD-01結果確認、ROAD-02。以下のN4記録は保持。**
+
 - 主軸 **N4 / U4（動物食物網・移動と干ばつ耐性）／ECO-MOVE-02（同時フラックス・必要十分な複雑さ）**。N1–N3の局所機構と鉱物数値検証は並行未完。N5（新自然系の457統合）、H1–3、C1–3、Gは完了扱いにしない。
 - この更新直前HEAD: [bc8cd2e](https://github.com/gohamanojapan-afk/civitas-world/commit/bc8cd2e7e8c0825de31f00b31ddf0320c1eeaae0)（非対称実験を記録した文書コミット）。実験コードの確認済み版: [64b4081](https://github.com/gohamanojapan-afk/civitas-world/commit/64b4081cc45b0f8ce464cff76492b0872ffac39c)。両者の差分はROADMAPとナレッジのみ。
 - 局所CI: [非対称 51686168136](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686168136) **全12成功**、[資源認識 51685309329](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51685309329) 成功、[空間対照 51686160333](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51686160333) 成功。これらは当該実験の実行・保存則合格であり、現実の生物学的妥当性・全球統合の合格ではない。
@@ -156,3 +158,7 @@
 
 ## 干ばつ形状訂正（実装、CI待ち）
 ユーザー指定：中心ヘックスと隣接6枚の半径1、計7枚。19枚世界の中央(q=0,r=0)を暫定中心とし、外周12枚を非干ばつ対照にする。標高・河川・4条件・期間維持。旧西側形状はdd18fbdとCI 51700588210に保持。河川は移動費用の代理であり実飲水なし。次はCI・年次分布。
+
+
+## ROAD-01 独立初期道路網（実装・CI待ち）
+ユーザー指定19ヘックス地形を固定（terrain-drought.mjs bb59b349、CI 51700715099・Pages 51700712009成功）。既存生態系変更なし。均質42辺対照、地形適応は距離10km×(1+20×絶対傾斜+非河川0.4)の最小全域木に迂回率2.5超の隣接辺を追加。暫定係数、決定論、全19点連結、辺数削減、三叉点、再現性、元地形一致をCI検証。予算1秒、1.5秒警告、2秒停止。静的比較ページ evaluation/dawn-parameter-lab-v1/road-network.html。中心間のみ、内部地形・実水文・方向別登坂・道路外移動・生存記憶は未実装。最短費用は同一地形費用で比較、道路網削減により迂回増加を許容。次ROAD-02: 7干ばつ配置、道路外探索、利用による発達衰退、成功記憶、連絡路生成を段階検証。旧ECO-MOVE収束未達・積分診断保留維持。
