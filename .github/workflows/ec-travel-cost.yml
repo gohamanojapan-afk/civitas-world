@@ -23,9 +23,10 @@ jobs:
             const z=allocateResources({oxygen},requests);
             assert.deepEqual(z,allocateResources({oxygen},[...requests].reverse()));
             const q=reserveC>0?z.allocations.reduce((a,x)=>a+x.used.oxygen,0)*12/32/(reserveC*fee):0;
-            const movedBody=body.map(x=>x*q),movedReserve=reserve.map(x=>x*q*(1-fee)),stayBody=body.map(x=>x*(1-q)),stayReserve=reserve.map(x=>x*(1-q));
-            const co2=reserveC*q*fee,unclassifiedN=reserve[1]*q*fee,unclassifiedP=reserve[2]*q*fee,remainingO=oxygen-co2*32/12;
-            const returned=[co2,unclassifiedN,unclassifiedP];
+            const movedBody=body.map(x=>x*q),movedReserve=reserve.map((x,j)=>x*q*(j===0?1-fee:1)),stayBody=body.map(x=>x*(1-q)),stayReserve=reserve.map(x=>x*(1-q));
+            const co2=reserveC*q*fee,unclassifiedN=0,unclassifiedP=0,remainingO=oxygen-co2*32/12;
+            const returned=[co2,0,0];
+            for(const j of [1,2])assert.ok(Math.abs(movedReserve[j]+stayReserve[j]-reserve[j])<1e-12);
             const maxErr=Math.max(...initial.map((x,j)=>Math.abs(x-movedBody[j]-movedReserve[j]-stayBody[j]-stayReserve[j]-returned[j])));
             assert.ok(maxErr<1e-12&&q>=0&&q<=1+1e-12&&remainingO>=-1e-12);
             assert.equal(q>0,oxygen>0&&reserveC>0);
