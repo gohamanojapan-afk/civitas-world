@@ -597,3 +597,6 @@ EC-07chem-16: 15c CI51762878612/index51762878610 success. User requests chemistr
 
 
 EC-07chem-16a: audit index CI51763212689 success. Reaction contract recorded in CHEMISTRY-CONTRACT.md; mol extent with explicit kg boundary, species/charge, signed acid-equivalent boundary (not pH), no generic C conversion. Bounded call-site search recorded, exhaustive historical inventory remains open. Next 16b local nitrification adapter and atom/charge tests. No numerical changes; spatial gate remains paused.
+
+
+EC-07chem-16c micro-stages (user requested Instant): 16b all 13 CI success, including 51764221871. Split 16c into 1 reuse audit, 2 stoichiometry/unit/boundary contract, 3 opt-in reaction kernel, 4 finite substrate and atom/charge/nonnegative local tests, 5 limited nitrification coupling, 6 CI verification and evidence. One micro-stage per turn; no spatial expansion, legacy controls unchanged, 3s target/4.5s diagnostic/6s stop. Next 16c-1. No numerical changes in this planning commit.
