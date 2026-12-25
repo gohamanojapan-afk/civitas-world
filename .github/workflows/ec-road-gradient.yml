@@ -1,0 +1,48 @@
+name: EC-07chem spatial resource gradient
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-road-gradient.yml'
+      - 'evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {geometry} from './evaluation/dawn-parameter-lab-v1/road-layer.mjs';
+          import {initialGuilds,guildTotals,react,moveGuild} from './evaluation/dawn-parameter-lab-v1/road-guild.mjs';
+          import {metabolism,choose} from './evaluation/dawn-parameter-lab-v1/road-choice.mjs';
+          import {prepareChemicalReturn} from './evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs';
+          const start=performance.now(),g=geometry(),rows=[];
+          assert.equal(g.nodes.length,133);
+          for(const mode of ['none','C','F'])for(const oxygen of [1])for(const chemical of [true]){
+            const s=initialGuilds(g);for(let p=0;p<7;p++)for(let j=0;j<3;j++){const x=s.parents[p].plant[j]*.8;s.parents[p].plant[j]-=x;s.parents[p].soil[j]+=x;}const ledgers=s.parents.map(()=>({oxygen,co2:0,ureaN:0,phosphate:0,unclassifiedN:0,unclassifiedP:0})),initial=guildTotals(s);let maxErr=0;const timing={react:0,choose:0,move:0,metabolism:0,ledger:0};let on=0,off=0;
+            assert.equal(s.parents.length,19);
+            for(let i=0;i<192;i++){
+              let t0=performance.now();react(g,s,1/192);timing.react+=performance.now()-t0;t0=performance.now();
+              const guilds=['animals','predators','scavengers'];
+              const plans=guilds.map(k=>choose(g,s,mode,k,1/192));
+              timing.choose+=performance.now()-t0;t0=performance.now();
+              guilds.forEach((k,j)=>{const m=moveGuild(g,s,mode,k,plans[j],0);on+=m.on;off+=m.off;});timing.move+=performance.now()-t0;t0=performance.now();
+              metabolism(g,s,1/192,chemical?{returnMetabolism:prepareChemicalReturn(g,s,ledgers,1/192)}:{});
+              timing.metabolism+=performance.now()-t0;t0=performance.now();
+              const t=guildTotals(s);
+              for(const l of ledgers){t[0]+=l.co2+l.ureaN*12/28;t[1]+=l.ureaN+l.unclassifiedN;t[2]+=l.phosphate+l.unclassifiedP;maxErr=Math.max(maxErr,Math.abs(oxygen-l.oxygen-l.co2*32/12));}
+              maxErr=Math.max(maxErr,...t.map((x,j)=>Math.abs(x-initial[j])));
+              assert.ok(maxErr<1e-9&&ledgers.every(l=>Object.values(l).every(x=>Number.isFinite(x)&&x>=-1e-12)));
+              timing.ledger+=performance.now()-t0;
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            const co2=ledgers.reduce((a,l)=>a+l.co2,0);
+            assert.equal(co2>0,!!(chemical&&oxygen));
+            rows.push({mode,oxygen,chemical,co2,maxErr,timing,on,off,distribution:s.parents.map((_,p)=>s.animals.reduce((a,x,i)=>a+(g.nodes[i].parent===p?x.body[0]:0),0))});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
