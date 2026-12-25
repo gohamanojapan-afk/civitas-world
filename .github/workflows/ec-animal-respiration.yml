@@ -1,0 +1,40 @@
+name: EC-07chem animal respiration
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-animal-respiration.yml'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {maintenancePathwayStep} from './engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs';
+          const start=performance.now(),rows=[];
+          for(const carbon of [0,.02])for(const oxygen of [0,.01,1])for(const demand of [0,.04]){
+            let children=Array.from({length:7},()=>({C:carbon,N:.002,P:.0002})),air={co2:0,oxygen},supplied=0,unmet=0,maxErr=0;
+            const initial=children.reduce((a,c)=>a+c.C,0);
+            for(let i=0;i<192;i++){
+              const requests=children.map(c=>Math.min(c.C,demand/192));
+              const sum=requests.reduce((a,b)=>a+b,0);
+              const z=maintenancePathwayStep({labileC:sum,...air},{guild:'decomposer',demand:sum});
+              children.forEach((c,j)=>c.C-=sum?z.extent*requests[j]/sum:0);
+              air={co2:z.state.co2,oxygen:z.state.oxygen};
+              supplied+=z.supplied;unmet+=7*demand/192-z.supplied;
+              maxErr=Math.max(maxErr,Math.abs(initial-air.co2-children.reduce((a,c)=>a+c.C,0)),Math.abs(oxygen-air.oxygen-air.co2*32/12),Math.abs(supplied-air.co2));
+              assert.ok(maxErr<1e-10);
+              assert.ok(children.every(c=>c.C>=-1e-12&&c.N===.002&&c.P===.0002)&&air.oxygen>=0);
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            assert.equal(air.co2>0,!!(carbon&&oxygen&&demand));
+            rows.push({carbon,oxygen,demand,air,supplied,unmet,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
