@@ -4,6 +4,7 @@ on:
     paths:
       - '.github/workflows/ec-urea-nitrogen.yml'
       - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
+      - 'engine/src/models/dawn-lab-urea.mjs'
   workflow_dispatch:
 jobs:
   test:
@@ -17,13 +18,14 @@ jobs:
           timeout 6s node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {maintenancePathwayStep} from './engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs';
+          import {ureaHydrolysisStep} from './engine/src/models/dawn-lab-urea.mjs';
           const start=performance.now(),rows=[];
           // Explicit local approximation: all released ammoniacal N is available as NH4-N.
           for(const initial of [0,.028])for(const oxygen of [0,.01,1])for(const activity of [0,1]){
             let urea=initial,water=.1,inorganicC=0,s={ammonium:0,nitrite:0,nitrate:0,oxygen},maxErr=0;
             for(let i=0;i<192;i++){
-              const q=Math.min(urea*(-Math.expm1(-4*activity/192)),water*28/18);
-              urea-=q;water-=q*18/28;inorganicC+=q*12/28;s.ammonium+=q;
+              const z=ureaHydrolysisStep({ureaN:urea,water,inorganicC,ammoniacalN:0,reactedWater:.1-water},{dt:1/192,activity});
+              urea=z.state.ureaN;water=z.state.water;inorganicC=z.state.inorganicC;s.ammonium+=z.released.N;
               s=maintenancePathwayStep(s,{guild:'ammonia',demand:.1/192}).state;
               s=maintenancePathwayStep(s,{guild:'nitrite',demand:.1/192}).state;
               maxErr=Math.max(maxErr,Math.abs(urea+s.ammonium+s.nitrite+s.nitrate-initial),Math.abs(inorganicC+urea*12/28-initial*12/28),Math.abs(water+(initial-urea)*18/28-.1),Math.abs(oxygen-s.oxygen-(s.nitrite+s.nitrate)*48/14-s.nitrate*16/14));
