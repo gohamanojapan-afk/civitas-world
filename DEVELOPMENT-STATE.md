@@ -483,3 +483,5 @@ EC-05d CI51745128887成功。[{"arm":"ec-off","source":"normal","err":9.10382880
 正式初期値未採用、公開ゲーム不変。次は保存状態の採否とEC-06接続条件確認。
 
 EC-05d暫定初期状態保存 a100a597: evaluation/dawn-parameter-lab-v1/results/ec-checkpoints-51745128887.json、通常/干ばつ各120年、w/s/activity/EC内部在庫/累積flux全保存。平衡未確認、正式採用なし。EC-06aは既存HYD/AQUAを再利用し非等面積の水系adapterから開始。公開ゲーム不変。
+
+EC-06a初段：既存advectNetwork/habitatTransportを再利用、面積1/2 km²、共通参照面積1 km²、合成NH4/P返却→土壌排水→地下水順逆/無流、mobile0/1。実水文traceではなく合成trace、N/P生成未接続、3秒予算6秒停止。旧核・公開ゲーム不変、CI待ち。
