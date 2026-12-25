@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12w 最終CI合格 → 16d-12x）
+## 現行最優先再開位置（EC-07chem-16d-12x 完了 → 16d-13a 監査・計画）
+
+EC-07chem-16d-12x (24/24): close planned local donor/acceptor scope. Adopt verified kernels as reusable experimental library, not production chemistry. Reservation CI51860297542 732 cases; acceptor CI51861281885 732; donor/acceptor CI51861638713 732; stress CI51861841939 8000 sequential steps, maxResidual 5.4569682106375694e-12, 505.297982ms, heap7475824. Pages51861840562 completed/success. No automatic donor thermodynamic gating, ATP calibration, pH equilibrium, organic N incorporation or spatial coupling; boundary equivalents may accumulate. Next proposed 16d-13a audit organic N incorporation and legacy nitrate uptake, define finite donor/work/buffer ownership and avoid duplicate credits before production integration. Do not implement until scope/denominators audited. Upper hierarchy counts remain unaudited; a–k historical mapping not independently reaudited. No new code in 12x.
+
+### 12w 検証履歴
 
 EC-07chem-16d-12w (23/24): stress CI [51861841939](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51861841939), job160338405596, tested 4e3c9af746f4002aede138658cae27f63213303d, 8000 steps passed, maxResidual 5.4569682106375694e-12, elapsedMs 505.297982, heapBytes 7475824, average 63.16224775 us/step. Integrity51861842003 success; Pages51861840562 in progress at check. Scope: local boundary model only; no spontaneous donor thermodynamics, ATP calibration, organic N or production/spatial coupling. Next 12x evaluation and handoff; upper hierarchy denominators unaudited.
 
