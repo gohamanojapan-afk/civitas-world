@@ -268,3 +268,6 @@ EC-07chem-16c-4: added 108 deterministic factorial cases (CH2O 0/.25/1/5 mol, ni
 
 
 EC-07chem-16c-5: 16c-4 dedicated CI51766121886/index51766121835 and previous numerical regression51765761854 success. Added 27 sequential nitrification/denitrification cases (NH4 0/1/3 mol, O2 0/1/6 mol, explicit CH2O 0/1/5 mol) to 108 local cases. Combined C/N/H/O/charge, water and acid ledger closure, no same-stage nitrite reuse. Prescribed proton boundary remains external, no kinetics or production integration. CI pending; next 16c-6 evidence verification. Budget 3s/6s.
+
+
+EC-07chem-16c-6 verified: commit 2017febed3f901bb9f1fa887a417f84d059687e7, dedicated CI51766610986 and index51766610964 success; 135 deterministic cases (108 local +27 sequential), C/N/H/O/charge tolerance 1e-10 mol and runtime <3s assertions passed. Exact log metrics not yet extracted. 16c local gate complete, prescribed external proton boundary and no production coupling remain limitations. Next 16d-1 audit existing urea hydrolysis/synthesis/excretion and N fixation/assimilation models; split into Instant micro-stages before implementation. Spatial gate remains paused.
