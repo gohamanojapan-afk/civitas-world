@@ -5,6 +5,7 @@ on:
       - '.github/workflows/ec-road-metabolism.yml'
       - 'evaluation/dawn-parameter-lab-v1/road-choice.mjs'
       - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs'
   workflow_dispatch:
 jobs:
   test:
@@ -18,7 +19,7 @@ jobs:
           timeout 6s node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {metabolism} from './evaluation/dawn-parameter-lab-v1/road-choice.mjs';
-          import {allocateResources} from './engine/src/models/dawn-lab-resource-allocation.mjs';
+          import {prepareChemicalReturn} from './evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs';
           const start=performance.now(),rows=[];
           for(const oxygen of [0,.01,1])for(const mode of ['legacy','chemical']){
             const g={nodes:Array.from({length:7},()=>({parent:0}))},s={parents:[{soil:[0,0,0]}],carrion:Array.from({length:7},()=>[0,0,0])};
@@ -27,29 +28,10 @@ jobs:
             let o=oxygen,co2=0,urea=0,phosphate=0,unclassified=[0,0,0],maxErr=0;
             const totals=()=>{const t=[...s.parents[0].soil];for(const v of [...s.carrion,...guilds.flatMap(k=>s[k].flatMap(a=>[a.body,a.reserve]))])v.forEach((x,j)=>t[j]+=x);return [t[0]+co2+urea*12/28,t[1]+urea+unclassified[1],t[2]+phosphate+unclassified[2]];};
             const initial=totals();
-            let quotas=new Map();
-            const adapter=({reserve,need,guild,child})=>{
-              const c=reserve[0];if(!c)return 0;
-              const ratioN=reserve[1]/c,ratioP=reserve[2]/c;
-              const ureaPerC=Math.min(.5*ratioN,28/12);
-              const respPerC=1-ureaPerC*12/28;
-              const debit=Math.min(c,respPerC>0?need/respPerC:0,respPerC>0?(quotas.get(guild+':'+child)??0)*12/32/respPerC:0);
-              const resp=debit*respPerC,n=debit*ratioN,p=debit*ratioP,u=debit*ureaPerC;
-              reserve[0]-=debit;reserve[1]=Math.max(0,reserve[1]-n);reserve[2]=Math.max(0,reserve[2]-p);
-              o=Math.max(0,o-resp*32/12);co2+=resp;urea+=u;phosphate+=p*.5;unclassified[1]+=n-u;unclassified[2]+=p*.5;
-              return Math.min(need,resp);
-            };
+            const ledger={oxygen:o,co2,ureaN:urea,phosphate,unclassifiedN:0,unclassifiedP:0};
             for(let i=0;i<192;i++){
-              if(mode==='chemical'){
-                const requests=guilds.flatMap(k=>s[k].map((a,i)=>{
-                  const c=a.reserve[0],ratio=c?Math.min(.5*a.reserve[1]/c,28/12):0;
-                  return {id:k+':'+i,demand:{oxygen:Math.min(a.body[0]*.1/192,c*(1-ratio*12/28))*32/12}};
-                }));
-                const z=allocateResources({oxygen:o},requests);
-                assert.deepEqual(z,allocateResources({oxygen:o},[...requests].reverse()));
-                quotas=new Map(z.allocations.map(a=>[a.id,a.used.oxygen]));
-              }
-              metabolism(g,s,1/192,mode==='chemical'?{returnMetabolism:adapter}:{});
+              metabolism(g,s,1/192,mode==='chemical'?{returnMetabolism:prepareChemicalReturn(g,s,[ledger],1/192)}:{});
+              o=ledger.oxygen;co2=ledger.co2;urea=ledger.ureaN;phosphate=ledger.phosphate;unclassified=[0,ledger.unclassifiedN,ledger.unclassifiedP];
               maxErr=Math.max(maxErr,...totals().map((x,j)=>Math.abs(x-initial[j])),Math.abs(oxygen-o-co2*32/12));
               assert.ok(maxErr<1e-10);
               assert.ok([...s.parents[0].soil,...s.carrion.flat(),...guilds.flatMap(k=>s[k].flatMap(a=>[...a.body,...a.reserve])),o,co2,urea,phosphate,...unclassified].every(x=>Number.isFinite(x)&&x>=-1e-12));
