@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12q 反応接続実装 → 16d-12r）
+## 現行最優先再開位置（EC-07chem-16d-12r 統合試験 → 16d-12s）
+
+EC-07chem-16d-12r: approved planned 24-step scope a–x; r coupled acceptor fixture, s CI evidence, t donor connection, u donor/acceptor integration test, v depletion/competition/performance, w final CI evidence, x evaluation/handoff. Organic incorporation, production and spatial coupling excluded. Earlier a–k exact mapping and higher hierarchy denominators still unaudited. Added 732-case fixture for actual debit, products, elemental N/H/O and charge boundary closure, work, nonnegative immutable state, reservation cap, zero/full/weighted cases; target 3s, stop 6s. CI not yet verified. Next 12s.
+
+### 12q 実装履歴
 
 EC-07chem-16d-12q: added engine/src/models/dawn-lab-shared-acceptor-chemistry.mjs using existing reservation and three half-reaction kernels; private zero product ledgers, actual consumption merged once, no work credit, no product reuse. NH4/NH3 boundary distinction retained via returned extents; combined ammoniacalN is elemental N only. Absolute 1e-10 guard for roundoff; coupled closure and scale sensitivity not yet tested. Next 12r dedicated coupled fixture/CI. No production integration. Hierarchy denominators unaudited.
 
