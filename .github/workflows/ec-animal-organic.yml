@@ -1,0 +1,41 @@
+name: EC-07chem animal organic mineralization
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-animal-organic.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {collectEC} from './engine/src/models/dawn-lab-ec-collection.mjs';
+          const start=performance.now(),rows=[],area=7;
+          for(const strength of [0,1])for(const moisture of [0,1])for(const active of [0,.001])for(const source of ['carrion','feces']){
+            const children=Array.from({length:7},()=>[.1,.01,.001]);
+            let s={deadC:0,deadN:0,deadP:0,resources:{labileC:0,ammonium:0,phosphate:0},guilds:{decomposer:{active}}},ec={capacity:.05,waste:{},product:{}},maxErr=0;
+            const total=()=>[s.deadC+s.resources.labileC+(ec.waste.labileC??0),s.deadN+s.resources.ammonium,s.deadP+s.resources.phosphate].map((v,j)=>v*area+children.reduce((a,c)=>a+c[j],0));
+            const initial=total();
+            for(const c of children){s.deadC+=c[0]/area;s.deadN+=c[1]/area;s.deadP+=c[2]/area;c.fill(0);}
+            for(let i=0;i<192;i++){
+              s=necromassStep(s,{dt:1/192,moisture}).state;
+              const z=collectEC(s.resources,ec,{dt:1/192,strength,rules:{labileC:{threshold:.02,width:.005,rate:4}}});s.resources=z.resources;ec=z.ec;
+              maxErr=Math.max(maxErr,...total().map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxErr<1e-10);
+              assert.ok([s.deadC,s.deadN,s.deadP,...Object.values(s.resources),...Object.values(ec.waste)].every(v=>Number.isFinite(v)&&v>=0));
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            assert.equal(s.resources.ammonium>0,!!(moisture&&active));
+            assert.equal(s.resources.phosphate>0,!!(moisture&&active));
+            assert.equal((ec.waste.labileC??0)>0,!!(strength&&moisture&&active));
+            rows.push({source,strength,moisture,active,resources:s.resources,waste:ec.waste,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
