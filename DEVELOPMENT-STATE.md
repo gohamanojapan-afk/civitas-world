@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A08a局所栄養還元契約実装済、CI待ち。**
+**現行：A08a CI成功・結果保存。次A08b微生物自律維持・成長接続。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -339,3 +339,6 @@ A07d CI51721260586成功、原データ evaluation/dawn-parameter-lab-v1/results
 
 
 A08a局所栄養還元契約実装。既存necromassStep→growthBudgetStep→plantSurvivalStep。1年192/768刻み、wet/dry/noMicrobes/noUptake、8条件。微生物固定量・成長0・維持未接続の分解/植物吸収だけの対照。吸収要求N .001 P .0001 kg/m²/年、炭素費用各1は暫定。CNP閉鎖、wet正吸収成長、対照吸収0。有限酸素・微生物自律維持・A07水接続は次段、A05収束未達保持。予想10秒、20秒停止、外部25秒。既存核変更なし。CI待ち。
+
+
+A08a CI51721662787成功、原データ evaluation/dawn-parameter-lab-v1/results/a08a-nutrient-51721662787.json。8条件、CNP最大3.7969627442180354e-14。湿潤のみ吸収・成長正、乾燥/微生物なし/吸収なしは吸収0。固定微生物量・維持なしの限定契約。次A08b既存autonomousSurvivalStepとgrowthBudgetStepの維持・成長接続、有限酸素台帳とA05収束未達保持。
