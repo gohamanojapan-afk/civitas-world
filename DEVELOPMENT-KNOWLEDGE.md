@@ -303,3 +303,7 @@ CI51685309329 all24 success. 256 equivalent 768 annual safe predator minima lag0
 
 ## 反応診断CI起動条件修正
 モデル群 dawn-lab-*.mjs と実験スクリプトの変更でも専用CIを起動する。2条件・予算・係数維持。曝露量診断の実測待ち。
+
+
+## 曝露量診断 CI 51689848104 成功
+回復10年のbody×dt正規化結果: [{"k":8,"ms":9234.737414000001,"max":2.498001805406602e-16,"identical":true,"exposure":0.000016213542457581877,"predatorbirths":0.26369816709800525,"predatornaturalDeaths":0.19993492205067778,"predatorstarvationDeaths":0.29976695438116413,"predatorIntake":1.4537035739733304,"predation":1.0021838102858696,"predatorCarrion":0.4515197636874608,"predatorPreyExposure":0.0003602017114935537,"predatorCarrionExposure":0.000042988494822773063},{"k":4,"ms":2918.169606,"max":2.220446049250313e-16,"identical":true,"exposure":0.0000281317781487118,"predatorbirths":0.3033612876618734,"predatornaturalDeaths":0.19994463478299715,"predatorstarvationDeaths":0.22518777905018675,"predatorIntake":1.545616409327516,"predation":1.1217810417858356,"predatorCarrion":0.4238353675416801,"predatorPreyExposure":0.0004129172882107551,"predatorCarrionExposure":0.000043344667119588484}]。捕食者が接する生体餌の加重平均と反応率を比較。腐肉は割当控除後残量。空間分布の因果は未確定。次は乾燥側/湿潤側別の曝露・餌・反応率と境界輸送を分離計測。係数変更なし、長期統合保留。
