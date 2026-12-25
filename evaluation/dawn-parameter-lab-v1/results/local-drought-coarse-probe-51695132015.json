@@ -1,0 +1,2400 @@
+{
+  "run": 51695132015,
+  "rows": [
+    {
+      "n": 768,
+      "k": 8,
+      "mode": 2,
+      "D": 95.22,
+      "control": "none",
+      "commonInitial": false,
+      "initialHalves": null,
+      "covarianceSamples": null,
+      "coarseSamples": [
+        {
+          "year": 0,
+          "groups": [
+            {
+              "x": 0,
+              "y": 0,
+              "band": 1,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "band": 1,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "band": 0,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 0,
+              "band": 2,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 2,
+              "band": 2,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "band": 0,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "band": 0,
+              "fine": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.5090334713587682e-7,
+                "predatorIntake": 1.5820765530993362e-7,
+                "predatorbirths": 4.746229659298007e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 2,
+              "y": 6,
+              "band": 2,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 4,
+              "y": 6,
+              "band": 3,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 6,
+              "band": 3,
+              "fine": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.525894804191862e-7,
+                "predatorIntake": 1.5820765530993365e-7,
+                "predatorbirths": 4.74622965929801e-8,
+                "predatorstarvationDeaths": 0
+              }
+            }
+          ]
+        },
+        {
+          "year": 1,
+          "groups": [
+            {
+              "x": 0,
+              "y": 0,
+              "band": 1,
+              "fine": {
+                "predation": 1.1084521364218657e-8,
+                "predatorIntake": 1.723661281327649e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.2966576288207965e-7
+              },
+              "coarse": {
+                "predation": 1.1083907968549302e-8,
+                "predatorIntake": 1.7235884780877423e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.2966680107047646e-7
+              }
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "band": 1,
+              "fine": {
+                "predation": 1.2461294218236356e-8,
+                "predatorIntake": 1.9059310747805736e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.3094760583044133e-7
+              },
+              "coarse": {
+                "predation": 1.2449747794022754e-8,
+                "predatorIntake": 1.904533998372767e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.3096752993333038e-7
+              }
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "band": 0,
+              "fine": {
+                "predation": 1.669603350028324e-8,
+                "predatorIntake": 8.325705974392203e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 7.902507306526634e-8
+              },
+              "coarse": {
+                "predation": 1.507714268945588e-8,
+                "predatorIntake": 8.103429058332618e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 8.222599964666517e-8
+              }
+            },
+            {
+              "x": 6,
+              "y": 0,
+              "band": 2,
+              "fine": {
+                "predation": 2.0574543402522412e-8,
+                "predatorIntake": 2.1346369383067042e-7,
+                "predatorbirths": 4.992101055790233e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 2.0565884621409866e-8,
+                "predatorIntake": 2.3363240467538304e-7,
+                "predatorbirths": 7.008972140261494e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 1.3557677285595357e-8,
+                "predatorIntake": 2.07132946304725e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.3279001251825018e-7
+              },
+              "coarse": {
+                "predation": 1.3505731910723886e-8,
+                "predatorIntake": 2.0639959928540362e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.3289459770489734e-7
+              }
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 1.603537483003754e-8,
+                "predatorIntake": 5.952258715446402e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.0434804682013265e-7
+              },
+              "coarse": {
+                "predation": 1.5005515609699828e-8,
+                "predatorIntake": 5.6892817653818224e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.081146411830004e-7
+              }
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 1.536803741119193e-8,
+                "predatorIntake": 1.5609042832932179e-7,
+                "predatorbirths": 2.6159891036670424e-8,
+                "predatorstarvationDeaths": 3.3902303044074825e-8
+              },
+              "coarse": {
+                "predation": 1.3251387376630548e-8,
+                "predatorIntake": 1.8261446413308546e-7,
+                "predatorbirths": 2.8926865800471538e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 2,
+              "band": 2,
+              "fine": {
+                "predation": 2.0479137580556767e-8,
+                "predatorIntake": 2.2774814284455995e-7,
+                "predatorbirths": 6.308375361636352e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.986057791309536e-8,
+                "predatorIntake": 2.3523484175456629e-7,
+                "predatorbirths": 7.057045252636986e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "band": 0,
+              "fine": {
+                "predation": 1.6201953897069165e-8,
+                "predatorIntake": 5.8065958277782726e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.0682343550902872e-7
+              },
+              "coarse": {
+                "predation": 1.524464215000195e-8,
+                "predatorIntake": 5.5423418922591774e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.106059893488485e-7
+              }
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 2.3404355895096846e-8,
+                "predatorIntake": 1.538235887988697e-7,
+                "predatorbirths": 1.7661348909853576e-8,
+                "predatorstarvationDeaths": 2.517186946774484e-8
+              },
+              "coarse": {
+                "predation": 2.206248194648978e-8,
+                "predatorIntake": 1.6948742952518002e-7,
+                "predatorbirths": 1.569167382746806e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 2.0427785390766726e-8,
+                "predatorIntake": 2.2607374188040253e-7,
+                "predatorbirths": 6.180861677662257e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.9808647877419955e-8,
+                "predatorIntake": 2.346644644339714e-7,
+                "predatorbirths": 7.039933933019145e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 1.6804188890315394e-8,
+                "predatorIntake": 2.3595556370163397e-7,
+                "predatorbirths": 7.07866691104902e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.675568616299452e-8,
+                "predatorIntake": 2.3595556370163397e-7,
+                "predatorbirths": 7.078666911049021e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "band": 0,
+              "fine": {
+                "predation": 1.6950930361640672e-8,
+                "predatorIntake": 8.106598441973124e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 8.272679643968661e-8
+              },
+              "coarse": {
+                "predation": 1.537316680460044e-8,
+                "predatorIntake": 7.870520710486441e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 8.612150724104083e-8
+              }
+            },
+            {
+              "x": 2,
+              "y": 6,
+              "band": 2,
+              "fine": {
+                "predation": 2.0503877905892982e-8,
+                "predatorIntake": 2.1101525146441474e-7,
+                "predatorbirths": 4.7993959776692846e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 2.0485921748182896e-8,
+                "predatorIntake": 2.3288755955388845e-7,
+                "predatorbirths": 6.986626786616656e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 4,
+              "y": 6,
+              "band": 3,
+              "fine": {
+                "predation": 1.6458327222670922e-8,
+                "predatorIntake": 2.3588672457243218e-7,
+                "predatorbirths": 7.076601737172966e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.645725655101754e-8,
+                "predatorIntake": 2.3588672457243215e-7,
+                "predatorbirths": 7.076601737172962e-8,
+                "predatorstarvationDeaths": 0
+              }
+            },
+            {
+              "x": 6,
+              "y": 6,
+              "band": 3,
+              "fine": {
+                "predation": 1.663073531561891e-8,
+                "predatorIntake": 2.3599391580567143e-7,
+                "predatorbirths": 7.079817474170144e-8,
+                "predatorstarvationDeaths": 0
+              },
+              "coarse": {
+                "predation": 1.6630758704069794e-8,
+                "predatorIntake": 2.3599391580567143e-7,
+                "predatorbirths": 7.079817474170143e-8,
+                "predatorstarvationDeaths": 0
+              }
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "groups": [
+            {
+              "x": 0,
+              "y": 0,
+              "band": 1,
+              "fine": {
+                "predation": 2.5188768278151454e-11,
+                "predatorIntake": 1.0470799094229157e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.983963878086717e-8
+              },
+              "coarse": {
+                "predation": 2.503545424928647e-11,
+                "predatorIntake": 1.0469132314450347e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 1.983987629271099e-8
+              }
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "band": 1,
+              "fine": {
+                "predation": 6.357073128247763e-11,
+                "predatorIntake": 1.1560491811743045e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.2829765530362445e-8
+              },
+              "coarse": {
+                "predation": 6.043433458511585e-11,
+                "predatorIntake": 1.1523500793439562e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.283503648725137e-8
+              }
+            },
+            {
+              "x": 4,
+              "y": 0,
+              "band": 0,
+              "fine": {
+                "predation": 1.389595488829532e-9,
+                "predatorIntake": 2.7063830972786325e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.3831100110643016e-8
+              },
+              "coarse": {
+                "predation": 1.128499241822016e-9,
+                "predatorIntake": 2.4172674873498122e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.424313799420521e-8
+              }
+            },
+            {
+              "x": 6,
+              "y": 0,
+              "band": 2,
+              "fine": {
+                "predation": 2.7916897168908112e-8,
+                "predatorIntake": 2.9545416246499274e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.3684315989258134e-8
+              },
+              "coarse": {
+                "predation": 2.754266675129017e-8,
+                "predatorIntake": 2.9169418202024282e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.422137738982519e-8
+              }
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 8.761259510444165e-11,
+                "predatorIntake": 1.154000979073323e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.280497336304861e-8
+              },
+              "coarse": {
+                "predation": 7.801737635622659e-11,
+                "predatorIntake": 1.1399976891914287e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.2824926934936204e-8
+              }
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 7.400416243497908e-10,
+                "predatorIntake": 1.9166161518675207e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.9425891763959926e-8
+              },
+              "coarse": {
+                "predation": 5.93502821168014e-10,
+                "predatorIntake": 1.7474860595997858e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.966691181102301e-8
+              }
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "band": 0,
+              "fine": {
+                "predation": 3.932811650108111e-9,
+                "predatorIntake": 5.707949951210316e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 4.155896119755358e-8
+              },
+              "coarse": {
+                "predation": 3.4679772345749173e-9,
+                "predatorIntake": 5.198062258373105e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 4.228589414086426e-8
+              }
+            },
+            {
+              "x": 6,
+              "y": 2,
+              "band": 2,
+              "fine": {
+                "predation": 3.5882158817386815e-8,
+                "predatorIntake": 3.7759162663189905e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.424815304720725e-8
+              },
+              "coarse": {
+                "predation": 3.55353581056066e-8,
+                "predatorIntake": 3.7410809592282374e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.474582819246602e-8
+              }
+            },
+            {
+              "x": 0,
+              "y": 4,
+              "band": 0,
+              "fine": {
+                "predation": 6.730687205051355e-10,
+                "predatorIntake": 1.8274145604083282e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.888682619523863e-8
+              },
+              "coarse": {
+                "predation": 5.614562968902556e-10,
+                "predatorIntake": 1.6954962655714978e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.9074816090752266e-8
+              }
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 1.588767287897992e-8,
+                "predatorIntake": 1.7163971519008177e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.313222696855284e-8
+              },
+              "coarse": {
+                "predation": 1.5131378667637953e-8,
+                "predatorIntake": 1.64040131034959e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.421699397842578e-8
+              }
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 3.687136355030811e-8,
+                "predatorIntake": 3.8770687224511323e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.3892218497983666e-8
+              },
+              "coarse": {
+                "predation": 3.6315583095276266e-8,
+                "predatorIntake": 3.821290100829505e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.468899823992737e-8
+              }
+            },
+            {
+              "x": 6,
+              "y": 4,
+              "band": 2,
+              "fine": {
+                "predation": 5.8034579380303623e-8,
+                "predatorIntake": 6.045078377104627e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.8868880656364527e-8
+              },
+              "coarse": {
+                "predation": 5.7897473979400024e-8,
+                "predatorIntake": 6.031331777206773e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.9065292154965058e-8
+              }
+            },
+            {
+              "x": 0,
+              "y": 6,
+              "band": 0,
+              "fine": {
+                "predation": 1.2504873079396295e-9,
+                "predatorIntake": 2.5345231445545855e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.308687044921359e-8
+              },
+              "coarse": {
+                "predation": 1.0561340922972334e-9,
+                "predatorIntake": 2.315535038369494e-9,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.339896375113234e-8
+              }
+            },
+            {
+              "x": 2,
+              "y": 6,
+              "band": 2,
+              "fine": {
+                "predation": 2.9267867234745492e-8,
+                "predatorIntake": 3.09260559657157e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.3184240673524136e-8
+              },
+              "coarse": {
+                "predation": 2.8581296993019398e-8,
+                "predatorIntake": 3.0237182284279934e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 3.416804625893319e-8
+              }
+            },
+            {
+              "x": 4,
+              "y": 6,
+              "band": 3,
+              "fine": {
+                "predation": 5.992675819870743e-8,
+                "predatorIntake": 6.237269562238904e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.7675650974734232e-8
+              },
+              "coarse": {
+                "predation": 5.98401510052713e-8,
+                "predatorIntake": 6.228595921873705e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.779955292658357e-8
+              }
+            },
+            {
+              "x": 6,
+              "y": 6,
+              "band": 3,
+              "fine": {
+                "predation": 7.243487586112142e-8,
+                "predatorIntake": 7.520282460017407e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.5171549863363392e-8
+              },
+              "coarse": {
+                "predation": 7.242470218395559e-8,
+                "predatorIntake": 7.519263393074238e-8,
+                "predatorbirths": 0,
+                "predatorstarvationDeaths": 2.5186109055663987e-8
+              }
+            }
+          ]
+        }
+      ],
+      "resourceBias": 0,
+      "matchedBudget": false,
+      "years": 3,
+      "repeat": false,
+      "strip": false,
+      "asymmetric": true,
+      "fixedGeometry": true,
+      "offsetKm": 17.25,
+      "observationYears": 0,
+      "series": [
+        {
+          "year": 1,
+          "halves": [
+            [
+              0.00011435732167391487,
+              0.00007060209110670039,
+              0.0006167883364862181
+            ],
+            [
+              0.0002482510489748186,
+              0.00008947150143427783,
+              0.00048173231147560243
+            ]
+          ]
+        },
+        {
+          "year": 2,
+          "halves": [
+            [
+              0.000032950705504912704,
+              0.00001239607446893054,
+              0.00047533286682319674
+            ],
+            [
+              0.00025865001649162135,
+              0.00003615592505314732,
+              0.0004535826373672491
+            ]
+          ]
+        },
+        {
+          "year": 3,
+          "halves": [
+            [
+              0.00002602355056847451,
+              0.0000026603436917457455,
+              0.00032064129983359256
+            ],
+            [
+              0.00028712014376478944,
+              0.000016315334350304884,
+              0.00032223510692813527
+            ]
+          ]
+        }
+      ],
+      "log": {
+        "cost": 6.940439292996015e-7,
+        "depart": 0.00032187544547227886,
+        "predatorDepart": 0.00001765851502876939,
+        "encounter": 0
+      },
+      "annualDiagnostics": [
+        {
+          "year": 1,
+          "transport": 0.0010379739082738947,
+          "predatorTransport": 0.000007630270761103552,
+          "cost": 2.59493477068474e-7,
+          "localBodyChange": [
+            -0.0006150502603066315,
+            0.000019286964199164546,
+            0.0003000119289479864
+          ],
+          "reaction": {
+            "mineralUptake": 0.00477162455630481,
+            "grazerbirths": 0.00012340308786665732,
+            "grazerdeaths": 0.0006832549440217555,
+            "grazernaturalDeaths": 0.00009950409222954396,
+            "grazerstarvationDeaths": 0.0005837508517922138,
+            "grazerneed": 0.0006971516850726227,
+            "grazermaintenance": 0.00028794053835553516,
+            "grazermigrationEnergy": 0,
+            "grazerresp": 0.00028794053835553516,
+            "grazerenergyResidual": 0,
+            "grazerIntake": 0.00041134362622219286,
+            "grazerNetBody": -0.0005598518561550972,
+            "carrionGenerated": 0.0007764238144121565,
+            "microbialCarrion": 0.0000018367610639104133,
+            "predatorbirths": 0.000039405823299979155,
+            "predatordeaths": 0.000020118859100814474,
+            "predatornaturalDeaths": 0.00001471791895625735,
+            "predatorstarvationDeaths": 0.000005400940144557116,
+            "predatorneed": 0.00010304377256456847,
+            "predatormaintenance": 0.00009925948883899434,
+            "predatormigrationEnergy": 0,
+            "predatorresp": 0.00009925948883899434,
+            "predatorenergyResidual": 0,
+            "predatorIntake": 0.00013866531213897393,
+            "predatorNetBody": 0.00001928696419916489,
+            "predatorExposure": 0.00007360269468897768,
+            "predatorPreyExposure": 3.5416003806922194e-8,
+            "predatorCarrionExposure": 9.556454215684481e-9,
+            "predation": 0.000055198404151529005,
+            "predationBody": 0.00005519840415152902,
+            "predatorCarrion": 0.0000834669079874446,
+            "scavengerbirths": 0.0003730619402375682,
+            "scavengerdeaths": 0.00007305001128958386,
+            "scavengernaturalDeaths": 0.00007305001128958386,
+            "scavengerstarvationDeaths": 0,
+            "scavengerneed": 0.00021917857026791746,
+            "scavengermaintenance": 0.00021917857026791746,
+            "scavengermigrationEnergy": 0,
+            "scavengerresp": 0.00021917857026791746,
+            "scavengerenergyResidual": 0,
+            "maintenance": 0.00021917857026791746,
+            "births": 0.0003730619402375682,
+            "deaths": 0.00007305001128958386,
+            "scavengerExposure": 0.00036529761711319545,
+            "scavengerNeed": 0.00021917857026791746,
+            "scavengerIntake": 0.0005922405105054838,
+            "scavengerNetBody": 0.00030001192894798514,
+            "mineralSupply": 0.005026240655955508
+          },
+          "boundaryBands": [
+            {
+              "cells": 24,
+              "areaKm2": 1785.375,
+              "totals": {
+                "mineralUptake": 0,
+                "grazerbirths": 0,
+                "grazerdeaths": 0.01865287675229741,
+                "grazernaturalDeaths": 0.0016957160683906806,
+                "grazerstarvationDeaths": 0.01695716068390687,
+                "grazerneed": 0.011887021915639787,
+                "grazermaintenance": 0,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0,
+                "grazerNetBody": -0.018652876752297484,
+                "carrionGenerated": 0.02120249663662047,
+                "microbialCarrion": 0,
+                "predatorbirths": 0.0008769131777970339,
+                "predatordeaths": 0.0005484510882083735,
+                "predatornaturalDeaths": 0.00035103243396953824,
+                "predatorstarvationDeaths": 0.0001974186542388357,
+                "predatorneed": 0.0024577270054071025,
+                "predatormaintenance": 0.0023194057819486986,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.0023194057819486986,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.003196318959745736,
+                "predatorNetBody": 0.0003284620895886688,
+                "predatorExposure": 0.001755519289576505,
+                "predatorPreyExposure": 5.924281454829667e-7,
+                "predatorCarrionExposure": 2.992051250842841e-7,
+                "predation": 0.0005788951052878157,
+                "predationBody": 0.0005788951052878157,
+                "predatorCarrion": 0.0026174238544579356,
+                "scavengerbirths": 0.011885895552564278,
+                "scavengerdeaths": 0.0020011687961145517,
+                "scavengernaturalDeaths": 0.0020011687961145517,
+                "scavengerstarvationDeaths": 0,
+                "scavengerneed": 0.006004288128832892,
+                "scavengermaintenance": 0.006004288128832892,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.006004288128832892,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.006004288128832892,
+                "births": 0.011885895552564278,
+                "deaths": 0.0020011687961145517,
+                "scavengerExposure": 0.010007146881388132,
+                "scavengerNeed": 0.006004288128832892,
+                "scavengerIntake": 0.017890183681397043,
+                "scavengerNetBody": 0.009884726756449743,
+                "mineralSupply": 0.008323693910781561
+              }
+            },
+            {
+              "cells": 8,
+              "areaKm2": 595.125,
+              "totals": {
+                "mineralUptake": 0,
+                "grazerbirths": 0,
+                "grazerdeaths": 0.005557356158762357,
+                "grazernaturalDeaths": 0.0005052141962511231,
+                "grazerstarvationDeaths": 0.005052141962511242,
+                "grazerneed": 0.003541567090668059,
+                "grazermaintenance": 0,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0,
+                "grazerNetBody": -0.005557356158762339,
+                "carrionGenerated": 0.006509765754580396,
+                "microbialCarrion": 0,
+                "predatorbirths": 0.00024781224201479604,
+                "predatordeaths": 0.0002576962439038209,
+                "predatornaturalDeaths": 0.00011413812734138917,
+                "predatorstarvationDeaths": 0.0001435581165624311,
+                "predatorneed": 0.0007992018252660874,
+                "predatormaintenance": 0.0006986090562553673,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.0006986090562553673,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.0009464212982701605,
+                "predatorNetBody": -0.000009884001889024563,
+                "predatorExposure": 0.0005708584466186318,
+                "predatorPreyExposure": 1.72918099548198e-7,
+                "predatorCarrionExposure": 7.838927345699145e-8,
+                "predation": 0.00018364837906186915,
+                "predationBody": 0.00018364837906186915,
+                "predatorCarrion": 0.000762772919208293,
+                "scavengerbirths": 0.0036771216028621233,
+                "scavengerdeaths": 0.0006947133519142343,
+                "scavengernaturalDeaths": 0.0006947133519142343,
+                "scavengerstarvationDeaths": 0,
+                "scavengerneed": 0.0020844114399241115,
+                "scavengermaintenance": 0.0020844114399241115,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.0020844114399241115,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.0020844114399241115,
+                "births": 0.0036771216028621233,
+                "deaths": 0.0006947133519142343,
+                "scavengerExposure": 0.003474019066540187,
+                "scavengerNeed": 0.0020844114399241115,
+                "scavengerIntake": 0.00576153304278622,
+                "scavengerNetBody": 0.0029824082509479063,
+                "mineralSupply": 0.0027830204961794757
+              }
+            },
+            {
+              "cells": 24,
+              "areaKm2": 1785.375,
+              "totals": {
+                "mineralUptake": 0.22891242848918136,
+                "grazerbirths": 0.005863598168134701,
+                "grazerdeaths": 0.01415871897297066,
+                "grazernaturalDeaths": 0.003063772859682388,
+                "grazerstarvationDeaths": 0.011094946113288274,
+                "grazerneed": 0.02145932048834492,
+                "grazermaintenance": 0.013681729058981063,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0.013681729058981063,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0.01954532722711579,
+                "grazerNetBody": -0.008295120804835847,
+                "carrionGenerated": 0.01602607988065863,
+                "microbialCarrion": 0.00008700624437939228,
+                "predatorbirths": 0.0010388245967296833,
+                "predatordeaths": 0.00036200098064360713,
+                "predatornaturalDeaths": 0.00035731758219321834,
+                "predatorstarvationDeaths": 0.000004683398450388634,
+                "predatorneed": 0.002501553039259173,
+                "predatormaintenance": 0.002498272873291553,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.002498272873291553,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.003537097470021265,
+                "predatorNetBody": 0.0006768236160860829,
+                "predatorExposure": 0.0017868235994708494,
+                "predatorPreyExposure": 0.0000011015432254839956,
+                "predatorCarrionExposure": 1.6251347725813512e-7,
+                "predation": 0.0020797792848147776,
+                "predationBody": 0.002079779284814778,
+                "predatorCarrion": 0.0014573181852064493,
+                "scavengerbirths": 0.006294402741376243,
+                "scavengerdeaths": 0.0015053599270443072,
+                "scavengernaturalDeaths": 0.0015053599270443072,
+                "scavengerstarvationDeaths": 0,
+                "scavengerneed": 0.004516667837876636,
+                "scavengermaintenance": 0.004516667837876636,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.004516667837876636,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.004516667837876636,
+                "births": 0.006294402741376243,
+                "deaths": 0.0015053599270443072,
+                "scavengerExposure": 0.007527779729794384,
+                "scavengerNeed": 0.004516667837876636,
+                "scavengerIntake": 0.010811070579252883,
+                "scavengerNetBody": 0.004789042814331954,
+                "mineralSupply": 0.23284900609029444
+              }
+            },
+            {
+              "cells": 8,
+              "areaKm2": 595.125,
+              "totals": {
+                "mineralUptake": 0.07647154311432644,
+                "grazerbirths": 0.0020341994553313677,
+                "grazerdeaths": 0.005359364533361924,
+                "grazernaturalDeaths": 0.0011035587783666224,
+                "grazerstarvationDeaths": 0.0042558057549952925,
+                "grazerneed": 0.007729798349995085,
+                "grazermaintenance": 0.004746465395773189,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0.004746465395773189,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0.006780664851104554,
+                "grazerNetBody": -0.0033251650780305488,
+                "carrionGenerated": 0.005952781850518514,
+                "microbialCarrion": 0.00003054646371087417,
+                "predatorbirths": 0.00035842267465715296,
+                "predatordeaths": 0.00011945866969632473,
+                "predatornaturalDeaths": 0.00011945866969632473,
+                "predatorstarvationDeaths": 0,
+                "predatorneed": 0.0008363195742000191,
+                "predatormaintenance": 0.0008363195742000191,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.0008363195742000191,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.0011947422488571703,
+                "predatorNetBody": 0.00023896400496082606,
+                "predatorExposure": 0.0005973711244285851,
+                "predatorPreyExposure": 3.9973477312785983e-7,
+                "predatorCarrionExposure": 7.150519400439612e-8,
+                "predation": 0.0006903750965333939,
+                "predationBody": 0.0006903750965333939,
+                "predatorCarrion": 0.0005043671523237759,
+                "scavengerbirths": 0.0020185442784017224,
+                "scavengerdeaths": 0.0004739586474602746,
+                "scavengernaturalDeaths": 0.0004739586474602746,
+                "scavengerstarvationDeaths": 0,
+                "scavengerneed": 0.0014220610905130765,
+                "scavengermaintenance": 0.0014220610905130765,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.0014220610905130765,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.0014220610905130765,
+                "births": 0.0020185442784017224,
+                "deaths": 0.0004739586474602746,
+                "scavengerExposure": 0.0023701018175218062,
+                "scavengerNeed": 0.0014220610905130765,
+                "scavengerIntake": 0.0034406053689148095,
+                "scavengerNetBody": 0.0015445856309414473,
+                "mineralSupply": 0.07772368148389705
+              }
+            }
+          ],
+          "regionalFlux": {
+            "depart": [
+              1.4591573043358094e-7,
+              4.358340484751252e-8
+            ],
+            "arrive": [
+              4.348942813081003e-8,
+              1.4560109963983384e-7
+            ],
+            "loss": [
+              3.102101418994475e-9,
+              7.130339615572949e-10
+            ],
+            "crossLoss": [
+              3.146307937474091e-10,
+              9.397671670244896e-11
+            ]
+          },
+          "regionalReaction": [
+            {
+              "mineralUptake": 0,
+              "grazerbirths": 0,
+              "grazerdeaths": 0.0007565697784706177,
+              "grazernaturalDeaths": 0.00006877907077005636,
+              "grazerstarvationDeaths": 0.0006877907077005661,
+              "grazerneed": 0.0004821434064471202,
+              "grazermaintenance": 0,
+              "grazermigrationEnergy": 0,
+              "grazerresp": 0,
+              "grazerenergyResidual": 0,
+              "grazerIntake": 0,
+              "grazerNetBody": -0.0007565697784706195,
+              "carrionGenerated": 0.000866008199725027,
+              "microbialCarrion": 0,
+              "predatorbirths": 0.00003514766936911968,
+              "predatordeaths": 0.000025192104128506075,
+              "predatornaturalDeaths": 0.000014536580040966482,
+              "predatorstarvationDeaths": 0.000010655524087539587,
+              "predatorneed": 0.00010177902595853719,
+              "predatormaintenance": 0.00009431296369387706,
+              "predatormigrationEnergy": 0,
+              "predatorresp": 0.00009431296369387706,
+              "predatorenergyResidual": 0,
+              "predatorIntake": 0.00012946063306299677,
+              "predatorNetBody": 0.000009955565240613882,
+              "predatorExposure": 0.00007269930425609802,
+              "predatorPreyExposure": 2.3917070157223897e-8,
+              "predatorCarrionExposure": 1.1799824954414861e-8,
+              "predation": 0.000023829483885927653,
+              "predationBody": 0.000023829483885927653,
+              "predatorCarrion": 0.00010563114917706964,
+              "scavengerbirths": 0.00048634428610707503,
+              "scavengerdeaths": 0.00008424631712589956,
+              "scavengernaturalDeaths": 0.00008424631712589956,
+              "scavengerstarvationDeaths": 0,
+              "scavengerneed": 0.0002527718615236564,
+              "scavengermaintenance": 0.0002527718615236564,
+              "scavengermigrationEnergy": 0,
+              "scavengerresp": 0.0002527718615236564,
+              "scavengerenergyResidual": 0,
+              "maintenance": 0.0002527718615236564,
+              "births": 0.00048634428610707503,
+              "deaths": 0.00008424631712589956,
+              "scavengerExposure": 0.00042128643587275997,
+              "scavengerNeed": 0.0002527718615236564,
+              "scavengerIntake": 0.000739116147630727,
+              "scavengerNetBody": 0.00040209796898117657,
+              "mineralSupply": 0.00034708482521753244
+            },
+            {
+              "mineralUptake": 0.00954324911260962,
+              "grazerbirths": 0.00024680617573331464,
+              "grazerdeaths": 0.0006099401095728933,
+              "grazernaturalDeaths": 0.00013022911368903157,
+              "grazerstarvationDeaths": 0.00047971099588386143,
+              "grazerneed": 0.0009121599636981252,
+              "grazermaintenance": 0.0005758810767110703,
+              "grazermigrationEnergy": 0,
+              "grazerresp": 0.0005758810767110703,
+              "grazerenergyResidual": 0,
+              "grazerIntake": 0.0008226872524443857,
+              "grazerNetBody": -0.00036313393383957486,
+              "carrionGenerated": 0.0006868394290992858,
+              "microbialCarrion": 0.0000036735221278208266,
+              "predatorbirths": 0.000043663977230838634,
+              "predatordeaths": 0.00001504561407312287,
+              "predatornaturalDeaths": 0.000014899257871548221,
+              "predatorstarvationDeaths": 1.463562015746448e-7,
+              "predatorneed": 0.00010430851917059974,
+              "predatormaintenance": 0.00010420601398411162,
+              "predatormigrationEnergy": 0,
+              "predatorresp": 0.00010420601398411162,
+              "predatorenergyResidual": 0,
+              "predatorIntake": 0.0001478699912149511,
+              "predatorNetBody": 0.000028618363157715904,
+              "predatorExposure": 0.00007450608512185732,
+              "predatorPreyExposure": 4.691493745662048e-8,
+              "predatorCarrionExposure": 7.313083476954101e-9,
+              "predation": 0.00008656732441713035,
+              "predationBody": 0.00008656732441713038,
+              "predatorCarrion": 0.00006130266679781955,
+              "scavengerbirths": 0.0002597795943680614,
+              "scavengerdeaths": 0.00006185370545326818,
+              "scavengernaturalDeaths": 0.00006185370545326818,
+              "scavengerstarvationDeaths": 0,
+              "scavengerneed": 0.00018558527901217853,
+              "scavengermaintenance": 0.00018558527901217853,
+              "scavengermigrationEnergy": 0,
+              "scavengerresp": 0.00018558527901217853,
+              "scavengerenergyResidual": 0,
+              "maintenance": 0.00018558527901217853,
+              "births": 0.0002597795943680614,
+              "deaths": 0.00006185370545326818,
+              "scavengerExposure": 0.0003093087983536309,
+              "scavengerNeed": 0.00018558527901217853,
+              "scavengerIntake": 0.0004453648733802404,
+              "scavengerNetBody": 0.00019792588891479377,
+              "mineralSupply": 0.009705396486693484
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "transport": 0.0008410775642692214,
+          "predatorTransport": 0.00008751322612524688,
+          "cost": 2.1026939106730503e-7,
+          "localBodyChange": [
+            -0.00003537176679514519,
+            -0.00005573891820291853,
+            -0.000084746238332106
+          ],
+          "reaction": {
+            "mineralUptake": 0.01414714854585477,
+            "grazerbirths": 0.0000764269533187709,
+            "grazerdeaths": 0.00008904874600718839,
+            "grazernaturalDeaths": 0.000031252008048029316,
+            "grazerstarvationDeaths": 0.00005779673795915898,
+            "grazerneed": 0.00021884524923129154,
+            "grazermaintenance": 0.00017832955774379854,
+            "grazermigrationEnergy": 0,
+            "grazerresp": 0.00017832955774379854,
+            "grazerenergyResidual": 0,
+            "grazerIntake": 0.00025475651106256984,
+            "grazerNetBody": -0.00001262179268841728,
+            "carrionGenerated": 0.0003081244983868408,
+            "microbialCarrion": 0.000011050861368836058,
+            "predatorbirths": 0.000002446724658341468,
+            "predatordeaths": 0.00005818564286126033,
+            "predatornaturalDeaths": 0.000009705819709126615,
+            "predatorstarvationDeaths": 0.000048479823152133845,
+            "predatorneed": 0.00006799378892557774,
+            "predatormaintenance": 0.00003402363780957388,
+            "predatormigrationEnergy": 0,
+            "predatorresp": 0.00003402363780957388,
+            "predatorenergyResidual": 0,
+            "predatorIntake": 0.00003647036246791531,
+            "predatorNetBody": -0.00005573891820291863,
+            "predatorExposure": 0.00004856699208969842,
+            "predatorPreyExposure": 9.507506844266828e-9,
+            "predatorCarrionExposure": 1.0871869745210685e-9,
+            "predation": 0.000022749974106727144,
+            "predationBody": 0.000022749974106727144,
+            "predatorCarrion": 0.000013720388361188261,
+            "scavengerbirths": 0.00007614387118628456,
+            "scavengerdeaths": 0.00016089010951839057,
+            "scavengernaturalDeaths": 0.00010833245892362289,
+            "scavengerstarvationDeaths": 0.000052557650594768195,
+            "scavengerneed": 0.0003250602287855648,
+            "scavengermaintenance": 0.0003092892747974835,
+            "scavengermigrationEnergy": 0,
+            "scavengerresp": 0.0003092892747974835,
+            "scavengerenergyResidual": 0,
+            "maintenance": 0.0003092892747974835,
+            "births": 0.00007614387118628456,
+            "deaths": 0.00016089010951839057,
+            "scavengerExposure": 0.0005417670479759398,
+            "scavengerNeed": 0.0003250602287855648,
+            "scavengerIntake": 0.00038543314598376904,
+            "scavengerNetBody": -0.00008474623833210608,
+            "mineralSupply": 0.014294534846726303
+          },
+          "boundaryBands": [
+            {
+              "cells": 24,
+              "areaKm2": 1785.375,
+              "totals": {
+                "mineralUptake": 0,
+                "grazerbirths": 0,
+                "grazerdeaths": 0.0034337391317626545,
+                "grazernaturalDeaths": 0.0003121581028875132,
+                "grazerstarvationDeaths": 0.003121581028875135,
+                "grazerneed": 0.0021882379245777807,
+                "grazermaintenance": 0,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0,
+                "grazerNetBody": -0.003433739131762628,
+                "carrionGenerated": 0.008534753607354771,
+                "microbialCarrion": 0,
+                "predatorbirths": 0.0000075206252265284176,
+                "predatordeaths": 0.0015661800381106597,
+                "predatornaturalDeaths": 0.00017466507731103034,
+                "predatorstarvationDeaths": 0.0013915149607996394,
+                "predatorneed": 0.0012240836284925492,
+                "predatormaintenance": 0.000248830320444111,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.000248830320444111,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.0002563509456706392,
+                "predatorNetBody": -0.0015586594128841201,
+                "predatorExposure": 0.0008743454489232373,
+                "predatorPreyExposure": 6.997072070973238e-8,
+                "predatorCarrionExposure": 8.455469644082926e-9,
+                "predation": 0.0001143546226898978,
+                "predationBody": 0.0001143546226898978,
+                "predatorCarrion": 0.00014199632298073908,
+                "scavengerbirths": 0.0012015109492990506,
+                "scavengerdeaths": 0.003534834437481417,
+                "scavengernaturalDeaths": 0.0027331995567063286,
+                "scavengerstarvationDeaths": 0.0008016348807751021,
+                "scavengerneed": 0.008200979547538397,
+                "scavengermaintenance": 0.007960436578290578,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.007960436578290578,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.007960436578290578,
+                "births": 0.0012015109492990506,
+                "deaths": 0.003534834437481417,
+                "scavengerExposure": 0.013668299245897231,
+                "scavengerNeed": 0.008200979547538397,
+                "scavengerIntake": 0.0091619475275896,
+                "scavengerNetBody": -0.0023333234881823734,
+                "mineralSupply": 0.008209266898734694
+              }
+            },
+            {
+              "cells": 8,
+              "areaKm2": 595.125,
+              "totals": {
+                "mineralUptake": 0,
+                "grazerbirths": 0,
+                "grazerdeaths": 0.0006351512205621428,
+                "grazernaturalDeaths": 0.00005774102005110411,
+                "grazerstarvationDeaths": 0.0005774102005110396,
+                "grazerneed": 0.000404766330621771,
+                "grazermaintenance": 0,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0,
+                "grazerNetBody": -0.0006351512205621453,
+                "carrionGenerated": 0.0024825427243226382,
+                "microbialCarrion": 0,
+                "predatorbirths": 0,
+                "predatordeaths": 0.00043064892872091853,
+                "predatornaturalDeaths": 0.00004302249522515719,
+                "predatorstarvationDeaths": 0.0003876264334957629,
+                "predatorneed": 0.000301550155820982,
+                "predatormaintenance": 0.000029857480188137458,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.000029857480188137458,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.000029857480188137458,
+                "predatorNetBody": -0.0004306489287209207,
+                "predatorExposure": 0.00021539296844355803,
+                "predatorPreyExposure": 1.0168265406128676e-8,
+                "predatorCarrionExposure": 7.983670291529267e-10,
+                "predation": 0.000013964264823933782,
+                "predationBody": 0.000013964264823933782,
+                "predatorCarrion": 0.000015893215364203625,
+                "scavengerbirths": 0.000028199785791678375,
+                "scavengerdeaths": 0.0014167425750395881,
+                "scavengernaturalDeaths": 0.0008713201351471249,
+                "scavengerstarvationDeaths": 0.000545422439892462,
+                "scavengerneed": 0.002614513861837448,
+                "scavengermaintenance": 0.002450847249076321,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.002450847249076321,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.002450847249076321,
+                "births": 0.000028199785791678375,
+                "deaths": 0.0014167425750395881,
+                "scavengerExposure": 0.004357523103062411,
+                "scavengerNeed": 0.002614513861837448,
+                "scavengerIntake": 0.002479047034867999,
+                "scavengerNetBody": -0.0013885427892479044,
+                "mineralSupply": 0.0024807047292644477
+              }
+            },
+            {
+              "cells": 24,
+              "areaKm2": 1785.375,
+              "totals": {
+                "mineralUptake": 0.6782902016289284,
+                "grazerbirths": 0.003408858247913542,
+                "grazerdeaths": 0.0011361381415632217,
+                "grazernaturalDeaths": 0.0011361381415632217,
+                "grazerstarvationDeaths": 0,
+                "grazerneed": 0.007954002578464917,
+                "grazermaintenance": 0.007954002578464917,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0.007954002578464917,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0.011362860826378466,
+                "grazerNetBody": 0.002272720106350309,
+                "carrionGenerated": 0.006596128554257736,
+                "microbialCarrion": 0.0004351234306900139,
+                "predatorbirths": 0.00008363625210507374,
+                "predatordeaths": 0.001353044170884786,
+                "predatornaturalDeaths": 0.00028661750453310363,
+                "predatorstarvationDeaths": 0.0010664266663516777,
+                "predatorneed": 0.002007556068293734,
+                "predatormaintenance": 0.0012605051050097636,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.0012605051050097636,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.001344141357114835,
+                "predatorNetBody": -0.001269407918779705,
+                "predatorExposure": 0.0014339686202098241,
+                "predatorPreyExposure": 3.4897115752308837e-7,
+                "predatorCarrionExposure": 3.601927441876503e-8,
+                "predation": 0.0008888219798350079,
+                "predationBody": 0.0008888219798350079,
+                "predatorCarrion": 0.0004553193772798377,
+                "scavengerbirths": 0.0024054211233140595,
+                "scavengerdeaths": 0.00410694624180966,
+                "scavengernaturalDeaths": 0.00250896793843219,
+                "scavengerstarvationDeaths": 0.001597978303377488,
+                "scavengerneed": 0.007528508210074925,
+                "scavengermaintenance": 0.007049001185906823,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.007049001185906823,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.007049001185906823,
+                "births": 0.0024054211233140595,
+                "deaths": 0.00410694624180966,
+                "scavengerExposure": 0.01254751368345824,
+                "scavengerNeed": 0.007528508210074925,
+                "scavengerIntake": 0.009454422309220957,
+                "scavengerNetBody": -0.0017015251184956041,
+                "mineralSupply": 0.6772847782523398
+              }
+            },
+            {
+              "cells": 8,
+              "areaKm2": 595.125,
+              "totals": {
+                "mineralUptake": 0.22712730530577685,
+                "grazerbirths": 0.0014824667644877962,
+                "grazerdeaths": 0.0004940912505720373,
+                "grazernaturalDeaths": 0.0004940912505720373,
+                "grazerstarvationDeaths": 0,
+                "grazerneed": 0.00345908911713819,
+                "grazermaintenance": 0.00345908911713819,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0.00345908911713819,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0.004941555881626004,
+                "grazerNetBody": 0.0009883755139157584,
+                "carrionGenerated": 0.0021065430108226668,
+                "microbialCarrion": 0.0002721316969154938,
+                "predatorbirths": 0.0000654335008022518,
+                "predatordeaths": 0.0003740080054042972,
+                "predatornaturalDeaths": 0.0001168673843148122,
+                "predatorstarvationDeaths": 0.000257140621089486,
+                "predatorneed": 0.0008184126386297101,
+                "predatormaintenance": 0.0006383199141707165,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.0006383199141707165,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.0007037534149729682,
+                "predatorNetBody": -0.00030857450460204666,
+                "predatorExposure": 0.0005845804561640791,
+                "predatorPreyExposure": 1.7937029439412766e-7,
+                "predatorCarrionExposure": 2.430685527734751e-8,
+                "predation": 0.00043885747548169776,
+                "predationBody": 0.00043885747548169776,
+                "predatorCarrion": 0.0002648959394912683,
+                "scavengerbirths": 0.0012380758975174238,
+                "scavengerdeaths": 0.001238443754846332,
+                "scavengernaturalDeaths": 0.0008197897408262218,
+                "scavengerstarvationDeaths": 0.00041865401402011257,
+                "scavengerneed": 0.0024598530228253754,
+                "scavengermaintenance": 0.0023342285737652253,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.0023342285737652253,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.0023342285737652253,
+                "births": 0.0012380758975174238,
+                "deaths": 0.001238443754846332,
+                "scavengerExposure": 0.004099755038042267,
+                "scavengerNeed": 0.0024598530228253754,
+                "scavengerIntake": 0.0035723044712826636,
+                "scavengerNetBody": -3.678573289073888e-7,
+                "mineralSupply": 0.22687548031014446
+              }
+            }
+          ],
+          "regionalFlux": {
+            "depart": [
+              4.951828326690296e-8,
+              0.0000040336008561335495
+            ],
+            "arrive": [
+              0.000004024903404287514,
+              4.941150946860874e-8
+            ],
+            "loss": [
+              1.5622857430971784e-8,
+              2.8133755631652156e-8
+            ],
+            "crossLoss": [
+              1.067737982942596e-10,
+              8.697451846037955e-9
+            ]
+          },
+          "regionalReaction": [
+            {
+              "mineralUptake": 0,
+              "grazerbirths": 0,
+              "grazerdeaths": 0.00012715282351014992,
+              "grazernaturalDeaths": 0.000011559347591831791,
+              "grazerstarvationDeaths": 0.00011559347591831795,
+              "grazerneed": 0.00008103138297498598,
+              "grazermaintenance": 0,
+              "grazermigrationEnergy": 0,
+              "grazerresp": 0,
+              "grazerenergyResidual": 0,
+              "grazerIntake": 0,
+              "grazerNetBody": -0.00012715282351014916,
+              "carrionGenerated": 0.0003442905103649191,
+              "microbialCarrion": 0,
+              "predatorbirths": 2.3501953832901305e-7,
+              "predatordeaths": 0.00006240090521348682,
+              "predatornaturalDeaths": 0.00000680273664175586,
+              "predatorstarvationDeaths": 0.00005559816857173133,
+              "predatorneed": 0.00004767605575979785,
+              "predatormaintenance": 0.000008708993769757764,
+              "predatormigrationEnergy": 0,
+              "predatorresp": 0.000008708993769757764,
+              "predatorenergyResidual": 0,
+              "predatorIntake": 0.00000894401330808677,
+              "predatorNetBody": -0.00006216588567515752,
+              "predatorExposure": 0.00003405432554271236,
+              "predatorPreyExposure": 2.5043433161206577e-9,
+              "predatorCarrionExposure": 2.891823960386204e-10,
+              "predation": 0.000004009965234807236,
+              "predationBody": 0.000004009965234807236,
+              "predatorCarrion": 0.00000493404807327946,
+              "scavengerbirths": 0.00003842846047158528,
+              "scavengerdeaths": 0.00015473678164128142,
+              "scavengernaturalDeaths": 0.00011264124037042042,
+              "scavengerstarvationDeaths": 0.00004209554127086138,
+              "scavengerneed": 0.00033798416904299515,
+              "scavengermaintenance": 0.0003253526196052156,
+              "scavengermigrationEnergy": 0,
+              "scavengerresp": 0.0003253526196052156,
+              "scavengerenergyResidual": 0,
+              "maintenance": 0.0003253526196052156,
+              "births": 0.00003842846047158528,
+              "deaths": 0.00015473678164128142,
+              "scavengerExposure": 0.0005633069484049888,
+              "scavengerNeed": 0.00033798416904299515,
+              "scavengerIntake": 0.0003637810800768,
+              "scavengerNetBody": -0.00011630832116969618,
+              "mineralSupply": 0.0003340616133749732
+            },
+            {
+              "mineralUptake": 0.02829429709170954,
+              "grazerbirths": 0.0001528539066375418,
+              "grazerdeaths": 0.00005094466850422685,
+              "grazernaturalDeaths": 0.00005094466850422685,
+              "grazerstarvationDeaths": 0,
+              "grazerneed": 0.0003566591154875971,
+              "grazermaintenance": 0.0003566591154875971,
+              "grazermigrationEnergy": 0,
+              "grazerresp": 0.0003566591154875971,
+              "grazerenergyResidual": 0,
+              "grazerIntake": 0.0005095130221251397,
+              "grazerNetBody": 0.0001019092381333146,
+              "carrionGenerated": 0.0002719584864087626,
+              "microbialCarrion": 0.000022101722737672116,
+              "predatorbirths": 0.000004658429778353923,
+              "predatordeaths": 0.00005397038050903385,
+              "predatornaturalDeaths": 0.000012608902776497369,
+              "predatorstarvationDeaths": 0.000041361477732536364,
+              "predatorneed": 0.00008831152209135763,
+              "predatormaintenance": 0.00005933828184939,
+              "predatormigrationEnergy": 0,
+              "predatorresp": 0.00005933828184939,
+              "predatorenergyResidual": 0,
+              "predatorIntake": 0.00006399671162774385,
+              "predatorNetBody": -0.00004931195073067974,
+              "predatorExposure": 0.00006307965863668448,
+              "predatorPreyExposure": 1.6510670372413e-8,
+              "predatorCarrionExposure": 1.8851915530035166e-9,
+              "predation": 0.00004148998297864705,
+              "predationBody": 0.00004148998297864705,
+              "predatorCarrion": 0.000022506728649097064,
+              "scavengerbirths": 0.00011385928190098385,
+              "scavengerdeaths": 0.00016704343739549975,
+              "scavengernaturalDeaths": 0.00010402367747682536,
+              "scavengerstarvationDeaths": 0.00006301975991867501,
+              "scavengerneed": 0.0003121362885281344,
+              "scavengermaintenance": 0.0002932259299897515,
+              "scavengermigrationEnergy": 0,
+              "scavengerresp": 0.0002932259299897515,
+              "scavengerenergyResidual": 0,
+              "maintenance": 0.0002932259299897515,
+              "births": 0.00011385928190098385,
+              "deaths": 0.00016704343739549975,
+              "scavengerExposure": 0.0005202271475468908,
+              "scavengerNeed": 0.0003121362885281344,
+              "scavengerIntake": 0.00040708521189073815,
+              "scavengerNetBody": -0.00005318415549451598,
+              "mineralSupply": 0.028255008080077634
+            }
+          ]
+        },
+        {
+          "year": 3,
+          "transport": 0.000897124244655286,
+          "predatorTransport": 0.00005716119523678583,
+          "cost": 2.2428106116382123e-7,
+          "localBodyChange": [
+            0.000010940548339930721,
+            -0.00001477387044120441,
+            -0.00014297862012356904
+          ],
+          "reaction": {
+            "mineralUptake": 0.011439222685175495,
+            "grazerbirths": 0.00008126863435430413,
+            "grazerdeaths": 0.00005804202848540315,
+            "grazernaturalDeaths": 0.000029900200595453868,
+            "grazerstarvationDeaths": 0.00002814182788994935,
+            "grazerneed": 0.00020935432160099746,
+            "grazermaintenance": 0.00018962681349337702,
+            "grazermigrationEnergy": 0,
+            "grazerresp": 0.00018962681349337702,
+            "grazerenergyResidual": 0,
+            "grazerIntake": 0.0002708954478476797,
+            "grazerNetBody": 0.00002322660586890094,
+            "carrionGenerated": 0.00021714609636963323,
+            "microbialCarrion": 0.0000018856451221855004,
+            "predatorbirths": 4.931103475742726e-9,
+            "predatordeaths": 0.000014778801544680167,
+            "predatornaturalDeaths": 0.000003036505680331576,
+            "predatorstarvationDeaths": 0.000011742295864348643,
+            "predatorneed": 0.00002126901392879307,
+            "predatormaintenance": 0.000013041754761746664,
+            "predatormigrationEnergy": 0,
+            "predatorresp": 0.000013041754761746664,
+            "predatorenergyResidual": 0,
+            "predatorIntake": 0.000013046685865222403,
+            "predatorNetBody": -0.000014773870441204387,
+            "predatorExposure": 0.000015192152806280707,
+            "predatorPreyExposure": 3.7228583489983947e-9,
+            "predatorCarrionExposure": 5.402241061203498e-11,
+            "predation": 0.000012286057528970324,
+            "predationBody": 0.000012286057528970324,
+            "predatorCarrion": 7.606283362520002e-7,
+            "scavengerbirths": 0.0000013466462159797446,
+            "scavengerdeaths": 0.00014432526633954967,
+            "scavengernaturalDeaths": 0.00007768204109856321,
+            "scavengerstarvationDeaths": 0.00006664322524098696,
+            "scavengerneed": 0.00023310250505642854,
+            "scavengermaintenance": 0.00021310433769209817,
+            "scavengermigrationEnergy": 0,
+            "scavengerresp": 0.00021310433769209817,
+            "scavengerenergyResidual": 0,
+            "maintenance": 0.00021310433769209817,
+            "births": 0.0000013466462159797446,
+            "deaths": 0.00014432526633954967,
+            "scavengerExposure": 0.0003885041750940492,
+            "scavengerNeed": 0.00023310250505642854,
+            "scavengerIntake": 0.00021445098390807777,
+            "scavengerNetBody": -0.00014297862012357026,
+            "mineralSupply": 0.011505205898953048
+          },
+          "boundaryBands": [
+            {
+              "cells": 24,
+              "areaKm2": 1785.375,
+              "totals": {
+                "mineralUptake": 0,
+                "grazerbirths": 0,
+                "grazerdeaths": 0.0018670123273703226,
+                "grazernaturalDeaths": 0.00016972839339730273,
+                "grazerstarvationDeaths": 0.0016972839339730243,
+                "grazerneed": 0.0011898012701706928,
+                "grazermaintenance": 0,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0,
+                "grazerNetBody": -0.001867012327370322,
+                "carrionGenerated": 0.0054711592282013785,
+                "microbialCarrion": 0,
+                "predatorbirths": 0,
+                "predatordeaths": 0.0003274219018874784,
+                "predatornaturalDeaths": 0.00003304718664330933,
+                "predatorstarvationDeaths": 0.0002943747152441716,
+                "predatorneed": 0.00023162886662478623,
+                "predatormaintenance": 0.000025299767466985606,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.000025299767466985606,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.000025299767466985606,
+                "predatorNetBody": -0.0003274219018874779,
+                "predatorExposure": 0.00016544919044627677,
+                "predatorPreyExposure": 7.334283529852025e-9,
+                "predatorCarrionExposure": 6.291213842359286e-10,
+                "predation": 0.000012623707332036,
+                "predationBody": 0.000012623707332036,
+                "predatorCarrion": 0.000012676060134949671,
+                "scavengerbirths": 0.00008618535782270365,
+                "scavengerdeaths": 0.003276724998943556,
+                "scavengernaturalDeaths": 0.0019246361192623422,
+                "scavengerstarvationDeaths": 0.0013520888796812235,
+                "scavengerneed": 0.005775188429266083,
+                "scavengermaintenance": 0.005369457564544252,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.005369457564544252,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.005369457564544252,
+                "births": 0.00008618535782270365,
+                "deaths": 0.003276724998943556,
+                "scavengerExposure": 0.009625314048776841,
+                "scavengerNeed": 0.005775188429266083,
+                "scavengerIntake": 0.005455642922366944,
+                "scavengerNetBody": -0.003190539641120859,
+                "mineralSupply": 0.005394757332011201
+              }
+            },
+            {
+              "cells": 8,
+              "areaKm2": 595.125,
+              "totals": {
+                "mineralUptake": 0,
+                "grazerbirths": 0,
+                "grazerdeaths": 0.00011417235608210738,
+                "grazernaturalDeaths": 0.000010379305098373393,
+                "grazerstarvationDeaths": 0.00010379305098373412,
+                "grazerneed": 0.00007275924871701496,
+                "grazermaintenance": 0,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0,
+                "grazerNetBody": -0.00011417235608210712,
+                "carrionGenerated": 0.0015430280850272315,
+                "microbialCarrion": 0,
+                "predatorbirths": 0,
+                "predatordeaths": 0.00006529688906039298,
+                "predatornaturalDeaths": 0.000006363066592010225,
+                "predatorstarvationDeaths": 0.000058933822468382625,
+                "predatorneed": 0.00004460100804615866,
+                "predatormaintenance": 0.00000329218391517128,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.00000329218391517128,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.00000329218391517128,
+                "predatorNetBody": -0.00006529688906039272,
+                "predatorExposure": 0.0000318578628901135,
+                "predatorPreyExposure": 2.51313815814151e-10,
+                "predatorCarrionExposure": 1.0431852048123407e-10,
+                "predation": 5.503679354986924e-8,
+                "predationBody": 5.503679354986924e-8,
+                "predatorCarrion": 0.0000032371471216213965,
+                "scavengerbirths": 0,
+                "scavengerdeaths": 0.0013635588398847303,
+                "scavengernaturalDeaths": 0.0005906662906448115,
+                "scavengerstarvationDeaths": 0.0007728925492399208,
+                "scavengerneed": 0.0017725315655490127,
+                "scavengermaintenance": 0.0015405939256520314,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.0015405939256520314,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.0015405939256520314,
+                "births": 0,
+                "deaths": 0.0013635588398847303,
+                "scavengerExposure": 0.0029542192759150336,
+                "scavengerNeed": 0.0017725315655490127,
+                "scavengerIntake": 0.0015405939256520314,
+                "scavengerNetBody": -0.0013635588398847253,
+                "mineralSupply": 0.0015438861095671975
+              }
+            },
+            {
+              "cells": 24,
+              "areaKm2": 1785.375,
+              "totals": {
+                "mineralUptake": 0.5479356008772741,
+                "grazerbirths": 0.003467331059608299,
+                "grazerdeaths": 0.0011556265411326522,
+                "grazernaturalDeaths": 0.0011556265411326522,
+                "grazerstarvationDeaths": 0,
+                "grazerneed": 0.008090439139086053,
+                "grazermaintenance": 0.008090439139086053,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0.008090439139086053,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0.011557770198694271,
+                "grazerNetBody": 0.0023117045184756525,
+                "carrionGenerated": 0.005144817773411961,
+                "microbialCarrion": 0.00008973491907721938,
+                "predatorbirths": 0,
+                "predatordeaths": 0.0004274614656979941,
+                "predatornaturalDeaths": 0.00009808352410023014,
+                "predatorstarvationDeaths": 0.00032937794159776455,
+                "predatorneed": 0.0006869743646641269,
+                "predatormaintenance": 0.0004562583111138634,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.0004562583111138634,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.0004562583111138634,
+                "predatorNetBody": -0.0004274614656979928,
+                "predatorExposure": 0.0004906959747600863,
+                "predatorPreyExposure": 1.2796425098492848e-7,
+                "predatorCarrionExposure": 1.7059033650064275e-9,
+                "predation": 0.0004353906477805139,
+                "predationBody": 0.0004353906477805139,
+                "predatorCarrion": 0.0000208676633333459,
+                "scavengerbirths": 0,
+                "scavengerdeaths": 0.003561729766581323,
+                "scavengernaturalDeaths": 0.0018488316206519573,
+                "scavengerstarvationDeaths": 0.0017128981459293882,
+                "scavengerneed": 0.0055478862795252225,
+                "scavengermaintenance": 0.005033886664804897,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.005033886664804897,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.005033886664804897,
+                "births": 0,
+                "deaths": 0.003561729766581323,
+                "scavengerExposure": 0.00924647713254209,
+                "scavengerNeed": 0.0055478862795252225,
+                "scavengerIntake": 0.005033886664804897,
+                "scavengerNetBody": -0.0035617297665813423,
+                "mineralSupply": 0.5458962141489399
+              }
+            },
+            {
+              "cells": 8,
+              "areaKm2": 595.125,
+              "totals": {
+                "mineralUptake": 0.1841746509739576,
+                "grazerbirths": 0.0017338615390671654,
+                "grazerdeaths": 0.0005778785984807192,
+                "grazernaturalDeaths": 0.0005778785984807192,
+                "grazerstarvationDeaths": 0,
+                "grazerneed": 0.004045676924490076,
+                "grazermaintenance": 0.004045676924490076,
+                "grazermigrationEnergy": 0,
+                "grazerresp": 0.004045676924490076,
+                "grazerenergyResidual": 0,
+                "grazerIntake": 0.005779538463557229,
+                "grazerNetBody": 0.0011559829405864367,
+                "carrionGenerated": 0.0017383450810159562,
+                "microbialCarrion": 0.00003094636874265264,
+                "predatorbirths": 3.155906224475345e-7,
+                "predatordeaths": 0.00012566304221366527,
+                "predatornaturalDeaths": 0.000056842586205671186,
+                "predatorstarvationDeaths": 0.00006882045600799438,
+                "predatorneed": 0.0003980126521076849,
+                "predatormaintenance": 0.00034982204225576623,
+                "predatormigrationEnergy": 0,
+                "predatorresp": 0.00034982204225576623,
+                "predatorenergyResidual": 0,
+                "predatorIntake": 0.0003501376328782135,
+                "predatorNetBody": -0.00012534745159121746,
+                "predatorExposure": 0.0002842947515054887,
+                "predatorPreyExposure": 1.0271308600530261e-7,
+                "predatorCarrionExposure": 1.0180910094466483e-9,
+                "predation": 0.000338238289948001,
+                "predationBody": 0.000338238289948001,
+                "predatorCarrion": 0.00001189934293021105,
+                "scavengerbirths": 0,
+                "scavengerdeaths": 0.0010348034403215689,
+                "scavengernaturalDeaths": 0.0006075165997489344,
+                "scavengerstarvationDeaths": 0.000427286840572633,
+                "scavengerneed": 0.001822954049271108,
+                "scavengermaintenance": 0.0016947394572931036,
+                "scavengermigrationEnergy": 0,
+                "scavengerresp": 0.0016947394572931036,
+                "scavengerenergyResidual": 0,
+                "maintenance": 0.0016947394572931036,
+                "births": 0,
+                "deaths": 0.0010348034403215689,
+                "scavengerExposure": 0.0030382567487851854,
+                "scavengerNeed": 0.001822954049271108,
+                "scavengerIntake": 0.0016947394572931036,
+                "scavengerNetBody": -0.0010348034403215708,
+                "mineralSupply": 0.18349831994247692
+              }
+            }
+          ],
+          "regionalFlux": {
+            "depart": [
+              0,
+              0.000002547177770059892
+            ],
+            "arrive": [
+              0.0000025416854179932106,
+              0
+            ],
+            "loss": [
+              4.953978057022673e-9,
+              2.3626619561370376e-8
+            ],
+            "crossLoss": [
+              0,
+              5.492352066691654e-9
+            ]
+          },
+          "regionalReaction": [
+            {
+              "mineralUptake": 0,
+              "grazerbirths": 0,
+              "grazerdeaths": 0.00006191202135788844,
+              "grazernaturalDeaths": 0.0000056283655779898784,
+              "grazerstarvationDeaths": 0.0000562836557798987,
+              "grazerneed": 0.00003945501621524087,
+              "grazermaintenance": 0,
+              "grazermigrationEnergy": 0,
+              "grazerresp": 0,
+              "grazerenergyResidual": 0,
+              "grazerIntake": 0,
+              "grazerNetBody": -0.00006191202135788841,
+              "carrionGenerated": 0.00021919335353839405,
+              "microbialCarrion": 0,
+              "predatorbirths": 0,
+              "predatordeaths": 0.00001227246221712098,
+              "predatornaturalDeaths": 0.0000012315704136037362,
+              "predatorstarvationDeaths": 0.000011040891803517319,
+              "predatorneed": 0.000008632183583467028,
+              "predatormaintenance": 8.934984806924026e-7,
+              "predatormigrationEnergy": 0,
+              "predatorresp": 8.934984806924026e-7,
+              "predatorenergyResidual": 0,
+              "predatorIntake": 8.934984806924026e-7,
+              "predatorNetBody": -0.000012272462217120956,
+              "predatorExposure": 0.000006165845416762196,
+              "predatorPreyExposure": 2.37049917052068e-10,
+              "predatorCarrionExposure": 2.2919997022411333e-11,
+              "predation": 3.9621075392455844e-7,
+              "predationBody": 3.9621075392455844e-7,
+              "predatorCarrion": 4.972877267678459e-7,
+              "scavengerbirths": 0.000002693292431959489,
+              "scavengerdeaths": 0.00014500886996338396,
+              "scavengernaturalDeaths": 0.00007860320030959856,
+              "scavengerstarvationDeaths": 0.00006640566965378575,
+              "scavengerneed": 0.00023586624983797176,
+              "scavengermaintenance": 0.00021593910906863385,
+              "scavengermigrationEnergy": 0,
+              "scavengerresp": 0.00021593910906863385,
+              "scavengerenergyResidual": 0,
+              "maintenance": 0.00021593910906863385,
+              "births": 0.000002693292431959489,
+              "deaths": 0.00014500886996338396,
+              "scavengerExposure": 0.0003931104163966211,
+              "scavengerNeed": 0.00023586624983797176,
+              "scavengerIntake": 0.000218632401500593,
+              "scavengerNetBody": -0.00014231557753142452,
+              "mineralSupply": 0.00021683260754932495
+            },
+            {
+              "mineralUptake": 0.02287844537035099,
+              "grazerbirths": 0.00016253726870860827,
+              "grazerdeaths": 0.00005417203561291786,
+              "grazernaturalDeaths": 0.00005417203561291786,
+              "grazerstarvationDeaths": 0,
+              "grazerneed": 0.00037925362698675404,
+              "grazermaintenance": 0.00037925362698675404,
+              "grazermigrationEnergy": 0,
+              "grazerresp": 0.00037925362698675404,
+              "grazerenergyResidual": 0,
+              "grazerIntake": 0.0005417908956953594,
+              "grazerNetBody": 0.00010836523309569029,
+              "carrionGenerated": 0.00021509883920087241,
+              "microbialCarrion": 0.000003771290244371001,
+              "predatorbirths": 9.862206951485452e-9,
+              "predatordeaths": 0.000017285140872239355,
+              "predatornaturalDeaths": 0.000004841440947059416,
+              "predatorstarvationDeaths": 0.000012443699925179966,
+              "predatorneed": 0.00003390584427411912,
+              "predatormaintenance": 0.000025190011042800925,
+              "predatormigrationEnergy": 0,
+              "predatorresp": 0.000025190011042800925,
+              "predatorenergyResidual": 0,
+              "predatorIntake": 0.000025199873249752403,
+              "predatorNetBody": -0.00001727527866528782,
+              "predatorExposure": 0.000024218460195799217,
+              "predatorPreyExposure": 7.2086667809447215e-9,
+              "predatorCarrionExposure": 8.512482420165863e-11,
+              "predation": 0.00002417590430401609,
+              "predationBody": 0.00002417590430401609,
+              "predatorCarrion": 0.0000010239689457361546,
+              "scavengerbirths": 0,
+              "scavengerdeaths": 0.00014364166271571538,
+              "scavengernaturalDeaths": 0.00007676088188752786,
+              "scavengerstarvationDeaths": 0.00006688078082818817,
+              "scavengerneed": 0.00023033876027488533,
+              "scavengermaintenance": 0.00021026956631556252,
+              "scavengermigrationEnergy": 0,
+              "scavengerresp": 0.00021026956631556252,
+              "scavengerenergyResidual": 0,
+              "maintenance": 0.00021026956631556252,
+              "births": 0,
+              "deaths": 0.00014364166271571538,
+              "scavengerExposure": 0.0003838979337914773,
+              "scavengerNeed": 0.00023033876027488533,
+              "scavengerIntake": 0.00021026956631556252,
+              "scavengerNetBody": -0.00014364166271571603,
+              "mineralSupply": 0.022793579190356773
+            }
+          ]
+        }
+      ],
+      "max": 2.498001805406602e-16,
+      "ms": 2059.1325620000002
+    }
+  ],
+  "summary": [
+    {
+      "k": 8,
+      "ms": 2059.1325620000002,
+      "max": 2.498001805406602e-16,
+      "samples": [
+        {
+          "year": 0,
+          "bands": [
+            {
+              "predation": {
+                "fine": 9.05420082815261e-7,
+                "coarse": 9.05420082815261e-7,
+                "relative": 0
+              },
+              "predatorIntake": {
+                "fine": 9.492459318596018e-7,
+                "coarse": 9.492459318596018e-7,
+                "relative": 0
+              },
+              "predatorbirths": {
+                "fine": 2.8477377955788044e-7,
+                "coarse": 2.8477377955788044e-7,
+                "relative": 0
+              },
+              "predatorstarvationDeaths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              }
+            },
+            {
+              "predation": {
+                "fine": 3.0180669427175363e-7,
+                "coarse": 3.0180669427175363e-7,
+                "relative": 0
+              },
+              "predatorIntake": {
+                "fine": 3.1641531061986724e-7,
+                "coarse": 3.1641531061986724e-7,
+                "relative": 0
+              },
+              "predatorbirths": {
+                "fine": 9.492459318596015e-8,
+                "coarse": 9.492459318596015e-8,
+                "relative": 0
+              },
+              "predatorstarvationDeaths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              }
+            },
+            {
+              "predation": {
+                "fine": 9.155368825151172e-7,
+                "coarse": 9.155368825151172e-7,
+                "relative": 0
+              },
+              "predatorIntake": {
+                "fine": 9.492459318596019e-7,
+                "coarse": 9.492459318596019e-7,
+                "relative": 0
+              },
+              "predatorbirths": {
+                "fine": 2.847737795578806e-7,
+                "coarse": 2.847737795578806e-7,
+                "relative": 0
+              },
+              "predatorstarvationDeaths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              }
+            },
+            {
+              "predation": {
+                "fine": 3.051789608383724e-7,
+                "coarse": 3.051789608383724e-7,
+                "relative": 0
+              },
+              "predatorIntake": {
+                "fine": 3.164153106198673e-7,
+                "coarse": 3.164153106198673e-7,
+                "relative": 0
+              },
+              "predatorbirths": {
+                "fine": 9.49245931859602e-8,
+                "coarse": 9.49245931859602e-8,
+                "relative": 0
+              },
+              "predatorstarvationDeaths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              }
+            }
+          ]
+        },
+        {
+          "year": 1,
+          "bands": [
+            {
+              "predation": {
+                "fine": 9.481000728581791e-8,
+                "coarse": 8.745758654111253e-8,
+                "relative": -0.07754899461763032
+              },
+              "predatorIntake": {
+                "fine": 4.5871531255569433e-7,
+                "coarse": 4.753101583262264e-7,
+                "relative": 0.036176786159754
+              },
+              "predatorbirths": {
+                "fine": 2.6159891036670424e-8,
+                "coarse": 2.8926865800471538e-8,
+                "relative": 0.10577164713424923
+              },
+              "predatorstarvationDeaths": {
+                "fine": 5.396156673964392e-7,
+                "coarse": 5.199627351244522e-7,
+                "relative": -0.036420240292149575
+              }
+            },
+            {
+              "predation": {
+                "fine": 2.3545815582455015e-8,
+                "coarse": 2.3533655762572056e-8,
+                "relative": -0.0005164323079137427
+              },
+              "predatorIntake": {
+                "fine": 3.629592356108223e-8,
+                "coarse": 3.628122476460509e-8,
+                "relative": -0.00040497100045962204
+              },
+              "predatorbirths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              },
+              "predatorstarvationDeaths": {
+                "fine": 2.60613368712521e-7,
+                "coarse": 2.6063433100380684e-7,
+                "relative": 0.00008043444351845252
+              }
+            },
+            {
+              "predation": {
+                "fine": 1.2219388906515114e-7,
+                "coarse": 1.1953920026959238e-7,
+                "relative": -0.021725217323620268
+              },
+              "predatorIntake": {
+                "fine": 0.0000012680799825205513,
+                "coarse": 0.000001341862263644623,
+                "relative": 0.05818424873911766
+              },
+              "predatorbirths": {
+                "fine": 3.1125535874792506e-7,
+                "coarse": 3.674041240633011e-7,
+                "relative": 0.18039453373989614
+              },
+              "predatorstarvationDeaths": {
+                "fine": 2.517186946774484e-8,
+                "coarse": 0,
+                "relative": -1
+              }
+            },
+            {
+              "predation": {
+                "fine": 3.3089062538289834e-8,
+                "coarse": 3.3088015255087333e-8,
+                "relative": -0.000031650434378096443
+              },
+              "predatorIntake": {
+                "fine": 4.718806403781036e-7,
+                "coarse": 4.718806403781036e-7,
+                "relative": 0
+              },
+              "predatorbirths": {
+                "fine": 1.415641921134311e-7,
+                "coarse": 1.4156419211343104e-7,
+                "relative": -3.739615111212227e-16
+              },
+              "predatorstarvationDeaths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              }
+            }
+          ]
+        },
+        {
+          "year": 2,
+          "bands": [
+            {
+              "predation": {
+                "fine": 8.07361738683664e-9,
+                "coarse": 6.885587063108663e-9,
+                "relative": -0.14714969347754348
+              },
+              "predatorIntake": {
+                "fine": 1.5846887884392705e-8,
+                "coarse": 1.4513844798455123e-8,
+                "relative": -0.08412018155630864
+              },
+              "predatorbirths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              },
+              "predatorstarvationDeaths": {
+                "fine": 1.8959462307965734e-7,
+                "coarse": 1.9149465072291327e-7,
+                "relative": 0.010021527047513608
+              }
+            },
+            {
+              "predation": {
+                "fine": 8.875949956062908e-11,
+                "coarse": 8.546978883440231e-11,
+                "relative": -0.03706319596788243
+              },
+              "predatorIntake": {
+                "fine": 2.20312909059722e-9,
+                "coarse": 2.199263310788991e-9,
+                "relative": -0.0017546769386904747
+              },
+              "predatorbirths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              },
+              "predatorstarvationDeaths": {
+                "fine": 4.266940431122961e-8,
+                "coarse": 4.267491277996236e-8,
+                "relative": 0.00012909645263782554
+              }
+            },
+            {
+              "predation": {
+                "fine": 2.0386053903063204e-7,
+                "coarse": 2.010037575922304e-7,
+                "relative": -0.014013410599156575
+              },
+              "predatorIntake": {
+                "fine": 2.1461607738997062e-7,
+                "coarse": 2.1174764196244528e-7,
+                "relative": -0.013365426590633332
+              },
+              "predatorbirths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              },
+              "predatorstarvationDeaths": {
+                "fine": 1.9701003583289058e-7,
+                "coarse": 2.0110653621454258e-7,
+                "relative": 0.020793358898359718
+              }
+            },
+            {
+              "predation": {
+                "fine": 1.3236163405982885e-7,
+                "coarse": 1.322648531892269e-7,
+                "relative": -0.000731185220622245
+              },
+              "predatorIntake": {
+                "fine": 1.3757552022256311e-7,
+                "coarse": 1.3747859314947941e-7,
+                "relative": -0.0007045372092861925
+              },
+              "predatorbirths": {
+                "fine": 0,
+                "coarse": 0,
+                "relative": null
+              },
+              "predatorstarvationDeaths": {
+                "fine": 5.2847200838097624e-8,
+                "coarse": 5.298566198224755e-8,
+                "relative": 0.0026200279665543227
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "identical": true
+}
