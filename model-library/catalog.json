@@ -359,7 +359,7 @@
     {
       "id": "EC-RECYCLE",
       "title": "EC回収・反応・資源/仕事配分",
-      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation carbon oxidation respiration metabolic water carbohydrate ATP heat photosynthesis nitrification ammonium nitrite nitrate acid-equivalent proton 硝化",
+      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation carbon oxidation respiration metabolic water carbohydrate ATP heat photosynthesis nitrification ammonium nitrite nitrate acid-equivalent proton 硝化 carbon skeleton oxoglutarate glutamate",
       "models": [
         "engine/src/models/dawn-lab-environment-conditioner.mjs",
         "engine/src/models/dawn-lab-resource-allocation.mjs",
@@ -383,7 +383,8 @@
         "engine/src/models/dawn-lab-nitrification-chemistry.mjs",
         "engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs",
         "engine/src/models/dawn-lab-microbial-maintenance-community.mjs",
-        "engine/src/models/dawn-lab-nitrifiers.mjs"
+        "engine/src/models/dawn-lab-nitrifiers.mjs",
+        "engine/src/models/dawn-lab-carbon-skeleton-synthesis.mjs"
       ],
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
@@ -427,7 +428,7 @@
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51487375369"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged.",
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending.",
       "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending. Nitrification local only; buffer/pH, energy and physical water integration pending."
     },
     {
@@ -928,6 +929,7 @@
       "engine/src/models/dawn-lab-canopy-light.mjs",
       "engine/src/models/dawn-lab-capillary.mjs",
       "engine/src/models/dawn-lab-carbon-oxidation.mjs",
+      "engine/src/models/dawn-lab-carbon-skeleton-synthesis.mjs",
       "engine/src/models/dawn-lab-coupled-nutrients.mjs",
       "engine/src/models/dawn-lab-coupled-water.mjs",
       "engine/src/models/dawn-lab-decomposer.mjs",
