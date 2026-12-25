@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-14a 予備監査 → 16d-14b）
+## 現行最優先再開位置（EC-07chem-16d-14b ソース監査 → 16d-14c）
+
+EC-07chem-16d-14b: inspected carbon-oxidation (explicit CH2O only, photosynthesis supplies fuelC not skeletonC), microbial-growth-budget (guild biomass C with implicit .1 N/.01 P; plant reserve and N/P separate, direct mineral uptake; private fixation proxy), organic-pools (bulk CNP transfers, no molecular identity), and CHEMISTRY-AUDIT ordered gates. Root-carbon direct mineral credit previously audited. No existing inspected kernel supplies explicit C5H6O5 or transfers glutamate into biomass with molecular closure. Do not reinterpret generic labileC or add organicN without associated C debit. Proposed bounded 14 sequence: a preliminary audit, b source audit, c skeleton reaction contract, d kernel, e local tests/CI, f biomass transfer contract, g kernel, h local tests/CI, i combined ownership test, j evaluation; provisional 10 cards, split if needed. 16e substrate/mineral, 16f physical water, 16g spatial gates remain. Next 14c evaluate representative skeleton synthesis stoichiometry and finite energy; no code changes. Audit is scoped, historical inventory remains open.
+
+### 14a 履歴
 
 EC-07chem-16d-14a: preliminary remaining-interface audit from recorded contracts, not full source audit. Open gates: (1) explicit carbon skeleton supply and C/H/O ownership; (2) organic N product to biomass transfer with C/N/P stoichiometry and replacement of legacy direct nitrate credit; (3) donor gating/bounded equivalent storage, finite work and buffer ownership; (4) local combined regression and sustained balance; (5) spatial tests only after local gates, then 19/133 fixed C/F drought comparison. ATP and pH calibration remain separate unless required for local stability. Next 14b source audit of carbon skeleton and biomass interfaces, then define bounded implementation cards. No code changes; upper hierarchy counts remain unaudited; do not treat this preliminary list as exhaustive chemistry audit.
 
