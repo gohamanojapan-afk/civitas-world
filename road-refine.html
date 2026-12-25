@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROAD-01b</title><style>body{font:16px system-ui;margin:16px;background:#f4f5ef;color:#24332c}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}section{background:white;padding:12px;border-radius:8px}svg{width:100%}</style><h1>ROAD-01b 133サブタイル</h1><p>青点＝河川タイル中心、赤点＝分岐、茶線＝道路。標高は親タイルと同一。需要は非河川中心から最小費用の河川中心への仮想需要。</p><main></main><script type="module">const elevation=[600,300,100,700,500,250,90,800,600,350,150,80,650,450,180,70,500,200,60], river=[2,6,10,14,17];
+function generate(){
+const nodes=[];for(let r=-2;r<=2;r++)for(let q=-2;q<=2;q++)if(Math.abs(q+r)<=2)nodes.push({q,r,x:10*(q+r/2),y:5*Math.sqrt(3)*r,z:elevation[nodes.length]});
+const edges=[];for(let u=0;u<19;u++)for(let v=u+1;v<19;v++){const a=nodes[u],b=nodes[v],d=Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));if(d!==1)continue;const along=river.some((x,i)=>x===u&&river[i+1]===v||x===v&&river[i+1]===u);const slope=Math.abs(a.z-b.z)/10000;edges.push({u,v,along,slope,cost:10*(1+20*slope+(along?0:.4))});}
+const parent=nodes.map((_,i)=>i),root=i=>parent[i]===i?i:root(parent[i]);const roads=[];for(const e of [...edges].sort((a,b)=>a.cost-b.cost||a.u-b.u||a.v-b.v)){const a=root(e.u),b=root(e.v);if(a!==b){parent[a]=b;roads.push(e);}}
+function distances(es){const d=nodes.map((_,i)=>nodes.map((_,j)=>i===j?0:Infinity));for(const e of es)d[e.u][e.v]=d[e.v][e.u]=e.cost;for(let k=0;k<19;k++)for(let i=0;i<19;i++)for(let j=0;j<19;j++)d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);return d;}
+for(const e of [...edges].sort((a,b)=>a.cost-b.cost||a.u-b.u||a.v-b.v))if(!roads.includes(e)&&distances(roads)[e.u][e.v]>2.5*e.cost)roads.push(e);
+const stats=es=>{const degree=nodes.map((_,i)=>es.filter(e=>e.u===i||e.v===i).length),d=distances(es);return {edges:es.length,lengthKm:10*es.length,degree,meanCost:d.flat().reduce((a,b)=>a+b,0)/(19*18),riverEdges:es.filter(e=>e.along).length};};
+return {nodes,edges,roads,uniform:stats(edges),adaptive:stats(roads)};
+}
+
+
+function refine(){
+const old=generate(),dirs=[[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],nodes=[];
+const scale=10/Math.sqrt(7),index=new Map();
+for(const [parent,p] of old.nodes.entries())for(const [slot,[a,b]] of dirs.entries()){const q=2*p.q-p.r+a,r=p.q+3*p.r+b;const x=scale*(q+r/2),y=scale*Math.sqrt(3)*r/2,angle=-Math.atan2(Math.sqrt(3),5);const id=nodes.length;nodes.push({parent,slot,q,r,x:x*Math.cos(angle)-y*Math.sin(angle),y:x*Math.sin(angle)+y*Math.cos(angle),z:p.z});if(index.has(q+','+r))throw Error('overlap');index.set(q+','+r,id);}
+const edges=[];for(const [u,a] of nodes.entries())for(const [dq,dr] of dirs.slice(1,4)){const v=index.get((a.q+dq)+','+(a.r+dr));if(v===undefined)continue;const b=nodes[v],along=a.parent===b.parent?river.includes(a.parent):river.some((p,i)=>p===a.parent&&river[i+1]===b.parent||p===b.parent&&river[i+1]===a.parent);edges.push({u,v,length:scale,cost:scale*(1+(along?0:.4))+.02*Math.abs(a.z-b.z)});}
+const coarse=old.roads.map(e=>({u:e.u*7,v:e.v*7,length:10,cost:e.cost}));
+function paths(es,s){const adj=nodes.map(()=>[]);for(const e of es){adj[e.u].push([e.v,e]);adj[e.v].push([e.u,e]);}const d=nodes.map(()=>Infinity),prev=[],seen=new Set();d[s]=0;for(let k=0;k<nodes.length;k++){let u=-1;for(let i=0;i<nodes.length;i++)if(!seen.has(i)&&(u<0||d[i]<d[u]))u=i;if(u<0||!Number.isFinite(d[u]))break;seen.add(u);for(const [v,e] of adj[u])if(d[u]+e.cost<d[v]-1e-10){d[v]=d[u]+e.cost;prev[v]=[u,e];}}return {d,prev};}
+const terminals=old.nodes.map((_,i)=>i*7),pairs=[];for(const s of terminals)for(const t of terminals)if(s<t)pairs.push([s,t]);
+const demand=terminals.filter(s=>!river.includes(s/7)).map(s=>{const d=paths(edges,s).d;return [s,river.map(i=>i*7).sort((a,b)=>d[a]-d[b]||a-b)[0]]});
+function union(ps){const used=new Set();for(const [s,t] of ps){const {prev}=paths(edges,s);for(let v=t;v!==s;){if(!prev[v])throw Error('disconnected');const [u,e]=prev[v];used.add(e);v=u;}}return [...used];}
+const fine=union(pairs),target=union(demand);
+function stats(es){const degree=nodes.map(()=>0);for(const e of es){degree[e.u]++;degree[e.v]++;}const mean=ps=>{const ds=ps.map(([s,t])=>paths(es,s).d[t]);return ds.every(Number.isFinite)?ds.reduce((a,b)=>a+b,0)/ds.length:null;};return {length:es.reduce((a,e)=>a+e.length,0),edges:es.length,branches:degree.flatMap((d,i)=>d>=3?[i]:[]),meanAll:mean(pairs),meanDemand:mean(demand)};}
+return {nodes,edges,demand,networks:[coarse,fine,target].map(es=>({edges:es,stats:stats(es)}))};
+}
+
+const a=refine(),xy=n=>[150+n.x*5,150+n.y*5];for(const [i,n] of a.networks.entries()){let s='<svg viewBox="0 0 300 300">';for(const p of a.nodes){const[x,y]=xy(p);s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="hsl(85 25% '+(90-p.z/20)+'%)" stroke="#bbb" stroke-width=".4"/>';}for(const e of n.edges){const[x,y]=xy(a.nodes[e.u]),[X,Y]=xy(a.nodes[e.v]);s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="#80562f" stroke-width="2"/>';}for(const [j,p] of a.nodes.entries()){if(n.stats.branches.includes(j)||p.slot===0&&river.includes(p.parent)){const[x,y]=xy(p);s+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+(p.slot===0&&river.includes(p.parent)?'#2588bb':'#b34c36')+'"/>';}}document.querySelector('main').insertAdjacentHTML('beforeend','<section><h2>'+['中心間','細分化・全点対','細分化・河川需要'][i]+'</h2>'+s+'</svg><p>総延長 '+n.stats.length.toFixed(2)+' km<br>分岐 '+n.stats.branches.length+'<br>全点対費用 '+(n.stats.meanAll?.toFixed(2)??'非連結')+'<br>共通需要費用 '+n.stats.meanDemand.toFixed(2)+'</p></section>')}</script><p>細分化は面積比7の回転格子クラスタ（親境界は近似）。河川タイル内を一律優遇する代理モデル。道路網は最短経路の和集合であり、道路発達・動物の認識は未実装。</p>
