@@ -1,0 +1,47 @@
+name: Local drought coarse integral
+on:
+  push:
+    paths:
+      - '.github/workflows/local-drought-coarse-integral.yml'
+      - 'engine/src/models/dawn-lab-*.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [768]
+        grid: [8]
+        lag: [0]
+        bias: [0]
+        stride: [64,32]
+        exclude:
+          - bias: 0
+            lag: 1
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      GRID: ${{ matrix.grid }}
+      OBSERVATION_YEARS: ${{ matrix.lag }}
+      BIAS: ${{ matrix.bias }}
+      ASYMMETRIC: '1'
+      FIXED_GEOMETRY: '1'
+      DIAGNOSTIC: '1'
+      REACTION_DIAGNOSTIC: '1'
+      REGIONAL_DIAGNOSTIC: '1'
+      BOUNDARY_DIAGNOSTIC: '1'
+      EXACT_BAND: '1'
+      COARSE_DIAGNOSTIC: '1'
+      PROBE_STRIDE: ${{ matrix.stride }}
+      REPEAT: '0'
+      YEARS: 3
+      DIFFUSION: 95.22
+      MODE: 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs
