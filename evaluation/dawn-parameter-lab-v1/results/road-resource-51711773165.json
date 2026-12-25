@@ -1,0 +1,357 @@
+{
+  "run_id": 51711773165,
+  "head_sha": "3a63a1793ddf5db4ba89b8cc491db9b189f0e18b",
+  "resourceDiagnostics": [
+    {
+      "waterScale": 0,
+      "max": 3.325340003357269e-12,
+      "ms": 125.89053400000012,
+      "annual": [
+        {
+          "year": 1,
+          "growth": 0,
+          "demand": 2.6829631444273185,
+          "allocated": 2.6829631444273185,
+          "minPlant": 6.876592729560557,
+          "minSoil": 3,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 2,
+          "growth": 0,
+          "demand": 2.734694306786123,
+          "allocated": 2.734694306786123,
+          "minPlant": 6.732998108630808,
+          "minSoil": 3.082005017829622,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 3,
+          "growth": 0,
+          "demand": 2.785071285708929,
+          "allocated": 2.785071285708929,
+          "minPlant": 6.58674256916462,
+          "minSoil": 3.166052868878927,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 4,
+          "growth": 0,
+          "demand": 2.833885884895724,
+          "allocated": 2.833885884895724,
+          "minPlant": 6.4379069461398535,
+          "minSoil": 3.2526063333526665,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 5,
+          "growth": 0,
+          "demand": 2.880921116779267,
+          "allocated": 2.880921116779267,
+          "minPlant": 6.286583438533573,
+          "minSoil": 3.3425822385418176,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 6,
+          "growth": 0,
+          "demand": 2.925951750337522,
+          "allocated": 2.925951750337522,
+          "minPlant": 6.13287604716634,
+          "minSoil": 3.43569736019545,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 7,
+          "growth": 0,
+          "demand": 2.968744992861858,
+          "allocated": 2.968744992861858,
+          "minPlant": 5.976900977575355,
+          "minSoil": 3.531611496113379,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 8,
+          "growth": 0,
+          "demand": 3.009061315993663,
+          "allocated": 3.009061315993663,
+          "minPlant": 5.818787000390082,
+          "minSoil": 3.630028951273713,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 9,
+          "growth": 0,
+          "demand": 3.0466554358881783,
+          "allocated": 3.0466554358881783,
+          "minPlant": 5.658675761161499,
+          "minSoil": 3.7309088440635145,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 10,
+          "growth": 0,
+          "demand": 3.081277456659109,
+          "allocated": 3.081277456659109,
+          "minPlant": 5.49672203110913,
+          "minSoil": 3.8342055783504567,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        }
+      ]
+    },
+    {
+      "waterScale": 0.25,
+      "max": 2.4158453015843406e-12,
+      "ms": 117.26161499999989,
+      "annual": [
+        {
+          "year": 1,
+          "growth": 31.055441460341903,
+          "demand": 2.6829631444273185,
+          "allocated": 2.6829631444273185,
+          "minPlant": 7.1875,
+          "minSoil": 1.4370811814229798,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 2,
+          "growth": 28.893284320763573,
+          "demand": 2.734694306786124,
+          "allocated": 2.734694306786124,
+          "minPlant": 8.720787127034864,
+          "minSoil": 0.0003187155312214512,
+          "waterLimited": 114,
+          "soilLimited": 38,
+          "ties": 0
+        },
+        {
+          "year": 3,
+          "growth": 1.6327924890343863,
+          "demand": 2.785071285708935,
+          "allocated": 2.785071285708935,
+          "minPlant": 9.827799213928055,
+          "minSoil": 0.00037126222228094986,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 4,
+          "growth": 1.6993553982241725,
+          "demand": 2.833885884895721,
+          "allocated": 2.833885884895721,
+          "minPlant": 9.768369468091937,
+          "minSoil": 0.0005572760453386458,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 5,
+          "growth": 1.759995233495306,
+          "demand": 2.880921116779267,
+          "allocated": 2.880921116779267,
+          "minPlant": 9.70963961372494,
+          "minSoil": 0.0007150552949746229,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 6,
+          "growth": 1.81460142980426,
+          "demand": 2.9259517503375174,
+          "allocated": 2.9259517503375174,
+          "minPlant": 9.651395964883411,
+          "minSoil": 0.0008530875514146839,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 7,
+          "growth": 1.862539872773072,
+          "demand": 2.9687449928618466,
+          "allocated": 2.9687449928618466,
+          "minPlant": 9.59340387081366,
+          "minSoil": 0.0009801813130943828,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 8,
+          "growth": 1.9095689539742948,
+          "demand": 3.0090613159936437,
+          "allocated": 3.0090613159936437,
+          "minPlant": 9.53574432535993,
+          "minSoil": 0.0011034212375599392,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 9,
+          "growth": 1.955747163885504,
+          "demand": 3.0466554358881206,
+          "allocated": 3.0466554358881206,
+          "minPlant": 9.478514238597905,
+          "minSoil": 0.0012229631768777924,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 10,
+          "growth": 2.000784110649659,
+          "demand": 3.081277456658993,
+          "allocated": 3.081277456658993,
+          "minPlant": 9.421808316136019,
+          "minSoil": 0.0013387079129244936,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        }
+      ]
+    },
+    {
+      "waterScale": 1,
+      "max": 2.5011104298755527e-12,
+      "ms": 116.17313599999989,
+      "annual": [
+        {
+          "year": 1,
+          "growth": 40.56712576645269,
+          "demand": 2.6829631444273185,
+          "allocated": 2.6829631444273185,
+          "minPlant": 7.238636363636363,
+          "minSoil": 0.9364662179434674,
+          "waterLimited": 152,
+          "soilLimited": 0,
+          "ties": 0
+        },
+        {
+          "year": 2,
+          "growth": 19.381600014652815,
+          "demand": 2.7346943067861234,
+          "allocated": 2.7346943067861234,
+          "minPlant": 9.300513635528905,
+          "minSoil": 0.0002423401347149922,
+          "waterLimited": 57,
+          "soilLimited": 95,
+          "ties": 0
+        },
+        {
+          "year": 3,
+          "growth": 1.6327924890345529,
+          "demand": 2.785071285708934,
+          "allocated": 2.785071285708934,
+          "minPlant": 9.82779921485455,
+          "minSoil": 0.00037126222150252197,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 4,
+          "growth": 1.6993553982246705,
+          "demand": 2.8338858848957234,
+          "allocated": 2.8338858848957234,
+          "minPlant": 9.768369469673296,
+          "minSoil": 0.0005572760453347309,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 5,
+          "growth": 1.7599952334962352,
+          "demand": 2.880921116779264,
+          "allocated": 2.880921116779264,
+          "minPlant": 9.70963961593141,
+          "minSoil": 0.0007150552949733295,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 6,
+          "growth": 1.8146014298057052,
+          "demand": 2.925951750337517,
+          "allocated": 2.925951750337517,
+          "minPlant": 9.65139596766278,
+          "minSoil": 0.0008530875514210465,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 7,
+          "growth": 1.8625398727750941,
+          "demand": 2.968744992861846,
+          "allocated": 2.968744992861846,
+          "minPlant": 9.59340387411415,
+          "minSoil": 0.0009801813131185546,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 8,
+          "growth": 1.9095689539769374,
+          "demand": 3.0090613159936392,
+          "allocated": 3.0090613159936392,
+          "minPlant": 9.535744329131974,
+          "minSoil": 0.0011034212376164788,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 9,
+          "growth": 1.9557471638887947,
+          "demand": 3.0466554358881153,
+          "allocated": 3.0466554358881153,
+          "minPlant": 9.478514242797585,
+          "minSoil": 0.001222963176986783,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        },
+        {
+          "year": 10,
+          "growth": 2.000784110653621,
+          "demand": 3.0812774566589893,
+          "allocated": 3.0812774566589893,
+          "minPlant": 9.421808320726248,
+          "minSoil": 0.001338707913111623,
+          "waterLimited": 0,
+          "soilLimited": 152,
+          "ties": 0
+        }
+      ]
+    }
+  ]
+}
