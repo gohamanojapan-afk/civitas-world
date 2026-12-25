@@ -1403,6 +1403,7 @@
       ".github/workflows/a08j-rain-onset.yml",
       ".github/workflows/a09-local-persistence.yml",
       ".github/workflows/a10-drought-recovery.yml",
+      ".github/workflows/a10b-cohort-coupling.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
