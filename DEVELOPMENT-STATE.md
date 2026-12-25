@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12r 統合試験 → 16d-12s）
+## 現行最優先再開位置（EC-07chem-16d-12s 統合試験合格 → 16d-12t）
+
+EC-07chem-16d-12s (19/24): coupled acceptor CI [51861281885](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51861281885), job160336618649, tested 832d1175c8011e96ea10f8d1cea37b45eb82f6e2, 732/732, maxResidual 2.6645352591003757e-15, elapsedMs 51.613432, heapBytes 5643160. Library integrity51861281856 success; Pages51861280161 in progress at check. Next 12t donor connection; no production coupling. Upper hierarchy counts unaudited.
+
+### 12r 試験履歴
 
 EC-07chem-16d-12r: approved planned 24-step scope a–x; r coupled acceptor fixture, s CI evidence, t donor connection, u donor/acceptor integration test, v depletion/competition/performance, w final CI evidence, x evaluation/handoff. Organic incorporation, production and spatial coupling excluded. Earlier a–k exact mapping and higher hierarchy denominators still unaudited. Added 732-case fixture for actual debit, products, elemental N/H/O and charge boundary closure, work, nonnegative immutable state, reservation cap, zero/full/weighted cases; target 3s, stop 6s. CI not yet verified. Next 12s.
 
