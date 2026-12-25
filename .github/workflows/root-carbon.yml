@@ -33,3 +33,37 @@ jobs:
             console.log(JSON.stringify({exudateFraction,state:s,maxError}));
           }
           JS
+      - name: A03 finite atmosphere and nutrient pulse
+        run: |
+          timeout 20s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {rootCarbonStep as step} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          const start=performance.now(),initial={plant:1,reserve:.1,atmosphericC:2,labileC:0,ammonium:.1,phosphate:.01};
+          for(const arm of ['light','dark','noC','noN','noP']){
+            const s={...initial};
+            if(arm==='noC')s.atmosphericC=0;
+            if(arm==='noN')s.ammonium=0;
+            if(arm==='noP')s.phosphate=0;
+            const z=step(s,{dt:1,assimilation:arm==='dark'?0:.2});
+            assert.ok(Object.values(z.state).every(v=>Number.isFinite(v)&&v>=0));
+            assert.ok(Object.values(z.residual).every(v=>Math.abs(v)<1e-12));
+            if(arm==='light')assert.ok(z.growth>0&&z.fixed>0);
+            else assert.equal(z.growth,0);
+            if(arm==='dark'||arm==='noC')assert.equal(z.fixed,0);
+            console.log(JSON.stringify({a03:arm,...z,elapsedMs:performance.now()-start}));
+          }
+          for(const n of [96,384]){
+            let s={...initial},maxResidual=0,annual=[],warned=false;
+            for(let i=0;i<10*n;i++){
+              const z=step(s,{dt:1/n,assimilation:(i%n<n/2?.12:0)*s.plant/n});
+              s=z.state;
+              maxResidual=Math.max(maxResidual,...Object.values(z.residual).map(Math.abs));
+              assert.ok(maxResidual<1e-12&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              if(i%n===n-1)annual.push({year:(i+1)/n,...s});
+              const elapsed=performance.now()-start;
+              if(elapsed>15000&&!warned){console.log(JSON.stringify({warning:'budget',n,i,s,maxResidual,elapsed,memory:process.memoryUsage()}));warned=true;}
+              if(elapsed>20000){console.log(JSON.stringify({stopped:true,n,i,s,maxResidual,elapsed,memory:process.memoryUsage()}));throw Error('budget');}
+            }
+            console.log(JSON.stringify({a03:'seasonal',n,maxResidual,annual,elapsedMs:performance.now()-start}));
+          }
+          JS
