@@ -608,3 +608,6 @@ EC-07chem-16d-13f (6/10): added engine/src/models/dawn-lab-coupled-nitrogen-assi
 
 
 EC-07chem-16d-13g (7/10): added evaluation/dawn-parameter-lab-v1/coupled-nitrogen-assimilation-local.mjs and dedicated workflow; 648 factorial + 3 explicit cases = 651 planned checks, aggregate C/N/H/O/charge/work closure, provenance, nonnegative, immutability, depletion and no duplicate ammoniacalN stock. 3s target/6s stop. CI pending; next check result before 13h legacy regression. No production changes.
+
+
+EC-07chem-16d-13g CI verified (7/10): CI 51863001280 job 160342120282 success, 651 cases, maxResidual 8.881784197001252e-15, elapsedMs 81.62249, heapBytes 6285648. Integrity 51863001349 success; Pages 51862999223 in progress at check. Next 13h legacy comparison and duplicate-credit regression; production unchanged. Upper hierarchy denominators unaudited.
