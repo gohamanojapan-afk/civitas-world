@@ -1,0 +1,42 @@
+name: EC-06c3 photosynthesis
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-photosynthesis.yml'
+      - 'engine/src/models/dawn-lab-root-carbon.mjs'
+      - 'engine/src/models/dawn-lab-ec-return.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {returnEC} from './engine/src/models/dawn-lab-ec-return.mjs';
+          import {rootCarbonStep} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          const start=performance.now(),dt=1/192,rows=[];
+          for(const enabled of [false,true])for(const arm of ['light','dark','noN','noP']){
+            let s={plant:0,reserve:0,atmosphericC:0,labileC:0,ammonium:arm==='noN'?0:.01,phosphate:arm==='noP'?0:.01};
+            let ec={capacity:1,waste:{},product:{co2:.1}},fixed=0,returned=0,maxErr=0;
+            const total=()=>[s.plant+s.reserve+s.atmosphericC+s.labileC+ec.product.co2,s.plant*.025+s.ammonium,s.plant*.002+s.phosphate];
+            const initial=total();
+            for(let i=0;i<192;i++){
+              const r=returnEC({co2:s.atmosphericC},ec,{dt,strength:enabled?1:0,rules:{co2:{threshold:.05,width:.01,rate:4,ceiling:.1}}});
+              ec=r.ec;s.atmosphericC=r.resources.co2;returned+=r.returned.co2;
+              const z=rootCarbonStep(s,{dt,assimilation:arm==='dark'?0:.2*dt});s=z.state;fixed+=z.fixed;
+              maxErr=Math.max(maxErr,...total().map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(maxErr<1e-10);assert.ok([...Object.values(s),ec.product.co2].every(v=>Number.isFinite(v)&&v>=0));
+              if(performance.now()-start>4500)throw Error('budget diagnostic '+JSON.stringify({arm,i,maxErr}));
+            }
+            if(!enabled||arm==='dark')assert.equal(fixed,0);
+            if(enabled&&arm==='light')assert.ok(s.plant>0&&fixed>0);
+            if(arm==='noN'||arm==='noP')assert.equal(s.plant,0);
+            rows.push({enabled,arm,returned,fixed,plant:s.plant,reserve:s.reserve,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
