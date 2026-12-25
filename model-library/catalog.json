@@ -418,7 +418,7 @@
     {
       "id": "EC-RETURN",
       "title": "EC返却候補：土壌・水・大気・海洋・風/堆積",
-      "tags": "EC return deposition air gas aqueous wind dust sediment rain ocean 海洋 降雨 風 大気 還流 返却",
+      "tags": "EC return deposition air gas aqueous wind dust sediment rain ocean 海洋 降雨 風 大気 還流 返却 mineral sorbed phosphorus particle erosion",
       "models": [
         "engine/src/models/dawn-lab-atmosphere.mjs",
         "engine/src/models/dawn-lab-atmosphere-community.mjs",
@@ -434,7 +434,8 @@
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/ideal-ocean-network.mjs",
         "evaluation/dawn-parameter-lab-v1/ideal-region-transport.mjs",
-        "evaluation/dawn-parameter-lab-v1/ideal-region-aquatic.mjs"
+        "evaluation/dawn-parameter-lab-v1/ideal-region-aquatic.mjs",
+        "evaluation/dawn-parameter-lab-v1/ec-wind-particle-p.mjs"
       ],
       "runs": [
         {
@@ -471,7 +472,7 @@
         }
       ],
       "scope": "有限水系・大気・実水移送trace・風食堆積の再利用候補。ROADMAP-EC.md",
-      "limits": "旧水系/水域CIは成功、EC接続未実装。等面積換算、風の気体移流・雨洗未接続。個別風/堆積/気相CIは利用時照合。"
+      "limits": "旧水系/水域CIは成功、EC接続未実装。等面積換算、風の気体移流・雨洗未接続。個別風/堆積/気相CIは利用時照合。 EC-06c5b: optional mineral/sorbed P wind transfer, equal-area, local CI pending; no EC particle synthesis."
     }
   ],
   "inspectedExports": [
@@ -825,7 +826,7 @@
     },
     {
       "path": "engine/src/models/dawn-lab-wind-erosion.mjs",
-      "blob": "a8bc9f375ebc185d9426b37757b71c778e7e8059",
+      "blob": "bac97b80457deef9cd8ef1e3db6cf26dd1d9a54e",
       "exports": [
         "windErosionStep"
       ]

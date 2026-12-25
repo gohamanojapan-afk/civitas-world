@@ -1,0 +1,17 @@
+name: EC-06c5b wind particle phosphorus
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-wind-particle-p.yml'
+      - 'evaluation/dawn-parameter-lab-v1/ec-wind-particle-p.mjs'
+      - 'engine/src/models/dawn-lab-wind-erosion.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 6s node evaluation/dawn-parameter-lab-v1/ec-wind-particle-p.mjs

@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/ec-wind-dust.yml'
+      - 'engine/src/models/dawn-lab-wind-erosion.mjs'
   workflow_dispatch:
 jobs:
   test:

@@ -14,7 +14,7 @@
 
 即時モードでの小工程実行は [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md)（親ロードマップを変更しない補助計画）。
 
-**現行EC優先分岐：** [EC詳細ロードマップ](ROADMAP-EC.md)（独立回収・処理・返却、EC-04a以降）。現在位置はSTATE、過去のEC工程は履歴。
+**現行EC優先分岐：** [EC詳細ロードマップ](ROADMAP-EC.md)（独立回収・処理・返却、EC-04a以降）。現在位置はSTATE、過去のEC工程は履歴。EC-06c5b風食粒子Pの局所実装・検証後、洪水・受取側生物利用・面積換算を段階確認。
 
 ## 1. 変更しない設計契約
 - 原典は旧 [civitas](https://github.com/gohamanojapan-afk/civitas) の承認済み仕様（[references/source.json](references/source.json)、18数理モデル・1,767項目）。旧repoは読み取りのみ。現行 civitas-world/main で開発。恒久ID、履歴、データ由来、書込責任を保ち、World State→Mathematical Engine→Codex→Event Engine→State Controller（原子的確定）→Chronicle→Observerを分離する。[ARCHITECTURE.md](ARCHITECTURE.md)
