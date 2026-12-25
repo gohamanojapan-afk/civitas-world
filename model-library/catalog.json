@@ -384,7 +384,8 @@
         "engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs",
         "engine/src/models/dawn-lab-microbial-maintenance-community.mjs",
         "engine/src/models/dawn-lab-nitrifiers.mjs",
-        "engine/src/models/dawn-lab-carbon-skeleton-synthesis.mjs"
+        "engine/src/models/dawn-lab-carbon-skeleton-synthesis.mjs",
+        "engine/src/models/dawn-lab-biomass-precursor-transfer.mjs"
       ],
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
@@ -437,7 +438,7 @@
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51865021529"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending. 16d-14e local 1671 checks passed; dedicated CI pending. 14e dedicated CI 51865021529 success, local experimental scope only.",
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending. 16d-14e local 1671 checks passed; dedicated CI pending. 14e dedicated CI 51865021529 success, local experimental scope only. 14g isolated precursor transfer; tests pending.",
       "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending. Nitrification local only; buffer/pH, energy and physical water integration pending."
     },
     {
@@ -886,6 +887,13 @@
       "exports": [
         "basinSedimentStep"
       ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-biomass-precursor-transfer.mjs",
+      "blob": "473d0a79d77736abdb27b796c4006de3189b3f15",
+      "exports": [
+        "biomassPrecursorTransferStep"
+      ]
     }
   ],
   "inventory": {
@@ -933,6 +941,7 @@
       "engine/src/models/dawn-lab-basin-sediment.mjs",
       "engine/src/models/dawn-lab-basin-water.mjs",
       "engine/src/models/dawn-lab-biocrust.mjs",
+      "engine/src/models/dawn-lab-biomass-precursor-transfer.mjs",
       "engine/src/models/dawn-lab-boundary-movement.mjs",
       "engine/src/models/dawn-lab-bounded-lateral.mjs",
       "engine/src/models/dawn-lab-canopy-light.mjs",
