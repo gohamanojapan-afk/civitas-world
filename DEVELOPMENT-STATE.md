@@ -268,3 +268,7 @@ CI51716519723成功、原データ evaluation/dawn-parameter-lab-v1/results/a02-
 
 ## A03 既存光合成回帰CI追加
 A02索引CI51716704464・Pages51716701708成功。PLANT-CNP検索、既存root-carbon.ymlの100年回帰を保持し、同workflowに有限大気C・暗条件・N/P欠乏の5パルスと10年季節光96/384刻みを追加。rootCarbonStep直接import、CNP残差1e-12kg元素/m²、非負、暗/無C固定ゼロ、欠乏成長ゼロ。光は外部指定assimilation、酸素有限化と枯死未結合。予想10秒暫定、15秒警告、20秒停止。刻み差は記録し統合判定とは区別。新規ファイルなし、索引変更不要、数理核変更なし。CI実測待ち。
+
+
+## A03 回帰合格
+CI51717048956成功、索引51717048965成功、Pages51717047259確認時進行中。原データ evaluation/dawn-parameter-lab-v1/results/a03-root-carbon-51717048956.json。光あり固定0.2成長0.105、暗/無C固定0、無N/P成長0（固定0.2）。10年96/384刻み植物C1.277541458/1.277601344 kgC/m²、差0.00469%、最大CNP残差8.882e-16 kg元素/m²、追加全試験16.05ms。既存100年回帰も成功。有限大気C・栄養制約確認、枯死・水・有限酸素未結合、観測校正未実施。次A04 generationStep/regenerationStep既存fixtureとCNP/乾物契約照合。数理核変更なし。

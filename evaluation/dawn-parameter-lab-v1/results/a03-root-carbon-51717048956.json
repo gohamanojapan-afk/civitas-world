@@ -1,0 +1,323 @@
+[
+  {
+    "a03": "light",
+    "state": {
+      "plant": 1.105,
+      "reserve": 0.115,
+      "atmosphericC": 1.85,
+      "labileC": 0.030000000000000006,
+      "ammonium": 0.097375,
+      "phosphate": 0.00979
+    },
+    "fixed": 0.2,
+    "maintenance": 0.05,
+    "unmetMaintenance": 0,
+    "exudate": 0.030000000000000006,
+    "growth": 0.10500000000000002,
+    "stored": 0.015,
+    "nitrateUsed": 0,
+    "ammoniumUsed": 0.0026250000000000006,
+    "residual": {
+      "C": 0,
+      "N": 0,
+      "P": 0
+    },
+    "elapsedMs": 0.26802800000000104
+  },
+  {
+    "a03": "dark",
+    "state": {
+      "plant": 1,
+      "reserve": 0.05,
+      "atmosphericC": 2.05,
+      "labileC": 0,
+      "ammonium": 0.1,
+      "phosphate": 0.01
+    },
+    "fixed": 0,
+    "maintenance": 0.05,
+    "unmetMaintenance": 0,
+    "exudate": 0,
+    "growth": 0,
+    "stored": 0,
+    "nitrateUsed": 0,
+    "ammoniumUsed": 0,
+    "residual": {
+      "C": 4.440892098500626e-16,
+      "N": 0,
+      "P": 0
+    },
+    "elapsedMs": 0.7932869999999994
+  },
+  {
+    "a03": "noC",
+    "state": {
+      "plant": 1,
+      "reserve": 0.05,
+      "atmosphericC": 0.05,
+      "labileC": 0,
+      "ammonium": 0.1,
+      "phosphate": 0.01
+    },
+    "fixed": 0,
+    "maintenance": 0.05,
+    "unmetMaintenance": 0,
+    "exudate": 0,
+    "growth": 0,
+    "stored": 0,
+    "nitrateUsed": 0,
+    "ammoniumUsed": 0,
+    "residual": {
+      "C": 0,
+      "N": 0,
+      "P": 0
+    },
+    "elapsedMs": 0.8884880000000024
+  },
+  {
+    "a03": "noN",
+    "state": {
+      "plant": 1,
+      "reserve": 0.22000000000000003,
+      "atmosphericC": 1.85,
+      "labileC": 0.030000000000000006,
+      "ammonium": 0,
+      "phosphate": 0.01
+    },
+    "fixed": 0.2,
+    "maintenance": 0.05,
+    "unmetMaintenance": 0,
+    "exudate": 0.030000000000000006,
+    "growth": 0,
+    "stored": 0.12000000000000002,
+    "nitrateUsed": 0,
+    "ammoniumUsed": 0,
+    "residual": {
+      "C": 0,
+      "N": 0,
+      "P": 0
+    },
+    "elapsedMs": 0.9750970000000017
+  },
+  {
+    "a03": "noP",
+    "state": {
+      "plant": 1,
+      "reserve": 0.22000000000000003,
+      "atmosphericC": 1.85,
+      "labileC": 0.030000000000000006,
+      "ammonium": 0.1,
+      "phosphate": 0
+    },
+    "fixed": 0.2,
+    "maintenance": 0.05,
+    "unmetMaintenance": 0,
+    "exudate": 0.030000000000000006,
+    "growth": 0,
+    "stored": 0.12000000000000002,
+    "nitrateUsed": 0,
+    "ammoniumUsed": 0,
+    "residual": {
+      "C": 0,
+      "N": 0,
+      "P": 0
+    },
+    "elapsedMs": 1.0416750000000015
+  },
+  {
+    "a03": "seasonal",
+    "n": 96,
+    "maxResidual": 8.881784197001252e-16,
+    "annual": [
+      {
+        "year": 1,
+        "plant": 1.0247961856218237,
+        "reserve": 0.07792240759114363,
+        "atmosphericC": 1.9901967823236544,
+        "labileC": 0.007084624463378457,
+        "ammonium": 0.09938009535945444,
+        "phosphate": 0.00995040762875635
+      },
+      {
+        "year": 2,
+        "plant": 1.05020722206504,
+        "reserve": 0.05529737510283439,
+        "atmosphericC": 1.980150482242111,
+        "labileC": 0.014344920590011764,
+        "ammonium": 0.09874481944837399,
+        "phosphate": 0.00989958555586992
+      },
+      {
+        "year": 3,
+        "plant": 1.0762483552847455,
+        "reserve": 0.03211132810924527,
+        "atmosphericC": 1.9698550722389392,
+        "labileC": 0.02178524436707048,
+        "ammonium": 0.09809379111788138,
+        "phosphate": 0.009847503289430508
+      },
+      {
+        "year": 4,
+        "plant": 1.1029352092775693,
+        "reserve": 0.008350355590566594,
+        "atmosphericC": 1.9593043753382688,
+        "labileC": 0.029410059793591622,
+        "ammonium": 0.09742661976806075,
+        "phosphate": 0.00979412958144485
+      },
+      {
+        "year": 5,
+        "plant": 1.130283795455662,
+        "reserve": 0,
+        "atmosphericC": 1.9324922629855752,
+        "labileC": 0.037223941558760916,
+        "ammonium": 0.09674290511360839,
+        "phosphate": 0.009739432409088665
+      },
+      {
+        "year": 6,
+        "plant": 1.1583105222531211,
+        "reserve": 0,
+        "atmosphericC": 1.8964578999602721,
+        "labileC": 0.045231577786606365,
+        "ammonium": 0.09604223694367191,
+        "phosphate": 0.009683378955493743
+      },
+      {
+        "year": 7,
+        "plant": 1.1870322049706223,
+        "reserve": 0,
+        "atmosphericC": 1.8595300221806286,
+        "labileC": 0.053437772848749523,
+        "ammonium": 0.0953241948757344,
+        "phosphate": 0.009625935590058747
+      },
+      {
+        "year": 8,
+        "plant": 1.2164660758641566,
+        "reserve": 0,
+        "atmosphericC": 1.821686473888941,
+        "labileC": 0.061847450246902455,
+        "ammonium": 0.09458834810339602,
+        "phosphate": 0.009567067848271675
+      },
+      {
+        "year": 9,
+        "plant": 1.246629794483937,
+        "reserve": 0,
+        "atmosphericC": 1.782904549949224,
+        "labileC": 0.07046565556683965,
+        "ammonium": 0.09383425513790151,
+        "phosphate": 0.009506740411032112
+      },
+      {
+        "year": 10,
+        "plant": 1.2775414582696576,
+        "reserve": 0,
+        "atmosphericC": 1.7431609822247245,
+        "labileC": 0.07929755950561698,
+        "ammonium": 0.09306146354325849,
+        "phosphate": 0.00944491708346067
+      }
+    ],
+    "elapsedMs": 5.9832360000000016
+  },
+  {
+    "a03": "seasonal",
+    "n": 384,
+    "maxResidual": 8.881784197001252e-16,
+    "annual": [
+      {
+        "year": 1,
+        "plant": 1.0248009893234735,
+        "reserve": 0.07792297374169453,
+        "atmosphericC": 1.9901900399852794,
+        "labileC": 0.007085996949564044,
+        "ammonium": 0.0993799752669132,
+        "phosphate": 0.009950398021353049
+      },
+      {
+        "year": 2,
+        "plant": 1.050217067718371,
+        "reserve": 0.05529841539086365,
+        "atmosphericC": 1.9801367832569667,
+        "labileC": 0.014347733633820385,
+        "ammonium": 0.09874457330704077,
+        "phosphate": 0.009899565864563266
+      },
+      {
+        "year": 3,
+        "plant": 1.0762634900021835,
+        "reserve": 0.03211274560992482,
+        "atmosphericC": 1.9698341958158447,
+        "labileC": 0.021789568572052855,
+        "ammonium": 0.09809341274994549,
+        "phosphate": 0.009847473019995641
+      },
+      {
+        "year": 4,
+        "plant": 1.1029558893269715,
+        "reserve": 0.008352048280291832,
+        "atmosphericC": 1.9592760940136147,
+        "labileC": 0.029415968379135474,
+        "ammonium": 0.09742610276682581,
+        "phosphate": 0.009794088221346066
+      },
+      {
+        "year": 5,
+        "plant": 1.1303102865624322,
+        "reserve": 0,
+        "atmosphericC": 1.9324582029911623,
+        "labileC": 0.037231510446410085,
+        "ammonium": 0.09674224283593921,
+        "phosphate": 0.009739379426875158
+      },
+      {
+        "year": 6,
+        "plant": 1.1583430999116788,
+        "reserve": 0,
+        "atmosphericC": 1.8964160143992714,
+        "labileC": 0.04524088568905235,
+        "ammonium": 0.09604142250220786,
+        "phosphate": 0.009683313800176665
+      },
+      {
+        "year": 7,
+        "plant": 1.1870711547655088,
+        "reserve": 0,
+        "atmosphericC": 1.8594799438729195,
+        "labileC": 0.053448901361575055,
+        "ammonium": 0.09532322113086221,
+        "phosphate": 0.009625857690468998
+      },
+      {
+        "year": 8,
+        "plant": 1.2165116938010523,
+        "reserve": 0,
+        "atmosphericC": 1.821627822255793,
+        "labileC": 0.061860483943159024,
+        "ammonium": 0.09458720765497362,
+        "phosphate": 0.009566976612397903
+      },
+      {
+        "year": 9,
+        "plant": 1.2466823873308925,
+        "reserve": 0,
+        "atmosphericC": 1.7828369305745644,
+        "labileC": 0.07048068209454222,
+        "ammonium": 0.09383294031672758,
+        "phosphate": 0.009506635225338221
+      },
+      {
+        "year": 10,
+        "plant": 1.2776013439088496,
+        "reserve": 0,
+        "atmosphericC": 1.7430839864029042,
+        "labileC": 0.07931466968824409,
+        "ammonium": 0.0930599664022787,
+        "phosphate": 0.009444797312182306
+      }
+    ],
+    "elapsedMs": 16.049831
+  }
+]
