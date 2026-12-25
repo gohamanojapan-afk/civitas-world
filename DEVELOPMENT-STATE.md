@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A08f適応刻み診断実装済、CI待ち。A09保留。**
+**現行：A08f CI成功・結果保存。次A08g統合適応刻み検証。A09保留。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -369,3 +369,6 @@ A08e CI51725796457成功、原データ evaluation/dawn-parameter-lab-v1/results
 
 
 A08f実装：A08d湿潤1年・予報1/12年・分解先行固定。192/768固定と適応、12288固定参照の5条件。可溶C<総微生物C×維持率0.2×予報1/12のとき外刻み内を12288/年へ細分化、全反応を同じdtで実行。暫定閾値、初期資源0も細分化、外刻み境界のみ判定。実ステップ数・時間・月次状態・CNP・酸素台帳、細刻み基準5%とステップ削減を比較。既存核非変更、10秒予算20秒停止25秒外部。A09保留、CI待ち。
+
+
+A08f CI51726151771成功、原データ evaluation/dawn-parameter-lab-v1/results/a08f-adaptive-51726151771.json。年末 [{"n":192,"adaptive":false,"steps":192,"active":0.010579087724147692,"dormant":0.009548085114613138,"err":6.661338147750939e-15,"elapsed":17.540041000000002},{"n":192,"adaptive":true,"steps":4098,"active":0.006237353460950062,"dormant":0.013861246858981277,"err":9.481304630298837e-14,"elapsed":227.31232599999998},{"n":768,"adaptive":false,"steps":768,"active":0.0071604033970516495,"dormant":0.012962780994720792,"err":3.730349362740526e-14,"elapsed":267.755136},{"n":768,"adaptive":true,"steps":4503,"active":0.006177564775676091,"dormant":0.013924278154097707,"err":6.794564910705958e-14,"elapsed":440.57444499999997},{"n":12288,"adaptive":false,"steps":12288,"active":0.0061694148287598834,"dormant":0.01393350687265352,"err":9.654499422140361e-13,"elapsed":712.78271}]。細刻み比 [{"n":192,"adaptive":false,"active":0.7147635582602248,"dormant":0.3147392683063439,"steps":192},{"n":192,"adaptive":true,"active":0.01101216794070492,"dormant":0.005186060790917213,"steps":4098},{"n":768,"adaptive":false,"active":0.16062926481650863,"dormant":0.06966845366387375,"steps":768},{"n":768,"adaptive":true,"active":0.001321024301723872,"dormant":0.0006623399722812673,"steps":4503},{"n":12288,"adaptive":false,"active":0,"dormant":0,"steps":12288}]。次A08g統合10年で適応刻みを固定細刻み対照と比較、月次状態・乾燥/回復・計算予算を確認。局所結果のみで正式採用しない。A09保留。
