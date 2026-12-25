@@ -80,11 +80,11 @@
 
 ## 全体索引（ファイル数、モデル数ではない）
 
-- model: 222
+- model: 223
 - experiment: 161
 - test: 448
-- workflow: 251
-- evidence: 192
+- workflow: 281
+- evidence: 222
 - otherSource: 327
 
 engine/src/models の全実装候補、実験runner、テスト・workflow・実験結果/文書、controller/world/codexなどの関連コードを発見できる。数式・仕様・過去結果の意味的全件監査ではない。未整理候補を未検証とも検証済とも一律に扱わない。経済・人口・労働などもファイル索引と日本語→英語の検索別名から発掘でき、使用の都度詳細カード化する。
@@ -106,3 +106,7 @@ A04回帰CI51717411296成功、原データ保存。次A05微生物・有機物�
 
 
 A05単体CI51717732108成功・原データ保存。C対照の干ばつ後残存有機物14.16%刻み差未達を保持。次A06接続設計、正式採用前収束検証。
+
+
+## EC-RECYCLE / EC-RETURN（2026-12-25 接続監査）
+[EC詳細ロードマップ](ROADMAP-EC.md) §5を再利用カードとする。旧EC-02b [51739643125](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51739643125) / EC-03 [51740061854](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51740061854) 成功を確認。独立回収/処理/返却・配分・土壌/大気/水/風/海洋の候補ソース、blob、適用条件・最小回帰・未接続を記録。新EC統合は未実装。個別の旧CIは使用時照合。現行はEC-04a。旧HEADのモデル欠落1・workflow/evidenceの並び不一致を実ツリーの再分類・sortで修正、索引CI再確認待ち。

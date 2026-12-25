@@ -185,7 +185,7 @@
         "engine/src/models/dawn-lab-microbial-simultaneous.mjs",
         "engine/src/models/dawn-lab-microbial-autonomous-survival.mjs",
         "engine/src/models/dawn-lab-environment-conditioner.mjs",
-      "engine/src/models/dawn-lab-microbial-growth-budget.mjs",
+        "engine/src/models/dawn-lab-microbial-growth-budget.mjs",
         "engine/src/models/dawn-lab-microbial-necromass.mjs",
         "engine/src/models/dawn-lab-organic-pools.mjs",
         "engine/src/models/dawn-lab-nutrient-cycle.mjs",
@@ -354,6 +354,119 @@
       ],
       "scope": "100年単一親対照。固定水スカラー、CNP保存。C/Fと19親133サブは凍結保持。",
       "limits": "光合成、水文、枯死・循環なし。生物物理の本体として置換利用しない。"
+    },
+    {
+      "id": "EC-RECYCLE",
+      "title": "EC回収・反応・資源/仕事配分",
+      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation",
+      "models": [
+        "engine/src/models/dawn-lab-environment-conditioner.mjs",
+        "engine/src/models/dawn-lab-resource-allocation.mjs",
+        "engine/src/models/dawn-lab-microbial-necromass.mjs",
+        "engine/src/models/dawn-lab-organic-pools.mjs",
+        "engine/src/models/dawn-lab-microbial-growth-budget.mjs",
+        "engine/src/models/dawn-lab-nitrogen-species.mjs",
+        "engine/src/models/dawn-lab-nitrogen-fixation.mjs",
+        "engine/src/models/dawn-lab-phosphorus.mjs",
+        "engine/src/models/dawn-lab-phosphorus-solubilization.mjs",
+        "engine/src/models/dawn-lab-nutrient-cycle.mjs",
+        "engine/src/models/dawn-lab-soil-weathering.mjs",
+        "engine/src/models/dawn-lab-rock-anaerobic.mjs",
+        "engine/src/models/dawn-lab-rock-redox.mjs",
+        "engine/src/models/dawn-lab-rock-recycling.mjs",
+        "engine/src/models/dawn-lab-energy.mjs"
+      ],
+      "experiments": [
+        "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
+        "evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs",
+        "evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs"
+      ],
+      "runs": [
+        {
+          "id": 51739643125,
+          "name": "EC energy regression",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "0823e471e9251411cc20b772324102bf86089ad5",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51739643125"
+        },
+        {
+          "id": 51740061854,
+          "name": "EC 10-year integrated comparison",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "243669014f8b300be69364e52225cfe9d04b193d",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51740061854"
+        },
+        {
+          "id": 51738092004,
+          "name": "A11b 100-year oxygen persistence",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d071d1059bf12496711d505b2ac10202841c063e",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51738092004"
+        }
+      ],
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md",
+      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。"
+    },
+    {
+      "id": "EC-RETURN",
+      "title": "EC返却候補：土壌・水・大気・海洋・風/堆積",
+      "tags": "EC return deposition air gas aqueous wind dust sediment rain ocean 海洋 降雨 風 大気 還流 返却",
+      "models": [
+        "engine/src/models/dawn-lab-atmosphere.mjs",
+        "engine/src/models/dawn-lab-atmosphere-community.mjs",
+        "engine/src/models/dawn-lab-soil-gas.mjs",
+        "engine/src/models/dawn-lab-aqueous-gas.mjs",
+        "engine/src/models/dawn-lab-ocean-network.mjs",
+        "engine/src/models/dawn-lab-rain-network.mjs",
+        "engine/src/models/dawn-lab-aqueous-network.mjs",
+        "engine/src/models/dawn-lab-microbial-habitat-transport.mjs",
+        "engine/src/models/dawn-lab-wind-erosion.mjs",
+        "engine/src/models/dawn-lab-basin-sediment.mjs"
+      ],
+      "experiments": [
+        "evaluation/dawn-parameter-lab-v1/ideal-ocean-network.mjs",
+        "evaluation/dawn-parameter-lab-v1/ideal-region-transport.mjs",
+        "evaluation/dawn-parameter-lab-v1/ideal-region-aquatic.mjs"
+      ],
+      "runs": [
+        {
+          "id": 51555867154,
+          "name": "Ideal hydrology",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "500b8e9e9d8bc563416a9748024e29485cd7ae38",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555867154"
+        },
+        {
+          "id": 51556456782,
+          "name": "Ideal hydrology",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "dd684cdcbd9898900f2fdee1b2a7c31f1a2bac99",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556456782"
+        },
+        {
+          "id": 51560400968,
+          "name": "Ideal ecosystem transport",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d19ba91c0a6efb67a99482b056959068ae6501ef",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51560400968"
+        },
+        {
+          "id": 51562387702,
+          "name": "Ideal aquatic ecology",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "677dd0a2e72aa3f7c338f531572da600e77e9616",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702"
+        }
+      ],
+      "scope": "有限水系・大気・実水移送trace・風食堆積の再利用候補。ROADMAP-EC.md",
+      "limits": "旧水系/水域CIは成功、EC接続未実装。等面積換算、風の気体移流・雨洗未接続。個別風/堆積/気相CIは利用時照合。"
     }
   ],
   "inspectedExports": [
@@ -542,6 +655,182 @@
         "migrationAllocations",
         "migrateLocal"
       ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-environment-conditioner.mjs",
+      "blob": "9a62e074e70acef1d127ed17e07e523c110db255",
+      "exports": [
+        "environmentConditionerStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-resource-allocation.mjs",
+      "blob": "ff5a70b81bb4a2ff1cfaaa308e4fc4ae4e4cc57e",
+      "exports": [
+        "allocateResources"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-microbial-necromass.mjs",
+      "blob": "b3fea531d06363d067abafde5b29070ec60f4a94",
+      "exports": [
+        "necromassStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-organic-pools.mjs",
+      "blob": "be1516d20f814804cccfcd48edf46153539b2ea8",
+      "exports": [
+        "poolNames",
+        "organicPoolStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-microbial-growth-budget.mjs",
+      "blob": "a5adeb725158fb3132ce78566508b6eda830a4fa",
+      "exports": [
+        "growthBudgetStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-nitrogen-species.mjs",
+      "blob": "d3b9a3489648a13002f85ad1f12084656a0e8348",
+      "exports": [
+        "nitrogenSpecies",
+        "nitrogenReactions",
+        "nitrogenSpeciesStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-nitrogen-fixation.mjs",
+      "blob": "e0f05d0eb911b2313545fea51f39a520eadaa59d",
+      "exports": [
+        "nitrogenFixationStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-phosphorus.mjs",
+      "blob": "65e953d260bdb0e7b92f26afbc3d575feb66888b",
+      "exports": [
+        "phosphorusStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-phosphorus-solubilization.mjs",
+      "blob": "4e9edee10f238c5873603bc2fbe538d4a0ccf317",
+      "exports": [
+        "phosphorusSolubilizationStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-nutrient-cycle.mjs",
+      "blob": "08f82e5f7fe4d0fc498ce44cb5a5aae7faf0056f",
+      "exports": [
+        "nutrientCycleStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-soil-weathering.mjs",
+      "blob": "143c60562c9c0dd7bd57dc8d6c4daf809d0b1bf9",
+      "exports": [
+        "soilWeatheringStep",
+        "soilHydraulicCapacity"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-rock-anaerobic.mjs",
+      "blob": "f537a6b0d3450e85f3626a5b95433868e6316f9a",
+      "exports": [
+        "energy",
+        "totals",
+        "moistureResponse",
+        "anaerobicStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-rock-redox.mjs",
+      "blob": "b24c2d4e9b7f1e8f2af23b4e05a78ee0dc2949c4",
+      "exports": [
+        "rockRedoxStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-rock-recycling.mjs",
+      "blob": "6bd9041ebe8365ee04952e0dc907b791e7114977",
+      "exports": [
+        "recyclingTotals",
+        "recyclingStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-energy.mjs",
+      "blob": "d4a968c9e8b8ec33d5297a455f6d64974e6e90de",
+      "exports": [
+        "energyDemography"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-atmosphere.mjs",
+      "blob": "e6494ca29f90972f02a5106a6c9d8be35d144b70",
+      "exports": [
+        "gases",
+        "atmosphereComposition",
+        "initialAtmosphere",
+        "exchangeAtmosphere",
+        "elementalGasStock"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-atmosphere-community.mjs",
+      "blob": "5b54b50fb4d22e85b76ddabe1a8026de4529e983",
+      "exports": [
+        "atmosphereCommunityStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-soil-gas.mjs",
+      "blob": "df9fe00eb6887ed4d1fa60decac90c2dcd4337b2",
+      "exports": [
+        "soilGasStep",
+        "displacePoreGas"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-aqueous-gas.mjs",
+      "blob": "982939a7082ba25a916092296824b88c0dce34c7",
+      "exports": [
+        "aqueousGasStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-aqueous-network.mjs",
+      "blob": "88ec96b5d6ad9e694f142ddd3b8989029bb51168",
+      "exports": [
+        "emptyHabitat",
+        "mobileTotals",
+        "advectNetwork"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-microbial-habitat-transport.mjs",
+      "blob": "a2352596debfb4d1d27b761781ca929994a9b0e4",
+      "exports": [
+        "habitatTransport"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-wind-erosion.mjs",
+      "blob": "a8bc9f375ebc185d9426b37757b71c778e7e8059",
+      "exports": [
+        "windErosionStep"
+      ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-basin-sediment.mjs",
+      "blob": "423c340674f26e9f55c50b7795f764e9a6921beb",
+      "exports": [
+        "basinSedimentStep"
+      ]
     }
   ],
   "inventory": {
@@ -610,6 +899,7 @@
       "engine/src/models/dawn-lab-emergency-coupled.mjs",
       "engine/src/models/dawn-lab-emergency.mjs",
       "engine/src/models/dawn-lab-energy.mjs",
+      "engine/src/models/dawn-lab-environment-conditioner.mjs",
       "engine/src/models/dawn-lab-floodplain.mjs",
       "engine/src/models/dawn-lab-groundwater-access.mjs",
       "engine/src/models/dawn-lab-groundwater.mjs",
@@ -1410,8 +1700,6 @@
       ".github/workflows/a10d-dormancy.yml",
       ".github/workflows/a11-persistence.yml",
       ".github/workflows/a11b-oxygen-cycle.yml",
-      ".github/workflows/ec-energy.yml",
-      ".github/workflows/ec-integrated.yml",
       ".github/workflows/a11b-oxygen-persistence.yml",
       ".github/workflows/a11b-plant-oxygen.yml",
       ".github/workflows/abiotic-decay.yml",
@@ -1468,6 +1756,8 @@
       ".github/workflows/denitrifiers.yml",
       ".github/workflows/dissolved-gas-ecosystem.yml",
       ".github/workflows/dissolved-gas.yml",
+      ".github/workflows/ec-energy.yml",
+      ".github/workflows/ec-integrated.yml",
       ".github/workflows/economics-lab.yml",
       ".github/workflows/ecosystem-equilibrium.yml",
       ".github/workflows/ecosystem-integrity-audit.yml",
@@ -1681,6 +1971,7 @@
       "README.md",
       "ROADMAP-269-404.md",
       "ROADMAP-DAWN.md",
+      "ROADMAP-EC.md",
       "ROADMAP-HANDOFF.md",
       "ROADMAP-INSTANT.md",
       "ROADMAP-NILE-SAHARA.md",
@@ -1837,8 +2128,8 @@
       "evaluation/dawn-parameter-lab-v1/results/a10d-dormancy-51735692611.json",
       "evaluation/dawn-parameter-lab-v1/results/a11-persistence-51735973392.json",
       "evaluation/dawn-parameter-lab-v1/results/a11b-oxygen-51737422685.json",
-      "evaluation/dawn-parameter-lab-v1/results/ec-integrated-51740061854.json",
       "evaluation/dawn-parameter-lab-v1/results/a11b-persistence-51738092004.json",
+      "evaluation/dawn-parameter-lab-v1/results/ec-integrated-51740061854.json",
       "evaluation/dawn-parameter-lab-v1/results/local-drought-asymmetric-51686168136.json",
       "evaluation/dawn-parameter-lab-v1/results/local-drought-boundary-bands-51693195340.json",
       "evaluation/dawn-parameter-lab-v1/results/local-drought-coarse-probe-51695132015.json",
@@ -2234,6 +2525,10 @@
     "税": "tax fiscal finance government",
     "住宅": "housing settlement facility",
     "農業": "agriculture irrigation harvest soil",
-    "気候": "climate rain season atmosphere water"
+    "気候": "climate rain season atmosphere water",
+    "老廃物": "conditioner waste recycling organic necromass redox",
+    "返却": "return deposition rain ocean aqueous atmosphere wind sediment",
+    "浄化": "conditioner recycling resource-allocation redox",
+    "化学エネルギー": "energy redox recycling allocation"
   }
 }
