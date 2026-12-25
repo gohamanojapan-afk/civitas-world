@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12s 統合試験合格 → 16d-12t）
+## 現行最優先再開位置（EC-07chem-16d-12t 電子供与接続 → 16d-12u）
+
+EC-07chem-16d-12t (20/24): added engine/src/models/dawn-lab-coupled-donor-acceptor.mjs sequential donor→shared acceptor wrapper reusing verified kernels. Explicit donorDemand kg C, no implicit energy generation, unused electron/H-ion equivalents retained as boundary ledgers, acceptor water not available retroactively to donor. This is an explicit experimental boundary sequence, not thermodynamic spontaneous oxidation or production coupling; donor may run without acceptor and accumulate equivalents, which must be assessed in 12u/v. Next 12u integrated conservation and paired oxidation tests. No new CI verified. Upper hierarchy denominators unaudited.
+
+### 12s 検証履歴
 
 EC-07chem-16d-12s (19/24): coupled acceptor CI [51861281885](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51861281885), job160336618649, tested 832d1175c8011e96ea10f8d1cea37b45eb82f6e2, 732/732, maxResidual 2.6645352591003757e-15, elapsedMs 51.613432, heapBytes 5643160. Library integrity51861281856 success; Pages51861280161 in progress at check. Next 12t donor connection; no production coupling. Upper hierarchy counts unaudited.
 
