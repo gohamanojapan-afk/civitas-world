@@ -128,3 +128,5 @@ EC-06c1：EC→生物接続。EC-06b洪水CI [51748440814](https://github.com/go
 
 ### CARBON-OXIDATION — aerobic carbohydrate / metabolic water / local energy
 [共通核](engine/src/models/dawn-lab-carbon-oxidation.mjs)、[fixture](evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs)、[CI](.github/workflows/carbon-oxidation-local.yml)。既存ECのoxidation定数・配分・発熱出力を再利用。岩石mol反応・水移送・根炭素との違いと証拠は[EC-07chem-14a](ROADMAP-EC.md)。CH2O明示基質専用、C/H/O/エネルギー局所63条件pass、CI pending。CNP代理からの水自動生成禁止。次は逆光合成と所有権監査。
+
+EC-07chem-14e: 14d CI51761330662/index51761330666 success. Reuse carbohydrate oxidation and waterTransferStep (extensive water, donor-limited simultaneous transfer) for 36 local cases fuel/O2/body water/loss. Metabolic water enters body once; prescribed urine-water and evaporative-water flux to soil/air, no solute chemistry or latent heat coupling. Verify C, O2, free plus bound water equivalent, energy and nonnegative stocks. 3s target/6s stop. CI pending; next integrate drinking and water-limited animal metabolism. No production kernel/public game change.

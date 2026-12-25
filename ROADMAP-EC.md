@@ -175,3 +175,6 @@ EC-07chem-14c: 14b photosynthesis CI51760991065, oxidation CI51760990928, index5
 
 
 EC-07chem-14d: 14c CI51761138779/index51761138795 success. Reuse road-layer.feed (existing proportional shared vegetation transfer) and explicit carbohydrate photo/burn kernels; 27 cases water/light/feed demand, two consumers, no generic body C conversion. Verify transferred fuel C, bound H/O, chemical energy, metabolic water and work/dissipation. Synthetic carbohydrate-only food, no nutrient assimilation or body water integration yet. 3s target/6s stop. CI pending; next body-water ownership and excretion. Public game unchanged.
+
+
+EC-07chem-14e: 14d CI51761330662/index51761330666 success. Reuse carbohydrate oxidation and waterTransferStep (extensive water, donor-limited simultaneous transfer) for 36 local cases fuel/O2/body water/loss. Metabolic water enters body once; prescribed urine-water and evaporative-water flux to soil/air, no solute chemistry or latent heat coupling. Verify C, O2, free plus bound water equivalent, energy and nonnegative stocks. 3s target/6s stop. CI pending; next integrate drinking and water-limited animal metabolism. No production kernel/public game change.
