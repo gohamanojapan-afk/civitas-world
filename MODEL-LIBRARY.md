@@ -8,7 +8,7 @@
 2. 本索引を現象名・同義語・英語名・関数・DC/W3/SM番号で検索。ローカルなら `node scripts/search-model-library.mjs 地下水 水頭`、`node scripts/search-model-library.mjs 植生 再生`。GitHubのみなら catalog.json の groups と inventory、ソース検索、DEVELOPMENT-KNOWLEDGE/ROADMAPを使う。候補が無い場合もソース本文（git grep）、関連テスト・旧実験・Git履歴を追加検索する。
 3. 候補の実装とテストを読み、旧CIの対象commit、単位、状態量、外部flux、刻み、空間解像度、適用範囲、収束/保存/未解決を照合。名称一致のみで採用しない。CI成功と観測校正は別。既存コードを直接importするか、薄い境界・単位・時刻adapterを作る。数理核のコピーを避ける。
 4. 作業記録に「検索語／候補パス・版・CI／採用・棄却理由と互換性／再利用・adapter・拡張・新規の分類／最小回帰試験」を残す。該当既存モデルがあれば優先。重複実装や既存詳細モデルの簡略置換を既定にしない。新規が本当に必要なら不足現象と比較対照を明示してから実装する。ユーザー承認が必要な設計変更は従来どおり承認を得る。
-5. 追加・改修後は索引・カード・証拠を同じコミットで更新。ファイル追加/削除は stage 後に `node scripts/search-model-library.mjs --refresh`、`--check` で確認。履歴・凍結対照は残す。検索手続の記録はCIの機械的存在検査だけでは代替できない。
+5. 追加・改修後は索引・カード・証拠を同じコミットで更新。ファイル一覧はGitの追跡パスを正規索引として自動取得する。`--check` は実在する参照先を検査し、保存済み一覧との差分は通知のみ。`--refresh` はGitHub上の閲覧用スナップショット更新として任意。履歴・凍結対照は残す。検索手続の記録はCIの機械的存在検査だけでは代替できない。
 
 ## 優先再利用カード（初回発掘）
 
@@ -117,3 +117,6 @@ EC-06c1：EC→生物接続。EC-06b洪水CI [51748440814](https://github.com/go
 - ソース監査：ecSpeciesのcollectibleは現時点でlabileCのみ。deadC/N/P直接回収やN/P生成は未実装。processECはlabileC酸化→CO2のみ。returnECはCO2/NH4/NO3/PO4を受け入れる。EC-05aはCO2だけ返却、shared growthBudgetStepにはNH4/NO3/PO4の植物吸収と微生物資源競争が既存。リンの吸着・脱着・風化（phosphorusStep）、炭素/酸素費用付き溶解、既存窒素変換もあり、新数理核は不要。既存洪水/風食は土壌質量＋deadCNPを移送、鉱物/吸着Pは未移送。自然粒子とEC生成物の直接同一視は禁止。
 - 第一カードは [fixture](evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs) でreturnEC→同一shared resources→growthBudgetStepを直接接続（既存kernel・係数不変）。1m²、1年192等刻み、決定論、閉CNP・酸素消費台帳、合成EC生成物のみ、post-maintenance条件（維持反応自身は対象外）、植物吸収費用/O2制約あり、直接吸収のnull対照。EC off/on×7条件＝14（空、NH4、NO3、両方、Pなし、Nなし、O2なし）、1e-10基準、3秒目標、4.5秒診断、6秒停止。ローカルNode実行成功: CNP最大2.22e-16、O2台帳最大2.74e-15 kg/m²、184.47ms。NH4+Pで微生物C成長0.000541272、植物NH4吸収0.009762674、P吸収0.001886354。NO3のみのN供給では植物NO3吸収0.009816801、微生物成長ゼロ（このdecomposer核はNH4を要求）。無酸素/EC offで吸収・成長ゼロ。N/P個別貯蔵は全植物の成長を示さない。専用CI/索引再CI待ち、公開ゲーム変更なし。
 - 次 EC-06c2：溶存P↔吸着P/鉱物Pの既存phosphorusStepとshared phosphate台帳接続を局所対照で確認（同じ初期総P、吸着/脱着/風化on/off、二重計上なし）。c3：有限大気CO2→光合成、c4：既存自然分解によるN/P可用化と水輸送後の生物利用、必要時のみN/P生成の反応・費用契約（未定義はEC内部保留、無償生成禁止）。c5：風/洪水の鉱物・吸着Pの実輸送不足を必要性とともに検証、土壌stock二重計上禁止。各ゲート合格後EC-07、C/F/19親133子/457・固定holdout保持。
+
+## 索引運用 v2（2026-12-25）
+65f333b の索引CI [51750073005](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51750073005) 成功。英数字ID・パスを優先し、日本語別名は互換性のため保持。新規ファイルの一覧登録漏れのみでは停止しない。研究カードの参照整合性・過去CI証拠は保持。次はEC-06cのリン循環接続。物理核変更なし。
