@@ -1406,6 +1406,7 @@
       ".github/workflows/a10b-cohort-coupling.yml",
       ".github/workflows/a10b-integrated.yml",
       ".github/workflows/a10c-root-recovery.yml",
+      ".github/workflows/a10d-dormancy.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
