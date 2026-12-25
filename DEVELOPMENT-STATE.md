@@ -492,3 +492,7 @@ EC-06a修正CI 51746312133 成功。2026-12-25T07:19:20.0475096Z {"ecWaterAdapte
 次は既存oceanNetworkStep実traceで非等面積接続。公開ゲーム不変。
 
 EC-06a第2段：既存oceanNetworkStep/advectNetworkを接続、非等面積2タイル、192刻み1年、EC返却off/on、合成初期NH4/P在庫、実計算水流、N/P・水保存、3秒予算6秒停止。N/P生成・生態反応未接続。公開ゲーム不変、CI待ち。
+
+EC-06a実水文CI51746527977成功。
+2026-12-25T07:20:59.7886391Z {"ecWaterReal":[{"enabled":false,"drain":0,"lateral":0,"spill":0,"maxW":2.3822799670419914e-15,"maxNP":0},{"enabled":true,"drain":273657.6000080507,"lateral":27953.27302223759,"spill":69489.44909950228,"maxW":2.3822799670419914e-15,"maxNP":6.063298011819521e-16}],"elapsed":64.385434}
+次は有限大気接続、公開ゲーム不変。
