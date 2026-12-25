@@ -136,3 +136,5 @@ EC-07b CI51753950138/index51753950111成功。次は2親移動より化学形態
 
 ## EC operational policy refinement (user decision)
 ECは自然循環の未表現部分を補完するスカベンジャー的機能。CNP・エネルギー保存、酸素/反応費用、有限在庫、非負性を厳守。自然循環との完全非競合や固定優先順を普遍的完成条件にしない。既存シグモイド回収を基本に、floorは比較候補、閾値等は統合実験で調整。不整合が観測された場合に最小再現で修正。EC-07chem-02は保護在庫付き対照として扱い、過度な事前調整を避け、呼吸・排泄の化学形態接続へ進む。エネルギー全体台帳は未検証。
+
+- EC-07chem-03 respiration CI51755340329/index51755340000 success (6fcc70c). 7 child shared finite O2, 12 synthetic conditions, reuse maintenancePathwayStep decomposer oxidation as carbon-equivalent proxy, N/P unchanged. No full animal integration or ATP/heat closure. EC-07chem-04: nutrientCycleStep has generic organic/mineral N/P only. Use explicit urea C/N stock with stoichiometric C:N mass ratio 12:28, hydrolysis to inorganic C and ammoniacal N (pH-dependent speciation deferred), water requirement 18/28 per kg N; do not assume all animals excrete urea. Separate direct phosphate and organic P, no forced mineralization. Audit existing urea code before adding new kernel; species fractions and rates uncalibrated. No public game change.
