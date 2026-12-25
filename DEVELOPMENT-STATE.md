@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-13i CI合格 → 16d-13j）
+## 現行最優先再開位置（EC-07chem-16d-13j 完了 → 16d-14a 残課題監査案）
+
+EC-07chem-16d-13j (10/10): close local organic nitrogen assimilation scope; adopt isolated and coupled kernels as reusable experimental assets. CI 51862610764: 1464 cases, residual 3.552713678800501e-15, 32.655162ms; CI 51863001280: 651 cases, residual 8.881784197001252e-15, 81.62249ms; CI 51863235979: 54 comparison cases residual 0, 12.942409ms plus legacy EC uptake 14 arms 158.818913ms. Pages 51863234090 completed/cancelled. No production replacement, skeleton synthesis, ATP/pH calibration, donor thermodynamic gating, or spatial integration. Next proposed 16d-14a audit remaining chemistry/ownership gaps and reconcile formal hierarchy before selecting implementation; specifically carbon skeleton supply and product-to-biomass transfer without double credit, finite donor/work/buffer ownership. No new code in 13j. Upper hierarchy denominators still unaudited; do not claim full 16d completion.
+
+### 13i CI履歴
 
 EC-07chem-16d-13i (9/10): final comparison CI 51863235979 job 160342873265 success, including existing EC bio uptake fixture. Metrics 3:19:15.4168261Z {\"cases\":54,\"maxResidual\":0,\"elapsedMs\":12.942409000000001,\"heapBytes\":5103360}\n2026-12-25T23:19:. Library integrity 51863235930 success; Pages 51863234090 in progress at check. Prior single kernel 1464 and coupled 651 cases passed. Next 13j evaluation/handoff; production integration, ATP/pH calibration and long-term spatial tests remain outside scope. Upper hierarchy denominators unaudited.
 
