@@ -1,0 +1,98 @@
+[
+  {
+    "a07b": "ground",
+    "depth": 0,
+    "ground": 0,
+    "q": 0,
+    "weight": 0,
+    "res": 0,
+    "elapsedMs": 0.4960710000000006
+  },
+  {
+    "a07b": "ground",
+    "depth": 0,
+    "ground": 100,
+    "q": 0,
+    "weight": 0,
+    "res": 0,
+    "elapsedMs": 0.931280000000001
+  },
+  {
+    "a07b": "ground",
+    "depth": 0,
+    "ground": 380,
+    "q": 0,
+    "weight": 0,
+    "res": 0,
+    "elapsedMs": 1.021294000000001
+  },
+  {
+    "a07b": "ground",
+    "depth": 1,
+    "ground": 0,
+    "q": 0,
+    "weight": 0,
+    "res": 0,
+    "elapsedMs": 1.1517289999999996
+  },
+  {
+    "a07b": "ground",
+    "depth": 1,
+    "ground": 100,
+    "q": 0,
+    "weight": 0,
+    "res": 0,
+    "elapsedMs": 1.426089000000001
+  },
+  {
+    "a07b": "ground",
+    "depth": 1,
+    "ground": 380,
+    "q": 1.0546875,
+    "weight": 0.8999999999999999,
+    "res": 0,
+    "elapsedMs": 1.5623719999999999
+  },
+  {
+    "a07b": "ground",
+    "depth": 3,
+    "ground": 0,
+    "q": 0,
+    "weight": 0,
+    "res": 0,
+    "elapsedMs": 1.6465780000000017
+  },
+  {
+    "a07b": "ground",
+    "depth": 3,
+    "ground": 100,
+    "q": 0.5859375,
+    "weight": 0.5,
+    "res": 0,
+    "elapsedMs": 1.7301819999999992
+  },
+  {
+    "a07b": "ground",
+    "depth": 3,
+    "ground": 380,
+    "q": 1.1328125,
+    "weight": 0.9666666666666667,
+    "res": 0,
+    "elapsedMs": 1.8140180000000008
+  },
+  {
+    "a07b": "habitat",
+    "fracture": 0,
+    "access": 0
+  },
+  {
+    "a07b": "habitat",
+    "fracture": 0.5,
+    "access": 0.5
+  },
+  {
+    "a07b": "habitat",
+    "fracture": 1,
+    "access": 1
+  }
+]
