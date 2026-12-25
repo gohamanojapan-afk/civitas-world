@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12x 完了 → 16d-13a 監査・計画）
+## 現行最優先再開位置（EC-07chem-16d-13a 監査 → 16d-13b）
+
+EC-07chem-16d-13a (1/10 planned): approved scope a audit, b C/N/work contract, c organic N kernel, d local tests, e CI, f reduction/fixation connection, g coupled tests, h legacy comparison/double-credit regression, i final CI/performance, j evaluation. Source audit root-carbon and microbial-growth-budget: legacy direct nitrate-to-plant-N credit and shared nutrient allocation require explicit replacement boundary, not additive credit. Existing biomass C/N demand is not itself molecular assimilation chemistry. Next b define explicit organic product boundary, finite carbon skeleton and work, NH4/NH3 distinction and water/proton accounting; no assumed ATP calibration or production changes. Upper hierarchy denominators still unaudited.
+
+### 12x 完了履歴
 
 EC-07chem-16d-12x (24/24): close planned local donor/acceptor scope. Adopt verified kernels as reusable experimental library, not production chemistry. Reservation CI51860297542 732 cases; acceptor CI51861281885 732; donor/acceptor CI51861638713 732; stress CI51861841939 8000 sequential steps, maxResidual 5.4569682106375694e-12, 505.297982ms, heap7475824. Pages51861840562 completed/success. No automatic donor thermodynamic gating, ATP calibration, pH equilibrium, organic N incorporation or spatial coupling; boundary equivalents may accumulate. Next proposed 16d-13a audit organic N incorporation and legacy nitrate uptake, define finite donor/work/buffer ownership and avoid duplicate credits before production integration. Do not implement until scope/denominators audited. Upper hierarchy counts remain unaudited; a–k historical mapping not independently reaudited. No new code in 12x.
 
