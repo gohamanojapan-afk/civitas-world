@@ -1775,6 +1775,7 @@
       ".github/workflows/ec-return.yml",
       ".github/workflows/ec-water-adapter.yml",
       ".github/workflows/ec-water-real.yml",
+      ".github/workflows/ec-wind-area.yml",
       ".github/workflows/ec-wind-dust.yml",
       ".github/workflows/economics-lab.yml",
       ".github/workflows/ecosystem-equilibrium.yml",
