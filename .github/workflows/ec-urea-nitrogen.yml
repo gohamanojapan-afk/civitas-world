@@ -1,0 +1,37 @@
+name: EC-07chem urea nitrogen cycle
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-urea-nitrogen.yml'
+      - 'engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {maintenancePathwayStep} from './engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs';
+          const start=performance.now(),rows=[];
+          // Explicit local approximation: all released ammoniacal N is available as NH4-N.
+          for(const initial of [0,.028])for(const oxygen of [0,.01,1])for(const activity of [0,1]){
+            let urea=initial,water=.1,inorganicC=0,s={ammonium:0,nitrite:0,nitrate:0,oxygen},maxErr=0;
+            for(let i=0;i<192;i++){
+              const q=Math.min(urea*(-Math.expm1(-4*activity/192)),water*28/18);
+              urea-=q;water-=q*18/28;inorganicC+=q*12/28;s.ammonium+=q;
+              s=maintenancePathwayStep(s,{guild:'ammonia',demand:.1/192}).state;
+              s=maintenancePathwayStep(s,{guild:'nitrite',demand:.1/192}).state;
+              maxErr=Math.max(maxErr,Math.abs(urea+s.ammonium+s.nitrite+s.nitrate-initial),Math.abs(inorganicC+urea*12/28-initial*12/28),Math.abs(water+(initial-urea)*18/28-.1),Math.abs(oxygen-s.oxygen-(s.nitrite+s.nitrate)*48/14-s.nitrate*16/14));
+              assert.ok(maxErr<1e-10&&[urea,water,inorganicC,...Object.values(s)].every(v=>Number.isFinite(v)&&v>=-1e-12));
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            assert.equal(s.nitrate>0,!!(initial&&oxygen&&activity));
+            rows.push({initial,oxygen,activity,urea,inorganicC,s,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
