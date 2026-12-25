@@ -1,0 +1,42 @@
+name: A07b root access
+on:
+  push:
+    paths:
+      - '.github/workflows/a07b-root-access.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 25s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {rootGroundwaterUptake} from './engine/src/models/dawn-lab-root-groundwater.mjs';
+          import {refinedSoilWaterStep} from './engine/src/models/dawn-lab-soil-water.mjs';
+          import {rootHabitatAccess} from './engine/src/models/dawn-lab-root-water.mjs';
+          const start=performance.now();
+          for(const depth of [0,1,3])for(const ground of [0,100,380]){
+            const dt=1/192,cover=.5,pet=450,area=1;
+            const w={surface:0,soil:0,ground};
+            const z=refinedSoilWaterStep(w,{rain:0,pet,vegetationCover:cover,baseflow:0},dt);
+            const x={ground:z.state.ground*area*1000,landArea:area,bands:[{z:2,area}],base:0,sy:.2,soilParams:{rootDepth:depth,vegetationCover:cover,pet}};
+            const g=rootGroundwaterUptake(x,z.transpiration,dt);
+            const q=g.q/(area*1000),res=ground-z.state.ground+z.state.ground-g.ground/(area*1000)-q;
+            assert.ok(Math.abs(res)<1e-9&&q>=0&&g.ground>=0);
+            assert.ok(q+z.transpiration<=pet*dt*cover+1e-12);
+            if(!depth||!ground)assert.equal(q,0);
+            if(depth===1&&ground===100)assert.equal(q,0);
+            if(depth===3&&ground===380)assert.ok(q>0);
+            console.log(JSON.stringify({a07b:'ground',depth,ground,q,weight:g.weight,res,elapsedMs:performance.now()-start}));
+          }
+          for(const fracture of [0,.5,1]){
+            const access=rootHabitatAccess(2,2,0,fracture);
+            assert.equal(access,fracture);
+            console.log(JSON.stringify({a07b:'habitat',fracture,access}));
+          }
+          JS

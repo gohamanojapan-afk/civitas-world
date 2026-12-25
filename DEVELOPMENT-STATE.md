@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A07a CI成功・結果保存。次A07b既存根アクセス・水配分比較。A05収束未達・有限酸素保留。**
+**現行：A07b 根アクセス局所試験実装済・CI待ち。次は結果保存。A05収束未達・有限酸素保留。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -317,3 +317,7 @@ A06b索引51719188314成功、Pages51719186856確認時未完了。HYD-LOCAL/PLA
 
 ## A07a 結果保存
 CI51719376362、索引51719376427、Pages51719374583成功。原データ evaluation/dawn-parameter-lab-v1/results/a07a-water-plant-51719376362.json。8条件230.972ms、CNP最大1.22125e-14 kg元素/m²、水9.37917e-12mm。768刻み通常年10 plantC .00818731、干ばつ年7 .000563557→年10 .000517498（通常の6.32%）、土壌水年7 6.8685e-10→年10 4.12716mm。通常・干ばつ年10植物C刻み差0.00241%以下、干ばつ累積蒸散差0.0285%、暗固定0、初期CO2ゼロは呼吸再供給で固定発生。主要終点の暫定収束良好、全流束・年内収束未評価。植物N/P初期組成が成長上限で、栄養吸収・還元なし、回復不能の原因を単独確定しない。通常でも自然死により減少、平衡未証明。次A07b根アクセス・水配分の既存契約比較。A05収束未達・有限酸素保留。
+
+
+## A07b 根アクセス局所契約試験
+A07a保存版索引51719923681成功、Pages51719921856確認時未完。既存rootGroundwaterUptake・rootHabitatAccess・refinedSoilWaterStep直接import。1km²、地表2m、基底0、比産出率.2、地下水0/100/380mm、根深0/1/3m、乾燥土壌、1/192年。mm×1000=m³、地下水吸収は未充足蒸散需要以下、非負・保存則、深度ゼロ/水ゼロ/到達不能ゼロ、深根浅水位正。岩盤fracture0/.5/1対照。rootWaterStepの水槽と二重計算しない。根深は外部指定で生体根Cからmへの変換未校正、光固定への接続は次段。予想1秒、外部25秒は起動余裕、試験自体は短い固定12条件。既存核変更なし。CI待ち。
