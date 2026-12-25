@@ -1411,6 +1411,7 @@
       ".github/workflows/a11-persistence.yml",
       ".github/workflows/a11b-oxygen-cycle.yml",
       ".github/workflows/ec-energy.yml",
+      ".github/workflows/ec-integrated.yml",
       ".github/workflows/a11b-oxygen-persistence.yml",
       ".github/workflows/a11b-plant-oxygen.yml",
       ".github/workflows/abiotic-decay.yml",
