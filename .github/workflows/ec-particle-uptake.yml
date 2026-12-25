@@ -1,0 +1,51 @@
+name: EC-06c5d particle phosphorus uptake
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-particle-uptake.yml'
+      - 'engine/src/models/dawn-lab-wind-erosion.mjs'
+      - 'engine/src/models/dawn-lab-basin-sediment.mjs'
+      - 'engine/src/models/dawn-lab-phosphorus.mjs'
+      - 'engine/src/models/dawn-lab-root-carbon.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {windErosionStep} from './engine/src/models/dawn-lab-wind-erosion.mjs';
+          import {basinSedimentStep} from './engine/src/models/dawn-lab-basin-sediment.mjs';
+          import {phosphorusStep} from './engine/src/models/dawn-lab-phosphorus.mjs';
+          import {rootCarbonStep} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          const start=performance.now(),dt=1/192,rows=[],pair=(mineral=0,sorbed=0)=>({mineral,sorbed}),zero=()=>({mass:0,C:0,N:0,P:0});
+          for(const route of ['wind','flood'])for(const enabled of [false,true])for(const react of [false,true])for(const light of [false,true]){
+            const tiles=Object.fromEntries(['a','b'].map(id=>[id,{plants:{},water:{surface:0},deadC:0,deadN:0,deadP:0}]));
+            const soil={a:10,b:10},p={a:pair(.04,.01),b:pair()};
+            let received,remaining;
+            if(route==='wind'){
+              const z=windErosionStep(tiles,soil,zero(),[{from:'a',to:'b'}],{dt:1,enabled,particleP:{tiles:p,exported:pair()}});
+              received=z.particleP.tiles.b;remaining=z.particleP.tiles.a;
+            }else{
+              const z=basinSedimentStep(tiles,{soil,river:{a:zero()},exported:zero()},{a:{sedimentOutlet:'a',downstream:null,floodTargets:['b']},b:{}},{dt:1,enabled,runoff:{a:1},spills:{a:{water:1,flow:1}},particleP:{soil:p,river:{a:pair()},exported:pair()}});
+              received=z.particleP.soil.b;remaining=z.particleP.soil.a;
+            }
+            let mineral=received.mineral,sorbed=received.sorbed,s={plant:0,reserve:0,atmosphericC:1,labileC:0,ammonium:.1,phosphate:0},maxErr=0;
+            for(let i=0;i<192;i++){
+              const z=phosphorusStep({mineral,sorbed,dissolved:s.phosphate,organic:0},{dt,weathering:react?.001:0,desorption:react?.1:0,sorption:2});
+              mineral=z.state.mineral;sorbed=z.state.sorbed;s.phosphate=z.state.dissolved;
+              const g=rootCarbonStep(s,{dt,assimilation:light?.001:0});s=g.state;
+              maxErr=Math.max(maxErr,Math.abs(.05-remaining.mineral-remaining.sorbed-mineral-sorbed-s.phosphate-s.plant*.002),...Object.values(g.residual).map(Math.abs));
+              assert.ok(maxErr<1e-10);assert.ok([mineral,sorbed,...Object.values(s)].every(v=>Number.isFinite(v)&&v>=0));
+              if(performance.now()-start>4500)throw Error('budget diagnostic');
+            }
+            assert.equal(s.plant>0,enabled&&react&&light);
+            rows.push({route,enabled,react,light,received,plantP:s.plant*.002,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
