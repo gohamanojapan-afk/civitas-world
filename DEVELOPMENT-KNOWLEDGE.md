@@ -772,3 +772,6 @@ EC-07chem-16d-13d (4/10): added local fixture evaluation/dawn-parameter-lab-v1/o
 
 
 EC-07chem-16d-13e (5/10): dedicated CI 51862610764 job 160340858776 success; library integrity 51862610807 success; Pages 51862608973 in progress at initial check. Log excerpt: 26-12-25T23:13:38.2916629Z {\"cases\":1464,\"maxResidual\":3.552713678800501e-15,\"elapsedMs\":32.655162000000004,\"heapBytes\":5112544}\n2026-12-25T23:13:. Next 13f connect reduction/fixation by explicit provenance and finite budgets, no legacy biomass credit. Upper hierarchy denominators unaudited.
+
+
+EC-07chem-16d-13f (6/10): added engine/src/models/dawn-lab-coupled-nitrogen-assimilation.mjs sequential donor/acceptor then assimilation wrapper. Explicit NH4/NH3 stocks; nitrate product NH4 and fixation product NH3 split by extents, transient combined ammoniacalN removed from final state, no double credit. Remaining electron/H-ion/work budgets shared across stages; acceptor priority is provisional sequential policy, not biological calibration. No production changes. Next 13g aggregate conservation/competition tests. CI not verified.
