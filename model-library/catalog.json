@@ -1771,6 +1771,7 @@
       ".github/workflows/ec-processing.yml",
       ".github/workflows/ec-restart.yml",
       ".github/workflows/ec-return.yml",
+      ".github/workflows/ec-water-adapter.yml",
       ".github/workflows/economics-lab.yml",
       ".github/workflows/ecosystem-equilibrium.yml",
       ".github/workflows/ecosystem-integrity-audit.yml",
