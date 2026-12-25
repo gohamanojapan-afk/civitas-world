@@ -1769,6 +1769,7 @@
       ".github/workflows/ec-new-integrated.yml",
       ".github/workflows/ec-new-persistence.yml",
       ".github/workflows/ec-new-restart.yml",
+      ".github/workflows/ec-ocean-retention.yml",
       ".github/workflows/ec-processing.yml",
       ".github/workflows/ec-restart.yml",
       ".github/workflows/ec-return.yml",
