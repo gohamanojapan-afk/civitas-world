@@ -1,0 +1,54 @@
+name: A07d shallow ground
+on:
+  push:
+    paths:
+      - '.github/workflows/a07d-shallow-ground.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 25s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {refinedSoilWaterStep} from './engine/src/models/dawn-lab-soil-water.mjs';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          import {rootGroundwaterUptake} from './engine/src/models/dawn-lab-root-groundwater.mjs';
+          const start=performance.now(),sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
+          const pc=p=>p.carbon+p.reserveC+p.rootC+(p.supportC??0);
+          const totals=s=>[pc(s.plant)+s.resources.co2+s.resources.labileC+s.deadC,s.plant.nitrogen+s.deadN,s.plant.phosphorus+s.deadP];
+          let warned=false;
+          for(const n of [192,768])for(const arm of ['normal','drought'])for(const depth of [0,1,3]){
+            let w={surface:0,soil:50,ground:800},s={plant:{carbon:.01,reserveC:.002,rootC:.004,nitrogen:.0005,phosphorus:.00005},resources:{co2:arm==='noC'?0:1,labileC:.01},deadC:.03,deadN:.003,deadP:.0003};
+            const initial=totals(s),w0=sum(w),dt=1/n,annual=[];
+            let input=0,out=0,fixed=0,et=0,err=0,we=0,groundUsed=0,resp=0;
+            for(let i=0;i<10*n;i++){
+              const rain=i%n<n/3&&!(arm==='drought'&&i>=2*n&&i<7*n)?900:0;
+              const z=refinedSoilWaterStep(w,{rain,capacity:100,infiltration:1800,pet:450,drainage:12,surfaceEvap:135,surfaceCapacity:10,maxStep:1/3072,vegetationCover:-Math.expm1(-pc(s.plant)/.1)},dt);
+              const cover=-Math.expm1(-pc(s.plant)/.1);
+              const g=rootGroundwaterUptake({ground:z.state.ground*1000,landArea:1,bands:[{z:5,area:1}],base:0,sy:.2,soilParams:{rootDepth:depth,vegetationCover:cover,pet:450}},z.transpiration,dt);
+              const q=g.q/1000,demand=450*dt*cover;
+              const m=Math.min(1,(w.soil+z.state.soil)/200+(demand?q/demand:0));w={...z.state,ground:g.ground/1000};groundUsed+=q;
+              assert.ok(q+z.transpiration<=demand+1e-10);
+              input+=z.input;out+=z.evaporation+z.et+z.out+z.runoff+q;et+=z.transpiration+q;
+              const a=Math.min(s.resources.co2,s.plant.carbon*.8*dt*m*(arm==='dark'?0:.8));
+              s.plant.reserveC+=a;s.resources.co2-=a;fixed+=a;
+              const b=plantSurvivalStep(s,{dt,reserveCapacity:.6});s=b.state;resp+=b.resp;
+              err=Math.max(err,...totals(s).map((v,j)=>Math.abs(v-initial[j])));
+              we=Math.max(we,Math.abs(w0+input-out-sum(w)),Math.abs(z.residual));
+              assert.ok(err<1e-12&&we<1e-7);
+              assert.ok([...Object.values(w),...Object.values(s.plant),...Object.values(s.resources),s.deadC,s.deadN,s.deadP].every(v=>Number.isFinite(v)&&v>=0));
+              if(i%n===n-1)annual.push({year:(i+1)/n,w:{...w},s:structuredClone(s),fixed,transpiration:et,groundUsed,resp});
+              const elapsed=performance.now()-start;
+              if(elapsed>15000&&!warned){console.log(JSON.stringify({warning:'budget',n,arm,i,elapsed,err,we,memory:process.memoryUsage()}));warned=true;}
+              if(elapsed>20000){console.log(JSON.stringify({stopped:true,n,arm,i,elapsed,err,we,w,s,memory:process.memoryUsage()}));throw Error('budget');}
+            }
+            if(!depth)assert.equal(groundUsed,0);
+            console.log(JSON.stringify({a07d:arm,depth,n,err,we,annual,elapsedMs:performance.now()-start}));
+          }
+          JS
