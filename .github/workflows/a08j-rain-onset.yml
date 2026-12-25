@@ -1,0 +1,74 @@
+name: A08j rain onset predictive control
+on:
+  push:
+    paths:
+      - '.github/workflows/a08j-rain-onset.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 25s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {refinedSoilWaterStep} from './engine/src/models/dawn-lab-soil-water.mjs';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          import {rootGroundwaterUptake} from './engine/src/models/dawn-lab-root-groundwater.mjs';
+          const start=performance.now(),sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
+          const pc=p=>p.carbon+p.reserveC+p.rootC+(p.supportC??0);
+          const mc=s=>(s.guilds.decomposer?.active??0)+(s.guilds.decomposer?.dormant??0);
+          const totals=s=>[pc(s.plant)+s.resources.co2+s.resources.labileC+s.deadC+mc(s),s.plant.nitrogen+s.deadN+s.resources.ammonium+s.resources.nitrate+.1*mc(s),s.plant.phosphorus+s.deadP+s.resources.phosphate+.01*mc(s)];
+          let warned=false;
+          for(const n of [768,12288])for(const arm of ['normal','drought'])for(const depth of [3]){
+            let w={surface:0,soil:50,ground:800},s={plant:{carbon:.01,reserveC:.002,rootC:.004,nitrogen:.0005,phosphorus:.00005},resources:{co2:arm==='noC'?0:1,labileC:.01,ammonium:0,nitrate:0,phosphate:0,oxygen:1},guilds:{decomposer:{active:.01,dormant:0}},deadC:.03,deadN:.003,deadP:.0003};
+            const initial=totals(s),w0=sum(w),annual=[];let steps=0,previousStress=null,stressDelta=0;
+            let input=0,out=0,fixed=0,et=0,err=0,we=0,groundUsed=0,resp=0,oxygenUsed=0,uptakeN=0,uptakeP=0;
+            for(let i=0;i<10*n;i++){
+              // Predict known forcing onset; refine first month only, without changing forcing.
+              const onset=i%n<n/12&&!(arm==='drought'&&i>=2*n&&i<7*n);
+              const sub=n===768&&(s.resources.labileC<mc(s)*.2/12||stressDelta>.01||onset)?16:1;
+              const priorStress=previousStress;
+              const dt=1/(n*sub);
+              for(let k=0;k<sub;k++){steps++;
+              const rain=i%n<n/3&&!(arm==='drought'&&i>=2*n&&i<7*n)?900:0;
+              const z=refinedSoilWaterStep(w,{rain,capacity:100,infiltration:1800,pet:450,drainage:12,surfaceEvap:135,surfaceCapacity:10,maxStep:1/3072,vegetationCover:-Math.expm1(-pc(s.plant)/.1)},dt);
+              const cover=-Math.expm1(-pc(s.plant)/.1);
+              const g=rootGroundwaterUptake({ground:z.state.ground*1000,landArea:1,bands:[{z:5,area:1}],base:0,sy:.2,soilParams:{rootDepth:depth,vegetationCover:cover,pet:450}},z.transpiration,dt);
+              const q=g.q/1000,demand=450*dt*cover;
+              const m=Math.min(1,(w.soil+z.state.soil)/200+(demand?q/demand:0));w={...z.state,ground:g.ground/1000};groundUsed+=q;
+              assert.ok(q+z.transpiration<=demand+1e-10);
+              input+=z.input;out+=z.evaporation+z.et+z.out+z.runoff+q;et+=z.transpiration+q;
+              const a=Math.min(s.resources.co2,s.plant.carbon*.8*dt*m*(arm==='dark'?0:.8));
+              s.plant.reserveC+=a;s.resources.co2-=a;fixed+=a;
+              const soilM=Math.min(1,w.soil/100);
+              s=necromassStep(s,{dt,moisture:soilM}).state;
+              const o=s.resources.oxygen;
+              const v=autonomousSurvivalStep(s,{dt,environmentStress:1-soilM});s=v.state;
+              previousStress=v.stress.decomposer;
+              if(k===sub-1)stressDelta=priorStress===null?0:Math.abs(previousStress-priorStress);
+              const u=growthBudgetStep(s,{dt,maintenance:v.maintenance,maxGrowthRate:soilM,plantUptake:{ammonium:.001*m*dt,nitrate:0,phosphate:.0001*m*dt},uptakeCosts:{ammonium:1,phosphate:1},plantMaintenanceReserve:.1*pc(s.plant)*dt});s=u.state;
+              oxygenUsed+=o-s.resources.oxygen;uptakeN+=u.uptake.ammonium;uptakeP+=u.uptake.phosphate;
+              assert.ok(Math.abs(1-s.resources.oxygen-oxygenUsed)<1e-12);
+              const b=plantSurvivalStep(s,{dt,reserveCapacity:.6});s=b.state;resp+=b.resp;
+              err=Math.max(err,...totals(s).map((v,j)=>Math.abs(v-initial[j])));
+              we=Math.max(we,Math.abs(w0+input-out-sum(w)),Math.abs(z.residual));
+              assert.ok(err<1e-10&&we<1e-7);
+              assert.ok([...Object.values(w),...Object.values(s.plant),...Object.values(s.resources),s.deadC,s.deadN,s.deadP].every(v=>Number.isFinite(v)&&v>=0));
+              if(k===sub-1&&(i+1)%(n/12)===0)annual.push({year:(i+1)/n,w:{...w},s:structuredClone(s),fixed,transpiration:et,groundUsed,resp,oxygenUsed,uptakeN,uptakeP});
+              const elapsed=performance.now()-start;
+              if(elapsed>15000&&!warned){console.log(JSON.stringify({warning:'budget',n,arm,i,elapsed,err,we,memory:process.memoryUsage()}));warned=true;}
+              if(elapsed>20000){console.log(JSON.stringify({stopped:true,n,arm,i,elapsed,err,we,w,s,memory:process.memoryUsage()}));throw Error('budget');}
+              }
+            }
+            if(!depth)assert.equal(groundUsed,0);
+            console.log(JSON.stringify({a08jRainOnset:arm,depth,n,steps,err,we,annual,elapsedMs:performance.now()-start}));
+          }
+          JS
