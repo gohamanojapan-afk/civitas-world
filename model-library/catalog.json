@@ -375,12 +375,16 @@
         "engine/src/models/dawn-lab-rock-anaerobic.mjs",
         "engine/src/models/dawn-lab-rock-redox.mjs",
         "engine/src/models/dawn-lab-rock-recycling.mjs",
-        "engine/src/models/dawn-lab-energy.mjs"
+        "engine/src/models/dawn-lab-energy.mjs",
+        "engine/src/models/dawn-lab-ec-collection.mjs",
+        "engine/src/models/dawn-lab-ec-processing.mjs",
+        "engine/src/models/dawn-lab-ec-return.mjs"
       ],
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
         "evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs",
-        "evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs"
+        "evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs",
+        "evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs"
       ],
       "runs": [
         {
@@ -408,8 +412,8 @@
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51738092004"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md",
-      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。"
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。",
+      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。"
     },
     {
       "id": "EC-RETURN",
@@ -1082,6 +1086,7 @@
       "evaluation/dawn-parameter-lab-v1/distributed-lake.mjs",
       "evaluation/dawn-parameter-lab-v1/distributed-network.mjs",
       "evaluation/dawn-parameter-lab-v1/diverse-vegetation-map.mjs",
+      "evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs",
       "evaluation/dawn-parameter-lab-v1/ecosystem-map.mjs",
       "evaluation/dawn-parameter-lab-v1/equilibrium-dashboard.mjs",
       "evaluation/dawn-parameter-lab-v1/equilibrium-diagnostics.mjs",
@@ -1761,8 +1766,10 @@
       ".github/workflows/dissolved-gas-ecosystem.yml",
       ".github/workflows/dissolved-gas.yml",
       ".github/workflows/ec-air-adapter.yml",
+      ".github/workflows/ec-bio-uptake.yml",
       ".github/workflows/ec-collection.yml",
       ".github/workflows/ec-energy.yml",
+      ".github/workflows/ec-flood-sediment.yml",
       ".github/workflows/ec-integrated.yml",
       ".github/workflows/ec-legacy-restart.yml",
       ".github/workflows/ec-new-drought.yml",
