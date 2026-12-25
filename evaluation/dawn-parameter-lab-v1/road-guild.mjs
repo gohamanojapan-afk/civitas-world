@@ -1,0 +1,6 @@
+import {initial,feed,move,totals} from './road-layer.mjs';
+const vec=c=>[c,c*.1,c*.01],add=(a,b,k=1)=>{for(let i=0;i<3;i++)a[i]+=b[i]*k;};
+export function initialGuilds(g){const s=initial(g);return {...s,predators:g.nodes.map(()=>({body:vec(.01),reserve:vec(.002)})),scavengers:g.nodes.map(()=>({body:vec(.005),reserve:vec(.001)})),carrion:g.nodes.map(()=>vec(0))};}
+export function guildTotals(s){const t=totals(s);for(const a of [...s.predators,...s.scavengers]){add(t,a.body);add(t,a.reserve);}for(const c of s.carrion)add(t,c);return t;}
+export function react(g,s,dt){feed(g,s,.2*dt);let killed=0,eaten=0;for(let i=0;i<g.nodes.length;i++){const h=s.animals[i],p=s.predators[i],v=s.scavengers[i],c=s.carrion[i];const q=Math.min(1,dt*p.body[0]*2);for(const pool of [h.body,h.reserve]){const x=pool.map(z=>z*q);add(pool,x,-1);add(p.reserve,x,.7);add(c,x,.3);}killed+=q*h.body[0]/Math.max(1-q,1e-30);for(const a of [h,p,v]){const d=Math.min(1,.01*dt);for(const pool of [a.body,a.reserve]){const x=pool.map(z=>z*d);add(pool,x,-1);add(c,x);}}const x=c.map(z=>z*Math.min(1,dt*v.body[0]*10));add(c,x,-1);add(v.reserve,x);eaten+=x[0];}return {killed,eaten};}
+export function moveGuild(g,s,mode,guild,requests,fee){return move(g,{parents:s.parents,animals:s[guild]},mode,requests,fee);}
