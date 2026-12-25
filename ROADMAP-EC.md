@@ -251,3 +251,6 @@ EC-07chem-16d-5 synthesis contract: lumped neutral net material reaction 2 NH3 +
 
 
 EC-07chem-16d-6: opt-in ureaSynthesisChemistryStep in dawn-lab-urea-synthesis.mjs, reuse allocateResources for finite neutral NH3/CO2 and explicit caller work kJ. Positive costKJPerMol required, no default calibration; workUsed exported proxy, generated water separate from urine transfer. Legacy unchanged. Tests pending; next 16d-7 local synthesis/hydrolysis and water transfer, split if needed. 16d-4 CI51768050736: 144 cases, residual 3.552713678800501e-15 mol, 3.600478ms, heap 5179576 B. Spatial gate paused.
+
+
+EC-07chem-16d-7: added 243 synthetic sequential synthesis/physical water transfer/hydrolysis cases, finite NH3/CO2/work/demand and urine transfer fraction. All synthesized urea routed to receiving compartment for hydrolysis; remaining body water separately tracked (fixture retainedBodyWater field is retained body water, not extra urine). C/N/H/O and work debit closure, no hydrolysis work refund. Prescribed transfer and work cost not physiological calibration. Dedicated CI pending; next verify then 16d-8. No production integration.
