@@ -78,3 +78,7 @@ C01/C02の独立回帰はA06の契約調査後に並行可能だが、空間結�
 - コミット / run・Pages / 解決・未解決 / 次IDまたは停止理由
 
 初期状態：A01 未着手。モデルライブラリ導入は [CI 51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・[Pages 51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) 成功（対象 f5c53cc01a2da01c700a21e362578d35a5b06b31）。本ロードマップは実装結果ではない。
+
+
+### A01 局所契約調査完了
+[調査記録](DEVELOPMENT-STATE.md#a01-局所モデル契約調査2026-12-25)。次A02、既存水モデル単体回帰。統合採否未決、既存数式変更なし。

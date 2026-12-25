@@ -238,3 +238,17 @@ CI51712620216、回帰51712620257、Pages51712618451成功。原データ evalua
 
 ## 即時モード対応・工程細分化（2026-12-25 ユーザー指示）
 [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md) を現行親ロードマップの実行補助に登録。1ターン原則1カード、既存モデル検索→契約確認→最小回帰→限定統合→CI/Pages→結果保存。初回 A01（SINGLE-REUSE-01a）未着手。旧モデルライブラリCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755) とPages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) は成功、対象 f5c53cc。手順は細分化のみで、既存式・係数・対照・仕様・親順序を変更しない。単位や保存則・構造的問題は停止し、必要時のみ高い思考量を推奨。即時モードでの成功を保証しない。
+
+
+## A01 局所モデル契約調査（2026-12-25）
+検索: HYD-LOCAL / PLANT-CNP / MIC-CNP、soil water / root carbon / generation / regeneration / microbial / oxygen。調査対象版 5dd3717d20dff9824fe4e4b1e9bcb5ee682a6879。既存ライブラリの候補を直接確認。
+| 原典 engine/src/models/dawn-lab-*.mjs | 公開関数・状態・契約 | 再利用判断 |
+|---|---|---|
+| soil-water | soilWaterStep / refinedSoilWaterStep; surface,soil,ground mm、年刻み、rain入力、ET・baseflow・runoff外部台帳 | A02優先、旧CI51556456782は組合せ試験 |
+| root-carbon | rootCarbonStep; plant,reserve,atmosphericC,labileC,ammonium,nitrate,phosphate kg元素/m²、dtとassimilationは刻み当たり供給、有限大気C、酸素予算任意 | A03優先、旧CI51567310074/51571690596の対応fixture要照合 |
+| plant-generation | generationStep; young/mature/old・種子のCNP、deadC/N/P、年率、光/水分0–1外部指定 | A04候補、root-carbonの暗黙組織比と明示CNPの接続未決 |
+| regeneration | regenerationStep; shoot/root/seed/litter kgDM/ha、mineral kgN/ha、年刻み、乾物生成/分解外部台帳 | 別契約の対照、直接混合不可 |
+| local-food | localStep / localTotals; kgCNP/m²、年刻み、指定水分、無限酸素、mineral Cから成長 | 旧CI51669828078/51671153349、閉鎖代理対照。有限大気光合成との二重成長禁止 |
+| microbial-cycle | microbialCycleStep; detritus/microbes kgC/m²、年刻み、litter入力、respiration出力 | Cのみの対照、CNP統合本体の採用未決 |
+| oxygen-coupled | coupledOxygenStep; air/water kgO2、年率、consumed台帳 | 面積換算必要、元素O閉合ではない |
+旧CIはライブラリ登録時の確認であり今回の再実行ではない。微生物CNP詳細候補はA05で契約とfixtureを照合する。A01は候補調査として完了、統合採否はA06まで未決。次A02はsoilWaterStep/refinedSoilWaterStepの既存fixtureを検索し、水収支・乾湿・非負を再試験。既存数式、C/F、19親133サブ、凍結対照変更なし。前回ロードマップCI51714962841・Pages51714961346成功。
