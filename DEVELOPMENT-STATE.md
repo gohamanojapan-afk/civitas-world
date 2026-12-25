@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-13d 単体試験 → 16d-13e）
+## 現行最優先再開位置（EC-07chem-16d-13e CI合格 → 16d-13f）
+
+EC-07chem-16d-13e (5/10): dedicated CI 51862610764 job 160340858776 success; library integrity 51862610807 success; Pages 51862608973 in progress at initial check. Log excerpt: 26-12-25T23:13:38.2916629Z {\"cases\":1464,\"maxResidual\":3.552713678800501e-15,\"elapsedMs\":32.655162000000004,\"heapBytes\":5112544}\n2026-12-25T23:13:. Next 13f connect reduction/fixation by explicit provenance and finite budgets, no legacy biomass credit. Upper hierarchy denominators unaudited.
+
+### 13d 試験履歴
 
 EC-07chem-16d-13d (4/10): added local fixture evaluation/dawn-parameter-lab-v1/organic-nitrogen-assimilation-local.mjs and dedicated CI; 1458 factorial cases + 6 explicit competition/zero/invalid cases = 1464. C/N/H/O/charge/work closure, input immutability, nonnegative, weighted electron competition, depletion. 3s target/6s stop. CI not yet verified; next 13e record or repair. No production changes.
 

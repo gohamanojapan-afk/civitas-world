@@ -385,3 +385,6 @@ EC-07chem-16d-13c (3/10): added engine/src/models/dawn-lab-organic-nitrogen-assi
 
 
 EC-07chem-16d-13d (4/10): added local fixture evaluation/dawn-parameter-lab-v1/organic-nitrogen-assimilation-local.mjs and dedicated CI; 1458 factorial cases + 6 explicit competition/zero/invalid cases = 1464. C/N/H/O/charge/work closure, input immutability, nonnegative, weighted electron competition, depletion. 3s target/6s stop. CI not yet verified; next 13e record or repair. No production changes.
+
+
+EC-07chem-16d-13e (5/10): dedicated CI 51862610764 job 160340858776 success; library integrity 51862610807 success; Pages 51862608973 in progress at initial check. Log excerpt: 26-12-25T23:13:38.2916629Z {\"cases\":1464,\"maxResidual\":3.552713678800501e-15,\"elapsedMs\":32.655162000000004,\"heapBytes\":5112544}\n2026-12-25T23:13:. Next 13f connect reduction/fixation by explicit provenance and finite budgets, no legacy biomass credit. Upper hierarchy denominators unaudited.
