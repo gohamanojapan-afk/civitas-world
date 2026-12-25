@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import {initialLocal,localTotals,prepareLocalStepper} from '../../engine/src/models/dawn-lab-local-food.mjs';
 const n=384,dt=1/n,years=15,mode=process.env.TERRAIN_MODE||'terrain',start=performance.now();
 assert.ok(['none','flat','terrain','memory'].includes(mode));
-const elevation=[600,300,100,700,500,250,90,800,600,350,150,80,650,450,180,70,500,200,60],dry=[0,3,4,7,8,12,16],river=[2,6,10,14,17],guilds=['grazer','predator','scavenger'];
+const elevation=[600,300,100,700,500,250,90,800,600,350,150,80,650,450,180,70,500,200,60],river=[2,6,10,14,17],guilds=['grazer','predator','scavenger'];
 const base={escapeScale:.0003,refugeFraction:.5,switchScale:2,carrionHalfSaturation:.0001,scavengerHalfSaturation:1e-5,scavengerMaintenance:.3,mineralHalfSaturation:.001};
 const step=prepareLocalStepper(dt,[.2,.6],base),warm=initialLocal();
 for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>12000)throw Error('warm budget');}
 const ts=elevation.map(()=>structuredClone(warm)),edges=[];
 const hex=[];for(let r=-2;r<=2;r++)for(let q=-2;q<=2;q++)if(Math.abs(q+r)<=2)hex.push({q,r});
+const dry=hex.flatMap(({q,r},i)=>Math.max(Math.abs(q),Math.abs(r),Math.abs(q+r))<=1?[i]:[]);
+assert.equal(dry.length,7);
 assert.equal(hex.length,19);const index=new Map(hex.map(({q,r},i)=>[`${q},${r}`,i]));
 for(let i=0;i<hex.length;i++){const {q,r}=hex[i];for(const [dq,dr] of [[1,0],[0,1],[-1,1]]){const j=index.get(`${q+dq},${r+dr}`);if(j!==undefined)for(const [u,v] of [[i,j],[j,i]])edges.push({u,v,m:0,flow:[0,0,0]});}}
 assert.equal(edges.length,84);
