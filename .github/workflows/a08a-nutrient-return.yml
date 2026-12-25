@@ -1,0 +1,41 @@
+name: A08a nutrient return
+on:
+  push:
+    paths:
+      - '.github/workflows/a08a-nutrient-return.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 25s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          const start=performance.now();
+          const totals=s=>[s.plant.carbon+s.plant.reserveC+s.deadC+s.resources.co2+s.resources.labileC+(s.guilds.decomposer?.active??0),s.plant.nitrogen+s.deadN+s.resources.ammonium+s.resources.nitrate+.1*(s.guilds.decomposer?.active??0),s.plant.phosphorus+s.deadP+s.resources.phosphate+.01*(s.guilds.decomposer?.active??0)];
+          for(const n of [192,768])for(const arm of ['wet','dry','noMicrobes','noUptake']){
+            let s={plant:{carbon:.01,reserveC:.01,nitrogen:.0005,phosphorus:.00005},deadC:.03,deadN:.003,deadP:.0003,resources:{co2:1,labileC:0,ammonium:0,nitrate:0,phosphate:0,oxygen:1},guilds:arm==='noMicrobes'?{}:{decomposer:{active:.01,dormant:0}}};
+            const initial=totals(s),dt=1/n;let err=0,uptakeN=0,uptakeP=0,growth=0;
+            for(let i=0;i<n;i++){
+              const m=arm==='dry'?0:1;
+              s=necromassStep(s,{dt,moisture:m}).state;
+              const u=arm==='noUptake'?null:{ammonium:.001*m*dt,nitrate:0,phosphate:.0001*m*dt};
+              const z=growthBudgetStep(s,{dt,maintenance:Object.keys(s.guilds).map(k=>({id:k+':active',unmet:0})),maxGrowthRate:0,plantUptake:u,uptakeCosts:{ammonium:1,phosphate:1},plantMaintenanceReserve:.1*s.plant.carbon*dt});
+              s=z.state;uptakeN+=z.uptake.ammonium;uptakeP+=z.uptake.phosphate;
+              const b=plantSurvivalStep(s,{dt});s=b.state;growth+=b.growth;
+              err=Math.max(err,...totals(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(err<1e-12);
+              if(performance.now()-start>20000)throw Error('budget');
+            }
+            if(arm==='wet')assert.ok(uptakeN>0&&uptakeP>0&&growth>0);else assert.equal(uptakeN,0);
+            console.log(JSON.stringify({a08a:arm,n,err,uptakeN,uptakeP,growth,s,elapsedMs:performance.now()-start}));
+          }
+          JS
