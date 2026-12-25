@@ -1764,6 +1764,7 @@
       ".github/workflows/ec-energy.yml",
       ".github/workflows/ec-integrated.yml",
       ".github/workflows/ec-legacy-restart.yml",
+      ".github/workflows/ec-new-integrated.yml",
       ".github/workflows/ec-processing.yml",
       ".github/workflows/ec-restart.yml",
       ".github/workflows/ec-return.yml",
