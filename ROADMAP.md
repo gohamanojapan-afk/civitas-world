@@ -12,6 +12,8 @@
 
 既存数理モデルの必須検索・再利用は [MODEL-LIBRARY.md](MODEL-LIBRARY.md)。最新の局所再開は DEVELOPMENT-STATE を参照。
 
+即時モードでの小工程実行は [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md)（親ロードマップを変更しない補助計画）。
+
 ## 1. 変更しない設計契約
 - 原典は旧 [civitas](https://github.com/gohamanojapan-afk/civitas) の承認済み仕様（[references/source.json](references/source.json)、18数理モデル・1,767項目）。旧repoは読み取りのみ。現行 civitas-world/main で開発。恒久ID、履歴、データ由来、書込責任を保ち、World State→Mathematical Engine→Codex→Event Engine→State Controller（原子的確定）→Chronicle→Observerを分離する。[ARCHITECTURE.md](ARCHITECTURE.md)
 - 水・物質・元素（C/N/P、導入した化学種・ガス・酸化還元等）・エネルギー、人口・労働時間・物資・資産所有・金融債権債務を各系の境界と単位で追跡。開放系の入力・出力・熱放散を明記。別のモデルの台帳を二重計上しない。エネルギーは物質のようには循環しない。
@@ -644,3 +646,7 @@ CI51712620216、回帰51712620257、Pages51712618451成功。原データ evalua
 ## MODEL-LIBRARY v1 — 既存モデル優先再利用（2026-12-25 ユーザー指示）
 新規数理モデル作成・既存機構の変更前に [MODEL-LIBRARY.md](MODEL-LIBRARY.md) を必ず参照・検索し、ソース・過去実験・CIを照合する。現象名/同義語・関数・DC/W3/SM番号で検索し、同等の既存モデルを優先再利用（直接importまたは薄いadapter）。候補パス・版・CI・互換性・採否理由・再利用/拡張/新規の分類を工程記録に残す。索引に未掲載の場合も本文・履歴検索を追加。新規・簡略化は既存機構で不足する理由・対照を明記し、既存の原典・結果・凍結対照を保持。索引とカードは同じコミットで更新し、検索/整合性CIを確認する。
 水文（地下水頭差・標高・越流・河川・有限海洋）・植生/土壌CNP・微生物・食物網など8優先カードと、全engineモデル候補222ファイルを含む資産索引を作成。旧CIはrun結論とSHAを再確認（例 [51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084)、[51556456782](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556456782)、[51671153349](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51671153349)）。全件の意味的監査・新統合CIは未実施。現在の次工程は SINGLE-REUSE-01、単一タイルの既存水・植生・土壌CNP機構を調査して単位・保存台帳・境界・刻みの互換性を確認、既存の最小回帰を選び接続を検証。次に2–5タイルの地下水頭/河道。SINGLE-01bの類似式新設案は保留。C/F・19親133・457・固定holdoutを変更しない。既存全コードと結果は原位置に保持。
+
+
+## 即時モード対応・工程細分化（2026-12-25 ユーザー指示）
+[ROADMAP-INSTANT.md](ROADMAP-INSTANT.md) を現行親ロードマップの実行補助に登録。1ターン原則1カード、既存モデル検索→契約確認→最小回帰→限定統合→CI/Pages→結果保存。初回 A01（SINGLE-REUSE-01a）未着手。旧モデルライブラリCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755) とPages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) は成功、対象 f5c53cc。手順は細分化のみで、既存式・係数・対照・仕様・親順序を変更しない。単位や保存則・構造的問題は停止し、必要時のみ高い思考量を推奨。即時モードでの成功を保証しない。

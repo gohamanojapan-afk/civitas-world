@@ -84,11 +84,13 @@
 - experiment: 161
 - test: 448
 - workflow: 250
-- evidence: 190
+- evidence: 191
 - otherSource: 327
 
 engine/src/models の全実装候補、実験runner、テスト・workflow・実験結果/文書、controller/world/codexなどの関連コードを発見できる。数式・仕様・過去結果の意味的全件監査ではない。未整理候補を未検証とも検証済とも一律に扱わない。経済・人口・労働などもファイル索引と日本語→英語の検索別名から発掘でき、使用の都度詳細カード化する。
 
 ## 今回の開発再開位置
+
+即時モードの実行カードは [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md)。現行 A01（検索・契約調査のみ）。
 
 SINGLE-01の簡略固定水対照は比較研究の史料として保存（枯死・光合成・水循環なし）。SINGLE-01bで新たな類似の枯死式を追加する案は保留し、既存 HYD-LOCAL/HYD-HEAD/HYD-NET/PLANT-CNP/MIC-CNP/FOOD-LOCAL を検索・照合して再利用する SINGLE-REUSE-01 に進む。まず単一タイルで既存水・植物・土壌の内部循環（連続量、有限外部台帳、自然死・再生）を接続するための契約を特定。次に2–5タイルで水頭差・河道を既存関数で検証。必要な精度と計算予算は事前設定。19親133サブ・C/F固定対照、固定holdout・457目標、既存係数と物理核は保持。ROAD-03は保留。

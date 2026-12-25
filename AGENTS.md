@@ -4,4 +4,6 @@ This repository's main branch is the single authoritative development record. Be
 
 Before creating or changing a mathematical mechanism, search [MODEL-LIBRARY.md](MODEL-LIBRARY.md) and its catalog, inspect candidate implementation and historical evidence, document the reuse decision and update the library. Do not recreate an already tested model or treat a local diagnostic as a replacement for the physical kernel. Follow WORK-INSTRUCTIONS.md for the mandatory gate.
 
+Execute the current micro-stage in [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md) when applicable; normally one card per turn. Stop on unresolved physical contracts, failed gates or budget violations; do not skip verification to fit an instant-mode turn.
+
 Follow the full instructions and preserve design contracts, frozen controls, holdouts, unresolved questions and deferred goals. Every substantive stage must update the state, roadmap, experiment/decision evidence and relevant handoff documents in the same commit. Never claim CI/publication completion before checking actual runs. Report in Japanese, normally within 400 characters, with problem→action→expected→actual, implementation vs verification, commit/CI links, current and next gate, continuation decision and concise「続けましょう」button when possible. Do not repeat details in chat. See WORK-INSTRUCTIONS.md for CI/Pages, exception and budget rules.

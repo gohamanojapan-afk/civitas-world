@@ -4,7 +4,8 @@
 
 ## 現在位置・再開条件
 
-**最新ユーザー指示：MODEL-LIBRARY v1 作成、既存数理モデルの再利用を必須化。次は SINGLE-REUSE-01（単一タイルの既存水・植生・土壌機構の接続契約を調査・最小回帰）。**
+**現行：即時モード対応の [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md) A01（SINGLE-REUSE-01a、既存水・植生・土壌候補の契約調査）未着手。1ターン原則1カード。次回はA01のみ、数式変更なし。**
+モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
 ### 以下は過去の状態スナップショット（最新の工程命令ではない）
@@ -233,3 +234,7 @@ CI51712620216、回帰51712620257、Pages51712618451成功。原データ evalua
 ## MODEL-LIBRARY v1 — 既存モデル優先再利用（2026-12-25 ユーザー指示）
 新規数理モデル作成・既存機構の変更前に [MODEL-LIBRARY.md](MODEL-LIBRARY.md) を必ず参照・検索し、ソース・過去実験・CIを照合する。現象名/同義語・関数・DC/W3/SM番号で検索し、同等の既存モデルを優先再利用（直接importまたは薄いadapter）。候補パス・版・CI・互換性・採否理由・再利用/拡張/新規の分類を工程記録に残す。索引に未掲載の場合も本文・履歴検索を追加。新規・簡略化は既存機構で不足する理由・対照を明記し、既存の原典・結果・凍結対照を保持。索引とカードは同じコミットで更新し、検索/整合性CIを確認する。
 水文（地下水頭差・標高・越流・河川・有限海洋）・植生/土壌CNP・微生物・食物網など8優先カードと、全engineモデル候補222ファイルを含む資産索引を作成。旧CIはrun結論とSHAを再確認（例 [51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084)、[51556456782](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556456782)、[51671153349](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51671153349)）。全件の意味的監査・新統合CIは未実施。現在の次工程は SINGLE-REUSE-01、単一タイルの既存水・植生・土壌CNP機構を調査して単位・保存台帳・境界・刻みの互換性を確認、既存の最小回帰を選び接続を検証。次に2–5タイルの地下水頭/河道。SINGLE-01bの類似式新設案は保留。C/F・19親133・457・固定holdoutを変更しない。既存全コードと結果は原位置に保持。
+
+
+## 即時モード対応・工程細分化（2026-12-25 ユーザー指示）
+[ROADMAP-INSTANT.md](ROADMAP-INSTANT.md) を現行親ロードマップの実行補助に登録。1ターン原則1カード、既存モデル検索→契約確認→最小回帰→限定統合→CI/Pages→結果保存。初回 A01（SINGLE-REUSE-01a）未着手。旧モデルライブラリCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755) とPages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) は成功、対象 f5c53cc。手順は細分化のみで、既存式・係数・対照・仕様・親順序を変更しない。単位や保存則・構造的問題は停止し、必要時のみ高い思考量を推奨。即時モードでの成功を保証しない。
