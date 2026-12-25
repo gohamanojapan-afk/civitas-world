@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-11b 試験追加 → 16d-11c）
+## 現行最優先再開位置（EC-07chem-16d-11c CI保存 → 16d-11d）
+
+EC-07chem-16d-11c — dedicated CI evidence, tested commit `7a984fe91dff5f76af2e0ecf9e4767b7b7619d4d`: [51797562020/job 160132999929](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51797562020/job/160132999929), 245 cases passed, maxResidual 1.7763568394002505e-15, elapsedMs 17.535858000000005, heapBytes 5069152. Index 51797561951 and Pages 51797559337 success. Prior implementation commit 5de211d291d329feba14bbcee13d4f13a7d85aaa integrated browser CI51797391098 success; numerical engine CI51797391040 still in progress. Local acceptance met; legacy regression gate not yet confirmed. No production coupling, donor oxidation, ATP calibration, organic N incorporation or spatial validation claimed. Documentation only. Next 16d-11d confirm numerical engine CI and explicit legacy nitrate uptake regression coverage; then 16d-12 integration readiness audit.
+
+### 11b 試験履歴
 
 EC-07chem-16d-11b: base `5de211d291d329feba14bbcee13d4f13a7d85aaa`; added [fixture](evaluation/dawn-parameter-lab-v1/nitrate-reduction-chemistry-local.mjs) and dedicated Node22 CI. 243 factorial pulses (nitrate 0/.5/2 mol N, electrons 0/4/24 mol, protons 0/6/30 mol, work 0/3/30 kJ, demand 0/1/3 mol N; synthetic 10 kJ/mol) plus two staged pulses at 5 kJ/mol. Analytical min reference, N/H/O/charge including boundary supply, work, water, immutability, nonnegative stocks, zero flux, invalid inputs. Absolute tolerance 1e-10, target 3s, diagnostic 4.5s, stop 6s. Dedicated CI pending; no local execution claimed. Legacy regression remains separate pending (prior numerical engine CI51797391040 in progress); prior Pages CI51797388670 and index51797391056 success. No model/game change in this commit. Next 16d-11c retrieve CI metrics and verify legacy regression before advancing.
 
