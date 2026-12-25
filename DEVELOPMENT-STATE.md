@@ -624,3 +624,6 @@ EC-07chem-16d-1 audit and micro-stage plan: base b88485b, index CI51766860619 su
 
 
 EC-07chem-16d-2 contract: neutral urea hydrolysis CO(NH2)2 + H2O -> 2 NH3 + CO2. Per mol urea-N atoms consume .5 mol urea and .5 mol H2O, produce 1 mol NH3 and .5 mol CO2. kg elemental ureaN (implicit bound C/H/O by formula), ammoniacalN explicitly neutral NH3 in this adapter, inorganicC explicitly CO2, molecular water kg. Exact C/N=12.011/(2*14.007), water/N=18.0154/(2*14.007). Reuse legacy rate expression -expm1(-rate*activity*dt), finite water and urea; preserve legacy rounded control. reactedWater is cumulative diagnostic only, not a physical stock. No automatic NH3->NH4 conversion: separate prescribed proton boundary NH3+H+->NH4+ required before nitrification, CO2/bicarbonate speciation deferred. No energy yield claim. Next 16d-3 opt-in kernel; no numerical changes.
+
+
+EC-07chem-16d-3: added opt-in ureaHydrolysisChemistryStep to existing dawn-lab-urea.mjs; legacy function unchanged. Same rate and finite water constraint, exact molecular ratios, neutral NH3/CO2, reactedWater diagnostic only. No speciation or energy coupling. Next 16d-4 local tests; current numerical results pending. Spatial gate paused.
