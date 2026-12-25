@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-06c5e 局所CI成功 → EC-07a）
+## 現行最優先再開位置（EC-07chem-14a → 14b）
+
+基準d189f819、道路代謝CI51758239532・索引51758239496含む8件成功。代謝水・局所エネルギー方針を承認反映。14a共通酸化局所63条件成功（4.256ms、最大残差2.84217e-14、生成水1.4999084 kg/kgC）、旧ECエネルギー出力・呼吸/排泄分離保持。新CI待ち。次14b：CI確認、逆光合成とCH2O基質の所有権点検、詳細ROADMAP-EC末尾。体水・全球H/O・熱収支・空間接続は未実装。ゲーム変更なし。
+
+### 旧再開位置（EC-06c5e 局所CI成功 → EC-07a、履歴）
 
 EC-06c5e: CI51753305310 success, index51753305453 success; fixture 259e5dcac470124c10d88cc174e3518e5cb21301, 8×192, max absolute residual 8.526512829121202e-14, 82.509687ms. Areas 1/2/3 m² in fixture (not km²), absolute mass conversion for soil mineral/sorbed P, zero deadCNP and plant cover; full unequal-area ecology unverified. Next EC-07a parent/child ownership audit, C/F/no-road fixed. Regression CI51752863405 and 51752863441 pending. No public game change.
 
@@ -543,5 +547,5 @@ EC-06b非等面積風食CI51747527534成功。
 
 EC-06b粒子接続監査：現EC生成物は気体/溶質のみ、粒子化反応・担体・仕事費用未定義。直接変換はEC-Dへ繰越し、自然風食保持。次は既存洪水・堆積局所試験→EC-07。ROADMAP-EC §8更新、物理核・公開ゲーム変更なし。
 
-## 最新再開位置：EC-07chem-07 成功 → EC-07chem-08
+## 旧再開位置：EC-07chem-07 成功 → EC-07chem-08（履歴）
 CI51755993686/index51755993600成功。尿素共通モデル、硝化、植物吸収局所検証済。次は1親7子の呼吸・排泄・死骸の単一所有権接続、旧代理対照維持。全エネルギー・光合成O2・実動物種係数未検証。EC閾値は統合後調整。詳細ROADMAP-EC末尾参照。

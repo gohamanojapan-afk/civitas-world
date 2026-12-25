@@ -359,7 +359,7 @@
     {
       "id": "EC-RECYCLE",
       "title": "EC回収・反応・資源/仕事配分",
-      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation",
+      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation carbon oxidation respiration metabolic water carbohydrate ATP heat photosynthesis",
       "models": [
         "engine/src/models/dawn-lab-environment-conditioner.mjs",
         "engine/src/models/dawn-lab-resource-allocation.mjs",
@@ -378,13 +378,15 @@
         "engine/src/models/dawn-lab-energy.mjs",
         "engine/src/models/dawn-lab-ec-collection.mjs",
         "engine/src/models/dawn-lab-ec-processing.mjs",
-        "engine/src/models/dawn-lab-ec-return.mjs"
+        "engine/src/models/dawn-lab-ec-return.mjs",
+        "engine/src/models/dawn-lab-carbon-oxidation.mjs"
       ],
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
         "evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs",
         "evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs",
-        "evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs"
+        "evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs",
+        "evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs"
       ],
       "runs": [
         {
@@ -412,8 +414,8 @@
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51738092004"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。",
-      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。"
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending.",
+      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending."
     },
     {
       "id": "EC-RETURN",
@@ -1090,7 +1092,8 @@
       "engine/src/models/urban-dynamics.mjs",
       "engine/src/models/urban-economic-profile.mjs",
       "engine/src/models/value-contract.mjs",
-      "engine/src/models/worker-day-budget.mjs"
+      "engine/src/models/worker-day-budget.mjs",
+      "engine/src/models/dawn-lab-carbon-oxidation.mjs"
     ],
     "experiment": [
       "evaluation/dawn-parameter-lab-v1/basin-network.mjs",
@@ -1254,7 +1257,8 @@
       "evaluation/dawn-parameter-lab-v1/vegetation-map.mjs",
       "evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs",
       "evaluation/dawn-parameter-lab-v1/water-compartment-intervention.mjs",
-      "evaluation/dawn-parameter-lab-v1/water-routing.mjs"
+      "evaluation/dawn-parameter-lab-v1/water-routing.mjs",
+      "evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs"
     ],
     "test": [
       "codex/tests/authority-decision-laws.test.mjs",
@@ -2004,7 +2008,8 @@
       ".github/workflows/vegetation-seed-bank.yml",
       ".github/workflows/vegetation-storage.yml",
       ".github/workflows/vegetation-tolerance.yml",
-      ".github/workflows/wet-history-y6.yml"
+      ".github/workflows/wet-history-y6.yml",
+      ".github/workflows/carbon-oxidation-local.yml"
     ],
     "evidence": [
       "AGENTS.md",
@@ -2581,6 +2586,7 @@
     "老廃物": "conditioner waste recycling organic necromass redox",
     "返却": "return deposition rain ocean aqueous atmosphere wind sediment",
     "浄化": "conditioner recycling resource-allocation redox",
-    "化学エネルギー": "energy redox recycling allocation"
+    "化学エネルギー": "energy redox recycling allocation",
+    "代謝水": "metabolic water carbohydrate oxidation respiration"
   }
 }

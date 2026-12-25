@@ -1,7 +1,8 @@
 import {allocateResources} from './dawn-lab-resource-allocation.mjs';
+import {oxidation,oxidationEnergy} from './dawn-lab-carbon-oxidation.mjs';
+export {oxidation};
 import {ecSpecies} from './dawn-lab-ec-collection.mjs';
 // Level 0: tracked C and molecular O2 only; no chemical water or full heat balance.
-export const oxidation=Object.freeze({oxygenPerC:31.9988/12.011,energyPerC:39000});
 const valid=x=>Number.isFinite(x)&&x>=0;
 export function processEC(resources,ec,{dt,strength=1,rate=4,efficiency=.3}){
  const waste={...ec.waste},product={...ec.product};
@@ -13,8 +14,7 @@ export function processEC(resources,ec,{dt,strength=1,rate=4,efficiency=.3}){
  const a=allocateResources(stock,[{id:'oxidation',demand:{carbon:q,oxygen:q*oxidation.oxygenPerC}}]);
  const {carbon,oxygen}=a.allocations[0].used;
  waste.labileC=a.remaining.carbon;product.co2=(product.co2??0)+carbon;
- const released=carbon*oxidation.energyPerC,available=released*efficiency;
- return {resources:{...resources,oxygen:a.remaining.oxygen},ec:{...ec,waste,product},carbon,oxygen,energy:{released,available,used:0,dissipated:released}};
+ return {resources:{...resources,oxygen:a.remaining.oxygen},ec:{...ec,waste,product},carbon,oxygen,energy:oxidationEnergy(carbon,{efficiency})};
 }
 // Generic work-budget allocator; callers must supply actual reaction bundles.
 // No physical endergonic reaction is enabled yet.
