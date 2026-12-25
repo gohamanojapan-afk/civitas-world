@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-13a 監査 → 16d-13b）
+## 現行最優先再開位置（EC-07chem-16d-13b 同化設計 → 16d-13c）
+
+EC-07chem-16d-13b (2/10): provisional molecular assimilation contract using glutamate dehydrogenase net reductive amination as a representative boundary, not universal GS/GOGAT kinetics: C5H6O5 (neutral 2-oxoglutaric acid equivalent) + NH4+ + H+ + 2e- -> C5H9NO4 (neutral glutamic acid equivalent) + H2O. Alternative NH3 boundary: C5H6O5 + NH3 + 2H+ + 2e- -> C5H9NO4 + H2O. Both C/H/N/O/charge balanced. Explicit finite carbon skeleton stock kg elemental C (5*.012011 kg/mol), separate NH4-N and NH3-N kg elemental N (.014007 kg/mol), organic product ledger kg elemental N with associated C=5*.012011/.014007 times N, water kg molecular (.0180154 kg/mol), electron and H-ion equivalents mol, external finite work kJ with explicit positive provisional cost (not measured ATP stoichiometry). No implicit conversion of labile C to skeleton, no pH/speciation prediction, no direct biomass credit, no same-stage reuse. Reuse allocateResources for simultaneous NH4/NH3 competition. Signed acid ledger diagnostic only. Existing combined ammoniacalN must be split by provenance at later connection, not inferred from pH; legacy plant credit replacement deferred. Next 13c isolated kernel. No code/CI yet; upper hierarchy denominators unaudited.
+
+### 13a 監査履歴
 
 EC-07chem-16d-13a (1/10 planned): approved scope a audit, b C/N/work contract, c organic N kernel, d local tests, e CI, f reduction/fixation connection, g coupled tests, h legacy comparison/double-credit regression, i final CI/performance, j evaluation. Source audit root-carbon and microbial-growth-budget: legacy direct nitrate-to-plant-N credit and shared nutrient allocation require explicit replacement boundary, not additive credit. Existing biomass C/N demand is not itself molecular assimilation chemistry. Next b define explicit organic product boundary, finite carbon skeleton and work, NH4/NH3 distinction and water/proton accounting; no assumed ATP calibration or production changes. Upper hierarchy denominators still unaudited.
 
