@@ -1,0 +1,35 @@
+name: EC-07chem travel cost
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-travel-cost.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {allocateResources} from './engine/src/models/dawn-lab-resource-allocation.mjs';
+          const start=performance.now(),rows=[];
+          for(const oxygen of [0,.001,1])for(const road of [false,true])for(const reserveC of [0,.02]){
+            const fee=.1*(road?.65:1),body=[.1,.01,.001],reserve=[reserveC,reserveC*.2,reserveC*.05],initial=body.map((x,j)=>x+reserve[j]);
+            const requests=[{id:'a',demand:{oxygen:reserveC*fee*.6*32/12}},{id:'b',demand:{oxygen:reserveC*fee*.4*32/12}}];
+            const z=allocateResources({oxygen},requests);
+            assert.deepEqual(z,allocateResources({oxygen},[...requests].reverse()));
+            const q=reserveC>0?z.allocations.reduce((a,x)=>a+x.used.oxygen,0)*12/32/(reserveC*fee):0;
+            const movedBody=body.map(x=>x*q),movedReserve=reserve.map(x=>x*q*(1-fee)),stayBody=body.map(x=>x*(1-q)),stayReserve=reserve.map(x=>x*(1-q));
+            const co2=reserveC*q*fee,unclassifiedN=reserve[1]*q*fee,unclassifiedP=reserve[2]*q*fee,remainingO=oxygen-co2*32/12;
+            const returned=[co2,unclassifiedN,unclassifiedP];
+            const maxErr=Math.max(...initial.map((x,j)=>Math.abs(x-movedBody[j]-movedReserve[j]-stayBody[j]-stayReserve[j]-returned[j])));
+            assert.ok(maxErr<1e-12&&q>=0&&q<=1+1e-12&&remainingO>=-1e-12);
+            assert.equal(q>0,oxygen>0&&reserveC>0);
+            rows.push({oxygen,road,reserveC,q,co2,remainingO,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
