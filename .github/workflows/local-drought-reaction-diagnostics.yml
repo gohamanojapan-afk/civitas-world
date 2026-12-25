@@ -27,6 +27,7 @@ jobs:
       FIXED_GEOMETRY: '1'
       DIAGNOSTIC: '1'
       REACTION_DIAGNOSTIC: '1'
+      REGIONAL_DIAGNOSTIC: '1'
       REPEAT: '0'
       YEARS: 15
       DIFFUSION: 95.22
