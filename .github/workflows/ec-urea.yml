@@ -1,0 +1,39 @@
+name: EC-07chem urea hydrolysis
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-urea.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          // kg elemental N in urea, kg elemental inorganic C/N, kg molecular water.
+          // Lumped hydrolysis only; NH3/NH4 and CO2/bicarbonate partition deferred.
+          function hydrolyze(s,{dt,rate,activity}){
+            if(![...Object.values(s),dt,rate,activity].every(v=>Number.isFinite(v)&&v>=0)||activity>1)throw RangeError('urea');
+            const q=Math.min(s.ureaN*(-Math.expm1(-rate*activity*dt)),s.water*28/18);
+            return {...s,ureaN:s.ureaN-q,water:Math.max(0,s.water-q*18/28),inorganicC:s.inorganicC+q*12/28,ammoniacalN:s.ammoniacalN+q,reactedWater:s.reactedWater+q*18/28};
+          }
+          const start=performance.now(),rows=[];
+          for(const ureaN of [0,.028])for(const water of [0,.009,1])for(const activity of [0,1]){
+            let s={ureaN,water,inorganicC:0,ammoniacalN:0,reactedWater:0},maxErr=0;
+            for(let i=0;i<192;i++){
+              s=hydrolyze(s,{dt:1/192,rate:4,activity});
+              maxErr=Math.max(maxErr,Math.abs(s.ureaN+s.ammoniacalN-ureaN),Math.abs(s.ureaN*12/28+s.inorganicC-ureaN*12/28),Math.abs(s.water+s.reactedWater-water));
+              assert.ok(maxErr<1e-10&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            assert.equal(s.ammoniacalN>0,!!(ureaN&&water&&activity));
+            if(ureaN&&water===.009&&activity)assert.ok(Math.abs(s.ammoniacalN-.014)<1e-12);
+            rows.push({ureaN,water,activity,s,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
