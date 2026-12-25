@@ -1,0 +1,39 @@
+name: EC-06a finite atmosphere adapter
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-air-adapter.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {returnEC} from './engine/src/models/dawn-lab-ec-return.mjs';
+          import {exchangeAtmosphere,elementalGasStock} from './engine/src/models/dawn-lab-atmosphere.mjs';
+          const start=performance.now(),areas=[1e6,2e6],ratio=44.0095/12.011,gas=CO2=>({CO2,N2:0,O2:0,Ar:0}),rows=[];
+          for(const enabled of [false,true])for(const demand of [0,.05,2]){
+            let air=gas(0),locals=areas.map(()=>gas(0)),stores=areas.map(()=>({capacity:1,waste:{},product:{co2:.2}}));
+            const total=()=>elementalGasStock(air).C+locals.reduce((a,g)=>a+elementalGasStock(g).C,0)+stores.reduce((a,s,i)=>a+(s.product.co2??0)*areas[i],0);
+            const before=total();let maxErr=0,exported=0,received=0;
+            for(let step=0;step<192;step++){
+              const r=returnEC({co2:locals[0].CO2/ratio/areas[0]},stores[0],{dt:1/192,strength:enabled?1:0,rules:{co2:{threshold:.1,width:.01,rate:4,ceiling:.2}}});
+              stores[0]=r.ec;locals[0].CO2=r.resources.co2*ratio*areas[0];
+              const z=exchangeAtmosphere(air,locals,[{CO2:-locals[0].CO2*.1},{CO2:demand*areas[1]*ratio/192}]);
+              air=z.atmosphere;locals=z.locals;exported-=z.actual[0].CO2/ratio;received+=z.actual[1].CO2/ratio;
+              maxErr=Math.max(maxErr,Math.abs(total()-before)/before);
+              assert.ok(maxErr<1e-12&&[air,...locals].every(g=>Object.values(g).every(v=>v>=0&&Number.isFinite(v))));
+              assert.ok(Object.values(z.residual).every(v=>Math.abs(v)<1e-7));
+            }
+            assert.ok(enabled?exported>0:exported===0);assert.ok(enabled&&demand?received>0:received===0);
+            assert.ok(received<=exported+1e-7);
+            rows.push({enabled,demand,exported,received,airC:elementalGasStock(air).C,maxErr});
+          }
+          const elapsed=performance.now()-start;if(elapsed>4500)console.warn('budget warning');assert.ok(elapsed<6000);console.log(JSON.stringify({ecAirAdapter:rows,elapsed}));
+          JS
