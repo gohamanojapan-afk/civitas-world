@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12i 酸素還元実装 → 16d-12j）
+## 現行最優先再開位置（EC-07chem-16d-12j 酸素還元試験 → 16d-12k）
+
+EC-07chem-16d-12j: base `7dd90385365810c431e283d00555f16253b2b9df`; added [oxygen reduction fixture](evaluation/dawn-parameter-lab-v1/oxygen-reduction-chemistry-local.mjs) and dedicated CI. 243 factorial O2/electron/H-ion/demand/initial water cases, 2 staged depletion, 27 paired donor/acceptor equivalence cases (272 total), common extent reserved before staged reactions, sufficient initial water for donor; compare legacy full oxidation C/O2/CO2/water, zero remaining equivalents and acid delta. H/O/charge closure, nonnegative, immutable, invalid inputs, no isolated energy credit, tolerance 1e-10, 3s target/4.5s diagnostic/6s stop. No local execution claimed; next 12k retrieve CI evidence. Shared allocation and energy coupling still unresolved; no production coupling.
+
+### 12i 実装履歴
 
 EC-07chem-16d-12i: base `9583d7854eb153e9e68887ccc9b9009fcddf08d3`; implemented [oxygenReductionChemistryStep](engine/src/models/dawn-lab-oxygen-reduction-chemistry.mjs) with shared allocator, finite O2/electron/hydrogen-ion equivalents, molecular water credit and signed acid ledger debit, immutable inputs, no isolated energy credit. Demand explicitly mol O2. Legacy oxidation unchanged. Local verification not yet executed. Next 12j factorial, depletion and paired donor equivalence to existing full oxidation, 1e-10 tolerance, 3s/4.5s/6s budget. No production coupling.
 
