@@ -349,3 +349,6 @@ A08a CI51721662787成功、原データ evaluation/dawn-parameter-lab-v1/results
 
 
 A08b実装：既存necromass→autonomousSurvival→growthBudget→plantSurvivalを各1回。1年192/768刻み、湿潤/乾燥/微生物なし/酸素なし、8条件。活性・休眠微生物CNPと死骸を閉鎖台帳、有限微生物酸素消費台帳（植物呼吸酸素未接続、元素O閉鎖ではない）。乾燥は環境stress1・成長率0・加水分解0、維持反応は既存核通り。無酸素でも既存加水分解は起こり得る。吸収要求・費用暫定。既存核非変更、CI待ち、次は結果保存・収束評価。
+
+
+A08b CI51722447504成功、原データ evaluation/dawn-parameter-lab-v1/results/a08b-microbial-51722447504.json。8条件、CNP最大3.7969627442180354e-14。湿潤で増殖・酸素消費・植物吸収、無酸素/微生物なし増殖0。次A08c A07水・光合成とA08b接続、植物酸素境界明示、収束評価。微生物酸素のみ有限、元素O閉鎖未達。
