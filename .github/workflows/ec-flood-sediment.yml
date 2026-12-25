@@ -1,0 +1,39 @@
+name: EC-06b local flood sediment
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-flood-sediment.yml'
+      - 'engine/src/models/dawn-lab-basin-sediment.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {basinSedimentStep} from './engine/src/models/dawn-lab-basin-sediment.mjs';
+          const start=performance.now(),keys=['mass','C','N','P'],zero=()=>({mass:0,C:0,N:0,P:0}),rows=[];
+          for(const enabled of [false,true])for(const flood of [false,true])for(const open of [false,true]){
+            let tiles=Object.fromEntries(['a','b','c'].map(id=>[id,{plants:{},deadC:id==='a'?.2:0,deadN:id==='a'?.02:0,deadP:id==='a'?.002:0}]));
+            let stock={soil:{a:10,b:10,c:10},river:{a:zero(),b:zero()},exported:zero()};
+            const geometry={a:{sedimentOutlet:'a',downstream:'b'},b:{downstream:null,floodTargets:['c']},c:{}};
+            const total=()=>keys.map(k=>Object.entries(tiles).reduce((s,[id,t])=>s+(k==='mass'?stock.soil[id]:t['dead'+k]),0)+Object.values(stock.river).reduce((s,v)=>s+v[k],0)+stock.exported[k]);
+            const initial=total();let maxErr=0;
+            for(let i=0;i<192;i++){
+              const z=basinSedimentStep(tiles,stock,geometry,{dt:1/192,enabled,runoff:{a:.01},flows:{a:{water:1,flow:.1},b:{water:1,flow:open?.1:0}},spills:flood?{b:{water:1,flow:.2}}:{}});
+              tiles=z.tiles;stock=z.stock;
+              maxErr=Math.max(maxErr,...total().map((v,k)=>Math.abs(v-initial[k])));
+              assert.ok(maxErr<1e-10);
+              assert.ok([...Object.values(stock.soil),...Object.values(stock.river).flatMap(Object.values),...Object.values(stock.exported),...Object.values(tiles).flatMap(t=>[t.deadC,t.deadN,t.deadP])].every(v=>Number.isFinite(v)&&v>=-1e-12));
+            }
+            assert.ok(enabled&&flood?tiles.c.deadC>0:tiles.c.deadC===0);
+            assert.ok(enabled&&open?stock.exported.C>0:stock.exported.C===0);
+            rows.push({enabled,flood,open,received:tiles.c.deadC,exported:stock.exported,maxErr});
+          }
+          const elapsed=performance.now()-start;if(elapsed>4500)console.warn('budget warning');assert.ok(elapsed<6000);console.log(JSON.stringify({ecFloodSediment:rows,elapsed}));
+          JS
