@@ -774,3 +774,6 @@ EC-06c1：EC→生物接続。EC-06b洪水CI [51748440814](https://github.com/go
 
 ## EC-07chem-14（2026-12-25）
 ユーザー承認の開放エネルギー・代謝水・局所反応保存則は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md) と [ROADMAP-EC.md](ROADMAP-EC.md) を参照。14a共通酸化契約を局所検証、14b逆光合成と基質所有権→体水/EC・微生物水接続→元のEC空間/道路ゲートへ戻る。19親133子・457・凍結対照・既存気候は不変。
+
+
+EC-07chem-16: 15c CI51762878612/index51762878610 success. User requests chemistry audit before spatial expansion. See CHEMISTRY-AUDIT.md for inspected kernels, gaps and ordered 16a–g gates. Pause 19/133 chemical integration until active reaction and physical water ownership gates pass; preserve prior controls. Audit is scoped, historical call-site inventory pending. Next 16a species/units/charge/proton contract, then nitrification. No numerical changes.
