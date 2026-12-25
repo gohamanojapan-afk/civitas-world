@@ -19,20 +19,22 @@ jobs:
           import {emptyHabitat,advectNetwork,mobileTotals} from './engine/src/models/dawn-lab-aqueous-network.mjs';
           const start=performance.now(),areas=[1e6,2e6],ref=1e6,rows=[];
           for(const direction of [0,1,-1])for(const mobile of [0,1]){
-            const soil=areas.map(()=>emptyHabitat([])),waters=areas.map(()=>Object.fromEntries(['ground','lake','river'].map(k=>[k,emptyHabitat([])])));
+            const soil=areas.map(()=>emptyHabitat(['decomposer'])),waters=areas.map(()=>Object.fromEntries(['ground','lake','river'].map(k=>[k,emptyHabitat(['decomposer'])])));
             const stores=areas.map(()=>({capacity:1,waste:{},product:{ammonium:.1,phosphate:.02}}));
             const total=()=>[1,2].map(k=>soil.reduce((a,h)=>a+mobileTotals(h)[k]*ref,0)+waters.reduce((a,x)=>a+Object.values(x).reduce((b,h)=>b+mobileTotals(h)[k]*ref,0),0)+stores.reduce((a,s,i)=>a+(s.product[k===1?'ammonium':'phosphate']??0)*areas[i],0));
+            soil[0].guilds.decomposer.active=.001;soil[1].guilds.decomposer.active=.002;
             const before=total();
             for(let i=0;i<2;i++){
               const r=returnEC(soil[i].resources,stores[i],{dt:1,rules:{ammonium:{threshold:.05,width:.01,rate:4,ceiling:.1},phosphate:{threshold:.01,width:.01,rate:4,ceiling:.02}}});
               stores[i]=r.ec;for(const k of ['ammonium','phosphate'])soil[i].resources[k]=r.resources[k]*areas[i]/ref;
             }
             const from=direction===-1?1:0,to=1-from,q=direction?50:0;
-            const z=advectNetwork(soil,waters,emptyHabitat([]),{soilDrain:areas.map((_,i)=>({from:i,to:i,source:'soil',target:'ground',q:100,donorWater:100})),transfers:{lateral:[],arrivals:[],local:[],spills:[]}},{mobile});
+            const z=advectNetwork(soil,waters,emptyHabitat(['decomposer']),{soilDrain:areas.map((_,i)=>({from:i,to:i,source:'soil',target:'ground',q:100,donorWater:100})),transfers:{lateral:[],arrivals:[],local:[],spills:[]}},{mobile});
             const zz=advectNetwork(z.soil,z.waters,z.ocean,{soilDrain:[],transfers:{lateral:[{u:from,v:to,q,donorWater:100}],arrivals:[],local:[],spills:[]}},{mobile});
             const after=total();assert.ok(after.every((v,i)=>Math.abs(v-before[i])<1e-8));
-            const moved=zz.moved.lateral[1];assert.ok(direction&&mobile?moved>0:moved===0);
-            rows.push({direction,mobile,moved,net:zz.net,residual:after.map((v,i)=>v-before[i])});
+            const moved=zz.moved.lateral[1];assert.ok(direction?moved>0:moved===0);
+            const biomass=zz.moved.lateral[3];assert.ok(direction&&mobile?biomass>0:biomass===0);
+            rows.push({direction,mobile,moved,biomass,net:zz.net,residual:after.map((v,i)=>v-before[i])});
           }
           const elapsed=performance.now()-start;assert.ok(elapsed<6000);console.log(JSON.stringify({ecWaterAdapter:rows,elapsed}));
           JS
