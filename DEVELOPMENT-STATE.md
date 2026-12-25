@@ -252,3 +252,7 @@ CI51712620216、回帰51712620257、Pages51712618451成功。原データ evalua
 | microbial-cycle | microbialCycleStep; detritus/microbes kgC/m²、年刻み、litter入力、respiration出力 | Cのみの対照、CNP統合本体の採用未決 |
 | oxygen-coupled | coupledOxygenStep; air/water kgO2、年率、consumed台帳 | 面積換算必要、元素O閉合ではない |
 旧CIはライブラリ登録時の確認であり今回の再実行ではない。微生物CNP詳細候補はA05で契約とfixtureを照合する。A01は候補調査として完了、統合採否はA06まで未決。次A02はsoilWaterStep/refinedSoilWaterStepの既存fixtureを検索し、水収支・乾湿・非負を再試験。既存数式、C/F、19親133サブ、凍結対照変更なし。前回ロードマップCI51714962841・Pages51714961346成功。
+
+
+## A02 旧水循環fixture確認・再実行待ち
+原典 evaluation/dawn-parameter-lab-v1/soil-water-runoff.mjs（f4d379e4f3cca4c1f6ac414e063f35832326617e）、保存済み soil-water-runoff-summary.json（e027850dca28a7c56de28c975ae76aafaa22f7ee）。130年、年192/768刻み、内部3072/6144、地表容量10/100mm、年100–105降水倍率0/1/3。旧24条件最大残差1.865458898464567e-10mm。旧結果の確認であり新規CI未実行。次は同じfixtureの短縮10年（2年通常、5年介入、3年回復）と旧長期条件の対応確認、既存関数直接import、非負・水台帳1e-7mm、計算予算事前設定。新規数式なし。A01文書CI51716142510・Pages51716139901成功。
