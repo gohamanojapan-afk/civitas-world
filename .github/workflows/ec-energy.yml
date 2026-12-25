@@ -1,0 +1,37 @@
+name: EC energy regression
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-energy.yml'
+      - 'engine/src/models/dawn-lab-environment-conditioner.mjs'
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {environmentConditionerStep as step} from './engine/src/models/dawn-lab-environment-conditioner.mjs';
+          const start=performance.now();
+          for(const oxygen of [0,.01,4])for(const strength of [0,.5,1]){
+            const s={resources:{labileC:.94,co2:.00002,oxygen,ammonium:.01,phosphate:.001}};
+            const r=step(s,{dt:1,strength,energyDemand:100});
+            const x=r.state.resources,e=r.energy;
+            assert.ok(Math.abs(x.labileC+x.co2-s.resources.labileC-s.resources.co2)<1e-12);
+            assert.ok(Math.abs(oxygen-x.oxygen-r.correction.oxygen)<1e-12);
+            assert.ok(Object.values(x).every(v=>v>=0&&Number.isFinite(v)));
+            assert.ok(e.used<=e.available&&e.available<=e.released);
+            assert.ok(Math.abs(e.released-e.used-e.dissipated)<1e-9);
+            assert.equal(x.ammonium,s.resources.ammonium);
+            assert.equal(x.phosphate,s.resources.phosphate);
+            if(!strength||!oxygen)assert.deepEqual(r.state,s);
+            console.log(JSON.stringify({oxygen,strength,correction:r.correction,energy:e}));
+          }
+          console.log(JSON.stringify({elapsedMs:performance.now()-start}));
+          JS
