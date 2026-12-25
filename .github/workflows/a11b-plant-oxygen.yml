@@ -1,0 +1,36 @@
+name: A11b plant oxygen budget
+on:
+  push:
+    paths:
+      - '.github/workflows/a11b-plant-oxygen.yml'
+      - 'engine/src/models/dawn-lab-plant-survival.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 4s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          const ratio=31.9988/12.011;
+          const s={plant:{carbon:.1,reserveC:.1,rootC:.02,nitrogen:.01,phosphorus:.001},resources:{co2:1,labileC:0},deadC:0,deadN:0,deadP:0};
+          const totals=x=>[x.plant.carbon+x.plant.reserveC+x.plant.rootC+x.resources.co2+x.resources.labileC+x.deadC,x.plant.nitrogen+x.deadN,x.plant.phosphorus+x.deadP];
+          const opts={dt:1,reserveTarget:.1,storageBuildCost:1};
+          const baseline=plantSurvivalStep(s,opts);
+          for(const oxygen of [0,.005,.04,1]){
+            const r=plantSurvivalStep(s,{...opts,oxygenBudget:oxygen});
+            const used=(r.resp+r.buildResp)*ratio;
+            assert.ok(used<=oxygen+1e-14);
+            assert.ok(totals(r.state).every((v,i)=>Math.abs(v-totals(s)[i])<1e-12));
+            assert.ok([...Object.values(r.state.plant),...Object.values(r.state.resources),r.state.deadC,r.state.deadN,r.state.deadP].every(v=>Number.isFinite(v)&&v>=0));
+            if(!oxygen){assert.equal(used,0);assert.equal(r.stress,1);}
+            if(oxygen===1)assert.deepEqual(r,baseline);
+            console.log(JSON.stringify({oxygen,used,stress:r.stress,growth:r.growth,resp:r.resp,buildResp:r.buildResp}));
+          }
+          JS
