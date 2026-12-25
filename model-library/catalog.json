@@ -427,9 +427,17 @@
           "conclusion": "success",
           "head_sha": "ece25d84427f961568b87e4ddefd5074f832292c",
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51487375369"
+        },
+        {
+          "id": 51865021529,
+          "name": "Carbon skeleton synthesis local",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e1d78741c6622e0b9a687e398d365c80460f477d",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51865021529"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending. 16d-14e local 1671 checks passed; dedicated CI pending.",
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending. 16d-14e local 1671 checks passed; dedicated CI pending. 14e dedicated CI 51865021529 success, local experimental scope only.",
       "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending. Nitrification local only; buffer/pH, energy and physical water integration pending."
     },
     {
