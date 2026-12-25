@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Civitas | 自然経路網</title>
+<style>
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;margin:0;background:#f5f4ef;color:#24332d}main{max-width:850px;margin:auto;padding:20px}h1{font-size:23px;margin:0 0 6px}p{line-height:1.6;color:#4e6156}section{background:white;border:1px solid #dddcd2;border-radius:14px;padding:15px}label{display:block;margin:10px 0 4px;font-weight:600}select{padding:10px;width:100%;font:inherit;border:1px solid #a8b7af;background:white;border-radius:6px}canvas{display:block;width:100%;aspect-ratio:1.08;max-height:650px;margin:12px auto}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#stats div{background:#edf1ec;border-radius:8px;padding:10px;text-align:center}#stats b{display:block;font-size:20px}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.swatch{display:inline-block;width:15px;height:4px;vertical-align:middle;margin-right:5px}small{color:#5c6a62}a{color:#16644f}
+</style>
+<main><h1>自然経路網の生成</h1><p>19タイル・中心間10 km。標高差と河川沿いの移動抵抗で自然経路候補を比較します。</p>
+<section><label for="network">初期経路網</label><select id="network">
+<option value="0">全隣接辺（対照）</option><option value="1" selected>地形閾値 1.6</option><option value="2">地形閾値 1.8</option><option value="3">地形閾値 2.0</option><option value="4">閾値1.8＋暫定最大3枝（比較）</option></select>
+<label for="drought">干ばつ配置（表示のみ）</label><select id="drought"><option value="-1">干ばつなし・初期状態</option></select>
+<canvas id="map" role="img" aria-label="標高、河川、道路候補と干ばつ範囲の19タイル地図"></canvas>
+<div class="legend"><span><i class="swatch" style="background:#694b31"></i>自然経路</span><span><i class="swatch" style="background:#338bc9"></i>河川</span><span><i class="swatch" style="background:#d57531"></i>干ばつ範囲</span><span>数値: 標高(m) ／ ID</span></div><p id="message" role="status">読み込み中</p><div id="stats"></div><p><small>地形固定・動物未導入。道路はタイル中心間の近似で、河川は水量ではありません。干ばつは初期網を変えません。</small></p></section>
+<p><a href="https://github.com/gohamanojapan-afk/civitas-world/blob/main/evaluation/dawn-parameter-lab-v1/road-network-initial.md">実験条件・結果</a> ／ <a href="./evaluation/dawn-parameter-lab-v1/road-network.html">連結を維持する最小全域木対照</a></p></main>
+<script type="module">
+const network=document.querySelector('#network'),drought=document.querySelector('#drought'),canvas=document.querySelector('#map'),ctx=canvas.getContext('2d'),stats=document.querySelector('#stats'),message=document.querySelector('#message');
+try {
+ const res=await fetch('./evaluation/dawn-parameter-lab-v1/results/road-network-initial.json');if(!res.ok)throw Error(res.status);
+ const data=await res.json();
+ data.masks.forEach((m,i)=>{const t=data.tiles[m.center];drought.add(new Option('中心 ID '+m.center+' ('+t.q+', '+t.r+')',i));});
+ function draw(){
+  const n=data.networks[Number(network.value)],mask=data.masks[Number(drought.value)],dry=new Set(mask?.dry||[]),w=canvas.clientWidth,h=canvas.clientHeight,ratio=devicePixelRatio||1;
+  canvas.width=w*ratio;canvas.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+  const s=Math.min(w/53,h/48),rad=10/Math.sqrt(3)*s;
+  const pt=t=>[w/2+t.x*s,h/2+t.y*s];
+  const path=t=>{const [x,y]=pt(t);ctx.beginPath();for(let k=0;k<6;k++){const a=(30+60*k)*Math.PI/180;const xx=x+rad*Math.cos(a),yy=y+rad*Math.sin(a);if(k)ctx.lineTo(xx,yy);else ctx.moveTo(xx,yy);}ctx.closePath();};
+  for(const t of data.tiles){path(t);ctx.fillStyle='hsl('+ (105-t.elevation/12) +' 27% '+(87-t.elevation/35)+'%)';ctx.fill();if(dry.has(t.id)){ctx.fillStyle='rgba(222,115,39,.29)';ctx.fill();}ctx.strokeStyle=dry.has(t.id)?'#d57531':'#a9ad94';ctx.lineWidth=dry.has(t.id)?2:1;ctx.stroke();}
+  function line(e,color,width,shift=0){const a=pt(data.tiles[e.u]),b=pt(data.tiles[e.v]),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),x=-dy/l*shift,y=dx/l*shift;ctx.beginPath();ctx.moveTo(a[0]+x,a[1]+y);ctx.lineTo(b[0]+x,b[1]+y);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke();}
+  for(const e of data.edges.filter(e=>e.along))line(e,'#338bc9',5,4);
+  for(const e of n.edges)line(e,'#694b31',3);
+  for(const t of data.tiles){const [x,y]=pt(t);ctx.beginPath();ctx.arc(x,y,Math.max(9,rad*.29),0,2*Math.PI);ctx.fillStyle=t.river?'#e2f3ff':'#fffdf1';ctx.fill();ctx.strokeStyle='#796b53';ctx.lineWidth=1;ctx.stroke();ctx.font='bold '+Math.max(10,rad*.28)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#26342c';ctx.fillText(t.id,x,y);ctx.font=Math.max(9,rad*.25)+'px system-ui';ctx.fillText(t.elevation+'m',x,y-rad*.55);}
+  stats.replaceChildren(...[['経路数',n.stats.edgeCount],['連結成分',n.components.length],['経路総延長',n.stats.km+' km']].map(([l,v])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=v;d.append(b,l);return d;}));
+  message.textContent='分岐数の分布: '+n.stats.degreeHistogram.map((v,i)=>v?i+'枝='+v+'タイル':'').filter(Boolean).join(' ／ ');
+ }
+ network.addEventListener('change',draw);drought.addEventListener('change',draw);window.addEventListener('resize',draw);draw();
+}catch(e){message.textContent='実験データを取得できません: '+e.message;}
+</script></html>

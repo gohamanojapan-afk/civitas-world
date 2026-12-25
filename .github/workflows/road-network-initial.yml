@@ -1,0 +1,22 @@
+name: Initial natural road network
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/road-network-initial.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/results/road-network-initial.json'
+      - 'road-network.html'
+      - '.github/workflows/road-network-initial.yml'
+  workflow_dispatch:
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 4s node evaluation/dawn-parameter-lab-v1/road-network-initial.mjs /tmp/road-network.json
+          cmp /tmp/road-network.json evaluation/dawn-parameter-lab-v1/results/road-network-initial.json
+          node --input-type=module --check < <(sed -n '/<script type="module">/,/<\/script>/p' road-network.html | sed '1d;$d')
