@@ -1,0 +1,44 @@
+name: A10b cohort coupling smoke test
+on:
+  push:
+    paths:
+      - '.github/workflows/a10b-cohort-coupling.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 10s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {generationStep} from './engine/src/models/dawn-lab-plant-generation.mjs';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          const start=performance.now(),dt=1/48;
+          const pc=p=>(p.carbon??0)+(p.reserveC??0)+(p.rootC??0)+(p.supportC??0);
+          const total=s=>[...Object.values(s.plants),...Object.values(s.seeds)].reduce((a,p)=>[a[0]+pc(p),a[1]+p.nitrogen,a[2]+p.phosphorus],[s.deadC+s.resources.co2+s.resources.labileC,s.deadN,s.deadP]);
+          for(const seedRate of [0,.1]){
+            let s={plants:{'x:mature':{carbon:.01,reserveC:.002,rootC:.004,nitrogen:.0005,phosphorus:.00005}},seeds:{},deadC:0,deadN:0,deadP:0,resources:{co2:1,labileC:0}};
+            const initial=total(s);let err=0,germ=0,produced=0;
+            for(let i=0;i<480;i++){
+              const wet=!(i>=96&&i<336)&&i%48<16;
+              for(const id of Object.keys(s.plants)){
+                const p=s.plants[id],a=Math.min(s.resources.co2,p.carbon*.8*dt*(wet?1:0));
+                p.reserveC+=a;s.resources.co2-=a;
+                const b=plantSurvivalStep({...s,plant:p},{dt,reserveCapacity:.6}).state;
+                s={...s,deadC:b.deadC,deadN:b.deadN,deadP:b.deadP,resources:b.resources,plants:{...s.plants,[id]:b.plant}};
+              }
+              const z=generationStep(s,{dt,traits:{x:{}},light:{x:1},moisture:{x:wet?1:0},seedRate});s=z.state;
+              germ+=z.events.x.germ;produced+=z.events.x.produced;
+              err=Math.max(err,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(err<1e-10);
+              assert.ok([...Object.values(s.plants),...Object.values(s.seeds)].flatMap(Object.values).every(v=>Number.isFinite(v)&&v>=0));
+              if(performance.now()-start>4000){console.log(JSON.stringify({stopped:true,i,seedRate,err,s}));throw Error('budget');}
+            }
+            if(seedRate===0)assert.equal(germ,0);else assert.ok(germ>0&&produced>0);
+            console.log(JSON.stringify({seedRate,germ,produced,err,s,elapsedMs:performance.now()-start}));
+          }
+          JS
