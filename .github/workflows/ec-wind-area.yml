@@ -1,0 +1,37 @@
+name: EC-06b unequal-area wind dust
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-wind-area.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {windErosionStep} from './engine/src/models/dawn-lab-wind-erosion.mjs';
+          const start=performance.now(),rows=[],keys=['mass','C','N','P'];
+          for(const enabled of [false,true])for(const wet of [0,.05])for(const open of [false,true]){
+            let tiles=Object.fromEntries(['a','b','c'].map((id,i)=>[id,{plants:{},water:{surface:wet},deadC:i===0?.2:0,deadN:i===0?.02:0,deadP:i===0?.002:0}]));
+            const areas={a:1,b:2,c:3};let soil={a:10,b:10,c:10},exported={mass:0,C:0,N:0,P:0};
+            const total=()=>[Object.entries(soil).reduce((a,[id,v])=>a+v*areas[id],0)+exported.mass,...['C','N','P'].map(k=>Object.entries(tiles).reduce((a,[id,t])=>a+t['dead'+k]*areas[id],0)+exported[k])];
+            const before=total(),edges=[{from:'a',to:'b'},{from:'b',to:'c'},...(open?[{from:'c',to:null}]:[])];let maxErr=0;
+            for(let i=0;i<192;i++){
+              const scaled=Object.fromEntries(Object.entries(tiles).map(([id,t])=>[id,{...t,...Object.fromEntries(['C','N','P'].map(k=>['dead'+k,t['dead'+k]*areas[id]]))}]));
+              const z=windErosionStep(scaled,Object.fromEntries(Object.entries(soil).map(([id,v])=>[id,v*areas[id]])),exported,edges,{dt:1/192,enabled,wind:1,protect:true});
+              tiles=Object.fromEntries(Object.entries(z.tiles).map(([id,t])=>[id,{...t,...Object.fromEntries(['C','N','P'].map(k=>['dead'+k,t['dead'+k]/areas[id]]))}]));soil=Object.fromEntries(Object.entries(z.soil).map(([id,v])=>[id,v/areas[id]]));exported=z.exported;
+              maxErr=Math.max(maxErr,...total().map((v,k)=>Math.abs(v-before[k])));
+              assert.ok(maxErr<1e-10&&Object.values(soil).every(v=>v>=0)&&Object.values(tiles).every(t=>['C','N','P'].every(k=>t['dead'+k]>=0)));
+            }
+            assert.ok(enabled?tiles.b.deadC>0:tiles.b.deadC===0);assert.ok(enabled&&open?exported.C>0:exported.C===0);
+            rows.push({enabled,wet,open,received:tiles.b.deadC,downstream:tiles.c.deadC,exported,maxErr});
+          }
+          for(const open of [false,true])assert.ok(rows.find(r=>r.enabled&&r.open===open&&r.wet===0).received>rows.find(r=>r.enabled&&r.open===open&&r.wet>0).received);
+          const elapsed=performance.now()-start;if(elapsed>4500)console.warn('budget warning');assert.ok(elapsed<6000);console.log(JSON.stringify({ecWindArea:rows,elapsed}));
+          JS
