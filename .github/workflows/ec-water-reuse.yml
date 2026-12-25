@@ -1,0 +1,43 @@
+name: EC-06c4b water reuse
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-water-reuse.yml'
+      - 'engine/src/models/dawn-lab-aqueous-network.mjs'
+      - 'engine/src/models/dawn-lab-microbial-habitat-transport.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {advectNetwork,emptyHabitat,mobileTotals} from './engine/src/models/dawn-lab-aqueous-network.mjs';
+          import {rootCarbonStep} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          const start=performance.now(),rows=[];
+          for(const rate of [0,20])for(const q of [0,.25,1])for(const light of [0,1]){
+            const h=()=>emptyHabitat(['decomposer']);
+            let a={...h(),deadC:.1,deadN:.01,deadP:.001};a.guilds.decomposer.active=.001;
+            let b=h(),ocean=h(),waters=[{river:h()},{river:h()}];
+            const initial=[.101,.0101,.00101];
+            a=necromassStep(a,{dt:1,rate}).state;
+            const z=advectNetwork([a,b],waters,ocean,{transfers:{lateral:[],arrivals:[],local:[],spills:[]},soilDrain:[{from:0,to:0,source:'soil',target:'river',q,donorWater:1}]},{mobile:0});
+            const y=advectNetwork(z.soil,z.waters,z.ocean,{transfers:{lateral:[],arrivals:[{from:0,to:1,source:'river',target:'soil',q:1,donorWater:1}],local:[],spills:[]},soilDrain:[]},{mobile:0});
+            a=y.soil[0];b=y.soil[1];
+            const p=rootCarbonStep({plant:0,reserve:0,atmosphericC:.1,labileC:b.resources.labileC,ammonium:b.resources.ammonium,nitrate:b.resources.nitrate,phosphate:b.resources.phosphate},{dt:1,assimilation:.1*light});
+            const t=mobileTotals(a),w=mobileTotals(y.waters[0].river),s=p.state;
+            const end=[a.deadC+t[0]+w[0]+s.plant+s.reserve+s.atmosphericC+s.labileC-.1,a.deadN+t[1]+w[1]+s.ammonium+s.nitrate+s.plant*.025,a.deadP+t[2]+w[2]+s.phosphate+s.plant*.002];
+            const maxErr=Math.max(...end.map((v,i)=>Math.abs(v-initial[i])));
+            assert.ok(maxErr<1e-10);assert.equal(s.plant>0,rate>0&&q>0&&light>0);
+            assert.ok([...Object.values(s),...Object.values(a.resources),...Object.values(b.resources)].every(v=>Number.isFinite(v)&&v>=0));
+            rows.push({rate,q,light,plant:s.plant,receivedP:b.resources.phosphate,maxErr});
+            if(performance.now()-start>4500)throw Error('budget diagnostic');
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
