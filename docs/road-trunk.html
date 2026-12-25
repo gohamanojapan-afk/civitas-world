@@ -1,0 +1,46 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROAD-01c</title><style>body{font:16px system-ui;margin:16px;background:#f4f5ef;color:#24332c}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}section{background:white;padding:12px;border-radius:8px}svg{width:100%}</style><h1>ROAD-01c 河川幹線と支線</h1><p>青点＝河川中心、赤点＝分岐、濃茶＝幹線、茶＝支線。共通需要費用は同じ14起終点で比較。共有率は2需要以上が通る道路延長の割合。</p><main></main><script>const elevation=[600,300,100,700,500,250,90,800,600,350,150,80,650,450,180,70,500,200,60], river=[2,6,10,14,17];
+function generate(){
+const nodes=[];for(let r=-2;r<=2;r++)for(let q=-2;q<=2;q++)if(Math.abs(q+r)<=2)nodes.push({q,r,x:10*(q+r/2),y:5*Math.sqrt(3)*r,z:elevation[nodes.length]});
+const edges=[];for(let u=0;u<19;u++)for(let v=u+1;v<19;v++){const a=nodes[u],b=nodes[v],d=Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));if(d!==1)continue;const along=river.some((x,i)=>x===u&&river[i+1]===v||x===v&&river[i+1]===u);const slope=Math.abs(a.z-b.z)/10000;edges.push({u,v,along,slope,cost:10*(1+20*slope+(along?0:.4))});}
+const parent=nodes.map((_,i)=>i),root=i=>parent[i]===i?i:root(parent[i]);const roads=[];for(const e of [...edges].sort((a,b)=>a.cost-b.cost||a.u-b.u||a.v-b.v)){const a=root(e.u),b=root(e.v);if(a!==b){parent[a]=b;roads.push(e);}}
+function distances(es){const d=nodes.map((_,i)=>nodes.map((_,j)=>i===j?0:Infinity));for(const e of es)d[e.u][e.v]=d[e.v][e.u]=e.cost;for(let k=0;k<19;k++)for(let i=0;i<19;i++)for(let j=0;j<19;j++)d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);return d;}
+for(const e of [...edges].sort((a,b)=>a.cost-b.cost||a.u-b.u||a.v-b.v))if(!roads.includes(e)&&distances(roads)[e.u][e.v]>2.5*e.cost)roads.push(e);
+const stats=es=>{const degree=nodes.map((_,i)=>es.filter(e=>e.u===i||e.v===i).length),d=distances(es);return {edges:es.length,lengthKm:10*es.length,degree,meanCost:d.flat().reduce((a,b)=>a+b,0)/(19*18),riverEdges:es.filter(e=>e.along).length};};
+return {nodes,edges,roads,uniform:stats(edges),adaptive:stats(roads)};
+}
+
+function refine(){
+const old=generate(),dirs=[[0,0],[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],nodes=[];
+const scale=10/Math.sqrt(7),index=new Map();
+for(const [parent,p] of old.nodes.entries())for(const [slot,[a,b]] of dirs.entries()){const q=2*p.q-p.r+a,r=p.q+3*p.r+b;const x=scale*(q+r/2),y=scale*Math.sqrt(3)*r/2,angle=-Math.atan2(Math.sqrt(3),5);const id=nodes.length;nodes.push({parent,slot,q,r,x:x*Math.cos(angle)-y*Math.sin(angle),y:x*Math.sin(angle)+y*Math.cos(angle),z:p.z});if(index.has(q+','+r))throw Error('overlap');index.set(q+','+r,id);}
+const edges=[];for(const [u,a] of nodes.entries())for(const [dq,dr] of dirs.slice(1,4)){const v=index.get((a.q+dq)+','+(a.r+dr));if(v===undefined)continue;const b=nodes[v],along=a.parent===b.parent?river.includes(a.parent):river.some((p,i)=>p===a.parent&&river[i+1]===b.parent||p===b.parent&&river[i+1]===a.parent);edges.push({u,v,length:scale,cost:scale*(1+(along?0:.4))+.02*Math.abs(a.z-b.z)});}
+const coarse=old.roads.map(e=>({u:e.u*7,v:e.v*7,length:10,cost:e.cost}));
+function paths(es,s){const adj=nodes.map(()=>[]);for(const e of es){adj[e.u].push([e.v,e]);adj[e.v].push([e.u,e]);}const d=nodes.map(()=>Infinity),prev=[],seen=new Set();d[s]=0;for(let k=0;k<nodes.length;k++){let u=-1;for(let i=0;i<nodes.length;i++)if(!seen.has(i)&&(u<0||d[i]<d[u]))u=i;if(u<0||!Number.isFinite(d[u]))break;seen.add(u);for(const [v,e] of adj[u])if(d[u]+e.cost<d[v]-1e-10){d[v]=d[u]+e.cost;prev[v]=[u,e];}}return {d,prev};}
+const terminals=old.nodes.map((_,i)=>i*7),pairs=[];for(const s of terminals)for(const t of terminals)if(s<t)pairs.push([s,t]);
+const demand=terminals.filter(s=>!river.includes(s/7)).map(s=>{const d=paths(edges,s).d;return [s,river.map(i=>i*7).sort((a,b)=>d[a]-d[b]||a-b)[0]]});
+function union(ps){const used=new Set();for(const [s,t] of ps){const {prev}=paths(edges,s);for(let v=t;v!==s;){if(!prev[v])throw Error('disconnected');const [u,e]=prev[v];used.add(e);v=u;}}return [...used];}
+const fine=union(pairs),target=union(demand);
+function stats(es){const degree=nodes.map(()=>0);for(const e of es){degree[e.u]++;degree[e.v]++;}const mean=ps=>{const ds=ps.map(([s,t])=>paths(es,s).d[t]);return ds.every(Number.isFinite)?ds.reduce((a,b)=>a+b,0)/ds.length:null;};return {length:es.reduce((a,e)=>a+e.length,0),edges:es.length,branches:degree.flatMap((d,i)=>d>=3?[i]:[]),meanAll:mean(pairs),meanDemand:mean(demand)};}
+return {nodes,edges,demand,networks:[coarse,fine,target].map(es=>({edges:es,stats:stats(es)}))};
+}
+
+function trunkStudy(){
+const a=refine(),{nodes,edges,demand}=a,centers=river.map(i=>i*7);
+function path(es,s,targets,discount=new Set(),factor=1){
+const adj=nodes.map(()=>[]);for(const e of es){adj[e.u].push([e.v,e]);adj[e.v].push([e.u,e]);}
+const d=nodes.map(()=>Infinity),prev=[],seen=new Set();d[s]=0;
+for(let k=0;k<nodes.length;k++){let u=-1;for(let i=0;i<nodes.length;i++)if(!seen.has(i)&&(u<0||d[i]<d[u]))u=i;if(u<0||!Number.isFinite(d[u]))break;seen.add(u);
+if(targets.includes(u)){const route=[];for(let v=u;v!==s;){const [p,e]=prev[v];route.push(e);v=p;}return {route,cost:d[u],end:u};}
+for(const [v,e] of adj[u]){const c=d[u]+e.cost*(discount.has(e)?factor:1);if(c<d[v]-1e-10){d[v]=c;prev[v]=[u,e];}}}return null;}
+const trunk=new Set();for(let i=1;i<centers.length;i++)for(const e of path(edges,centers[i-1],[centers[i]]).route)trunk.add(e);
+const junctions=[...new Set([...trunk].flatMap(e=>[e.u,e.v]))];
+const C=a.networks[2].edges,D=[...new Set([...C,...trunk])];
+function rebuild(factor){const used=new Set(trunk),connections=[];for(const [s] of demand){const p=path(edges,s,junctions,used,factor);connections.push([s,p.end]);for(const e of p.route)used.add(e);}return {es:[...used],connections};}
+const E=rebuild(1),F=rebuild(.65);
+function stats(es){const degree=nodes.map(()=>0),counts=new Map();for(const e of es){degree[e.u]++;degree[e.v]++;}
+const trips=demand.map(([s,t])=>path(es,s,[t]));const access=demand.map(([s])=>path(es,s,centers));for(const p of trips)if(p)for(const e of p.route)counts.set(e,(counts.get(e)||0)+1);
+const mean=ps=>ps.every(Boolean)?ps.reduce((v,p)=>v+p.cost,0)/ps.length:null;
+const length=es.reduce((v,e)=>v+e.length,0);return {length,meanDemand:mean(trips),meanAccess:mean(access),branches:degree.flatMap((d,i)=>d>=3?[i]:[]),shared:es.filter(e=>(counts.get(e)||0)>=2).reduce((v,e)=>v+e.length,0)/length,removed:C.filter(e=>!es.includes(e)).length};}
+return {nodes,centers,trunk:[...trunk],demand,networks:[{name:'C 河川需要',es:C},{name:'D 幹線追加',es:D},{name:'E 支線再探索',...E},{name:'F 共通経路優遇',...F}].map(n=>({...n,stats:stats(n.es)}))};}
+
+const a=trunkStudy(),xy=n=>[150+n.x*5,150+n.y*5];for(const n of a.networks){let s='<svg viewBox="0 0 300 300">';for(const p of a.nodes){const[x,y]=xy(p);s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="hsl(85 25% '+(90-p.z/20)+'%)" stroke="#bbb" stroke-width=".4"/>';}for(const e of n.es){const[x,y]=xy(a.nodes[e.u]),[X,Y]=xy(a.nodes[e.v]);const t=n!==a.networks[0]&&a.trunk.includes(e);s+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+(t?'#503019':'#98704c')+'" stroke-width="'+(t?4:2)+'"/>';}for(const [j,p] of a.nodes.entries()){if(n.stats.branches.includes(j)||a.centers.includes(j)){const[x,y]=xy(p);s+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+(a.centers.includes(j)?'#2588bb':'#b34c36')+'"/>';}}document.querySelector('main').insertAdjacentHTML('beforeend','<section><h2>'+n.name+'</h2>'+s+'</svg><p>総延長 '+n.stats.length.toFixed(2)+' km<br>分岐 '+n.stats.branches.length+'<br>共通需要費用 '+n.stats.meanDemand.toFixed(2)+'<br>最寄河川中心費用 '+n.stats.meanAccess.toFixed(2)+'<br>共有率 '+(100*n.stats.shared).toFixed(1)+'%<br>旧辺除外 '+n.stats.removed+'</p></section>')}</script><p>優遇係数0.65は仮定。探索順序は固定。評価費用は割引なし。動物移動・実水文は未実装。</p>

@@ -1,0 +1,18 @@
+name: ROAD-01c trunk network
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/road-trunk*'
+      - 'docs/road-trunk.html'
+      - '.github/workflows/road-trunk.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/road-trunk-test.mjs
