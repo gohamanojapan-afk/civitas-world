@@ -502,3 +502,5 @@ EC-06a有限大気初段：既存exchangeAtmosphere/elementalGasStock再利用�
 EC-06a有限大気CI51746768971成功。
 2026-12-25T07:22:46.5974960Z {"ecAirAdapter":[{"enabled":false,"demand":0,"exported":0,"received":0,"airC":0,"maxErr":0},{"enabled":false,"demand":0.05,"exported":0,"received":0,"airC":0,"maxErr":0},{"enabled":false,"demand":2,"exported":0,"received":0,"airC":0,"maxErr":0},{"enabled":true,"demand":0,"exported":195477.7330919689,"received":0,"airC":195477.73309196898,"maxErr":1.940255363782247e-16},{"enabled":true,"demand":0.05,"exported":195477.7330919689,"received":99370.67118092305,"airC":96107.06191104488,"maxErr":7.761021455128988e-16},{"enabled":true,"demand":2,"exported":195477.7330919689,"received":195382.53586243006,"airC":95.19722953884501,"maxErr":1.940255363782247e-16}],"elapsed":12.943802999999996}
 次はEC-06b海洋・降雨の非揮発性溶質保持を検証。公開ゲーム不変。
+
+EC-06b初段：既存海洋降雨/水系輸送を再利用、3タイル1/2/1 km²、192刻み、EC off/on、海洋初期NH4/P保持、蒸発降雨正、海洋N/P非減少・off完全一致、全域N/P水保存。合成初期在庫、湿性沈着・海洋反応未接続、3秒目標6秒停止、公開ゲーム不変。CI待ち。
