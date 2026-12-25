@@ -1,0 +1,94 @@
+# CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
+
+既存コードを移動・複製せず、原典・実験・検証結果を索引化する。GitHub main が正式記録。[catalog.json](model-library/catalog.json) は機械可読索引、基準版は [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)。旧 civitas の仕様原典は [references/source.json](references/source.json) から参照（変更禁止）。
+
+## 新規モデル作成前の必須検索
+
+1. 欲しい現象・保存量・入力出力・空間/時間単位と境界を先に定義。
+2. 本索引を現象名・同義語・英語名・関数・DC/W3/SM番号で検索。ローカルなら `node scripts/search-model-library.mjs 地下水 水頭`、`node scripts/search-model-library.mjs 植生 再生`。GitHubのみなら catalog.json の groups と inventory、ソース検索、DEVELOPMENT-KNOWLEDGE/ROADMAPを使う。候補が無い場合もソース本文（git grep）、関連テスト・旧実験・Git履歴を追加検索する。
+3. 候補の実装とテストを読み、旧CIの対象commit、単位、状態量、外部flux、刻み、空間解像度、適用範囲、収束/保存/未解決を照合。名称一致のみで採用しない。CI成功と観測校正は別。既存コードを直接importするか、薄い境界・単位・時刻adapterを作る。数理核のコピーを避ける。
+4. 作業記録に「検索語／候補パス・版・CI／採用・棄却理由と互換性／再利用・adapter・拡張・新規の分類／最小回帰試験」を残す。該当既存モデルがあれば優先。重複実装や既存詳細モデルの簡略置換を既定にしない。新規が本当に必要なら不足現象と比較対照を明示してから実装する。ユーザー承認が必要な設計変更は従来どおり承認を得る。
+5. 追加・改修後は索引・カード・証拠を同じコミットで更新。ファイル追加/削除は stage 後に `node scripts/search-model-library.mjs --refresh`、`--check` で確認。履歴・凍結対照は残す。検索手続の記録はCIの機械的存在検査だけでは代替できない。
+
+## 優先再利用カード（初回発掘）
+
+### HYD-LOCAL — 局所水循環・土壌水・根・毛管
+
+- 対象: 局所水深mm、年単位、広域体積m³への変換は面積を使用。土壌/地表/地下水と根の取水。
+- 候補: [dawn-lab-water-compartments.mjs](engine/src/models/dawn-lab-water-compartments.mjs)、[dawn-lab-soil-water.mjs](engine/src/models/dawn-lab-soil-water.mjs)、[dawn-lab-root-water.mjs](engine/src/models/dawn-lab-root-water.mjs)、[dawn-lab-root-groundwater.mjs](engine/src/models/dawn-lab-root-groundwater.mjs)、[dawn-lab-capillary.mjs](engine/src/models/dawn-lab-capillary.mjs)、[dawn-lab-humus-water.mjs](engine/src/models/dawn-lab-humus-water.mjs)、[dawn-lab-coupled-water.mjs](engine/src/models/dawn-lab-coupled-water.mjs)
+- 実験: [water-compartment-intervention.mjs](evaluation/dawn-parameter-lab-v1/water-compartment-intervention.mjs)、[soil-water-runoff.mjs](evaluation/dawn-parameter-lab-v1/soil-water-runoff.mjs)、[capillary-drought.mjs](evaluation/dawn-parameter-lab-v1/capillary-drought.mjs)、[coupled-water-cycle.mjs](evaluation/dawn-parameter-lab-v1/coupled-water-cycle.mjs)、[ideal-region-25.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-25.mjs)
+- 旧CI: [51556456782](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556456782)（dd684cd、成功）
+- 限界: CIは組合せ実験の旧版。各候補の個別CIと境界・単位は使用前に照合。
+
+### HYD-HEAD — 地形・地下水頭差・河川流下・湖沼越流
+
+- 対象: 等/異水頭、傾斜差、有限越流、河道滞留、実地理地下水。理想試験9条件水収支最大1.062e-7 m³。
+- 候補: [dawn-lab-bounded-lateral.mjs](engine/src/models/dawn-lab-bounded-lateral.mjs)、[dawn-lab-distributed-aquifer.mjs](engine/src/models/dawn-lab-distributed-aquifer.mjs)、[dawn-lab-groundwater.mjs](engine/src/models/dawn-lab-groundwater.mjs)、[dawn-lab-terrain-spill.mjs](engine/src/models/dawn-lab-terrain-spill.mjs)、[dawn-lab-water-routing.mjs](engine/src/models/dawn-lab-water-routing.mjs)、[dawn-lab-water-compartments.mjs](engine/src/models/dawn-lab-water-compartments.mjs)、[dawn-lab-hydro-network.mjs](engine/src/models/dawn-lab-hydro-network.mjs)、[dawn-lab-basin-network.mjs](engine/src/models/dawn-lab-basin-network.mjs)、[dawn-lab-regional-geometry.mjs](engine/src/models/dawn-lab-regional-geometry.mjs)
+- 実験: [ideal-hydrology.mjs](evaluation/dawn-parameter-lab-v1/ideal-hydrology.mjs)、[real-regional-ground.mjs](evaluation/dawn-parameter-lab-v1/real-regional-ground.mjs)、[basin-network.mjs](evaluation/dawn-parameter-lab-v1/basin-network.mjs)、[floodplain-cycle.mjs](evaluation/dawn-parameter-lab-v1/floodplain-cycle.mjs)、[hydro-head-seepage.mjs](evaluation/dawn-parameter-lab-v1/hydro-head-seepage.mjs)
+- 旧CI: [51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084)（04a6459、成功）、[51533362727](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51533362727)（709b0d5、成功）
+- 限界: 水頭は標高だけで決まらない。固定下流河道、海面逆流等は未結合。観測校正未完。
+
+### HYD-NET — 有限海洋・大気・降水・閉鎖/開放流域
+
+- 対象: 3/25タイル、3年、96/384/1536刻み。25タイル水残差最大1.223e-5 m³、384/1536全体貯留差最大1.206%。
+- 候補: [dawn-lab-rain-network.mjs](engine/src/models/dawn-lab-rain-network.mjs)、[dawn-lab-ocean-network.mjs](engine/src/models/dawn-lab-ocean-network.mjs)、[dawn-lab-distributed-network.mjs](engine/src/models/dawn-lab-distributed-network.mjs)、[dawn-lab-soil-water.mjs](engine/src/models/dawn-lab-soil-water.mjs)、[dawn-lab-root-groundwater.mjs](engine/src/models/dawn-lab-root-groundwater.mjs)、[dawn-lab-water-compartments.mjs](engine/src/models/dawn-lab-water-compartments.mjs)
+- 実験: [ideal-ocean-network.mjs](evaluation/dawn-parameter-lab-v1/ideal-ocean-network.mjs)、[ideal-region-25.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-25.mjs)、[rain-network.mjs](evaluation/dawn-parameter-lab-v1/rain-network.mjs)、[rain-network-scale.mjs](evaluation/dawn-parameter-lab-v1/rain-network-scale.mjs)
+- 旧CI: [51555867154](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555867154)（500b8e9、成功）、[51556456782](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556456782)（dd684cd、成功）
+- 限界: 固定降水重み等、湖面拡張/地形閾値・観測校正課題。
+
+### PLANT-CNP — 光合成・根・種子・世代・枯死・有機物還元
+
+- 対象: rootCarbonStep: kg元素CNP/m²、有限大気炭素。generationStep: CNP連続cohort。regenerationStep: kgDM/ha・kgN/ha（別契約）。localStep: kg元素/m²、根・種子・落葉の閉鎖CNP。
+- 候補: [dawn-lab-root-carbon.mjs](engine/src/models/dawn-lab-root-carbon.mjs)、[dawn-lab-plant-generation.mjs](engine/src/models/dawn-lab-plant-generation.mjs)、[dawn-lab-regeneration.mjs](engine/src/models/dawn-lab-regeneration.mjs)、[dawn-lab-integrated-plants.mjs](engine/src/models/dawn-lab-integrated-plants.mjs)、[dawn-lab-plant-decomposer.mjs](engine/src/models/dawn-lab-plant-decomposer.mjs)、[dawn-lab-plant-strategy-competition.mjs](engine/src/models/dawn-lab-plant-strategy-competition.mjs)、[dawn-lab-primary-food.mjs](engine/src/models/dawn-lab-primary-food.mjs)、[dawn-lab-local-food.mjs](engine/src/models/dawn-lab-local-food.mjs)
+- 実験: [ideal-region-primary.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs)、[plant-regeneration.mjs](evaluation/dawn-parameter-lab-v1/plant-regeneration.mjs)、[plant-decomposer-cycle.mjs](evaluation/dawn-parameter-lab-v1/plant-decomposer-cycle.mjs)、[plant-decomposer-millennium.mjs](evaluation/dawn-parameter-lab-v1/plant-decomposer-millennium.mjs)、[local-food-test.mjs](evaluation/dawn-parameter-lab-v1/local-food-test.mjs)
+- 旧CI: [51567310074](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51567310074)（3efcf43、成功）、[51571690596](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51571690596)（bd8e34d、成功）、[51669828078](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51669828078)（2a73cb4、成功）、[51671153349](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51671153349)（d9ff259、成功）
+- 限界: 別モデルの物理量を混用しない。local-foodは指定水分・光・無限酸素。収束・統合・校正は試験別。
+
+### MIC-CNP — 土壌微生物・有機物分解・鉱物CNP・酸素
+
+- 対象: 既存統合・局所鉱物試験。微生物CNP・酸素・成長/維持/休眠等を候補化。
+- 候補: [dawn-lab-microbial-cycle.mjs](engine/src/models/dawn-lab-microbial-cycle.mjs)、[dawn-lab-microbial-simultaneous.mjs](engine/src/models/dawn-lab-microbial-simultaneous.mjs)、[dawn-lab-microbial-autonomous-survival.mjs](engine/src/models/dawn-lab-microbial-autonomous-survival.mjs)、[dawn-lab-microbial-growth-budget.mjs](engine/src/models/dawn-lab-microbial-growth-budget.mjs)、[dawn-lab-microbial-necromass.mjs](engine/src/models/dawn-lab-microbial-necromass.mjs)、[dawn-lab-organic-pools.mjs](engine/src/models/dawn-lab-organic-pools.mjs)、[dawn-lab-nutrient-cycle.mjs](engine/src/models/dawn-lab-nutrient-cycle.mjs)、[dawn-lab-nitrogen-fixation.mjs](engine/src/models/dawn-lab-nitrogen-fixation.mjs)、[dawn-lab-phosphorus.mjs](engine/src/models/dawn-lab-phosphorus.mjs)、[dawn-lab-oxygen-coupled.mjs](engine/src/models/dawn-lab-oxygen-coupled.mjs)、[dawn-lab-local-food.mjs](engine/src/models/dawn-lab-local-food.mjs)
+- 実験: [ideal-region-ecosystem.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-ecosystem.mjs)、[local-mineral.mjs](evaluation/dawn-parameter-lab-v1/local-mineral.mjs)、[local-food-test.mjs](evaluation/dawn-parameter-lab-v1/local-food-test.mjs)
+- 旧CI: [51558684059](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51558684059)（a2b4c00、成功）、[51673243560](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51673243560)（f235336、成功）
+- 限界: 51558684059は一部収束未達、51673243560は干ばつ後回復未達。CI成功を機構全体の妥当性としない。
+
+### AQUA-TRANSPORT — 水域生態・溶存資源と微生物の移流
+
+- 対象: 局所輸送台帳、付着/水域生物代謝、一次生産と消費者。
+- 候補: [dawn-lab-aquatic-metabolism.mjs](engine/src/models/dawn-lab-aquatic-metabolism.mjs)、[dawn-lab-aqueous-network.mjs](engine/src/models/dawn-lab-aqueous-network.mjs)、[dawn-lab-aqueous-gas.mjs](engine/src/models/dawn-lab-aqueous-gas.mjs)、[dawn-lab-microbial-habitat-transport.mjs](engine/src/models/dawn-lab-microbial-habitat-transport.mjs)、[dawn-lab-primary-food.mjs](engine/src/models/dawn-lab-primary-food.mjs)
+- 実験: [ideal-region-transport.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-transport.mjs)、[ideal-region-aquatic.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-aquatic.mjs)、[ideal-region-primary.mjs](evaluation/dawn-parameter-lab-v1/ideal-region-primary.mjs)
+- 旧CI: [51560400968](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51560400968)（d19ba91、成功）、[51562387702](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702)（677dd0a、成功）、[51571690596](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51571690596)（bd8e34d、成功）
+- 限界: 粗刻みで一部収束未達、非等面積・実地理への転移は要検証。
+
+### FOOD-LOCAL — 局所食物網・捕食・腐肉・備蓄・干ばつ
+
+- 対象: 100年局所共存例あり。CNP最大2.415e-15 kg/m²（51672274929）。5年干ばつ対照など。
+- 候補: [dawn-lab-local-food.mjs](engine/src/models/dawn-lab-local-food.mjs)、[dawn-lab-primary-food.mjs](engine/src/models/dawn-lab-primary-food.mjs)、[dawn-lab-herbivore.mjs](engine/src/models/dawn-lab-herbivore.mjs)、[dawn-lab-predator.mjs](engine/src/models/dawn-lab-predator.mjs)、[dawn-lab-scavenger.mjs](engine/src/models/dawn-lab-scavenger.mjs)、[dawn-lab-local-migration.mjs](engine/src/models/dawn-lab-local-migration.mjs)、[dawn-lab-resource-allocation.mjs](engine/src/models/dawn-lab-resource-allocation.mjs)
+- 実験: [local-food-test.mjs](evaluation/dawn-parameter-lab-v1/local-food-test.mjs)、[local-coexistence.mjs](evaluation/dawn-parameter-lab-v1/local-coexistence.mjs)、[local-mineral.mjs](evaluation/dawn-parameter-lab-v1/local-mineral.mjs)、[local-resilience.mjs](evaluation/dawn-parameter-lab-v1/local-resilience.mjs)、[local-spatial-drought.mjs](evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs)
+- 旧CI: [51669828078](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51669828078)（2a73cb4、成功）、[51671153349](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51671153349)（d9ff259、成功）、[51672274929](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51672274929)（7b829d1、成功）、[51673243560](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51673243560)（f235336、成功）
+- 限界: 指定水分・光・酸素境界、強い干ばつで回復しない場合あり。空間・統合・観測校正未確定。
+
+### ROAD-CONTROL — ROAD/SINGLE 簡略診断用・凍結対照
+
+- 対象: 100年単一親対照。固定水スカラー、CNP保存。C/Fと19親133サブは凍結保持。
+- 候補: [road-renew.mjs](evaluation/dawn-parameter-lab-v1/road-renew.mjs)、[road-choice.mjs](evaluation/dawn-parameter-lab-v1/road-choice.mjs)、[road-guild.mjs](evaluation/dawn-parameter-lab-v1/road-guild.mjs)
+- 実験: [road-renew-test.mjs](evaluation/dawn-parameter-lab-v1/road-renew-test.mjs)
+- 旧CI: [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)（ceecdd8、成功）、[51712620257](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620257)（ceecdd8、成功）
+- 限界: 光合成、水文、枯死・循環なし。生物物理の本体として置換利用しない。
+
+旧CIは今回GitHubでrun結論と対象SHAを再取得。現在版の全機構の再試験ではない。主要24 engine モジュールはソースの公開関数を調査し catalog の inspectedExports にblobとともに保存。各カードの候補全部の使用可否・テスト対応は利用時に確認。
+
+## 全体索引（ファイル数、モデル数ではない）
+
+- model: 222
+- experiment: 161
+- test: 448
+- workflow: 250
+- evidence: 190
+- otherSource: 327
+
+engine/src/models の全実装候補、実験runner、テスト・workflow・実験結果/文書、controller/world/codexなどの関連コードを発見できる。数式・仕様・過去結果の意味的全件監査ではない。未整理候補を未検証とも検証済とも一律に扱わない。経済・人口・労働などもファイル索引と日本語→英語の検索別名から発掘でき、使用の都度詳細カード化する。
+
+## 今回の開発再開位置
+
+SINGLE-01の簡略固定水対照は比較研究の史料として保存（枯死・光合成・水循環なし）。SINGLE-01bで新たな類似の枯死式を追加する案は保留し、既存 HYD-LOCAL/HYD-HEAD/HYD-NET/PLANT-CNP/MIC-CNP/FOOD-LOCAL を検索・照合して再利用する SINGLE-REUSE-01 に進む。まず単一タイルで既存水・植物・土壌の内部循環（連続量、有限外部台帳、自然死・再生）を接続するための契約を特定。次に2–5タイルで水頭差・河道を既存関数で検証。必要な精度と計算予算は事前設定。19親133サブ・C/F固定対照、固定holdout・457目標、既存係数と物理核は保持。ROAD-03は保留。

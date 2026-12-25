@@ -1,0 +1,37 @@
+name: Model library integrity
+on:
+  push:
+    paths:
+      - 'MODEL-LIBRARY.md'
+      - 'model-library/**'
+      - 'scripts/search-model-library.mjs'
+      - 'engine/src/**'
+      - 'engine/tests/**'
+      - 'tests/**'
+      - 'controller/**'
+      - 'world/**'
+      - 'evaluation/**'
+      - 'codex/**'
+      - 'scripts/**'
+      - '.github/workflows/**'
+      - 'ROADMAP*.md'
+      - 'DEVELOPMENT-*.md'
+      - '*.md'
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/search-model-library.mjs --check
+      - run: |
+          node scripts/search-model-library.mjs 地下水 > /tmp/models-water.txt
+          grep -F 'dawn-lab-bounded-lateral.mjs' /tmp/models-water.txt
+          node scripts/search-model-library.mjs 植生 > /tmp/models-plant.txt
+          grep -F 'dawn-lab-root-carbon.mjs' /tmp/models-plant.txt
+          node scripts/search-model-library.mjs 労働 > /tmp/models-labor.txt
+          grep -F 'prototype-sector-labor.mjs' /tmp/models-labor.txt

@@ -10,6 +10,8 @@
 
 状態表記: **検証済**＝対象のCI・実験成功（適用範囲限定）、**部分実装**＝既存部品・局所実験あり、統合や校正は未完、**未着手/未確認**＝証拠なし、**保留**＝依存工程後・将来構想。CI成功は実測校正、統合、公開、全仕様完成と同義ではない。
 
+既存数理モデルの必須検索・再利用は [MODEL-LIBRARY.md](MODEL-LIBRARY.md)。最新の局所再開は DEVELOPMENT-STATE を参照。
+
 ## 1. 変更しない設計契約
 - 原典は旧 [civitas](https://github.com/gohamanojapan-afk/civitas) の承認済み仕様（[references/source.json](references/source.json)、18数理モデル・1,767項目）。旧repoは読み取りのみ。現行 civitas-world/main で開発。恒久ID、履歴、データ由来、書込責任を保ち、World State→Mathematical Engine→Codex→Event Engine→State Controller（原子的確定）→Chronicle→Observerを分離する。[ARCHITECTURE.md](ARCHITECTURE.md)
 - 水・物質・元素（C/N/P、導入した化学種・ガス・酸化還元等）・エネルギー、人口・労働時間・物資・資産所有・金融債権債務を各系の境界と単位で追跡。開放系の入力・出力・熱放散を明記。別のモデルの台帳を二重計上しない。エネルギーは物質のようには循環しない。
@@ -637,3 +639,8 @@ ROAD-02d-4 CI51711773165、回帰51711773197、Pages51711771426成功。診断�
 
 ## SINGLE-01 基準試験成功・循環未成立
 CI51712620216、回帰51712620257、Pages51712618451成功。原データ evaluation/dawn-parameter-lab-v1/results/single-01-51712620216.json。水0では100年植生7/土壌3不変、水2.5/10では2年以内に植生10/土壌ほぼ0、その後静止。CNP最大1.777e-15、最大3.25ms。動的平衡ではない。植物枯死・更新なしが構造的課題。SINGLE-02草食追加前にSINGLE-01bとして植物枯死・有機物還元の単一タイル独立対照を提案、既存モデル・係数凍結。実装未着手。水循環・光合成は別課題。
+
+
+## MODEL-LIBRARY v1 — 既存モデル優先再利用（2026-12-25 ユーザー指示）
+新規数理モデル作成・既存機構の変更前に [MODEL-LIBRARY.md](MODEL-LIBRARY.md) を必ず参照・検索し、ソース・過去実験・CIを照合する。現象名/同義語・関数・DC/W3/SM番号で検索し、同等の既存モデルを優先再利用（直接importまたは薄いadapter）。候補パス・版・CI・互換性・採否理由・再利用/拡張/新規の分類を工程記録に残す。索引に未掲載の場合も本文・履歴検索を追加。新規・簡略化は既存機構で不足する理由・対照を明記し、既存の原典・結果・凍結対照を保持。索引とカードは同じコミットで更新し、検索/整合性CIを確認する。
+水文（地下水頭差・標高・越流・河川・有限海洋）・植生/土壌CNP・微生物・食物網など8優先カードと、全engineモデル候補222ファイルを含む資産索引を作成。旧CIはrun結論とSHAを再確認（例 [51555563084](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51555563084)、[51556456782](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51556456782)、[51671153349](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51671153349)）。全件の意味的監査・新統合CIは未実施。現在の次工程は SINGLE-REUSE-01、単一タイルの既存水・植生・土壌CNP機構を調査して単位・保存台帳・境界・刻みの互換性を確認、既存の最小回帰を選び接続を検証。次に2–5タイルの地下水頭/河道。SINGLE-01bの類似式新設案は保留。C/F・19親133・457・固定holdoutを変更しない。既存全コードと結果は原位置に保持。
