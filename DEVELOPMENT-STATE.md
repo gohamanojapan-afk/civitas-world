@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A07a 単一タイル水・明示植物限定統合実装済、CI待ち。A01〜A06設計・単体検証済（A05収束未達保持）。次はA07a結果確認。以下旧記録は履歴。**
+**現行：A07a CI成功・結果保存。次A07b既存根アクセス・水配分比較。A05収束未達・有限酸素保留。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -313,3 +313,7 @@ A06a索引51718595349・Pages51718594365成功。ideal-region-transport.mjsに�
 
 ## A07a 水・明示植物の限定統合実装
 A06b索引51719188314成功、Pages51719186856確認時未完了。HYD-LOCAL/PLANT-CNPとideal-region-transport.mjsのcover・湿潤・有限CO2固定式を再利用。refinedSoilWaterStep→有限CO2移送→plantSurvivalStep、20℃相当、10年192/768刻み、通常/5年干ばつ/暗/初期CO2ゼロ。初期CO2ゼロでも呼吸で再供給され得るため永久固定ゼロを要求しない。水残差1e-7mm、CNP1e-12kg元素/m²、非負、暗固定ゼロ。刻み差5%暫定評価はCI後。外部降水・酸素境界、栄養吸収/微生物/種子なし、閉鎖地球ではない。予想10秒、15秒警告20秒停止、外部25秒。既存核変更なし。CI待ち。
+
+
+## A07a 結果保存
+CI51719376362、索引51719376427、Pages51719374583成功。原データ evaluation/dawn-parameter-lab-v1/results/a07a-water-plant-51719376362.json。8条件230.972ms、CNP最大1.22125e-14 kg元素/m²、水9.37917e-12mm。768刻み通常年10 plantC .00818731、干ばつ年7 .000563557→年10 .000517498（通常の6.32%）、土壌水年7 6.8685e-10→年10 4.12716mm。通常・干ばつ年10植物C刻み差0.00241%以下、干ばつ累積蒸散差0.0285%、暗固定0、初期CO2ゼロは呼吸再供給で固定発生。主要終点の暫定収束良好、全流束・年内収束未評価。植物N/P初期組成が成長上限で、栄養吸収・還元なし、回復不能の原因を単独確定しない。通常でも自然死により減少、平衡未証明。次A07b根アクセス・水配分の既存契約比較。A05収束未達・有限酸素保留。
