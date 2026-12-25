@@ -1401,6 +1401,7 @@
       ".github/workflows/a08h-rewetting-adaptive.yml",
       ".github/workflows/a08i-stress-change.yml",
       ".github/workflows/a08j-rain-onset.yml",
+      ".github/workflows/a09-local-persistence.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
