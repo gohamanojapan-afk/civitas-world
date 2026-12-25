@@ -4,11 +4,13 @@
 
 ## 現在位置・再開条件
 
-**現行：A08g根0対照・月次検証・原データ保存・ライブラリ整合性CI成功。次は根3m月次対照と正式採用基準の確認。A09保留。**
+**現行：A08g根0・3m月次検証と原データ保存・整合性CI成功。根3m通常73月の活性微生物誤差6.59%を診断中。A09保留。**
+
+根3m月次 [CI 51729029635](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51729029635)、原データ `evaluation/dawn-parameter-lab-v1/results/a08g-root-three-51729029635.json`（4e1ff67）、登録0bd41b8・[整合性CI 51729186694](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51729186694) 成功。73月（7年目雨季開始）の適応/固定：土壌65.0712/65.0988、易分解C 0.000678932/0.000784617、活性0.00190026/0.00203434、休眠0.01378916/0.01366447。活性誤差6.59%、総微生物誤差約0.06%。再湿潤時の活性化と基質供給の時間分解能不足は仮説。次は局所診断・雨季開始時限定細分化対照。正式採用保留、既存核・係数変更なし。
 
 根0 CI [51727349847](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51727349847)、原データ `evaluation/dawn-parameter-lab-v1/results/a08g-root-zero-51727349847.json`（0b2bc47）。120月×4条件、地下水取水ゼロ、CNP・水保存則合格。通常/干ばつの最大月次相対誤差：植物地上炭素0.521%/0.260%、地下水0.0557%/0.0702%、活性微生物1.446%/4.381%、休眠微生物2.576%/0.943%。刻み削減37.62%/81.63%。正式採用閾値は未確定。ライブラリ整合性修復7d80ab5、[CI 51728812048](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51728812048) 成功。
 
-A08g CI [51726719875](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51726719875) 成功。原データ `evaluation/dawn-parameter-lab-v1/results/a08g-adaptive-51726719875.json`（b8e6a24）。通常24615/122880、干ばつ13920/122880ステップ（79.97%/88.67%削減）。年次植物炭素・地下水・活性/休眠微生物の最大相対誤差は全条件1%未満。CNP・水保存則合格。根3m月次精度は未検証、正式採用保留。既存核・係数・C/F・19親133サブ・457目標を維持。
+A08g CI [51726719875](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51726719875) 成功。原データ `evaluation/dawn-parameter-lab-v1/results/a08g-adaptive-51726719875.json`（b8e6a24）。通常24615/122880、干ばつ13920/122880ステップ（79.97%/88.67%削減）。年次植物炭素・地下水・活性/休眠微生物の最大相対誤差は全条件1%未満。CNP・水保存則合格。根3m月次検証済、活性微生物の一時誤差を診断中、正式採用保留。既存核・係数・C/F・19親133サブ・457目標を維持。
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
