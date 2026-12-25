@@ -594,3 +594,6 @@ EC-06c5b CI検証: コード 58426bb74f89fe9a2e49615985882148dd9dbf35、専用CI
 
 
 EC-07chem-14b: 14a CI51760569981/EC51760569978/index51760570019 success. Added opt-in reverse CH2O reaction with finite water/CO2 and externally supplied usable light kJ, O2 generation, chemical energy storage. 81 synthetic round-trip cases, 3s target/6s stop, no root-carbon integration yet; generic plant C not assumed CH2O. CI pending; next connect gross fixation and maintenance with explicit substrate ownership. Public game unchanged.
+
+
+EC-07chem-14c: 14b photosynthesis CI51760991065, oxidation CI51760990928, index51760991194 success. Added fixture connecting existing rootCarbonStep gross fixation and maintenance to explicit CH2O water/O2/light ledger, 24 cases water/O2/light/nutrients, 3s target/6s stop. Synthetic substrate only; nutrient assimilation H/O chemistry excluded, no production kernel or public game change. CI pending. Next verify results and design substrate ownership across feeding and growth.
