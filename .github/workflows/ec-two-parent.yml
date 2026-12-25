@@ -1,0 +1,42 @@
+name: EC-07chem two parent movement
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-two-parent.yml'
+      - 'evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {moveGuild,guildTotals} from './evaluation/dawn-parameter-lab-v1/road-guild.mjs';
+          import {metabolism} from './evaluation/dawn-parameter-lab-v1/road-choice.mjs';
+          import {prepareChemicalReturn} from './evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs';
+          const start=performance.now(),rows=[],guilds=['animals','predators','scavengers'];
+          for(const crossing of [0,1])for(const oxygen of [0,1]){
+            const g={nodes:Array.from({length:14},(_,i)=>({parent:Math.floor(i/7)})),edges:[{u:0,v:7,cost:1}],roads:{none:new Set()},key:e=>[Math.min(e.u,e.v),Math.max(e.u,e.v)].join(':')};
+            const s={parents:Array.from({length:2},()=>({plant:[0,0,0],soil:[0,0,0]})),carrion:g.nodes.map(()=>[0,0,0])};
+            for(const k of guilds)s[k]=g.nodes.map((_,i)=>i===0?{body:[.1,.01,.001],reserve:[.02,.004,.001]}:{body:[0,0,0],reserve:[0,0,0]});
+            const ledgers=[0,oxygen].map(oxygen=>({oxygen,co2:0,ureaN:0,phosphate:0,unclassifiedN:0,unclassifiedP:0}));
+            const initial=guildTotals(s);let maxErr=0;
+            if(crossing)for(const k of guilds)moveGuild(g,s,'none',k,[{u:0,v:7,f:1}],0);
+            for(let i=0;i<192;i++){
+              metabolism(g,s,1/192,{returnMetabolism:prepareChemicalReturn(g,s,ledgers,1/192)});
+              const t=guildTotals(s);
+              for(const l of ledgers){t[0]+=l.co2+l.ureaN*12/28;t[1]+=l.ureaN+l.unclassifiedN;t[2]+=l.phosphate+l.unclassifiedP;}
+              maxErr=Math.max(maxErr,...t.map((x,j)=>Math.abs(x-initial[j])),Math.abs(oxygen-ledgers[1].oxygen-ledgers[1].co2*32/12));
+              assert.ok(maxErr<1e-10&&ledgers.every(l=>Object.values(l).every(x=>Number.isFinite(x)&&x>=-1e-12)));
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            assert.equal(ledgers[0].co2,0);assert.equal(ledgers[1].co2>0,!!(crossing&&oxygen));
+            rows.push({crossing,oxygen,ledgers,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
