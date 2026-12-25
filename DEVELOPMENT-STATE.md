@@ -415,3 +415,5 @@ A11 CI51735973392成功、原データc255d95、登録252e82a。100年2群192刻
 A11b-1確認：rootCarbonStep/primaryStepはO2:C=31.9988/12.011、微生物は既存有限酸素配分、necromassは加水分解のみ。growthBudgetStepの植物吸収費用はCO2放出のみ。A11b-2a plantSurvivalStepに任意oxygenBudget（既定Infinityで互換）追加、維持・貯蔵建設呼吸を制限。次は局所試験、光合成O2加算、吸収費用O2制約、共有予算と収支検証。未検証、公開ゲーム未変更。ユーザー指示：適宜GitHubに引継ぎ情報保存。
 
 A11b-2b CI51736655081成功、4条件CNP<1e-12・非負・酸素上限・既定互換合格。実測：[{"oxygen":0,"used":0,"stress":1,"growth":0,"resp":0,"buildResp":0},{"oxygen":0.005,"used":0.005,"stress":0.8436009058673034,"growth":0,"resp":0.0018767891295923596,"buildResp":0},{"oxygen":0.04,"used":0.04,"stress":0,"growth":0.030143130367388752,"resp":0.012000000000000002,"buildResp":0.003014313036738875},{"oxygen":1,"used":0.05048649148869477,"stress":0,"growth":0.06950499683447901,"resp":0.012000000000000002,"buildResp":0.006950499683447901}]。初回integrity失敗、登録f13c9df後のCI未確認。次は光合成O2生成と植物吸収費用の共有酸素予算接続。公開ゲーム未変更。
+
+A11b-2c: growthBudgetStepに任意plantOxygenCoupling追加、栄養吸収の炭素費用に対応するO2を既存共有資源配分へ追加。既定falseで互換。糖完全酸化の暫定化学量論。次は配分器のゼロ需要契約確認・局所試験、光合成と植物呼吸のO2台帳接続。未検証、公開ゲーム未変更。
