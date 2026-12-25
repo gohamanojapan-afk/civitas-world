@@ -1,0 +1,42 @@
+name: EC-07chem excretion plant reuse
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-excretion-plant.yml'
+      - 'engine/src/models/dawn-lab-urea.mjs'
+      - 'engine/src/models/dawn-lab-root-carbon.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {ureaHydrolysisStep} from './engine/src/models/dawn-lab-urea.mjs';
+          import {maintenancePathwayStep} from './engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs';
+          import {rootCarbonStep} from './engine/src/models/dawn-lab-root-carbon.mjs';
+          const start=performance.now(),rows=[];
+          for(const N of [0,.028])for(const P of [0,.002])for(const light of [0,1])for(const oxygen of [0,1]){
+            let u={ureaN:N,water:.1,inorganicC:0,ammoniacalN:0,reactedWater:0},s={plant:0,reserve:0,atmosphericC:1,labileC:0,ammonium:0,nitrate:0,phosphate:P},nitrite=0,o=oxygen,maxErr=0;
+            for(let i=0;i<192;i++){
+              const dt=1/192;
+              u=ureaHydrolysisStep(u,{dt}).state;
+              let z={ammonium:s.ammonium+u.ammoniacalN,nitrite,nitrate:s.nitrate,oxygen:o};u.ammoniacalN=0;
+              z=maintenancePathwayStep(z,{guild:'ammonia',demand:.1*dt}).state;
+              z=maintenancePathwayStep(z,{guild:'nitrite',demand:.1*dt}).state;
+              nitrite=z.nitrite;o=z.oxygen;s.ammonium=z.ammonium;s.nitrate=z.nitrate;
+              s=rootCarbonStep(s,{dt,assimilation:light*.2*dt,maintenanceRate:0}).state;
+              maxErr=Math.max(maxErr,Math.abs(s.plant+s.reserve+s.atmosphericC+s.labileC+u.inorganicC+u.ureaN*12/28-1-N*12/28),Math.abs(s.plant*.025+s.ammonium+s.nitrate+nitrite+u.ureaN-N),Math.abs(s.plant*.002+s.phosphate-P),Math.abs(u.water+u.reactedWater-.1));
+              assert.ok(maxErr<1e-10&&[...Object.values(s),...Object.values(u),nitrite,o].every(v=>Number.isFinite(v)&&v>=-1e-12));
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            assert.equal(s.plant>0,!!(N&&P&&light));
+            rows.push({N,P,light,oxygen,plant:s.plant,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
