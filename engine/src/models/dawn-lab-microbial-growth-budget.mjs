@@ -2,7 +2,7 @@ import {allocateResources} from './dawn-lab-resource-allocation.mjs';
 import {maintenancePathways} from './dawn-lab-microbial-maintenance-pathways.mjs';
 // Input is post-maintenance state. Growth uses remaining stocks only.
 // Provisional reaction extent per kg biomass C; no growth in dormant biomass.
-export function growthBudgetStep(s,{dt,maintenance,maxGrowthRate=1,energyCost=2,privateFixation=0,fixationCarbonCost=8,plantUptake=null,uptakeCosts=null,plantMaintenanceReserve=0}){
+export function growthBudgetStep(s,{dt,maintenance,maxGrowthRate=1,energyCost=2,privateFixation=0,fixationCarbonCost=8,plantUptake=null,uptakeCosts=null,plantMaintenanceReserve=0,plantOxygenCoupling=false}){
  if(![dt,maxGrowthRate,energyCost,privateFixation,fixationCarbonCost].every(v=>Number.isFinite(v)&&v>=0)||!energyCost||privateFixation>1||!fixationCarbonCost)throw RangeError('growth inputs');
  const stock=s.resources, names=Object.keys(s.guilds).sort(), rows=names.map(guild=>{
   const p=maintenancePathways[guild],g=s.guilds[guild],m=maintenance.find(x=>x.id===guild+':active');
@@ -24,7 +24,7 @@ export function growthBudgetStep(s,{dt,maintenance,maxGrowthRate=1,energyCost=2,
  const budget=plantUptake&&uptakeCosts?Math.max(0,s.plant.reserveC-plantMaintenanceReserve):0;
  const requestedCost=plantUptake?minerals.reduce((a,k)=>a+(plantUptake[k]??0)*costs[k],0):0;
  const scale=requestedCost>0?Math.min(1,budget/requestedCost):1;
- if(plantUptake)for(const k of minerals)requests.push({id:'plant:'+k,demand:{[k]:(plantUptake[k]??0)*scale}});
+ if(plantUptake)for(const k of minerals)requests.push({id:'plant:'+k,demand:{[k]:(plantUptake[k]??0)*scale,...(plantOxygenCoupling?{oxygen:(plantUptake[k]??0)*scale*costs[k]*31.9988/12.011}:{})}});
  const z=allocateResources(stock,requests),resources={...z.remaining},guilds={...s.guilds},growth={};let fixed=0;
  for(let i=0;i<rows.length;i++){
   const r=rows[i],a=z.allocations.find(a=>a.id===r.id),v=r.potential*a.fraction;
