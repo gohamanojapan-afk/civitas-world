@@ -123,4 +123,4 @@ EC-06c1：EC→生物接続。EC-06b洪水CI [51748440814](https://github.com/go
 
 
 ### EC-RETURN / wind-particle-P — 自然風食の鉱物態・吸着態リン（EC-06c5b）
-- [既存風食](engine/src/models/dawn-lab-wind-erosion.mjs) の任意 particleP 拡張、[局所検証](evaluation/dawn-parameter-lab-v1/ec-wind-particle-p.mjs)、[CI](.github/workflows/ec-wind-particle-p.yml)、[詳細](ROADMAP-EC.md)。自然粒子均質混合・等面積のみ、旧呼出し互換。溶存・有機PとEC返却は別。旧風食CI 51747348863/51747527534成功、新CI待ち。次は洪水と受取側生物利用。
+- [既存風食](engine/src/models/dawn-lab-wind-erosion.mjs) の任意 particleP 拡張、[局所検証](evaluation/dawn-parameter-lab-v1/ec-wind-particle-p.mjs)、[CI](.github/workflows/ec-wind-particle-p.yml)、[詳細](ROADMAP-EC.md)。自然粒子均質混合・等面積のみ、旧呼出し互換。溶存・有機PとEC返却は別。旧風食CI 51747348863/51747527534成功、新CI [51751905725](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905725) 成功（68.303ms、最大残差1.0658141036401503e-14）、旧対照再CIと索引成功。次は洪水と受取側生物利用。

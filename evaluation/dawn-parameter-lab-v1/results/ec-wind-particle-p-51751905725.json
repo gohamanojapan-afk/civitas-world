@@ -1,0 +1,164 @@
+{
+  "ecWindParticleP": [
+    {
+      "enabled": false,
+      "wet": 0,
+      "open": false,
+      "received": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "downstream": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "exported": {
+        "mineral": 0.001,
+        "sorbed": 0.002
+      },
+      "maxErr": 0
+    },
+    {
+      "enabled": false,
+      "wet": 0,
+      "open": true,
+      "received": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "downstream": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "exported": {
+        "mineral": 0.001,
+        "sorbed": 0.002
+      },
+      "maxErr": 0
+    },
+    {
+      "enabled": false,
+      "wet": 0.05,
+      "open": false,
+      "received": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "downstream": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "exported": {
+        "mineral": 0.001,
+        "sorbed": 0.002
+      },
+      "maxErr": 0
+    },
+    {
+      "enabled": false,
+      "wet": 0.05,
+      "open": true,
+      "received": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "downstream": {
+        "mineral": 0,
+        "sorbed": 0
+      },
+      "exported": {
+        "mineral": 0.001,
+        "sorbed": 0.002
+      },
+      "maxErr": 0
+    },
+    {
+      "enabled": true,
+      "wet": 0,
+      "open": false,
+      "received": {
+        "mineral": 0.015112698401179347,
+        "sorbed": 0.003778174600294837
+      },
+      "downstream": {
+        "mineral": 0.0019570727134963837,
+        "sorbed": 0.0004892681783740959
+      },
+      "exported": {
+        "mineral": 0.001,
+        "sorbed": 0.002
+      },
+      "maxErr": 1.1102230246251565e-16
+    },
+    {
+      "enabled": true,
+      "wet": 0,
+      "open": true,
+      "received": {
+        "mineral": 0.015112698401179347,
+        "sorbed": 0.003778174600294837
+      },
+      "downstream": {
+        "mineral": 0.0018052063905819886,
+        "sorbed": 0.00045130159764549715
+      },
+      "exported": {
+        "mineral": 0.0011518663229143956,
+        "sorbed": 0.0020379665807285976
+      },
+      "maxErr": 7.105427357601002e-15
+    },
+    {
+      "enabled": true,
+      "wet": 0.05,
+      "open": false,
+      "received": {
+        "mineral": 0.0009445869846584961,
+        "sorbed": 0.00023614674616462402
+      },
+      "downstream": {
+        "mineral": 0.000005636362096530514,
+        "sorbed": 0.0000014090905241326285
+      },
+      "exported": {
+        "mineral": 0.001,
+        "sorbed": 0.002
+      },
+      "maxErr": 1.1102230246251565e-16
+    },
+    {
+      "enabled": true,
+      "wet": 0.05,
+      "open": true,
+      "received": {
+        "mineral": 0.0009445869846584961,
+        "sorbed": 0.00023614674616462402
+      },
+      "downstream": {
+        "mineral": 0.000005614168072454111,
+        "sorbed": 0.0000014035420181135278
+      },
+      "exported": {
+        "mineral": 0.0010000221940240758,
+        "sorbed": 0.0020000055485060197
+      },
+      "maxErr": 1.0658141036401503e-14
+    }
+  ],
+  "analytical": {
+    "fraction": 0.6321205588285577,
+    "received": {
+      "mineral": 0.03792723352971346,
+      "sorbed": 0.009481808382428365
+    },
+    "exported": {
+      "mineral": 0.013642411176571154,
+      "sorbed": 0.005160602794142788
+    }
+  },
+  "maxErr": 1.0658141036401503e-14,
+  "elapsed": 68.303123,
+  "heapUsed": 5705400,
+  "steps": 1536,
+  "legacyParity": "exact"
+}

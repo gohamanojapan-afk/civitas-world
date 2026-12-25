@@ -469,10 +469,34 @@
           "conclusion": "success",
           "head_sha": "677dd0a2e72aa3f7c338f531572da600e77e9616",
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51562387702"
+        },
+        {
+          "id": 51751905725,
+          "name": "EC-06c5b wind particle phosphorus",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "58426bb74f89fe9a2e49615985882148dd9dbf35",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905725"
+        },
+        {
+          "id": 51751905765,
+          "name": "EC-06b wind dust conservation",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "58426bb74f89fe9a2e49615985882148dd9dbf35",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905765"
+        },
+        {
+          "id": 51751905916,
+          "name": "EC-06b unequal-area wind dust",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "58426bb74f89fe9a2e49615985882148dd9dbf35",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51751905916"
         }
       ],
       "scope": "有限水系・大気・実水移送trace・風食堆積の再利用候補。ROADMAP-EC.md",
-      "limits": "旧水系/水域CIは成功、EC接続未実装。等面積換算、風の気体移流・雨洗未接続。個別風/堆積/気相CIは利用時照合。 EC-06c5b: optional mineral/sorbed P wind transfer, equal-area, local CI pending; no EC particle synthesis."
+      "limits": "旧水系/水域CIは成功、EC接続未実装。等面積換算、風の気体移流・雨洗未接続。個別風/堆積/気相CIは利用時照合。 EC-06c5b: optional mineral/sorbed P wind transfer, equal-area, local CI passed; no EC particle synthesis."
     }
   ],
   "inspectedExports": [
