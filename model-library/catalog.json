@@ -1758,6 +1758,7 @@
       ".github/workflows/dissolved-gas.yml",
       ".github/workflows/ec-energy.yml",
       ".github/workflows/ec-integrated.yml",
+      ".github/workflows/ec-restart.yml",
       ".github/workflows/economics-lab.yml",
       ".github/workflows/ecosystem-equilibrium.yml",
       ".github/workflows/ecosystem-integrity-audit.yml",
