@@ -1,0 +1,43 @@
+name: Local drought common initial
+on:
+  push:
+    paths:
+      - '.github/workflows/local-drought-common-initial.yml'
+      - 'engine/src/models/dawn-lab-*.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs'
+  workflow_dispatch:
+jobs:
+  local:
+    strategy:
+      fail-fast: false
+      matrix:
+        resolution: [768]
+        grid: [4,8]
+        control: [none,transport,reaction]
+        lag: [0]
+        bias: [0]
+        exclude:
+          - bias: 0
+            lag: 1
+    env:
+      RESOLUTION: ${{ matrix.resolution }}
+      GRID: ${{ matrix.grid }}
+      OBSERVATION_YEARS: ${{ matrix.lag }}
+      BIAS: ${{ matrix.bias }}
+      ASYMMETRIC: '1'
+      FIXED_GEOMETRY: '1'
+      DIAGNOSTIC: '1'
+      ISOLATION_CONTROL: ${{ matrix.control }}
+      REPEAT: '0'
+      YEARS: 3
+      COMMON_INITIAL: '1'
+      DIFFUSION: 95.22
+      MODE: 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/local-spatial-drought.mjs
