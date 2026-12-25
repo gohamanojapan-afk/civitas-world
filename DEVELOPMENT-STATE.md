@@ -401,3 +401,5 @@ A10b軽量接続CI 51734730397成功、原データec79318、登録e81a7b5。年
 A10b統合CI 51734991636成功、原データd77ceb6、登録dc1c987。4群192刻み10年、1.114秒、CNP最大1.05e-14、水2.11e-11。干ばつ構造C年7/10：種子なし.001477/.001152、あり.001479/.001159。種子C .000005928→.000000380。再降雨後回復未達。次工程は新規修正前に既存の種子休眠・発芽閾値・根再生研究を照会し、適用可否を判断。精度追求は延期。
 
 A10c既存研究照会：ECO-004（DC009h-7d-4b-6〜12）、旧2d67a34/40e3386根種子移送・成長25%根/5%種子、plantCompetitionStepの発芽閾値・乾燥休眠を確認。cover/DM契約をCNPへ直接混用しない。generationStepのmoisture入力へ既存閾値式をadapterとして適用可能。根成長・再生は既存CNP localStep等の契約を次に確認し、適合する移送を再利用する。A10b回復未達の原因確定ではない。モデル変更・追加CIなし。
+
+A10c契約確認：dawn-lab-primary-food.mjs の regeneratePlant は rootC→carbon を率3×moisture、seedC→carbonを率4×moistureで移送。protectGrowthは新規成長の25%根・5%種子へ配分、N/P共有。既存generationStepの独立種子CNPと重複するためseedC=0で根再生のみ利用、protectGrowthの種子分は既存世代モデルへ二重計上せず地上部に戻すadapter候補。根の構造/貯蔵区分は未確定、根再生は地上部不足時に限定する対照を検討。rootCarbonStepはA06で固定組成非互換確認済み。次は小規模接続試験。実装・CI未実施。
