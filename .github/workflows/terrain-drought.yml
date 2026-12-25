@@ -1,0 +1,23 @@
+name: Terrain drought pilot
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/terrain-drought.mjs'
+      - '.github/workflows/terrain-drought.yml'
+  workflow_dispatch:
+jobs:
+  pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [none, flat, terrain, memory]
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    env:
+      TERRAIN_MODE: ${{ matrix.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node evaluation/dawn-parameter-lab-v1/terrain-drought.mjs
