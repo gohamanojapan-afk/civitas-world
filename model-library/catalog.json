@@ -1382,6 +1382,7 @@
       "tests/world.test.mjs"
     ],
     "workflow": [
+      ".github/workflows/a02-local-water.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
@@ -1777,6 +1778,7 @@
       "evaluation/dawn-parameter-lab-v1/real-terrain-bands-summary.json",
       "evaluation/dawn-parameter-lab-v1/real-terrain-bands.json",
       "evaluation/dawn-parameter-lab-v1/refined-rain-network-summary.json",
+      "evaluation/dawn-parameter-lab-v1/results/a02-water-51716519723.json",
       "evaluation/dawn-parameter-lab-v1/results/local-drought-asymmetric-51686168136.json",
       "evaluation/dawn-parameter-lab-v1/results/local-drought-boundary-bands-51693195340.json",
       "evaluation/dawn-parameter-lab-v1/results/local-drought-coarse-probe-51695132015.json",
