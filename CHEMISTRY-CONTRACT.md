@@ -17,3 +17,6 @@ EC-07chem-16c-2 contract: 5 CH2O + 4 NO3- + 4 H+ -> 5 CO2 + 2 N2 + 7 H2O. Per mo
 
 
 EC-07chem-16c-3: implemented opt-in engine/src/models/dawn-lab-denitrification-chemistry.mjs using allocateResources and exact 16c-2 coefficients. Explicit prescribed proton boundary required; signed acid ledger, finite CH2O and nitrate, no legacy changes or production integration. No new kinetics. Tests not yet executed; next 16c-4 local atom/charge/nonnegative and legacy regression, 3s/4.5s/6s budget. Spatial gate remains paused.
+
+
+EC-07chem-16d-2 contract: neutral urea hydrolysis CO(NH2)2 + H2O -> 2 NH3 + CO2. Per mol urea-N atoms consume .5 mol urea and .5 mol H2O, produce 1 mol NH3 and .5 mol CO2. kg elemental ureaN (implicit bound C/H/O by formula), ammoniacalN explicitly neutral NH3 in this adapter, inorganicC explicitly CO2, molecular water kg. Exact C/N=12.011/(2*14.007), water/N=18.0154/(2*14.007). Reuse legacy rate expression -expm1(-rate*activity*dt), finite water and urea; preserve legacy rounded control. reactedWater is cumulative diagnostic only, not a physical stock. No automatic NH3->NH4 conversion: separate prescribed proton boundary NH3+H+->NH4+ required before nitrification, CO2/bicarbonate speciation deferred. No energy yield claim. Next 16d-3 opt-in kernel; no numerical changes.
