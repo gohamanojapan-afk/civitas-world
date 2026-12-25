@@ -1,0 +1,23 @@
+name: Coupled donor acceptor stress
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-coupled-donor-acceptor.mjs'
+      - 'engine/src/models/dawn-lab-carbohydrate-electron-donor.mjs'
+      - 'engine/src/models/dawn-lab-*-chemistry.mjs'
+      - 'engine/src/models/dawn-lab-shared-electron-allocation.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+      - 'engine/src/models/dawn-lab-carbon-oxidation.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/coupled-donor-acceptor-stress.mjs'
+      - '.github/workflows/coupled-donor-acceptor-stress.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 6s node evaluation/dawn-parameter-lab-v1/coupled-donor-acceptor-stress.mjs

@@ -578,3 +578,6 @@ EC-07chem-16d-12t (20/24): added engine/src/models/dawn-lab-coupled-donor-accept
 
 
 EC-07chem-16d-12u (21/24): added 732-case donor/acceptor fixture and CI; aggregate C/N/H/O/charge/work closure, paired aerobic stoichiometry, initial-water constraint, zero and no-acceptor boundary accumulation. 3s target/6s stop. CI not yet verified. Next 12v CI evidence plus depletion/competition/performance stress; no production integration. Upper hierarchy denominators unaudited.
+
+
+EC-07chem-16d-12v (22/24): integrated CI [51861638713](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51861638713), job160337760475, tested a5fd4ede9adfd76ba9e9ed4e56811c07db3bc6ab, 732/732, maxResidual 3.552713678800501e-15, elapsedMs 59.373536, heapBytes 5569208; integrity51861638680 and Pages51861635888 success. Added stress fixture 4 scales × 4 weights × 5 depletion modes × 100 sequential steps = 8000 steps; aggregate closure, nonnegativity, boundary accumulation, 3s target/6s stop. Relative tolerance 1e-8 with unit floor, absolute maximum reported. No new CI verified. Next 12w final CI evidence, then 12x evaluation. No production coupling; upper hierarchy denominators unaudited.
