@@ -1,0 +1,48 @@
+name: A08e microbial order
+on:
+  push:
+    paths:
+      - '.github/workflows/a08e-microbial-order.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 25s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {autonomousSurvivalStep} from './engine/src/models/dawn-lab-microbial-autonomous-survival.mjs';
+          import {necromassStep} from './engine/src/models/dawn-lab-microbial-necromass.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          import {plantSurvivalStep} from './engine/src/models/dawn-lab-plant-survival.mjs';
+          const start=performance.now();
+          const totals=s=>[s.plant.carbon+s.plant.reserveC+s.deadC+s.resources.co2+s.resources.labileC+((s.guilds.decomposer?.active??0)+(s.guilds.decomposer?.dormant??0)),s.plant.nitrogen+s.deadN+s.resources.ammonium+s.resources.nitrate+.1*((s.guilds.decomposer?.active??0)+(s.guilds.decomposer?.dormant??0)),s.plant.phosphorus+s.deadP+s.resources.phosphate+.01*((s.guilds.decomposer?.active??0)+(s.guilds.decomposer?.dormant??0))];
+          for(const n of [192,768,3072,12288])for(const arm of ['wet'])for(const order of ['before','after','split']){
+            let s={plant:{carbon:.01,reserveC:.01,nitrogen:.0005,phosphorus:.00005},deadC:.03,deadN:.003,deadP:.0003,resources:{co2:1,labileC:0,ammonium:0,nitrate:0,phosphate:0,oxygen:arm==='noOxygen'?0:1},guilds:arm==='noMicrobes'?{}:{decomposer:{active:.01,dormant:0}}};
+            const initial=totals(s),dt=1/n;const samples=[];let err=0,uptakeN=0,uptakeP=0,growth=0,oxygenUsed=0,microbialGrowth=0;
+            for(let i=0;i<n;i++){
+              const m=arm==='dry'?0:1;
+              if(order!=='after')s=necromassStep(s,{dt:order==='split'?dt/2:dt,moisture:m}).state;
+              const o=s.resources.oxygen;
+              const v=autonomousSurvivalStep(s,{dt,environmentStress:1-m,forecastHorizon:1/12});s=v.state;
+              const u={ammonium:.001*m*dt,nitrate:0,phosphate:.0001*m*dt};
+              const z=growthBudgetStep(s,{dt,maintenance:v.maintenance,maxGrowthRate:m,plantUptake:u,uptakeCosts:{ammonium:1,phosphate:1},plantMaintenanceReserve:.1*s.plant.carbon*dt});
+              s=z.state;oxygenUsed+=o-s.resources.oxygen;microbialGrowth+=z.growth.decomposer??0;assert.ok(s.resources.oxygen>=0&&Math.abs((arm==='noOxygen'?0:1)-s.resources.oxygen-oxygenUsed)<1e-12);uptakeN+=z.uptake.ammonium;uptakeP+=z.uptake.phosphate;
+              if(order!=='before')s=necromassStep(s,{dt:order==='split'?dt/2:dt,moisture:m}).state;
+              const b=plantSurvivalStep(s,{dt});s=b.state;growth+=b.growth;
+              err=Math.max(err,...totals(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok(err<1e-12);
+              if((i+1)%(n/12)===0)samples.push({month:12*(i+1)/n,active:s.guilds.decomposer.active,dormant:s.guilds.decomposer.dormant,labile:s.resources.labileC,stress:v.stress.decomposer,unmet:v.maintenance.find(x=>x.id==='decomposer:active').unmet,oxygen:s.resources.oxygen});
+              if(performance.now()-start>20000){console.log(JSON.stringify({stopped:true,n,order,i,err,s,samples,memory:process.memoryUsage()}));throw Error('budget');}
+            }
+            if(arm==='wet')assert.ok(uptakeN>0&&uptakeP>0&&growth>0&&microbialGrowth>0&&oxygenUsed>0);
+            if(arm==='noOxygen')assert.equal(microbialGrowth,0);
+            if(arm==='noMicrobes')assert.equal(microbialGrowth,0);
+            console.log(JSON.stringify({a08e:arm,n,order,samples,err,uptakeN,uptakeP,growth,microbialGrowth,oxygenUsed,s,elapsedMs:performance.now()-start}));
+          }
+          JS

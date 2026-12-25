@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A08d CI成功・結果保存。次A08e反応順序・資源枯渇診断。A09保留。**
+**現行：A08e分解反応順序診断実装済、CI待ち。A09保留。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -360,3 +360,6 @@ A08d最小再現診断実装。A08b湿潤1年を固定、192/768/3072/12288刻�
 
 
 A08d CI51725471337成功、原データ evaluation/dawn-parameter-lab-v1/results/a08d-convergence-51725471337.json。8条件、CNP最大9.747758156208874e-13。年末 [{"n":192,"h":0.08333333333333333,"active":0.010579087724147692,"dormant":0.009548085114613138},{"n":192,"h":0.020833333333333332,"active":0.01834905945539479,"dormant":0.0017770922661148626},{"n":768,"h":0.08333333333333333,"active":0.0071604033970516495,"dormant":0.012962780994720792},{"n":768,"h":0.020833333333333332,"active":0.010643910755425619,"dormant":0.009527290273471668},{"n":3072,"h":0.08333333333333333,"active":0.0063484896880855474,"dormant":0.013759069177978873},{"n":3072,"h":0.020833333333333332,"active":0.007187553649518913,"dormant":0.012939129216750243},{"n":12288,"h":0.08333333333333333,"active":0.0061694148287598834,"dormant":0.01393350687265352},{"n":12288,"h":0.020833333333333332,"active":0.00639093816073689,"dormant":0.013719211331059586}]。予報期間は感度のみ。次A08e既存維持・成長の反応順序と可溶C枯渇時の予報stress・維持不足の刻み依存を最小対照で診断、A09保留。
+
+
+A08e実装：A08d湿潤1年・予報1/12年固定、192/768/3072/12288刻み×分解先行/後行/半刻み前後分割の12条件。維持・成長の順は固定、分解総時間dt、既存核非変更。月次活性/休眠・可溶C・stress・維持不足、CNP・酸素台帳。各方式の細刻み基準および方式間差を比較、5%暫定、粗刻み改善だけで採用しない。10秒予算20秒停止25秒外部。A09保留、CI待ち。
