@@ -627,3 +627,6 @@ EC-07chem-16d-2 contract: neutral urea hydrolysis CO(NH2)2 + H2O -> 2 NH3 + CO2.
 
 
 EC-07chem-16d-3: added opt-in ureaHydrolysisChemistryStep to existing dawn-lab-urea.mjs; legacy function unchanged. Same rate and finite water constraint, exact molecular ratios, neutral NH3/CO2, reactedWater diagnostic only. No speciation or energy coupling. Next 16d-4 local tests; current numerical results pending. Spatial gate paused.
+
+
+EC-07chem-16d-4: added 144 deterministic local hydrolysis cases, urea 0/.25/1/3 mol, water 0/.1/1/4 mol, dt 0/.1/1, activity 0/.5/1. C/N/H/O closure, exact extent, nonnegative, unchanged input, diagnostic water excluded from stocks, zero flux, invalid inputs and legacy rounded regression. Dedicated CI 3s target/6s timeout. Results pending; next 16d-5 after verification. No production coupling.
