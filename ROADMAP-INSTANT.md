@@ -253,3 +253,6 @@ EC-07chem-16b: base `6ef1f2376d08fa7140235ccb7c64b3b75446011f`, 16a index [51763
 
 
 EC-07chem-16c micro-stages (user requested Instant): 16b all 13 CI success, including 51764221871. Split 16c into 1 reuse audit, 2 stoichiometry/unit/boundary contract, 3 opt-in reaction kernel, 4 finite substrate and atom/charge/nonnegative local tests, 5 limited nitrification coupling, 6 CI verification and evidence. One micro-stage per turn; no spatial expansion, legacy controls unchanged, 3s target/4.5s diagnostic/6s stop. Next 16c-1. No numerical changes in this planning commit.
+
+
+EC-07chem-16c-1 reuse audit: base 72204dc, index CI51765439843 success. Catalog search denitrif/nitrogen/maintenance found dawn-lab-denitrifiers.mjs (blob f45ec92f): moisture and O2 inhibition, finite nitrate/labileC, growth/death, CNP closure, rounded 15/14 C/N; maintenancePathways (738b5413) denitrifier labileC/nitrate to co2/n2; nitrogenSpeciesStep (d3b9a348) N-only nitrate to atmosphere; allocateResources (ff5a70b8) coupled finite inputs. Reuse existing kinetics and allocation; add opt-in explicit CH2O chemistry only, do not apply both legacy and new debits. Water and acid equivalents absent in legacy. Historical denitrifier CI not independently verified in this stage. Next 16c-2 exact mol/kg and prescribed proton boundary contract; no numerical changes, spatial gate paused.
