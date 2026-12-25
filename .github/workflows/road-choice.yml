@@ -1,0 +1,17 @@
+name: ROAD-02c autonomous choice
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/road-choice*'
+      - '.github/workflows/road-choice.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/road-choice-test.mjs
