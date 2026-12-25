@@ -1,0 +1,47 @@
+name: EC-06c2 phosphorus return
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-phosphorus.yml'
+      - 'engine/src/models/dawn-lab-phosphorus.mjs'
+      - 'engine/src/models/dawn-lab-ec-return.mjs'
+      - 'engine/src/models/dawn-lab-microbial-growth-budget.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {phosphorusStep} from './engine/src/models/dawn-lab-phosphorus.mjs';
+          import {returnEC} from './engine/src/models/dawn-lab-ec-return.mjs';
+          import {growthBudgetStep} from './engine/src/models/dawn-lab-microbial-growth-budget.mjs';
+          const start=performance.now(),dt=1/192,rows=[];
+          for(const enabled of [false,true])for(const arm of ['none','sorption','desorption','weathering','all']){
+            let s={resources:{co2:0,labileC:.1,oxygen:1,ammonium:.01,nitrate:0,phosphate:0},plant:{reserveC:.05,nitrogen:0,phosphorus:0},guilds:{decomposer:{active:.001,dormant:0}}};
+            let ec={capacity:1,waste:{},product:{phosphate:.002}},mineral=.01,sorbed=.003,maxErr=0,adsorbed=0,released=0,weathered=0,uptake=0;
+            const total=()=>s.resources.phosphate+s.plant.phosphorus+.01*(s.guilds.decomposer.active+s.guilds.decomposer.dormant)+ec.product.phosphate+mineral+sorbed;
+            const initial=total();
+            for(let i=0;i<192;i++){
+              const r=returnEC(s.resources,ec,{dt,strength:enabled?1:0,rules:{phosphate:{threshold:.002,width:.002,rate:4,ceiling:.004}}});
+              ec=r.ec;s={...s,resources:r.resources};
+              const z=phosphorusStep({mineral,sorbed,dissolved:s.resources.phosphate,organic:0},{dt,capacity:.1,sorption:['sorption','all'].includes(arm)?2:0,desorption:['desorption','all'].includes(arm)?.1:0,weathering:['weathering','all'].includes(arm)?.001:0});
+              mineral=z.state.mineral;sorbed=z.state.sorbed;s.resources.phosphate=z.state.dissolved;
+              adsorbed+=z.flux.adsorbed;released+=z.flux.released;weathered+=z.flux.weathered;
+              const g=growthBudgetStep(s,{dt,maintenance:[{id:'decomposer:active',unmet:0}],maxGrowthRate:1,plantUptake:{ammonium:.02*dt,nitrate:0,phosphate:.004*dt},uptakeCosts:{ammonium:1,nitrate:1,phosphate:1},plantOxygenCoupling:true});
+              s=g.state;uptake+=g.uptake.phosphate;
+              maxErr=Math.max(maxErr,Math.abs(total()-initial));assert.ok(maxErr<1e-10);
+              assert.ok([mineral,sorbed,...Object.values(s.resources),...Object.values(s.plant),...Object.values(ec.product)].every(v=>Number.isFinite(v)&&v>=0));
+              if(performance.now()-start>4500)throw Error('budget diagnostic: '+JSON.stringify({arm,i,maxErr}));
+            }
+            assert.equal(released>0,['desorption','all'].includes(arm));assert.equal(weathered>0,['weathering','all'].includes(arm));
+            if(enabled)assert.ok(uptake>0);
+            rows.push({enabled,arm,adsorbed,released,weathered,uptake,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
