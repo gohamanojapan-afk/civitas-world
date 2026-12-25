@@ -430,3 +430,6 @@ EC-07chem-16d-14g (7/10 provisional): isolated opt-in [biomassPrecursorTransferS
 
 
 EC-07chem-16d-14h: extended local JS grid 256 cases and 31 invalid-input cases passed; max mixed-unit residual 1.3375464796565658e-14. Intact phosphate charge states -1/-2/-3 conserved by identical species transfer; no claim of pH calibration. Null and exact transfer checked. Base fb4b823a1eed3894d966380ff652392423bed424; prior integrity CI 51866084988 success. Dedicated CI pending; next verify CI then 14i staged ownership. No production changes; Pages unverified.
+
+
+EC-07chem-16d-14i (9/10 provisional): staged ownership regression registered at scripts/test-chemistry-staged-ownership.mjs. Base 89d467c42ee09dafd3c0c89b81c7a5156567063e; 14h dedicated CI 51866249072 and integrity 51866249095 success. Reuse existing skeleton, assimilation and precursor kernels by direct imports; no new model. Deterministic 243 cases: fuel/N/work/P limitation and NH4/NH3/mixed, stagewise C/H/O/N/P and charge ledger, work debit once, water/fuel/skeleton unchanged on transfer, nonnegative. Identical phosphate species charge cancels; acid diagnostic not extra proton stock. Prior isolated JS 243 passed max 4.44e-16; actual module CI pending. Tolerance 1e-10, target 3s, diagnosis 4.5s, stop 6s. Next confirm CI then 14j evaluation. Production unchanged, Pages unverified.

@@ -1,0 +1,18 @@
+name: Chemistry staged ownership
+on:
+  push:
+    paths:
+      - 'scripts/test-chemistry-staged-ownership.mjs'
+      - 'engine/src/models/dawn-lab-*.mjs'
+      - '.github/workflows/chemistry-staged-ownership.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 6s node scripts/test-chemistry-staged-ownership.mjs
