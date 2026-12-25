@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12m 電子分配実装 → 16d-12n）
+## 現行最優先再開位置（EC-07chem-16d-12n 配分試験 → 16d-12o）
+
+EC-07chem-16d-12n: base 0f6db89fc3b766ca21a6077d4c1a4a8a833dd39d; added reservation fixture and dedicated CI, 729 factorial + 3 analytical/zero cases, 732 total. Finite stocks, coupled ratios, residual, bottleneck, immutable inputs, equal/weighted allocation, zero and invalid inputs. 1e-10 tolerance, 3s target/6s stop. No local execution claimed. Next 12o CI evidence, then reserved execution and merge. No production coupling.
+
+### 12m 実装履歴
 
 EC-07chem-16d-12m: base 834c36d78b46c5f3e38950bee4e5197aeaa6850f; added [sharedElectronAllocation](engine/src/models/dawn-lab-shared-electron-allocation.mjs) reservation-only kernel reusing allocateResources, equal default weights, finite O2/nitrate/N2/electron/H-ion/work stocks, explicit positive work costs. No physical stock mutation, product generation or energy credit. Next 12n local reservation tests, then separate reserved half-reaction execution and merge. No local execution or production coupling claimed. Hierarchical progress reporting required by WORK-INSTRUCTIONS; detailed denominator remains open.
 

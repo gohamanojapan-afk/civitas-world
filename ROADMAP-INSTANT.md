@@ -343,3 +343,6 @@ EC-07chem-16d-12l: oxygen CI [51804874046/job160156286396](https://github.com/go
 
 
 EC-07chem-16d-12m: base 834c36d78b46c5f3e38950bee4e5197aeaa6850f; added [sharedElectronAllocation](engine/src/models/dawn-lab-shared-electron-allocation.mjs) reservation-only kernel reusing allocateResources, equal default weights, finite O2/nitrate/N2/electron/H-ion/work stocks, explicit positive work costs. No physical stock mutation, product generation or energy credit. Next 12n local reservation tests, then separate reserved half-reaction execution and merge. No local execution or production coupling claimed. Hierarchical progress reporting required by WORK-INSTRUCTIONS; detailed denominator remains open.
+
+
+EC-07chem-16d-12n: base 0f6db89fc3b766ca21a6077d4c1a4a8a833dd39d; added reservation fixture and dedicated CI, 729 factorial + 3 analytical/zero cases, 732 total. Finite stocks, coupled ratios, residual, bottleneck, immutable inputs, equal/weighted allocation, zero and invalid inputs. 1e-10 tolerance, 3s target/6s stop. No local execution claimed. Next 12o CI evidence, then reserved execution and merge. No production coupling.
