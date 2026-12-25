@@ -1,0 +1,20 @@
+name: Shared drinking local
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-carbon-oxidation.mjs'
+      - 'engine/src/models/dawn-lab-ec-processing.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+      - 'evaluation/dawn-parameter-lab-v1/shared-drinking-local.mjs'
+      - '.github/workflows/shared-drinking-local.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 6s node evaluation/dawn-parameter-lab-v1/shared-drinking-local.mjs
