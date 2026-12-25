@@ -288,3 +288,17 @@ MIC-CNP検索、necromassStep（固定分解者活性、CNP加水分解、呼吸
 
 ## A05 単体保存則合格・収束課題
 CI51717732108、索引51717731910、Pages51717730092成功。原データ evaluation/dawn-parameter-lab-v1/results/a05-decomposition-51717732108.json。全12条件20.179ms、最大残差3.164e-15（各台帳単位別）。湿潤加水分解C0.9999546、乾燥/分解者なし0。Cのみ微生物384刻み干ばつ年7生体0.02422→年10 0.24724、通常年10 0.04732kgC/m²。干ばつ年10 detritus96/384=0.0494283/0.0432979、細刻み基準14.16%差で暫定5%未達。酸素接続消費0.6188134kg、遮断/空0。保存則合格と時間収束未達を区別。Cのみ対照の収束課題を残し、正式CNP分解核の選定はA06で既存詳細候補を照合、統合採用前に収束再検証。水・酸素・CNP連成未検証。数理核変更なし。次A06接続契約設計、未達を消去しない。
+
+## A06 接続契約調査（2026-12-25）
+A05保存版索引51717952530・Pages51717951308成功。HYD-LOCAL/PLANT-CNP/MIC-CNP既存核を照合。A06は設計のみ。
+| 台帳 | 唯一の所有候補・単位 | 接続制約 |
+|---|---|---|
+| 水 | refinedSoilWaterStep surface/soil/ground mm | rain mm/年、外部入力/蒸発/ET/out/runoff mm、浸透・排水内部移送。面積A m²で mm×A/1000=m³。rootWaterStepとの二重蒸散禁止 |
+| 植物 | cohort plants/seeds の明示CNP kg元素/m² | carbon/reserveC/supportC/rootC/nitrogen/phosphorus。generationStepのみ世代移送・種子・老化死 |
+| 土壌有機物 | deadC/N/P、resources.labileC | necromassStepのみ加水分解、呼吸は後段。C-only microbialCycleStepは対照で同時使用禁止 |
+| 無機栄養 | resources.n2/ammonium/nitrite/nitrate/phosphate | growthBudgetStep/strategyCompetitionStepの既存同時配分候補、別rootCarbonStepの独立吸収禁止 |
+| 大気C | resources.co2（局所有限C） | 固定と呼吸を同一台帳に戻す。外部交換は明示 |
+| 微生物 | guilds active/dormant kgC/m²、N=.1C/P=.01C | autonomousSurvivalStep→growthBudgetStep（strategyCompetitionStep内部呼出しなら重複禁止） |
+| 酸素 | resources.oxygen と有限外部air候補 | kgO2/m² と coupledOxygenStep kgO2の面積換算。交換と反応消費を別台帳、酸素元素閉合とは区別 |
+乾物モデルregenerationStep/integratedPlantStepはkgDM/ha・kgN/haであり元素CNPの変換係数未確定、独立対照のみ。kg元素/m²×A=kg元素。年刻み、同一初期状態、外部入力/流出を明示、非負・水/CNP残差・主要量5%暫定。
+重大な非互換：rootCarbonStepはplant*nRatio/pRatioの暗黙固定組成だがgenerationStepは種子生成時に親の明示N/Pを減らす。単純adapterで固定比へ戻すと元素を生成/消失させる。rootCarbonStepはA03対照に留める。既存strategyCompetitionStepは明示CNP、微生物成長と植物吸収を同時配分しplantSurvivalStepも内部実行するため有力候補。既存plant-generation.ymlの40年統合順序を優先調査し、layeredCanopyStep・光固定・rootWaterStepの契約と水単位、有限酸素反応の整合を次A06aで確認する。暫定反応順序：水→光/固定→加水分解→微生物維持→競合成長/植物維持→世代交代（旧fixture順序照合まで確定しない）。A05 C対照の14.16%差、旧MIC-CNP収束・回復未達を保持。A06未合格、A07開始禁止。A06aは既存統合fixtureの契約確認と最小回帰設計のみ、数式変更なし。
