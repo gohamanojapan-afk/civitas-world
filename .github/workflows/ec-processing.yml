@@ -1,0 +1,39 @@
+name: EC-04c processing pulse
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-ec-processing.mjs'
+      - '.github/workflows/ec-processing.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 3s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {processEC,allocateECWork,oxidation} from './engine/src/models/dawn-lab-ec-processing.mjs';
+          const start=performance.now(),rows=[];
+          for(const oxygen of [0,.01,4])for(const strength of [0,.5,1]){
+            const z=processEC({oxygen},{capacity:2,waste:{labileC:1},product:{}},{dt:1,strength});
+            assert.ok(Math.abs(z.ec.waste.labileC+z.ec.product.co2-1)<1e-12);
+            assert.ok(Math.abs(oxygen-z.resources.oxygen-z.oxygen)<1e-12);
+            assert.ok(Math.abs(z.oxygen-z.carbon*oxidation.oxygenPerC)<1e-12);
+            assert.ok(z.energy.available<=z.energy.released&&z.energy.dissipated===z.energy.released);
+            if(!oxygen||!strength)assert.equal(z.carbon,0);
+            rows.push({oxygen,strength,carbon:z.carbon,energy:z.energy});
+          }
+          const req=[{id:'a',demand:{energy:100,x:1}},{id:'b',demand:{energy:300,x:1}}];
+          const a=allocateECWork({x:2},req,200);
+          assert.deepEqual(a,allocateECWork({x:2},req.slice().reverse(),200));
+          assert.deepEqual(a.allocations.map(x=>x.used.energy),[50,150]);
+          assert.equal(allocateECWork({x:2},req,0).allocations[0].fraction,0);
+          assert.equal(allocateECWork({x:0},req,200).allocations[0].fraction,0);
+          const elapsed=performance.now()-start;assert.ok(elapsed<2000);
+          console.log(JSON.stringify({ecProcessing:rows,syntheticAllocation:a,elapsed}));
+          JS
