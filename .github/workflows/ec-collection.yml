@@ -1,0 +1,31 @@
+name: EC-04b collection pulse
+on:
+  push:
+    paths:
+      - 'engine/src/models/dawn-lab-ec-collection.mjs'
+      - '.github/workflows/ec-collection.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 3s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {collectEC} from './engine/src/models/dawn-lab-ec-collection.mjs';
+          const start=performance.now(),rules={labileC:{floor:.01,threshold:.1,width:.01,rate:4}};
+          const run=(x,capacity=2,strength=1,dt=.1)=>collectEC({labileC:x,co2:1,oxygen:1,ammonium:.1,nitrate:.1,phosphate:.1},{capacity,waste:{},product:{}},{dt,strength,rules});
+          const rows=[0,.01,.02,.1,.5].map(x=>{const z=run(x);assert.ok(Math.abs(x-z.resources.labileC-(z.ec.waste.labileC??0))<1e-12);assert.ok(z.resources.labileC>=0);return {x,q:z.collected.labileC};});
+          assert.equal(rows[0].q,0);assert.equal(rows[1].q,0);assert.ok(rows[2].q<.00001&&rows[4].q>.1);
+          assert.equal(run(.5,0).collected.labileC,0);assert.equal(run(.5,2,0).collected.labileC,0);assert.ok(run(.5,.01).collected.labileC<=.01);
+          assert.throws(()=>collectEC({foo:1},{capacity:1,waste:{},product:{}},{dt:1,rules:{foo:rules.labileC}}));
+          const full=collectEC({labileC:1},{capacity:1,waste:{},product:{co2:1}},{dt:1,rules});assert.equal(full.collected.labileC,0);
+          const integrate=n=>{let resources={labileC:.5},ec={capacity:2,waste:{},product:{}};for(let i=0;i<n;i++)({resources,ec}=collectEC(resources,ec,{dt:1/n,rules}));return resources.labileC;};
+          const convergence=[64,128,256].map(integrate);assert.ok(Math.abs(convergence[2]-convergence[1])<Math.abs(convergence[1]-convergence[0]));
+          const elapsed=performance.now()-start;assert.ok(elapsed<2000);console.log(JSON.stringify({ecCollection:rows,convergence,elapsed}));
+          JS
