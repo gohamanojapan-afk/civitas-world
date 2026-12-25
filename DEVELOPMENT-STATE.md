@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-11c CI保存 → 16d-11d）
+## 現行最優先再開位置（EC-07chem-16d-12b 統合条件記録 → 16d-12c）
+
+EC-07chem-16d-12b: base `81eaa6ac427662c9927b19f24917db9452a0b3e5`. Numerical engine CI [51797391040](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51797391040) completed success; specific legacy nitrate uptake assertions not independently confirmed from logs. Integrated browser 51797391098, Pages 51797704300, health 51797895061 success; latest index 51797706624 cancelled, cause unverified (prior index 51797561951 success). Fixation and nitrate reduction local chemistry gates passed; production/spatial integration NOT approved. Remaining gates: explicit electron donor oxidation and shared reducing-equivalent ownership; proton/buffer boundary and water ledger ownership; calibrated energy/ATP or explicitly provisional finite work; separate reduced mineral N to organic N incorporation; replace rather than duplicate legacy nitrate credit; explicit legacy uptake regression; one-compartment coupled conservation before 2–5, 25, 457 tiles and 19/133 fixed C/F spatial controls. Reuse existing models before adding kinetics. Next 16d-12c audit existing donor oxidation and organic incorporation models, identify reusable contracts; no numerical changes in this record.
+
+### 11c CI履歴
 
 EC-07chem-16d-11c — dedicated CI evidence, tested commit `7a984fe91dff5f76af2e0ecf9e4767b7b7619d4d`: [51797562020/job 160132999929](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51797562020/job/160132999929), 245 cases passed, maxResidual 1.7763568394002505e-15, elapsedMs 17.535858000000005, heapBytes 5069152. Index 51797561951 and Pages 51797559337 success. Prior implementation commit 5de211d291d329feba14bbcee13d4f13a7d85aaa integrated browser CI51797391098 success; numerical engine CI51797391040 still in progress. Local acceptance met; legacy regression gate not yet confirmed. No production coupling, donor oxidation, ATP calibration, organic N incorporation or spatial validation claimed. Documentation only. Next 16d-11d confirm numerical engine CI and explicit legacy nitrate uptake regression coverage; then 16d-12 integration readiness audit.
 
