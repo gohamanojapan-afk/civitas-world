@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-12p 反応接続設計 → 16d-12q）
+## 現行最優先再開位置（EC-07chem-16d-12q 反応接続実装 → 16d-12r）
+
+EC-07chem-16d-12q: added engine/src/models/dawn-lab-shared-acceptor-chemistry.mjs using existing reservation and three half-reaction kernels; private zero product ledgers, actual consumption merged once, no work credit, no product reuse. NH4/NH3 boundary distinction retained via returned extents; combined ammoniacalN is elemental N only. Absolute 1e-10 guard for roundoff; coupled closure and scale sensitivity not yet tested. Next 12r dedicated coupled fixture/CI. No production integration. Hierarchy denominators unaudited.
+
+### 12p 設計履歴
 
 EC-07chem-16d-12p: dedicated reservation CI [51860297542](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51860297542), job160333468168, tested 0485110dd9f8f7a612b16b175ba60185d8c293af, 732/732, maxResidual 7.105427357601002e-15, elapsedMs 20.19593, heapBytes 5504976; index51860297566 and Pages51860295457 success. Execution contract: snapshot shared physical stocks and products, reserve using sharedElectronAllocation, execute each existing kernel with its reserved reactant/electron/H-ion/work stocks and zero local product/acid ledgers; use allocated extent as demand (convert nitrate and fixation to kg N). Merge only actual consumption and product increments into original state once; unused reservation stays in original stock. Oxygen kernel gets no work credit; nitrate and fixation use explicit provisional costs. Do not subtract reservation separately. Validate all actual consumption <= reservation within 1e-10, reject invalid or nonfinite state, preserve immutable input and signed acid ledger, no same-stage product reuse. Fixation product boundary retains existing NH3-equivalent convention; nitrate NH4+ boundary distinct for charge accounting. Next 12q execution wrapper implementation, then 12r coupled local tests; no production integration. Hierarchy denominators not yet audited.
 
