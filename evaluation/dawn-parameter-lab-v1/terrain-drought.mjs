@@ -7,7 +7,9 @@ const base={escapeScale:.0003,refugeFraction:.5,switchScale:2,carrionHalfSaturat
 const step=prepareLocalStepper(dt,[.2,.6],base),warm=initialLocal();
 for(let i=0;i<100*n;i++){step(warm,Math.floor(i/n)%5===0&&i%n>=n/2?0:1);if(performance.now()-start>12000)throw Error('warm budget');}
 const ts=elevation.map(()=>structuredClone(warm)),edges=[];
-for(let i=0;i<25;i++)for(const j of [i%5<4?i+1:-1,i+5<25?i+5:-1])if(j>=0)for(const [u,v] of [[i,j],[j,i]])edges.push({u,v,m:0,flow:[0,0,0]});
+const hex=Array.from({length:25},(_,i)=>({q:i%5,r:Math.floor(i/5)}));
+for(let i=0;i<25;i++){const {q,r}=hex[i];for(const [dq,dr] of [[1,0],[0,1],[-1,1]]){const x=q+dq,y=r+dr;if(x>=0&&x<5&&y>=0&&y<5)for(const [u,v] of [[i,y*5+x],[y*5+x,i]])edges.push({u,v,m:0,flow:[0,0,0]});}}
+assert.equal(edges.length,112);
 const totals=()=>ts.reduce((a,s)=>localTotals(s).map((x,j)=>a[j]+x/25),[0,0,0]),before=totals(),series=[];let max=0,warn=false;
 function snapshot(year){series.push({year,tiles:ts.map(s=>[s.plants.p.carbon,...guilds.map(g=>s[g].body)]),edges:edges.map(e=>[e.u,e.v,e.m,...e.flow])});for(const e of edges)e.flow.fill(0);}
 snapshot(0);
@@ -24,4 +26,4 @@ for(let i=0;i<n*years;i++){
  if((i+1)%n===0)snapshot((i+1)/n);
  const elapsed=performance.now()-t;if(elapsed>forecast*1.5&&!warn){warn=true;console.log({warning:elapsed,forecast});}if(elapsed>forecast*2||performance.now()-start>12000){console.error({i,max,series});throw Error('budget');}
 }
-console.log(JSON.stringify({mode,n,elevation,dry,river,series,max,ms:performance.now()-start}));
+console.log(JSON.stringify({mode,n,hex,centerSpacingKm:10,elevation,dry,river,series,max,ms:performance.now()-start}));
