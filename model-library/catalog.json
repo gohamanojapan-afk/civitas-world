@@ -359,7 +359,7 @@
     {
       "id": "EC-RECYCLE",
       "title": "EC回収・反応・資源/仕事配分",
-      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation carbon oxidation respiration metabolic water carbohydrate ATP heat photosynthesis",
+      "tags": "EC environment conditioner waste recycling 老廃物 回収 処理 浄化 返却 化学エネルギー sigmoid redox rock nitrogen phosphorus allocation carbon oxidation respiration metabolic water carbohydrate ATP heat photosynthesis nitrification ammonium nitrite nitrate acid-equivalent proton 硝化",
       "models": [
         "engine/src/models/dawn-lab-environment-conditioner.mjs",
         "engine/src/models/dawn-lab-resource-allocation.mjs",
@@ -379,14 +379,19 @@
         "engine/src/models/dawn-lab-ec-collection.mjs",
         "engine/src/models/dawn-lab-ec-processing.mjs",
         "engine/src/models/dawn-lab-ec-return.mjs",
-        "engine/src/models/dawn-lab-carbon-oxidation.mjs"
+        "engine/src/models/dawn-lab-carbon-oxidation.mjs",
+        "engine/src/models/dawn-lab-nitrification-chemistry.mjs",
+        "engine/src/models/dawn-lab-microbial-maintenance-pathways.mjs",
+        "engine/src/models/dawn-lab-microbial-maintenance-community.mjs",
+        "engine/src/models/dawn-lab-nitrifiers.mjs"
       ],
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
         "evaluation/dawn-parameter-lab-v1/rock-anaerobic-test.mjs",
         "evaluation/dawn-parameter-lab-v1/rock-recycling-test.mjs",
         "evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs",
-        "evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs"
+        "evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs",
+        "evaluation/dawn-parameter-lab-v1/nitrification-chemistry-local.mjs"
       ],
       "runs": [
         {
@@ -412,10 +417,18 @@
           "conclusion": "success",
           "head_sha": "d071d1059bf12496711d505b2ac10202841c063e",
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51738092004"
+        },
+        {
+          "id": 51487375369,
+          "name": "Microbial maintenance pathways",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "ece25d84427f961568b87e4ddefd5074f832292c",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51487375369"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending.",
-      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending."
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged.",
+      "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending. Nitrification local only; buffer/pH, energy and physical water integration pending."
     },
     {
       "id": "EC-RETURN",
@@ -914,6 +927,7 @@
       "engine/src/models/dawn-lab-bounded-lateral.mjs",
       "engine/src/models/dawn-lab-canopy-light.mjs",
       "engine/src/models/dawn-lab-capillary.mjs",
+      "engine/src/models/dawn-lab-carbon-oxidation.mjs",
       "engine/src/models/dawn-lab-coupled-nutrients.mjs",
       "engine/src/models/dawn-lab-coupled-water.mjs",
       "engine/src/models/dawn-lab-decomposer.mjs",
@@ -962,6 +976,7 @@
       "engine/src/models/dawn-lab-microbial-survival-community.mjs",
       "engine/src/models/dawn-lab-microbial-survival-fixation.mjs",
       "engine/src/models/dawn-lab-mixed-forage.mjs",
+      "engine/src/models/dawn-lab-nitrification-chemistry.mjs",
       "engine/src/models/dawn-lab-nitrifiers.mjs",
       "engine/src/models/dawn-lab-nitrogen-fixation.mjs",
       "engine/src/models/dawn-lab-nitrogen-species.mjs",
@@ -1092,8 +1107,7 @@
       "engine/src/models/urban-dynamics.mjs",
       "engine/src/models/urban-economic-profile.mjs",
       "engine/src/models/value-contract.mjs",
-      "engine/src/models/worker-day-budget.mjs",
-      "engine/src/models/dawn-lab-carbon-oxidation.mjs"
+      "engine/src/models/worker-day-budget.mjs"
     ],
     "experiment": [
       "evaluation/dawn-parameter-lab-v1/basin-network.mjs",
@@ -1101,6 +1115,7 @@
       "evaluation/dawn-parameter-lab-v1/capillary-drought.mjs",
       "evaluation/dawn-parameter-lab-v1/capillary-refinement.mjs",
       "evaluation/dawn-parameter-lab-v1/capillary-seasonal.mjs",
+      "evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs",
       "evaluation/dawn-parameter-lab-v1/compare-history-y6.mjs",
       "evaluation/dawn-parameter-lab-v1/coupled-water-cycle.mjs",
       "evaluation/dawn-parameter-lab-v1/coupled-water-refinement.mjs",
@@ -1115,6 +1130,7 @@
       "evaluation/dawn-parameter-lab-v1/distributed-network.mjs",
       "evaluation/dawn-parameter-lab-v1/diverse-vegetation-map.mjs",
       "evaluation/dawn-parameter-lab-v1/ec-bio-uptake.mjs",
+      "evaluation/dawn-parameter-lab-v1/ec-wind-particle-p.mjs",
       "evaluation/dawn-parameter-lab-v1/ecosystem-map.mjs",
       "evaluation/dawn-parameter-lab-v1/equilibrium-dashboard.mjs",
       "evaluation/dawn-parameter-lab-v1/equilibrium-diagnostics.mjs",
@@ -1177,6 +1193,7 @@
       "evaluation/dawn-parameter-lab-v1/microbial-refugia-diagnostic.mjs",
       "evaluation/dawn-parameter-lab-v1/microbial-transport-diagnostic.mjs",
       "evaluation/dawn-parameter-lab-v1/mod17-decode.py",
+      "evaluation/dawn-parameter-lab-v1/nitrification-chemistry-local.mjs",
       "evaluation/dawn-parameter-lab-v1/partitioned-basin.mjs",
       "evaluation/dawn-parameter-lab-v1/plant-competition-real.mjs",
       "evaluation/dawn-parameter-lab-v1/plant-decomposer-cycle.mjs",
@@ -1257,8 +1274,7 @@
       "evaluation/dawn-parameter-lab-v1/vegetation-map.mjs",
       "evaluation/dawn-parameter-lab-v1/vegetation-observation-audit.mjs",
       "evaluation/dawn-parameter-lab-v1/water-compartment-intervention.mjs",
-      "evaluation/dawn-parameter-lab-v1/water-routing.mjs",
-      "evaluation/dawn-parameter-lab-v1/carbon-oxidation-local.mjs"
+      "evaluation/dawn-parameter-lab-v1/water-routing.mjs"
     ],
     "test": [
       "codex/tests/authority-decision-laws.test.mjs",
@@ -1765,6 +1781,7 @@
       ".github/workflows/basin-wind-infiltration.yml",
       ".github/workflows/build-earth.yml",
       ".github/workflows/build-maps.yml",
+      ".github/workflows/carbon-oxidation-local.yml",
       ".github/workflows/codex.yml",
       ".github/workflows/commodity-market.yml",
       ".github/workflows/corridor-commerce.yml",
@@ -1918,6 +1935,7 @@
       ".github/workflows/microbial-survival-fixation.yml",
       ".github/workflows/model-library.yml",
       ".github/workflows/nile-coupled-regression.yml",
+      ".github/workflows/nitrification-chemistry-local.yml",
       ".github/workflows/nitrifiers.yml",
       ".github/workflows/nitrogen-fixation.yml",
       ".github/workflows/nitrogen-species.yml",
@@ -2008,12 +2026,13 @@
       ".github/workflows/vegetation-seed-bank.yml",
       ".github/workflows/vegetation-storage.yml",
       ".github/workflows/vegetation-tolerance.yml",
-      ".github/workflows/wet-history-y6.yml",
-      ".github/workflows/carbon-oxidation-local.yml"
+      ".github/workflows/wet-history-y6.yml"
     ],
     "evidence": [
       "AGENTS.md",
       "ARCHITECTURE.md",
+      "CHEMISTRY-AUDIT.md",
+      "CHEMISTRY-CONTRACT.md",
       "DEVELOPMENT-KNOWLEDGE.md",
       "DEVELOPMENT-STATE.md",
       "MODEL-LIBRARY.md",
