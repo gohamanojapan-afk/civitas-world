@@ -3,7 +3,7 @@ import {guilds} from './dawn-lab-local-migration.mjs';
 export function boundaryDistance(width,reach){const span=Math.min(width,reach);return {fraction:span/width,mean:span/2};}
 // Equal-area cells; density units kg/m². Instant crossing is ordinary activity,
 // not a fasting transit. Extra cost is charged only beyond routine travel.
-export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,costPerKm=.001,mode=0,integrated=false,physicalCost=false,resourceBias=0,wet=null,matchedBudget=false,resourceMemory=null,observationYears=0}={}){
+export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,costPerKm=.001,mode=0,integrated=false,physicalCost=false,resourceBias=0,wet=null,matchedBudget=false,resourceMemory=null,observationYears=0,region=null,regionalFlux=null}={}){
  const dist=boundaryDistance(width,reach),rate=D/(width*width),moves=[],out=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,0])));
  let foods=resourceBias>0&&wet?ts.map((s,k)=>({grazer:wet[k]*s.plants.p.carbon/(s.plants.p.carbon+.001),predator:s.grazer.body/(s.grazer.body+.0001)+s.carcass[0]/(s.carcass[0]+.0001),scavenger:s.carcass[0]/(s.carcass[0]+.00001)})):null;
  if(foods&&resourceMemory&&observationYears>0){if(!resourceMemory.scores)resourceMemory.scores=foods;else{const alpha=-Math.expm1(-dt/observationYears);for(let i=0;i<foods.length;i++)for(const g of guilds)resourceMemory.scores[i][g]+=alpha*(foods[i][g]-resourceMemory.scores[i][g]);}foods=resourceMemory.scores;}
@@ -19,7 +19,7 @@ export function boundaryMove(ts,edges,dt,{width=69,D=952.2,reach=10,routine=5,co
  const delta=ts.map(()=>Object.fromEntries(guilds.map(g=>[g,[0,0]]))),log={depart:0,cost:0,hunt:0,predatorDepart:0};
  for(const m of moves){const {i,j,g}=m,a=ts[i][g],q=m.q>0?m.q*Math.min(1,a.body/out[i][g]):0,e=a.body?a.reserve*q/a.body:0;
  const span=2*dist.mean,excess=span?Math.max(0,span-routine)**2/(2*span):0,fee=mode===0?0:costPerKm*(physicalCost?width*(mode===1?1:.25):mode===1?dist.mean:excess),c=Math.min(e,q*fee),b=Math.min(q,Math.max(0,q*fee-c));
- delta[i][g][0]-=q;delta[i][g][1]-=e;delta[j][g][0]+=q-b;delta[j][g][1]+=e-c;ts[i].mineral[0]+=c+b;ts[i].mineral[1]+=.1*b;ts[i].mineral[2]+=.01*b;m.arrived=q-b;log.depart+=q;log.cost+=c+b;if(g==='predator')log.predatorDepart+=q;
+ delta[i][g][0]-=q;delta[i][g][1]-=e;delta[j][g][0]+=q-b;delta[j][g][1]+=e-c;ts[i].mineral[0]+=c+b;ts[i].mineral[1]+=.1*b;ts[i].mineral[2]+=.01*b;m.arrived=q-b;log.depart+=q;log.cost+=c+b;if(g==='predator'){log.predatorDepart+=q;if(regionalFlux){const u=region[i],v=region[j];regionalFlux.loss[u]+=b;if(u!==v){regionalFlux.depart[u]+=q;regionalFlux.arrive[v]+=q-b;regionalFlux.crossLoss[u]+=b;}}}
  }
  for(let i=0;i<ts.length;i++)for(const g of guilds){ts[i][g].body+=delta[i][g][0];ts[i][g].reserve+=delta[i][g][1];}
  // Boundary encounter proxy: only co-directional migrating prey can be eaten.

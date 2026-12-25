@@ -132,3 +132,7 @@ ROADMAP.mdを最初に読む。そこから分野別詳細ROADMAPと今回の監
 
 ## 領域別反応診断 CI 51690812716 成功
 回復期の面積平均曝露と曝露正規化反応率: [{"k":8,"ms":6252.951482,"max":2.498001805406602e-16,"identical":true,"regions":[{"region":"dry","ex":0.000002598757805599635,"predatorbirths":0.13311182204374705,"predatorstarvationDeaths":0.7533488228029953,"predation":0.7558774694471813,"predatorPreyExposure":0.0002492900182118276},{"region":"wet","ex":0.000029828327109564092,"predatorbirths":0.27507534833475245,"predatorstarvationDeaths":0.2602491692667009,"predation":1.0236429596197247,"predatorPreyExposure":0.00036986476190833023}]},{"k":4,"ms":3080.066636,"max":2.220446049250313e-16,"identical":true,"regions":[{"region":"dry","ex":0.0000053955419301086,"predatorbirths":0.20547513770814876,"predatorstarvationDeaths":0.5675298633441617,"predation":0.9649972155952236,"predatorPreyExposure":0.0003273664363348236},{"region":"wet","ex":0.00005086801436731496,"predatorbirths":0.31374401702572263,"predatorstarvationDeaths":0.18887574499061144,"predation":1.1384110148385653,"predatorPreyExposure":0.0004219916193831876}]}]。原因確定せず、次は方向別境界輸送と領域別生物量収支を計測。係数変更なし。長期統合保留。
+
+
+## 領域間捕食者輸送収支 — 実装・CI待ち
+既存移動ループで乾燥/湿潤側の境界出発量、到着量、全移動体組織損失、境界横断損失を年次面積平均で記録。追加移動なし。領域収支は到着−出発−域内損失＋局所反応（域内損失=全損失−横断損失）。次はCIで収支閉鎖と時系列一致を確認。既存2条件・12秒上限・係数維持。長期統合保留。
