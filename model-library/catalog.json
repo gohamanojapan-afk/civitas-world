@@ -1398,6 +1398,7 @@
       ".github/workflows/a08g-adaptive-integrated.yml",
       ".github/workflows/a08g-root-three-monthly.yml",
       ".github/workflows/a08g-root-zero-monthly.yml",
+      ".github/workflows/a08h-rewetting-adaptive.yml",
       ".github/workflows/abiotic-decay.yml",
       ".github/workflows/aqueous-concentration.yml",
       ".github/workflows/aqueous-gas.yml",
