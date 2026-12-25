@@ -206,3 +206,6 @@ EC-06c1：EC→生物接続。EC-06b洪水CI [51748440814](https://github.com/go
 
 ### EC-07chem-14 micro-gates
 14a 共通酸化局所核＋旧EC互換（local pass、CI pending）。14b 逆光合成の有限水/CO2と基質H/O契約・所有権、14c 動物体水、14d 微生物/EC水返却、14e 旧CNP/水/道路対照の接続検証。各stage前にモデル再利用・予算・CI確認。[詳細](ROADMAP-EC.md)。全熱収支は後続。
+
+
+EC-07chem-14b: 14a CI51760569981/EC51760569978/index51760570019 success. Added opt-in reverse CH2O reaction with finite water/CO2 and externally supplied usable light kJ, O2 generation, chemical energy storage. 81 synthetic round-trip cases, 3s target/6s stop, no root-carbon integration yet; generic plant C not assumed CH2O. CI pending; next connect gross fixation and maintenance with explicit substrate ownership. Public game unchanged.

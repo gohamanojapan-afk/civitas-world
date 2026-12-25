@@ -549,3 +549,6 @@ EC-06b粒子接続監査：現EC生成物は気体/溶質のみ、粒子化反�
 
 ## 旧再開位置：EC-07chem-07 成功 → EC-07chem-08（履歴）
 CI51755993686/index51755993600成功。尿素共通モデル、硝化、植物吸収局所検証済。次は1親7子の呼吸・排泄・死骸の単一所有権接続、旧代理対照維持。全エネルギー・光合成O2・実動物種係数未検証。EC閾値は統合後調整。詳細ROADMAP-EC末尾参照。
+
+
+EC-07chem-14b: 14a CI51760569981/EC51760569978/index51760570019 success. Added opt-in reverse CH2O reaction with finite water/CO2 and externally supplied usable light kJ, O2 generation, chemical energy storage. 81 synthetic round-trip cases, 3s target/6s stop, no root-carbon integration yet; generic plant C not assumed CH2O. CI pending; next connect gross fixation and maintenance with explicit substrate ownership. Public game unchanged.

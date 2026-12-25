@@ -28,3 +28,14 @@ export function carbohydrateOxidationStep(s,{demand,efficiency=.3,workDemand=0})
  if(!keys.every(k=>valid(state[k])))throw RangeError('oxidation stock overflow');
  return {state,carbon,oxygen,water,energy:oxidationEnergy(carbon,{efficiency,workDemand})};
 }
+
+// Reverse CH2O reaction, explicit finite water and external usable light budget.
+export function carbohydratePhotosynthesisStep(s,{demand,lightEnergy}){
+ const keys=['fuelC','oxygen','co2C','water'];
+ if(!keys.every(k=>valid(s[k]))||![demand,lightEnergy].every(valid))throw RangeError('photosynthesis stocks');
+ const carbon=Math.min(demand,s.co2C,s.water/carbohydrate.waterPerC,lightEnergy/oxidation.energyPerC);
+ const water=carbon*carbohydrate.waterPerC,oxygen=carbon*oxidation.oxygenPerC,stored=carbon*oxidation.energyPerC;
+ const state={...s,fuelC:s.fuelC+carbon,oxygen:s.oxygen+oxygen,co2C:Math.max(0,s.co2C-carbon),water:Math.max(0,s.water-water)};
+ if(!keys.every(k=>valid(state[k])))throw RangeError('photosynthesis overflow');
+ return {state,carbon,water,oxygen,stored,unusedLight:Math.max(0,lightEnergy-stored)};
+}
