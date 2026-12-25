@@ -1,0 +1,41 @@
+name: EC-07chem road network scale
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-road-scale.yml'
+      - 'evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {geometry} from './evaluation/dawn-parameter-lab-v1/road-layer.mjs';
+          import {initialGuilds,guildTotals} from './evaluation/dawn-parameter-lab-v1/road-guild.mjs';
+          import {metabolism} from './evaluation/dawn-parameter-lab-v1/road-choice.mjs';
+          import {prepareChemicalReturn} from './evaluation/dawn-parameter-lab-v1/road-chemical-return.mjs';
+          const start=performance.now(),g=geometry(),rows=[];
+          assert.equal(g.nodes.length,133);
+          for(const oxygen of [0,1])for(const chemical of [false,true]){
+            const s=initialGuilds(g),ledgers=s.parents.map(()=>({oxygen,co2:0,ureaN:0,phosphate:0,unclassifiedN:0,unclassifiedP:0})),initial=guildTotals(s);let maxErr=0;
+            assert.equal(s.parents.length,19);
+            for(let i=0;i<192;i++){
+              metabolism(g,s,1/192,chemical?{returnMetabolism:prepareChemicalReturn(g,s,ledgers,1/192)}:{});
+              const t=guildTotals(s);
+              for(const l of ledgers){t[0]+=l.co2+l.ureaN*12/28;t[1]+=l.ureaN+l.unclassifiedN;t[2]+=l.phosphate+l.unclassifiedP;maxErr=Math.max(maxErr,Math.abs(oxygen-l.oxygen-l.co2*32/12));}
+              maxErr=Math.max(maxErr,...t.map((x,j)=>Math.abs(x-initial[j])));
+              assert.ok(maxErr<1e-9&&ledgers.every(l=>Object.values(l).every(x=>Number.isFinite(x)&&x>=-1e-12)));
+              if(performance.now()-start>4500)throw Error('budget');
+            }
+            const co2=ledgers.reduce((a,l)=>a+l.co2,0);
+            assert.equal(co2>0,!!(chemical&&oxygen));
+            rows.push({oxygen,chemical,co2,maxErr});
+          }
+          console.log(JSON.stringify({rows,elapsed:performance.now()-start}));
+          JS
