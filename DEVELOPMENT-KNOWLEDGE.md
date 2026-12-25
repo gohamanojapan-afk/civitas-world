@@ -766,3 +766,6 @@ EC-07chem-16d-13b (2/10): provisional molecular assimilation contract using glut
 
 
 EC-07chem-16d-13c (3/10): added engine/src/models/dawn-lab-organic-nitrogen-assimilation.mjs isolated assimilation kernel, simultaneous finite NH4/NH3 allocation with explicit carbon skeleton, electron/H-ion/work budgets. Organic N ledger implies fixed associated carbon ratio, not separate duplicate stock. Demand in mol N, equal default fractional weights. No biomass credit, no implicit skeleton synthesis or energy credit. Next 13d local elemental/charge/work tests, including zero, competition and invalid inputs. No new CI verified; upper hierarchy denominators unaudited.
+
+
+EC-07chem-16d-13d (4/10): added local fixture evaluation/dawn-parameter-lab-v1/organic-nitrogen-assimilation-local.mjs and dedicated CI; 1458 factorial cases + 6 explicit competition/zero/invalid cases = 1464. C/N/H/O/charge/work closure, input immutability, nonnegative, weighted electron competition, depletion. 3s target/6s stop. CI not yet verified; next 13e record or repair. No production changes.

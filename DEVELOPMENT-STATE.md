@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-13c 同化実装 → 16d-13d）
+## 現行最優先再開位置（EC-07chem-16d-13d 単体試験 → 16d-13e）
+
+EC-07chem-16d-13d (4/10): added local fixture evaluation/dawn-parameter-lab-v1/organic-nitrogen-assimilation-local.mjs and dedicated CI; 1458 factorial cases + 6 explicit competition/zero/invalid cases = 1464. C/N/H/O/charge/work closure, input immutability, nonnegative, weighted electron competition, depletion. 3s target/6s stop. CI not yet verified; next 13e record or repair. No production changes.
+
+### 13c 実装履歴
 
 EC-07chem-16d-13c (3/10): added engine/src/models/dawn-lab-organic-nitrogen-assimilation.mjs isolated assimilation kernel, simultaneous finite NH4/NH3 allocation with explicit carbon skeleton, electron/H-ion/work budgets. Organic N ledger implies fixed associated carbon ratio, not separate duplicate stock. Demand in mol N, equal default fractional weights. No biomass credit, no implicit skeleton synthesis or energy credit. Next 13d local elemental/charge/work tests, including zero, competition and invalid inputs. No new CI verified; upper hierarchy denominators unaudited.
 
