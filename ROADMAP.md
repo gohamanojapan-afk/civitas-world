@@ -669,3 +669,6 @@ A02完了。A03既存root-carbon回帰拡張、CI待ち。詳細 DEVELOPMENT-STA
 
 
 A03回帰CI51717048956成功、原データ保存。次A04植生再生・世代交代。詳細 DEVELOPMENT-STATE.md。
+
+
+A04既存世代交代・乾物再生の単体回帰実装、CI待ち。詳細 DEVELOPMENT-STATE.md。

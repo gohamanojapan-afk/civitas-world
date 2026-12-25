@@ -272,3 +272,7 @@ A02索引CI51716704464・Pages51716701708成功。PLANT-CNP検索、既存root-c
 
 ## A03 回帰合格
 CI51717048956成功、索引51717048965成功、Pages51717047259確認時進行中。原データ evaluation/dawn-parameter-lab-v1/results/a03-root-carbon-51717048956.json。光あり固定0.2成長0.105、暗/無C固定0、無N/P成長0（固定0.2）。10年96/384刻み植物C1.277541458/1.277601344 kgC/m²、差0.00469%、最大CNP残差8.882e-16 kg元素/m²、追加全試験16.05ms。既存100年回帰も成功。有限大気C・栄養制約確認、枯死・水・有限酸素未結合、観測校正未実施。次A04 generationStep/regenerationStep既存fixtureとCNP/乾物契約照合。数理核変更なし。
+
+
+## A04 単体回帰実装
+A03保存版索引51717168118・Pages51717165972成功。PLANT-CNP検索、既存plant-generation.yml/plant-regeneration.ymlのcohort fixtureとplant-regeneration.mjsの乾物fixtureを参照。generationStep直接import、10年192刻み、湿潤/暗/乾燥/絶滅、CNP残差1e-12、発芽・老化死・種子生成・非負・自然再出現なし。regenerationStep直接import、10年48/192刻み、4か月雨季、通常/5年干ばつ、N/DM残差1e-9、非負。乾物kg/haと元素CNPは別台帳、比較のみ。予想10秒暫定、15秒警告20秒停止。既存長期fixtureは変更せず、新規数理核なし。localStepの重複成長はA06まで接続保留。CI実測待ち。

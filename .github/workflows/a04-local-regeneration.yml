@@ -1,0 +1,58 @@
+name: A04 local regeneration
+on:
+  push:
+    paths:
+      - '.github/workflows/a04-local-regeneration.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 20s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {generationStep} from './engine/src/models/dawn-lab-plant-generation.mjs';
+          import {regenerationStep} from './engine/src/models/dawn-lab-regeneration.mjs';
+          const start=performance.now();
+          let warned=false;
+          function budget(checkpoint){
+            const elapsed=performance.now()-start;
+            if(elapsed>15000&&!warned){console.log(JSON.stringify({warning:'budget',checkpoint,elapsed,memory:process.memoryUsage()}));warned=true;}
+            if(elapsed>20000){console.log(JSON.stringify({stopped:true,checkpoint,elapsed,memory:process.memoryUsage()}));throw Error('budget');}
+          }
+          const cohort={carbon:.1,reserveC:.03,supportC:.02,rootC:.01,nitrogen:.008,phosphorus:.001};
+          const total=s=>[...Object.values(s.plants),...Object.values(s.seeds)].reduce((a,p)=>[a[0]+(p.carbon??0)+(p.reserveC??0)+(p.supportC??0)+(p.rootC??0),a[1]+(p.nitrogen??0),a[2]+(p.phosphorus??0)],[s.deadC,s.deadN,s.deadP]);
+          for(const arm of ['wet','dark','dry','extinct']){
+            let s={plants:arm==='extinct'?{}:{'x:mature':{...cohort},'x:old':{...cohort}},seeds:arm==='extinct'?{}:{x:{carbon:.01,nitrogen:.0005,phosphorus:.00005}},deadC:0,deadN:0,deadP:0};
+            const initial=total(s),flows={},dt=1/192;let err=0;
+            for(let i=0;i<1920;i++){
+              const z=generationStep(s,{dt,traits:{x:{}},light:{x:arm==='dark'?0:1},moisture:{x:arm==='dry'?0:1}});s=z.state;
+              for(const [k,v] of Object.entries(z.events.x))flows[k]=(flows[k]??0)+v;
+              err=Math.max(err,...total(s).map((v,j)=>Math.abs(v-initial[j])));
+              assert.ok([...Object.values(s.plants),...Object.values(s.seeds)].flatMap(Object.values).every(v=>Number.isFinite(v)&&v>=0));
+              assert.ok(err<1e-12);
+              budget({arm,i,err,s});
+            }
+            if(arm==='wet')assert.ok(flows.germ>0&&flows.oldDeath>0&&flows.produced>0);
+            else assert.equal(flows.germ,0);
+            if(arm==='extinct')assert.ok(total(s).every(v=>v===0));
+            console.log(JSON.stringify({a04:'cohort',arm,err,flows,state:s,elapsedMs:performance.now()-start}));
+          }
+          for(const n of [48,192])for(const drought of [false,true]){
+            let s={shoot:0,root:20,seed:10,litter:0,mineral:19.55},err=0,dmErr=0,annual=[];
+            for(let i=0;i<10*n;i++){
+              const wet=i%n>=n/4&&i%n<n/4+n/3&&!(drought&&i>=2*n&&i<7*n);
+              const z=regenerationStep(s,{moisture:wet?1:0},1/n);s=z.state;
+              err=Math.max(err,Math.abs(z.nResidual));dmErr=Math.max(dmErr,Math.abs(z.dmResidual));
+              assert.ok(err<1e-9&&dmErr<1e-9&&Object.values(s).every(v=>Number.isFinite(v)&&v>=0));
+              if(i%n===n-1)annual.push({year:(i+1)/n,...s});
+              budget({n,drought,i,err,dmErr,s});
+            }
+            console.log(JSON.stringify({a04:'dryMatter',n,drought,err,dmErr,annual,elapsedMs:performance.now()-start}));
+          }
+          JS
