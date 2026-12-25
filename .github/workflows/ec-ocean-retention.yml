@@ -1,0 +1,48 @@
+name: EC-06b ocean nonvolatile retention
+on:
+  push:
+    paths:
+      - '.github/workflows/ec-ocean-retention.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 6s node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {returnEC} from './engine/src/models/dawn-lab-ec-return.mjs';
+          import {emptyHabitat,advectNetwork,mobileTotals} from './engine/src/models/dawn-lab-aqueous-network.mjs';
+          import {oceanNetworkStep,landWater} from './engine/src/models/dawn-lab-ocean-network.mjs';
+          const start=performance.now(),areas=[1e6,2e6,1e6],ref=1e6,rows=[];
+          for(const enabled of [false,true]){
+            const nodes=areas.map((a,i)=>{const landArea=a/1e6,base=15-5*i;return {base,bands:[{z:base+2,area:landArea+.5}],sy:.2,lb:[{z:base+2,area:.5,rise:2}],ground:2e5,lake:0,pending:0,k:4,sill:base+2.05,pet:400,downstream:i<2?i+1:null,recharge:0,riverResidence:.1,landArea,soil:{surface:0,soil:80},soilParams:{capacity:100,infiltration:1800,pet:450,drainage:12,surfaceEvap:100,vegetationCover:.5},rain:0};});
+            let water={nodes,ocean:8e8,air:0},soil=areas.map(()=>emptyHabitat([])),waters=areas.map(()=>Object.fromEntries(['ground','lake','river'].map(k=>[k,emptyHabitat([])]))),sea=emptyHabitat([]);
+            const stores=areas.map(()=>({capacity:1,waste:{},product:{ammonium:.1,phosphate:.02}}));
+            const total=()=>[1,2].map(k=>soil.reduce((a,h)=>a+mobileTotals(h)[k]*ref,0)+waters.reduce((a,x)=>a+Object.values(x).reduce((b,h)=>b+mobileTotals(h)[k]*ref,0),0)+mobileTotals(sea)[k]*ref+stores.reduce((a,s,i)=>a+(s.product[k===1?'ammonium':'phosphate']??0)*areas[i],0));
+            sea.resources.ammonium=.3;sea.resources.phosphate=.06;
+            const before=total(),w0=landWater(nodes)+water.ocean;let maxW=0,maxNP=0,drain=0,lateral=0,spill=0,evaporated=0,rained=0;
+            for(let i=0;i<192;i++){
+              for(let j=0;j<areas.length;j++){
+                const local=Object.fromEntries(Object.entries(soil[j].resources).map(([k,v])=>[k,v*ref/areas[j]]));
+                const r=returnEC(local,stores[j],{dt:1/192,strength:enabled?1:0,rules:{ammonium:{threshold:.05,width:.01,rate:4,ceiling:.1},phosphate:{threshold:.01,width:.01,rate:4,ceiling:.02}}});
+                stores[j]=r.ec;soil[j].resources=Object.fromEntries(Object.entries(r.resources).map(([k,v])=>[k,v*areas[j]/ref]));
+              }
+              const z=oceanNetworkStep(water,[{i:0,j:1,k:200000},{i:1,j:2,k:200000}],1/192,{weights:[1,2,1],evapRate:.035,rainRate:2,trace:true});water=z.state;evaporated+=z.oceanEvap;rained+=z.precipitation;
+              const seaBefore=mobileTotals(sea);
+              const a=advectNetwork(soil,waters,sea,z,{mobile:0});soil=a.soil;waters=a.waters;sea=a.ocean;
+              const seaAfter=mobileTotals(sea);assert.ok(seaAfter[1]>=seaBefore[1]-1e-12&&seaAfter[2]>=seaBefore[2]-1e-12);
+              if(!enabled)assert.deepEqual(seaAfter,seaBefore);
+              drain+=a.moved.drain[1]*ref;lateral+=a.moved.lateral[1]*ref;spill+=a.moved.spill[1]*ref;
+              maxW=Math.max(maxW,Math.abs(landWater(water.nodes)+water.ocean+water.air-w0)/w0);
+              maxNP=Math.max(maxNP,...total().map((v,k)=>Math.abs(v-before[k])/before[k]));
+              assert.ok(maxW<1e-10&&maxNP<1e-10);
+            }
+            assert.ok(enabled?drain>0:drain===0);assert.ok(evaporated>0&&rained>0);rows.push({enabled,drain,lateral,spill,maxW,maxNP,evaporated,rained,sea:mobileTotals(sea)});
+          }
+          console.log(JSON.stringify({ecOceanRetention:rows,elapsed:performance.now()-start}));
+          JS
