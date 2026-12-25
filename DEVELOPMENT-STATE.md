@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A08c局所水・植生・分解統合実装済、CI待ち。活性微生物収束未達保持。**
+**現行：A08c CI成功・結果保存。次A08d刻み診断。A09保留。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -351,3 +351,6 @@ A08b CI51722447504成功、原データ evaluation/dawn-parameter-lab-v1/results
 
 
 A08c局所統合実装：A07d水・地下水・光固定とA08b分解・微生物維持/成長・植物吸収を既存核で接続。10年通常/5年干ばつ、根0/3m、192/768刻み8条件。微生物湿潤は土壌水のみ、植物吸収は暫定m、微生物酸素初期1有限・植物酸素外部境界未接続。CNP・水・微生物酸素台帳。A08b活性微生物量粗/細差47.7%（細基準）、総量差0.02%、収束未達を保持し年次活性/休眠・吸収・固定・水を比較、必要なら刻み診断を先行。既存核非変更。CI待ち。
+
+
+A08c CI51724577186成功、原データ evaluation/dawn-parameter-lab-v1/results/a08c-integrated-51724577186.json。8条件、CNP最大2.6645352591003757e-14、水最大2.148681232938543e-11mm。年10粗/細相対差 [{"arm":"normal","depth":0,"plant":0.00041045622877326337,"active":0.19919779710674368},{"arm":"normal","depth":3,"plant":0.00282902980548514,"active":0.0013726929789523218},{"arm":"drought","depth":0,"plant":0.0007130564150775739,"active":0.6981527678799531},{"arm":"drought","depth":3,"plant":0.0006058459518818912,"active":0.09838637595141334}]。CI成功は収束合格を意味しない。次A08d活性/休眠の刻み診断、固定予報horizon・反応順序・資源枯渇を比較しA09前に評価。植物酸素未接続、暫定吸収・光固定を保持。
