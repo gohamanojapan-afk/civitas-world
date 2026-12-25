@@ -400,3 +400,6 @@ EC-07chem-16d-13g CI verified (7/10): CI 51863001280 job 160342120282 success, 6
 
 
 EC-07chem-16d-13h (8/10): added evaluation/dawn-parameter-lab-v1/nitrogen-assimilation-legacy-comparison.mjs and CI running it plus existing EC bio uptake fixture. 54 paired root-carbon vs explicit assimilation conditions, N conservation, finite work/electron/skeleton limitation, negative control detects duplicate legacy biomass credit. Legacy root and microbial models unchanged; this is a local comparison, not a production replacement or full microbial chemistry equivalence. Next 13i CI and performance evidence. CI pending.
+
+
+EC-07chem-16d-13i (9/10): final comparison CI 51863235979 job 160342873265 success, including existing EC bio uptake fixture. Metrics 3:19:15.4168261Z {\"cases\":54,\"maxResidual\":0,\"elapsedMs\":12.942409000000001,\"heapBytes\":5103360}\n2026-12-25T23:19:. Library integrity 51863235930 success; Pages 51863234090 in progress at check. Prior single kernel 1464 and coupled 651 cases passed. Next 13j evaluation/handoff; production integration, ATP/pH calibration and long-term spatial tests remain outside scope. Upper hierarchy denominators unaudited.

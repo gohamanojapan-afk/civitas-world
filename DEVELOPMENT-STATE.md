@@ -2,7 +2,11 @@
 
 更新: 2026-12-25 JST。**このファイルは最新の再開位置・検証状態の唯一の短いチェックポイント**。正式な順序・設計は [ROADMAP.md](ROADMAP.md)、運用命令は [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md)、監査は [ROADMAP-HANDOFF.md](ROADMAP-HANDOFF.md)、実験・不採用案の蓄積は [DEVELOPMENT-KNOWLEDGE.md](DEVELOPMENT-KNOWLEDGE.md)。GitHub main が唯一の正式開発記録。本ファイルの古いスナップショットやチャット記憶より、実際のmain HEADとCI結果を優先する。
 
-## 現行最優先再開位置（EC-07chem-16d-13h 比較試験 → 16d-13i）
+## 現行最優先再開位置（EC-07chem-16d-13i CI合格 → 16d-13j）
+
+EC-07chem-16d-13i (9/10): final comparison CI 51863235979 job 160342873265 success, including existing EC bio uptake fixture. Metrics 3:19:15.4168261Z {\"cases\":54,\"maxResidual\":0,\"elapsedMs\":12.942409000000001,\"heapBytes\":5103360}\n2026-12-25T23:19:. Library integrity 51863235930 success; Pages 51863234090 in progress at check. Prior single kernel 1464 and coupled 651 cases passed. Next 13j evaluation/handoff; production integration, ATP/pH calibration and long-term spatial tests remain outside scope. Upper hierarchy denominators unaudited.
+
+### 13h 比較履歴
 
 EC-07chem-16d-13h (8/10): added evaluation/dawn-parameter-lab-v1/nitrogen-assimilation-legacy-comparison.mjs and CI running it plus existing EC bio uptake fixture. 54 paired root-carbon vs explicit assimilation conditions, N conservation, finite work/electron/skeleton limitation, negative control detects duplicate legacy biomass credit. Legacy root and microbial models unchanged; this is a local comparison, not a production replacement or full microbial chemistry equivalence. Next 13i CI and performance evidence. CI pending.
 
