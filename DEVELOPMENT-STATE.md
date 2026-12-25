@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：即時モード対応の [ROADMAP-INSTANT.md](ROADMAP-INSTANT.md) A01（SINGLE-REUSE-01a、既存水・植生・土壌候補の契約調査）未着手。1ターン原則1カード。次回はA01のみ、数式変更なし。**
+**現行：A07a 単一タイル水・明示植物限定統合実装済、CI待ち。A01〜A06設計・単体検証済（A05収束未達保持）。次はA07a結果確認。以下旧記録は履歴。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -309,3 +309,7 @@ A06索引51718318324・Pages51718315811成功。plant-generation.yml後半を確
 
 ## A06b 既存地域統合の再利用判定
 A06a索引51718595349・Pages51718594365成功。ideal-region-transport.mjsに既存の有限CO2→明示植物reserveC移送、oceanNetworkStepによる閉鎖水循環、前後土壌水平均/100の湿潤率、植物C→cover、necromass→autonomousSurvival→strategyCompetition接続を確認。25タイル実験の接続を単一タイルに縮小する方針を優先候補とする。光固定はmin(co2,carbon*.8*h*m*light)、酸素は.003への外部緩和補充で有限閉鎖ではない。plantSurvivalStepは明示N/P、呼吸Cをco2に戻すがO2を消費しない。従って有限酸素完全連成を主張不可。A07aはrefinedSoilWaterStepと既存地域実験の水→湿潤→有限CO2固定→明示植物の接続のみ、単一植物p、微生物・世代交代なし、植物維持呼吸は外部酸素境界と明示、CNP・水台帳を検証。地域実験のcover式・固定式をそのまま再利用し、既存核変更なし。A07bで根アクセス/水配分と光モデルの比較、A08前に酸素境界と微生物収束を再検討。A06設計段階完了、統合採用は暫定、A05収束未達を保持。今回実験なし。
+
+
+## A07a 水・明示植物の限定統合実装
+A06b索引51719188314成功、Pages51719186856確認時未完了。HYD-LOCAL/PLANT-CNPとideal-region-transport.mjsのcover・湿潤・有限CO2固定式を再利用。refinedSoilWaterStep→有限CO2移送→plantSurvivalStep、20℃相当、10年192/768刻み、通常/5年干ばつ/暗/初期CO2ゼロ。初期CO2ゼロでも呼吸で再供給され得るため永久固定ゼロを要求しない。水残差1e-7mm、CNP1e-12kg元素/m²、非負、暗固定ゼロ。刻み差5%暫定評価はCI後。外部降水・酸素境界、栄養吸収/微生物/種子なし、閉鎖地球ではない。予想10秒、15秒警告20秒停止、外部25秒。既存核変更なし。CI待ち。
