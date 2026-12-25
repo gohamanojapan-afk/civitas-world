@@ -392,3 +392,6 @@ EC-07chem-16d-14g (7/10 provisional): isolated opt-in [biomassPrecursorTransferS
 
 
 EC-07chem-16d-14h: preliminary deterministic grid 256 cases passed in isolated JS, maximum mixed-unit residual 1.3375464796565658e-14; tolerance 1e-10. Source 502bee1a491c294335f9029a515be44f64f11e5c. Tests cover extent, C/H/N/O/P, work, unchanged water/equivalents and immutability. Invalid inputs, dedicated CI and charge contract review remain; 14h not complete. Next resume 14h.
+
+
+EC-07chem-16d-14h: extended local JS grid 256 cases and 31 invalid-input cases passed; max mixed-unit residual 1.3375464796565658e-14. Intact phosphate charge states -1/-2/-3 conserved by identical species transfer; no claim of pH calibration. Null and exact transfer checked. Base fb4b823a1eed3894d966380ff652392423bed424; prior integrity CI 51866084988 success. Dedicated CI pending; next verify CI then 14i staged ownership. No production changes; Pages unverified.

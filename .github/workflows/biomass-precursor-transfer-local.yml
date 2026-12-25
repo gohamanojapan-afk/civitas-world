@@ -1,0 +1,19 @@
+name: Biomass precursor transfer local
+on:
+  push:
+    paths:
+      - 'scripts/test-biomass-precursor-transfer.mjs'
+      - 'engine/src/models/dawn-lab-biomass-precursor-transfer.mjs'
+      - 'engine/src/models/dawn-lab-resource-allocation.mjs'
+      - '.github/workflows/biomass-precursor-transfer-local.yml'
+  workflow_dispatch:
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 6s node scripts/test-biomass-precursor-transfer.mjs

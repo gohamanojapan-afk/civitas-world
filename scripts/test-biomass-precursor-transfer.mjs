@@ -13,4 +13,22 @@ for(const n of [0,.1,1,10])for(const p of [0,.1,1,10])for(const w of [0,.1,1,10]
  if(JSON.stringify(s)!==before||Object.entries(t).some(([k,v])=>k!=='acidEqMol'&&v<0))throw Error('mutation or negative');
  count++;
 }
-console.log({count,max});
+const s={organicN:.014007,biomassOrganicN:0,phosphateP:.003,biomassAssociatedP:0,workKJ:2};
+const opts={demandMol:1,pPerMol:.003,costKJPerMol:2};
+let invalid=0;
+for(const k of Object.keys(s))for(const v of [-1,NaN,Infinity,undefined]){
+ let rejected=false;try{biomassPrecursorTransferStep({...s,[k]:v},opts)}catch(e){rejected=e instanceof RangeError}if(!rejected)throw Error('invalid stock '+k);invalid++;
+}
+for(const k of Object.keys(opts))for(const v of [-1,NaN,Infinity]){
+ let rejected=false;try{biomassPrecursorTransferStep(s,{...opts,[k]:v})}catch(e){rejected=e instanceof RangeError}if(!rejected)throw Error('invalid option '+k);invalid++;
+}
+for(const k of ['pPerMol','costKJPerMol']){let rejected=false;try{biomassPrecursorTransferStep(s,{...opts,[k]:0})}catch(e){rejected=e instanceof RangeError}if(!rejected)throw Error('zero cost');invalid++;}
+const o=biomassPrecursorTransferStep(s,opts);
+check(o.organicCarbonTransferred,5*.012011);
+check(o.state.biomassOrganicN,s.organicN);
+check(o.state.biomassAssociatedP,s.phosphateP);
+// Intact phosphate: same species on both sides, test representative charge states.
+for(const z of [-1,-2,-3])check(z*(s.phosphateP+s.biomassAssociatedP-o.state.phosphateP-o.state.biomassAssociatedP)/.030973762,0);
+const nullResult=biomassPrecursorTransferStep(s,{...opts,demandMol:0});
+if(JSON.stringify(nullResult.state)!==JSON.stringify(s))throw Error('null changed state');
+console.log({count,invalid,max});
