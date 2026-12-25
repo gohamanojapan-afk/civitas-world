@@ -131,3 +131,5 @@ ROAD-02a–d records: parent vegetation/soil CNP/fixed water; child guild biomas
 
 ## EC-07chem 動物由来化学形態接続（ユーザー指示）
 EC-07b CI51753950138/index51753950111成功。次は2親移動より化学形態接続を優先。既存road-choice/road-layerの一括CNP返却は代理であり全量labileC化禁止。呼吸・排泄・糞便・死亡を区別し、未定義分は有限在庫保持。既存necromass/organic-pools/nutrient-cycle/oxygen-coupled/microbial-growth-budget/phosphorus/root-carbonを監査し再利用。まず死骸・糞便の有機CNP→既存分解→labileC/NH4/PO4を局所検証、次に呼吸の酸素消費とCO2、尿素等の必要性・反応契約を検討。動物種別係数未校正、尿素生成・加水分解の既存実装は未確認。EC off自然循環対照、旧代理対照、CNP/O2台帳、非負、3s/4.5s/6s予算。既存道路C/F保持。今回は設計のみ。
+
+- EC-07chem-01 CI51754312523/index51754312514 success, code c2add73c99377a0088e580b37aaece48a1955af4. 16×192, max CNP absolute residual 5.551115123125783e-16, 20.838611ms. Wet active: release C .08376793888181523, N .008376793888181515, P .0008376793888181515 kg/m²; EC on collects .05 C, no change N/P release. Dry or no decomposer zero release. Synthetic equal composition carrion/feces pulses, fixed active biomass, no actual uptake or animal production. Next connect growthBudgetStep with EC off/on and oxygen limits, then respiration. No public game change.
