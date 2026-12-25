@@ -4,7 +4,7 @@
 
 ## 現在位置・再開条件
 
-**現行：A07b CI成功・結果保存。次A07c根地下水吸収の限定統合。A05収束・有限酸素保留。**
+**現行：A07c地下水・植生限定統合実装済、CI待ち。次は結果保存。**
 モデルライブラリ導入版 f5c53cc のCI [51714387755](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714387755)・Pages [51714385960](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51714385960) とも成功。以下の旧再開指示は履歴として保持。
 索引 [MODEL-LIBRARY.md](MODEL-LIBRARY.md)、[catalog.json](model-library/catalog.json)、検索 `node scripts/search-model-library.mjs 地下水`。直前HEAD [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)、SINGLE-01 CI [51712620216](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51712620216)、直前文書版Pages [51713220197](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51713220197) 成功確認。SINGLE-01bの類似枯死式新設案は保留、ROAD/SINGLEの簡略モデルは凍結対照。C/F・19親133サブ・457目標・holdout保持。ROAD-03保留。新規モデル・係数変更なし。索引と検索のローカル検査成功、GitHub CI/Pagesはコミット後確認。既存研究CIの成功は現在版の新統合の成功ではない。
 
@@ -324,3 +324,6 @@ A07a保存版索引51719923681成功、Pages51719921856確認時未完。既存r
 
 
 A07b CI51720080865成功、原データ evaluation/dawn-parameter-lab-v1/results/a07b-root-51720080865.json。12条件、最大水残差0mm。地下水深度別吸収・岩盤アクセス契約合格。根深と根Cの換算未校正、光合成接続未実施。次A07c既存根地下水吸収をA07a水台帳へ接続し、吸水と光固定の対応を対照比較。A05収束・有限酸素保留。
+
+
+A07c限定統合実装。A07aを凍結対照に、rootGroundwaterUptakeを直接再利用。1km²地表5m基底0 sy.2、根深0/1/3m、通常/5年干ばつ、192/768刻み10年。吸水mmを地下水から控除、蒸散需要上限。光固定の湿潤率に地下水吸水/潜在蒸散を加える暫定adapter（上限1）、生理校正なし。根深固定、有限酸素・栄養還元未接続。A07a同様10秒予想15秒警告20秒停止。12条件CI待ち。既存核変更なし。
