@@ -520,3 +520,7 @@ Cattle empty-body dataset Table 12, Animals 2022 12:3554 https://pmc.ncbi.nlm.ni
 
 ## ROAD-RETURN-1 完了（設計監査、1/5）
 実ソース evaluation/dawn-parameter-lab-v1/road-{layer,guild,choice,renew,trunk,refine}.mjs を確認。geometry() は固定none/C/F、19/133、道路費0.65。既存runは renew→react→autonomous→metabolism の全接続済み。新規反応不要。次2/5は既存関数をimportする独立実験runnerのみ追加、移動返値cost/on/off、年次guild/plant/soil/carrion、親別分布、CNP残差を収集。既存dt=.25、10年対照、CNP絶対1e-10、非負-1e-12、各arm2秒/3秒診断/4秒停止。単一親試験は19/133形状を保持し他親・子の生物/土壌をゼロ化、移動なし、固定水。比較時は同一初期状態・水強制・係数で道路のみ変更。ROAD-LIM-01 固定水代理（飲水/水循環なし、乾燥は植生成長のみ、物理水導入時再検討）；02 集約土壌CNP再生・代謝返却（化学/光合成未接続、元素詳細統合時再検討）；03 道路割引と移動費は暫定（実測校正時再検討）；04 自律移動は局所食物スコア、長距離目的地なし（道路効果が弱い場合再検討）；05 長期平衡未確認（長期研究時再検討）。全て今回の比較の限界として保存、強制生存なし。旧ROAD-02d 10年実験CI51708574172、収束51710740741、資源51711773165を再利用根拠とする。前回139fcc7 push CI51909759606/51909759729/51909759636/51909759649全成功。今回は設計のみ、実験未実施、Pages変更なし。次ROAD-RETURN-2、2/5位置、1/5完了。
+
+
+## ROAD-RETURN-2 実装（2/5位置、CI待ち）
+既存geometry/initialGuilds/guildTotals/renew/react/autonomous/metabolismをそのまま呼ぶ独立runner evaluation/dawn-parameter-lab-v1/road-return.mjs を追加。固定水強制関数、単一親隔離、年次親別植生/土壌CNP・guild生体/備蓄C・腐肉CNP・累積移動費/on/off、各刻みCNP1e-10・非負-1e-12、2秒目標/3秒診断/4秒停止。専用CIで1年単一親と全域smoke、次3/5で単一親持続性検証。ROAD-LIM-06 移動量は生体Cの累積移送量（個体数や純移動距離ではない）、個体追跡導入時再検討。固定水は外部強制で水保存を主張しない。前回89ac27b CI51909919019/51909918961/51909918954/51909918963全成功。今回は実装のみ、実行未確認、既存モデル/Pages変更なし。

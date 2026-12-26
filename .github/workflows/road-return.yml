@@ -1,0 +1,17 @@
+name: Road return smoke
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/road-*.mjs'
+      - '.github/workflows/road-return.yml'
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --input-type=module -e "import {smoke} from './evaluation/dawn-parameter-lab-v1/road-return.mjs'; console.log(JSON.stringify(smoke()))"
