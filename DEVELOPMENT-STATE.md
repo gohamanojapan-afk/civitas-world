@@ -8,7 +8,11 @@ EC-07chem-16d-14h: extended local JS grid 256 cases and 31 invalid-input cases p
 
 EC-07chem-16d-14i (9/10 provisional): staged ownership regression registered at scripts/test-chemistry-staged-ownership.mjs. Base 89d467c42ee09dafd3c0c89b81c7a5156567063e; 14h dedicated CI 51866249072 and integrity 51866249095 success. Reuse existing skeleton, assimilation and precursor kernels by direct imports; no new model. Deterministic 243 cases: fuel/N/work/P limitation and NH4/NH3/mixed, stagewise C/H/O/N/P and charge ledger, work debit once, water/fuel/skeleton unchanged on transfer, nonnegative. Identical phosphate species charge cancels; acid diagnostic not extra proton stock. Prior isolated JS 243 passed max 4.44e-16; actual module CI pending. Tolerance 1e-10, target 3s, diagnosis 4.5s, stop 6s. Next confirm CI then 14j evaluation. Production unchanged, Pages unverified.
 
-## 現行再開位置（16e-03c CI → 16e-03d）
+## 現行再開位置（16e-03d1 → 16e-03d2）
+
+EC-07chem-16e-03d1: glutamate oxidation design, base 724e39a1583f6d4be36db650a43173042735ea1c; lipid dedicated CI 51890828806 success. Search glutamate/organic nitrogen/oxidation/ammonia, EC-RECYCLE catalog; reuse organic nitrogen assimilation stock contract and allocator, lipid finite oxygen pattern. Neutral C5H9NO4 + 4.5 O2 -> 5 CO2 + 3 H2O + NH3. organicN kg elemental N authoritative; extent mol=min(demandMol,organicN/.014007,oxygen/(4.5*.0319988)); debit organicN, credit nh3N same kg N, co2C=5*.012011*extent, water=3*.0180154*extent. No separate carbon debit, no biomassOrganicN consumption, no NH4+ credit or acid ledger change, no energy credit pending explicit yield contract. NH3 is chemical stock not automatic volatilization; downstream speciation separate. Next 03d2 isolated kernel, 03d3 regression, then 03e shared oxygen. No production changes or Pages verification.
+
+## 旧再開位置（16e-03c CI → 16e-03d）
 
 EC-07chem-16e-03c: isolated JS regression 192 conditions, maximum C/H/O mass residual 7.105427357601002e-15 kg, tolerance 1e-10 kg; finite oxygen and substrate, water yield, nonnegative. Target 3s; dedicated CI actual module import pending. Base 75a8c23614075fb28389bf6eabb80c8eedcecf49; prior CI 51890555576:null,51890555602:success,51890555641:success,51890555548:success,51890555549:success,51890555532:success,51890555607:success,51890555621:success,51890555529:success,51890555565:success,51890555525:success,51890555642:success,51890555580:success,51890555653:success,51890555616:cancelled. No energy credit, production or Pages change. Next verify dedicated CI before 03d.
 
