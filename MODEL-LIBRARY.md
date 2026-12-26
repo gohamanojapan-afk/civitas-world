@@ -195,3 +195,6 @@ EC-07chem-16e-03d2: isolated glutamate oxidation engine/src/models/dawn-lab-glut
 
 
 EC-07chem-16e-03d3: isolated JS CHON regression 192 cases, max residual 3.552713678800501e-15 kg, tolerance 1e-10; finite substrate/oxygen, water yield, unchanged acid and biomass precursor. Base e38ef9c1d62b0f24b2c0aa481df7c6e77180f919; actual module CI pending. Next verify CI then 03e shared oxygen. No energy or production integration; Pages unverified.
+
+
+EC-07chem-16e-03e2: shared oxidation adapter engine/src/models/dawn-lab-shared-oxidation.mjs, base f65972a715f28f123894c8828f7ed009d280d950; prior CI 51891287025:success,51891287015:success,51891287036:success. Reuse allocator and three existing kernels, explicit finite pre-step oxygen, return unused allocation, aggregate products once. Carbohydrate energy only; lipid/glutamate yield pending. Isolated JS smoke 12 cases C closure and oxygen bounds pass; dedicated CHON and order regression next 03e3. No production or Pages verification.
