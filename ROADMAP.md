@@ -891,3 +891,7 @@ Cattle empty-body dataset Table 12, Animals 2022 12:3554 https://pmc.ncbi.nlm.ni
 
 ## ROAD-RETURN-2 実装（2/5位置、CI待ち）
 既存geometry/initialGuilds/guildTotals/renew/react/autonomous/metabolismをそのまま呼ぶ独立runner evaluation/dawn-parameter-lab-v1/road-return.mjs を追加。固定水強制関数、単一親隔離、年次親別植生/土壌CNP・guild生体/備蓄C・腐肉CNP・累積移動費/on/off、各刻みCNP1e-10・非負-1e-12、2秒目標/3秒診断/4秒停止。専用CIで1年単一親と全域smoke、次3/5で単一親持続性検証。ROAD-LIM-06 移動量は生体Cの累積移送量（個体数や純移動距離ではない）、個体追跡導入時再検討。固定水は外部強制で水保存を主張しない。前回89ac27b CI51909919019/51909918961/51909918954/51909918963全成功。今回は実装のみ、実行未確認、既存モデル/Pages変更なし。
+
+
+## ROAD-RETURN-3 実装・CI待ち（3/5位置、2/5完了）
+前回46736a4の6 push CI全成功、専用51910082096。単一親0、移動なし、20年dt=.125、固定水10/0/年2〜7ゼロ後回復の3条件を追加。毎刻みCNP・非負はrunner、年次隔離・移動ゼロ・21記録をassert、最小生体量と初終状態をログ、全時系列をartifact保存。持続性は観察し強制しない。ROAD-LIM-07 単一親隔離では移住による救済なし、空間比較で再評価。20年は長期平衡証明ではない。CI合格・結果確認後4/5へ。既存モデル・Pages変更なし。今回実測未確認。

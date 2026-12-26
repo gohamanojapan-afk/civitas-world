@@ -15,3 +15,8 @@ jobs:
         with:
           node-version: '24'
       - run: node --input-type=module -e "import {smoke} from './evaluation/dawn-parameter-lab-v1/road-return.mjs'; console.log(JSON.stringify(smoke()))"
+      - run: node evaluation/dawn-parameter-lab-v1/road-return-local.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-return-local
+          path: road-return-local.json
