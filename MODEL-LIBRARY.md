@@ -189,3 +189,6 @@ EC-07chem-16e-03b: isolated explicit tripalmitin oxidation kernel engine/src/mod
 
 
 EC-07chem-16e-03c: isolated JS regression 192 conditions, maximum C/H/O mass residual 7.105427357601002e-15 kg, tolerance 1e-10 kg; finite oxygen and substrate, water yield, nonnegative. Target 3s; dedicated CI actual module import pending. Base 75a8c23614075fb28389bf6eabb80c8eedcecf49; prior CI 51890555576:null,51890555602:success,51890555641:success,51890555548:success,51890555549:success,51890555532:success,51890555607:success,51890555621:success,51890555529:success,51890555565:success,51890555525:success,51890555642:success,51890555580:success,51890555653:success,51890555616:cancelled. No energy credit, production or Pages change. Next verify dedicated CI before 03d.
+
+
+EC-07chem-16e-03d2: isolated glutamate oxidation engine/src/models/dawn-lab-glutamate-oxidation.mjs, base 8da14f7dd1d4eef000568c6ce478054209891d2b; previous CI 51890940939:null,51890940962:success. Reuse allocator and existing organicN/nh3N elemental kg N ownership, lipid oxidation pattern. Neutral glutamate only, no biomass precursor consumption, acid ledger unchanged, no energy credit. Isolated JS smoke 9 conditions N closure/nonnegative oxygen passed; dedicated CHON test next 03d3. Production unchanged, Pages unverified.

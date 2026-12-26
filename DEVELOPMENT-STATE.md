@@ -8,7 +8,11 @@ EC-07chem-16d-14h: extended local JS grid 256 cases and 31 invalid-input cases p
 
 EC-07chem-16d-14i (9/10 provisional): staged ownership regression registered at scripts/test-chemistry-staged-ownership.mjs. Base 89d467c42ee09dafd3c0c89b81c7a5156567063e; 14h dedicated CI 51866249072 and integrity 51866249095 success. Reuse existing skeleton, assimilation and precursor kernels by direct imports; no new model. Deterministic 243 cases: fuel/N/work/P limitation and NH4/NH3/mixed, stagewise C/H/O/N/P and charge ledger, work debit once, water/fuel/skeleton unchanged on transfer, nonnegative. Identical phosphate species charge cancels; acid diagnostic not extra proton stock. Prior isolated JS 243 passed max 4.44e-16; actual module CI pending. Tolerance 1e-10, target 3s, diagnosis 4.5s, stop 6s. Next confirm CI then 14j evaluation. Production unchanged, Pages unverified.
 
-## 現行再開位置（16e-03d1 → 16e-03d2）
+## 現行再開位置（16e-03d2 → 16e-03d3）
+
+EC-07chem-16e-03d2: isolated glutamate oxidation engine/src/models/dawn-lab-glutamate-oxidation.mjs, base 8da14f7dd1d4eef000568c6ce478054209891d2b; previous CI 51890940939:null,51890940962:success. Reuse allocator and existing organicN/nh3N elemental kg N ownership, lipid oxidation pattern. Neutral glutamate only, no biomass precursor consumption, acid ledger unchanged, no energy credit. Isolated JS smoke 9 conditions N closure/nonnegative oxygen passed; dedicated CHON test next 03d3. Production unchanged, Pages unverified.
+
+## 旧再開位置（16e-03d1 → 16e-03d2）
 
 EC-07chem-16e-03d1: glutamate oxidation design, base 724e39a1583f6d4be36db650a43173042735ea1c; lipid dedicated CI 51890828806 success. Search glutamate/organic nitrogen/oxidation/ammonia, EC-RECYCLE catalog; reuse organic nitrogen assimilation stock contract and allocator, lipid finite oxygen pattern. Neutral C5H9NO4 + 4.5 O2 -> 5 CO2 + 3 H2O + NH3. organicN kg elemental N authoritative; extent mol=min(demandMol,organicN/.014007,oxygen/(4.5*.0319988)); debit organicN, credit nh3N same kg N, co2C=5*.012011*extent, water=3*.0180154*extent. No separate carbon debit, no biomassOrganicN consumption, no NH4+ credit or acid ledger change, no energy credit pending explicit yield contract. NH3 is chemical stock not automatic volatilization; downstream speciation separate. Next 03d2 isolated kernel, 03d3 regression, then 03e shared oxygen. No production changes or Pages verification.
 
