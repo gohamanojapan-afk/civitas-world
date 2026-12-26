@@ -960,3 +960,7 @@ Record candidate X constituents, not automatic assignments: nucleic acids, cellu
 
 ## ROAD-REPORT-2（2/3位置、1/3検証済み）
 前回4 CI全成功。凍結runner再実行と元21要約全数値照合（ms除外、絶対1e-10）をゲートに、全域/乾燥域/非乾燥域年次資源・生体・備蓄・腐肉、移動費/on/off増分、効率、年次CNP残差、5時点共通尺度地図をHTML生成。元artifact展開ではなく再現データと明記。CI未確認、Pages未公開。次3/3考察・公開。物理変更なし。
+
+
+## ROAD-REPORT-3（3/3実装、2/3検証済み）
+前回6 CI全成功、51911451244 ROAD_REPORT_MATCHED 21 4508496。全要約照合済み図集をartifact保存。11保留課題の影響・再検討・優先順位と配置別効率図を日本語HTML docs/road-report.html に追加。詳細図集はCI artifactリンク（Pages本体に未配置）。物理変更なし。今回Pages/CI確認待ち。
