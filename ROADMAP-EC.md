@@ -477,3 +477,7 @@ User decision: maintain an explicit register of unresolved classifications; do n
 
 ## Deferred classification register — ASH-01 (2026-12-26)
 User-approved OPEN item: ash is an operational combustion residue, not exact in-vivo mineral mass or chemical speciation. Investigate Ca, P, K, Na, Mg, Fe and other mineral ownership, bone/carcass/soil/plant pathways. Do not add measured ash wholesale to X or double count already tracked P or other elements; keep unresolved mass explicitly tagged within the mass balance, without invented composition. Revisit after current 04R sequence and before dependent mineral integration. Current R2 priority unchanged; no model changes.
+
+
+## 04R-2 microbial reference checkpoint (2026-12-26)
+Verified Neurohr & Amon 2020 Table 1, https://pmc.ncbi.nlm.nih.gov/articles/PMC8777196/ DOI 10.1016/j.tcb.2019.12.006. Exponential aerobic culture E. coli water 70% wet (70–74), yeast 68% (60–80); dry mass protein 55/51, lipid 9/7, carbohydrate 8/27, RNA 21/11, DNA 3/0.3, ions and metabolites 4/4 percent respectively. Yeast dry sum 100.3%; retain rounding uncertainty, no forced normalization. Ranges are marginal, not independent feasible combinations. Proxy only, not soil community calibration. NUCLEIC-01 OPEN: nucleic acid C/N/P ownership and degradation, defer until 04R ends, no double count or invented energy. R2 remains open pending source-backed plant and animal reference consolidation. No code changes.
