@@ -1,5 +1,9 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+## 2026-12-26: 04R進行順の再整理（暫定、最新）
+ユーザー指示により詳細組成の検討を保存し、完成形優先へ。[生物モデル検討・完成形優先の記録](roadmap-history/2026-12-26-organism-model-checkpoint.md)。R1/R2は限定監査・原典参照のみ完了。次R3（3/6位置、2/6完了、暫定）は最小1タイル循環の既存資産・所有権・台帳の契約整理。R4 縦断プロトタイプ、R5 1タイル短期閉ループ/対照、R6 詳細化選別と空間統合復帰ゲート。旧多変数逆推定とFIBER-01/ASH-01/NUCLEIC-01/Ca鉱物・地質は保留し、既存対照・保存契約は不変。動物/植物/微生物の維持・構造・貯蔵、灰分/Ca、核酸、繊維/消化率の議論と留保を保存。前回HEAD b6aef9c46212682f817caa87adf882ab1a6d94e4 のpush CI 51907873546/51907873496/51907873527/51907873553 全成功を確認。今回文書のみ、新モデル・物理実験・Pages変更なし、今回CI未確認。旧next記載は履歴。
+
+
 ## 04R-1 scoped audit closed; next 04R-2 (2026-12-26)
 Base 9150122aaf5c4a6f61e62402f25fddc64c267f76; four push CI success 51900983734/51900983721/51900983703/51900983775. Direct source audit: evaluation/dawn-parameter-lab-v1/road-layer.mjs feed shares parent pre-step plant by bounded demand fraction; move uses pre-step donor snapshots and normalized outgoing fractions, legacy reserve fee transfers CNP to destination soil. road-guild.mjs react transfers prey body/reserve 70% to predator reserve, 30% carrion, natural death to carrion, scavenging to reserve. road-choice.mjs metabolism has starvation transfer to carrion and optional stoichiometric growth via allocateResources. X must follow realized physical transfers, not carbon-only oxidation, energy fee or fixed composition resets; reserve fee X handling requires separate physical loss contract. Existing ec-collection registry has only labileC collectible; X not registered, separate residual mass ledger required, no chemical processing. Accept reuse candidates for scoped R1 audit, not integrated X verification; R2 next: organism-specific wet/dry composition reference research, provenance and uncertainty. R1 complete as design audit only, R2 2/6 provisional. No code or Pages changes.
 

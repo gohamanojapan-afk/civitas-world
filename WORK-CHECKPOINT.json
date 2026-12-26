@@ -24299,5 +24299,15 @@
       51061805636,
       51061805617
     ]
+  },
+  "ecOrganismModelCheckpoint": {
+    "stage": "EC-07chem-16e-04R-3",
+    "status": "design checkpoint; revised provisional order; no implementation",
+    "sourceCommit": "b6aef9c46212682f817caa87adf882ab1a6d94e4",
+    "roadmap": "ROADMAP-EC.md",
+    "record": "roadmap-history/2026-12-26-organism-model-checkpoint.md",
+    "next": "Minimal one-tile circulation contract and existing asset mapping",
+    "completedReferenceCards": ["R1", "R2"],
+    "priorCi": [51907873546, 51907873496, 51907873527, 51907873553]
   }
 }
