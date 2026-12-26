@@ -1,0 +1,21 @@
+name: Road drought diagnostic
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/road-*.mjs'
+      - '.github/workflows/road-drought-diagnostic.yml'
+  workflow_dispatch:
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node evaluation/dawn-parameter-lab-v1/road-drought-diagnostic.mjs > road-drought-diagnostic.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-drought-diagnostic
+          path: road-drought-diagnostic.json

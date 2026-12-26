@@ -793,3 +793,7 @@ Record candidate X constituents, not automatic assignments: nucleic acids, cellu
 
 ## ROAD-REPORT-3（3/3実装、2/3検証済み）
 前回6 CI全成功、51911451244 ROAD_REPORT_MATCHED 21 4508496。全要約照合済み図集をartifact保存。11保留課題の影響・再検討・優先順位と配置別効率図を日本語HTML docs/road-report.html に追加。詳細図集はCI artifactリンク（Pages本体に未配置）。物理変更なし。今回Pages/CI確認待ち。
+
+
+## ROAD-DIAG-1（追加検証1/2、局所実測済・CI待ち）
+前回HEAD b26e0f8374e631dacb0c10b52336c46268f4e9aa の8 check成功（Pages 51911722205含む）。質問①②の原因分離。独立診断 evaluation/dawn-parameter-lab-v1/road-drought-diagnostic.mjs は既存road-return/renew/react/metabolismを直接再利用し、19/133の親0のみ、移住なし、20年dt=.125、通常水10/恒常ゼロ/年2–7ゼロ→10 × 土壌返却可/不可の6条件。後者は新規代謝・腐肉分解由来CNPのみ隔離台帳へ移送、初期土壌・摂食・捕食・腐肉食は維持、詳細ECオフではない。各刻み摂食需要・実摂食・維持代謝支払い・植物再生・土壌返却を計測、非負・CNP（隔離含む）1e-10、既存runner対照の全21年親在庫照合1e-10、予算各2秒/3秒診断/4秒停止。決定論seed不要。局所結果: 6条件草食摂食3.2016943096/3.2016943096、全刻み充足率ほぼ100%、草食/肉食維持充足100%、腐肉食の最小維持比32.614%（初期等の一時的不足、干ばつ差なし）。全条件終値草食/肉食/腐肉食 .842596/.155284/.047302。通常・回復の植生C終値 8.874477→6.798306（返却なし）、恒常ゼロ 3.798306→3.798306。返却C 2.091541、N .209154、P .020915。CNP最大1.12e-13、各61–319ms（対照再実行含む）。既存植物在庫が需要を満たし、今回の弱い動物応答に再循環は必須でなかったが植物回復には寄与。ROAD-LIM-08をこの限定条件で解決。生体備蓄はC代理で真のエネルギーでなく、EC詳細化学・飲水・水保存は未接続、空間効果・長期一般化は未検証。年次全データ evaluation/dawn-parameter-lab-v1/results/road-drought-diagnostic-local.json。次ROAD-DIAG-2（2/2）：既存水資産・体水・貯水の契約を監査、最小水制約対照を独立検証。今回既存物理核不変、診断のみ、CI/Pages待ち。
