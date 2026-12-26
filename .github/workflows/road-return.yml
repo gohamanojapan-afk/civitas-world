@@ -25,3 +25,10 @@ jobs:
         with:
           name: road-return-spatial
           path: road-return-spatial.json
+      - run: node evaluation/dawn-parameter-lab-v1/road-return-drought.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-return-drought
+          path: |
+            road-return-drought.json
+            road-return-drought.html
