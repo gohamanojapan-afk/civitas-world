@@ -8,7 +8,11 @@ EC-07chem-16d-14h: extended local JS grid 256 cases and 31 invalid-input cases p
 
 EC-07chem-16d-14i (9/10 provisional): staged ownership regression registered at scripts/test-chemistry-staged-ownership.mjs. Base 89d467c42ee09dafd3c0c89b81c7a5156567063e; 14h dedicated CI 51866249072 and integrity 51866249095 success. Reuse existing skeleton, assimilation and precursor kernels by direct imports; no new model. Deterministic 243 cases: fuel/N/work/P limitation and NH4/NH3/mixed, stagewise C/H/O/N/P and charge ledger, work debit once, water/fuel/skeleton unchanged on transfer, nonnegative. Identical phosphate species charge cancels; acid diagnostic not extra proton stock. Prior isolated JS 243 passed max 4.44e-16; actual module CI pending. Tolerance 1e-10, target 3s, diagnosis 4.5s, stop 6s. Next confirm CI then 14j evaluation. Production unchanged, Pages unverified.
 
-## 現行再開位置（16e-03e4 CI → 16e-04）
+## 現行再開位置（16e-04a → 16e-04b）
+
+EC-07chem-16e-04a: scoped biomass composition audit, base b550cef8b8783b6235d5b77432672f77d970a581; expanded shared oxidation CI 51891711312 success. Search biomass CNP, organic pools, growth budget, precursor, EC-RECYCLE/MIC-CNP/PLANT-CNP. Existing microbial growth budget uses bulk biomass C with N/P ratios; nutrient-cycle bulk elemental live/organic/mineral N/P; organic pools bulk CNP, no molecular identity. Precursor transfer owns biomassOrganicN as intact glutamate and biomassAssociatedP separately; neither is generic living protein. Reuse existing bulk models as frozen controls and explicit precursor ownership; no inferred molecular composition from CNP alone. Proposed adapter validates explicit molecular subpools against bulk elemental totals, residual CNP stays unclassified, H/O only for explicit species; no retroactive water/energy generation, no duplicate stocks. 04b design contract, 04c implementation, 04d local regression provisional. Protein polymerization and phosphate speciation deferred until explicit contract. No production changes or Pages verification.
+
+## 旧再開位置（16e-03e4 CI → 16e-04）
 
 EC-07chem-16e-03e4: allocator permutation regression 180 cases max 0 kg oxygen; equal demands/equal weights analytical min(1,O2/3) reference passed. Base 8382abebb2d76d4b2e5cb3a53507ac19c7f5f636, shared oxidation dedicated CI 51891496556 success (216 CHON cases registered). Scope allocator order only, not physiological optimality. Dedicated expanded CI pending; next 16e-04 biomass composition adapter after success. No production/Pages changes.
 
