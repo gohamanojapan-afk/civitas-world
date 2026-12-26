@@ -388,7 +388,8 @@
         "engine/src/models/dawn-lab-biomass-precursor-transfer.mjs",
         "engine/src/models/dawn-lab-lipid-oxidation.mjs",
         "engine/src/models/dawn-lab-glutamate-oxidation.mjs",
-        "engine/src/models/dawn-lab-shared-oxidation.mjs"
+        "engine/src/models/dawn-lab-shared-oxidation.mjs",
+        "engine/src/models/dawn-lab-biomass-composition.mjs"
       ],
       "experiments": [
         "evaluation/dawn-parameter-lab-v1/rock-redox-test.mjs",
@@ -441,7 +442,7 @@
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/51865021529"
         }
       ],
-      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending. 16d-14e local 1671 checks passed; dedicated CI pending. 14e dedicated CI 51865021529 success, local experimental scope only. 14g isolated precursor transfer; tests pending. EC-07chem-16e-03b: isolated explicit tripalmitin oxidation kernel engine/src/models/dawn-lab-lipid-oxidation.mjs, base 7d2b197b00aeff5df26561d8887afeeb83ea77de, prior integrity CI 51867247299 success. Reuse allocateResources and carbon-oxidation stock conventions; lipidC kg elemental C, oxygen/water kg molecular, co2C kg C. No energy credit pending explicit yield contract. Isolated JS smoke 9 cases C closure/nonnegative oxygen passed; full H/O and dedicated CI next 03c. No production integration or Pages verification. EC-07chem-16e-03c: isolated JS regression 192 conditions, maximum C/H/O mass residual 7.105427357601002e-15 kg, tolerance 1e-10 kg; finite oxygen and substrate, water yield, nonnegative. Target 3s; dedicated CI actual module import pending. Base 75a8c23614075fb28389bf6eabb80c8eedcecf49; prior CI 51890555576:null,51890555602:success,51890555641:success,51890555548:success,51890555549:success,51890555532:success,51890555607:success,51890555621:success,51890555529:success,51890555565:success,51890555525:success,51890555642:success,51890555580:success,51890555653:success,51890555616:cancelled. No energy credit, production or Pages change. Next verify dedicated CI before 03d. EC-07chem-16e-03d2: isolated glutamate oxidation engine/src/models/dawn-lab-glutamate-oxidation.mjs, base 8da14f7dd1d4eef000568c6ce478054209891d2b; previous CI 51890940939:null,51890940962:success. Reuse allocator and existing organicN/nh3N elemental kg N ownership, lipid oxidation pattern. Neutral glutamate only, no biomass precursor consumption, acid ledger unchanged, no energy credit. Isolated JS smoke 9 conditions N closure/nonnegative oxygen passed; dedicated CHON test next 03d3. Production unchanged, Pages unverified. EC-07chem-16e-03d3: isolated JS CHON regression 192 cases, max residual 3.552713678800501e-15 kg, tolerance 1e-10; finite substrate/oxygen, water yield, unchanged acid and biomass precursor. Base e38ef9c1d62b0f24b2c0aa481df7c6e77180f919; actual module CI pending. Next verify CI then 03e shared oxygen. No energy or production integration; Pages unverified. EC-07chem-16e-03e2: shared oxidation adapter engine/src/models/dawn-lab-shared-oxidation.mjs, base f65972a715f28f123894c8828f7ed009d280d950; prior CI 51891287025:success,51891287015:success,51891287036:success. Reuse allocator and three existing kernels, explicit finite pre-step oxygen, return unused allocation, aggregate products once. Carbohydrate energy only; lipid/glutamate yield pending. Isolated JS smoke 12 cases C closure and oxygen bounds pass; dedicated CHON and order regression next 03e3. No production or Pages verification. EC-07chem-16e-03e3: isolated JS 216 CHON cases max 1.4210854715202004e-14 kg, tolerance 1e-10; equal/unequal weights, ample oxygen extent, allocation oxygen debit, nonnegative, carbohydrate energy closure. Order permutation and independent fairness reference not yet tested; next 03e4 after dedicated CI. Base f61837c97d4329618fefe45fbf48453537c9c94f. No production integration or Pages verification. EC-07chem-16e-03e4: allocator permutation regression 180 cases max 0 kg oxygen; equal demands/equal weights analytical min(1,O2/3) reference passed. Base 8382abebb2d76d4b2e5cb3a53507ac19c7f5f636, shared oxidation dedicated CI 51891496556 success (216 CHON cases registered). Scope allocator order only, not physiological optimality. Dedicated expanded CI pending; next 16e-04 biomass composition adapter after success. No production/Pages changes.",
+      "scope": "旧ECはlabileC直接酸化。新ECは独立回収・処理・返却の設計のみ。ROADMAP-EC.md EC-06c1は既存returnEC→growthBudgetStep合成N/P pulseの局所接続、旧核不変。 EC-07chem-14a extracts shared oxidation energy and opt-in CH2O reaction; local test pass, CI pending. 16b opt-in exact nitrification chemistry, local water and acid-boundary ledger; legacy unchanged. 16d-14d isolated skeleton synthesis; finite water/work/equivalent headroom; smoke pass, dedicated regression pending. 16d-14e local 1671 checks passed; dedicated CI pending. 14e dedicated CI 51865021529 success, local experimental scope only. 14g isolated precursor transfer; tests pending. EC-07chem-16e-03b: isolated explicit tripalmitin oxidation kernel engine/src/models/dawn-lab-lipid-oxidation.mjs, base 7d2b197b00aeff5df26561d8887afeeb83ea77de, prior integrity CI 51867247299 success. Reuse allocateResources and carbon-oxidation stock conventions; lipidC kg elemental C, oxygen/water kg molecular, co2C kg C. No energy credit pending explicit yield contract. Isolated JS smoke 9 cases C closure/nonnegative oxygen passed; full H/O and dedicated CI next 03c. No production integration or Pages verification. EC-07chem-16e-03c: isolated JS regression 192 conditions, maximum C/H/O mass residual 7.105427357601002e-15 kg, tolerance 1e-10 kg; finite oxygen and substrate, water yield, nonnegative. Target 3s; dedicated CI actual module import pending. Base 75a8c23614075fb28389bf6eabb80c8eedcecf49; prior CI 51890555576:null,51890555602:success,51890555641:success,51890555548:success,51890555549:success,51890555532:success,51890555607:success,51890555621:success,51890555529:success,51890555565:success,51890555525:success,51890555642:success,51890555580:success,51890555653:success,51890555616:cancelled. No energy credit, production or Pages change. Next verify dedicated CI before 03d. EC-07chem-16e-03d2: isolated glutamate oxidation engine/src/models/dawn-lab-glutamate-oxidation.mjs, base 8da14f7dd1d4eef000568c6ce478054209891d2b; previous CI 51890940939:null,51890940962:success. Reuse allocator and existing organicN/nh3N elemental kg N ownership, lipid oxidation pattern. Neutral glutamate only, no biomass precursor consumption, acid ledger unchanged, no energy credit. Isolated JS smoke 9 conditions N closure/nonnegative oxygen passed; dedicated CHON test next 03d3. Production unchanged, Pages unverified. EC-07chem-16e-03d3: isolated JS CHON regression 192 cases, max residual 3.552713678800501e-15 kg, tolerance 1e-10; finite substrate/oxygen, water yield, unchanged acid and biomass precursor. Base e38ef9c1d62b0f24b2c0aa481df7c6e77180f919; actual module CI pending. Next verify CI then 03e shared oxygen. No energy or production integration; Pages unverified. EC-07chem-16e-03e2: shared oxidation adapter engine/src/models/dawn-lab-shared-oxidation.mjs, base f65972a715f28f123894c8828f7ed009d280d950; prior CI 51891287025:success,51891287015:success,51891287036:success. Reuse allocator and three existing kernels, explicit finite pre-step oxygen, return unused allocation, aggregate products once. Carbohydrate energy only; lipid/glutamate yield pending. Isolated JS smoke 12 cases C closure and oxygen bounds pass; dedicated CHON and order regression next 03e3. No production or Pages verification. EC-07chem-16e-03e3: isolated JS 216 CHON cases max 1.4210854715202004e-14 kg, tolerance 1e-10; equal/unequal weights, ample oxygen extent, allocation oxygen debit, nonnegative, carbohydrate energy closure. Order permutation and independent fairness reference not yet tested; next 03e4 after dedicated CI. Base f61837c97d4329618fefe45fbf48453537c9c94f. No production integration or Pages verification. EC-07chem-16e-03e4: allocator permutation regression 180 cases max 0 kg oxygen; equal demands/equal weights analytical min(1,O2/3) reference passed. Base 8382abebb2d76d4b2e5cb3a53507ac19c7f5f636, shared oxidation dedicated CI 51891496556 success (216 CHON cases registered). Scope allocator order only, not physiological optimality. Dedicated expanded CI pending; next 16e-04 biomass composition adapter after success. No production/Pages changes. EC-07chem-16e-04c-2: isolated composition input boundary only, local 162 checks pass; full molecular adapter pending 04c-3–6.",
       "limits": "CIは旧EC/非EC局所のみ。岩石molと局所kg非互換、N/P/追加仕事/H/O/S/Fe/熱・sigmoid在庫未接続。候補の個別回帰は使用時。 最新EC-06c1のローカル試験成功、専用CI待ち。N/P生成・粒子P輸送は未接続。 No generic C-to-water conversion; global H/O, photosynthesis, body water and heat feedback pending. Nitrification local only; buffer/pH, energy and physical water integration pending."
     },
     {
@@ -897,6 +898,13 @@
       "exports": [
         "biomassPrecursorTransferStep"
       ]
+    },
+    {
+      "path": "engine/src/models/dawn-lab-biomass-composition.mjs",
+      "blob": "603f530c917ae2356f0ebebc038ddd2d4b053a8b",
+      "exports": [
+        "validateBiomassCompositionInput"
+      ]
     }
   ],
   "inventory": {
@@ -944,6 +952,7 @@
       "engine/src/models/dawn-lab-basin-sediment.mjs",
       "engine/src/models/dawn-lab-basin-water.mjs",
       "engine/src/models/dawn-lab-biocrust.mjs",
+      "engine/src/models/dawn-lab-biomass-composition.mjs",
       "engine/src/models/dawn-lab-biomass-precursor-transfer.mjs",
       "engine/src/models/dawn-lab-boundary-movement.mjs",
       "engine/src/models/dawn-lab-bounded-lateral.mjs",
@@ -1731,6 +1740,7 @@
       "scripts/benchmark-geography-reference.mjs",
       "scripts/benchmark-geography-retained.mjs",
       "scripts/test-basin-reference.mjs",
+      "scripts/test-biomass-composition-input.mjs",
       "scripts/test-dawn-browser.mjs",
       "scripts/test-economics-lab-browser.mjs",
       "scripts/test-full-world-long-run.mjs",
@@ -1803,6 +1813,7 @@
       ".github/workflows/basin-weathering.yml",
       ".github/workflows/basin-wind-drought.yml",
       ".github/workflows/basin-wind-infiltration.yml",
+      ".github/workflows/biomass-composition-input.yml",
       ".github/workflows/build-earth.yml",
       ".github/workflows/build-maps.yml",
       ".github/workflows/carbon-oxidation-local.yml",
