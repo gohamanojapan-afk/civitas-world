@@ -32,3 +32,8 @@ jobs:
           path: |
             road-return-drought.json
             road-return-drought.html
+      - run: node evaluation/dawn-parameter-lab-v1/road-report-figures.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-report-figures
+          path: road-report-figures.html
