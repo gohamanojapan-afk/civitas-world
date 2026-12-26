@@ -8,7 +8,11 @@ EC-07chem-16d-14h: extended local JS grid 256 cases and 31 invalid-input cases p
 
 EC-07chem-16d-14i (9/10 provisional): staged ownership regression registered at scripts/test-chemistry-staged-ownership.mjs. Base 89d467c42ee09dafd3c0c89b81c7a5156567063e; 14h dedicated CI 51866249072 and integrity 51866249095 success. Reuse existing skeleton, assimilation and precursor kernels by direct imports; no new model. Deterministic 243 cases: fuel/N/work/P limitation and NH4/NH3/mixed, stagewise C/H/O/N/P and charge ledger, work debit once, water/fuel/skeleton unchanged on transfer, nonnegative. Identical phosphate species charge cancels; acid diagnostic not extra proton stock. Prior isolated JS 243 passed max 4.44e-16; actual module CI pending. Tolerance 1e-10, target 3s, diagnosis 4.5s, stop 6s. Next confirm CI then 14j evaluation. Production unchanged, Pages unverified.
 
-## 現行再開位置（16e-03d3 CI → 16e-03e）
+## 現行再開位置（16e-03e1 → 16e-03e2）
+
+EC-07chem-16e-03e1: shared oxygen design, base 5f8f3dd1f02e2b5625b354fcf633040ef7d02088; glutamate dedicated CI 51891153725 success. Search EC-RECYCLE oxygen allocation oxidation, reuse allocateResources and three existing reaction kernels via thin adapter. Preallocate shared oxygen and each distinct substrate from same pre-step snapshot, using explicit stoichiometric demand and equal default weights; caller weights are sensitivity inputs not physiological calibration. Pass only allocated oxygen and matching extent to each isolated kernel; aggregate consumed oxygen once, return unused oxygen, add CO2/water once, NH3 only from glutamate. Preserve organicN authoritative N and separate lipidC/fuelC. Carbohydrate energy behavior must be preserved or explicitly isolated as diagnostic, never credit lipid/glutamate with carbohydrate yield. Compare ample oxygen to independent kernels and scarce oxygen to allocator reference; order permutation, zero demand, C/H/O/N, nonnegative, no duplicate energy. Next 03e2 adapter implementation after contract review, 03e3 regression. No production changes or Pages verification.
+
+## 旧再開位置（16e-03d3 CI → 16e-03e）
 
 EC-07chem-16e-03d3: isolated JS CHON regression 192 cases, max residual 3.552713678800501e-15 kg, tolerance 1e-10; finite substrate/oxygen, water yield, unchanged acid and biomass precursor. Base e38ef9c1d62b0f24b2c0aa481df7c6e77180f919; actual module CI pending. Next verify CI then 03e shared oxygen. No energy or production integration; Pages unverified.
 
