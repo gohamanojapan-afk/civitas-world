@@ -1,0 +1,371 @@
+{
+  "sourceRun": 51910649016,
+  "rows": [
+    {
+      "center": 9,
+      "mode": "none",
+      "dry": [
+        4,
+        5,
+        8,
+        9,
+        10,
+        13,
+        14
+      ],
+      "moved": 69.58637552999058,
+      "efficiency": 0.1833889515627072,
+      "relativeEfficiency": 100,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 9,
+      "mode": "C",
+      "dry": [
+        4,
+        5,
+        8,
+        9,
+        10,
+        13,
+        14
+      ],
+      "moved": 74.85726030513933,
+      "efficiency": 0.19728001718227367,
+      "relativeEfficiency": 107.57464694639286,
+      "plantDelta": 2.5227450350939762e-8,
+      "herbivoreDelta": -6.412208364281469e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 9,
+      "mode": "F",
+      "dry": [
+        4,
+        5,
+        8,
+        9,
+        10,
+        13,
+        14
+      ],
+      "moved": 74.74369432059609,
+      "efficiency": 0.1969807966552722,
+      "relativeEfficiency": 107.41148524856334,
+      "plantDelta": -3.837766371361795e-8,
+      "herbivoreDelta": -1.2069660826341533e-7,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 0,
+      "mode": "none",
+      "dry": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "moved": 69.58702316078382,
+      "efficiency": 0.1833891986274799,
+      "relativeEfficiency": 100,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 0,
+      "mode": "C",
+      "dry": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "moved": 74.85805433459421,
+      "efficiency": 0.19728042291831469,
+      "relativeEfficiency": 107.57472326331069,
+      "plantDelta": 1.8703818227550073e-7,
+      "herbivoreDelta": -3.1799597621784415e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 0,
+      "mode": "F",
+      "dry": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "moved": 74.74440825851102,
+      "efficiency": 0.19698093234315892,
+      "relativeEfficiency": 107.41141453117314,
+      "plantDelta": 1.5287849919332075e-7,
+      "herbivoreDelta": -8.08052647016666e-9,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 2,
+      "mode": "none",
+      "dry": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "moved": 69.58681646450324,
+      "efficiency": 0.1833886172046826,
+      "relativeEfficiency": 100.00000000000001,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 2,
+      "mode": "C",
+      "dry": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "moved": 74.85790732393608,
+      "efficiency": 0.1972800146380595,
+      "relativeEfficiency": 107.5748416914407,
+      "plantDelta": 1.6030867300287355e-7,
+      "herbivoreDelta": -3.5018036470546576e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 2,
+      "mode": "F",
+      "dry": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "moved": 74.74410562565068,
+      "efficiency": 0.19698009010735962,
+      "relativeEfficiency": 107.41129580987428,
+      "plantDelta": 2.182089247071417e-7,
+      "herbivoreDelta": -5.1137572398829434e-8,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 7,
+      "mode": "none",
+      "dry": [
+        3,
+        7,
+        8,
+        12
+      ],
+      "moved": 69.5868786097077,
+      "efficiency": 0.1833888311568985,
+      "relativeEfficiency": 100,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 7,
+      "mode": "C",
+      "dry": [
+        3,
+        7,
+        8,
+        12
+      ],
+      "moved": 74.85776656942586,
+      "efficiency": 0.1972796846140695,
+      "relativeEfficiency": 107.57453622968275,
+      "plantDelta": 1.8914244037659955e-7,
+      "herbivoreDelta": -3.8327705453866656e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 7,
+      "mode": "F",
+      "dry": [
+        3,
+        7,
+        8,
+        12
+      ],
+      "moved": 74.74419254551096,
+      "efficiency": 0.19698038476607727,
+      "relativeEfficiency": 107.41133117182612,
+      "plantDelta": 1.605353077138716e-7,
+      "herbivoreDelta": -1.9115638849598326e-8,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 11,
+      "mode": "none",
+      "dry": [
+        6,
+        10,
+        11,
+        15
+      ],
+      "moved": 69.5865107071518,
+      "efficiency": 0.18338786112839037,
+      "relativeEfficiency": 100.00000000000001,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 11,
+      "mode": "C",
+      "dry": [
+        6,
+        10,
+        11,
+        15
+      ],
+      "moved": 74.85742401624694,
+      "efficiency": 0.1972787883571438,
+      "relativeEfficiency": 107.57461652220718,
+      "plantDelta": 1.6428586491201713e-7,
+      "herbivoreDelta": -2.0298067227031424e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 11,
+      "mode": "F",
+      "dry": [
+        6,
+        10,
+        11,
+        15
+      ],
+      "moved": 74.74383253629313,
+      "efficiency": 0.19697944121342487,
+      "relativeEfficiency": 107.41138481108027,
+      "plantDelta": 1.976219721200323e-7,
+      "herbivoreDelta": -5.13493212395133e-8,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 16,
+      "mode": "none",
+      "dry": [
+        12,
+        13,
+        16,
+        17
+      ],
+      "moved": 69.58687923521843,
+      "efficiency": 0.18338875071524408,
+      "relativeEfficiency": 99.99999999999999,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 16,
+      "mode": "C",
+      "dry": [
+        12,
+        13,
+        16,
+        17
+      ],
+      "moved": 74.85791402010466,
+      "efficiency": 0.19728001523631208,
+      "relativeEfficiency": 107.57476370109396,
+      "plantDelta": 1.3405860954662785e-7,
+      "herbivoreDelta": -3.166757522876651e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 16,
+      "mode": "F",
+      "dry": [
+        12,
+        13,
+        16,
+        17
+      ],
+      "moved": 74.74427067056817,
+      "efficiency": 0.1969804857446584,
+      "relativeEfficiency": 107.41143334932185,
+      "plantDelta": 2.1364675717450154e-7,
+      "herbivoreDelta": -4.431944944371935e-8,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 18,
+      "mode": "none",
+      "dry": [
+        14,
+        15,
+        17,
+        18
+      ],
+      "moved": 69.58654977883191,
+      "efficiency": 0.1833879299623004,
+      "relativeEfficiency": 100,
+      "plantDelta": 0,
+      "herbivoreDelta": 0,
+      "maxCNP": 2.5011104298755527e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 18,
+      "mode": "C",
+      "dry": [
+        14,
+        15,
+        17,
+        18
+      ],
+      "moved": 74.85747793164208,
+      "efficiency": 0.19727885146501203,
+      "relativeEfficiency": 107.57461055674015,
+      "plantDelta": 2.664862961410108e-7,
+      "herbivoreDelta": -6.436214050609124e-8,
+      "maxCNP": 2.5579538487363607e-12,
+      "recoveryYear": null
+    },
+    {
+      "center": 18,
+      "mode": "F",
+      "dry": [
+        14,
+        15,
+        17,
+        18
+      ],
+      "moved": 74.74382352509505,
+      "efficiency": 0.1969793549969416,
+      "relativeEfficiency": 107.41129748148377,
+      "plantDelta": 2.3267605797627766e-7,
+      "herbivoreDelta": -5.8935036406637664e-8,
+      "maxCNP": 2.5295321393059567e-12,
+      "recoveryYear": null
+    }
+  ]
+}
