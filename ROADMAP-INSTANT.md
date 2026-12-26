@@ -448,3 +448,6 @@ EC-07chem-16e-03a (3/6 provisional, subcard a): oxidation stoichiometry contract
 
 
 EC-07chem-16e-03b: isolated explicit tripalmitin oxidation kernel engine/src/models/dawn-lab-lipid-oxidation.mjs, base 7d2b197b00aeff5df26561d8887afeeb83ea77de, prior integrity CI 51867247299 success. Reuse allocateResources and carbon-oxidation stock conventions; lipidC kg elemental C, oxygen/water kg molecular, co2C kg C. No energy credit pending explicit yield contract. Isolated JS smoke 9 cases C closure/nonnegative oxygen passed; full H/O and dedicated CI next 03c. No production integration or Pages verification.
+
+
+EC-07chem-16e-03c: isolated JS regression 192 conditions, maximum C/H/O mass residual 7.105427357601002e-15 kg, tolerance 1e-10 kg; finite oxygen and substrate, water yield, nonnegative. Target 3s; dedicated CI actual module import pending. Base 75a8c23614075fb28389bf6eabb80c8eedcecf49; prior CI 51890555576:null,51890555602:success,51890555641:success,51890555548:success,51890555549:success,51890555532:success,51890555607:success,51890555621:success,51890555529:success,51890555565:success,51890555525:success,51890555642:success,51890555580:success,51890555653:success,51890555616:cancelled. No energy credit, production or Pages change. Next verify dedicated CI before 03d.
