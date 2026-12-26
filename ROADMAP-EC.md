@@ -434,3 +434,6 @@ EC-07chem-16e-03e2: shared oxidation adapter engine/src/models/dawn-lab-shared-o
 
 
 EC-07chem-16e-03e3: isolated JS 216 CHON cases max 1.4210854715202004e-14 kg, tolerance 1e-10; equal/unequal weights, ample oxygen extent, allocation oxygen debit, nonnegative, carbohydrate energy closure. Order permutation and independent fairness reference not yet tested; next 03e4 after dedicated CI. Base f61837c97d4329618fefe45fbf48453537c9c94f. No production integration or Pages verification.
+
+
+EC-07chem-16e-03e4: allocator permutation regression 180 cases max 0 kg oxygen; equal demands/equal weights analytical min(1,O2/3) reference passed. Base 8382abebb2d76d4b2e5cb3a53507ac19c7f5f636, shared oxidation dedicated CI 51891496556 success (216 CHON cases registered). Scope allocator order only, not physiological optimality. Dedicated expanded CI pending; next 16e-04 biomass composition adapter after success. No production/Pages changes.

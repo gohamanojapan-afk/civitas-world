@@ -12,3 +12,15 @@ for(const oxygen of [0,.01,1,100])for(const fuelDemand of [0,.1,2])for(const lip
  count++;
 }
 console.log(JSON.stringify({count,max}));
+
+import {allocateResources} from '../engine/src/models/dawn-lab-resource-allocation.mjs';
+const permutations=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];
+let orderMax=0,orderCount=0;
+for(const oxygen of [0,.01,1,5,100])for(const demands of [[1,1,1],[.01,2,3],[0,1,2]])for(const weights of [[1,1,1],[2,1,3]]){
+ const stock={oxygen,fuelC:1,lipidC:1,organicN:1};
+ const req=['fuelC','lipidC','organicN'].map((id,i)=>({id,weight:weights[i],demand:{[id]:demands[i]/10,oxygen:demands[i]}}));
+ const base=Object.fromEntries(allocateResources(stock,req).allocations.map(x=>[x.id,x.used.oxygen]));
+ for(const p of permutations){const a=allocateResources(stock,p.map(i=>req[i]));for(const row of a.allocations)orderMax=Math.max(orderMax,Math.abs(row.used.oxygen-base[row.id]));if(orderMax>1e-10)throw Error('order');orderCount++;}
+ if(demands.every(x=>x===1)&&weights.every(x=>x===1))for(const v of Object.values(base))if(Math.abs(v-Math.min(1,oxygen/3))>1e-10)throw Error('equal reference');
+}
+console.log(JSON.stringify({orderCount,orderMax}));
