@@ -1,0 +1,25 @@
+name: ROAD old local comparison
+on:
+  push:
+    paths:
+      - 'evaluation/dawn-parameter-lab-v1/road-old-local-comparison.mjs'
+      - '.github/workflows/road-old-local-comparison.yml'
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f235336460f55201f69400eb6f48183752611117
+          path: legacy-source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node evaluation/dawn-parameter-lab-v1/road-old-local-comparison.mjs legacy-source > road-old-local-comparison.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: road-old-local-comparison
+          path: road-old-local-comparison.json
