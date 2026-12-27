@@ -1,0 +1,302 @@
+{
+  "stage": "TRADE-04e-1",
+  "status": "preflight gate failed; dynamic run held",
+  "baseCommit": "499c2d971258b3c2854a5b65dfc82cd9a82d2e39",
+  "input": {
+    "baseline": "evaluation/independent-trade-03b-resume2.json",
+    "baselineBlob": "a9c81850ab64e576a3c98bbff729a43429bacc3e",
+    "audit": "evaluation/independent-trade-04d-audit.json",
+    "auditBlob": "a1a38d93ddf765c7020eb63fa7fcd9c135b33ce9",
+    "tiles": 457,
+    "active": 363,
+    "year": 2300
+  },
+  "purpose": "Audit immediate carrying capacity before dynamic integration. No modification to core, formal roadmap or prior controls.",
+  "criteria": "Current-state maintenance guard K >= min(N,K_local) is a provisional diagnostic, not a previously approved model requirement. Compare current K/N and individual objective gain; if severe immediate shortfalls, hold long simulation and test constrained alternatives first.",
+  "formulas": {
+    "K": "f*(s0+0.4*U/(U+2*N)+0.2*q/(q+0.2*N))",
+    "K0": "K(F,Q)",
+    "Q": "N*L/(1+N/100)",
+    "I": "ic*N",
+    "future": "(Fmax-(Fmax-F)*exp(-0.5*i*T/Fmax))*(s0+0.4*(U+0.5*i*T)/(U+0.5*i*T+2*N)+0.2*Q/(Q+0.2*N))",
+    "J": "K(f,q)+future(i)-future(I)",
+    "mix": "x(t)=local+t*(unrestricted-local), same t for all three goods and all active tiles; 50 bisection steps on maintenance violations, check final t multiplied by 0.999999; no change to prices or local F."
+  },
+  "results": [
+    {
+      "T": 1,
+      "baseBelow": 0,
+      "tradeBelow": 52,
+      "newBelow": 52,
+      "belowHalf": 23,
+      "baseBelowHalf": 0,
+      "K0": 12055.978979607358,
+      "K": 12145.254526163637,
+      "N": 12039.045939353824,
+      "worst": [
+        {
+          "id": "hex:26350",
+          "N": 1.3165202274962324,
+          "F": 2.062158848153968,
+          "K0": 1.3507379289737869,
+          "K": 0,
+          "ratio": 0,
+          "localRatio": 1.0259910184157444,
+          "I": 0.0021317169036116817,
+          "i": 11.055343219289572,
+          "f": 0
+        },
+        {
+          "id": "hex:26261",
+          "N": 1.1588273540355136,
+          "F": 1.8229963715909796,
+          "K0": 1.1934385994908232,
+          "K": 1.2106950511732164e-16,
+          "ratio": 1.0447587787404898e-16,
+          "localRatio": 1.0298674736446107,
+          "I": 0.0016891098631536638,
+          "i": 9.840902489199799,
+          "f": 2.220446049250313e-16
+        },
+        {
+          "id": "hex:25894",
+          "N": 1.2251732013336827,
+          "F": 1.892485776510099,
+          "K0": 1.2569803374775472,
+          "K": 0.010684714967783063,
+          "ratio": 0.008720983250492288,
+          "localRatio": 1.0259613384534043,
+          "I": 0.0019838072887813046,
+          "i": 10.165892522290246,
+          "f": 0.019344980911686793
+        },
+        {
+          "id": "hex:25987",
+          "N": 1.2246749438005025,
+          "F": 1.9051404019546734,
+          "K0": 1.2561367847804215,
+          "K": 0.02134249865429627,
+          "ratio": 0.017427072189510662,
+          "localRatio": 1.0256899523740433,
+          "I": 0.0019830005074013865,
+          "i": 10.049624690914039,
+          "f": 0.038554694753523355
+        },
+        {
+          "id": "hex:25893",
+          "N": 1.155976978798827,
+          "F": 1.7609076869030447,
+          "K0": 1.1861516185430514,
+          "K": 0.042668654436407855,
+          "ratio": 0.036911335795583713,
+          "localRatio": 1.026103149368579,
+          "I": 0.0018717643788716302,
+          "i": 9.310267157643784,
+          "f": 0.07721882770339472
+        }
+      ]
+    },
+    {
+      "T": 10,
+      "baseBelow": 0,
+      "tradeBelow": 126,
+      "newBelow": 126,
+      "belowHalf": 6,
+      "baseBelowHalf": 0,
+      "K0": 12055.978979607358,
+      "K": 12151.737901335257,
+      "N": 12039.045939353824,
+      "worst": [
+        {
+          "id": "hex:26261",
+          "N": 1.1588273540355136,
+          "F": 1.8229963715909796,
+          "K0": 1.1934385994908232,
+          "K": 0.4774144320431708,
+          "ratio": 0.41198063747858327,
+          "localRatio": 1.0298674736446107,
+          "I": 0.0016891098631536638,
+          "i": 2.8480849801183714,
+          "f": 0.775625047726389
+        },
+        {
+          "id": "hex:26350",
+          "N": 1.3165202274962324,
+          "F": 2.062158848153968,
+          "K0": 1.3507379289737869,
+          "K": 0.596403177309347,
+          "ratio": 0.45301482260063014,
+          "localRatio": 1.0259910184157444,
+          "I": 0.0021317169036116817,
+          "i": 2.9741197770728798,
+          "f": 0.9533141926410468
+        },
+        {
+          "id": "hex:25894",
+          "N": 1.2251732013336827,
+          "F": 1.892485776510099,
+          "K0": 1.2569803374775472,
+          "K": 0.5784007856154048,
+          "ratio": 0.47209715735357005,
+          "localRatio": 1.0259613384534043,
+          "I": 0.0019838072887813046,
+          "i": 2.663910266968654,
+          "f": 0.920184632691475
+        },
+        {
+          "id": "hex:25987",
+          "N": 1.2246749438005025,
+          "F": 1.9051404019546734,
+          "K0": 1.2561367847804215,
+          "K": 0.5794338270526098,
+          "ratio": 0.4731327524791743,
+          "localRatio": 1.0256899523740433,
+          "I": 0.0019830005074013865,
+          "i": 2.654613012514095,
+          "f": 0.9201463398826113
+        },
+        {
+          "id": "hex:25893",
+          "N": 1.155976978798827,
+          "F": 1.7609076869030447,
+          "K0": 1.1861516185430514,
+          "K": 0.5658561061353165,
+          "ratio": 0.4895046497580741,
+          "localRatio": 1.026103149368579,
+          "I": 0.0018717643788716302,
+          "i": 2.4410051547326352,
+          "f": 0.8972803416981255
+        }
+      ]
+    },
+    {
+      "T": 50,
+      "baseBelow": 0,
+      "tradeBelow": 200,
+      "newBelow": 200,
+      "belowHalf": 0,
+      "baseBelowHalf": 0,
+      "K0": 12055.978979607358,
+      "K": 12144.58364210559,
+      "N": 12039.045939353824,
+      "worst": [
+        {
+          "id": "hex:26261",
+          "N": 1.1588273540355136,
+          "F": 1.8229963715909796,
+          "K0": 1.1934385994908232,
+          "K": 0.952720312894266,
+          "ratio": 0.8221417190200955,
+          "localRatio": 1.0298674736446107,
+          "I": 0.0016891098631536638,
+          "i": 1.0215607830274525,
+          "f": 1.4691681797683298
+        },
+        {
+          "id": "hex:26350",
+          "N": 1.3165202274962324,
+          "F": 2.062158848153968,
+          "K0": 1.3507379289737869,
+          "K": 1.0943035750245673,
+          "ratio": 0.8312090860204416,
+          "localRatio": 1.0259910184157444,
+          "I": 0.0021317169036116817,
+          "i": 1.0848476366708246,
+          "f": 1.6726093420122186
+        },
+        {
+          "id": "hex:25894",
+          "N": 1.2251732013336827,
+          "F": 1.892485776510099,
+          "K0": 1.2569803374775472,
+          "K": 1.0243983022711125,
+          "ratio": 0.8361252932695448,
+          "localRatio": 1.0259613384534043,
+          "I": 0.0019838072887813046,
+          "i": 0.9770046239900647,
+          "f": 1.5631362178597201
+        },
+        {
+          "id": "hex:25987",
+          "N": 1.2246749438005025,
+          "F": 1.9051404019546734,
+          "K0": 1.2561367847804215,
+          "K": 1.0241846426411205,
+          "ratio": 0.8362910075246535,
+          "localRatio": 1.0256899523740433,
+          "I": 0.0019830005074013865,
+          "i": 0.9755286670753387,
+          "f": 1.5602201323810743
+        },
+        {
+          "id": "hex:25898",
+          "N": 1.2509929588112165,
+          "F": 1.943776717451572,
+          "K0": 1.2798279982669398,
+          "K": 1.0519098065102108,
+          "ratio": 0.8408598938157184,
+          "localRatio": 1.0230497216252314,
+          "I": 0.002025614784262548,
+          "i": 0.9594299403378364,
+          "f": 1.5946281775204616
+        }
+      ]
+    }
+  ],
+  "diagnosticUniformMix10y": {
+    "local": {
+      "t": 0,
+      "minRatio": 1.0002691165491635,
+      "minGain": -1.4210854715202004e-14,
+      "below": 0,
+      "sum": [
+        0,
+        0,
+        0
+      ],
+      "trade": 0,
+      "Ktotal": 12055.978979607358,
+      "totalGain": 2.5934809855243657e-13,
+      "maxBudgetError": 2.3092638912203256e-14
+    },
+    "unrestricted": {
+      "t": 1,
+      "minRatio": 0.4119806374785832,
+      "minGain": 0.0037280928075862363,
+      "below": 126,
+      "sum": [
+        -0.000006819841830818518,
+        0.000015805728227569205,
+        -0.0000010468967596155565
+      ],
+      "trade": 403.959098353127,
+      "Ktotal": 12151.737901335257,
+      "totalGain": 363.8115186553179,
+      "maxBudgetError": 2.3092638912203256e-14
+    },
+    "uniformMix": {
+      "t": 0.026578132039948243,
+      "minRatio": 1.0000000065784924,
+      "minGain": 0.00018440646698003604,
+      "below": 0,
+      "sum": [
+        -1.8125865719476053e-7,
+        4.2008673872828695e-7,
+        -2.782455379990445e-8
+      ],
+      "trade": 10.736478254767846,
+      "Ktotal": 12060.478032629682,
+      "totalGain": 19.042511877079104,
+      "maxBudgetError": 3.5083047578154947e-14
+    }
+  },
+  "limitations": [
+    "Uniform scaling is conservative, not a constrained optimum; exchange falls to 2.66% of unrestricted industrial volume.",
+    "Aggregate residual remains nonzero at previous numerical tolerance; exact clearing and individual gains after repair remain required.",
+    "No time integration, migration or industrial depreciation tested; not a proof of collapse. K is carrying capacity proxy, not direct starvation.",
+    "No physical material ledger for industrial investment; split 0.5/0.5 remains a proxy.",
+    "Previous CI four successes 52134260835,52134260786,52134260663,52134260714, not a dedicated trade test."
+  ],
+  "next": "04e-2: compare unrestricted allocation vs maintenance-constrained allocation optimizer and clearing at T=10. Treat K >= min(N,K0) as an experimental control only; compare objective/turnover, then short integration using original migration equations; validate conservation, budgets, nonnegative state, investment accounting, baseline; only then 500-year 3-arm matched test. No core/official roadmap changes.",
+  "budget": "Static O(457*50) diagnostic, expected <1 s arithmetic, stop at 2 s; completed in one JS call reported 0.0s tool runtime; no 500-year experiment started."
+}
