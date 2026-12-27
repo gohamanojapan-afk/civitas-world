@@ -1,0 +1,29 @@
+{
+  "stage": "04e-2",
+  "base": "aee3b86aecfbdc99ce49f4a27f17189dced0787c",
+  "method": "For each price pair maximize immediate K plus 10-year incremental investment benefit; analytic luxury optimum conditional on industry, bisection on feasible industry upper bound, ternary search and local endpoint. Price adjustment normalized excess demand. Provisional maintenance floor min(N,K0).",
+  "iter": 46,
+  "elapsedMs": 1601,
+  "result": {
+    "p": 0.45780009649584136,
+    "r": 0.0803236101626209,
+    "eq": -7.893277942372379e-8,
+    "ei": -0.0000016691601524287947,
+    "ef": 1.7020843934290042e-7,
+    "trade": 393.80940687588384,
+    "Ktotal": 12133.47702963694,
+    "gain": 252.153660474035,
+    "minGain": 0.0008810731524704352,
+    "minRatio": 1.0000000002516312
+  },
+  "relativeResidual": [
+    -4.121452872685474e-11,
+    -4.090100778507162e-9
+  ],
+  "unrestricted": {
+    "trade": 403.959098353127,
+    "gain": 363.8115186553179
+  },
+  "limitations": "Static numerical prototype; no proof of global concavity; no dynamic run or dedicated CI. Core unchanged.",
+  "next": "Check residual and individual gains; if accepted proceed short dynamic integration."
+}
