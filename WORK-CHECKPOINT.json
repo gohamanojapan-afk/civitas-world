@@ -24309,5 +24309,26 @@
     "next": "Minimal one-tile circulation contract and existing asset mapping",
     "completedReferenceCards": ["R1", "R2"],
     "priorCi": [51907873546, 51907873496, 51907873527, 51907873553]
+  },
+  "independentSettlementRedesignRecovery20261229": {
+    "status": "partially recovered design; no implementation; source chat full text unavailable",
+    "sourceCommit": "dac291b5fe15f96e996cc0afc0144323f273cb90",
+    "record": "roadmap-history/2026-12-29-settlement-redesign-handoff.md",
+    "evidenceDirectory": "roadmap-history/2026-12-29-settlement-evidence/",
+    "scope": "independent only; formal natural/economic main tracks and TECH pause unchanged",
+    "next": "SET-DESIGN-A: discuss optional settlement-to-predator connection transferable to abstract defense; no new formula or implementation without approval",
+    "unresolved": [
+      "original full chat",
+      "base/composite happiness",
+      "P coefficient/normalization approval",
+      "units, normalization, update order",
+      "settlement→P design"
+    ],
+    "priorCi": [
+      52202549139,
+      52202549087,
+      52202549157,
+      52202549196
+    ]
   }
 }

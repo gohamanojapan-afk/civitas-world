@@ -1,5 +1,10 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+### SETTLEMENT-REDESIGN-RECOVERY — 三財・幸福度・防衛接続（設計資料、未実装）
+- [集落再設計・旧チャット復元監査](roadmap-history/2026-12-29-settlement-redesign-handoff.md)：旧91タイル、SIMPLE-01、TECH/TRADE、旧DC009d/eへの根拠リンク、選好結果 JSON と分布/PCA図4件。検索語：集落、人口、三財、工業上限、候補10、飽和、幸福度、混雑B、肉食動物、防衛。
+- 再設計契約は回収済み設計意向と未確定式の区別が必要。旧モデルの置換承認・新規検証なし。実装前に候補原典、単位、保存・CIを照合し、既存核を勝手に再生成しない。
+
+
 既存コードを移動・複製せず、原典・実験・検証結果を索引化する。GitHub main が正式記録。[catalog.json](model-library/catalog.json) は機械可読索引、基準版は [4dd2aa8](https://github.com/gohamanojapan-afk/civitas-world/commit/4dd2aa8ff39f6267f11487d5c72d2680eb5b7605)。旧 civitas の仕様原典は [references/source.json](references/source.json) から参照（変更禁止）。
 
 ## 新規モデル作成前の必須検索
