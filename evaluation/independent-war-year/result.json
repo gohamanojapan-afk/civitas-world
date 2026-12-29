@@ -1,0 +1,43 @@
+{
+  "stage": "WAR-07f",
+  "policy": "V1",
+  "conditions": 4,
+  "checks": 81,
+  "maxPopulationResidual": 0,
+  "scenarios": [
+    {
+      "name": "rollover",
+      "year": 1,
+      "skipTribute": [
+        "w1"
+      ]
+    },
+    {
+      "name": "separate-addition",
+      "civilian": 60,
+      "groups": 2
+    },
+    {
+      "name": "reservation",
+      "locks": [
+        {
+          "origin": "a",
+          "warId": "w1"
+        },
+        {
+          "origin": "c",
+          "warId": "w2"
+        },
+        {
+          "origin": "d",
+          "warId": "w1"
+        }
+      ]
+    },
+    {
+      "name": "loss-return",
+      "civilian": 92,
+      "dead": 8
+    }
+  ]
+}

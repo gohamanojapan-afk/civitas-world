@@ -841,9 +841,32 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52522917927,
+          "name": "Independent WAR affiliation",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "81b43707a71a5971efc69d1cec7230d840c20d34",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52522917927"
+        }
+      ],
       "scope": "Independent abstract game affiliation transition, V1 4 conditions 130 checks, population residual zero.",
-      "limits": "External expected support/distance, complete campaign roster, loss and accepted event provenance; one accepted event at a time; no production integration, V2/V3 deferred, dedicated CI pending."
+      "limits": "External expected support/distance, complete campaign roster, loss and accepted event provenance; one accepted event at a time; no production integration, V2/V3 deferred, dedicated CI passed."
+    },
+    {
+      "id": "WAR-07f-YEAR",
+      "title": "WAR-07f 独立年越し・追加動員",
+      "tags": "年越し 追加動員 予約 人口 abstract game annual boundary",
+      "models": [
+        "codex/src/independent-war-year.mjs",
+        "engine/src/models/independent-war-population.mjs",
+        "codex/src/independent-war-priority.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Independent fictional game annual boundary, V1 4 conditions 81 checks, population residual zero.",
+      "limits": "Caller-confirmed roster, campaign metadata and recruitment input; carryover exclusive locks, no integration with new annual scheduler, no release or route progression; dedicated CI pending, V2/V3 deferred."
     }
   ],
   "inspectedExports": [
@@ -1266,6 +1289,13 @@
       "exports": [
         "evaluateRealignment",
         "applyAcceptedAffiliation"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-year.mjs",
+      "blob": "4f48f962b76baed86a3b5838139c32922ce009c7",
+      "exports": [
+        "WarYearBoundary"
       ]
     }
   ],
@@ -2193,6 +2223,7 @@
       "scripts/test-independent-war-population.mjs",
       "scripts/test-independent-war-priority.mjs",
       "scripts/test-independent-war-territory.mjs",
+      "scripts/test-independent-war-year.mjs",
       "scripts/test-integrated-geography-reference.mjs",
       "scripts/test-lipid-oxidation.mjs",
       "scripts/test-merchant-full-world.mjs",
@@ -2409,6 +2440,7 @@
       ".github/workflows/independent-war-population.yml",
       ".github/workflows/independent-war-priority.yml",
       ".github/workflows/independent-war-territory.yml",
+      ".github/workflows/independent-war-year.yml",
       ".github/workflows/informal-commerce.yml",
       ".github/workflows/lipid-oxidation.yml",
       ".github/workflows/local-boundary-movement.yml",
@@ -2861,6 +2893,8 @@
       "evaluation/independent-war-sensitivity/local-result.json",
       "evaluation/independent-war-territory/README.md",
       "evaluation/independent-war-territory/result.json",
+      "evaluation/independent-war-year/README.md",
+      "evaluation/independent-war-year/result.json",
       "evaluation/nile-sahara-control-v1/README.md",
       "evaluation/nile-sahara-control-v1/summary.json",
       "evaluation/nile-sahara-control-v1/tile-years.csv",
@@ -2955,6 +2989,7 @@
       "codex/src/independent-war-pause.mjs",
       "codex/src/independent-war-priority.mjs",
       "codex/src/independent-war-territory.mjs",
+      "codex/src/independent-war-year.mjs",
       "codex/src/industrial-transition-laws.mjs",
       "codex/src/inheritance-laws.mjs",
       "codex/src/integration-dynasty.mjs",

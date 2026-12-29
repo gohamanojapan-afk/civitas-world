@@ -1,0 +1,28 @@
+name: Independent WAR year
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-year.mjs'
+      - "codex/src/independent-war-priority.mjs"
+      - 'codex/src/independent-war-pause.mjs'
+      - 'codex/src/independent-war-territory.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'engine/src/models/independent-war-population.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'scripts/test-independent-war-year.mjs'
+      - 'evaluation/independent-war-year/**'
+      - '.github/workflows/independent-war-year.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 2s node scripts/test-independent-war-year.mjs > /tmp/war-year.json
+          cmp evaluation/independent-war-year/result.json /tmp/war-year.json
