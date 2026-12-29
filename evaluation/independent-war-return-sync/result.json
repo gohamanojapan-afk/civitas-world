@@ -1,0 +1,32 @@
+{
+  "stage": "WAR-07h-R2",
+  "policy": "V1",
+  "scenarios": [
+    {
+      "name": "staged-return-and-release",
+      "arrivalDays": [
+        367,
+        369,
+        371
+      ],
+      "civilianA": 96,
+      "civilianX": 100,
+      "locks": []
+    },
+    {
+      "name": "new-year-priority-handoff",
+      "newReservation": "new",
+      "remainingCarryover": "w"
+    },
+    {
+      "name": "after-return-only-realignment",
+      "status": "realigned",
+      "civilianC": 96
+    },
+    {
+      "name": "malformed-and-duplicate-events",
+      "unchanged": true
+    }
+  ],
+  "maxPopulationResidual": 0
+}

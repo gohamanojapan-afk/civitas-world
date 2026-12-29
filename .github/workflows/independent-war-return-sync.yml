@@ -1,0 +1,32 @@
+name: Independent WAR return sync
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'evaluation/independent-war-random/fixed-candidate.json'
+      - 'evaluation/dawn-parameter-lab-v1/real-lateral-links.json'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-*/result.json'
+      - 'evaluation/independent-war-return-sync/**'
+      - '.github/workflows/independent-war-return-sync.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          for f in return-sync population priority year affiliation pause-sync; do
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/war-$f.json
+            cmp evaluation/independent-war-$f/result.json /tmp/war-$f.json
+          done
+          timeout 20s node scripts/test-independent-war-journey.mjs

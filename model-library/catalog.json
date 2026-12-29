@@ -916,9 +916,35 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52531139084,
+          "name": "Independent WAR pause sync",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "d570e8d3703a544ff32d1fae57d3d4cd901a6bf5",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52531139084"
+        }
+      ],
       "scope": "Live authoritative population and pause position connector; V1 four fixtures, zero population residual.",
       "limits": "Single pause, one rollover, explicit external recruitment and event inputs, added group holds at origin as provisional convention; R2 locks/return and R3 V2 pending."
+    },
+    {
+      "id": "WAR-07h-R2-RETURN-SYNC",
+      "title": "WAR-07h R2 終戦・実帰還・予約解除",
+      "tags": "帰還 終戦 人口 予約 移動時間 abstract game return synchronization",
+      "models": [
+        "codex/src/independent-war-return-sync.mjs",
+        "codex/src/independent-war-pause-sync.mjs",
+        "codex/src/independent-war-priority.mjs",
+        "codex/src/independent-war-affiliation.mjs",
+        "engine/src/models/independent-war-population.mjs",
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Scheduled return using supplied travelled route and existing travel functions, authoritative population and effective carryover lock release, V1 four cases.",
+      "limits": "Externally confirmed route/end; same-year legacy release only whole campaign, new-year guarded priority; no autonomous scheduler or full V2; dedicated CI pending."
     }
   ],
   "inspectedExports": [
@@ -1356,11 +1382,19 @@
       "exports": [
         "WarPauseSync"
       ]
+    },
+    {
+      "path": "codex/src/independent-war-return-sync.mjs",
+      "blob": "afbce2041bd1a71fd4a30fa0fc09d36eabdb880c",
+      "exports": [
+        "WarReturnSync"
+      ]
     }
   ],
   "inventory": {
     "model": [
       "codex/src/independent-war-pause-sync.mjs",
+      "codex/src/independent-war-return-sync.mjs",
       "engine/src/models/configured-agriculture.mjs",
       "engine/src/models/configured-conflict.mjs",
       "engine/src/models/configured-culture.mjs",
@@ -2284,6 +2318,7 @@
       "scripts/test-independent-war-pause.mjs",
       "scripts/test-independent-war-population.mjs",
       "scripts/test-independent-war-priority.mjs",
+      "scripts/test-independent-war-return-sync.mjs",
       "scripts/test-independent-war-territory.mjs",
       "scripts/test-independent-war-year.mjs",
       "scripts/test-integrated-geography-reference.mjs",
@@ -2503,6 +2538,7 @@
       ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
       ".github/workflows/independent-war-priority.yml",
+      ".github/workflows/independent-war-return-sync.yml",
       ".github/workflows/independent-war-territory.yml",
       ".github/workflows/independent-war-year.yml",
       ".github/workflows/informal-commerce.yml",
@@ -2957,6 +2993,8 @@
       "evaluation/independent-war-random/holdout-result.json",
       "evaluation/independent-war-random/train-conditions.json",
       "evaluation/independent-war-random/train-result.json",
+      "evaluation/independent-war-return-sync/README.md",
+      "evaluation/independent-war-return-sync/result.json",
       "evaluation/independent-war-sensitivity/README.md",
       "evaluation/independent-war-sensitivity/local-result.json",
       "evaluation/independent-war-territory/README.md",
