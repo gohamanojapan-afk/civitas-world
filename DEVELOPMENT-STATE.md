@@ -1,5 +1,8 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+## 2026-12-29 独立WAR — 実装開始・暫定小工程2/6
+[WAR詳細記録 §33](roadmap-history/2026-12-29-independent-war-design.md#33-war-0406-独立実装開始ユーザー明示承認2026-12-29-jst)／[実験条件・結果](evaluation/independent-war-interval/README.md)。設計は06dまで、承認済みは04〜06のみ。親WARの兄弟数未確定、子WAR-05（5/10位置、全工程完成0/10）、孫は独立実装小工程2/6位置・ローカル2/6・新CI未確認。固定q区間のみ実装、62項目合格、解析差8.114e-10人、人口残差0、2.815ms。基準 ae32880e18216d5b7a8f396a46c6b8a2f334349b のCI [52440620799](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620799) / [52440620816](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620816) / [52440620829](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620829) 全成功。次3/6：個別部隊・1/3損失撤退の正確な閾値と連続人口台帳（同時判定暫定、降伏は保留）。専用CI/索引/Pagesは新コミットを確認。公開ゲーム不変更、独立結果ページ追加。既存主軸ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照は不変。WAR-07〜10および本体統合は未承認。旧停止点は歴史記録。
+
 ## 2026-12-29 独立WAR — 最新設計停止点（文書のみ）
 [WAR再設計・交易/移住接続の決定記録](roadmap-history/2026-12-29-independent-war-design.md)。ユーザー採用事項、助手候補、旧資産、未決を分離。防衛NSM/攻撃ESM、余剰用途の排他、局所貢納と連合抑止、宣戦から実到着までの日数、Lanchester第二法則、1/3損失撤退・残存1/2降伏、戦時余剰消費/交易停止を記録。旧人間移住M2/R2・457ナイル結果を発見。親=独立WAR（兄弟分母未確定）、子=WAR-01（1/10位置、0/10実装、暫定）、孫未確定。次は人的余剰・装備・単位・既存移住/SM13の契約確認・設計議論のみ（実装未承認）。基準82d6bafのpush CI 52412850991/52412851134/52412851051/52412851045全成功。今回文書のみ、今回CIはコミット後確認、Pages非変更。旧SET-GAP・主軸現行ゲート・TECH停止・SIMPLE凍結は不変。
 

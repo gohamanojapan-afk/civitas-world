@@ -1,0 +1,19 @@
+name: Independent WAR interval
+on:
+  push:
+    paths:
+      - 'engine/src/models/independent-war-interval.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'scripts/test-independent-war-interval.mjs'
+      - '.github/workflows/independent-war-interval.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 20s node scripts/test-independent-war-interval.mjs

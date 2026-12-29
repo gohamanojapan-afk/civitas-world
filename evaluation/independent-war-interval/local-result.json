@@ -1,0 +1,21 @@
+{
+  "checks": 62,
+  "symmetric": {
+    "days": 8.109302162163287,
+    "remaining": 400.0000000008114,
+    "absoluteError": 8.113829608191736e-10
+  },
+  "asymmetric": {
+    "a": 531.6903994146165,
+    "d": 809.561215510816
+  },
+  "convergenceErrors": [
+    4.6535365072486456e-7,
+    2.871865945053287e-8,
+    1.7834054233389907e-9
+  ],
+  "maxPopulationResidual": 0,
+  "maxInvariantRelative": 6.657738993370455e-16,
+  "elapsedMs": 2.814588999999984,
+  "heapBytes": 9135048
+}

@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+### WAR-INTERVAL-01 — 独立固定q連続区間（暫定・ローカル検証済）
+- [モデル](engine/src/models/independent-war-interval.mjs)／[試験](scripts/test-independent-war-interval.mjs)／[記録](evaluation/independent-war-interval/README.md)。既存numeric.mjs直接再利用、SM13整数移転とは別。検索語：Lanchester, ランチェスター, battle, war, 戦闘, 人口保存。RK4固定区間、62項目ローカル合格。イベント・撤退未実装、専用CI未確認、実時間校正なし。
+
 ### WAR-DESIGN-RECOVERY — 独立人的余剰・貢納・戦闘・移住（設計、未実装）
 - [WAR再設計・交易/移住接続の決定記録](roadmap-history/2026-12-29-independent-war-design.md) の再利用表。発掘： [SM13](engine/src/models/sm13.mjs) 人口動員/復員・疲労、[SM12設定](engine/src/models/configured-diplomacy.mjs)、[戦争移行](codex/src/war-transition.mjs)、[防衛](engine/src/models/dawn-defense.mjs)、[旧二財市場](evaluation/independent-tech-02c-market.mjs)、[人間移住M2/R2](roadmap-history/2026-12-27-independent-migration-selection.md)、[prototype移住](controller/prototype-migration.mjs)、[ナイル移住結果](evaluation/independent-nile-migration-3-5.json)、[隣接距離](evaluation/dawn-parameter-lab-v1/real-lateral-links.json)。検索語：war, military, battle, tribute, diplomacy, migration, surplus, 戦争, 防衛, 貢納, 人的余剰, 移住。
 - 再利用候補の特定のみ。整数/連続量、年/日、戦力/人口、旧二財/新三財、支配圏の条件を照合してから決定。既存核・対照を変更せず、catalogの実装索引は増やさない。

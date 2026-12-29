@@ -24332,22 +24332,24 @@
     ]
   },
   "independentWarDesign20261229": {
-    "status": "design recorded only; implementation and new experiments not authorized",
-    "sourceCommit": "82d6baf1018272fce347096521511b1051f926f5",
+    "status": "WAR-04–06 authorized; synchronization and fixed interval locally verified; CI pending",
+    "sourceCommit": "ae32880e18216d5b7a8f396a46c6b8a2f334349b",
     "record": "roadmap-history/2026-12-29-independent-war-design.md",
-    "scope": "independent settlement branch; main natural/economic tracks and TECH pause unchanged",
-    "stage": "WAR-01",
-    "stagePosition": 1,
+    "scope": "independent WAR-04–06 only; all other tracks unchanged",
+    "stage": "WAR-05 partial",
+    "stagePosition": 5,
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
-    "substageCount": null,
-    "next": "contract/design review only; explicit implementation approval required",
-    "unresolved": "WAR-G01 through WAR-G10; see record",
+    "substageCount": 6,
+    "next": "confirm new CI; card 3 individual withdrawal threshold and continuous population ledger",
+    "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–33",
     "priorCi": [
-      52412850991,
-      52412851134,
-      52412851051,
-      52412851045
-    ]
+      52440620799,
+      52440620816,
+      52440620829
+    ],
+    "completedLocalImplementationCards": 2,
+    "localExperiment": "evaluation/independent-war-interval/README.md",
+    "localChecks": 62
   }
 }

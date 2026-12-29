@@ -1,5 +1,8 @@
 # 開発指示
 
+## 2026-12-29 独立WAR実装承認（最新）
+ユーザーがWAR-04〜06の独立実装・段階検証を明示承認。[WAR詳細記録 §33](roadmap-history/2026-12-29-independent-war-design.md#33-war-0406-独立実装開始ユーザー明示承認2026-12-29-jst)／[実験条件・結果](evaluation/independent-war-interval/README.md) により下記WAR設計停止指示のこの範囲のみ解除。計算予算・再利用・公開・CI・対照維持の従来ルールは有効。既存主軸ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照は不変。WAR-07〜10および本体統合は未承認。旧停止点は歴史記録。
+
 ## 2026-12-29 独立WAR設計停止点（ユーザー指示）
 [WAR再設計・交易/移住接続の決定記録](roadmap-history/2026-12-29-independent-war-design.md) を今回の独立設計再開の入口に追加。今回は記録・ロードマップ・コミット・CI確認のみ。次WAR-01の契約/設計議論から再開し、採用・暫定・保留を区別、ユーザーの実装承認まで新モデル・係数・実験を開始しない。既存資産検索・台帳・計算予算の規則を維持。既存の主軸・TECH/TRADE停止・SIMPLE・SET-GAP・旧移住対照に変更なし。
 
