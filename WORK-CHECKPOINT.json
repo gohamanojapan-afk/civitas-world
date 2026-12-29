@@ -24341,8 +24341,8 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "WAR-03b-3 after successful new CI; saved calibration data only; holdout not run until card 5",
-    "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–40",
+    "next": "WAR-03b-4 after successful CI; check existing threshold contract; no additional threshold search if target already met; holdout not until card 5",
+    "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–41",
     "priorCi": [
       52444291289,
       52444291330,
@@ -24356,13 +24356,13 @@
     "localChecks": 25814,
     "completedCiVerifiedCards": 6,
     "calibrationPlan": {
-      "status": "authorized; card 2 locally tested; CI pending",
-      "sourceCommit": "e7af71f2a4055150a59f57267c5761593a4cc052",
+      "status": "authorized; card 3 locally tested; CI pending; candidates indistinguishable",
+      "sourceCommit": "a0a9e9151f6a7a3fe11f0f31fab623151427b9db",
       "targetAttackWinRate": 0.7,
       "targetScope": "fictional game scenarios, not empirical probability",
       "cardCount": 6,
-      "completedCards": 2,
-      "nextCard": "WAR-03b-3",
+      "completedCards": 3,
+      "nextCard": "WAR-03b-4",
       "cards": [
         {
           "id": "WAR-03b-1",
@@ -24372,12 +24372,12 @@
         {
           "id": "WAR-03b-2",
           "title": "既存戦闘モデルで勝敗データ生成",
-          "status": "local tested; CI pending"
+          "status": "CI and Pages verified"
         },
         {
           "id": "WAR-03b-3",
           "title": "距離減衰候補比較",
-          "status": "not started"
+          "status": "local tested; CI pending; no identifiability"
         },
         {
           "id": "WAR-03b-4",
@@ -24396,19 +24396,19 @@
         }
       ],
       "priorCi": [
-        52448934085,
-        52448243289,
-        52448243331,
-        52448243274,
-        52448243278,
-        52448243361,
-        52448241931
+        52466910712,
+        52451036763,
+        52451036719,
+        52451036678,
+        52451036664,
+        52451036720,
+        52451035111
       ],
       "candidateAdoption": "not authorized",
       "implementationAuthorized": true,
-      "completedCiVerifiedCards": 1,
+      "completedCiVerifiedCards": 2,
       "conditionManifest": "evaluation/independent-war-calibration/conditions.json",
-      "localChecks": 12602,
+      "localChecks": 1443,
       "conditionCount": 540,
       "calibrationCount": 360,
       "holdoutCount": 180,
@@ -24416,7 +24416,11 @@
       "calibrationRuns": 720,
       "undecidedCount": 34,
       "incompleteCount": 0,
-      "holdoutRuns": 0
+      "holdoutRuns": 0,
+      "candidateComparison": "evaluation/independent-war-calibration/candidate-comparison.json",
+      "candidateCount": 6,
+      "candidateComparisonKernelRuns": 0,
+      "candidatePredictionsIdentical": true
     }
   }
 }

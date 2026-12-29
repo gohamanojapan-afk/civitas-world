@@ -45,3 +45,8 @@ jobs:
         with:
           name: war-calibration
           path: /tmp/war-calibration.json
+      - run: timeout 2s node evaluation/independent-war-calibration/compare-candidates.mjs --check > /tmp/war-candidates.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war-candidates
+          path: /tmp/war-candidates.json

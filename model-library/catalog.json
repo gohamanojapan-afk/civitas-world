@@ -619,7 +619,8 @@
       ],
       "experiments": [
         "evaluation/independent-war-calibration/conditions.mjs",
-        "evaluation/independent-war-calibration/run-calibration.mjs"
+        "evaluation/independent-war-calibration/run-calibration.mjs",
+        "evaluation/independent-war-calibration/compare-candidates.mjs"
       ],
       "runs": [
         {
@@ -629,10 +630,18 @@
           "conclusion": "success",
           "head_sha": "e7af71f2a4055150a59f57267c5761593a4cc052",
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448243361"
+        },
+        {
+          "id": 52451036720,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "a0a9e9151f6a7a3fe11f0f31fab623151427b9db",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52451036720"
         }
       ],
-      "scope": "540 frozen fictional input fixtures, family split; 360 calibration outcomes, 720 executions and 12602 local checks; 180 holdout unexecuted.",
-      "limits": "No chosen coefficients or production integration; input CI passed; outcome CI pending."
+      "scope": "540 frozen fictional fixtures, 360 calibration outcomes and six offline candidates; all candidate classifications identical; 180 holdout unexecuted.",
+      "limits": "No chosen coefficients or production integration; outcome CI passed; comparison CI pending."
     }
   ],
   "inspectedExports": [
@@ -1472,6 +1481,7 @@
       "evaluation/independent-tech-02c-market.mjs",
       "evaluation/independent-tech-03a-relief.mjs",
       "evaluation/independent-tech-03b-population.mjs",
+      "evaluation/independent-war-calibration/compare-candidates.mjs",
       "evaluation/independent-war-calibration/conditions.mjs",
       "evaluation/independent-war-calibration/run-calibration.mjs",
       "evaluation/independent-war-distance/run.mjs",
@@ -2552,6 +2562,7 @@
       "evaluation/independent-trade-04e-3-short.json",
       "evaluation/independent-war-calibration/README.md",
       "evaluation/independent-war-calibration/calibration-result.json",
+      "evaluation/independent-war-calibration/candidate-comparison.json",
       "evaluation/independent-war-calibration/conditions.json",
       "evaluation/independent-war-distance/README.md",
       "evaluation/independent-war-distance/result.json",
