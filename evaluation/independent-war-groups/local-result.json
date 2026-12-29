@@ -1,0 +1,18 @@
+{
+  "checks": 98,
+  "maxResidual": 5.684341886080802e-14,
+  "maxThresholdError": 0,
+  "symmetricDay": 8.109302162205637,
+  "asymmetricDay": 4.781648601173112,
+  "supportEvent": {
+    "day": 1.3562853856365211,
+    "ids": [
+      "s"
+    ],
+    "outcome": "ongoing"
+  },
+  "coarseDay": 8.109309408905679,
+  "fineDay": 8.109302162165932,
+  "elapsedMs": 18.093165999999997,
+  "heapBytes": 8439448
+}

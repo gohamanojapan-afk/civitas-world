@@ -539,6 +539,18 @@
       "runs": [],
       "scope": "Synthetic continuous two-population interval, fixed q, external k; locally verified 62 checks.",
       "limits": "No event/withdrawal/arrival/return/real-world calibration; CI pending."
+    },
+    {
+      "id": "WAR-GROUPS-01",
+      "title": "独立個別部隊・撤退",
+      "tags": "war battle groups withdrawal 戦闘 撤退 人口保存",
+      "models": [
+        "engine/src/models/independent-war-groups.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Continuous population, active group proportional allocation and threshold splitting; 98 local checks.",
+      "limits": "All arrived; no return, arrival, calibration; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1115,6 +1127,7 @@
       "engine/src/models/food-society.mjs",
       "engine/src/models/funded-job-lots.mjs",
       "engine/src/models/geographic-transition.mjs",
+      "engine/src/models/independent-war-groups.mjs",
       "engine/src/models/independent-war-interval.mjs",
       "engine/src/models/industrial-scale.mjs",
       "engine/src/models/industry-transition.mjs",
@@ -1820,6 +1833,7 @@
       "scripts/test-geography-model-inputs.mjs",
       "scripts/test-geography-reference.mjs",
       "scripts/test-glutamate-oxidation.mjs",
+      "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-integrated-geography-reference.mjs",
       "scripts/test-lipid-oxidation.mjs",
@@ -2448,6 +2462,8 @@
       "evaluation/independent-trade-04e-1-preflight.json",
       "evaluation/independent-trade-04e-2-constrained.json",
       "evaluation/independent-trade-04e-3-short.json",
+      "evaluation/independent-war-groups/README.md",
+      "evaluation/independent-war-groups/local-result.json",
       "evaluation/independent-war-interval/README.md",
       "evaluation/independent-war-interval/local-result.json",
       "evaluation/nile-sahara-control-v1/README.md",

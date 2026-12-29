@@ -4,6 +4,8 @@ on:
     paths:
       - 'engine/src/models/independent-war-interval.mjs'
       - 'engine/src/models/numeric.mjs'
+      - 'engine/src/models/independent-war-groups.mjs'
+      - 'scripts/test-independent-war-groups.mjs'
       - 'scripts/test-independent-war-interval.mjs'
       - '.github/workflows/independent-war-interval.yml'
   workflow_dispatch:
@@ -17,3 +19,4 @@ jobs:
         with:
           node-version: '22'
       - run: timeout 20s node scripts/test-independent-war-interval.mjs
+      - run: timeout 20s node scripts/test-independent-war-groups.mjs

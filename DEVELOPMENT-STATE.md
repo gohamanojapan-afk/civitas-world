@@ -1,5 +1,8 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+## 2026-12-29 独立WAR-05/06 — 小工程3/6ローカル検証済
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[今回の実験](evaluation/independent-war-groups/README.md)。親WAR兄弟分母未確定、子06（6/10位置・全工程完成0/10）、孫3/6位置・ローカル3/6・CI確認済2/6。98項目合格、残差5.684e-14人、閾値0、18.093ms。旧62項目再実行合格。基準 e1e361f6c4cfa986d5f4c6d5e9aab9656115077d の区間52441493754、索引52441493845、Pages52441491444、統合ブラウザ52441493831、化学3件成功、数値全体52441493779実行中。新CI/Pages確認後、4/6移動・到着・帰還/出身別人口台帳へ。同時主力撤退は暫定未決、比例配分・k暫定。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07〜10と本体統合未承認。
+
 ## 2026-12-29 独立WAR — 実装開始・暫定小工程2/6
 [WAR詳細記録 §33](roadmap-history/2026-12-29-independent-war-design.md#33-war-0406-独立実装開始ユーザー明示承認2026-12-29-jst)／[実験条件・結果](evaluation/independent-war-interval/README.md)。設計は06dまで、承認済みは04〜06のみ。親WARの兄弟数未確定、子WAR-05（5/10位置、全工程完成0/10）、孫は独立実装小工程2/6位置・ローカル2/6・新CI未確認。固定q区間のみ実装、62項目合格、解析差8.114e-10人、人口残差0、2.815ms。基準 ae32880e18216d5b7a8f396a46c6b8a2f334349b のCI [52440620799](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620799) / [52440620816](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620816) / [52440620829](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620829) 全成功。次3/6：個別部隊・1/3損失撤退の正確な閾値と連続人口台帳（同時判定暫定、降伏は保留）。専用CI/索引/Pagesは新コミットを確認。公開ゲーム不変更、独立結果ページ追加。既存主軸ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照は不変。WAR-07〜10および本体統合は未承認。旧停止点は歴史記録。
 

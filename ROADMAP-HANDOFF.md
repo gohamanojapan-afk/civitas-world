@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-29 独立WAR個別撤退の引継ぎ
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[今回の実験](evaluation/independent-war-groups/README.md)。暫定同時未決、残存2/3閾値の生存者を軍事人口として保持。帰還/民間復員の所有権は次4/6、遅延援軍・同時到着境界は未検証。旧G01〜10の未解決は保存、既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07〜10と本体統合未承認。
+
 ## 2026-12-29 WAR-06dから実装段階へ
 [WAR詳細記録 §33](roadmap-history/2026-12-29-independent-war-design.md#33-war-0406-独立実装開始ユーザー明示承認2026-12-29-jst)／[実験条件・結果](evaluation/independent-war-interval/README.md)。旧記録はすべて保存。今回04〜06のみ承認、固定qの区間試験ローカル合格。実際の撤退、開始/到着/帰還、異質部隊、同時イベント、kの独立較正はこれから。WAR-G01〜10の残課題、外部財/人口排他、旧M2/R2実行元、旧チャット原文欠落は保持。既存主軸ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照は不変。WAR-07〜10および本体統合は未承認。旧停止点は歴史記録。
 

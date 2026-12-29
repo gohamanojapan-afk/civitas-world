@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+### WAR-GROUPS-01 — 独立個別部隊・撤退閾値
+- [モデル](engine/src/models/independent-war-groups.mjs)／[試験](scripts/test-independent-war-groups.mjs)／[記録](evaluation/independent-war-groups/README.md)。WAR-INTERVAL-01・numericを直接再利用。SM13整数人口移転は契約のみ。閉鎖人口、個別撤退と主力終了、98項目ローカル合格。検索語：war groups, withdrawal, 戦闘 撤退 人口保存。移動・帰還・実時間較正・新CI未確認。
+
 ### WAR-INTERVAL-01 — 独立固定q連続区間（暫定・ローカル検証済）
 - [モデル](engine/src/models/independent-war-interval.mjs)／[試験](scripts/test-independent-war-interval.mjs)／[記録](evaluation/independent-war-interval/README.md)。既存numeric.mjs直接再利用、SM13整数移転とは別。検索語：Lanchester, ランチェスター, battle, war, 戦闘, 人口保存。RK4固定区間、62項目ローカル合格。イベント・撤退未実装、専用CI未確認、実時間校正なし。
 

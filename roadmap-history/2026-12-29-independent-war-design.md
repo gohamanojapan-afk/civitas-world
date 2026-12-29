@@ -183,3 +183,9 @@ U: 外交潜在戦力の距離は移動日数ではなく何タイル離れて�
 節32の承認ゲートを満たした。許可範囲は独立04〜06のみ。節0〜32の停止指示・次工程は当時の履歴として保存。基準 [ae32880](https://github.com/gohamanojapan-afk/civitas-world/commit/ae32880e18216d5b7a8f396a46c6b8a2f334349b) のpush CI 3件成功 [52440620799](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620799) / [52440620816](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620816) / [52440620829](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52440620829)（WAR専用ではない）。
 暫定実装小工程6：1 正式記録同期、2 単一固定q区間・解析解比較（今回ローカル完了）、3 個別部隊・撤退閾値/人口台帳、4 移動/到着/帰還、5 仮定kの感度、6 条件付き距離係数評価（03bへ戻る。絶対時間校正には独立根拠が必要）。実装済み小工程2/6、CI未確認のため検証完了数は別。WAR全10工程の完成0/10。WAR-05部分実装、次3/6で05/06に接続。04の移動は4/6に先送り。
 [独立最小実験](../evaluation/independent-war-interval/README.md)：既存numeric.mjs直接再利用、SM13整数人口移転は契約だけ参照。固定qのRK4で解析解との比較、62項目合格、対称端点誤差8.114e-10人、人口残差0、不変量相対残差6.658e-16、2.815ms（Node24, 予算10s、15s診断、20s停止）。k=.1/day等は仮定値、損失は閉鎖試験で死亡相当、持続台帳未実装。閾値・移動・複数部隊・降伏・交易・支配圏は未接続。専用CI・索引CI/Pagesはコミット後確認。主軸・TECH/SIMPLE/91凍結・既存対照不変。
+
+
+## 34. WAR-05/06 独立小工程3/6 — 個別部隊・撤退閾値（2026-12-29 JST）
+基準 [e1e361f](https://github.com/gohamanojapan-afk/civitas-world/commit/e1e361f6c4cfa986d5f4c6d5e9aab9656115077d)。前回[区間CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52441493754)、[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52441493845)、[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52441491444)、統合ブラウザ52441493831・化学3件成功、数値全体52441493779実行中（確認時）。
+[実験条件・結果](../evaluation/independent-war-groups/README.md)。既存RK4を直接再利用し、§27暫定比例配分で部隊ごとの初期/残存/損失/撤退状態を保持。各部隊初期の残存2/3に達した時点で区間を分割し撤退。援軍だけの撤退は継続、主力撤退で終結、同時主力撤退は暫定未決。撤退者は軍事人口に残し損失と分離。98項目合格、人口残差5.684e-14人、閾値残差0（数値丸め含む）、対称終結時刻誤差4.235e-11日、18.093ms。旧62項目再実行合格。新CI/Pages未確認。
+全10工程完成0/10、独立小工程ローカル3/6、CI確認済2/6。次4/6 WAR-04/06移動/到着・帰還と出身別台帳、同時到着境界。k仮定、同時閾値許容1e-10、比例配分の限界・死傷区分・降伏・財/支配圏は保留。主軸・既存対照不変、07以降未承認。
