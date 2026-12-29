@@ -1,0 +1,11 @@
+{
+  "conditions": 4,
+  "year": 1,
+  "maxPopulationResidual": 0,
+  "locks": [
+    {
+      "origin": "b",
+      "warId": "new"
+    }
+  ]
+}
