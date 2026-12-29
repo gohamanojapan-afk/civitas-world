@@ -6,6 +6,7 @@ on:
       - 'engine/src/models/numeric.mjs'
       - 'evaluation/independent-war-sensitivity/**'
       - 'evaluation/independent-war-distance/**'
+      - 'evaluation/independent-war-calibration/**'
       - 'engine/src/models/independent-war-journey.mjs'
       - 'scripts/test-independent-war-journey.mjs'
       - 'evaluation/dawn-parameter-lab-v1/real-lateral-links.json'
@@ -36,3 +37,6 @@ jobs:
         with:
           name: war-distance
           path: /tmp/war-distance.json
+      - run: |
+          timeout 2s node evaluation/independent-war-calibration/conditions.mjs > /tmp/war-conditions.json
+          cmp evaluation/independent-war-calibration/conditions.json /tmp/war-conditions.json

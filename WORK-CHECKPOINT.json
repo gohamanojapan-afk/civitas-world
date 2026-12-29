@@ -24341,8 +24341,8 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "STOP: await explicit authorization for WAR-03b-1 calibration; document/CI only",
-    "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–38",
+    "next": "WAR-03b-2 after successful new CI; calibration inputs only; holdout not run until card 5",
+    "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–39",
     "priorCi": [
       52444291289,
       52444291330,
@@ -24356,18 +24356,18 @@
     "localChecks": 25814,
     "completedCiVerifiedCards": 6,
     "calibrationPlan": {
-      "status": "plan recorded; experiment implementation explicitly not authorized",
-      "sourceCommit": "4fb15f21f6d90bb6a436e5e0d3bf54235b352704",
+      "status": "authorized; card 1 locally tested; CI pending",
+      "sourceCommit": "4791fa70019b426dee79fd99c6b8d65706d78506",
       "targetAttackWinRate": 0.7,
       "targetScope": "fictional game scenarios, not empirical probability",
       "cardCount": 6,
-      "completedCards": 0,
-      "nextCard": "WAR-03b-1",
+      "completedCards": 1,
+      "nextCard": "WAR-03b-2",
       "cards": [
         {
           "id": "WAR-03b-1",
           "title": "条件生成・対照群設定",
-          "status": "not started"
+          "status": "local tested; CI pending"
         },
         {
           "id": "WAR-03b-2",
@@ -24396,15 +24396,20 @@
         }
       ],
       "priorCi": [
-        52444551794,
-        52444551637,
-        52444551705,
-        52444551660,
-        52444551602,
-        52444548910
+        52447499433,
+        52447499387,
+        52447499441,
+        52447499367,
+        52447496207
       ],
       "candidateAdoption": "not authorized",
-      "implementationAuthorized": false
+      "implementationAuthorized": true,
+      "completedCiVerifiedCards": 0,
+      "conditionManifest": "evaluation/independent-war-calibration/conditions.json",
+      "localChecks": 2711,
+      "conditionCount": 540,
+      "calibrationCount": 360,
+      "holdoutCount": 180
     }
   }
 }

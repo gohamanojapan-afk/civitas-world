@@ -609,6 +609,20 @@
       ],
       "scope": "990 fictional conditions, 2070 runs, 25814 checks; conditional integer-distance table.",
       "limits": "Time fraction is not combat strength; assumed coefficients, speed, scenario weighting; no adoption or empirical calibration; implementation CI verified."
+    },
+    {
+      "id": "WAR-CALIBRATION-01",
+      "title": "独立較正条件生成",
+      "tags": "war calibration condition split fictional game 条件 較正 分割",
+      "models": [
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-calibration/conditions.mjs"
+      ],
+      "runs": [],
+      "scope": "540 synthetic input fixtures; deterministic family split. Input checks only.",
+      "limits": "No outcomes or chosen coefficients, no production integration; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1448,6 +1462,7 @@
       "evaluation/independent-tech-02c-market.mjs",
       "evaluation/independent-tech-03a-relief.mjs",
       "evaluation/independent-tech-03b-population.mjs",
+      "evaluation/independent-war-calibration/conditions.mjs",
       "evaluation/independent-war-distance/run.mjs",
       "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
@@ -2524,6 +2539,8 @@
       "evaluation/independent-trade-04e-1-preflight.json",
       "evaluation/independent-trade-04e-2-constrained.json",
       "evaluation/independent-trade-04e-3-short.json",
+      "evaluation/independent-war-calibration/README.md",
+      "evaluation/independent-war-calibration/conditions.json",
       "evaluation/independent-war-distance/README.md",
       "evaluation/independent-war-distance/result.json",
       "evaluation/independent-war-groups/README.md",

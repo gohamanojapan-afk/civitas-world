@@ -250,3 +250,9 @@ U: ユーザーは距離係数の設定によって攻撃側の勝率70%にな�
 
 ### 38.4 現在位置・停止条件
 親WAR兄弟分母未確定、子WAR-03b（3/10位置、全工程完成0/10）、旧独立モデル小工程6/6ローカル・CI済、新較正カード0/6（次1/6）。今回計画のみ確定。新CIは記録コミット後に確認。実験開始にはユーザーの明示承認が必要、最終表の採用は別途判断。旧§0–37a、G01〜10を履歴として保存。
+
+
+## 39. WAR-03b-1 条件固定（ユーザー明示承認、2026-12-29 JST）
+基準 [4791fa7](https://github.com/gohamanojapan-afk/civitas-world/commit/4791fa70019b426dee79fd99c6b8d65706d78506) の[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52447499433)・化学3件・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52447496207)成功。旧独立戦闘専用CI [52444551637](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444551637)成功（較正の検証ではない）。
+[条件・再現記録](../evaluation/independent-war-calibration/README.md)。540条件（較正360・未使用検証180、12家族=8+4、無援軍対照180）、一致重複0、旧990条件への一致0、2711項目合格、2回生成バイト一致（17.832/12.285ms）。戦闘実行0。 条件生成のみ、結果ラベルなし。条件分布・q・速度倍率は仮定、最低候補30件・3家族は暫定。固定表の採用・本体統合・WAR-07以降未承認。既存ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照・旧990条件不変。
+新較正1/6ローカル済、CI0/6。次2は較正用360条件のみ既存核で計算、未使用検証180条件は5まで実行・閲覧しない。未決の勝率母集団・70%暫定規則を事前条件に記録。新CI/Pages待ち。全WAR工程完成0/10。
