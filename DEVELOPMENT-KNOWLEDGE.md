@@ -1,5 +1,8 @@
 # CIVITAS — 過去の議論・解決策ナレッジベース
 
+## 2026-12-29 WAR-SENSITIVITY-01 — kと時間尺度の識別
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[感度試験](evaluation/independent-war-sensitivity/README.md)。既存journey/groups/intervalを直接再利用。5k×3q×5対照×3刻み225走、人口残差1.137e-13、標準/細刻み最大時間差8.445e-9日、損失差4.902e-8人、全刻み勝敗一致。到着なしでk×時間・損失量は数値誤差内一定、到着がある場合には結果が変わり得る。仮定条件であり絶対kの推定不能。
+
 ## 2026-12-29 WAR-JOURNEY-01 — 到着差と出身人口所有権
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[実験](evaluation/independent-war-journey/README.md)。既存区間・部隊を再利用、全動員時の民間減算・移動中/戦闘中/帰還中・死亡の閉鎖台帳。未着は戦闘に入らず終結時に反転、帰還でのみ民間復元。仮想例の早期/途中と遅延で勝敗逆転を実測、123項目、残差1.137e-13、34.123ms。経路・時刻・係数の一般化なし、近接イベントの浮動小数処理保留。
 

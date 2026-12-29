@@ -1,0 +1,2303 @@
+{
+  "cases": 75,
+  "simulations": 225,
+  "checks": 2430,
+  "maxResidual": 1.1368683772161603e-13,
+  "maxSymmetricError": 1.418543029707564e-7,
+  "maxFineTimeDiff": 8.445415033975223e-9,
+  "maxFineLossDiff": 4.9022673920262605e-8,
+  "maxCoarseTimeDiff": 1.4127760561422065e-7,
+  "maxScaledTimeDiff": 2.3067259213860325e-10,
+  "maxStaticLossDiff": 7.152038961066864e-10,
+  "summary": [
+    {
+      "k": 0.025,
+      "symmetricDays": 32.43720864865358,
+      "arms": {
+        "none": {
+          "outcome": "D",
+          "duration": 19.126594404593703
+        },
+        "early": {
+          "outcome": "A",
+          "duration": 22.005718795661817
+        },
+        "mid": {
+          "outcome": "A",
+          "duration": 23.26472901849259
+        },
+        "late": {
+          "outcome": "D",
+          "duration": 23.89498918815847
+        }
+      }
+    },
+    {
+      "k": 0.05,
+      "symmetricDays": 16.218604324326986,
+      "arms": {
+        "none": {
+          "outcome": "D",
+          "duration": 9.56329720229697
+        },
+        "early": {
+          "outcome": "A",
+          "duration": 11.002859397831074
+        },
+        "mid": {
+          "outcome": "A",
+          "duration": 12.269090043994108
+        },
+        "late": {
+          "outcome": "D",
+          "duration": 9.56329720229697
+        }
+      }
+    },
+    {
+      "k": 0.1,
+      "symmetricDays": 8.109302162165932,
+      "arms": {
+        "none": {
+          "outcome": "D",
+          "duration": 4.781648601149939
+        },
+        "early": {
+          "outcome": "A",
+          "duration": 5.501429698917182
+        },
+        "mid": {
+          "outcome": "A",
+          "duration": 6.782640620208371
+        },
+        "late": {
+          "outcome": "D",
+          "duration": 4.781648601149939
+        }
+      }
+    },
+    {
+      "k": 0.2,
+      "symmetricDays": 4.0546510811028185,
+      "arms": {
+        "none": {
+          "outcome": "D",
+          "duration": 2.390824300586556
+        },
+        "early": {
+          "outcome": "A",
+          "duration": 2.750714849472063
+        },
+        "mid": {
+          "outcome": "D",
+          "duration": 2.986873648551528
+        },
+        "late": {
+          "outcome": "D",
+          "duration": 2.390824300586556
+        }
+      }
+    },
+    {
+      "k": 0.4,
+      "symmetricDays": 2.0273255407090893,
+      "arms": {
+        "none": {
+          "outcome": "D",
+          "duration": 1.1954121503859305
+        },
+        "early": {
+          "outcome": "A",
+          "duration": 1.3753574248420612
+        },
+        "mid": {
+          "outcome": "D",
+          "duration": 1.1954121503859305
+        },
+        "late": {
+          "outcome": "D",
+          "duration": 1.1954121503859305
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "k": 0.025,
+      "q": 0.25,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 64.87441729730794,
+        "endDay": 68.87441729730794,
+        "loss": 400,
+        "steps": 325,
+        "evaluations": 379
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 64.87441729730716,
+        "endDay": 68.87441729730716,
+        "loss": 400,
+        "steps": 649,
+        "evaluations": 702
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 64.8744172973042,
+        "endDay": 68.8744172973042,
+        "loss": 400,
+        "steps": 1298,
+        "evaluations": 1351
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.25,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 38.25318880918788,
+        "endDay": 42.25318880918788,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 38.25318880918741,
+        "endDay": 42.25318880918741,
+        "loss": 318.9750324093345,
+        "steps": 383,
+        "evaluations": 437
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 38.25318880918725,
+        "endDay": 42.25318880918725,
+        "loss": 318.9750324093337,
+        "steps": 766,
+        "evaluations": 823
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.25,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 44.011437591324295,
+        "endDay": 48.011437591324295,
+        "loss": 505.01256289338085,
+        "steps": 221,
+        "evaluations": 278
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 44.011437591323634,
+        "endDay": 48.011437591323634,
+        "loss": 505.01256289337846,
+        "steps": 441,
+        "evaluations": 497
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 44.01143759132315,
+        "endDay": 48.01143759132315,
+        "loss": 505.0125628933804,
+        "steps": 881,
+        "evaluations": 936
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.25,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 45.26690221842048,
+        "endDay": 49.26690221842048,
+        "loss": 511.79157098960997,
+        "steps": 228,
+        "evaluations": 281
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 45.26690221841989,
+        "endDay": 49.26690221841989,
+        "loss": 511.79157098961383,
+        "steps": 453,
+        "evaluations": 506
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 45.26690221841899,
+        "endDay": 49.26690221841899,
+        "loss": 511.79157098961036,
+        "steps": 906,
+        "evaluations": 959
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.25,
+      "arm": "late",
+      "coarse": {
+        "outcome": "A",
+        "duration": 54.261124961653785,
+        "endDay": 58.261124961653785,
+        "loss": 559.0308660860608,
+        "steps": 273,
+        "evaluations": 328
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 54.26112496165336,
+        "endDay": 58.26112496165336,
+        "loss": 559.0308660860626,
+        "steps": 544,
+        "evaluations": 597
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 54.26112496165314,
+        "endDay": 58.26112496165314,
+        "loss": 559.0308660860628,
+        "steps": 1086,
+        "evaluations": 1141
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.5,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 32.43720864866373,
+        "endDay": 36.43720864866373,
+        "loss": 400,
+        "steps": 163,
+        "evaluations": 218
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 32.43720864865397,
+        "endDay": 36.43720864865397,
+        "loss": 400,
+        "steps": 325,
+        "evaluations": 379
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 32.43720864865358,
+        "endDay": 36.43720864865358,
+        "loss": 400,
+        "steps": 649,
+        "evaluations": 702
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.5,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 19.126594404599757,
+        "endDay": 23.126594404599757,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 19.12659440459394,
+        "endDay": 23.12659440459394,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 19.126594404593703,
+        "endDay": 23.126594404593703,
+        "loss": 318.9750324093345,
+        "steps": 383,
+        "evaluations": 437
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.5,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 22.00571879566873,
+        "endDay": 26.00571879566873,
+        "loss": 505.0125628933788,
+        "steps": 111,
+        "evaluations": 169
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 22.005718795662148,
+        "endDay": 26.005718795662148,
+        "loss": 505.01256289338085,
+        "steps": 221,
+        "evaluations": 278
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 22.005718795661817,
+        "endDay": 26.005718795661817,
+        "loss": 505.01256289337846,
+        "steps": 441,
+        "evaluations": 497
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.5,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 23.264729018499494,
+        "endDay": 27.264729018499494,
+        "loss": 518.5611587413557,
+        "steps": 118,
+        "evaluations": 172
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 23.2647290184928,
+        "endDay": 27.2647290184928,
+        "loss": 518.56115874136,
+        "steps": 233,
+        "evaluations": 286
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 23.26472901849259,
+        "endDay": 27.26472901849259,
+        "loss": 518.5611587413603,
+        "steps": 466,
+        "evaluations": 520
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.5,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 23.894989188174122,
+        "endDay": 27.894989188174122,
+        "loss": 443.6975235993565,
+        "steps": 121,
+        "evaluations": 175
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 23.89498918815896,
+        "endDay": 27.89498918815896,
+        "loss": 443.69752359916106,
+        "steps": 240,
+        "evaluations": 293
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 23.89498918815847,
+        "endDay": 27.89498918815847,
+        "loss": 443.69752359915776,
+        "steps": 478,
+        "evaluations": 531
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.75,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 21.624805765804428,
+        "endDay": 25.624805765804428,
+        "loss": 400,
+        "steps": 109,
+        "evaluations": 165
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 21.624805765771043,
+        "endDay": 25.624805765771043,
+        "loss": 400,
+        "steps": 217,
+        "evaluations": 272
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 21.62480576576902,
+        "endDay": 25.62480576576902,
+        "loss": 400,
+        "steps": 433,
+        "evaluations": 486
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.75,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 12.75106293641658,
+        "endDay": 16.75106293641658,
+        "loss": 318.9750324093343,
+        "steps": 64,
+        "evaluations": 117
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 12.751062936397012,
+        "endDay": 16.751062936397012,
+        "loss": 318.975032409335,
+        "steps": 128,
+        "evaluations": 182
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 12.751062936395869,
+        "endDay": 16.75106293639587,
+        "loss": 318.9750324093353,
+        "steps": 256,
+        "evaluations": 313
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.75,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 14.670479197131804,
+        "endDay": 18.670479197131804,
+        "loss": 505.01256289337823,
+        "steps": 74,
+        "evaluations": 127
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 14.67047919710918,
+        "endDay": 18.67047919710918,
+        "loss": 505.0125628933804,
+        "steps": 147,
+        "evaluations": 200
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 14.670479197107852,
+        "endDay": 18.670479197107852,
+        "loss": 505.01256289337925,
+        "steps": 294,
+        "evaluations": 348
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.75,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 15.933077835891979,
+        "endDay": 19.93307783589198,
+        "loss": 525.3221986348117,
+        "steps": 81,
+        "evaluations": 134
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 15.933077835869433,
+        "endDay": 19.933077835869433,
+        "loss": 525.3221986348431,
+        "steps": 160,
+        "evaluations": 214
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 15.933077835868112,
+        "endDay": 19.93307783586811,
+        "loss": 525.3221986348449,
+        "steps": 319,
+        "evaluations": 371
+      }
+    },
+    {
+      "k": 0.025,
+      "q": 0.75,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 12.75106293641658,
+        "endDay": 16.75106293641658,
+        "loss": 318.9750324093343,
+        "steps": 64,
+        "evaluations": 117
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 12.751062936397012,
+        "endDay": 16.751062936397012,
+        "loss": 318.975032409335,
+        "steps": 128,
+        "evaluations": 182
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 12.751062936395869,
+        "endDay": 16.75106293639587,
+        "loss": 318.9750324093353,
+        "steps": 256,
+        "evaluations": 313
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.25,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 32.43720864866373,
+        "endDay": 36.43720864866373,
+        "loss": 400,
+        "steps": 163,
+        "evaluations": 218
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 32.43720864865397,
+        "endDay": 36.43720864865397,
+        "loss": 400,
+        "steps": 325,
+        "evaluations": 379
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 32.43720864865358,
+        "endDay": 36.43720864865358,
+        "loss": 400,
+        "steps": 649,
+        "evaluations": 702
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.25,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 19.126594404599757,
+        "endDay": 23.126594404599757,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 19.12659440459394,
+        "endDay": 23.12659440459394,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 19.126594404593703,
+        "endDay": 23.126594404593703,
+        "loss": 318.9750324093345,
+        "steps": 383,
+        "evaluations": 437
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.25,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 22.00571879566873,
+        "endDay": 26.00571879566873,
+        "loss": 505.0125628933788,
+        "steps": 111,
+        "evaluations": 169
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 22.005718795662148,
+        "endDay": 26.005718795662148,
+        "loss": 505.01256289338085,
+        "steps": 221,
+        "evaluations": 278
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 22.005718795661817,
+        "endDay": 26.005718795661817,
+        "loss": 505.01256289337846,
+        "steps": 441,
+        "evaluations": 497
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.25,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 23.264729018499494,
+        "endDay": 27.264729018499494,
+        "loss": 518.5611587413557,
+        "steps": 118,
+        "evaluations": 172
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 23.2647290184928,
+        "endDay": 27.2647290184928,
+        "loss": 518.56115874136,
+        "steps": 233,
+        "evaluations": 286
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 23.26472901849259,
+        "endDay": 27.26472901849259,
+        "loss": 518.5611587413603,
+        "steps": 466,
+        "evaluations": 520
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.25,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 23.894989188174122,
+        "endDay": 27.894989188174122,
+        "loss": 443.6975235993565,
+        "steps": 121,
+        "evaluations": 175
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 23.89498918815896,
+        "endDay": 27.89498918815896,
+        "loss": 443.69752359916106,
+        "steps": 240,
+        "evaluations": 293
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 23.89498918815847,
+        "endDay": 27.89498918815847,
+        "loss": 443.69752359915776,
+        "steps": 478,
+        "evaluations": 531
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.5,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 16.218604324411274,
+        "endDay": 20.218604324411274,
+        "loss": 400,
+        "steps": 82,
+        "evaluations": 138
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 16.218604324331864,
+        "endDay": 20.218604324331864,
+        "loss": 400,
+        "steps": 163,
+        "evaluations": 218
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 16.218604324326986,
+        "endDay": 20.218604324326986,
+        "loss": 400,
+        "steps": 325,
+        "evaluations": 379
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.5,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 9.563297202346224,
+        "endDay": 13.563297202346224,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 9.563297202299879,
+        "endDay": 13.563297202299879,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 9.56329720229697,
+        "endDay": 13.56329720229697,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.5,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 11.002859397888251,
+        "endDay": 15.002859397888251,
+        "loss": 505.01256289337687,
+        "steps": 56,
+        "evaluations": 115
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 11.002859397834365,
+        "endDay": 15.002859397834365,
+        "loss": 505.0125628933788,
+        "steps": 111,
+        "evaluations": 169
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 11.002859397831074,
+        "endDay": 15.002859397831074,
+        "loss": 505.01256289338085,
+        "steps": 221,
+        "evaluations": 278
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.5,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 12.269090044050927,
+        "endDay": 16.269090044050927,
+        "loss": 532.0755790335517,
+        "steps": 63,
+        "evaluations": 117
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 12.269090043997426,
+        "endDay": 16.269090043997426,
+        "loss": 532.0755790336846,
+        "steps": 123,
+        "evaluations": 176
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 12.269090043994108,
+        "endDay": 16.269090043994108,
+        "loss": 532.0755790336937,
+        "steps": 246,
+        "evaluations": 300
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.5,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 9.563297202346224,
+        "endDay": 13.563297202346224,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 9.563297202299879,
+        "endDay": 13.563297202299879,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 9.56329720229697,
+        "endDay": 13.56329720229697,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.75,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 10.812402883170922,
+        "endDay": 14.812402883170922,
+        "loss": 400,
+        "steps": 55,
+        "evaluations": 112
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 10.812402882902214,
+        "endDay": 14.812402882902214,
+        "loss": 400,
+        "steps": 109,
+        "evaluations": 165
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 10.812402882885522,
+        "endDay": 14.812402882885522,
+        "loss": 400,
+        "steps": 217,
+        "evaluations": 272
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.75,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 6.375531468364617,
+        "endDay": 10.375531468364617,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 6.37553146820829,
+        "endDay": 10.37553146820829,
+        "loss": 318.9750324093343,
+        "steps": 64,
+        "evaluations": 117
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 6.375531468198506,
+        "endDay": 10.375531468198506,
+        "loss": 318.975032409335,
+        "steps": 128,
+        "evaluations": 182
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.75,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 7.335239598745197,
+        "endDay": 11.335239598745197,
+        "loss": 505.01256289335174,
+        "steps": 37,
+        "evaluations": 90
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 7.335239598565902,
+        "endDay": 11.335239598565902,
+        "loss": 505.01256289337823,
+        "steps": 74,
+        "evaluations": 127
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 7.33523959855459,
+        "endDay": 11.33523959855459,
+        "loss": 505.0125628933804,
+        "steps": 147,
+        "evaluations": 200
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.75,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 8.60886824614014,
+        "endDay": 12.60886824614014,
+        "loss": 545.5629981300278,
+        "steps": 45,
+        "evaluations": 102
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 8.608868245958632,
+        "endDay": 12.608868245958632,
+        "loss": 545.5629981310477,
+        "steps": 87,
+        "evaluations": 143
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 8.608868245947338,
+        "endDay": 12.608868245947338,
+        "loss": 545.5629981311117,
+        "steps": 173,
+        "evaluations": 228
+      }
+    },
+    {
+      "k": 0.05,
+      "q": 0.75,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 6.375531468364617,
+        "endDay": 10.375531468364617,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 6.37553146820829,
+        "endDay": 10.37553146820829,
+        "loss": 318.9750324093343,
+        "steps": 64,
+        "evaluations": 117
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 6.375531468198506,
+        "endDay": 10.375531468198506,
+        "loss": 318.975032409335,
+        "steps": 128,
+        "evaluations": 182
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.25,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 16.218604324411274,
+        "endDay": 20.218604324411274,
+        "loss": 400,
+        "steps": 82,
+        "evaluations": 138
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 16.218604324331864,
+        "endDay": 20.218604324331864,
+        "loss": 400,
+        "steps": 163,
+        "evaluations": 218
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 16.218604324326986,
+        "endDay": 20.218604324326986,
+        "loss": 400,
+        "steps": 325,
+        "evaluations": 379
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.25,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 9.563297202346224,
+        "endDay": 13.563297202346224,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 9.563297202299879,
+        "endDay": 13.563297202299879,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 9.56329720229697,
+        "endDay": 13.56329720229697,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.25,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 11.002859397888251,
+        "endDay": 15.002859397888251,
+        "loss": 505.01256289337687,
+        "steps": 56,
+        "evaluations": 115
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 11.002859397834365,
+        "endDay": 15.002859397834365,
+        "loss": 505.0125628933788,
+        "steps": 111,
+        "evaluations": 169
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 11.002859397831074,
+        "endDay": 15.002859397831074,
+        "loss": 505.01256289338085,
+        "steps": 221,
+        "evaluations": 278
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.25,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 12.269090044050927,
+        "endDay": 16.269090044050927,
+        "loss": 532.0755790335517,
+        "steps": 63,
+        "evaluations": 117
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 12.269090043997426,
+        "endDay": 16.269090043997426,
+        "loss": 532.0755790336846,
+        "steps": 123,
+        "evaluations": 176
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 12.269090043994108,
+        "endDay": 16.269090043994108,
+        "loss": 532.0755790336937,
+        "steps": 246,
+        "evaluations": 300
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.25,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 9.563297202346224,
+        "endDay": 13.563297202346224,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 9.563297202299879,
+        "endDay": 13.563297202299879,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 9.56329720229697,
+        "endDay": 13.56329720229697,
+        "loss": 318.97503240933463,
+        "steps": 192,
+        "evaluations": 247
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.5,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 8.109302162836357,
+        "endDay": 12.109302162836357,
+        "loss": 400,
+        "steps": 41,
+        "evaluations": 95
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 8.109302162205637,
+        "endDay": 12.109302162205637,
+        "loss": 400,
+        "steps": 82,
+        "evaluations": 138
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 8.109302162165932,
+        "endDay": 12.109302162165932,
+        "loss": 400,
+        "steps": 163,
+        "evaluations": 218
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.5,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 4.781648601543722,
+        "endDay": 8.781648601543722,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 4.781648601173112,
+        "endDay": 8.781648601173112,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 4.781648601149939,
+        "endDay": 8.78164860114994,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.5,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 5.501429699368245,
+        "endDay": 9.501429699368245,
+        "loss": 505.01256289326136,
+        "steps": 28,
+        "evaluations": 82
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 5.501429698944126,
+        "endDay": 9.501429698944126,
+        "loss": 505.01256289337687,
+        "steps": 56,
+        "evaluations": 115
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 5.501429698917182,
+        "endDay": 9.501429698917182,
+        "loss": 505.0125628933788,
+        "steps": 111,
+        "evaluations": 169
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.5,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 6.782640620661082,
+        "endDay": 10.782640620661082,
+        "loss": 559.030866081494,
+        "steps": 35,
+        "evaluations": 88
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 6.782640620234979,
+        "endDay": 10.782640620234979,
+        "loss": 559.0308660857788,
+        "steps": 68,
+        "evaluations": 120
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 6.782640620208371,
+        "endDay": 10.78264062020837,
+        "loss": 559.0308660860428,
+        "steps": 136,
+        "evaluations": 189
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.5,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 4.781648601543722,
+        "endDay": 8.781648601543722,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 4.781648601173112,
+        "endDay": 8.781648601173112,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 4.781648601149939,
+        "endDay": 8.78164860114994,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.75,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 5.40620144374898,
+        "endDay": 9.40620144374898,
+        "loss": 400,
+        "steps": 28,
+        "evaluations": 86
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 5.406201441585461,
+        "endDay": 9.406201441585461,
+        "loss": 400,
+        "steps": 55,
+        "evaluations": 112
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 5.406201441451106,
+        "endDay": 9.406201441451106,
+        "loss": 400,
+        "steps": 109,
+        "evaluations": 165
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.75,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 3.187765735434674,
+        "endDay": 7.187765735434674,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 3.1877657341823085,
+        "endDay": 7.1877657341823085,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 3.187765734104145,
+        "endDay": 7.187765734104145,
+        "loss": 318.9750324093343,
+        "steps": 64,
+        "evaluations": 117
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.75,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 3.6676198008076337,
+        "endDay": 7.667619800807634,
+        "loss": 505.0125628924782,
+        "steps": 19,
+        "evaluations": 73
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 3.6676197993725985,
+        "endDay": 7.6676197993725985,
+        "loss": 505.01256289335174,
+        "steps": 37,
+        "evaluations": 90
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 3.667619799282951,
+        "endDay": 7.667619799282951,
+        "loss": 505.01256289337823,
+        "steps": 74,
+        "evaluations": 127
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.75,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 4.9645772271786015,
+        "endDay": 8.964577227178602,
+        "loss": 585.9392716265886,
+        "steps": 26,
+        "evaluations": 78
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 4.9645772257654635,
+        "endDay": 8.964577225765463,
+        "loss": 585.9392716589459,
+        "steps": 50,
+        "evaluations": 103
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 4.9645772256768055,
+        "endDay": 8.964577225676805,
+        "loss": 585.9392716609541,
+        "steps": 100,
+        "evaluations": 154
+      }
+    },
+    {
+      "k": 0.1,
+      "q": 0.75,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 3.187765735434674,
+        "endDay": 7.187765735434674,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 3.1877657341823085,
+        "endDay": 7.1877657341823085,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 3.187765734104145,
+        "endDay": 7.187765734104145,
+        "loss": 318.9750324093343,
+        "steps": 64,
+        "evaluations": 117
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.25,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 8.109302162836357,
+        "endDay": 12.109302162836357,
+        "loss": 400,
+        "steps": 41,
+        "evaluations": 95
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 8.109302162205637,
+        "endDay": 12.109302162205637,
+        "loss": 400,
+        "steps": 82,
+        "evaluations": 138
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 8.109302162165932,
+        "endDay": 12.109302162165932,
+        "loss": 400,
+        "steps": 163,
+        "evaluations": 218
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.25,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 4.781648601543722,
+        "endDay": 8.781648601543722,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 4.781648601173112,
+        "endDay": 8.781648601173112,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 4.781648601149939,
+        "endDay": 8.78164860114994,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.25,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 5.501429699368245,
+        "endDay": 9.501429699368245,
+        "loss": 505.01256289326136,
+        "steps": 28,
+        "evaluations": 82
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 5.501429698944126,
+        "endDay": 9.501429698944126,
+        "loss": 505.01256289337687,
+        "steps": 56,
+        "evaluations": 115
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 5.501429698917182,
+        "endDay": 9.501429698917182,
+        "loss": 505.0125628933788,
+        "steps": 111,
+        "evaluations": 169
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.25,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "A",
+        "duration": 6.782640620661082,
+        "endDay": 10.782640620661082,
+        "loss": 559.030866081494,
+        "steps": 35,
+        "evaluations": 88
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 6.782640620234979,
+        "endDay": 10.782640620234979,
+        "loss": 559.0308660857788,
+        "steps": 68,
+        "evaluations": 120
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 6.782640620208371,
+        "endDay": 10.78264062020837,
+        "loss": 559.0308660860428,
+        "steps": 136,
+        "evaluations": 189
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.25,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 4.781648601543722,
+        "endDay": 8.781648601543722,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 4.781648601173112,
+        "endDay": 8.781648601173112,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 4.781648601149939,
+        "endDay": 8.78164860114994,
+        "loss": 318.9750324093351,
+        "steps": 96,
+        "evaluations": 149
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.5,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 4.054651086505039,
+        "endDay": 8.05465108650504,
+        "loss": 400,
+        "steps": 21,
+        "evaluations": 75
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 4.054651081418179,
+        "endDay": 8.054651081418179,
+        "loss": 400,
+        "steps": 41,
+        "evaluations": 95
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 4.0546510811028185,
+        "endDay": 8.054651081102818,
+        "loss": 400,
+        "steps": 82,
+        "evaluations": 138
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.5,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 2.390824303745587,
+        "endDay": 6.390824303745587,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 2.390824300771861,
+        "endDay": 6.390824300771861,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 2.390824300586556,
+        "endDay": 6.390824300586556,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.5,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 2.7507148530250056,
+        "endDay": 6.750714853025006,
+        "loss": 505.0125628896694,
+        "steps": 14,
+        "evaluations": 67
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 2.7507148496841225,
+        "endDay": 6.7507148496841225,
+        "loss": 505.01256289326136,
+        "steps": 28,
+        "evaluations": 82
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 2.750714849472063,
+        "endDay": 6.750714849472063,
+        "loss": 505.01256289337687,
+        "steps": 56,
+        "evaluations": 115
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.5,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "D",
+        "duration": 2.9868736566878127,
+        "endDay": 6.986873656687813,
+        "loss": 443.6975244387305,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 2.986873649028131,
+        "endDay": 6.986873649028131,
+        "loss": 443.69752365143734,
+        "steps": 30,
+        "evaluations": 82
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 2.986873648551528,
+        "endDay": 6.986873648551528,
+        "loss": 443.69752360241466,
+        "steps": 60,
+        "evaluations": 113
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.5,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 2.390824303745587,
+        "endDay": 6.390824303745587,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 2.390824300771861,
+        "endDay": 6.390824300771861,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 2.390824300586556,
+        "endDay": 6.390824300586556,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.75,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 2.70310073876532,
+        "endDay": 6.70310073876532,
+        "loss": 400,
+        "steps": 14,
+        "evaluations": 68
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 2.70310072187449,
+        "endDay": 6.70310072187449,
+        "loss": 400,
+        "steps": 28,
+        "evaluations": 86
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 2.7031007207927304,
+        "endDay": 6.7031007207927304,
+        "loss": 400,
+        "steps": 55,
+        "evaluations": 112
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.75,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 1.5938828777940017,
+        "endDay": 5.593882877794002,
+        "loss": 318.97503238649324,
+        "steps": 8,
+        "evaluations": 61
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 1.593882867717337,
+        "endDay": 5.593882867717337,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 1.5938828670911542,
+        "endDay": 5.593882867091154,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.75,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 1.8338099119757487,
+        "endDay": 5.833809911975749,
+        "loss": 505.0125628645276,
+        "steps": 10,
+        "evaluations": 65
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 1.8338099004038169,
+        "endDay": 5.833809900403817,
+        "loss": 505.0125628924782,
+        "steps": 19,
+        "evaluations": 73
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 1.8338098996862993,
+        "endDay": 5.833809899686299,
+        "loss": 505.01256289335174,
+        "steps": 37,
+        "evaluations": 90
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.75,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "D",
+        "duration": 1.5938828777940017,
+        "endDay": 5.593882877794002,
+        "loss": 318.97503238649324,
+        "steps": 8,
+        "evaluations": 61
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 1.593882867717337,
+        "endDay": 5.593882867717337,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 1.5938828670911542,
+        "endDay": 5.593882867091154,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      }
+    },
+    {
+      "k": 0.2,
+      "q": 0.75,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 1.5938828777940017,
+        "endDay": 5.593882877794002,
+        "loss": 318.97503238649324,
+        "steps": 8,
+        "evaluations": 61
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 1.593882867717337,
+        "endDay": 5.593882867717337,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 1.5938828670911542,
+        "endDay": 5.593882867091154,
+        "loss": 318.97503240931235,
+        "steps": 32,
+        "evaluations": 84
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.25,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 4.054651086505039,
+        "endDay": 8.05465108650504,
+        "loss": 400,
+        "steps": 21,
+        "evaluations": 75
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 4.054651081418179,
+        "endDay": 8.054651081418179,
+        "loss": 400,
+        "steps": 41,
+        "evaluations": 95
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 4.0546510811028185,
+        "endDay": 8.054651081102818,
+        "loss": 400,
+        "steps": 82,
+        "evaluations": 138
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.25,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 2.390824303745587,
+        "endDay": 6.390824303745587,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 2.390824300771861,
+        "endDay": 6.390824300771861,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 2.390824300586556,
+        "endDay": 6.390824300586556,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.25,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 2.7507148530250056,
+        "endDay": 6.750714853025006,
+        "loss": 505.0125628896694,
+        "steps": 14,
+        "evaluations": 67
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 2.7507148496841225,
+        "endDay": 6.7507148496841225,
+        "loss": 505.01256289326136,
+        "steps": 28,
+        "evaluations": 82
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 2.750714849472063,
+        "endDay": 6.750714849472063,
+        "loss": 505.01256289337687,
+        "steps": 56,
+        "evaluations": 115
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.25,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "D",
+        "duration": 2.9868736566878127,
+        "endDay": 6.986873656687813,
+        "loss": 443.6975244387305,
+        "steps": 16,
+        "evaluations": 69
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 2.986873649028131,
+        "endDay": 6.986873649028131,
+        "loss": 443.69752365143734,
+        "steps": 30,
+        "evaluations": 82
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 2.986873648551528,
+        "endDay": 6.986873648551528,
+        "loss": 443.69752360241466,
+        "steps": 60,
+        "evaluations": 113
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.25,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 2.390824303745587,
+        "endDay": 6.390824303745587,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 2.390824300771861,
+        "endDay": 6.390824300771861,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 2.390824300586556,
+        "endDay": 6.390824300586556,
+        "loss": 318.9750324093317,
+        "steps": 48,
+        "evaluations": 101
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.5,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 2.027325584654582,
+        "endDay": 6.027325584654582,
+        "loss": 400,
+        "steps": 11,
+        "evaluations": 67
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 2.0273255432525197,
+        "endDay": 6.02732554325252,
+        "loss": 400,
+        "steps": 21,
+        "evaluations": 75
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 2.0273255407090893,
+        "endDay": 6.027325540709089,
+        "loss": 400,
+        "steps": 41,
+        "evaluations": 95
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.5,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 1.1954121758615868,
+        "endDay": 5.195412175861587,
+        "loss": 318.97503231311316,
+        "steps": 6,
+        "evaluations": 59
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 1.1954121518727936,
+        "endDay": 5.195412151872794,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 1.1954121503859305,
+        "endDay": 5.1954121503859305,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.5,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 1.3753574531089585,
+        "endDay": 5.3753574531089585,
+        "loss": 505.01256277711263,
+        "steps": 7,
+        "evaluations": 60
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 1.3753574265125028,
+        "endDay": 5.375357426512503,
+        "loss": 505.0125628896694,
+        "steps": 14,
+        "evaluations": 67
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 1.3753574248420612,
+        "endDay": 5.375357424842061,
+        "loss": 505.01256289326136,
+        "steps": 28,
+        "evaluations": 82
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.5,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "D",
+        "duration": 1.1954121758615868,
+        "endDay": 5.195412175861587,
+        "loss": 318.97503231311316,
+        "steps": 6,
+        "evaluations": 59
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 1.1954121518727936,
+        "endDay": 5.195412151872794,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 1.1954121503859305,
+        "endDay": 5.1954121503859305,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.5,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 1.1954121758615868,
+        "endDay": 5.195412175861587,
+        "loss": 318.97503231311316,
+        "steps": 6,
+        "evaluations": 59
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 1.1954121518727936,
+        "endDay": 5.195412151872794,
+        "loss": 318.97503240632443,
+        "steps": 12,
+        "evaluations": 65
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 1.1954121503859305,
+        "endDay": 5.1954121503859305,
+        "loss": 318.9750324092405,
+        "steps": 24,
+        "evaluations": 76
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.75,
+      "arm": "symmetric",
+      "coarse": {
+        "outcome": "undecided",
+        "duration": 1.3515505022148506,
+        "endDay": 5.351550502214851,
+        "loss": 400,
+        "steps": 7,
+        "evaluations": 60
+      },
+      "standard": {
+        "outcome": "undecided",
+        "duration": 1.35155036938266,
+        "endDay": 5.35155036938266,
+        "loss": 400,
+        "steps": 14,
+        "evaluations": 68
+      },
+      "fine": {
+        "outcome": "undecided",
+        "duration": 1.351550360937245,
+        "endDay": 5.351550360937245,
+        "loss": 400,
+        "steps": 28,
+        "evaluations": 86
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.75,
+      "arm": "none",
+      "coarse": {
+        "outcome": "D",
+        "duration": 0.7969415205957651,
+        "endDay": 4.796941520595765,
+        "loss": 318.97503167878415,
+        "steps": 4,
+        "evaluations": 57
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 0.7969414388970009,
+        "endDay": 4.796941438897001,
+        "loss": 318.97503238649324,
+        "steps": 8,
+        "evaluations": 61
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 0.7969414338586684,
+        "endDay": 4.7969414338586684,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.75,
+      "arm": "early",
+      "coarse": {
+        "outcome": "A",
+        "duration": 0.9169050404371104,
+        "endDay": 4.91690504043711,
+        "loss": 505.01256206423363,
+        "steps": 5,
+        "evaluations": 59
+      },
+      "standard": {
+        "outcome": "A",
+        "duration": 0.9169049559878744,
+        "endDay": 4.916904955987874,
+        "loss": 505.0125628645276,
+        "steps": 10,
+        "evaluations": 65
+      },
+      "fine": {
+        "outcome": "A",
+        "duration": 0.9169049502019089,
+        "endDay": 4.916904950201909,
+        "loss": 505.0125628924782,
+        "steps": 19,
+        "evaluations": 73
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.75,
+      "arm": "mid",
+      "coarse": {
+        "outcome": "D",
+        "duration": 0.7969415205957651,
+        "endDay": 4.796941520595765,
+        "loss": 318.97503167878415,
+        "steps": 4,
+        "evaluations": 57
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 0.7969414388970009,
+        "endDay": 4.796941438897001,
+        "loss": 318.97503238649324,
+        "steps": 8,
+        "evaluations": 61
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 0.7969414338586684,
+        "endDay": 4.7969414338586684,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      }
+    },
+    {
+      "k": 0.4,
+      "q": 0.75,
+      "arm": "late",
+      "coarse": {
+        "outcome": "D",
+        "duration": 0.7969415205957651,
+        "endDay": 4.796941520595765,
+        "loss": 318.97503167878415,
+        "steps": 4,
+        "evaluations": 57
+      },
+      "standard": {
+        "outcome": "D",
+        "duration": 0.7969414388970009,
+        "endDay": 4.796941438897001,
+        "loss": 318.97503238649324,
+        "steps": 8,
+        "evaluations": 61
+      },
+      "fine": {
+        "outcome": "D",
+        "duration": 0.7969414338586684,
+        "endDay": 4.7969414338586684,
+        "loss": 318.9750324086201,
+        "steps": 16,
+        "evaluations": 69
+      }
+    }
+  ],
+  "elapsedMs": 118.06836100000001,
+  "heapBytes": 10171272
+}

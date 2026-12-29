@@ -563,6 +563,20 @@
       "runs": [],
       "scope": "Single fictional local battle; explicit routes and origin ownership. 123 local checks.",
       "limits": "No calibration, routing optimization, multiple conflicts or production integration; CI pending."
+    },
+    {
+      "id": "WAR-SENSITIVITY-01",
+      "title": "独立戦闘係数感度",
+      "tags": "war coefficient sensitivity 戦闘 係数 感度 刻み",
+      "models": [
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-sensitivity/run.mjs"
+      ],
+      "runs": [],
+      "scope": "75 synthetic conditions, 225 runs and convergence checks; local.",
+      "limits": "No observational calibration or adopted distance coefficient; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1402,6 +1416,7 @@
       "evaluation/independent-tech-02c-market.mjs",
       "evaluation/independent-tech-03a-relief.mjs",
       "evaluation/independent-tech-03b-population.mjs",
+      "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
       "evaluation/rain-road/physarum.mjs"
     ],
@@ -2482,6 +2497,8 @@
       "evaluation/independent-war-interval/local-result.json",
       "evaluation/independent-war-journey/README.md",
       "evaluation/independent-war-journey/local-result.json",
+      "evaluation/independent-war-sensitivity/README.md",
+      "evaluation/independent-war-sensitivity/local-result.json",
       "evaluation/nile-sahara-control-v1/README.md",
       "evaluation/nile-sahara-control-v1/summary.json",
       "evaluation/nile-sahara-control-v1/tile-years.csv",

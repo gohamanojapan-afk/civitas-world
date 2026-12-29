@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+### WAR-SENSITIVITY-01 — 独立仮定k・時間刻み感度
+- [実験](evaluation/independent-war-sensitivity/run.mjs)／[記録](evaluation/independent-war-sensitivity/README.md)。既存WAR-JOURNEY/ GROUPS/INTERVAL直接再利用、225走/2430項目ローカル合格。検索語：war coefficient sensitivity 戦闘 係数 感度 刻み。絶対時間未較正、新CI未確認。
+
 ### WAR-JOURNEY-01 — 独立イベント移動/帰還
 - [モデル](engine/src/models/independent-war-journey.mjs)／[試験](scripts/test-independent-war-journey.mjs)／[記録](evaluation/independent-war-journey/README.md)。WAR-GROUPS-01、numeric、457実辺距離を直接再利用。SM13整数台帳・年次移住は契約参照。閉鎖人口と到着順123項目ローカル合格。検索語：war journey arrival return 移動 到着 帰還 人口保存。経路選択・実時間較正・新CI未確認。
 
