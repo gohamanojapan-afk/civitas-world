@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+### WAR-JOURNEY-01 — 独立イベント移動/帰還
+- [モデル](engine/src/models/independent-war-journey.mjs)／[試験](scripts/test-independent-war-journey.mjs)／[記録](evaluation/independent-war-journey/README.md)。WAR-GROUPS-01、numeric、457実辺距離を直接再利用。SM13整数台帳・年次移住は契約参照。閉鎖人口と到着順123項目ローカル合格。検索語：war journey arrival return 移動 到着 帰還 人口保存。経路選択・実時間較正・新CI未確認。
+
 ### WAR-GROUPS-01 — 独立個別部隊・撤退閾値
 - [モデル](engine/src/models/independent-war-groups.mjs)／[試験](scripts/test-independent-war-groups.mjs)／[記録](evaluation/independent-war-groups/README.md)。WAR-INTERVAL-01・numericを直接再利用。SM13整数人口移転は契約のみ。閉鎖人口、個別撤退と主力終了、98項目ローカル合格。検索語：war groups, withdrawal, 戦闘 撤退 人口保存。移動・帰還・実時間較正・新CI未確認。
 

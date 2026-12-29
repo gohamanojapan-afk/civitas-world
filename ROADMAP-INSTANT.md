@@ -1,5 +1,8 @@
 # CIVITAS — 即時モード対応・小工程ロードマップ v1（2026-12-25 JST）
 
+## 2026-12-29 WAR小工程4/6（最新）
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[実験](evaluation/independent-war-journey/README.md)。移動/到着/帰還123項目ローカル合格、旧160合格。次5/6仮定k感度・刻み比較、独立CI確認後。距離係数の確定・実時間較正は保留。既存本体・ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降/本体統合未承認。
+
 ## 2026-12-29 WAR小工程3/6（最新）
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[今回の実験](evaluation/independent-war-groups/README.md)。個別部隊・残存2/3撤退・主力終結、98項目ローカル合格。既存区間直接再利用、同時主力撤退は暫定未決。次4/6移動/到着/帰還、前回数値全体と新CIを確認。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07〜10と本体統合未承認。
 

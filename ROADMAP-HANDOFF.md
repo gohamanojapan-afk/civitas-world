@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-29 WAR移動・帰還の引継ぎ
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[実験](evaluation/independent-war-journey/README.md)。§31の仮想逆転例を限定確認。往復同速・同経路、同時終結優先（計算時刻基準）・宣戦日に全動員は暫定。複数局地戦、出身喪失、捕虜、交易・経済周期接続、観測校正は未実装。旧G01〜10を保持。既存本体・ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降/本体統合未承認。
+
 ## 2026-12-29 独立WAR個別撤退の引継ぎ
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[今回の実験](evaluation/independent-war-groups/README.md)。暫定同時未決、残存2/3閾値の生存者を軍事人口として保持。帰還/民間復員の所有権は次4/6、遅延援軍・同時到着境界は未検証。旧G01〜10の未解決は保存、既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07〜10と本体統合未承認。
 

@@ -24332,29 +24332,29 @@
     ]
   },
   "independentWarDesign20261229": {
-    "status": "WAR-04–06 authorized; groups/withdrawal locally verified; new CI pending",
-    "sourceCommit": "e1e361f6c4cfa986d5f4c6d5e9aab9656115077d",
+    "status": "WAR-04–06 authorized; journey, arrival and origin ledger locally verified; new CI pending",
+    "sourceCommit": "f19a87415e3ae60486ae6419cf056c1ac736e6ce",
     "record": "roadmap-history/2026-12-29-independent-war-design.md",
     "scope": "independent WAR-04–06 only; all other tracks unchanged",
-    "stage": "WAR-06 partial",
-    "stagePosition": 6,
+    "stage": "WAR-04/06 partial",
+    "stagePosition": 4,
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "confirm dedicated and numerical CI; card 4 movement arrival return and origin population ledger",
-    "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–34",
+    "next": "confirm dedicated and numerical CI; card 5 hypothetical k sensitivity and time resolution",
+    "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–35",
     "priorCi": [
-      52441493754,
-      52441493819,
-      52441493810,
-      52441493817,
-      52441493845,
-      52441493831,
-      52441491444
+      52442301908,
+      52442301965,
+      52442301980,
+      52442301955,
+      52442301928,
+      52442301929,
+      52442300140
     ],
-    "completedLocalImplementationCards": 3,
-    "localExperiment": "evaluation/independent-war-groups/README.md",
-    "localChecks": 98,
-    "completedCiVerifiedCards": 2
+    "completedLocalImplementationCards": 4,
+    "localExperiment": "evaluation/independent-war-journey/README.md",
+    "localChecks": 123,
+    "completedCiVerifiedCards": 3
   }
 }

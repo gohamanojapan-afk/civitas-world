@@ -189,3 +189,9 @@ U: 外交潜在戦力の距離は移動日数ではなく何タイル離れて�
 基準 [e1e361f](https://github.com/gohamanojapan-afk/civitas-world/commit/e1e361f6c4cfa986d5f4c6d5e9aab9656115077d)。前回[区間CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52441493754)、[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52441493845)、[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52441491444)、統合ブラウザ52441493831・化学3件成功、数値全体52441493779実行中（確認時）。
 [実験条件・結果](../evaluation/independent-war-groups/README.md)。既存RK4を直接再利用し、§27暫定比例配分で部隊ごとの初期/残存/損失/撤退状態を保持。各部隊初期の残存2/3に達した時点で区間を分割し撤退。援軍だけの撤退は継続、主力撤退で終結、同時主力撤退は暫定未決。撤退者は軍事人口に残し損失と分離。98項目合格、人口残差5.684e-14人、閾値残差0（数値丸め含む）、対称終結時刻誤差4.235e-11日、18.093ms。旧62項目再実行合格。新CI/Pages未確認。
 全10工程完成0/10、独立小工程ローカル3/6、CI確認済2/6。次4/6 WAR-04/06移動/到着・帰還と出身別台帳、同時到着境界。k仮定、同時閾値許容1e-10、比例配分の限界・死傷区分・降伏・財/支配圏は保留。主軸・既存対照不変、07以降未承認。
+
+
+## 35. WAR-04/06 独立小工程4/6 — 移動・到着・帰還（2026-12-29 JST）
+基準 [f19a874](https://github.com/gohamanojapan-afk/civitas-world/commit/f19a87415e3ae60486ae6419cf056c1ac736e6ce) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52442301955)、[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52442301980)、[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52442300140)成功、統合ブラウザ/化学3件成功、数値全体52442301905実行中。専用独立ゲート合格につき既存核非変更で継続。
+[実験](../evaluation/independent-war-journey/README.md)。既存warGroups直接再利用、宣戦日に出身別動員、攻撃本隊到着で開始、援軍の個別到着で区間分割、撤退・終結後は同経路同速で帰還（仮定）。未着援軍は損失なし、同時終結を優先。帰還時のみ民間人口に戻す。既存457辺の明示経路距離和を再利用し速度を外部入力。123項目合格、旧160項目再実行合格、人口残差1.137e-13人、34.123ms。仮想600/900+600の比較では早期/途中到着でA、無援軍/終結後予定でD、逆転を今回初めて実測。単一事例で距離係数を決めない。新CI/Pages未確認。
+全工程完成0/10、暫定独立小工程ローカル4/6、CI確認済3/6。次5/6仮定kの感度/刻み収束、次6条件付き距離寄与。経路最適化・観測較正・一般近接同時時刻・出身喪失・複数局地戦等保留、WAR-07以降と本体統合未承認。

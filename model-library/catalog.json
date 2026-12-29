@@ -551,6 +551,18 @@
       "runs": [],
       "scope": "Continuous population, active group proportional allocation and threshold splitting; 98 local checks.",
       "limits": "All arrived; no return, arrival, calibration; CI pending."
+    },
+    {
+      "id": "WAR-JOURNEY-01",
+      "title": "独立移動・到着・帰還",
+      "tags": "war journey arrival return 戦闘 移動 到着 帰還 人口保存",
+      "models": [
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Single fictional local battle; explicit routes and origin ownership. 123 local checks.",
+      "limits": "No calibration, routing optimization, multiple conflicts or production integration; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1129,6 +1141,7 @@
       "engine/src/models/geographic-transition.mjs",
       "engine/src/models/independent-war-groups.mjs",
       "engine/src/models/independent-war-interval.mjs",
+      "engine/src/models/independent-war-journey.mjs",
       "engine/src/models/industrial-scale.mjs",
       "engine/src/models/industry-transition.mjs",
       "engine/src/models/integration.mjs",
@@ -1835,6 +1848,7 @@
       "scripts/test-glutamate-oxidation.mjs",
       "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-interval.mjs",
+      "scripts/test-independent-war-journey.mjs",
       "scripts/test-integrated-geography-reference.mjs",
       "scripts/test-lipid-oxidation.mjs",
       "scripts/test-merchant-full-world.mjs",
@@ -2466,6 +2480,8 @@
       "evaluation/independent-war-groups/local-result.json",
       "evaluation/independent-war-interval/README.md",
       "evaluation/independent-war-interval/local-result.json",
+      "evaluation/independent-war-journey/README.md",
+      "evaluation/independent-war-journey/local-result.json",
       "evaluation/nile-sahara-control-v1/README.md",
       "evaluation/nile-sahara-control-v1/summary.json",
       "evaluation/nile-sahara-control-v1/tile-years.csv",

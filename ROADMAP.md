@@ -1,5 +1,8 @@
 # CIVITAS — 統合開発ロードマップ（2026-12-24 再構成）
 
+## 2026-12-29 独立WAR小工程4/6
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[実験](evaluation/independent-war-journey/README.md)。1〜4ローカル済、CI確認済3/6、次5仮定k感度・収束、6条件付き距離寄与（03b）。全10工程完成0/10。到着時刻に応じた局地戦と出身別帰還台帳を閉鎖試験で確認。既存本体・ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降/本体統合未承認。
+
 ## 2026-12-29 独立WAR暫定小工程3/6
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[今回の実験](evaluation/independent-war-groups/README.md)。1記録同期・2区間・3個別撤退/閉鎖台帳ローカル済、CI確認済2/6。次4移動/到着/帰還、5係数感度、6距離寄与（03b）。全10工程完成0/10、04/05/06の統合未完。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07〜10と本体統合未承認。
 

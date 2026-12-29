@@ -1,0 +1,28 @@
+{
+  "checks": 123,
+  "maxResidual": 1.1368683772161603e-13,
+  "none": {
+    "outcome": "D",
+    "endDay": 8.781648601173112
+  },
+  "early": {
+    "outcome": "A",
+    "endDay": 9.501429698944126
+  },
+  "mid": {
+    "outcome": "A",
+    "endDay": 10.782640620234979
+  },
+  "late": {
+    "outcome": "D",
+    "endDay": 8.781648601173112,
+    "returnAt": 17.563297202346224
+  },
+  "tie": {
+    "outcome": "D",
+    "endDay": 6
+  },
+  "edgeTravelDays": 3.57370730612699,
+  "elapsedMs": 34.122921000000005,
+  "heapBytes": 10029512
+}
