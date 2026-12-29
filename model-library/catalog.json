@@ -716,6 +716,18 @@
       ],
       "scope": "2000 seeded fictional game fixtures, 1000 training and 1000 independent holdout; fixed candidate evaluated.",
       "limits": "User adopted fixed distance candidate as design specification only; holdout consumed; no retuning or production integration. Generalization pending new independent fixtures."
+    },
+    {
+      "id": "WAR-07g-POPULATION",
+      "title": "WAR-07g 独立人口台帳",
+      "tags": "人口台帳 民間人口 軍事人口 固定SM 年越し population ledger mobilization",
+      "models": [
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Continuous fictional population ledger, fixed departure SM, explicit population transfers and year boundary; 213 local checks, residual 0.",
+      "limits": "No recruitment policy, natural population rule, event scheduling, routing, persisted reload or production integration; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1094,6 +1106,13 @@
       "exports": [
         "validateBiomassCompositionInput"
       ]
+    },
+    {
+      "path": "engine/src/models/independent-war-population.mjs",
+      "blob": "7da29db42c14a4d772df91f0fbcf8e3eeb1a4d7a",
+      "exports": [
+        "WarPopulationLedger"
+      ]
     }
   ],
   "inventory": {
@@ -1295,6 +1314,7 @@
       "engine/src/models/independent-war-groups.mjs",
       "engine/src/models/independent-war-interval.mjs",
       "engine/src/models/independent-war-journey.mjs",
+      "engine/src/models/independent-war-population.mjs",
       "engine/src/models/industrial-scale.mjs",
       "engine/src/models/industry-transition.mjs",
       "engine/src/models/integration.mjs",
@@ -2013,6 +2033,7 @@
       "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
+      "scripts/test-independent-war-population.mjs",
       "scripts/test-integrated-geography-reference.mjs",
       "scripts/test-lipid-oxidation.mjs",
       "scripts/test-merchant-full-world.mjs",
@@ -2223,6 +2244,7 @@
       ".github/workflows/ideal-region-primary.yml",
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-interval.yml",
+      ".github/workflows/independent-war-population.yml",
       ".github/workflows/informal-commerce.yml",
       ".github/workflows/lipid-oxidation.yml",
       ".github/workflows/local-boundary-movement.yml",
@@ -2654,6 +2676,8 @@
       "evaluation/independent-war-journey/local-result.json",
       "evaluation/independent-war-line/README.md",
       "evaluation/independent-war-line/result.json",
+      "evaluation/independent-war-population/README.md",
+      "evaluation/independent-war-population/result.json",
       "evaluation/independent-war-random/README.md",
       "evaluation/independent-war-random/fixed-candidate.json",
       "evaluation/independent-war-random/fixed-evaluation.json",

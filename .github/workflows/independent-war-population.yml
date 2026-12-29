@@ -1,0 +1,22 @@
+name: Independent WAR population ledger
+on:
+  push:
+    paths:
+      - 'engine/src/models/independent-war-population.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'scripts/test-independent-war-population.mjs'
+      - 'evaluation/independent-war-population/**'
+      - '.github/workflows/independent-war-population.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 2s node scripts/test-independent-war-population.mjs > /tmp/war-population.json
+          cmp evaluation/independent-war-population/result.json /tmp/war-population.json

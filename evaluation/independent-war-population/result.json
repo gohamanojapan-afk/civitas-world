@@ -1,0 +1,59 @@
+{
+  "checks": 213,
+  "maxResidual": 0,
+  "final": {
+    "year": 2,
+    "settlements": [
+      {
+        "id": "A",
+        "initial": 1000,
+        "civilian": 960,
+        "externalNet": 20,
+        "dead": 60,
+        "military": 0,
+        "residual": 0
+      },
+      {
+        "id": "B",
+        "initial": 200,
+        "civilian": 182,
+        "externalNet": -2.5,
+        "dead": 15.5,
+        "military": 0,
+        "residual": 0
+      }
+    ],
+    "groups": [
+      {
+        "id": "main",
+        "origin": "A",
+        "initial": 300,
+        "sm": 0.5,
+        "remaining": 240,
+        "dead": 60,
+        "state": "returned",
+        "departureYear": 1
+      },
+      {
+        "id": "additional",
+        "origin": "A",
+        "initial": 30,
+        "sm": 0.25,
+        "remaining": 30,
+        "dead": 0,
+        "state": "returned",
+        "departureYear": 2
+      },
+      {
+        "id": "b",
+        "origin": "B",
+        "initial": 15.5,
+        "sm": 0.3,
+        "remaining": 0,
+        "dead": 15.5,
+        "state": "returned",
+        "departureYear": 2
+      }
+    ]
+  }
+}
