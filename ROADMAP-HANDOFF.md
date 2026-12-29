@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-29 WAR-03b較正の引継ぎ
+[WAR較正計画 §38](roadmap-history/2026-12-29-independent-war-design.md#38-war-03b-距離係数較正計画2026-12-29-jst)。仮想ゲームの開戦候補における攻撃側勝率70%を目標に、整数距離表と判定閾値の候補を比較する。既存warJourney・保存結果を再利用し、実戦モデルの変更なし。新較正0/6、旧独立実験6/6済。今回の承認は計画記録・ロードマップ・コミット・CI確認のみ。既存モデル・実験コード・結果・固定係数・公開ゲームは変更しない。新実験着手・固定表の採用・外交接続・WAR-07〜10は未承認。主軸ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。 70%の評価母集団・許容幅・最低件数・未決の扱い・距離参照位置・異質q・k/速度の較正・固定値採用は保留。旧990条件は未使用検証集合ではない。旧G01〜10維持。
+
 ## 2026-12-29 WAR独立小工程6/6 CI・Pages確認済
 実装版 [fac5a0e](https://github.com/gohamanojapan-afk/civitas-world/commit/fac5a0e58bfac4db664073928c6bb56b1d4e5e86) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291330)・[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291484)・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444289235)・化学3件、全6成功。専用job 162234707747の距離実験/成果物upload成功（war-distance artifact 18112376773）、Pages build/deploy/report成功。独立カード6/6ローカル・CI済。WAR全10工程完成0/10、固定距離表は未採用。新規開発停止、ユーザー判断待ち。今回の追記は結果保存のみ。
 

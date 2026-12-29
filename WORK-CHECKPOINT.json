@@ -24341,8 +24341,8 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "STOP: user decision on conditional table and subsequent design; no coefficient adoption or WAR-07 without approval",
-    "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–37",
+    "next": "STOP: await explicit authorization for WAR-03b-1 calibration; document/CI only",
+    "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–38",
     "priorCi": [
       52444291289,
       52444291330,
@@ -24354,6 +24354,57 @@
     "completedLocalImplementationCards": 6,
     "localExperiment": "evaluation/independent-war-distance/README.md",
     "localChecks": 25814,
-    "completedCiVerifiedCards": 6
+    "completedCiVerifiedCards": 6,
+    "calibrationPlan": {
+      "status": "plan recorded; experiment implementation explicitly not authorized",
+      "sourceCommit": "4fb15f21f6d90bb6a436e5e0d3bf54235b352704",
+      "targetAttackWinRate": 0.7,
+      "targetScope": "fictional game scenarios, not empirical probability",
+      "cardCount": 6,
+      "completedCards": 0,
+      "nextCard": "WAR-03b-1",
+      "cards": [
+        {
+          "id": "WAR-03b-1",
+          "title": "条件生成・対照群設定",
+          "status": "not started"
+        },
+        {
+          "id": "WAR-03b-2",
+          "title": "既存戦闘モデルで勝敗データ生成",
+          "status": "not started"
+        },
+        {
+          "id": "WAR-03b-3",
+          "title": "距離減衰候補比較",
+          "status": "not started"
+        },
+        {
+          "id": "WAR-03b-4",
+          "title": "70%カットオフ探索",
+          "status": "not started"
+        },
+        {
+          "id": "WAR-03b-5",
+          "title": "未使用条件で検証・感度評価",
+          "status": "not started"
+        },
+        {
+          "id": "WAR-03b-6",
+          "title": "固定距離表候補作成・判断ゲート",
+          "status": "not started"
+        }
+      ],
+      "priorCi": [
+        52444551794,
+        52444551637,
+        52444551705,
+        52444551660,
+        52444551602,
+        52444548910
+      ],
+      "candidateAdoption": "not authorized",
+      "implementationAuthorized": false
+    }
   }
 }
