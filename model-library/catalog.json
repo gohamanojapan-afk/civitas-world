@@ -985,7 +985,16 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52606368201,
+          "name": "Independent WAR reservation S1",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "fc71ecaa8dce31b119cbf27c6989104ea4a8d8cb",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52606368201"
+        }
+      ],
       "scope": "Independent live reservation view; V1 expected output, CI pending.",
       "limits": "Annual and legacy synchronization S2, V2 S3."
     },
@@ -999,7 +1008,16 @@
         "codex/src/independent-war-priority.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52606368194,
+          "name": "Independent WAR reservation S2",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "fc71ecaa8dce31b119cbf27c6989104ea4a8d8cb",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52606368194"
+        }
+      ],
       "scope": "Independent annual start validation and live reservation view, V1 pending.",
       "limits": "External return events, campaign integration and midyear restoration pending."
     },
@@ -1017,7 +1035,16 @@
       "experiments": [
         "evaluation/independent-war-reservation-v2/result.json"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52606368256,
+          "name": "Independent WAR reservation V2",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "fc71ecaa8dce31b119cbf27c6989104ea4a8d8cb",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52606368256"
+        }
+      ],
       "scope": "Four V2 fixtures, sixteen regressions, population and live reservation residuals zero.",
       "limits": "Conditional pass; R2 cannot accept unrelated new live group without roster rebinding; full gate blocked."
     }
