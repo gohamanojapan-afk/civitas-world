@@ -1,5 +1,10 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+### WAR-DESIGN-RECOVERY — 独立人的余剰・貢納・戦闘・移住（設計、未実装）
+- [WAR再設計・交易/移住接続の決定記録](roadmap-history/2026-12-29-independent-war-design.md) の再利用表。発掘： [SM13](engine/src/models/sm13.mjs) 人口動員/復員・疲労、[SM12設定](engine/src/models/configured-diplomacy.mjs)、[戦争移行](codex/src/war-transition.mjs)、[防衛](engine/src/models/dawn-defense.mjs)、[旧二財市場](evaluation/independent-tech-02c-market.mjs)、[人間移住M2/R2](roadmap-history/2026-12-27-independent-migration-selection.md)、[prototype移住](controller/prototype-migration.mjs)、[ナイル移住結果](evaluation/independent-nile-migration-3-5.json)、[隣接距離](evaluation/dawn-parameter-lab-v1/real-lateral-links.json)。検索語：war, military, battle, tribute, diplomacy, migration, surplus, 戦争, 防衛, 貢納, 人的余剰, 移住。
+- 再利用候補の特定のみ。整数/連続量、年/日、戦力/人口、旧二財/新三財、支配圏の条件を照合してから決定。既存核・対照を変更せず、catalogの実装索引は増やさない。
+
+
 ### SETTLEMENT-REDESIGN-RECOVERY — 三財・幸福度・防衛接続（設計資料、未実装）
 - [集落再設計・旧チャット復元監査](roadmap-history/2026-12-29-settlement-redesign-handoff.md)：旧91タイル、SIMPLE-01、TECH/TRADE、旧DC009d/eへの根拠リンク、選好結果 JSON と分布/PCA図4件。検索語：集落、人口、三財、工業上限、候補10、飽和、幸福度、混雑B、肉食動物、防衛。
 - 再設計契約は回収済み設計意向と未確定式の区別が必要。旧モデルの置換承認・新規検証なし。実装前に候補原典、単位、保存・CIを照合し、既存核を勝手に再生成しない。

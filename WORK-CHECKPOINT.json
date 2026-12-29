@@ -24330,5 +24330,24 @@
       52202549157,
       52202549196
     ]
+  },
+  "independentWarDesign20261229": {
+    "status": "design recorded only; implementation and new experiments not authorized",
+    "sourceCommit": "82d6baf1018272fce347096521511b1051f926f5",
+    "record": "roadmap-history/2026-12-29-independent-war-design.md",
+    "scope": "independent settlement branch; main natural/economic tracks and TECH pause unchanged",
+    "stage": "WAR-01",
+    "stagePosition": 1,
+    "completedImplementationStages": 0,
+    "provisionalStageCount": 10,
+    "substageCount": null,
+    "next": "contract/design review only; explicit implementation approval required",
+    "unresolved": "WAR-G01 through WAR-G10; see record",
+    "priorCi": [
+      52412850991,
+      52412851134,
+      52412851051,
+      52412851045
+    ]
   }
 }
