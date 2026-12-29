@@ -8,3 +8,11 @@
 ## 結果
 基準 [4791fa7](https://github.com/gohamanojapan-afk/civitas-world/commit/4791fa70019b426dee79fd99c6b8d65706d78506) の[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52447499433)・化学3件・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52447496207)成功。旧独立戦闘専用CI [52444551637](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444551637)成功（較正の検証ではない）。
 540条件（較正360・未使用検証180、12家族=8+4、無援軍対照180）、一致重複0、旧990条件への一致0、2711項目合格、2回生成バイト一致（17.832/12.285ms）。戦闘実行0。 Node24、予算内。実行: `node evaluation/independent-war-calibration/conditions.mjs`、保存入力とバイト比較。旧結果の実ファイルhashが基準treeと一致。新規generatorは実験補助であり新数理モデルではない。検証集合の勝敗は未実行・未閲覧。条件分布・q・速度倍率は仮定、最低候補30件・3家族は暫定。固定表の採用・本体統合・WAR-07以降未承認。既存ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照・旧990条件不変。 新CI/Pages待ち。
+
+
+## WAR-03b-2 — 較正ゲームデータ生成
+基準 [e7af71f](https://github.com/gohamanojapan-afk/civitas-world/commit/e7af71f2a4055150a59f57267c5761593a4cc052) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448243361)、[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448243331)、[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448241931)、化学3件・health check、全7成功。
+再利用根拠：WAR-JOURNEY-01（blob 96f32a27d3d425aa5a18998f28e6070ade884049）、GROUPS/INTERVAL/numeric、WAR-DISTANCE-01既存結果のゲーム単位変換を参照。全ローカル原典blobを基準treeと照合。条件入力は変更せず、較正行を実行前に抽出。既存ゲーム換算の1タイル=74.32264391518567単位、基準速度20×速度倍率（仮定）、主力A=1タイル・D=0タイル、各援軍は入力距離。各出身の閉鎖人口=当該部隊初期値とし、人口換算を新設しない。期間300ゲーム日、刻み0.1/0.05日、seedなし。10秒目標・15秒診断・20秒停止。残差<1e-9、終結時刻差<1e-4、個別損失差<1e-3、勝敗・到着・状態一致、非負・帰還閉鎖を検証。保存レコードは条件IDと既存勝敗、時刻、損失、各部隊の状態/到着/帰還。時刻・損失表示は小数6桁に丸め、CI再計算比較許容2e-6（丸め・実行環境差のみ）。未決は勝利でない、未完と区別。閾値探索は行わない。
+較正360条件（120対照、8家族）×2刻み720走、12602項目合格。全360終結、未決34、未完0、人口残差0、最大刻み差4.114e-9日/9.537e-9ゲーム人口単位、302.973ms（再実行380.166ms、バイト一致）、既存283項目再実行合格。保留180条件は実行0・結果未閲覧。
+再現: `timeout 20s node evaluation/independent-war-calibration/run-calibration.mjs --check`。Node24、CIはNode22。保存結果と2回生成バイト一致。固定入力・等重み・仮定q/k/速度と閉鎖人口の仮想ゲーム条件のみ（実世界に適用しない）。固定距離表・閾値・本体統合は未採用、WAR-07以降未承認。既存核・旧990条件・ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。
+親WAR兄弟分母未確定、子03b位置3/10、全WAR完成0/10、孫2/6ローカル済・CI確認1/6。新CI成功後の次3/6は保存済み較正結果のみを使用した候補比較。保留180条件は5まで実行・閲覧しない。

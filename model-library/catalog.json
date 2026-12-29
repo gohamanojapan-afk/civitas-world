@@ -618,11 +618,21 @@
         "engine/src/models/independent-war-journey.mjs"
       ],
       "experiments": [
-        "evaluation/independent-war-calibration/conditions.mjs"
+        "evaluation/independent-war-calibration/conditions.mjs",
+        "evaluation/independent-war-calibration/run-calibration.mjs"
       ],
-      "runs": [],
-      "scope": "540 synthetic input fixtures; deterministic family split. Input checks only.",
-      "limits": "No outcomes or chosen coefficients, no production integration; CI pending."
+      "runs": [
+        {
+          "id": 52448243361,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e7af71f2a4055150a59f57267c5761593a4cc052",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448243361"
+        }
+      ],
+      "scope": "540 frozen fictional input fixtures, family split; 360 calibration outcomes, 720 executions and 12602 local checks; 180 holdout unexecuted.",
+      "limits": "No chosen coefficients or production integration; input CI passed; outcome CI pending."
     }
   ],
   "inspectedExports": [
@@ -1463,6 +1473,7 @@
       "evaluation/independent-tech-03a-relief.mjs",
       "evaluation/independent-tech-03b-population.mjs",
       "evaluation/independent-war-calibration/conditions.mjs",
+      "evaluation/independent-war-calibration/run-calibration.mjs",
       "evaluation/independent-war-distance/run.mjs",
       "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
@@ -2540,6 +2551,7 @@
       "evaluation/independent-trade-04e-2-constrained.json",
       "evaluation/independent-trade-04e-3-short.json",
       "evaluation/independent-war-calibration/README.md",
+      "evaluation/independent-war-calibration/calibration-result.json",
       "evaluation/independent-war-calibration/conditions.json",
       "evaluation/independent-war-distance/README.md",
       "evaluation/independent-war-distance/result.json",

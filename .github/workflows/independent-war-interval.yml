@@ -40,3 +40,8 @@ jobs:
       - run: |
           timeout 2s node evaluation/independent-war-calibration/conditions.mjs > /tmp/war-conditions.json
           cmp evaluation/independent-war-calibration/conditions.json /tmp/war-conditions.json
+      - run: timeout 20s node evaluation/independent-war-calibration/run-calibration.mjs --check > /tmp/war-calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war-calibration
+          path: /tmp/war-calibration.json

@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## 2026-12-29 WAR-03b-2 — 較正データ生成（最新）
+[較正記録](evaluation/independent-war-calibration/README.md)／[実験](evaluation/independent-war-calibration/run-calibration.mjs)／[保存結果](evaluation/independent-war-calibration/calibration-result.json)。既存WAR-JOURNEY-01を直接再利用（GROUPS/INTERVAL間接、DISTANCE参照）。基準 [e7af71f](https://github.com/gohamanojapan-afk/civitas-world/commit/e7af71f2a4055150a59f57267c5761593a4cc052) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448243361)、[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448243331)、[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52448241931)、化学3件・health check、全7成功。較正360条件（120対照、8家族）×2刻み720走、12602項目合格。全360終結、未決34、未完0、人口残差0、最大刻み差4.114e-9日/9.537e-9ゲーム人口単位、302.973ms（再実行380.166ms、バイト一致）、既存283項目再実行合格。保留180条件は実行0・結果未閲覧。固定入力・等重み・仮定q/k/速度と閉鎖人口の仮想ゲーム条件のみ（実世界に適用しない）。固定距離表・閾値・本体統合は未採用、WAR-07以降未承認。既存核・旧990条件・ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。 親WAR兄弟分母未確定、子03b位置3/10、全WAR完成0/10、孫2/6ローカル済・CI確認1/6。新CI成功後の次3/6は保存済み較正結果のみを使用した候補比較。保留180条件は5まで実行・閲覧しない。
+
 ## WAR-CALIBRATION-01 — 条件生成（新規実験補助）
 [条件・検証記録](evaluation/independent-war-calibration/README.md)／[generator](evaluation/independent-war-calibration/conditions.mjs)。既存 WAR-DISTANCE-01 の結果スキーマとWAR-JOURNEY-01の入力契約を参照。数理核は変更なし。540条件（較正360・未使用検証180、12家族=8+4、無援軍対照180）、一致重複0、旧990条件への一致0、2711項目合格、2回生成バイト一致（17.832/12.285ms）。戦闘実行0。 新CI待ち。
 
