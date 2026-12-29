@@ -1,0 +1,38 @@
+name: Independent WAR integration
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'codex/tests/sovereignty.test.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-*/result.json'
+      - 'evaluation/independent-war-random/fixed-candidate.json'
+      - 'evaluation/dawn-parameter-lab-v1/real-lateral-links.json'
+      - '.github/workflows/independent-war-integration.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: V2 and existing ledger regressions
+        run: |
+          set -eo pipefail
+          for f in integration population territory priority pause continuation affiliation year; do
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/war-$f.json
+            cmp evaluation/independent-war-$f/result.json /tmp/war-$f.json
+          done
+      - name: Existing kernel and sovereignty regressions
+        run: |
+          for f in interval groups journey; do
+            timeout 20s node scripts/test-independent-war-$f.mjs
+          done
+          timeout 2s node --test codex/tests/sovereignty.test.mjs

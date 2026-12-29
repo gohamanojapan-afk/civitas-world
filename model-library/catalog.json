@@ -864,9 +864,36 @@
         "codex/src/independent-war-priority.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52526190281,
+          "name": "Independent WAR year",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "56844352489d86c48d1f52d6d3f4807177bc5ef6",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52526190281"
+        }
+      ],
       "scope": "Independent fictional game annual boundary, V1 4 conditions 81 checks, population residual zero.",
-      "limits": "Caller-confirmed roster, campaign metadata and recruitment input; carryover exclusive locks, no integration with new annual scheduler, no release or route progression; dedicated CI pending, V2/V3 deferred."
+      "limits": "Caller-confirmed roster, campaign metadata and recruitment input; carryover exclusive locks, no integration with new annual scheduler, no release or route progression; dedicated CI success; V2 identified unresolved pause and lock handoff; V3 deferred."
+    },
+    {
+      "id": "WAR-07h-INTEGRATION",
+      "title": "WAR-07h 独立統合V2検証",
+      "tags": "統合 回帰 人口 保存 年境界 停戦 abstract game validation",
+      "models": [
+        "engine/src/models/independent-war-population.mjs",
+        "codex/src/independent-war-territory.mjs",
+        "codex/src/independent-war-priority.mjs",
+        "codex/src/independent-war-pause.mjs",
+        "codex/src/independent-war-continuation.mjs",
+        "codex/src/independent-war-affiliation.mjs",
+        "codex/src/independent-war-year.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "V2 four chained fixtures, existing ledger/kernel/sovereignty regressions, zero population and capacity residuals.",
+      "limits": "Test-side event inputs/rebind; no automatic scheduler; gate blocked by L01–03, CI pending, no V3."
     }
   ],
   "inspectedExports": [
@@ -2217,6 +2244,7 @@
       "scripts/test-independent-war-affiliation.mjs",
       "scripts/test-independent-war-continuation.mjs",
       "scripts/test-independent-war-groups.mjs",
+      "scripts/test-independent-war-integration.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
       "scripts/test-independent-war-pause.mjs",
@@ -2435,6 +2463,7 @@
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-affiliation.yml",
       ".github/workflows/independent-war-continuation.yml",
+      ".github/workflows/independent-war-integration.yml",
       ".github/workflows/independent-war-interval.yml",
       ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
@@ -2870,6 +2899,8 @@
       "evaluation/independent-war-distance/result.json",
       "evaluation/independent-war-groups/README.md",
       "evaluation/independent-war-groups/local-result.json",
+      "evaluation/independent-war-integration/README.md",
+      "evaluation/independent-war-integration/result.json",
       "evaluation/independent-war-interval/README.md",
       "evaluation/independent-war-interval/local-result.json",
       "evaluation/independent-war-journey/README.md",

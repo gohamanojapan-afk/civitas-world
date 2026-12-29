@@ -1,0 +1,56 @@
+{
+  "stage": "WAR-07h",
+  "policy": "V2",
+  "scenarios": [
+    {
+      "name": "occupation-pause-continuation",
+      "demand": [
+        "c"
+      ],
+      "proposal": {
+        "status": "candidate-proposed",
+        "accepted": [],
+        "candidate": "c"
+      },
+      "gap": 28
+    },
+    {
+      "name": "affiliation-chain",
+      "first": [
+        "c",
+        "d"
+      ],
+      "last": [
+        "e"
+      ],
+      "ended": true,
+      "automaticReturn": false
+    },
+    {
+      "name": "year-crossing",
+      "pauseEnd": 367,
+      "liveYear": 1,
+      "pauseYear": 0,
+      "oldScore": 33,
+      "newGroupRejectedByOldPause": true,
+      "lockPersistsAfterAllReturn": true
+    },
+    {
+      "name": "postwar-return-realignment",
+      "status": "realigned",
+      "civilianC": 96,
+      "scores": {
+        "current": 0,
+        "alternative": 10
+      }
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxCapacityResidual": 0,
+  "integrationGate": "blocked-pending-interface-contracts",
+  "gaps": [
+    "pause-live-population-position-handoff",
+    "year-lock-release-and-next-priority-handoff",
+    "external-affiliation-event-order-and-return-scheduler"
+  ]
+}
