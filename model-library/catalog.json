@@ -770,9 +770,32 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52511158989,
+          "name": "Independent WAR priority ledger",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "46d6a8ec6405766cc485b921584a976a2739976e",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52511158989"
+        }
+      ],
       "scope": "Fictional annual hierarchy scheduling and exclusive settlement reservations; 2938 local checks, residual zero.",
-      "limits": "Frozen annual snapshot, provisional same-depth ID ordering and internal conflicts deferred; no actual mobilization or diplomacy decision, no year rollover integration, CI pending."
+      "limits": "Frozen annual snapshot, provisional same-depth ID ordering and internal conflicts deferred; no actual mobilization or diplomacy decision, no year rollover integration, Dedicated and broad CI passed."
+    },
+    {
+      "id": "WAR-07c-PAUSE",
+      "title": "WAR-07c 独立占領・4日停戦",
+      "tags": "占領 停戦 タイル中心 位置 領土 pause territory shift center",
+      "models": [
+        "codex/src/independent-war-pause.mjs",
+        "codex/src/independent-war-territory.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Fictional game confirmed battle outcome and four-day pause, 72 fixtures, 8659 local checks and zero population residual.",
+      "limits": "Explicit caller-supplied positions and result, provisional center normalization at end, no actual return/population updates or year scheduler, CI pending."
     }
   ],
   "inspectedExports": [
@@ -1171,6 +1194,13 @@
       "blob": "476d404ea8ac1abda60def168ca172da86370b60",
       "exports": [
         "WarPriorityLedger"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-pause.mjs",
+      "blob": "d72d9efa022ea7ade96301223553abfdd4778a6a",
+      "exports": [
+        "beginWarPause"
       ]
     }
   ],
@@ -2092,6 +2122,7 @@
       "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
+      "scripts/test-independent-war-pause.mjs",
       "scripts/test-independent-war-population.mjs",
       "scripts/test-independent-war-priority.mjs",
       "scripts/test-independent-war-territory.mjs",
@@ -2305,6 +2336,7 @@
       ".github/workflows/ideal-region-primary.yml",
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-interval.yml",
+      ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
       ".github/workflows/independent-war-priority.yml",
       ".github/workflows/independent-war-territory.yml",
@@ -2739,6 +2771,8 @@
       "evaluation/independent-war-journey/local-result.json",
       "evaluation/independent-war-line/README.md",
       "evaluation/independent-war-line/result.json",
+      "evaluation/independent-war-pause/README.md",
+      "evaluation/independent-war-pause/result.json",
       "evaluation/independent-war-population/README.md",
       "evaluation/independent-war-population/result.json",
       "evaluation/independent-war-priority/README.md",
@@ -2843,6 +2877,7 @@
       "codex/src/ideology-transition-laws.mjs",
       "codex/src/imperial-reform.mjs",
       "codex/src/independence-laws.mjs",
+      "codex/src/independent-war-pause.mjs",
       "codex/src/independent-war-priority.mjs",
       "codex/src/independent-war-territory.mjs",
       "codex/src/industrial-transition-laws.mjs",
