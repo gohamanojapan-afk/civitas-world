@@ -1,0 +1,5087 @@
+{
+  "candidate": {
+    "experiment": "WAR-03b-RANDOM-01",
+    "baseCommit": "56cf30e6e3a5aaa4d2ff1df32f6f259eac1b1c4a",
+    "p": 1.138,
+    "d1": 1,
+    "d0": 10,
+    "threshold": 1,
+    "tieTolerance": 1e-9,
+    "target": 0.7,
+    "selection": "Training only, p=0..10 step 0.001; closest conditional win rate to 0.7; p=1.138 midpoint of equal-count grid plateau 1.134..1.142; d0=10 from max training end day <40. User explicitly froze candidate before holdout.",
+    "trainExpected": {
+      "selected": 216,
+      "wins": 151,
+      "totalWins": 155
+    },
+    "trainInputSha256": "d568acb34361078a7ea78582e3115a0dd8bb5dab30c9e637a861c52a6638721e",
+    "trainResultSha256": "8a29223b7bae49a5466bde24c42ca60fbed39bc770a0818cc7ef3ccc33c7abf7",
+    "holdoutInputSha256": "71ed4efadc1d9b596d671ba8cbc5598a5e57a34b47fe29d399f70a2f9fd776dd",
+    "interval": "Wilson 95% for conditional win fraction and capture fraction; no approved equivalence margin; compare point estimate and whether interval includes 0.7",
+    "policy": "No tuning or selection on holdout; all 1000 cases simulated, unresolved counts as nonwin; no production adoption."
+  },
+  "weights": [
+    1,
+    1,
+    0.8745576226565842,
+    0.7512657566942107,
+    0.6303883045566225,
+    0.5122711395616959,
+    0.39738941452177307,
+    0.28644154802307176,
+    0.18056940181283856,
+    0.08204876043385372,
+    0,
+    0
+  ],
+  "train": {
+    "split": "train",
+    "n": 1000,
+    "selected": 216,
+    "totalWins": 155,
+    "TP": 151,
+    "FP": 65,
+    "FN": 4,
+    "TN": 780,
+    "undecided": 0,
+    "baseline": 0.155,
+    "winRate": 0.6990740740740741,
+    "winCI": [
+      0.6348661928909218,
+      0.7563248065744832
+    ],
+    "capture": 0.9741935483870968,
+    "captureCI": [
+      0.9355314540311528,
+      0.9899196283965077
+    ],
+    "deviation": -0.0009259259259258856,
+    "targetInInterval": true
+  },
+  "holdout": {
+    "split": "holdout",
+    "n": 1000,
+    "selected": 194,
+    "totalWins": 141,
+    "TP": 135,
+    "FP": 59,
+    "FN": 6,
+    "TN": 800,
+    "undecided": 0,
+    "baseline": 0.141,
+    "winRate": 0.6958762886597938,
+    "winCI": [
+      0.627856928795522,
+      0.7562890457288551
+    ],
+    "capture": 0.9574468085106383,
+    "captureCI": [
+      0.9102751353770648,
+      0.980353839574748
+    ],
+    "deviation": -0.004123711340206171,
+    "targetInInterval": true,
+    "rows": [
+      {
+        "id": "holdout-0001",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0002",
+        "selected": false,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0003",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0004",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0005",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0006",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0007",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0008",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0009",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0010",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0011",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0012",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0013",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0014",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0015",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0016",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0017",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0018",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0019",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0020",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0021",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0022",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0023",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0024",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0025",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0026",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0027",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0028",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0029",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0030",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0031",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0032",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0033",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0034",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0035",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0036",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0037",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0038",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0039",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0040",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0041",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0042",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0043",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0044",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0045",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0046",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0047",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0048",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0049",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0050",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0051",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0052",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0053",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0054",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0055",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0056",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0057",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0058",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0059",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0060",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0061",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0062",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0063",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0064",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0065",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0066",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0067",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0068",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0069",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0070",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0071",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0072",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0073",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0074",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0075",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0076",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0077",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0078",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0079",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0080",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0081",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0082",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0083",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0084",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0085",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0086",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0087",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0088",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0089",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0090",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0091",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0092",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0093",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0094",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0095",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0096",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0097",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0098",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0099",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0100",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0101",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0102",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0103",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0104",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0105",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0106",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0107",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0108",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0109",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0110",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0111",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0112",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0113",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0114",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0115",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0116",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0117",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0118",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0119",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0120",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0121",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0122",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0123",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0124",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0125",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0126",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0127",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0128",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0129",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0130",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0131",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0132",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0133",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0134",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0135",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0136",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0137",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0138",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0139",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0140",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0141",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0142",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0143",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0144",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0145",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0146",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0147",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0148",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0149",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0150",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0151",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0152",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0153",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0154",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0155",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0156",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0157",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0158",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0159",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0160",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0161",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0162",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0163",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0164",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0165",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0166",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0167",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0168",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0169",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0170",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0171",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0172",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0173",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0174",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0175",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0176",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0177",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0178",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0179",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0180",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0181",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0182",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0183",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0184",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0185",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0186",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0187",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0188",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0189",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0190",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0191",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0192",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0193",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0194",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0195",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0196",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0197",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0198",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0199",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0200",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0201",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0202",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0203",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0204",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0205",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0206",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0207",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0208",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0209",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0210",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0211",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0212",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0213",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0214",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0215",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0216",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0217",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0218",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0219",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0220",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0221",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0222",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0223",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0224",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0225",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0226",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0227",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0228",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0229",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0230",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0231",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0232",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0233",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0234",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0235",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0236",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0237",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0238",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0239",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0240",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0241",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0242",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0243",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0244",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0245",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0246",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0247",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0248",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0249",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0250",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0251",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0252",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0253",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0254",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0255",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0256",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0257",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0258",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0259",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0260",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0261",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0262",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0263",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0264",
+        "selected": false,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0265",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0266",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0267",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0268",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0269",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0270",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0271",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0272",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0273",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0274",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0275",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0276",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0277",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0278",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0279",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0280",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0281",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0282",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0283",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0284",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0285",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0286",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0287",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0288",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0289",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0290",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0291",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0292",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0293",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0294",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0295",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0296",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0297",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0298",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0299",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0300",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0301",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0302",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0303",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0304",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0305",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0306",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0307",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0308",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0309",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0310",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0311",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0312",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0313",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0314",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0315",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0316",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0317",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0318",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0319",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0320",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0321",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0322",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0323",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0324",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0325",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0326",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0327",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0328",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0329",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0330",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0331",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0332",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0333",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0334",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0335",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0336",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0337",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0338",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0339",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0340",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0341",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0342",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0343",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0344",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0345",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0346",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0347",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0348",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0349",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0350",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0351",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0352",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0353",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0354",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0355",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0356",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0357",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0358",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0359",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0360",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0361",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0362",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0363",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0364",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0365",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0366",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0367",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0368",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0369",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0370",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0371",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0372",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0373",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0374",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0375",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0376",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0377",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0378",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0379",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0380",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0381",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0382",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0383",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0384",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0385",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0386",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0387",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0388",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0389",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0390",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0391",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0392",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0393",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0394",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0395",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0396",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0397",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0398",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0399",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0400",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0401",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0402",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0403",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0404",
+        "selected": false,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0405",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0406",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0407",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0408",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0409",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0410",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0411",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0412",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0413",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0414",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0415",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0416",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0417",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0418",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0419",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0420",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0421",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0422",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0423",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0424",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0425",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0426",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0427",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0428",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0429",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0430",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0431",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0432",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0433",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0434",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0435",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0436",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0437",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0438",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0439",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0440",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0441",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0442",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0443",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0444",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0445",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0446",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0447",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0448",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0449",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0450",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0451",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0452",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0453",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0454",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0455",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0456",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0457",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0458",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0459",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0460",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0461",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0462",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0463",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0464",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0465",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0466",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0467",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0468",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0469",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0470",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0471",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0472",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0473",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0474",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0475",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0476",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0477",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0478",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0479",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0480",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0481",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0482",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0483",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0484",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0485",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0486",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0487",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0488",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0489",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0490",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0491",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0492",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0493",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0494",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0495",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0496",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0497",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0498",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0499",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0500",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0501",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0502",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0503",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0504",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0505",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0506",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0507",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0508",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0509",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0510",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0511",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0512",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0513",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0514",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0515",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0516",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0517",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0518",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0519",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0520",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0521",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0522",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0523",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0524",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0525",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0526",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0527",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0528",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0529",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0530",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0531",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0532",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0533",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0534",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0535",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0536",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0537",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0538",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0539",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0540",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0541",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0542",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0543",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0544",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0545",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0546",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0547",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0548",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0549",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0550",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0551",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0552",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0553",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0554",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0555",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0556",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0557",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0558",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0559",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0560",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0561",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0562",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0563",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0564",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0565",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0566",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0567",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0568",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0569",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0570",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0571",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0572",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0573",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0574",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0575",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0576",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0577",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0578",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0579",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0580",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0581",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0582",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0583",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0584",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0585",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0586",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0587",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0588",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0589",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0590",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0591",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0592",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0593",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0594",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0595",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0596",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0597",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0598",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0599",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0600",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0601",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0602",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0603",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0604",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0605",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0606",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0607",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0608",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0609",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0610",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0611",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0612",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0613",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0614",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0615",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0616",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0617",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0618",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0619",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0620",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0621",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0622",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0623",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0624",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0625",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0626",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0627",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0628",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0629",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0630",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0631",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0632",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0633",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0634",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0635",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0636",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0637",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0638",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0639",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0640",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0641",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0642",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0643",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0644",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0645",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0646",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0647",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0648",
+        "selected": false,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0649",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0650",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0651",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0652",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0653",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0654",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0655",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0656",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0657",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0658",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0659",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0660",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0661",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0662",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0663",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0664",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0665",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0666",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0667",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0668",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0669",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0670",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0671",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0672",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0673",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0674",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0675",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0676",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0677",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0678",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0679",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0680",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0681",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0682",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0683",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0684",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0685",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0686",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0687",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0688",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0689",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0690",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0691",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0692",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0693",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0694",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0695",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0696",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0697",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0698",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0699",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0700",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0701",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0702",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0703",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0704",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0705",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0706",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0707",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0708",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0709",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0710",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0711",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0712",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0713",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0714",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0715",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0716",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0717",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0718",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0719",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0720",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0721",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0722",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0723",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0724",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0725",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0726",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0727",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0728",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0729",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0730",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0731",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0732",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0733",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0734",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0735",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0736",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0737",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0738",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0739",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0740",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0741",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0742",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0743",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0744",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0745",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0746",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0747",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0748",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0749",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0750",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0751",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0752",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0753",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0754",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0755",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0756",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0757",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0758",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0759",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0760",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0761",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0762",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0763",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0764",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0765",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0766",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0767",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0768",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0769",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0770",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0771",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0772",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0773",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0774",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0775",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0776",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0777",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0778",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0779",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0780",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0781",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0782",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0783",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0784",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0785",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0786",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0787",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0788",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0789",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0790",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0791",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0792",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0793",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0794",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0795",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0796",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0797",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0798",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0799",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0800",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0801",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0802",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0803",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0804",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0805",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0806",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0807",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0808",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0809",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0810",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0811",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0812",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0813",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0814",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0815",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0816",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0817",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0818",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0819",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0820",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0821",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0822",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0823",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0824",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0825",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0826",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0827",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0828",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0829",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0830",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0831",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0832",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0833",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0834",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0835",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0836",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0837",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0838",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0839",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0840",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0841",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0842",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0843",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0844",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0845",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0846",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0847",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0848",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0849",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0850",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0851",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0852",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0853",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0854",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0855",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0856",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0857",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0858",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0859",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0860",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0861",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0862",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0863",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0864",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0865",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0866",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0867",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0868",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0869",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0870",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0871",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0872",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0873",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0874",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0875",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0876",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0877",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0878",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0879",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0880",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0881",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0882",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0883",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0884",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0885",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0886",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0887",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0888",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0889",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0890",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0891",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0892",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0893",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0894",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0895",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0896",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0897",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0898",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0899",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0900",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0901",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0902",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0903",
+        "selected": false,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0904",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0905",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0906",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0907",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0908",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0909",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0910",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0911",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0912",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0913",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0914",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0915",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0916",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0917",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0918",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0919",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0920",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0921",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0922",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0923",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0924",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0925",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0926",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0927",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0928",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0929",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0930",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0931",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0932",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0933",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0934",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0935",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0936",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0937",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0938",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0939",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0940",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0941",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0942",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0943",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0944",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0945",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0946",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0947",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0948",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0949",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0950",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0951",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0952",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0953",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0954",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0955",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0956",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0957",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0958",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0959",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0960",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0961",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0962",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0963",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0964",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0965",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0966",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0967",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0968",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0969",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0970",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0971",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0972",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0973",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0974",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0975",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0976",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0977",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0978",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0979",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0980",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0981",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0982",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0983",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0984",
+        "selected": true,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0985",
+        "selected": false,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0986",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0987",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0988",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0989",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0990",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0991",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0992",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0993",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0994",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0995",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0996",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0997",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-0998",
+        "selected": false,
+        "outcome": "D"
+      },
+      {
+        "id": "holdout-0999",
+        "selected": true,
+        "outcome": "A"
+      },
+      {
+        "id": "holdout-1000",
+        "selected": false,
+        "outcome": "D"
+      }
+    ]
+  }
+}

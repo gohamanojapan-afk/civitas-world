@@ -68,3 +68,13 @@ jobs:
         with:
           name: war-random-train
           path: /tmp/war-random-train.json
+      - run: |
+          timeout 4s node evaluation/independent-war-random/evaluate-fixed.mjs --train-only
+          timeout 60s node evaluation/independent-war-random/run-holdout.mjs --check > /tmp/war-random-holdout.json
+          timeout 4s node evaluation/independent-war-random/evaluate-fixed.mjs --check > /tmp/war-random-fixed.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war-random-holdout
+          path: |
+            /tmp/war-random-holdout.json
+            /tmp/war-random-fixed.json

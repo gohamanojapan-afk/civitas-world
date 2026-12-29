@@ -1,0 +1,17 @@
+{
+  "experiment": "WAR-03b-RANDOM-01",
+  "baseCommit": "56cf30e6e3a5aaa4d2ff1df32f6f259eac1b1c4a",
+  "p": 1.138,
+  "d1": 1,
+  "d0": 10,
+  "threshold": 1,
+  "tieTolerance": 1e-9,
+  "target": 0.7,
+  "selection": "Training only, p=0..10 step 0.001; closest conditional win rate to 0.7; p=1.138 midpoint of equal-count grid plateau 1.134..1.142; d0=10 from max training end day <40. User explicitly froze candidate before holdout.",
+  "trainExpected": {"selected":216,"wins":151,"totalWins":155},
+  "trainInputSha256": "d568acb34361078a7ea78582e3115a0dd8bb5dab30c9e637a861c52a6638721e",
+  "trainResultSha256": "8a29223b7bae49a5466bde24c42ca60fbed39bc770a0818cc7ef3ccc33c7abf7",
+  "holdoutInputSha256": "71ed4efadc1d9b596d671ba8cbc5598a5e57a34b47fe29d399f70a2f9fd776dd",
+  "interval": "Wilson 95% for conditional win fraction and capture fraction; no approved equivalence margin; compare point estimate and whether interval includes 0.7",
+  "policy": "No tuning or selection on holdout; all 1000 cases simulated, unresolved counts as nonwin; no production adoption."
+}

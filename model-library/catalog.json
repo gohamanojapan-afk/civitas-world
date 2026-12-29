@@ -684,11 +684,22 @@
       ],
       "experiments": [
         "evaluation/independent-war-random/conditions.mjs",
-        "evaluation/independent-war-random/run.mjs"
+        "evaluation/independent-war-random/run.mjs",
+        "evaluation/independent-war-random/run-holdout.mjs",
+        "evaluation/independent-war-random/evaluate-fixed.mjs"
       ],
-      "runs": [],
-      "scope": "2000 seeded fictional game fixtures; 1000 train executed, 1000 holdout input only.",
-      "limits": "Local verified; CI pending; no calibration or production integration."
+      "runs": [
+        {
+          "id": 52488902448,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "56cf30e6e3a5aaa4d2ff1df32f6f259eac1b1c4a",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52488902448"
+        }
+      ],
+      "scope": "2000 seeded fictional game fixtures, 1000 training and 1000 independent holdout; fixed candidate evaluated.",
+      "limits": "Holdout consumed; no retuning, adoption or production integration; new CI pending."
     }
   ],
   "inspectedExports": [
@@ -1535,6 +1546,8 @@
       "evaluation/independent-war-line/render.mjs",
       "evaluation/independent-war-line/run.mjs",
       "evaluation/independent-war-random/conditions.mjs",
+      "evaluation/independent-war-random/evaluate-fixed.mjs",
+      "evaluation/independent-war-random/run-holdout.mjs",
       "evaluation/independent-war-random/run.mjs",
       "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
@@ -2626,7 +2639,10 @@
       "evaluation/independent-war-line/README.md",
       "evaluation/independent-war-line/result.json",
       "evaluation/independent-war-random/README.md",
+      "evaluation/independent-war-random/fixed-candidate.json",
+      "evaluation/independent-war-random/fixed-evaluation.json",
       "evaluation/independent-war-random/holdout-conditions.json",
+      "evaluation/independent-war-random/holdout-result.json",
       "evaluation/independent-war-random/train-conditions.json",
       "evaluation/independent-war-random/train-result.json",
       "evaluation/independent-war-sensitivity/README.md",
