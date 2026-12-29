@@ -1,5 +1,9 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+### 検定CI成功・索引修正（最新）
+修正コミット [da8c702](https://github.com/gohamanojapan-afk/civitas-world/commit/da8c702a35289e8d12fd61e82dab5beb3f1565e6) の[WAR専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52491547953) は成功、Node22で固定検定再現済。索引CI 52491548175 は成功履歴専用runs欄への失敗履歴登録で失敗したため、その欄から失敗runのみ除外、成功runを登録する。失敗履歴は本記録・checkpointに保持。コード・候補・既存モデル・結果は変更なし。今回索引CI待ち。
+
+
 ### 最新CI修正記録（2026-12-29 JST）
 初回コミット [1012077](https://github.com/gohamanojapan-afk/civitas-world/commit/101207733e3fd95a21b92ce46470aa7f5f03fd95) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52491266906) は失敗。教師集計・検定2000走、295000項目、勝敗141/859/0、人口残差0は成功。失敗箇所はNode22と24のべき乗の1 ULP差（最大1.111e−16）でJSON全文同一検査が不合格。評価スクリプトの距離係数表示値だけ絶対誤差1e−14を許容、固定候補・集計・信頼区間・各検定IDと判定を厳密照合する。候補・検定結果・既存モデルは一切変更せず、Node24ローカル再照合・元結果バイト一致。初回索引・化学3件・Pages成功。修正CI待ち。
 

@@ -24460,7 +24460,7 @@
     },
     "randomStudy": {
       "id": "WAR-03b-RANDOM-01",
-      "status": "holdout local verified and CI kernel verified; evaluation serialization comparison repaired, new CI pending",
+      "status": "fixed holdout dedicated CI verified; model library record correction pending",
       "sourceCommit": "56cf30e6e3a5aaa4d2ff1df32f6f259eac1b1c4a",
       "trainCount": 1000,
       "holdoutCount": 1000,
@@ -24532,6 +24532,13 @@
         "cause": "Node pow one-ULP weight rounding; kernel checks pass; weight comparison tolerance only 1e-14",
         "pages": 52491264092,
         "library": 52491266969
+      },
+      "holdoutCi": [
+        52491547953
+      ],
+      "indexRepair": {
+        "failed": 52491548175,
+        "cause": "catalog runs success-only; failure retained in history and checkpoint"
       }
     }
   }
