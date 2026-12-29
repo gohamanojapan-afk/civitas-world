@@ -8,6 +8,25 @@ import {evaluateRealignment} from './independent-war-affiliation.mjs'
 const check=(ok,msg)=>{if(!ok)throw new RangeError(msg)}
 const id=x=>typeof x==='string'&&x.length>0
 const cmp=(a,b)=>a<b?-1:a>b?1:0
+export function planReturn({warId,day,groups,ids,positions,routes,edges}){
+  const ps=new Map(positions.map(p=>[p.id,p]))
+  const rs=new Map(routes.map(r=>[r.id,r]))
+  check(ps.size===positions.length&&rs.size===routes.length&&ps.size===ids.length&&rs.size===ids.length&&
+    ids.every(gid=>ps.has(gid)&&rs.has(gid)),'incomplete return positions or routes')
+  const planned=[]
+  for(const gid of ids){
+    const g=groups.get(gid),p=ps.get(gid),r=rs.get(gid)
+    check(p.atCenter===true&&Array.isArray(r.travelled)&&r.travelled[0]===g.origin&&
+      r.travelled.at(-1)===p.tile,'invalid travelled route or position')
+    const path=[...r.travelled].reverse()
+    const distanceKm=routeDistanceKm(edges,path)
+    const duration=travelDays(distanceKm,r.speedKmPerDay)
+    const arrivalDay=day+duration
+    check(Number.isFinite(arrivalDay)&&(duration===0||arrivalDay>day),'invalid arrival clock')
+    planned.push({id:gid,warId,origin:g.origin,path,arrivalDay})
+  }
+  return planned
+}
 export class WarReturnSync {
   #population; #campaigns=new Map(); #locks=new Map(); #clock; #pending=new Map(); #events=new Set(); #legacy
   constructor({population,campaigns,locks,day,legacyPriority=null}){
@@ -65,22 +84,7 @@ export class WarReturnSync {
     check(decision?.ended===true,'confirmed terminal decision required')
     const groups=this.#live()
     const ids=c.groupIds.filter(gid=>groups.get(gid).state!=='returned')
-    const ps=new Map(positions.map(p=>[p.id,p]))
-    const rs=new Map(routes.map(r=>[r.id,r]))
-    check(ps.size===positions.length&&rs.size===routes.length&&ps.size===ids.length&&rs.size===ids.length&&
-      ids.every(gid=>ps.has(gid)&&rs.has(gid)),'incomplete return positions or routes')
-    const planned=[]
-    for(const gid of ids){
-      const g=groups.get(gid),p=ps.get(gid),r=rs.get(gid)
-      check(p.atCenter===true&&Array.isArray(r.travelled)&&r.travelled[0]===g.origin&&
-        r.travelled.at(-1)===p.tile,'invalid travelled route or position')
-      const path=[...r.travelled].reverse()
-      const distanceKm=routeDistanceKm(edges,path)
-      const duration=travelDays(distanceKm,r.speedKmPerDay)
-      const arrivalDay=day+duration
-      check(Number.isFinite(arrivalDay)&&(duration===0||arrivalDay>day),'invalid arrival clock')
-      planned.push({id:gid,warId,origin:g.origin,path,arrivalDay})
-    }
+    const planned=planReturn({warId,day,groups,ids,positions,routes,edges})
     // Validate every route before mutating any group.
     this.#events.add(eventId);c.ended=true;c.status='returning'
     for(const p of planned){

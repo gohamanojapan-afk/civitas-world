@@ -8,12 +8,13 @@ export class WarReservationYear {
   #population; #reservations; #territory; #adjacency; #order; #cursor=0; #started=new Set(); #known=new Set(); #year
   constructor({population,reservations,territory,adjacency}){
     check(reservations instanceof WarReservationLedger,'reservation ledger required')
-    check(JSON.stringify(reservations.snapshot().population)===JSON.stringify(population.snapshot()),'population mismatch')
+    check(reservations.usesPopulation(population),'population mismatch')
     this.#population=population;this.#reservations=reservations
     this.#territory=new WarTerritoryLedger(territory.snapshot());this.#adjacency=structuredClone(adjacency)
     this.#year=population.year;this.#order=this.#validator().order()
     for(const b of reservations.snapshot().bindings)this.#known.add(b.warId)
   }
+  usesLedgers(population,reservations){return this.#population===population&&this.#reservations===reservations}
   #validator(){
     return new WarPriorityLedger({territory:this.#territory,population:this.#population,adjacency:this.#adjacency,
       capacities:this.#territory.snapshot().tiles.map(({id:tile})=>({tile,available:this.#population.productionPopulation(tile)}))})

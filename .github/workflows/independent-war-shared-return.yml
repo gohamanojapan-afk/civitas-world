@@ -1,0 +1,31 @@
+name: Independent WAR shared return T2
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-shared-return/**'
+      - '.github/workflows/independent-war-shared-return.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          timeout 2s node scripts/test-independent-war-shared-return.mjs > /tmp/t2.json
+          cmp evaluation/independent-war-shared-return/result.json /tmp/t2.json
+          timeout 2s node scripts/test-independent-war-shared-return.mjs > /tmp/t2-repeat.json
+          cmp /tmp/t2.json /tmp/t2-repeat.json
+          for f in reservation reservation-year return-sync population reservation-v2; do
+            result=result
+            case "$f" in reservation|reservation-year) result=expected;; esac
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/t2-$f.json
+            cmp evaluation/independent-war-$f/$result.json /tmp/t2-$f.json
+          done

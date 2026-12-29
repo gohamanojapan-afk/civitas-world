@@ -1047,6 +1047,24 @@
       ],
       "scope": "Four V2 fixtures, sixteen regressions, population and live reservation residuals zero.",
       "limits": "Conditional pass; R2 cannot accept unrelated new live group without roster rebinding; full gate blocked."
+    },
+    {
+      "id": "WAR-07h-T2-SHARED-RETURN",
+      "title": "WAR-07h T2 共通名簿帰還接続",
+      "tags": "人口 予約 帰還 部隊名簿 年度",
+      "models": [
+        "codex/src/independent-war-reservation.mjs",
+        "codex/src/independent-war-reservation-year.mjs",
+        "codex/src/independent-war-return-sync.mjs",
+        "codex/src/independent-war-shared-return.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-shared-return/result.json"
+      ],
+      "runs": [],
+      "scope": "V1 five fixtures, three residuals zero, five existing deterministic regressions identical.",
+      "limits": "Fresh annual connection only; T3 V2 pending; no full application integration."
     }
   ],
   "inspectedExports": [
@@ -1487,23 +1505,31 @@
     },
     {
       "path": "codex/src/independent-war-return-sync.mjs",
-      "blob": "afbce2041bd1a71fd4a30fa0fc09d36eabdb880c",
+      "blob": "7ca68a0944daef54ed8fc8a5b671afdc97989752",
       "exports": [
+        "planReturn",
         "WarReturnSync"
       ]
     },
     {
       "path": "codex/src/independent-war-reservation.mjs",
-      "blob": "299b9e175f00fea59ed3f690ce66b40d516ce9df",
+      "blob": "3fe66e5e54f4daacd7d79a86a753101925e0369e",
       "exports": [
         "WarReservationLedger"
       ]
     },
     {
       "path": "codex/src/independent-war-reservation-year.mjs",
-      "blob": "96734cdc327eca224ee9dd808c1cfdc031fc8742",
+      "blob": "9cd4b36ad3967ab3cac8e3748653b26d96667fbb",
       "exports": [
         "WarReservationYear"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-shared-return.mjs",
+      "blob": "300b5cb4e33a6a7c2d975f95a7fb09429613566a",
+      "exports": [
+        "WarSharedReturn"
       ]
     }
   ],
@@ -2441,6 +2467,7 @@
       "scripts/test-independent-war-reservation-year.mjs",
       "scripts/test-independent-war-reservation.mjs",
       "scripts/test-independent-war-return-sync.mjs",
+      "scripts/test-independent-war-shared-return.mjs",
       "scripts/test-independent-war-territory.mjs",
       "scripts/test-independent-war-year.mjs",
       "scripts/test-integrated-geography-reference.mjs",
@@ -2665,6 +2692,7 @@
       ".github/workflows/independent-war-reservation-year.yml",
       ".github/workflows/independent-war-reservation.yml",
       ".github/workflows/independent-war-return-sync.yml",
+      ".github/workflows/independent-war-shared-return.yml",
       ".github/workflows/independent-war-territory.yml",
       ".github/workflows/independent-war-year.yml",
       ".github/workflows/informal-commerce.yml",
@@ -3131,6 +3159,8 @@
       "evaluation/independent-war-return-sync/result.json",
       "evaluation/independent-war-sensitivity/README.md",
       "evaluation/independent-war-sensitivity/local-result.json",
+      "evaluation/independent-war-shared-return/README.md",
+      "evaluation/independent-war-shared-return/result.json",
       "evaluation/independent-war-territory/README.md",
       "evaluation/independent-war-territory/result.json",
       "evaluation/independent-war-year/README.md",
@@ -3228,6 +3258,7 @@
       "codex/src/independent-war-continuation.mjs",
       "codex/src/independent-war-pause.mjs",
       "codex/src/independent-war-priority.mjs",
+      "codex/src/independent-war-shared-return.mjs",
       "codex/src/independent-war-territory.mjs",
       "codex/src/independent-war-year.mjs",
       "codex/src/industrial-transition-laws.mjs",

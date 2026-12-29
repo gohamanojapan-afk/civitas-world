@@ -26,6 +26,7 @@ export class WarReservationLedger {
     }
     return {population,locks}
   }
+  usesPopulation(population){return this.#population===population}
   reservationOwner(origin){
     this.#population.productionPopulation(origin)
     return this.#view().locks.get(origin)??null

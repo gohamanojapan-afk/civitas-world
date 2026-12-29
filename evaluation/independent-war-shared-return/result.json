@@ -1,0 +1,36 @@
+{
+  "stage": "WAR-07h-T2",
+  "policy": "V1",
+  "scenarios": [
+    {
+      "name": "new-campaign-does-not-block-existing-returns",
+      "oldCompleted": true,
+      "newUnchanged": true
+    },
+    {
+      "name": "annual-boundary-precedes-arrival",
+      "year": 1,
+      "staleLockResurrected": false
+    },
+    {
+      "name": "same-origin-last-group-release",
+      "civilianA": 96
+    },
+    {
+      "name": "rejections-atomic-and-identity",
+      "duplicateEvent": true,
+      "wrongRoute": true,
+      "unbound": true,
+      "equalSeparateLedger": true,
+      "afterEndAddition": true
+    },
+    {
+      "name": "annual-history-and-postwar-gate",
+      "historyPreserved": true,
+      "realignmentAfterReturn": true
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxReservationResidual": 0,
+  "maxBindingResidual": 0
+}
