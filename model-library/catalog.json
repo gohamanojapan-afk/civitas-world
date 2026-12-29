@@ -662,9 +662,33 @@
         "evaluation/independent-war-line/run.mjs",
         "evaluation/independent-war-line/render.mjs"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52482669181,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "91fb2ad277ed9e0f1dc9739eef3dd9527609f8b2",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52482669181"
+        }
+      ],
       "scope": "41 deterministic fictional game conditions, 82 runs; direct existing model reuse; separate from calibration.",
-      "limits": "Local verified; CI pending; no coefficient adoption, production integration or holdout use."
+      "limits": "CI and Pages verified; no coefficient adoption, production integration or holdout use."
+    },
+    {
+      "id": "WAR-03b-RANDOM-01",
+      "title": "独立乱数教師・検定セット",
+      "tags": "war journey random training holdout 仮想ゲーム 教師 検定 乱数",
+      "models": [
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-random/conditions.mjs",
+        "evaluation/independent-war-random/run.mjs"
+      ],
+      "runs": [],
+      "scope": "2000 seeded fictional game fixtures; 1000 train executed, 1000 holdout input only.",
+      "limits": "Local verified; CI pending; no calibration or production integration."
     }
   ],
   "inspectedExports": [
@@ -1510,6 +1534,8 @@
       "evaluation/independent-war-distance/run.mjs",
       "evaluation/independent-war-line/render.mjs",
       "evaluation/independent-war-line/run.mjs",
+      "evaluation/independent-war-random/conditions.mjs",
+      "evaluation/independent-war-random/run.mjs",
       "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
       "evaluation/rain-road/physarum.mjs"
@@ -2599,6 +2625,10 @@
       "evaluation/independent-war-journey/local-result.json",
       "evaluation/independent-war-line/README.md",
       "evaluation/independent-war-line/result.json",
+      "evaluation/independent-war-random/README.md",
+      "evaluation/independent-war-random/holdout-conditions.json",
+      "evaluation/independent-war-random/train-conditions.json",
+      "evaluation/independent-war-random/train-result.json",
       "evaluation/independent-war-sensitivity/README.md",
       "evaluation/independent-war-sensitivity/local-result.json",
       "evaluation/nile-sahara-control-v1/README.md",

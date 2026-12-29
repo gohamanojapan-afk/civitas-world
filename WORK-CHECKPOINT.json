@@ -24341,7 +24341,7 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "Review LINE-01 results; then revise WAR-03b-4 target around 70%, fixed potential ratio boundary 1; holdout not until card 5",
+    "next": "WAR-03b: establish candidate comparison contract on RANDOM-01 training data only; freeze before holdout; original card 4 not completed",
     "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–41",
     "priorCi": [
       52444291289,
@@ -24356,7 +24356,7 @@
     "localChecks": 25814,
     "completedCiVerifiedCards": 6,
     "calibrationPlan": {
-      "status": "authorized; card 3 CI and Pages verified; card 4 paused for user-directed line study",
+      "status": "card 3 CI verified; card 4 paused for user-directed independent data generation",
       "sourceCommit": "a0a9e9151f6a7a3fe11f0f31fab623151427b9db",
       "targetAttackWinRate": 0.7,
       "targetScope": "fictional game scenarios, not empirical probability",
@@ -24425,7 +24425,7 @@
     },
     "lineStudy": {
       "id": "WAR-03b-LINE-01",
-      "status": "local verified; CI and Pages pending",
+      "status": "CI and Pages verified",
       "sourceCommit": "30c2c56b2f49faf00b946b2334fff9f4bc01881d",
       "conditionCount": 41,
       "runs": 82,
@@ -24443,7 +24443,38 @@
       "holdoutRuns": 0,
       "k": 0.1,
       "SM": 0.5,
-      "daysPerTile": 4
+      "daysPerTile": 4,
+      "ci": [
+        52482669181,
+        52482669206,
+        52482666868
+      ]
+    },
+    "randomStudy": {
+      "id": "WAR-03b-RANDOM-01",
+      "status": "local tested; CI and Pages pending",
+      "sourceCommit": "91fb2ad277ed9e0f1dc9739eef3dd9527609f8b2",
+      "trainCount": 1000,
+      "holdoutCount": 1000,
+      "trainRuns": 2000,
+      "holdoutRuns": 0,
+      "checks": 295000,
+      "counts": {
+        "A": 155,
+        "D": 845,
+        "undecided": 0
+      },
+      "trainSeed": "civitas-war-random-train-v1",
+      "holdoutSeed": "civitas-war-random-holdout-v1",
+      "trainManifest": "evaluation/independent-war-random/train-conditions.json",
+      "holdoutManifest": "evaluation/independent-war-random/holdout-conditions.json",
+      "trainResult": "evaluation/independent-war-random/train-result.json",
+      "k": 0.025,
+      "SM": 0.5,
+      "daysPerTile": 4,
+      "maxPopulationResidual": 0,
+      "maxDayDifference": 1.336e-12,
+      "maxGroupLossDifference": 4.832e-12
     }
   }
 }

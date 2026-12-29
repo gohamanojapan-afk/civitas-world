@@ -8,6 +8,7 @@ on:
       - 'evaluation/independent-war-distance/**'
       - 'evaluation/independent-war-calibration/**'
       - 'evaluation/independent-war-line/**'
+      - 'evaluation/independent-war-random/**'
       - 'docs/independent-war-line.html'
       - 'engine/src/models/independent-war-journey.mjs'
       - 'scripts/test-independent-war-journey.mjs'
@@ -60,3 +61,10 @@ jobs:
         with:
           name: war-line
           path: /tmp/war-line.json
+      - run: |
+          timeout 4s node evaluation/independent-war-random/conditions.mjs
+          timeout 60s node evaluation/independent-war-random/run.mjs --check > /tmp/war-random-train.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war-random-train
+          path: /tmp/war-random-train.json
