@@ -1,0 +1,28 @@
+name: Independent WAR territory ledger
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-territory.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'engine/src/models/sm11.mjs'
+      - 'engine/src/models/sm01.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'engine/src/models/independent-war-population.mjs'
+      - 'scripts/test-independent-war-territory.mjs'
+      - 'evaluation/independent-war-territory/**'
+      - '.github/workflows/independent-war-territory.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 2s node scripts/test-independent-war-territory.mjs > /tmp/war-territory.json
+          cmp evaluation/independent-war-territory/result.json /tmp/war-territory.json
+          node --test codex/tests/sovereignty.test.mjs

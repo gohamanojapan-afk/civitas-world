@@ -1,0 +1,57 @@
+{
+  "checks": 1451,
+  "validForests": 125,
+  "rejectedCycles": 131,
+  "tileResidual": 0,
+  "populationResidual": 0,
+  "final": {
+    "polities": [
+      {
+        "id": "A",
+        "overlord": null
+      },
+      {
+        "id": "B",
+        "overlord": "E"
+      },
+      {
+        "id": "C",
+        "overlord": "B"
+      },
+      {
+        "id": "D",
+        "overlord": "C"
+      },
+      {
+        "id": "E",
+        "overlord": "A"
+      }
+    ],
+    "tiles": [
+      {
+        "id": "a",
+        "owner": "A"
+      },
+      {
+        "id": "b",
+        "owner": "B"
+      },
+      {
+        "id": "c",
+        "owner": "A"
+      },
+      {
+        "id": "d",
+        "owner": "D"
+      },
+      {
+        "id": "e",
+        "owner": "E"
+      },
+      {
+        "id": "f",
+        "owner": "C"
+      }
+    ]
+  }
+}

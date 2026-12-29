@@ -725,9 +725,31 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52508041603,
+          "name": "Independent WAR population ledger",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "1a8a477bed5cdb8680edc1926b4e264f8f948efd",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52508041603"
+        }
+      ],
       "scope": "Continuous fictional population ledger, fixed departure SM, explicit population transfers and year boundary; 213 local checks, residual 0.",
-      "limits": "No recruitment policy, natural population rule, event scheduling, routing, persisted reload or production integration; CI pending."
+      "limits": "No recruitment policy, natural population rule, event scheduling, routing, persisted reload or production integration; Dedicated CI passed; broad regression pending at review."
+    },
+    {
+      "id": "WAR-07a-TERRITORY",
+      "title": "WAR-07a 独立階層・直轄台帳",
+      "tags": "宗主国 従属 直轄 所有権 階層 territory tributary hierarchy sovereignty",
+      "models": [
+        "codex/src/independent-war-territory.mjs",
+        "codex/src/sovereignty.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Fictional single-direct-parent hierarchy and direct tile ownership; existing nested membership validator reused. 1451 local checks.",
+      "limits": "Provisional acyclic invariant; external decisions only, no war or tribute scheduler, no production integration. CI pending."
     }
   ],
   "inspectedExports": [
@@ -1112,6 +1134,13 @@
       "blob": "7da29db42c14a4d772df91f0fbcf8e3eeb1a4d7a",
       "exports": [
         "WarPopulationLedger"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-territory.mjs",
+      "blob": "b619d07cf7e05f06c02366776493ce1e8306029d",
+      "exports": [
+        "WarTerritoryLedger"
       ]
     }
   ],
@@ -2034,6 +2063,7 @@
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
       "scripts/test-independent-war-population.mjs",
+      "scripts/test-independent-war-territory.mjs",
       "scripts/test-integrated-geography-reference.mjs",
       "scripts/test-lipid-oxidation.mjs",
       "scripts/test-merchant-full-world.mjs",
@@ -2245,6 +2275,7 @@
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-interval.yml",
       ".github/workflows/independent-war-population.yml",
+      ".github/workflows/independent-war-territory.yml",
       ".github/workflows/informal-commerce.yml",
       ".github/workflows/lipid-oxidation.yml",
       ".github/workflows/local-boundary-movement.yml",
@@ -2687,6 +2718,8 @@
       "evaluation/independent-war-random/train-result.json",
       "evaluation/independent-war-sensitivity/README.md",
       "evaluation/independent-war-sensitivity/local-result.json",
+      "evaluation/independent-war-territory/README.md",
+      "evaluation/independent-war-territory/result.json",
       "evaluation/nile-sahara-control-v1/README.md",
       "evaluation/nile-sahara-control-v1/summary.json",
       "evaluation/nile-sahara-control-v1/tile-years.csv",
@@ -2776,6 +2809,7 @@
       "codex/src/ideology-transition-laws.mjs",
       "codex/src/imperial-reform.mjs",
       "codex/src/independence-laws.mjs",
+      "codex/src/independent-war-territory.mjs",
       "codex/src/industrial-transition-laws.mjs",
       "codex/src/inheritance-laws.mjs",
       "codex/src/integration-dynasty.mjs",
