@@ -24341,7 +24341,7 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "WAR-03b-4 after successful CI; check existing threshold contract; no additional threshold search if target already met; holdout not until card 5",
+    "next": "Review LINE-01 results; then revise WAR-03b-4 target around 70%, fixed potential ratio boundary 1; holdout not until card 5",
     "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–41",
     "priorCi": [
       52444291289,
@@ -24356,7 +24356,7 @@
     "localChecks": 25814,
     "completedCiVerifiedCards": 6,
     "calibrationPlan": {
-      "status": "authorized; card 3 locally tested; CI pending; candidates indistinguishable",
+      "status": "authorized; card 3 CI and Pages verified; card 4 paused for user-directed line study",
       "sourceCommit": "a0a9e9151f6a7a3fe11f0f31fab623151427b9db",
       "targetAttackWinRate": 0.7,
       "targetScope": "fictional game scenarios, not empirical probability",
@@ -24377,7 +24377,7 @@
         {
           "id": "WAR-03b-3",
           "title": "距離減衰候補比較",
-          "status": "local tested; CI pending; no identifiability"
+          "status": "CI and Pages verified; no identifiability"
         },
         {
           "id": "WAR-03b-4",
@@ -24396,17 +24396,17 @@
         }
       ],
       "priorCi": [
-        52466910712,
-        52451036763,
-        52451036719,
-        52451036678,
-        52451036664,
-        52451036720,
-        52451035111
+        52481351795,
+        52471253889,
+        52471253863,
+        52471254001,
+        52471253958,
+        52471254051,
+        52471251124
       ],
       "candidateAdoption": "not authorized",
       "implementationAuthorized": true,
-      "completedCiVerifiedCards": 2,
+      "completedCiVerifiedCards": 3,
       "conditionManifest": "evaluation/independent-war-calibration/conditions.json",
       "localChecks": 1443,
       "conditionCount": 540,
@@ -24420,7 +24420,30 @@
       "candidateComparison": "evaluation/independent-war-calibration/candidate-comparison.json",
       "candidateCount": 6,
       "candidateComparisonKernelRuns": 0,
-      "candidatePredictionsIdentical": true
+      "candidatePredictionsIdentical": true,
+      "targetRule": "around 0.7, not minimum; tolerance pending decision; fixed potential ratio boundary 1"
+    },
+    "lineStudy": {
+      "id": "WAR-03b-LINE-01",
+      "status": "local verified; CI and Pages pending",
+      "sourceCommit": "30c2c56b2f49faf00b946b2334fff9f4bc01881d",
+      "conditionCount": 41,
+      "runs": 82,
+      "checks": 12013,
+      "counts": {
+        "A": 26,
+        "D": 15,
+        "undecided": 0
+      },
+      "maxPopulationResidual": 0,
+      "maxDayDifference": 4.806e-11,
+      "maxGroupLossDifference": 2.63e-10,
+      "result": "evaluation/independent-war-line/result.json",
+      "page": "docs/independent-war-line.html",
+      "holdoutRuns": 0,
+      "k": 0.1,
+      "SM": 0.5,
+      "daysPerTile": 4
     }
   }
 }

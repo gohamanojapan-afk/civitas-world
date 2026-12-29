@@ -7,6 +7,8 @@ on:
       - 'evaluation/independent-war-sensitivity/**'
       - 'evaluation/independent-war-distance/**'
       - 'evaluation/independent-war-calibration/**'
+      - 'evaluation/independent-war-line/**'
+      - 'docs/independent-war-line.html'
       - 'engine/src/models/independent-war-journey.mjs'
       - 'scripts/test-independent-war-journey.mjs'
       - 'evaluation/dawn-parameter-lab-v1/real-lateral-links.json'
@@ -50,3 +52,11 @@ jobs:
         with:
           name: war-candidates
           path: /tmp/war-candidates.json
+      - run: |
+          timeout 20s node evaluation/independent-war-line/run.mjs --check > /tmp/war-line.json
+          node evaluation/independent-war-line/render.mjs > /tmp/war-line.html
+          cmp docs/independent-war-line.html /tmp/war-line.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war-line
+          path: /tmp/war-line.json

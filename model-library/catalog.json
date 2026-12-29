@@ -638,10 +638,33 @@
           "conclusion": "success",
           "head_sha": "a0a9e9151f6a7a3fe11f0f31fab623151427b9db",
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52451036720"
+        },
+        {
+          "id": 52471254051,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "30c2c56b2f49faf00b946b2334fff9f4bc01881d",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52471254051"
         }
       ],
       "scope": "540 frozen fictional fixtures, 360 calibration outcomes and six offline candidates; all candidate classifications identical; 180 holdout unexecuted.",
-      "limits": "No chosen coefficients or production integration; outcome CI passed; comparison CI pending."
+      "limits": "No chosen coefficients or production integration; card 3 outcome/comparison CI passed; holdout unexecuted."
+    },
+    {
+      "id": "WAR-03b-LINE-01",
+      "title": "仮想直線22部隊の独立比較",
+      "tags": "war journey line fixture 独立 直線 仮想ゲーム",
+      "models": [
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-line/run.mjs",
+        "evaluation/independent-war-line/render.mjs"
+      ],
+      "runs": [],
+      "scope": "41 deterministic fictional game conditions, 82 runs; direct existing model reuse; separate from calibration.",
+      "limits": "Local verified; CI pending; no coefficient adoption, production integration or holdout use."
     }
   ],
   "inspectedExports": [
@@ -1485,6 +1508,8 @@
       "evaluation/independent-war-calibration/conditions.mjs",
       "evaluation/independent-war-calibration/run-calibration.mjs",
       "evaluation/independent-war-distance/run.mjs",
+      "evaluation/independent-war-line/render.mjs",
+      "evaluation/independent-war-line/run.mjs",
       "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
       "evaluation/rain-road/physarum.mjs"
@@ -2572,6 +2597,8 @@
       "evaluation/independent-war-interval/local-result.json",
       "evaluation/independent-war-journey/README.md",
       "evaluation/independent-war-journey/local-result.json",
+      "evaluation/independent-war-line/README.md",
+      "evaluation/independent-war-line/result.json",
       "evaluation/independent-war-sensitivity/README.md",
       "evaluation/independent-war-sensitivity/local-result.json",
       "evaluation/nile-sahara-control-v1/README.md",
