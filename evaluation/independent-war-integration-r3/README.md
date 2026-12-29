@@ -1,0 +1,16 @@
+# WAR-07h R3 — independent V2 revalidation
+2026-12-29 JST; base b226768ce4c5f101e14cce41dbab7e587ca8b50c.
+Only tests, evidence, CI and records; no existing model or test edits.
+Pre-run budget: each deterministic test 1 s / diagnose 1.5 s / stop 2 s;
+legacy kernel tests 10/15/20 s each; CI 2 min. Four representative linked fixtures.
+Confirmed outcomes, positions, routes, distances, additional population/SM and diplomatic responses are synthetic game inputs, not inferred decisions. Check per-origin population and reservation balances and fixed SM.
+
+## Observed results
+- Cross-year occupation/pause: year 1 precedes evaluation; separate extra group at origin, fixed SM, score 35; child realm expands region to b,c,d, root acceptance adds e and ends campaign. Supplied ownership rebind preserves direct titles and D→C. Scheduled returns 367/369/371; civilian a=96, c=96, x=100. New-year priority rejects early allocation, accepts after a returns while x is away; its reservation survives old campaign closure.
+- Explicit ceasefire option → confirmed ceasefire → complete real returns → realignment: rejected before all returns; only direct parent changes, no second death/debit; annual ancestor restriction persists.
+- Same-year partial release gap reproduced: effective lock at a releases day 56, old priority still rejects new reservation until all return day 58. No state change on rejection.
+- Return spanning annual boundary: annual rollover before arrival on day 365; guard home day 363, main day 365, support day 367. Old 07f snapshot carries stale c lock at boundary and retains x lock even after final return, although R2 effective locks clear. Distinguish successful event/arithmetic checks from unresolved authoritative reservation handoff.
+- Max population and capacity residuals 0 in all R3 fixtures; deterministic replay byte identical. Local Node 24 R3 0.290 s; all ten previous deterministic result files byte identical. Legacy interval 62, groups 98, journey 123 checks (max population residual 1.137e-13); sovereignty 8/8; all within declared budgets. 53 local input files (source, tests, evidence) matched base GitHub blobs before run. Previous R2 commit CI all nine succeeded, including run 52532457794.
+
+## Decision and remaining work
+R3 test/revalidation complete locally; conditional independent integration only. L01 resolved within R1 explicit rollover/live roster contract; L02/L03 improved within R2 explicit end/route/return contract. Full V2 adoption remains blocked: same-year old priority only releases whole war; annual boundary can resurrect released origin locks, and subsequent starts require roster/ownership/priority rebinding. Review single authoritative reservation lifecycle and annual coordinator contract before further model work; no new model or automatic scheduler adopted here. External confirmed events/routes and simultaneous acceptance ordering, mixed-SM combat/synchronization, population production/economy/tribute, distance and resource integration remain deferred. No V3 or full-world integration/publication. Existing models, controls, evidence, CI and public game unchanged. Dedicated CI repeats new V2 + fourteen existing groups; gate status is not CI success.

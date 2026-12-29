@@ -942,9 +942,39 @@
         "engine/src/models/independent-war-journey.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52532457794,
+          "name": "Independent WAR return sync",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "b226768ce4c5f101e14cce41dbab7e587ca8b50c",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52532457794"
+        }
+      ],
       "scope": "Scheduled return using supplied travelled route and existing travel functions, authoritative population and effective carryover lock release, V1 four cases.",
-      "limits": "Externally confirmed route/end; same-year legacy release only whole campaign, new-year guarded priority; no autonomous scheduler or full V2; dedicated CI pending."
+      "limits": "Externally confirmed route/end; same-year legacy release only whole campaign, new-year guarded priority; no autonomous scheduler or full V2; dedicated CI success."
+    },
+    {
+      "id": "WAR-07h-R3-INTEGRATION",
+      "title": "WAR-07h R3 独立統合V2再検証",
+      "tags": "統合 保存 帰還 記録 年境界 予約 regression abstract game",
+      "models": [
+        "engine/src/models/independent-war-population.mjs",
+        "codex/src/independent-war-territory.mjs",
+        "codex/src/independent-war-priority.mjs",
+        "codex/src/independent-war-pause.mjs",
+        "codex/src/independent-war-continuation.mjs",
+        "codex/src/independent-war-affiliation.mjs",
+        "codex/src/independent-war-year.mjs",
+        "codex/src/independent-war-return-sync.mjs",
+        "codex/src/independent-war-pause-sync.mjs",
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Four linked V2 fixtures; 14 previous regression groups; population and capacity residuals zero; R1/R2 conditional pass.",
+      "limits": "Full gate blocked: same-year legacy lock, stale annual carryover, explicit event/ownership/roster rebind. No model changes, CI pending."
     }
   ],
   "inspectedExports": [
@@ -2311,6 +2341,7 @@
       "scripts/test-independent-war-affiliation.mjs",
       "scripts/test-independent-war-continuation.mjs",
       "scripts/test-independent-war-groups.mjs",
+      "scripts/test-independent-war-integration-r3.mjs",
       "scripts/test-independent-war-integration.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
@@ -2532,6 +2563,7 @@
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-affiliation.yml",
       ".github/workflows/independent-war-continuation.yml",
+      ".github/workflows/independent-war-integration-r3.yml",
       ".github/workflows/independent-war-integration.yml",
       ".github/workflows/independent-war-interval.yml",
       ".github/workflows/independent-war-pause-sync.yml",
@@ -2970,6 +3002,8 @@
       "evaluation/independent-war-distance/result.json",
       "evaluation/independent-war-groups/README.md",
       "evaluation/independent-war-groups/local-result.json",
+      "evaluation/independent-war-integration-r3/README.md",
+      "evaluation/independent-war-integration-r3/result.json",
       "evaluation/independent-war-integration/README.md",
       "evaluation/independent-war-integration/result.json",
       "evaluation/independent-war-interval/README.md",

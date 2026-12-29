@@ -1,0 +1,55 @@
+{
+  "stage": "WAR-07h-R3",
+  "policy": "V2",
+  "scenarios": [
+    {
+      "name": "year-crossing-affiliation-chain-return-and-new-priority",
+      "attack": 35,
+      "occupied": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "arrivalDays": [
+        367,
+        369,
+        371
+      ],
+      "civilianA": 96,
+      "civilianC": 96,
+      "civilianX": 100,
+      "newReservationSurvives": true
+    },
+    {
+      "name": "ceasefire-real-return-before-realignment",
+      "status": "realigned",
+      "civilianC": 96,
+      "lowerRelationPreserved": true
+    },
+    {
+      "name": "same-year-legacy-reservation-gap",
+      "effectiveReleasedAt": 56,
+      "legacyStartBlockedUntil": 58,
+      "reproduced": true
+    },
+    {
+      "name": "return-crosses-year-boundary",
+      "arrivalDays": [
+        363,
+        365,
+        367
+      ],
+      "boundaryBeforeArrival": true,
+      "staleAnnualLocksReproduced": true
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxCapacityResidual": 0,
+  "integrationGate": "conditional-independent-pass-full-gate-blocked",
+  "gaps": [
+    "same-year-legacy-reservation-release",
+    "next-boundary-stale-carryover-locks",
+    "external-event-provenance-and-rebinding"
+  ]
+}
