@@ -218,3 +218,6 @@ U: 外交潜在戦力の距離は移動日数ではなく何タイル離れて�
 |10|5.01%|0.00%|0.00%|0.00%|0.00%|
 
 全10工程完成0/10、独立小工程ローカル6/6、CI確認済5/6。新専用CI・索引・Pages確認後はユーザー判断待ち。固定整数距離の候補表は保存するが、正式値への採用は行わない。
+
+### 37a. CI/Pages確定（2026-12-29 JST）
+実装版 [fac5a0e](https://github.com/gohamanojapan-afk/civitas-world/commit/fac5a0e58bfac4db664073928c6bb56b1d4e5e86) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291330)・[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291484)・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444289235)・化学3件、全6成功。専用job 162234707747の距離実験/成果物upload成功（war-distance artifact 18112376773）、Pages build/deploy/report成功。独立カード6/6ローカル・CI済。WAR全10工程完成0/10、固定距離表は未採用。新規開発停止、ユーザー判断待ち。今回の追記は結果保存のみ。

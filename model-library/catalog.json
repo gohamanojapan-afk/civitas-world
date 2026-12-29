@@ -597,9 +597,18 @@
       "experiments": [
         "evaluation/independent-war-distance/run.mjs"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52444291330,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "fac5a0e58bfac4db664073928c6bb56b1d4e5e86",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291330"
+        }
+      ],
       "scope": "990 fictional conditions, 2070 runs, 25814 checks; conditional integer-distance table.",
-      "limits": "Time fraction is not combat strength; assumed coefficients, speed, scenario weighting; no adoption or empirical calibration; CI pending."
+      "limits": "Time fraction is not combat strength; assumed coefficients, speed, scenario weighting; no adoption or empirical calibration; implementation CI verified."
     }
   ],
   "inspectedExports": [

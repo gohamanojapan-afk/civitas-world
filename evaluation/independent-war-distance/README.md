@@ -40,3 +40,6 @@
 
 両表は兵力倍率や勝率そのものではない。距離0〜1の同値は主力距離1の置き方に由来。実参加割合は戦闘終結の内生変化を含む。保存JSONは55集計（範囲・参加有無・結果変化割合も含む）と990条件（rowFieldsで列定義、12桁丸め、損失差は援軍あり−なし、単位は人）を含む。CI成果物は丸め前の全条件。結果変化は対照と異なる勝敗/未決の割合で、実測確率ではない。再現: `node evaluation/independent-war-distance/run.mjs`。
 仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。 代表条件の分布・別速度・異質q・距離参照位置・10タイル超の外挿を保留。固定値確定や追加モデル開発なし。次はCI/Pages結果記録後に停止。
+
+## CI・公開確認
+実装版 [fac5a0e](https://github.com/gohamanojapan-afk/civitas-world/commit/fac5a0e58bfac4db664073928c6bb56b1d4e5e86) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291330)・[索引CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444291484)・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52444289235)・化学3件、全6成功。専用job 162234707747の距離実験/成果物upload成功（war-distance artifact 18112376773）、Pages build/deploy/report成功。独立カード6/6ローカル・CI済。WAR全10工程完成0/10、固定距離表は未採用。新規開発停止、ユーザー判断待ち。今回の追記は結果保存のみ。

@@ -24332,8 +24332,8 @@
     ]
   },
   "independentWarDesign20261229": {
-    "status": "WAR-04–06 independent cards 6/6 locally verified; new CI/Pages pending; no coefficient adoption",
-    "sourceCommit": "42578b803796c5419b4c31362488eacd538d3ad4",
+    "status": "All six independent cards locally and CI verified; deployment successful; awaiting user decision",
+    "sourceCommit": "fac5a0e58bfac4db664073928c6bb56b1d4e5e86",
     "record": "roadmap-history/2026-12-29-independent-war-design.md",
     "scope": "independent WAR-04–06 only; all other tracks unchanged",
     "stage": "WAR-03b conditional evidence; WAR-04–06 independent prototype",
@@ -24341,19 +24341,19 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "verify new dedicated CI, model library and Pages; record results; stop pending user decision; no coefficient adoption or WAR-07",
+    "next": "STOP: user decision on conditional table and subsequent design; no coefficient adoption or WAR-07 without approval",
     "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–37",
     "priorCi": [
-      52443277736,
-      52443277750,
-      52443277728,
-      52443277786,
-      52443277757,
-      52443275641
+      52444291289,
+      52444291330,
+      52444291331,
+      52444291424,
+      52444291484,
+      52444289235
     ],
     "completedLocalImplementationCards": 6,
     "localExperiment": "evaluation/independent-war-distance/README.md",
     "localChecks": 25814,
-    "completedCiVerifiedCards": 5
+    "completedCiVerifiedCards": 6
   }
 }
