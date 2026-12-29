@@ -1,0 +1,8 @@
+{
+  "checks": 2938,
+  "adjacencySubsets": 64,
+  "maxReservationResidual": 0,
+  "populationResidual": 0,
+  "territoryUnchanged": true,
+  "populationUnchanged": true
+}

@@ -736,7 +736,7 @@
         }
       ],
       "scope": "Continuous fictional population ledger, fixed departure SM, explicit population transfers and year boundary; 213 local checks, residual 0.",
-      "limits": "No recruitment policy, natural population rule, event scheduling, routing, persisted reload or production integration; Dedicated CI passed; broad regression pending at review."
+      "limits": "No recruitment policy, natural population rule, event scheduling, routing, persisted reload or production integration; Dedicated CI passed; broad regression passed at review."
     },
     {
       "id": "WAR-07a-TERRITORY",
@@ -747,9 +747,32 @@
         "codex/src/sovereignty.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52509162012,
+          "name": "Independent WAR territory ledger",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "1309489ec6ba281a7338a3e3b1ebfbde2255b7de",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52509162012"
+        }
+      ],
       "scope": "Fictional single-direct-parent hierarchy and direct tile ownership; existing nested membership validator reused. 1451 local checks.",
-      "limits": "Provisional acyclic invariant; external decisions only, no war or tribute scheduler, no production integration. CI pending."
+      "limits": "Provisional acyclic invariant; external decisions only, no war or tribute scheduler, no production integration. Dedicated and broad CI passed."
+    },
+    {
+      "id": "WAR-07b-PRIORITY",
+      "title": "WAR-07b 独立貢納順序・開戦制限",
+      "tags": "貢納 順序 年内 階層 予約 二重計上 tribute priority reservation ledger",
+      "models": [
+        "codex/src/independent-war-priority.mjs",
+        "codex/src/independent-war-territory.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Fictional annual hierarchy scheduling and exclusive settlement reservations; 2938 local checks, residual zero.",
+      "limits": "Frozen annual snapshot, provisional same-depth ID ordering and internal conflicts deferred; no actual mobilization or diplomacy decision, no year rollover integration, CI pending."
     }
   ],
   "inspectedExports": [
@@ -1141,6 +1164,13 @@
       "blob": "b619d07cf7e05f06c02366776493ce1e8306029d",
       "exports": [
         "WarTerritoryLedger"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-priority.mjs",
+      "blob": "476d404ea8ac1abda60def168ca172da86370b60",
+      "exports": [
+        "WarPriorityLedger"
       ]
     }
   ],
@@ -2063,6 +2093,7 @@
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
       "scripts/test-independent-war-population.mjs",
+      "scripts/test-independent-war-priority.mjs",
       "scripts/test-independent-war-territory.mjs",
       "scripts/test-integrated-geography-reference.mjs",
       "scripts/test-lipid-oxidation.mjs",
@@ -2275,6 +2306,7 @@
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-interval.yml",
       ".github/workflows/independent-war-population.yml",
+      ".github/workflows/independent-war-priority.yml",
       ".github/workflows/independent-war-territory.yml",
       ".github/workflows/informal-commerce.yml",
       ".github/workflows/lipid-oxidation.yml",
@@ -2709,6 +2741,8 @@
       "evaluation/independent-war-line/result.json",
       "evaluation/independent-war-population/README.md",
       "evaluation/independent-war-population/result.json",
+      "evaluation/independent-war-priority/README.md",
+      "evaluation/independent-war-priority/result.json",
       "evaluation/independent-war-random/README.md",
       "evaluation/independent-war-random/fixed-candidate.json",
       "evaluation/independent-war-random/fixed-evaluation.json",
@@ -2809,6 +2843,7 @@
       "codex/src/ideology-transition-laws.mjs",
       "codex/src/imperial-reform.mjs",
       "codex/src/independence-laws.mjs",
+      "codex/src/independent-war-priority.mjs",
       "codex/src/independent-war-territory.mjs",
       "codex/src/industrial-transition-laws.mjs",
       "codex/src/inheritance-laws.mjs",
