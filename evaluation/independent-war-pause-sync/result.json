@@ -1,0 +1,28 @@
+{
+  "stage": "WAR-07h-R1",
+  "policy": "V1",
+  "scenarios": [
+    {
+      "name": "live-population-without-rollover",
+      "score": 32,
+      "year": 0
+    },
+    {
+      "name": "cross-year-new-group",
+      "year": 1,
+      "score": 35,
+      "civilian": 52
+    },
+    {
+      "name": "exact-year-pause-end",
+      "year": 1,
+      "score": 35
+    },
+    {
+      "name": "reject-invalid-events",
+      "year": 1,
+      "unchangedAfterRejection": true
+    }
+  ],
+  "maxPopulationResidual": 0
+}

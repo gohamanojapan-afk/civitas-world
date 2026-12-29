@@ -891,9 +891,34 @@
         "codex/src/independent-war-year.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52528822190,
+          "name": "Independent WAR integration",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "4c7bd031f86c736b22f78dee541f815e5f8d03a0",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52528822190"
+        }
+      ],
       "scope": "V2 four chained fixtures, existing ledger/kernel/sovereignty regressions, zero population and capacity residuals.",
-      "limits": "Test-side event inputs/rebind; no automatic scheduler; gate blocked by L01–03, CI pending, no V3."
+      "limits": "Test-side event inputs/rebind; no automatic scheduler; gate blocked by L01–03, dedicated CI success, no V3."
+    },
+    {
+      "id": "WAR-07h-R1-PAUSE-SYNC",
+      "title": "WAR-07h R1 共通部隊台帳・年越し同期",
+      "tags": "独立接続 年境界 台帳 停戦 同期 abstract game pause sync",
+      "models": [
+        "codex/src/independent-war-pause-sync.mjs",
+        "codex/src/independent-war-pause.mjs",
+        "codex/src/independent-war-year.mjs",
+        "codex/src/independent-war-continuation.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Live authoritative population and pause position connector; V1 four fixtures, zero population residual.",
+      "limits": "Single pause, one rollover, explicit external recruitment and event inputs, added group holds at origin as provisional convention; R2 locks/return and R3 V2 pending."
     }
   ],
   "inspectedExports": [
@@ -1324,10 +1349,18 @@
       "exports": [
         "WarYearBoundary"
       ]
+    },
+    {
+      "path": "codex/src/independent-war-pause-sync.mjs",
+      "blob": "340fe9454bdaa18fb2dbb63469a153d3595896b2",
+      "exports": [
+        "WarPauseSync"
+      ]
     }
   ],
   "inventory": {
     "model": [
+      "codex/src/independent-war-pause-sync.mjs",
       "engine/src/models/configured-agriculture.mjs",
       "engine/src/models/configured-conflict.mjs",
       "engine/src/models/configured-culture.mjs",
@@ -2247,6 +2280,7 @@
       "scripts/test-independent-war-integration.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
+      "scripts/test-independent-war-pause-sync.mjs",
       "scripts/test-independent-war-pause.mjs",
       "scripts/test-independent-war-population.mjs",
       "scripts/test-independent-war-priority.mjs",
@@ -2465,6 +2499,7 @@
       ".github/workflows/independent-war-continuation.yml",
       ".github/workflows/independent-war-integration.yml",
       ".github/workflows/independent-war-interval.yml",
+      ".github/workflows/independent-war-pause-sync.yml",
       ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
       ".github/workflows/independent-war-priority.yml",
@@ -2907,6 +2942,8 @@
       "evaluation/independent-war-journey/local-result.json",
       "evaluation/independent-war-line/README.md",
       "evaluation/independent-war-line/result.json",
+      "evaluation/independent-war-pause-sync/README.md",
+      "evaluation/independent-war-pause-sync/result.json",
       "evaluation/independent-war-pause/README.md",
       "evaluation/independent-war-pause/result.json",
       "evaluation/independent-war-population/README.md",

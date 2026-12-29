@@ -1,0 +1,37 @@
+name: Independent WAR pause sync
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'engine/src/models/independent-war-population.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'evaluation/independent-war-random/fixed-candidate.json'
+      - 'scripts/test-independent-war-pause-sync.mjs'
+      - 'scripts/test-independent-war-population.mjs'
+      - 'scripts/test-independent-war-pause.mjs'
+      - 'scripts/test-independent-war-continuation.mjs'
+      - 'scripts/test-independent-war-year.mjs'
+      - 'evaluation/independent-war-pause-sync/**'
+      - 'evaluation/independent-war-population/result.json'
+      - 'evaluation/independent-war-pause/result.json'
+      - 'evaluation/independent-war-continuation/result.json'
+      - 'evaluation/independent-war-year/result.json'
+      - '.github/workflows/independent-war-pause-sync.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          for f in pause-sync population pause continuation year; do
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/war-$f.json
+            cmp evaluation/independent-war-$f/result.json /tmp/war-$f.json
+          done
