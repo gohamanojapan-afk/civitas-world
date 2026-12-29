@@ -793,9 +793,33 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52512252224,
+          "name": "Independent WAR pause",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f285fb00771e4664197ad08e1dfd3e8ba43247da",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52512252224"
+        }
+      ],
       "scope": "Fictional game confirmed battle outcome and four-day pause, 72 fixtures, 8659 local checks and zero population residual.",
-      "limits": "Explicit caller-supplied positions and result, provisional center normalization at end, no actual return/population updates or year scheduler, CI pending."
+      "limits": "Explicit caller-supplied positions and result, provisional center normalization at end, no actual return/population updates or year scheduler, Dedicated CI passed."
+    },
+    {
+      "id": "WAR-07d-CONTINUATION",
+      "title": "WAR-07d 独立継戦評価",
+      "tags": "継戦 評価 固定SM 4日停戦 abstract game continuation",
+      "models": [
+        "codex/src/independent-war-continuation.mjs",
+        "codex/src/independent-war-pause.mjs",
+        "codex/src/independent-war-territory.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Read-only fictional game tile evaluation, frozen WAR-03b parameters; 150 scenarios 1978 checks, zero population residual.",
+      "limits": "Explicit caller supplied candidate eligibility, distance, side and civilian score; excludes returning groups; no event execution, no integration; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1201,6 +1225,15 @@
       "blob": "d72d9efa022ea7ade96301223553abfdd4778a6a",
       "exports": [
         "beginWarPause"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-continuation.mjs",
+      "blob": "f5ff1a13a865eee6b949e4ee95415184f6524d48",
+      "exports": [
+        "continuationWeight",
+        "evaluateContinuation",
+        "resolveContinuation"
       ]
     }
   ],
@@ -2119,6 +2152,7 @@
       "scripts/test-geography-model-inputs.mjs",
       "scripts/test-geography-reference.mjs",
       "scripts/test-glutamate-oxidation.mjs",
+      "scripts/test-independent-war-continuation.mjs",
       "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-interval.mjs",
       "scripts/test-independent-war-journey.mjs",
@@ -2335,6 +2369,7 @@
       ".github/workflows/ideal-region-aquatic.yml",
       ".github/workflows/ideal-region-primary.yml",
       ".github/workflows/ideal-region-transport.yml",
+      ".github/workflows/independent-war-continuation.yml",
       ".github/workflows/independent-war-interval.yml",
       ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
@@ -2761,6 +2796,8 @@
       "evaluation/independent-war-calibration/calibration-result.json",
       "evaluation/independent-war-calibration/candidate-comparison.json",
       "evaluation/independent-war-calibration/conditions.json",
+      "evaluation/independent-war-continuation/README.md",
+      "evaluation/independent-war-continuation/result.json",
       "evaluation/independent-war-distance/README.md",
       "evaluation/independent-war-distance/result.json",
       "evaluation/independent-war-groups/README.md",
@@ -2877,6 +2914,7 @@
       "codex/src/ideology-transition-laws.mjs",
       "codex/src/imperial-reform.mjs",
       "codex/src/independence-laws.mjs",
+      "codex/src/independent-war-continuation.mjs",
       "codex/src/independent-war-pause.mjs",
       "codex/src/independent-war-priority.mjs",
       "codex/src/independent-war-territory.mjs",

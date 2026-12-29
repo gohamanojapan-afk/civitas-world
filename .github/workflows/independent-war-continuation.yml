@@ -1,0 +1,28 @@
+name: Independent WAR continuation
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-continuation.mjs'
+      - 'codex/src/independent-war-pause.mjs'
+      - 'codex/src/independent-war-territory.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'engine/src/models/independent-war-population.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'evaluation/independent-war-random/fixed-candidate.json'
+      - 'scripts/test-independent-war-continuation.mjs'
+      - 'evaluation/independent-war-continuation/**'
+      - '.github/workflows/independent-war-continuation.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 2s node scripts/test-independent-war-continuation.mjs > /tmp/war-continuation.json
+          cmp evaluation/independent-war-continuation/result.json /tmp/war-continuation.json
