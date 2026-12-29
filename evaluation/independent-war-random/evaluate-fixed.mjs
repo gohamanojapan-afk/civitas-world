@@ -47,7 +47,14 @@ else {
  const holdout=evaluate('holdout')
  const result={candidate:c,weights,train:{...train,rows:undefined},holdout}
  const body=JSON.stringify(result,null,2)+'\n'
- if(process.argv.includes('--check'))assert.equal(body,read('fixed-evaluation.json'))
+ if(process.argv.includes('--check')){
+  const expected=JSON.parse(read('fixed-evaluation.json'))
+  // V8 pow implementations differ by one ULP across Node versions.
+  // Only weights tolerate roundoff; candidate, counts, CIs, every ID and decision remain exact.
+  assert.equal(expected.weights.length,weights.length)
+  weights.forEach((v,i)=>assert(Math.abs(v-expected.weights[i])<=1e-14,'weight roundoff'))
+  assert.deepEqual({...JSON.parse(body),weights:expected.weights},expected)
+ }
  console.error(JSON.stringify({...holdout,rows:undefined}))
  process.stdout.write(body)
 }
