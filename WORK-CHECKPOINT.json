@@ -24340,7 +24340,7 @@
     ]
   },
   "independentWarDesign20261229": {
-    "status": "All six independent cards locally and CI verified; deployment successful; awaiting user decision",
+    "status": "WAR-03b design candidate formally adopted by user; no production model integration",
     "sourceCommit": "fac5a0e58bfac4db664073928c6bb56b1d4e5e86",
     "record": "roadmap-history/2026-12-29-independent-war-design.md",
     "scope": "independent WAR-04–06 only; all other tracks unchanged",
@@ -24349,7 +24349,7 @@
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "Review frozen independent test; decide candidate adoption and replan old cards 4–6; no tuning on consumed holdout",
+    "next": "WAR-07 design-contract review only, implementation and integration require explicit approval",
     "unresolved": "WAR-G01 through WAR-G10 and calibration limits in sections 8–41",
     "priorCi": [
       52444291289,
@@ -24364,13 +24364,13 @@
     "localChecks": 25814,
     "completedCiVerifiedCards": 6,
     "calibrationPlan": {
-      "status": "card 3 CI verified; cards 4–6 paused pending review of RANDOM-01 fixed holdout",
+      "status": "closed by adopted RANDOM-01 replacement; old cards 4–6 unexecuted/superseded and preserved",
       "sourceCommit": "a0a9e9151f6a7a3fe11f0f31fab623151427b9db",
       "targetAttackWinRate": 0.7,
       "targetScope": "fictional game scenarios, not empirical probability",
       "cardCount": 6,
       "completedCards": 3,
-      "nextCard": "WAR-03b-4",
+      "nextCard": null,
       "cards": [
         {
           "id": "WAR-03b-1",
@@ -24390,17 +24390,17 @@
         {
           "id": "WAR-03b-4",
           "title": "70%カットオフ探索",
-          "status": "not started"
+          "status": "superseded by RANDOM-01 replacement path; original card not executed"
         },
         {
           "id": "WAR-03b-5",
           "title": "未使用条件で検証・感度評価",
-          "status": "not started"
+          "status": "superseded by RANDOM-01 replacement path; original card not executed"
         },
         {
           "id": "WAR-03b-6",
           "title": "固定距離表候補作成・判断ゲート",
-          "status": "not started"
+          "status": "superseded by RANDOM-01 replacement path; original card not executed"
         }
       ],
       "priorCi": [
@@ -24412,7 +24412,7 @@
         52471254051,
         52471251124
       ],
-      "candidateAdoption": "not authorized",
+      "candidateAdoption": "approved by user for design specification only; integration not authorized",
       "implementationAuthorized": true,
       "completedCiVerifiedCards": 3,
       "conditionManifest": "evaluation/independent-war-calibration/conditions.json",
@@ -24460,7 +24460,7 @@
     },
     "randomStudy": {
       "id": "WAR-03b-RANDOM-01",
-      "status": "fixed holdout dedicated CI verified; model library record correction pending",
+      "status": "teacher/independent holdout CI and Pages verified; adopted design specification",
       "sourceCommit": "56cf30e6e3a5aaa4d2ff1df32f6f259eac1b1c4a",
       "trainCount": 1000,
       "holdoutCount": 1000,
@@ -24534,11 +24534,59 @@
         "library": 52491266969
       },
       "holdoutCi": [
-        52491547953
+        52491547953,
+        52491831594
       ],
       "indexRepair": {
         "failed": 52491548175,
         "cause": "catalog runs success-only; failure retained in history and checkpoint"
+      },
+      "verifiedCi": [
+        52491831594,
+        52491831671,
+        52491829658,
+        52491831584,
+        52491831539,
+        52491831588
+      ],
+      "adoption": {
+        "status": "approved",
+        "sourceCommit": "e7eac0d79b53c404876b3e5912880a2231a9058d",
+        "record": "roadmap-history/2026-12-29-independent-war-design.md",
+        "parameters": {
+          "p": 1.138,
+          "d1": 1,
+          "d0": 10,
+          "threshold": 1,
+          "tieTolerance": 1e-9
+        },
+        "weights": [
+          1,
+          1,
+          0.8745576226565842,
+          0.7512657566942107,
+          0.6303883045566225,
+          0.5122711395616959,
+          0.39738941452177307,
+          0.28644154802307176,
+          0.18056940181283856,
+          0.08204876043385372,
+          0,
+          0
+        ],
+        "designOnly": true,
+        "productionIntegrationAuthorized": false,
+        "replacementDesignCards": {
+          "completed": 3,
+          "total": 3,
+          "items": [
+            "teacher-only selection",
+            "independent holdout verification",
+            "user adoption record"
+          ]
+        },
+        "documentCi": "pending",
+        "holdoutRecalibration": false
       }
     }
   }

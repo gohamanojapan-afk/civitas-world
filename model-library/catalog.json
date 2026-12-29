@@ -704,10 +704,18 @@
           "conclusion": "success",
           "head_sha": "da8c702a35289e8d12fd61e82dab5beb3f1565e6",
           "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52491547953"
+        },
+        {
+          "id": 52491831594,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "e7eac0d79b53c404876b3e5912880a2231a9058d",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52491831594"
         }
       ],
       "scope": "2000 seeded fictional game fixtures, 1000 training and 1000 independent holdout; fixed candidate evaluated.",
-      "limits": "Holdout consumed; independent WAR CI verified; no retuning, adoption or production integration."
+      "limits": "User adopted fixed distance candidate as design specification only; holdout consumed; no retuning or production integration. Generalization pending new independent fixtures."
     }
   ],
   "inspectedExports": [
