@@ -1,5 +1,11 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-29 全体検証方針 v2（現行）
+ユーザー判断：単体の網羅試験数に比べ新知見が少ないため、軽量V1→機能群V2→研究V3、問題時VDへ移行。既存証拠と保留課題は削除しない。[開発指示](WORK-INSTRUCTIONS.md)。
+CI起動条件監査（基準mainの7件）：lipid-oxidation.yml、shared-oxidation.yml、glutamate-oxidation.yml は全pushおよび手動起動で、無関係な文書・独立機能の更新でも3件起動する。numerical-engine.yml は engine/controller/codex/src/world 等、codex.yml は codex/**、model-library.yml はソース・索引・文書等、independent-war-continuation.yml は限定された関連パスのpushで起動し、各々手動起動も保持。独立WAR追加時のエンジン/Codex全回帰と化学3件について依存監査・重複計測後に絞り込みを検討。索引整合性/共通依存の回帰を維持する。削減効果は未実測、workflowの変更は未実施（今回の7件のみの監査で全workflow網羅ではない）。
+基準main [6583b38](https://github.com/gohamanojapan-afk/civitas-world/commit/6583b38d80366a30524e071c8fb362e885426a37) の07d専用CI [52513563080](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52513563080)、索引52513562777、Codex52513562882、数値52513562841、化学52513562754/52513562799/52513562784 全7成功。07dの150条件1978項目、07cの72条件8659項目は単体/機能検証であり科学的妥当性の証明ではない。既存結果を保持。今回新規実験・モデル実装・公開なし。文書コミットのCIは起動後確認する。
+現行再開位置：WAR-07e 鞍替え・従属連鎖・終戦（孫6/8位置、実装・専用CI済5/8、暫定、子WAR-07位置7/10、親分母未確定、全WAR完成0/10）。07e/07fは独立V1を基本とし、07hで関連機能の接続・必要な既存回帰・年境界と台帳などのV2をまとめる。V3は研究仮説・規模・予算を定め別途承認後。旧保留課題と正式採用済係数は維持。06以前・EC/ROAD/SM/Codex等の履歴・主軸・ゲート不変。今回の承認は検証運用のみで07e実装や本体接続を新規承認したものではない。
+
 ## WAR-07d 独立継戦評価（2026-12-29 JST、最新）
 ユーザー明示承認で07dのみ独立実装。基準main [f285fb0](https://github.com/gohamanojapan-afk/civitas-world/commit/f285fb00771e4664197ad08e1dfd3e8ba43247da) の07c専用CI [52512252224](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52512252224)、索引52512252317、Codex52512252230、数値52512252219、化学52512252353/52512252459/52512252189 全7成功。既存WAR-03b凍結JSON（p=1.138,d1=1,d0=10、閾値1は開戦用で変更なし）を直接読み込み、07a所有台帳を再利用、07c完了位置・07g固定SM×残存人数を読み取り。累積占領域隣接の指定対象集落を仮想評価、最大正差の同点全候補を要求候補にし、外部回答が受諾なら全受諾、全拒否なら本隊距離・同距離外部乱数で候補を返す。不利なら停戦選択肢。人口・位置・所有・階層・予約を更新しない。暫定契約：対象・陣営・民間防衛値・抽象距離は外部指定、全活動隊に同係数、撤退帰還隊除外、正差許容1e-9、候補ごと独立仮定で二重計上拒否。150条件1978項目、人口残差0、位置・領土・人口不変、0.391秒、再実行と07a/b/c/g回帰バイト一致。資源未接続。複数受諾順、距離・陣営・民間防衛値供給の本体契約、実帰還/年境界、全対象隊保証、戦争/外交発生と旧保留は統合時に検討。新CI未確認。親WAR分母未確定、子07位置7/10、孫実行順5/8（暫定、実装5/8、専用CI済4/8）、全WAR完成0/10。次はCI確認後07e鞍替え・従属連鎖・終戦の契約レビュー、実装は別承認。既存モデル・係数・旧データ・本体・公開ゲーム不変。
 [モデル](codex/src/independent-war-continuation.mjs)・[試験](scripts/test-independent-war-continuation.mjs)・[条件/結果](evaluation/independent-war-continuation/README.md)・[JSON](evaluation/independent-war-continuation/result.json)。
