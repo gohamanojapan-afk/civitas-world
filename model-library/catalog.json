@@ -975,6 +975,19 @@
       "runs": [],
       "scope": "Four linked V2 fixtures; 14 previous regression groups; population and capacity residuals zero; R1/R2 conditional pass.",
       "limits": "Full gate blocked: same-year legacy lock, stale annual carryover, explicit event/ownership/roster rebind. No model changes, CI pending."
+    },
+    {
+      "id": "WAR-07h-S1-RESERVATION",
+      "title": "WAR-07h S1 共通動員予約台帳",
+      "tags": "人口 帰還 予約 ledger",
+      "models": [
+        "codex/src/independent-war-reservation.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Independent live reservation view; V1 expected output, CI pending.",
+      "limits": "Annual and legacy synchronization S2, V2 S3."
     }
   ],
   "inspectedExports": [
@@ -1419,11 +1432,19 @@
       "exports": [
         "WarReturnSync"
       ]
+    },
+    {
+      "path": "codex/src/independent-war-reservation.mjs",
+      "blob": "299b9e175f00fea59ed3f690ce66b40d516ce9df",
+      "exports": [
+        "WarReservationLedger"
+      ]
     }
   ],
   "inventory": {
     "model": [
       "codex/src/independent-war-pause-sync.mjs",
+      "codex/src/independent-war-reservation.mjs",
       "codex/src/independent-war-return-sync.mjs",
       "engine/src/models/configured-agriculture.mjs",
       "engine/src/models/configured-conflict.mjs",
@@ -2349,6 +2370,7 @@
       "scripts/test-independent-war-pause.mjs",
       "scripts/test-independent-war-population.mjs",
       "scripts/test-independent-war-priority.mjs",
+      "scripts/test-independent-war-reservation.mjs",
       "scripts/test-independent-war-return-sync.mjs",
       "scripts/test-independent-war-territory.mjs",
       "scripts/test-independent-war-year.mjs",
@@ -2570,6 +2592,7 @@
       ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
       ".github/workflows/independent-war-priority.yml",
+      ".github/workflows/independent-war-reservation.yml",
       ".github/workflows/independent-war-return-sync.yml",
       ".github/workflows/independent-war-territory.yml",
       ".github/workflows/independent-war-year.yml",
@@ -3027,6 +3050,8 @@
       "evaluation/independent-war-random/holdout-result.json",
       "evaluation/independent-war-random/train-conditions.json",
       "evaluation/independent-war-random/train-result.json",
+      "evaluation/independent-war-reservation/README.md",
+      "evaluation/independent-war-reservation/expected.json",
       "evaluation/independent-war-return-sync/README.md",
       "evaluation/independent-war-return-sync/result.json",
       "evaluation/independent-war-sensitivity/README.md",

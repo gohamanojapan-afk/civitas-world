@@ -1,0 +1,26 @@
+name: Independent WAR reservation S1
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-reservation/**'
+      - '.github/workflows/independent-war-reservation.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          timeout 2s node scripts/test-independent-war-reservation.mjs > /tmp/reservation.json
+          cmp evaluation/independent-war-reservation/expected.json /tmp/reservation.json
+          timeout 2s node scripts/test-independent-war-population.mjs > /tmp/population.json
+          cmp evaluation/independent-war-population/result.json /tmp/population.json

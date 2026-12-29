@@ -1,0 +1,15 @@
+{
+  "conditions": 4,
+  "maxPopulationResidual": 0,
+  "finalCivilianA": 90,
+  "finalLocks": [
+    {
+      "origin": "a",
+      "warId": "z"
+    },
+    {
+      "origin": "b",
+      "warId": "z"
+    }
+  ]
+}
