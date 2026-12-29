@@ -1,5 +1,8 @@
 # CIVITAS — 過去の議論・解決策ナレッジベース
 
+## 2026-12-29 WAR-DISTANCE-01 — 条件付き距離表
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[結果・再現条件](evaluation/independent-war-distance/README.md)。2070走（990条件×2刻み＋45対照×2刻み）、25814項目合格、人口残差1.137e-13人、刻み差8.445e-9日/2.795e-8人/3.152e-11割合、514.567ms。旧283＋2430項目再実行合格。仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。 仮想実参加時間割合の平均は2タイルでk=.025/.1/.4の順に76.79/27.42/.39%、5タイルでは27.42/.39/0%。単一固定係数は識別不能。
+
 ## 2026-12-29 WAR-SENSITIVITY-01 — kと時間尺度の識別
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[感度試験](evaluation/independent-war-sensitivity/README.md)。既存journey/groups/intervalを直接再利用。5k×3q×5対照×3刻み225走、人口残差1.137e-13、標準/細刻み最大時間差8.445e-9日、損失差4.902e-8人、全刻み勝敗一致。到着なしでk×時間・損失量は数値誤差内一定、到着がある場合には結果が変わり得る。仮定条件であり絶対kの推定不能。
 

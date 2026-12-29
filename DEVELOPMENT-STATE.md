@@ -1,5 +1,8 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+## 2026-12-29 独立WAR-03b — 小工程6/6ローカル検証済
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[結果・再現条件](evaluation/independent-war-distance/README.md)。2070走（990条件×2刻み＋45対照×2刻み）、25814項目合格、人口残差1.137e-13人、刻み差8.445e-9日/2.795e-8人/3.152e-11割合、514.567ms。旧283＋2430項目再実行合格。仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。 親WAR兄弟分母未確定、子03b（3/10位置、全完成0/10）、孫6/6、ローカル6/6、CI確認済5/6。基準42578b8の[前回専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443277736)・[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443277728)・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443275641)・化学3件成功。新専用CI/索引/Pages確認後、独立実装は停止しユーザー判断を待つ。
+
 ## 2026-12-29 独立WAR-05/06 — 小工程5/6ローカル検証済
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[感度試験](evaluation/independent-war-sensitivity/README.md)。親WAR兄弟分母未確定、子05/06（5・6/10位置、全完成0/10）、孫5/6位置、ローカル5/6、CI確認済4/6。225走/2430項目、旧283合格。人口残差1.137e-13、標準/細刻み時間差8.445e-9日、118.068ms。基準 e80d62f33a64ac955a3c2e2dd809ca78b3932c3a 専用52442879905/索引52442879821/Pages52442877560/化学3件成功、数値全体52442879789・統合52442879773実行中。新CI確認後、次6/6条件付き距離寄与評価。k・速度未較正、固定係数の採用保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。
 

@@ -5,6 +5,7 @@ on:
       - 'engine/src/models/independent-war-interval.mjs'
       - 'engine/src/models/numeric.mjs'
       - 'evaluation/independent-war-sensitivity/**'
+      - 'evaluation/independent-war-distance/**'
       - 'engine/src/models/independent-war-journey.mjs'
       - 'scripts/test-independent-war-journey.mjs'
       - 'evaluation/dawn-parameter-lab-v1/real-lateral-links.json'
@@ -30,3 +31,8 @@ jobs:
         with:
           name: war-sensitivity
           path: /tmp/war-sensitivity.json
+      - run: timeout 20s node evaluation/independent-war-distance/run.mjs > /tmp/war-distance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: war-distance
+          path: /tmp/war-distance.json

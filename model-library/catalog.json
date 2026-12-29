@@ -574,9 +574,32 @@
       "experiments": [
         "evaluation/independent-war-sensitivity/run.mjs"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52443277736,
+          "name": "Independent WAR interval",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "42578b803796c5419b4c31362488eacd538d3ad4",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443277736"
+        }
+      ],
       "scope": "75 synthetic conditions, 225 runs and convergence checks; local.",
       "limits": "No observational calibration or adopted distance coefficient; CI pending."
+    },
+    {
+      "id": "WAR-DISTANCE-01",
+      "title": "独立距離寄与比較",
+      "tags": "war distance contribution 戦闘 距離 寄与",
+      "models": [
+        "engine/src/models/independent-war-journey.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-distance/run.mjs"
+      ],
+      "runs": [],
+      "scope": "990 fictional conditions, 2070 runs, 25814 checks; conditional integer-distance table.",
+      "limits": "Time fraction is not combat strength; assumed coefficients, speed, scenario weighting; no adoption or empirical calibration; CI pending."
     }
   ],
   "inspectedExports": [
@@ -1416,6 +1439,7 @@
       "evaluation/independent-tech-02c-market.mjs",
       "evaluation/independent-tech-03a-relief.mjs",
       "evaluation/independent-tech-03b-population.mjs",
+      "evaluation/independent-war-distance/run.mjs",
       "evaluation/independent-war-sensitivity/run.mjs",
       "evaluation/rain-road/extract.mjs",
       "evaluation/rain-road/physarum.mjs"
@@ -2491,6 +2515,8 @@
       "evaluation/independent-trade-04e-1-preflight.json",
       "evaluation/independent-trade-04e-2-constrained.json",
       "evaluation/independent-trade-04e-3-short.json",
+      "evaluation/independent-war-distance/README.md",
+      "evaluation/independent-war-distance/result.json",
       "evaluation/independent-war-groups/README.md",
       "evaluation/independent-war-groups/local-result.json",
       "evaluation/independent-war-interval/README.md",

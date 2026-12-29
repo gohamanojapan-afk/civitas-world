@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## WAR-DISTANCE-01 — 独立距離寄与の条件付き評価
+[実験](evaluation/independent-war-distance/run.mjs)／[結果・再現条件](evaluation/independent-war-distance/README.md)／[保存値](evaluation/independent-war-distance/result.json)。WAR-JOURNEY-01直接再利用（GROUPS/INTERVAL間接）、457辺平均参照。2070走（990条件×2刻み＋45対照×2刻み）、25814項目合格、人口残差1.137e-13人、刻み差8.445e-9日/2.795e-8人/3.152e-11割合、514.567ms。旧283＋2430項目再実行合格。 検索語：war distance contribution 戦闘 距離 寄与。仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。 新CI待ち。
+
 ### WAR-SENSITIVITY-01 — 独立仮定k・時間刻み感度
 - [実験](evaluation/independent-war-sensitivity/run.mjs)／[記録](evaluation/independent-war-sensitivity/README.md)。既存WAR-JOURNEY/ GROUPS/INTERVAL直接再利用、225走/2430項目ローカル合格。検索語：war coefficient sensitivity 戦闘 係数 感度 刻み。絶対時間未較正、新CI未確認。
 

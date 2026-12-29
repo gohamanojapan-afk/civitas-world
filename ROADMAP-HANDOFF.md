@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-29 WAR距離寄与の引継ぎ
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[結果・再現条件](evaluation/independent-war-distance/README.md)。2070走（990条件×2刻み＋45対照×2刻み）、25814項目合格、人口残差1.137e-13人、刻み差8.445e-9日/2.795e-8人/3.152e-11割合、514.567ms。旧283＋2430項目再実行合格。仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。 旧G01〜10を維持。距離0〜1の同値は主力距離1の仮定に由来し、距離の基準・分布・速度・異質q・戦力換算・10超の外挿は未決。
+
 ## 2026-12-29 WAR係数感度の引継ぎ
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[感度試験](evaluation/independent-war-sensitivity/README.md)。対称解析基準と75条件×3刻みを照合。絶対k・速度を内部検証で較正したとは見なさない。条件付き距離寄与比較を次に行い、固定値採用は保留。旧G01〜10を維持。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。
 

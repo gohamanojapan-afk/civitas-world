@@ -1,5 +1,8 @@
 # 開発指示
 
+## 2026-12-29 WAR独立小工程6/6の停止ゲート
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[結果・再現条件](evaluation/independent-war-distance/README.md)。カード6/6ローカル済。新CI/Pages確認・結果保存まで承認範囲、係数最終採用・WAR-07以降・本体接続は未承認。
+
 ## 2026-12-29 独立WAR実装承認（最新）
 ユーザーがWAR-04〜06の独立実装・段階検証を明示承認。[WAR詳細記録 §33](roadmap-history/2026-12-29-independent-war-design.md#33-war-0406-独立実装開始ユーザー明示承認2026-12-29-jst)／[実験条件・結果](evaluation/independent-war-interval/README.md) により下記WAR設計停止指示のこの範囲のみ解除。計算予算・再利用・公開・CI・対照維持の従来ルールは有効。既存主軸ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照は不変。WAR-07〜10および本体統合は未承認。旧停止点は歴史記録。
 

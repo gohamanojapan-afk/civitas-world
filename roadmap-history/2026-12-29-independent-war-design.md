@@ -201,3 +201,20 @@ U: 外交潜在戦力の距離は移動日数ではなく何タイル離れて�
 基準 [e80d62f](https://github.com/gohamanojapan-afk/civitas-world/commit/e80d62f33a64ac955a3c2e2dd809ca78b3932c3a) の[専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52442879905)、[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52442879821)、[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52442877560)、化学3件成功。数値全体52442879789・統合52442879773実行中。独立ゲート合格、既存核変更なし。
 [実験](../evaluation/independent-war-sensitivity/README.md)。5仮定k×3仮定q×5対照×3刻み225走、2430 assertions（旧283再実行合格）。最大人口残差1.137e-13、標準/細刻み時間差8.445e-9日、損失差4.902e-8人、全刻み勝敗一致、118.068ms。到着なしでは固定qでk×時間と損失量が数値誤差内一定、到着ありは相対時間の影響。kは絶対時間尺度、数理整合から現実の値は特定不能。速度も仮定。結果は架空条件のみ。
 全10 WAR工程完成0/10、独立小工程ローカル5/6、CI確認済4/6。次6/6：03bに戻る条件付き距離寄与比較。固定値採用は独立較正・代表条件/集計指標の根拠が得られるまで保留。新CI/Pages未確認。既存対照と07以降未承認を維持。
+
+
+## 37. WAR-03b 独立小工程6/6 — 距離別寄与（2026-12-29 JST）
+基準42578b803796c5419b4c31362488eacd538d3ad4、[前回専用CI](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443277736)・[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443277728)・[Pages](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52443275641)・化学3件成功。 [実験](../evaluation/independent-war-distance/README.md)。2070走（990条件×2刻み＋45対照×2刻み）、25814項目合格、人口残差1.137e-13人、刻み差8.445e-9日/2.795e-8人/3.152e-11割合、514.567ms。旧283＋2430項目再実行合格。
+仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。
+実参加時間割合の比較：
+
+|距離（タイル）|0.025|0.05|0.1|0.2|0.4|
+|---|---:|---:|---:|---:|---:|
+|0|100.00%|100.00%|100.00%|100.00%|100.00%|
+|1|100.00%|100.00%|100.00%|100.00%|100.00%|
+|2|76.79%|57.21%|27.42%|7.17%|0.39%|
+|3|57.21%|27.42%|7.17%|0.39%|0.00%|
+|5|27.42%|7.17%|0.39%|0.00%|0.00%|
+|10|5.01%|0.00%|0.00%|0.00%|0.00%|
+
+全10工程完成0/10、独立小工程ローカル6/6、CI確認済5/6。新専用CI・索引・Pages確認後はユーザー判断待ち。固定整数距離の候補表は保存するが、正式値への採用は行わない。

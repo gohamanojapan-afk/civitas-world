@@ -1,5 +1,8 @@
 # CIVITAS — 統合開発ロードマップ（2026-12-24 再構成）
 
+## 2026-12-29 独立WAR小工程6/6
+[WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[結果・再現条件](evaluation/independent-war-distance/README.md)。2070走（990条件×2刻み＋45対照×2刻み）、25814項目合格、人口残差1.137e-13人、刻み差8.445e-9日/2.795e-8人/3.152e-11割合、514.567ms。旧283＋2430項目再実行合格。仮定k・q・速度、等重み条件、平均辺距離の抽象変換。候補は対照戦闘時間の残余割合、実参加時間割合と勝敗変化・損失差を区別。兵力換算の妥当性・観測較正・固定値採用は保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。 独立カード6/6ローカル済、CI5/6。新CI/Pages確認後は採用判断のため停止。固定表を外交に接続しない。
+
 ## 2026-12-29 独立WAR小工程5/6
 [WAR詳細記録](roadmap-history/2026-12-29-independent-war-design.md)／[感度試験](evaluation/independent-war-sensitivity/README.md)。1〜5ローカル済、CI確認済4/6。次6条件付き距離寄与比較（03b）。225走の感度/刻み検証で数理内部整合を確認、現実のk/速度は未確定、距離表採用保留。既存本体/ROAD/EC/SM/Codex・TECH/TRADE停止・SIMPLE・SET-GAP・91対照不変。WAR-07以降と本体統合未承認。
 

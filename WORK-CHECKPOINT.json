@@ -24332,28 +24332,28 @@
     ]
   },
   "independentWarDesign20261229": {
-    "status": "WAR-04–06 authorized; hypothetical k sensitivity locally verified; new CI pending",
-    "sourceCommit": "e80d62f33a64ac955a3c2e2dd809ca78b3932c3a",
+    "status": "WAR-04–06 independent cards 6/6 locally verified; new CI/Pages pending; no coefficient adoption",
+    "sourceCommit": "42578b803796c5419b4c31362488eacd538d3ad4",
     "record": "roadmap-history/2026-12-29-independent-war-design.md",
     "scope": "independent WAR-04–06 only; all other tracks unchanged",
-    "stage": "WAR-05/06 partial",
-    "stagePosition": 5,
+    "stage": "WAR-03b conditional evidence; WAR-04–06 independent prototype",
+    "stagePosition": 3,
     "completedImplementationStages": 0,
     "provisionalStageCount": 10,
     "substageCount": 6,
-    "next": "confirm new CI; card 6 conditional distance contribution; no fixed coefficients without independent calibration",
-    "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–36",
+    "next": "verify new dedicated CI, model library and Pages; record results; stop pending user decision; no coefficient adoption or WAR-07",
+    "unresolved": "WAR-G01 through WAR-G10 remain except decisions in design record sections 8–37",
     "priorCi": [
-      52442879916,
-      52442879905,
-      52442879821,
-      52442879835,
-      52442879928,
-      52442877560
+      52443277736,
+      52443277750,
+      52443277728,
+      52443277786,
+      52443277757,
+      52443275641
     ],
-    "completedLocalImplementationCards": 5,
-    "localExperiment": "evaluation/independent-war-sensitivity/README.md",
-    "localChecks": 2430,
-    "completedCiVerifiedCards": 4
+    "completedLocalImplementationCards": 6,
+    "localExperiment": "evaluation/independent-war-distance/README.md",
+    "localChecks": 25814,
+    "completedCiVerifiedCards": 5
   }
 }
