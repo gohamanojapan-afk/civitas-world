@@ -1,5 +1,8 @@
 # 2026-12-29 JST — 独立集落 WAR 再設計・交易/移住接続の設計決定記録
 
+## 2026-12-29 WAR-07 継戦・階層従属設計改訂（最新）
+[正式設計・採否・保留・暫定8小工程](roadmap-history/2026-12-29-war07-continuation-design.md)。旧降伏・身代金工程を置換。WAR-03b採用値・既存核・他系列不変。親WAR分母未確定、子WAR-07位置7/10（従来番号）、孫設計8工程暫定・実装0/8、全WAR完成0/10維持。次は契約レビューと依存順確定のみ。実装・実験・本体接続未承認。文書CI未確認。
+
 ## 0. 状態・証拠・適用範囲
 ユーザー指示：今回のWAR再設計とこれまでの設計議論を正式記録・ロードマップに反映し、コミット・CI確認。**文書のみ。モデル実装・新規実験・係数変更・Pages変更はしない。** 独立集落の設計枝であり、本体ROAD/EC/SM/Codex、TECH停止点（3/7、TECH-04a未着手）、SIMPLE-01（1/5暫定）、旧91研究/固定対照を変更しない。
 基準HEAD [82d6baf](https://github.com/gohamanojapan-afk/civitas-world/commit/82d6baf1018272fce347096521511b1051f926f5)、push CI 4件全成功：[Shared oxidation](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52412850991)、[Lipid](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52412851134)、[Glutamate](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52412851051)、[Model library](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52412851045)。新WAR専用CIではない。
