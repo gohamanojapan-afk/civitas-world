@@ -1,0 +1,38 @@
+{
+  "stage": "WAR-07e",
+  "policy": "V1",
+  "conditions": 4,
+  "checks": 130,
+  "maxPopulationResidual": 0,
+  "scenarios": [
+    {
+      "name": "realignment-after-return",
+      "status": "realigned"
+    },
+    {
+      "name": "realignment-boundary",
+      "statuses": [
+        "unchanged",
+        "awaiting-return",
+        "ineligible"
+      ]
+    },
+    {
+      "name": "subordinate-acceptance",
+      "added": [
+        "c",
+        "d"
+      ],
+      "ended": false
+    },
+    {
+      "name": "root-acceptance",
+      "added": [
+        "b",
+        "c",
+        "d"
+      ],
+      "ended": true
+    }
+  ]
+}

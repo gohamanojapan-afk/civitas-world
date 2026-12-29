@@ -1,5 +1,9 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-29 WAR-07e 独立鞍替え・従属連鎖・終戦 / V1（最新工程）
+ユーザー明示承認で07eのみ実装。基準main [eb01736](https://github.com/gohamanojapan-afk/civitas-world/commit/eb017362bee8391718183ae1da722f73a761e20c) の索引52521885254・化学52521885247/52521885281/52521885322全4成功、07d専用[52513563080](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52513563080)含む7件全成功。既存07a階層、07d凍結距離係数、07g台帳を再利用し、既存コード・旧試験・係数変更なし。敗戦・交渉・損失反映・対象全隊帰還済の時だけ外部供給期待値を既存係数で比較し、勝者側厳密優位なら直接親のみ変更。07d受諾結果は別フェーズで対象勢力と受領先を明示し、下位含む全領地を探索集合に追加、敵総宗主国の受諾で終戦フラグ。直轄所有・下位親・人口不変。鞍替え時の探索集合は自動拡張しない（受諾のみ明示）。[実装](codex/src/independent-war-affiliation.mjs)・[検証](evaluation/independent-war-affiliation/README.md)・[結果](evaluation/independent-war-affiliation/result.json)。V1事前予算1秒/診断1.5秒/停止2秒、代表4条件130確認、人口残差0、0.140秒、再実行一致、07d結果一致、sovereignty8/8。V2/V3未実施、資源未接続。暫定：首都距離・期待値の供給、全帰還範囲と損失確定、受諾順/親子競合、真正性と再適用、年境界、終戦実帰還は統合時に要確認。全旧回帰は07hのV2へ。新規専用CI未確認、旧CI設定変更なし、本体/公開ゲーム不変。
+現行再開位置：07e専用CI確認後、WAR-07f 年越し・追加動員の契約レビューと別途実装承認。親WAR分母未確定、子07位置7/10、孫実行順6/8（暫定、実装6/8、専用CI済5/8）、全WAR完成0/10。以下は以前の履歴で、過去の再開位置はこの節に従う。全体検証方針V1/V2/V3/VDは引き続き現行。
+
 ## 2026-12-29 全体検証方針 v2（現行）
 ユーザー判断：単体の網羅試験数に比べ新知見が少ないため、軽量V1→機能群V2→研究V3、問題時VDへ移行。既存証拠と保留課題は削除しない。[開発指示](WORK-INSTRUCTIONS.md)。
 CI起動条件監査（基準mainの7件）：lipid-oxidation.yml、shared-oxidation.yml、glutamate-oxidation.yml は全pushおよび手動起動で、無関係な文書・独立機能の更新でも3件起動する。numerical-engine.yml は engine/controller/codex/src/world 等、codex.yml は codex/**、model-library.yml はソース・索引・文書等、independent-war-continuation.yml は限定された関連パスのpushで起動し、各々手動起動も保持。独立WAR追加時のエンジン/Codex全回帰と化学3件について依存監査・重複計測後に絞り込みを検討。索引整合性/共通依存の回帰を維持する。削減効果は未実測、workflowの変更は未実施（今回の7件のみの監査で全workflow網羅ではない）。

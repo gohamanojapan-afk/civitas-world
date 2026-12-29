@@ -1,0 +1,29 @@
+name: Independent WAR affiliation
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-affiliation.mjs'
+      - 'codex/src/independent-war-continuation.mjs'
+      - 'codex/src/independent-war-pause.mjs'
+      - 'codex/src/independent-war-territory.mjs'
+      - 'codex/src/sovereignty.mjs'
+      - 'codex/src/contract.mjs'
+      - 'engine/src/models/independent-war-population.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'evaluation/independent-war-random/fixed-candidate.json'
+      - 'scripts/test-independent-war-affiliation.mjs'
+      - 'evaluation/independent-war-affiliation/**'
+      - '.github/workflows/independent-war-affiliation.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          timeout 2s node scripts/test-independent-war-affiliation.mjs > /tmp/war-affiliation.json
+          cmp evaluation/independent-war-affiliation/result.json /tmp/war-affiliation.json

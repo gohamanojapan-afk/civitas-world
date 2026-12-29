@@ -817,9 +817,33 @@
         "engine/src/models/independent-war-population.mjs"
       ],
       "experiments": [],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52513563080,
+          "name": "Independent WAR continuation",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "6583b38d80366a30524e071c8fb362e885426a37",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52513563080"
+        }
+      ],
       "scope": "Read-only fictional game tile evaluation, frozen WAR-03b parameters; 150 scenarios 1978 checks, zero population residual.",
-      "limits": "Explicit caller supplied candidate eligibility, distance, side and civilian score; excludes returning groups; no event execution, no integration; CI pending."
+      "limits": "Explicit caller supplied candidate eligibility, distance, side and civilian score; excludes returning groups; no event execution, no integration; Dedicated CI passed."
+    },
+    {
+      "id": "WAR-07e-AFFILIATION",
+      "title": "WAR-07e 独立鞍替え・従属連鎖・終戦",
+      "tags": "鞍替え 貢納 従属 階層 終戦 abstract fictional affiliation",
+      "models": [
+        "codex/src/independent-war-affiliation.mjs",
+        "codex/src/independent-war-territory.mjs",
+        "codex/src/independent-war-continuation.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [],
+      "runs": [],
+      "scope": "Independent abstract game affiliation transition, V1 4 conditions 130 checks, population residual zero.",
+      "limits": "External expected support/distance, complete campaign roster, loss and accepted event provenance; one accepted event at a time; no production integration, V2/V3 deferred, dedicated CI pending."
     }
   ],
   "inspectedExports": [
@@ -1234,6 +1258,14 @@
         "continuationWeight",
         "evaluateContinuation",
         "resolveContinuation"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-affiliation.mjs",
+      "blob": "031d141e069c81f433d31dd1b116ed1a875f92aa",
+      "exports": [
+        "evaluateRealignment",
+        "applyAcceptedAffiliation"
       ]
     }
   ],
@@ -2152,6 +2184,7 @@
       "scripts/test-geography-model-inputs.mjs",
       "scripts/test-geography-reference.mjs",
       "scripts/test-glutamate-oxidation.mjs",
+      "scripts/test-independent-war-affiliation.mjs",
       "scripts/test-independent-war-continuation.mjs",
       "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-interval.mjs",
@@ -2369,6 +2402,7 @@
       ".github/workflows/ideal-region-aquatic.yml",
       ".github/workflows/ideal-region-primary.yml",
       ".github/workflows/ideal-region-transport.yml",
+      ".github/workflows/independent-war-affiliation.yml",
       ".github/workflows/independent-war-continuation.yml",
       ".github/workflows/independent-war-interval.yml",
       ".github/workflows/independent-war-pause.yml",
@@ -2792,6 +2826,8 @@
       "evaluation/independent-trade-04e-1-preflight.json",
       "evaluation/independent-trade-04e-2-constrained.json",
       "evaluation/independent-trade-04e-3-short.json",
+      "evaluation/independent-war-affiliation/README.md",
+      "evaluation/independent-war-affiliation/result.json",
       "evaluation/independent-war-calibration/README.md",
       "evaluation/independent-war-calibration/calibration-result.json",
       "evaluation/independent-war-calibration/candidate-comparison.json",
@@ -2914,6 +2950,7 @@
       "codex/src/ideology-transition-laws.mjs",
       "codex/src/imperial-reform.mjs",
       "codex/src/independence-laws.mjs",
+      "codex/src/independent-war-affiliation.mjs",
       "codex/src/independent-war-continuation.mjs",
       "codex/src/independent-war-pause.mjs",
       "codex/src/independent-war-priority.mjs",
