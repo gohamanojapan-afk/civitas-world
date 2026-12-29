@@ -1002,6 +1002,24 @@
       "runs": [],
       "scope": "Independent annual start validation and live reservation view, V1 pending.",
       "limits": "External return events, campaign integration and midyear restoration pending."
+    },
+    {
+      "id": "WAR-07h-S3-RESERVATION-V2",
+      "title": "WAR-07h S3 共通予約V2再検証",
+      "tags": "予約 帰還 年度 名簿 保存",
+      "models": [
+        "codex/src/independent-war-reservation.mjs",
+        "codex/src/independent-war-reservation-year.mjs",
+        "codex/src/independent-war-return-sync.mjs",
+        "codex/src/independent-war-priority.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-reservation-v2/result.json"
+      ],
+      "runs": [],
+      "scope": "Four V2 fixtures, sixteen regressions, population and live reservation residuals zero.",
+      "limits": "Conditional pass; R2 cannot accept unrelated new live group without roster rebinding; full gate blocked."
     }
   ],
   "inspectedExports": [
@@ -2392,6 +2410,7 @@
       "scripts/test-independent-war-pause.mjs",
       "scripts/test-independent-war-population.mjs",
       "scripts/test-independent-war-priority.mjs",
+      "scripts/test-independent-war-reservation-v2.mjs",
       "scripts/test-independent-war-reservation-year.mjs",
       "scripts/test-independent-war-reservation.mjs",
       "scripts/test-independent-war-return-sync.mjs",
@@ -2615,6 +2634,7 @@
       ".github/workflows/independent-war-pause.yml",
       ".github/workflows/independent-war-population.yml",
       ".github/workflows/independent-war-priority.yml",
+      ".github/workflows/independent-war-reservation-v2.yml",
       ".github/workflows/independent-war-reservation-year.yml",
       ".github/workflows/independent-war-reservation.yml",
       ".github/workflows/independent-war-return-sync.yml",
@@ -3074,6 +3094,8 @@
       "evaluation/independent-war-random/holdout-result.json",
       "evaluation/independent-war-random/train-conditions.json",
       "evaluation/independent-war-random/train-result.json",
+      "evaluation/independent-war-reservation-v2/README.md",
+      "evaluation/independent-war-reservation-v2/result.json",
       "evaluation/independent-war-reservation-year/README.md",
       "evaluation/independent-war-reservation-year/expected.json",
       "evaluation/independent-war-reservation/README.md",

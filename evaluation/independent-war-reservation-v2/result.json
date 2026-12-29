@@ -1,0 +1,32 @@
+{
+  "stage": "WAR-07h-S3",
+  "policy": "V2",
+  "scenarios": [
+    {
+      "name": "same-year-partial-release",
+      "newStartAllowed": true,
+      "otherReservationPreserved": true,
+      "legacyReturnRosterBlocked": true
+    },
+    {
+      "name": "year-crossing-return",
+      "noResurrection": true,
+      "carryoverUntilArrival": true,
+      "newStartAllowed": true
+    },
+    {
+      "name": "multiple-same-origin-groups",
+      "lastReturnRelease": true,
+      "civilianA": 96,
+      "explicitExtraBinding": true
+    },
+    {
+      "name": "atomicity-and-history",
+      "rejectedWithoutMutation": true,
+      "annualAncestorHistoryPreserved": true
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxReservationResidual": 0,
+  "gate": "conditional-pass-full-integration-blocked"
+}

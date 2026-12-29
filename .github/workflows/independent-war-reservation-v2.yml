@@ -1,0 +1,34 @@
+name: Independent WAR reservation V2
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-reservation-v2/**'
+      - '.github/workflows/independent-war-reservation-v2.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: S3 V2 and deterministic replay
+        run: |
+          set -eo pipefail
+          timeout 2s node scripts/test-independent-war-reservation-v2.mjs > /tmp/s3.json
+          cmp evaluation/independent-war-reservation-v2/result.json /tmp/s3.json
+          timeout 2s node scripts/test-independent-war-reservation-v2.mjs > /tmp/s3-repeat.json
+          cmp /tmp/s3.json /tmp/s3-repeat.json
+          for f in integration-r3 integration population territory priority pause continuation affiliation year pause-sync return-sync reservation reservation-year; do
+            result=result
+            case "$f" in reservation*) result=expected;; esac
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/war-$f.json
+            cmp evaluation/independent-war-$f/$result.json /tmp/war-$f.json
+          done
+          for f in interval groups journey; do timeout 20s node scripts/test-independent-war-$f.mjs; done
+          timeout 2s node --test codex/tests/sovereignty.test.mjs
