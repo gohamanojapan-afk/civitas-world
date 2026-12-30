@@ -1,5 +1,8 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+## 2026-12-30 WAR 1-1g 独立占領継戦点検（現行）
+前CI4成功。既存07a/c/dと人口台帳の旧試験を純JSで再実行（Node importとassertの代替ハーネス）：[{"checks":8659,"scenarios":72,"maxPopulationResidual":0,"pauseDays":4,"territoryAndPopulationInputUnchanged":true},{"checks":1978,"scenarios":150,"maxPopulationResidual":0,"territoryPopulationPositionsUnchanged":true}]。91タイル戦闘接続はf停止のため未検証、g△。既存モデル変更なし。全7/32点検、次1-1h。
+
 ## 2026-12-30 WAR 1-1f 接続点検停止（現行）
 前CI4成功。既存warJourney等を直接取得し代表17→7（86→79）を暫定接続したが defender main starts onsite で入力検証停止。原因未確定、戦闘・保存則未検証、モデル変更なし。WAR-G04 接続入力の座標・距離照合を保留。f×（実験接続失敗、核の不具合とは未確定）、全6/32点検。次1-1gは独立点検のみ。
 
