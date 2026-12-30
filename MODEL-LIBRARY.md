@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-SINGLE-TILE-PHASE4 — 三財消費
+- [設計・結果](roadmap-history/2026-12-30-p2-set-single-tile-phase4.md)・[HTML](docs/settlement-single-tile.html)・[実測](evaluation/p2-set-single-tile-phase4/result.json)。SIMPLE-01の在庫制約minを参照し期首在庫のみを消費する独立フェーズを追加。既存生産・需要式、人口動態・交易核不変。
+
 ## P2-SET-SINGLE-TILE — フェーズ1〜3独立試験
 - [設計・結果](roadmap-history/2026-12-30-p2-set-single-tile-phase123.md)・[HTML](docs/settlement-single-tile.html)・[試験](scripts/test-settlement-single-tile.mjs)。SET-R04飽和式・P2-SET-PHASE3需要を再利用、固定初期条件と仮係数による動作確認のみ。既存核非変更。
 

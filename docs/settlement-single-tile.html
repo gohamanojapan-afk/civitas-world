@@ -2,14 +2,15 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Civitas | 単一タイル集落</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#233a32;font:15px system-ui,sans-serif;line-height:1.6}main{max-width:760px;margin:auto;padding:24px 16px 40px}h1{font-size:27px;margin:3px 0 6px;line-height:1.3}h2{font-size:17px;margin:0 0 12px}p{margin:0 0 12px}.muted{color:#52645b;font-size:13px}.panel{background:white;border:1px solid #d8e1d9;border-radius:14px;padding:17px;margin-top:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#edf3ed;border-radius:8px;padding:10px}.stat strong{display:block;font-size:22px}.bar{display:flex;overflow:hidden;border-radius:8px;height:35px;margin:12px 0;background:#e2e7e2}.basic{background:#337459;color:white;display:grid;place-items:center;font-size:13px}.flex{background:#d0e2bd;color:#253b25;display:grid;place-items:center;font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{font:inherit;border-radius:8px;padding:10px 14px;border:1px solid #337459;background:#337459;color:white;cursor:pointer}button.secondary{background:white;color:#337459}button:disabled{opacity:.45;cursor:default}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}th,td{padding:10px 6px;border-bottom:1px solid #e0e7df;font-size:13px}th{color:#52645b;font-weight:500;line-height:1.35}th:first-child,td:first-child{text-align:left;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.status{color:#286447;font-weight:600}.phase{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.chip{padding:5px 9px;border-radius:6px;background:#e7ece7;color:#506153;font-size:13px}.chip.done{background:#d3e8d6;color:#205838}.chip.now{outline:2px solid #337459}footer{margin-top:16px;font-size:13px;color:#52645b}@media(max-width:420px){main{padding:18px 10px}.panel{padding:12px}th,td{padding:8px 3px;font-size:11px}.stat strong{font-size:20px}}
-</style></head><body><main><header><p class="muted">CIVITAS / P2-SET</p><h1>単一タイル集落モデル</h1><p>固定初期条件でフェーズ1〜3を確認します。</p></header>
-<section class="panel"><h2>初期条件</h2><div class="stats"><div class="stat">人口<strong>100</strong></div><div class="stat">収容上限<strong>200</strong></div><div class="stat">幸福度<strong>0.8</strong></div></div><p class="muted" style="margin-top:12px">a = 0.5 ／ 年間需要係数は三財とも 0.005（試験用）</p></section>
-<section class="panel"><h2>実行フェーズ</h2><div class="phase"><span class="chip" id="p1">1 人口区分</span><span class="chip" id="p2">2 基礎生産</span><span class="chip" id="p3">3 需要評価</span></div><div class="actions"><button id="next">次のフェーズ</button><button id="all">一括実行</button><button id="reset" class="secondary">リセット</button></div><p id="status" class="status" role="status" style="margin:12px 0 0"></p></section>
+</style></head><body><main><header><p class="muted">CIVITAS / P2-SET</p><h1>単一タイル集落モデル</h1><p>固定初期条件でフェーズ1〜4を確認します。</p></header>
+<section class="panel"><h2>初期条件</h2><div class="stats"><div class="stat">人口<strong>100</strong></div><div class="stat">収容上限<strong>200</strong></div><div class="stat">幸福度<strong>0.8</strong></div></div><p class="muted" style="margin-top:12px">a = 0.5 ／ 年間需要係数は三財とも 0.005（試験用）</p><label for="ratio">期首在庫／需要（試験条件）</label> <select id="ratio" style="font:inherit;padding:6px;border:1px solid #a3b5a6;border-radius:6px;background:white"><option value="0.5">0.5：不足</option><option value="1" selected>1.0：均衡</option><option value="1.5">1.5：余剰</option></select></section>
+<section class="panel"><h2>実行フェーズ</h2><div class="phase"><span class="chip" id="p1">1 人口区分</span><span class="chip" id="p2">2 基礎生産</span><span class="chip" id="p3">3 需要評価</span><span class="chip" id="p4">4 消費</span></div><div class="actions"><button id="next">次のフェーズ</button><button id="all">一括実行</button><button id="reset" class="secondary">リセット</button></div><p id="status" class="status" role="status" style="margin:12px 0 0"></p></section>
 <section class="panel"><h2>労働人口</h2><div class="bar"><div class="basic" id="basic" style="width:0%"></div><div class="flex" id="flex" style="width:0%"></div></div><p id="labor" class="muted"></p></section>
 <section class="panel"><h2>三財の生産・需要・在庫</h2><table><thead><tr><th>財</th><th>生産上限<br>単位/年</th><th>基礎生産<br>単位/年</th><th>年間需要<br>単位</th><th>期首在庫<br>単位</th><th>過不足<br>単位</th></tr></thead><tbody id="goods"></tbody></table><p class="muted" id="rate" style="margin:12px 0 0"></p></section>
-<footer>今年の生産は期首在庫に加算しません。消費・交易・余剰人口の再配分・年越し・人口更新は未実装です。表示の需給均衡は初期条件によるもので、動的平衡の実証ではありません。</footer></main>
+<section class="panel"><h2>消費後の在庫と未充足需要</h2><table><thead><tr><th>財</th><th>実消費量</th><th>残存在庫</th><th>未充足需要</th></tr></thead><tbody id="consumption"></tbody></table><p class="muted" id="ledger" style="margin:12px 0 0"></p></section>
+<footer>今年の生産は期首在庫に加算しません。交易・貨幣・余剰人口の再配分・年越し・人口更新は未実装です。表示の需給均衡は初期条件によるもので、動的平衡の実証ではありません。</footer></main>
 <script id="model">
-// P2-SET isolated phase 1–3 fixture. No annual state transition.
+// P2-SET isolated phase 1–4 fixture. No annual state transition.
 const fixture = Object.freeze({N:100,K:200,S:0.8,a:0.5,c:Object.freeze([0.005,0.005,0.005])});
 function demand({N,K,S,c}) {return [c[0]*N,c[1]*K,c[2]*N*(1-S)];}
 function split({N,a}) {const B=N/(1+a);return {B,L:N-B};}
@@ -23,25 +24,32 @@ function runPhase(state,x,initial,phase) {
   if(phase===1) return {...state,...split(x)};
   if(phase===2) {const f=fraction(state.B,x.S);return {...state,f,production:initial.capacity.map(v=>v*f)};}
   if(phase===3) {const D=demand(x);return {...state,D,E:initial.inventory.map((v,i)=>v-D[i])};}
+  if(phase===4) {
+    const C=initial.inventory.map((v,i)=>Math.min(v,state.D[i]));
+    return {...state,C,Vafter:initial.inventory.map((v,i)=>v-C[i]),unmet:state.D.map((d,i)=>d-C[i])};
+  }
   throw Error("unknown phase");
 }
 
 </script>
 <script id="ui">
 const el=id=>document.getElementById(id), fmt=n=>n===undefined?"—":(Math.abs(n)<1e-12?0:n).toFixed(3);
-const initial=initialize(fixture);
+let initial=initialize(fixture);
 let phase=0,state={};
 function render(){
-  for(let i=1;i<=3;i++)el("p"+i).className="chip"+(i<=phase?" done":"")+(i===phase?" now":"");
-  el("next").disabled=phase===3;el("all").disabled=phase===3;
-  el("status").textContent=phase===3?"フェーズ3/3 完了・過不足評価済み":phase===0?"実行前":("フェーズ"+phase+"/3 完了");
+  for(let i=1;i<=4;i++)el("p"+i).className="chip"+(i<=phase?" done":"")+(i===phase?" now":"");
+  el("next").disabled=phase===4;el("all").disabled=phase===4;
+  el("status").textContent=phase===4?"フェーズ4/4 完了・消費済み":phase===0?"実行前":("フェーズ"+phase+"/4 完了");
   for(const [id,key] of [["basic","B"],["flex","L"]]){const value=state[key];el(id).style.width=(value===undefined?0:100*value/fixture.N)+"%";el(id).textContent=value===undefined?"":fmt(value)+"人";}
   el("labor").textContent=phase>=1?"基礎生産 "+fmt(state.B)+" 人 ／ 余剰（未割当） "+fmt(state.L)+" 人 ／ 人口残差 "+fmt(state.B+state.L-fixture.N):"フェーズ1で算出";
   el("goods").innerHTML=["食料","工業品","高級品"].map((name,i)=>"<tr><td>"+name+"</td>"+[initial.capacity[i],state.production?.[i],state.D?.[i],initial.inventory[i],state.E?.[i]].map(x=>"<td>"+fmt(x)+"</td>").join("")+"</tr>").join("");
+  el("consumption").innerHTML=["食料","工業品","高級品"].map((name,i)=>"<tr><td>"+name+"</td>"+[state.C?.[i],state.Vafter?.[i],state.unmet?.[i]].map(x=>"<td>"+fmt(x)+"</td>").join("")+"</tr>").join("");
+  el("ledger").textContent=phase>=4?"財別の収支残差最大 "+fmt(Math.max(...initial.inventory.map((v,i)=>Math.abs(v-state.C[i]-state.Vafter[i])))):"フェーズ4で算出";
   el("rate").textContent=phase>=2?"生産能力上限への到達率 "+(state.f*100).toFixed(2)+"%（上限は初期需要から逆算）":"生産量はフェーズ2で算出";
 }
-function advance(){if(phase<3){state=runPhase(state,fixture,initial,++phase);render();}}
-function all(){while(phase<3)advance();}
+function advance(){if(phase<4){state=runPhase(state,fixture,initial,++phase);render();}}
+function all(){while(phase<4)advance();}
 el("next").onclick=advance;el("all").onclick=all;el("reset").onclick=()=>{phase=0;state={};render();};
+el("ratio").onchange=()=>{const r=Number(el("ratio").value);if(![0.5,1,1.5].includes(r))return;initial=initialize(fixture);initial.inventory=initial.inventory.map(v=>v*r);phase=0;state={};all();};
 all();
 </script></body></html>
