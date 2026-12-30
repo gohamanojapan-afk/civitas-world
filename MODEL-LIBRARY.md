@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S2 — 不足配分・食料バッファ・幸福度解析最適化
+- [設計と結果](roadmap-history/2026-12-30-p2-set-v2-s2-allocation.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2-allocation.mjs)。S1を直接利用、予測需要は明示入力。年度更新・移住は保留。
+
 ## P2-SET-V2-S1 — 新単位・資源ポテンシャル・消費
 - [合意と計画](roadmap-history/2026-12-30-p2-set-v2-roadmap.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2.mjs)・[実測](evaluation/independent-settlement-v2-s1/result.json)。旧P2-SET/SIMPLE-01の台帳契約を参照、新承認式による独立フェーズ1〜4のみ。旧核と対照保持。
 
