@@ -1,0 +1,4143 @@
+{
+  "config": {
+    "seed": 20261230,
+    "count": 100,
+    "min": 50,
+    "max": 500,
+    "a": 0.5,
+    "q": 0.5,
+    "k": 0.1,
+    "days": 365
+  },
+  "summary": {
+    "outcomes": {
+      "A": 10,
+      "D": 90,
+      "undecided": 0
+    },
+    "modes": {
+      "intercept": 46,
+      "joint": 54
+    },
+    "meanDays": 4.224008438815057,
+    "normalMeanDays": 2.894029380607664,
+    "minDays": 1.3550413926949618,
+    "maxDays": 7.887767310455238,
+    "interceptMeanDays": 4.186939759501638,
+    "interceptNormalMeanDays": 1.2956809373116547,
+    "meanHomeSaved": 3.806951586318421,
+    "homeSavedTotal": 175.11977297064738,
+    "shorter": 0,
+    "longer": 46,
+    "same": 54,
+    "maxResidual": 5.684341886080802e-14
+  },
+  "cases": [
+    {
+      "id": 1,
+      "attackerBase": 286,
+      "defenderBase": 107,
+      "b": 2.6728971962616823,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 6.864006157732092,
+      "normalElapsed": 6.864006157732092,
+      "initial": {
+        "a": 143,
+        "d": 107,
+        "d-local-a": 53.5,
+        "a-home": 286
+      },
+      "remaining": {
+        "a": 95.33333333333333,
+        "d": 79.99915123006532,
+        "d-local-a": 39.99957561503266,
+        "a-home": 286
+      },
+      "normalHomeRemaining": 79.99915123006532,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 429,
+          "active": 0,
+          "withdrawn": 95.33333333333333,
+          "loss": 47.66666666666667,
+          "reserve": 286
+        },
+        "D": {
+          "initial": 160.5,
+          "active": 119.99872684509799,
+          "withdrawn": 0,
+          "loss": 40.501273154902016,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "attackerBase": 324,
+      "defenderBase": 397,
+      "b": 0.8161209068010076,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.113717039774566,
+      "normalElapsed": 1.8339205709523954,
+      "initial": {
+        "a": 162,
+        "d": 397,
+        "d-local-a": 198.5,
+        "a-home": 324
+      },
+      "remaining": {
+        "a": 108,
+        "d": 397,
+        "d-local-a": 157.55078546297378,
+        "a-home": 324
+      },
+      "normalHomeRemaining": 388.75313503559045,
+      "homeSaved": 8.246864964409554,
+      "timeDelta": 4.279796468822171,
+      "ledger": {
+        "A": {
+          "initial": 486,
+          "active": 0,
+          "withdrawn": 108,
+          "loss": 54,
+          "reserve": 324
+        },
+        "D": {
+          "initial": 595.5,
+          "active": 157.55078546297378,
+          "withdrawn": 0,
+          "loss": 40.94921453702622,
+          "reserve": 397
+        }
+      }
+    },
+    {
+      "id": 3,
+      "attackerBase": 284,
+      "defenderBase": 263,
+      "b": 1.079847908745247,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.447521435175228,
+      "normalElapsed": 2.447521435175228,
+      "initial": {
+        "a": 142,
+        "d": 263,
+        "d-local-a": 131.5,
+        "a-home": 284
+      },
+      "remaining": {
+        "a": 94.66666666666666,
+        "d": 253.3579179104163,
+        "d-local-a": 126.67895895520815,
+        "a-home": 284
+      },
+      "normalHomeRemaining": 253.3579179104163,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 426,
+          "active": 0,
+          "withdrawn": 94.66666666666666,
+          "loss": 47.33333333333334,
+          "reserve": 284
+        },
+        "D": {
+          "initial": 394.5,
+          "active": 380.03687686562444,
+          "withdrawn": 0,
+          "loss": 14.463123134375564,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "attackerBase": 407,
+      "defenderBase": 281,
+      "b": 1.4483985765124556,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 3.3379401160659876,
+      "normalElapsed": 3.3379401160659876,
+      "initial": {
+        "a": 203.5,
+        "d": 281,
+        "d-local-a": 140.5,
+        "a-home": 407
+      },
+      "remaining": {
+        "a": 135.66666666666666,
+        "d": 262.17504283668904,
+        "d-local-a": 131.08752141834452,
+        "a-home": 407
+      },
+      "normalHomeRemaining": 262.17504283668904,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 610.5,
+          "active": 0,
+          "withdrawn": 135.66666666666666,
+          "loss": 67.83333333333334,
+          "reserve": 407
+        },
+        "D": {
+          "initial": 421.5,
+          "active": 393.26256425503357,
+          "withdrawn": 0,
+          "loss": 28.237435744966433,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 5,
+      "attackerBase": 424,
+      "defenderBase": 375,
+      "b": 1.1306666666666667,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.567741545309267,
+      "normalElapsed": 2.567741545309267,
+      "initial": {
+        "a": 212,
+        "d": 375,
+        "d-local-a": 187.5,
+        "a-home": 424
+      },
+      "remaining": {
+        "a": 141.33333333333331,
+        "d": 359.8995916215837,
+        "d-local-a": 179.94979581079184,
+        "a-home": 424
+      },
+      "normalHomeRemaining": 359.8995916215837,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 636,
+          "active": 0,
+          "withdrawn": 141.33333333333331,
+          "loss": 70.66666666666669,
+          "reserve": 424
+        },
+        "D": {
+          "initial": 562.5,
+          "active": 539.8493874323756,
+          "withdrawn": 0,
+          "loss": 22.650612567624478,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "attackerBase": 282,
+      "defenderBase": 327,
+      "b": 0.8623853211009175,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.5692829163342,
+      "normalElapsed": 1.9404470225822337,
+      "initial": {
+        "a": 141,
+        "d": 327,
+        "d-local-a": 163.5,
+        "a-home": 282
+      },
+      "remaining": {
+        "a": 94,
+        "d": 327,
+        "d-local-a": 125.24875248879727,
+        "a-home": 282
+      },
+      "normalHomeRemaining": 319.4058720673605,
+      "homeSaved": 7.594127932639481,
+      "timeDelta": 4.628835893751966,
+      "ledger": {
+        "A": {
+          "initial": 423,
+          "active": 0,
+          "withdrawn": 94,
+          "loss": 47,
+          "reserve": 282
+        },
+        "D": {
+          "initial": 490.5,
+          "active": 125.24875248879727,
+          "withdrawn": 0,
+          "loss": 38.251247511202735,
+          "reserve": 327
+        }
+      }
+    },
+    {
+      "id": 7,
+      "attackerBase": 424,
+      "defenderBase": 345,
+      "b": 1.228985507246377,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.8024659492618595,
+      "normalElapsed": 2.8024659492618595,
+      "initial": {
+        "a": 212,
+        "d": 345,
+        "d-local-a": 172.5,
+        "a-home": 424
+      },
+      "remaining": {
+        "a": 141.33333333333331,
+        "d": 328.52353956662324,
+        "d-local-a": 164.26176978331162,
+        "a-home": 424
+      },
+      "normalHomeRemaining": 328.52353956662324,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 636,
+          "active": 0,
+          "withdrawn": 141.33333333333331,
+          "loss": 70.66666666666669,
+          "reserve": 424
+        },
+        "D": {
+          "initial": 517.5,
+          "active": 492.7853093499349,
+          "withdrawn": 0,
+          "loss": 24.714690650065137,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "attackerBase": 218,
+      "defenderBase": 74,
+      "b": 2.945945945945946,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 7.887767310455238,
+      "normalElapsed": 7.887767310455238,
+      "initial": {
+        "a": 109,
+        "d": 74,
+        "d-local-a": 37,
+        "a-home": 218
+      },
+      "remaining": {
+        "a": 72.66666666666666,
+        "d": 50.4224132017342,
+        "d-local-a": 25.2112066008671,
+        "a-home": 218
+      },
+      "normalHomeRemaining": 50.4224132017342,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 327,
+          "active": 0,
+          "withdrawn": 72.66666666666666,
+          "loss": 36.33333333333334,
+          "reserve": 218
+        },
+        "D": {
+          "initial": 111,
+          "active": 75.6336198026013,
+          "withdrawn": 0,
+          "loss": 35.3663801973987,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 9,
+      "attackerBase": 243,
+      "defenderBase": 194,
+      "b": 1.2525773195876289,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.8592352882842995,
+      "normalElapsed": 2.8592352882842995,
+      "initial": {
+        "a": 121.5,
+        "d": 194,
+        "d-local-a": 97,
+        "a-home": 243
+      },
+      "remaining": {
+        "a": 81,
+        "d": 184.366482854124,
+        "d-local-a": 92.183241427062,
+        "a-home": 243
+      },
+      "normalHomeRemaining": 184.366482854124,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 364.5,
+          "active": 0,
+          "withdrawn": 81,
+          "loss": 40.5,
+          "reserve": 243
+        },
+        "D": {
+          "initial": 291,
+          "active": 276.549724281186,
+          "withdrawn": 0,
+          "loss": 14.450275718813998,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "attackerBase": 407,
+      "defenderBase": 470,
+      "b": 0.8659574468085106,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.6055276061664,
+      "normalElapsed": 1.9486899652415781,
+      "initial": {
+        "a": 203.5,
+        "d": 470,
+        "d-local-a": 235,
+        "a-home": 407
+      },
+      "remaining": {
+        "a": 135.66666666666666,
+        "d": 470,
+        "d-local-a": 179.49427412718336,
+        "a-home": 407
+      },
+      "normalHomeRemaining": 458.99319503280185,
+      "homeSaved": 11.00680496719815,
+      "timeDelta": 4.656837640924822,
+      "ledger": {
+        "A": {
+          "initial": 610.5,
+          "active": 0,
+          "withdrawn": 135.66666666666666,
+          "loss": 67.83333333333334,
+          "reserve": 407
+        },
+        "D": {
+          "initial": 705,
+          "active": 179.49427412718336,
+          "withdrawn": 0,
+          "loss": 55.50572587281664,
+          "reserve": 470
+        }
+      }
+    },
+    {
+      "id": 11,
+      "attackerBase": 441,
+      "defenderBase": 78,
+      "b": 5.653846153846154,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 3.6982513845075125,
+      "normalElapsed": 3.6982513845075125,
+      "initial": {
+        "a": 220.5,
+        "d": 78,
+        "d-local-a": 39,
+        "a-home": 441
+      },
+      "remaining": {
+        "a": 202.52222100302967,
+        "d": 52,
+        "d-local-a": 26,
+        "a-home": 441
+      },
+      "normalHomeRemaining": 52,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 661.5,
+          "active": 202.52222100302967,
+          "withdrawn": 0,
+          "loss": 17.97777899697033,
+          "reserve": 441
+        },
+        "D": {
+          "initial": 117,
+          "active": 0,
+          "withdrawn": 78,
+          "loss": 39,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "attackerBase": 107,
+      "defenderBase": 157,
+      "b": 0.6815286624203821,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.906378426845511,
+      "normalElapsed": 1.5262627647246567,
+      "initial": {
+        "a": 53.5,
+        "d": 157,
+        "d-local-a": 78.5,
+        "a-home": 107
+      },
+      "remaining": {
+        "a": 35.666666666666664,
+        "d": 157,
+        "d-local-a": 67.61738763891366,
+        "a-home": 107
+      },
+      "normalHomeRemaining": 154.73290407970202,
+      "homeSaved": 2.267095920297976,
+      "timeDelta": 3.380115662120854,
+      "ledger": {
+        "A": {
+          "initial": 160.5,
+          "active": 0,
+          "withdrawn": 35.666666666666664,
+          "loss": 17.833333333333336,
+          "reserve": 107
+        },
+        "D": {
+          "initial": 235.5,
+          "active": 67.61738763891366,
+          "withdrawn": 0,
+          "loss": 10.882612361086345,
+          "reserve": 157
+        }
+      }
+    },
+    {
+      "id": 13,
+      "attackerBase": 159,
+      "defenderBase": 190,
+      "b": 0.8368421052631579,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.314694116992226,
+      "normalElapsed": 1.881579740510744,
+      "initial": {
+        "a": 79.5,
+        "d": 190,
+        "d-local-a": 95,
+        "a-home": 159
+      },
+      "remaining": {
+        "a": 53,
+        "d": 190,
+        "d-local-a": 74.25462948530549,
+        "a-home": 159
+      },
+      "normalHomeRemaining": 185.8479067529265,
+      "homeSaved": 4.152093247073509,
+      "timeDelta": 4.433114376481482,
+      "ledger": {
+        "A": {
+          "initial": 238.5,
+          "active": 0,
+          "withdrawn": 53,
+          "loss": 26.5,
+          "reserve": 159
+        },
+        "D": {
+          "initial": 285,
+          "active": 74.25462948530549,
+          "withdrawn": 0,
+          "loss": 20.745370514694514,
+          "reserve": 190
+        }
+      }
+    },
+    {
+      "id": 14,
+      "attackerBase": 87,
+      "defenderBase": 145,
+      "b": 0.6,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.238707110006838,
+      "normalElapsed": 1.3413267425133835,
+      "initial": {
+        "a": 43.5,
+        "d": 145,
+        "d-local-a": 72.5,
+        "a-home": 87
+      },
+      "remaining": {
+        "a": 29,
+        "d": 145,
+        "d-local-a": 64.8459713474939,
+        "a-home": 87
+      },
+      "normalHomeRemaining": 143.3798374171828,
+      "homeSaved": 1.620162582817187,
+      "timeDelta": 2.8973803674934544,
+      "ledger": {
+        "A": {
+          "initial": 130.5,
+          "active": 0,
+          "withdrawn": 29,
+          "loss": 14.5,
+          "reserve": 87
+        },
+        "D": {
+          "initial": 217.5,
+          "active": 64.8459713474939,
+          "withdrawn": 0,
+          "loss": 7.654028652506099,
+          "reserve": 145
+        }
+      }
+    },
+    {
+      "id": 15,
+      "attackerBase": 497,
+      "defenderBase": 308,
+      "b": 1.6136363636363635,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 3.753820256514885,
+      "normalElapsed": 3.753820256514885,
+      "initial": {
+        "a": 248.5,
+        "d": 308,
+        "d-local-a": 154,
+        "a-home": 497
+      },
+      "remaining": {
+        "a": 165.66666666666666,
+        "d": 282.16401411979797,
+        "d-local-a": 141.08200705989898,
+        "a-home": 497
+      },
+      "normalHomeRemaining": 282.16401411979797,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 745.5,
+          "active": 0,
+          "withdrawn": 165.66666666666666,
+          "loss": 82.83333333333334,
+          "reserve": 497
+        },
+        "D": {
+          "initial": 462,
+          "active": 423.246021179697,
+          "withdrawn": 0,
+          "loss": 38.75397882030305,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 16,
+      "attackerBase": 208,
+      "defenderBase": 422,
+      "b": 0.4928909952606635,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 3.413253890021944,
+      "normalElapsed": 1.099727844171076,
+      "initial": {
+        "a": 104,
+        "d": 422,
+        "d-local-a": 211,
+        "a-home": 208
+      },
+      "remaining": {
+        "a": 69.33333333333333,
+        "d": 422,
+        "d-local-a": 196.2450282455867,
+        "a-home": 208
+      },
+      "normalHomeRemaining": 418.8238086786009,
+      "homeSaved": 3.176191321399074,
+      "timeDelta": 2.3135260458508675,
+      "ledger": {
+        "A": {
+          "initial": 312,
+          "active": 0,
+          "withdrawn": 69.33333333333333,
+          "loss": 34.66666666666667,
+          "reserve": 208
+        },
+        "D": {
+          "initial": 633,
+          "active": 196.2450282455867,
+          "withdrawn": 0,
+          "loss": 14.754971754413305,
+          "reserve": 422
+        }
+      }
+    },
+    {
+      "id": 17,
+      "attackerBase": 447,
+      "defenderBase": 199,
+      "b": 2.2462311557788945,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.490181804920582,
+      "normalElapsed": 5.490181804920582,
+      "initial": {
+        "a": 223.5,
+        "d": 199,
+        "d-local-a": 99.5,
+        "a-home": 447
+      },
+      "remaining": {
+        "a": 149,
+        "d": 165.12756011977865,
+        "d-local-a": 82.56378005988933,
+        "a-home": 447
+      },
+      "normalHomeRemaining": 165.12756011977865,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 670.5,
+          "active": 0,
+          "withdrawn": 149,
+          "loss": 74.5,
+          "reserve": 447
+        },
+        "D": {
+          "initial": 298.5,
+          "active": 247.69134017966798,
+          "withdrawn": 0,
+          "loss": 50.808659820332025,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 18,
+      "attackerBase": 311,
+      "defenderBase": 179,
+      "b": 1.7374301675977655,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.07384840154927,
+      "normalElapsed": 4.07384840154927,
+      "initial": {
+        "a": 155.5,
+        "d": 179,
+        "d-local-a": 89.5,
+        "a-home": 311
+      },
+      "remaining": {
+        "a": 103.66666666666666,
+        "d": 161.46382846084933,
+        "d-local-a": 80.73191423042466,
+        "a-home": 311
+      },
+      "normalHomeRemaining": 161.46382846084933,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 466.5,
+          "active": 0,
+          "withdrawn": 103.66666666666666,
+          "loss": 51.83333333333334,
+          "reserve": 311
+        },
+        "D": {
+          "initial": 268.5,
+          "active": 242.195742691274,
+          "withdrawn": 0,
+          "loss": 26.304257308726008,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 19,
+      "attackerBase": 162,
+      "defenderBase": 419,
+      "b": 0.38663484486873506,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.637240397818308,
+      "normalElapsed": 0.8613128906662844,
+      "initial": {
+        "a": 81,
+        "d": 419,
+        "d-local-a": 209.5,
+        "a-home": 162
+      },
+      "remaining": {
+        "a": 54,
+        "d": 419,
+        "d-local-a": 200.6121880644344,
+        "a-home": 162
+      },
+      "normalHomeRemaining": 417.062345459285,
+      "homeSaved": 1.937654540715016,
+      "timeDelta": 1.7759275071520235,
+      "ledger": {
+        "A": {
+          "initial": 243,
+          "active": 0,
+          "withdrawn": 54,
+          "loss": 27,
+          "reserve": 162
+        },
+        "D": {
+          "initial": 628.5,
+          "active": 200.6121880644344,
+          "withdrawn": 0,
+          "loss": 8.887811935565594,
+          "reserve": 419
+        }
+      }
+    },
+    {
+      "id": 20,
+      "attackerBase": 82,
+      "defenderBase": 306,
+      "b": 0.2679738562091503,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 1.8059006725154592,
+      "normalElapsed": 0.5962029897367809,
+      "initial": {
+        "a": 41,
+        "d": 306,
+        "d-local-a": 153,
+        "a-home": 82
+      },
+      "remaining": {
+        "a": 27.333333333333332,
+        "d": 306,
+        "d-local-a": 149.91701408149478,
+        "a-home": 82
+      },
+      "normalHomeRemaining": 305.321041318159,
+      "homeSaved": 0.6789586818409816,
+      "timeDelta": 1.2096976827786783,
+      "ledger": {
+        "A": {
+          "initial": 123,
+          "active": 0,
+          "withdrawn": 27.333333333333332,
+          "loss": 13.666666666666668,
+          "reserve": 82
+        },
+        "D": {
+          "initial": 459,
+          "active": 149.91701408149478,
+          "withdrawn": 0,
+          "loss": 3.0829859185052157,
+          "reserve": 306
+        }
+      }
+    },
+    {
+      "id": 21,
+      "attackerBase": 287,
+      "defenderBase": 433,
+      "b": 0.6628175519630485,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.749578855031884,
+      "normalElapsed": 1.4837318265499377,
+      "initial": {
+        "a": 143.5,
+        "d": 433,
+        "d-local-a": 216.5,
+        "a-home": 287
+      },
+      "remaining": {
+        "a": 95.66666666666666,
+        "d": 433,
+        "d-local-a": 188.2341921944871,
+        "a-home": 287
+      },
+      "normalHomeRemaining": 427.0883911172961,
+      "homeSaved": 5.911608882703888,
+      "timeDelta": 3.2658470284819465,
+      "ledger": {
+        "A": {
+          "initial": 430.5,
+          "active": 0,
+          "withdrawn": 95.66666666666666,
+          "loss": 47.83333333333334,
+          "reserve": 287
+        },
+        "D": {
+          "initial": 649.5,
+          "active": 188.2341921944871,
+          "withdrawn": 0,
+          "loss": 28.265807805512907,
+          "reserve": 433
+        }
+      }
+    },
+    {
+      "id": 22,
+      "attackerBase": 448,
+      "defenderBase": 201,
+      "b": 2.228855721393035,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.438496485472268,
+      "normalElapsed": 5.438496485472268,
+      "initial": {
+        "a": 224,
+        "d": 201,
+        "d-local-a": 100.5,
+        "a-home": 448
+      },
+      "remaining": {
+        "a": 149.33333333333331,
+        "d": 167.36745262305593,
+        "d-local-a": 83.68372631152796,
+        "a-home": 448
+      },
+      "normalHomeRemaining": 167.36745262305593,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 672,
+          "active": 0,
+          "withdrawn": 149.33333333333331,
+          "loss": 74.66666666666669,
+          "reserve": 448
+        },
+        "D": {
+          "initial": 301.5,
+          "active": 251.0511789345839,
+          "withdrawn": 0,
+          "loss": 50.44882106541611,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 23,
+      "attackerBase": 183,
+      "defenderBase": 133,
+      "b": 1.3759398496240602,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 3.159164576145791,
+      "normalElapsed": 3.159164576145791,
+      "initial": {
+        "a": 91.5,
+        "d": 133,
+        "d-local-a": 66.5,
+        "a-home": 183
+      },
+      "remaining": {
+        "a": 61,
+        "d": 124.98711044654874,
+        "d-local-a": 62.49355522327437,
+        "a-home": 183
+      },
+      "normalHomeRemaining": 124.98711044654874,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 274.5,
+          "active": 0,
+          "withdrawn": 61,
+          "loss": 30.5,
+          "reserve": 183
+        },
+        "D": {
+          "initial": 199.5,
+          "active": 187.4806656698231,
+          "withdrawn": 0,
+          "loss": 12.01933433017689,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 24,
+      "attackerBase": 122,
+      "defenderBase": 434,
+      "b": 0.28110599078341014,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 1.8964917040534042,
+      "normalElapsed": 0.6254945896755227,
+      "initial": {
+        "a": 61,
+        "d": 434,
+        "d-local-a": 217,
+        "a-home": 122
+      },
+      "remaining": {
+        "a": 40.666666666666664,
+        "d": 434,
+        "d-local-a": 212.18335886156999,
+        "a-home": 122
+      },
+      "normalHomeRemaining": 432.94022054771176,
+      "homeSaved": 1.0597794522882396,
+      "timeDelta": 1.2709971143778813,
+      "ledger": {
+        "A": {
+          "initial": 183,
+          "active": 0,
+          "withdrawn": 40.666666666666664,
+          "loss": 20.333333333333336,
+          "reserve": 122
+        },
+        "D": {
+          "initial": 651,
+          "active": 212.18335886156999,
+          "withdrawn": 0,
+          "loss": 4.816641138430015,
+          "reserve": 434
+        }
+      }
+    },
+    {
+      "id": 25,
+      "attackerBase": 229,
+      "defenderBase": 94,
+      "b": 2.4361702127659575,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 6.0748457760676855,
+      "normalElapsed": 6.0748457760676855,
+      "initial": {
+        "a": 114.5,
+        "d": 94,
+        "d-local-a": 47,
+        "a-home": 229
+      },
+      "remaining": {
+        "a": 76.33333333333333,
+        "d": 74.82580593998239,
+        "d-local-a": 37.412902969991194,
+        "a-home": 229
+      },
+      "normalHomeRemaining": 74.82580593998239,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 343.5,
+          "active": 0,
+          "withdrawn": 76.33333333333333,
+          "loss": 38.16666666666667,
+          "reserve": 229
+        },
+        "D": {
+          "initial": 141,
+          "active": 112.23870890997358,
+          "withdrawn": 0,
+          "loss": 28.76129109002642,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 26,
+      "attackerBase": 458,
+      "defenderBase": 351,
+      "b": 1.3048433048433048,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.9856600377454012,
+      "normalElapsed": 2.9856600377454012,
+      "initial": {
+        "a": 229,
+        "d": 351,
+        "d-local-a": 175.5,
+        "a-home": 458
+      },
+      "remaining": {
+        "a": 152.66666666666666,
+        "d": 332.04307693170114,
+        "d-local-a": 166.02153846585057,
+        "a-home": 458
+      },
+      "normalHomeRemaining": 332.04307693170114,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 687,
+          "active": 0,
+          "withdrawn": 152.66666666666666,
+          "loss": 76.33333333333334,
+          "reserve": 458
+        },
+        "D": {
+          "initial": 526.5,
+          "active": 498.06461539755173,
+          "withdrawn": 0,
+          "loss": 28.435384602448295,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 27,
+      "attackerBase": 447,
+      "defenderBase": 116,
+      "b": 3.853448275862069,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 5.760507974441503,
+      "normalElapsed": 5.760507974441503,
+      "initial": {
+        "a": 223.5,
+        "d": 116,
+        "d-local-a": 58,
+        "a-home": 447
+      },
+      "remaining": {
+        "a": 182.02266342409126,
+        "d": 77.33333333333333,
+        "d-local-a": 38.666666666666664,
+        "a-home": 447
+      },
+      "normalHomeRemaining": 77.33333333333333,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 670.5,
+          "active": 182.02266342409126,
+          "withdrawn": 0,
+          "loss": 41.47733657590874,
+          "reserve": 447
+        },
+        "D": {
+          "initial": 174,
+          "active": 0,
+          "withdrawn": 116,
+          "loss": 58.00000000000001,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 28,
+      "attackerBase": 287,
+      "defenderBase": 129,
+      "b": 2.2248062015503876,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.426490620423602,
+      "normalElapsed": 5.426490620423602,
+      "initial": {
+        "a": 143.5,
+        "d": 129,
+        "d-local-a": 64.5,
+        "a-home": 287
+      },
+      "remaining": {
+        "a": 95.66666666666666,
+        "d": 107.5011340738343,
+        "d-local-a": 53.75056703691715,
+        "a-home": 287
+      },
+      "normalHomeRemaining": 107.5011340738343,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 430.5,
+          "active": 0,
+          "withdrawn": 95.66666666666666,
+          "loss": 47.83333333333334,
+          "reserve": 287
+        },
+        "D": {
+          "initial": 193.5,
+          "active": 161.25170111075144,
+          "withdrawn": 0,
+          "loss": 32.24829888924856,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 29,
+      "attackerBase": 393,
+      "defenderBase": 182,
+      "b": 2.159340659340659,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.234428264699917,
+      "normalElapsed": 5.234428264699917,
+      "initial": {
+        "a": 196.5,
+        "d": 182,
+        "d-local-a": 91,
+        "a-home": 393
+      },
+      "remaining": {
+        "a": 131,
+        "d": 153.59072599317682,
+        "d-local-a": 76.79536299658841,
+        "a-home": 393
+      },
+      "normalHomeRemaining": 153.59072599317682,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 589.5,
+          "active": 0,
+          "withdrawn": 131,
+          "loss": 65.5,
+          "reserve": 393
+        },
+        "D": {
+          "initial": 273,
+          "active": 230.38608898976523,
+          "withdrawn": 0,
+          "loss": 42.61391101023477,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 30,
+      "attackerBase": 427,
+      "defenderBase": 217,
+      "b": 1.967741935483871,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.692295014858939,
+      "normalElapsed": 4.692295014858939,
+      "initial": {
+        "a": 213.5,
+        "d": 217,
+        "d-local-a": 108.5,
+        "a-home": 427
+      },
+      "remaining": {
+        "a": 142.33333333333331,
+        "d": 189.29903184324561,
+        "d-local-a": 94.64951592162281,
+        "a-home": 427
+      },
+      "normalHomeRemaining": 189.29903184324561,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 640.5,
+          "active": 0,
+          "withdrawn": 142.33333333333331,
+          "loss": 71.16666666666669,
+          "reserve": 427
+        },
+        "D": {
+          "initial": 325.5,
+          "active": 283.9485477648684,
+          "withdrawn": 0,
+          "loss": 41.55145223513158,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 31,
+      "attackerBase": 456,
+      "defenderBase": 451,
+      "b": 1.0110864745011086,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.285955641607635,
+      "normalElapsed": 2.285955641607635,
+      "initial": {
+        "a": 228,
+        "d": 451,
+        "d-local-a": 225.5,
+        "a-home": 456
+      },
+      "remaining": {
+        "a": 152,
+        "d": 436.5380217626461,
+        "d-local-a": 218.26901088132306,
+        "a-home": 456
+      },
+      "normalHomeRemaining": 436.5380217626461,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 684,
+          "active": 0,
+          "withdrawn": 152,
+          "loss": 76,
+          "reserve": 456
+        },
+        "D": {
+          "initial": 676.5,
+          "active": 654.8070326439691,
+          "withdrawn": 0,
+          "loss": 21.692967356030834,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 32,
+      "attackerBase": 218,
+      "defenderBase": 232,
+      "b": 0.9396551724137931,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 7.393688407459436,
+      "normalElapsed": 2.1193587832290968,
+      "initial": {
+        "a": 109,
+        "d": 232,
+        "d-local-a": 116,
+        "a-home": 218
+      },
+      "remaining": {
+        "a": 72.66666666666666,
+        "d": 232,
+        "d-local-a": 82.79761134504089,
+        "a-home": 218
+      },
+      "normalHomeRemaining": 225.58905060549017,
+      "homeSaved": 6.410949394509828,
+      "timeDelta": 5.274329624230339,
+      "ledger": {
+        "A": {
+          "initial": 327,
+          "active": 0,
+          "withdrawn": 72.66666666666666,
+          "loss": 36.33333333333334,
+          "reserve": 218
+        },
+        "D": {
+          "initial": 348,
+          "active": 82.79761134504089,
+          "withdrawn": 0,
+          "loss": 33.20238865495911,
+          "reserve": 232
+        }
+      }
+    },
+    {
+      "id": 33,
+      "attackerBase": 279,
+      "defenderBase": 129,
+      "b": 2.1627906976744184,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.24445694906092,
+      "normalElapsed": 5.24445694906092,
+      "initial": {
+        "a": 139.5,
+        "d": 129,
+        "d-local-a": 64.5,
+        "a-home": 279
+      },
+      "remaining": {
+        "a": 93,
+        "d": 108.7933821516732,
+        "d-local-a": 54.3966910758366,
+        "a-home": 279
+      },
+      "normalHomeRemaining": 108.7933821516732,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 418.5,
+          "active": 0,
+          "withdrawn": 93,
+          "loss": 46.5,
+          "reserve": 279
+        },
+        "D": {
+          "initial": 193.5,
+          "active": 163.1900732275098,
+          "withdrawn": 0,
+          "loss": 30.3099267724902,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 34,
+      "attackerBase": 135,
+      "defenderBase": 372,
+      "b": 0.3629032258064516,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.46843411327412,
+      "normalElapsed": 0.8082072973231005,
+      "initial": {
+        "a": 67.5,
+        "d": 372,
+        "d-local-a": 186,
+        "a-home": 135
+      },
+      "remaining": {
+        "a": 45,
+        "d": 372,
+        "d-local-a": 179.06632849310336,
+        "a-home": 135
+      },
+      "normalHomeRemaining": 370.48481750268786,
+      "homeSaved": 1.5151824973121393,
+      "timeDelta": 1.6602268159510196,
+      "ledger": {
+        "A": {
+          "initial": 202.5,
+          "active": 0,
+          "withdrawn": 45,
+          "loss": 22.5,
+          "reserve": 135
+        },
+        "D": {
+          "initial": 558,
+          "active": 179.06632849310336,
+          "withdrawn": 0,
+          "loss": 6.933671506896644,
+          "reserve": 372
+        }
+      }
+    },
+    {
+      "id": 35,
+      "attackerBase": 52,
+      "defenderBase": 172,
+      "b": 0.3023255813953488,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.043536812150175,
+      "normalElapsed": 0.6728483888235711,
+      "initial": {
+        "a": 26,
+        "d": 172,
+        "d-local-a": 86,
+        "a-home": 52
+      },
+      "remaining": {
+        "a": 17.333333333333332,
+        "d": 172,
+        "d-local-a": 83.78809249794654,
+        "a-home": 52
+      },
+      "normalHomeRemaining": 171.51409976953232,
+      "homeSaved": 0.48590023046767783,
+      "timeDelta": 1.370688423326604,
+      "ledger": {
+        "A": {
+          "initial": 78,
+          "active": 0,
+          "withdrawn": 17.333333333333332,
+          "loss": 8.666666666666668,
+          "reserve": 52
+        },
+        "D": {
+          "initial": 258,
+          "active": 83.78809249794654,
+          "withdrawn": 0,
+          "loss": 2.2119075020534638,
+          "reserve": 172
+        }
+      }
+    },
+    {
+      "id": 36,
+      "attackerBase": 280,
+      "defenderBase": 444,
+      "b": 0.6306306306306306,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.4849800579258625,
+      "normalElapsed": 1.4106939729007173,
+      "initial": {
+        "a": 140,
+        "d": 444,
+        "d-local-a": 222,
+        "a-home": 280
+      },
+      "remaining": {
+        "a": 93.33333333333333,
+        "d": 444,
+        "d-local-a": 195.9467047722699,
+        "a-home": 280
+      },
+      "normalHomeRemaining": 438.51624123532815,
+      "homeSaved": 5.4837587646718475,
+      "timeDelta": 3.074286085025145,
+      "ledger": {
+        "A": {
+          "initial": 420,
+          "active": 0,
+          "withdrawn": 93.33333333333333,
+          "loss": 46.66666666666667,
+          "reserve": 280
+        },
+        "D": {
+          "initial": 666,
+          "active": 195.9467047722699,
+          "withdrawn": 0,
+          "loss": 26.053295227730104,
+          "reserve": 444
+        }
+      }
+    },
+    {
+      "id": 37,
+      "attackerBase": 190,
+      "defenderBase": 441,
+      "b": 0.4308390022675737,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.9557609106729865,
+      "normalElapsed": 0.960362886132389,
+      "initial": {
+        "a": 95,
+        "d": 441,
+        "d-local-a": 220.5,
+        "a-home": 190
+      },
+      "remaining": {
+        "a": 63.33333333333333,
+        "d": 441,
+        "d-local-a": 208.82136172123558,
+        "a-home": 190
+      },
+      "normalHomeRemaining": 438.4661958900271,
+      "homeSaved": 2.533804109972891,
+      "timeDelta": 1.9953980245405976,
+      "ledger": {
+        "A": {
+          "initial": 285,
+          "active": 0,
+          "withdrawn": 63.33333333333333,
+          "loss": 31.66666666666667,
+          "reserve": 190
+        },
+        "D": {
+          "initial": 661.5,
+          "active": 208.82136172123558,
+          "withdrawn": 0,
+          "loss": 11.678638278764424,
+          "reserve": 441
+        }
+      }
+    },
+    {
+      "id": 38,
+      "attackerBase": 448,
+      "defenderBase": 238,
+      "b": 1.8823529411764706,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.45917364685944,
+      "normalElapsed": 4.45917364685944,
+      "initial": {
+        "a": 224,
+        "d": 238,
+        "d-local-a": 119,
+        "a-home": 448
+      },
+      "remaining": {
+        "a": 149.33333333333331,
+        "d": 210.3684011384097,
+        "d-local-a": 105.18420056920485,
+        "a-home": 448
+      },
+      "normalHomeRemaining": 210.3684011384097,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 672,
+          "active": 0,
+          "withdrawn": 149.33333333333331,
+          "loss": 74.66666666666669,
+          "reserve": 448
+        },
+        "D": {
+          "initial": 357,
+          "active": 315.55260170761454,
+          "withdrawn": 0,
+          "loss": 41.44739829238546,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 39,
+      "attackerBase": 399,
+      "defenderBase": 78,
+      "b": 5.115384615384615,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 4.131480978591974,
+      "normalElapsed": 4.131480978591974,
+      "initial": {
+        "a": 199.5,
+        "d": 78,
+        "d-local-a": 39,
+        "a-home": 399
+      },
+      "remaining": {
+        "a": 179.43034860357372,
+        "d": 52,
+        "d-local-a": 26,
+        "a-home": 399
+      },
+      "normalHomeRemaining": 52,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 598.5,
+          "active": 179.43034860357372,
+          "withdrawn": 0,
+          "loss": 20.06965139642628,
+          "reserve": 399
+        },
+        "D": {
+          "initial": 117,
+          "active": 0,
+          "withdrawn": 78,
+          "loss": 39,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 40,
+      "attackerBase": 377,
+      "defenderBase": 179,
+      "b": 2.106145251396648,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.0810522245819145,
+      "normalElapsed": 5.0810522245819145,
+      "initial": {
+        "a": 188.5,
+        "d": 179,
+        "d-local-a": 89.5,
+        "a-home": 377
+      },
+      "remaining": {
+        "a": 125.66666666666666,
+        "d": 152.53722476258574,
+        "d-local-a": 76.26861238129287,
+        "a-home": 377
+      },
+      "normalHomeRemaining": 152.53722476258574,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 565.5,
+          "active": 0,
+          "withdrawn": 125.66666666666666,
+          "loss": 62.83333333333334,
+          "reserve": 377
+        },
+        "D": {
+          "initial": 268.5,
+          "active": 228.8058371438786,
+          "withdrawn": 0,
+          "loss": 39.694162856121395,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 41,
+      "attackerBase": 189,
+      "defenderBase": 67,
+      "b": 2.8208955223880596,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 7.400946707532608,
+      "normalElapsed": 7.400946707532608,
+      "initial": {
+        "a": 94.5,
+        "d": 67,
+        "d-local-a": 33.5,
+        "a-home": 189
+      },
+      "remaining": {
+        "a": 63,
+        "d": 47.79121258139408,
+        "d-local-a": 23.89560629069704,
+        "a-home": 189
+      },
+      "normalHomeRemaining": 47.79121258139408,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 283.5,
+          "active": 0,
+          "withdrawn": 63,
+          "loss": 31.5,
+          "reserve": 189
+        },
+        "D": {
+          "initial": 100.5,
+          "active": 71.68681887209112,
+          "withdrawn": 0,
+          "loss": 28.813181127908884,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 42,
+      "attackerBase": 233,
+      "defenderBase": 360,
+      "b": 0.6472222222222223,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.620593427199211,
+      "normalElapsed": 1.448324030831698,
+      "initial": {
+        "a": 116.5,
+        "d": 360,
+        "d-local-a": 180,
+        "a-home": 233
+      },
+      "remaining": {
+        "a": 77.66666666666666,
+        "d": 360,
+        "d-local-a": 157.67010214720833,
+        "a-home": 233
+      },
+      "normalHomeRemaining": 355.3151096709705,
+      "homeSaved": 4.684890329029486,
+      "timeDelta": 3.1722693963675126,
+      "ledger": {
+        "A": {
+          "initial": 349.5,
+          "active": 0,
+          "withdrawn": 77.66666666666666,
+          "loss": 38.83333333333334,
+          "reserve": 233
+        },
+        "D": {
+          "initial": 540,
+          "active": 157.67010214720833,
+          "withdrawn": 0,
+          "loss": 22.329897852791674,
+          "reserve": 360
+        }
+      }
+    },
+    {
+      "id": 43,
+      "attackerBase": 253,
+      "defenderBase": 295,
+      "b": 0.8576271186440678,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.5212546726397225,
+      "normalElapsed": 1.9294711860869902,
+      "initial": {
+        "a": 126.5,
+        "d": 295,
+        "d-local-a": 147.5,
+        "a-home": 253
+      },
+      "remaining": {
+        "a": 84.33333333333333,
+        "d": 295,
+        "d-local-a": 113.42888129180818,
+        "a-home": 253
+      },
+      "normalHomeRemaining": 288.2253062458149,
+      "homeSaved": 6.77469375418508,
+      "timeDelta": 4.591783486552732,
+      "ledger": {
+        "A": {
+          "initial": 379.5,
+          "active": 0,
+          "withdrawn": 84.33333333333333,
+          "loss": 42.16666666666667,
+          "reserve": 253
+        },
+        "D": {
+          "initial": 442.5,
+          "active": 113.42888129180818,
+          "withdrawn": 0,
+          "loss": 34.07111870819182,
+          "reserve": 295
+        }
+      }
+    },
+    {
+      "id": 44,
+      "attackerBase": 156,
+      "defenderBase": 242,
+      "b": 0.6446280991735537,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.599282533986999,
+      "normalElapsed": 1.442437839308797,
+      "initial": {
+        "a": 78,
+        "d": 242,
+        "d-local-a": 121,
+        "a-home": 156
+      },
+      "remaining": {
+        "a": 52,
+        "d": 242,
+        "d-local-a": 106.11785900591852,
+        "a-home": 156
+      },
+      "normalHomeRemaining": 238.87607200759516,
+      "homeSaved": 3.1239279924048446,
+      "timeDelta": 3.156844694678202,
+      "ledger": {
+        "A": {
+          "initial": 234,
+          "active": 0,
+          "withdrawn": 52,
+          "loss": 26,
+          "reserve": 156
+        },
+        "D": {
+          "initial": 363,
+          "active": 106.11785900591852,
+          "withdrawn": 0,
+          "loss": 14.882140994081482,
+          "reserve": 242
+        }
+      }
+    },
+    {
+      "id": 45,
+      "attackerBase": 228,
+      "defenderBase": 223,
+      "b": 1.0224215246636772,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.3125056577039516,
+      "normalElapsed": 2.3125056577039516,
+      "initial": {
+        "a": 114,
+        "d": 223,
+        "d-local-a": 111.5,
+        "a-home": 228
+      },
+      "remaining": {
+        "a": 76,
+        "d": 215.6852130098656,
+        "d-local-a": 107.8426065049328,
+        "a-home": 228
+      },
+      "normalHomeRemaining": 215.6852130098656,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 342,
+          "active": 0,
+          "withdrawn": 76,
+          "loss": 38,
+          "reserve": 228
+        },
+        "D": {
+          "initial": 334.5,
+          "active": 323.5278195147984,
+          "withdrawn": 0,
+          "loss": 10.97218048520159,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 46,
+      "attackerBase": 67,
+      "defenderBase": 95,
+      "b": 0.7052631578947368,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.108687158398408,
+      "normalElapsed": 1.5802914512872805,
+      "initial": {
+        "a": 33.5,
+        "d": 95,
+        "d-local-a": 47.5,
+        "a-home": 67
+      },
+      "remaining": {
+        "a": 22.333333333333332,
+        "d": 95,
+        "d-local-a": 40.407645041226765,
+        "a-home": 67
+      },
+      "normalHomeRemaining": 93.53021562344387,
+      "homeSaved": 1.4697843765561345,
+      "timeDelta": 3.5283957071111276,
+      "ledger": {
+        "A": {
+          "initial": 100.5,
+          "active": 0,
+          "withdrawn": 22.333333333333332,
+          "loss": 11.166666666666668,
+          "reserve": 67
+        },
+        "D": {
+          "initial": 142.5,
+          "active": 40.407645041226765,
+          "withdrawn": 0,
+          "loss": 7.092354958773235,
+          "reserve": 95
+        }
+      }
+    },
+    {
+      "id": 47,
+      "attackerBase": 161,
+      "defenderBase": 215,
+      "b": 0.7488372093023256,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.491018400041196,
+      "normalElapsed": 1.6797245097347857,
+      "initial": {
+        "a": 80.5,
+        "d": 215,
+        "d-local-a": 107.5,
+        "a-home": 161
+      },
+      "remaining": {
+        "a": 53.666666666666664,
+        "d": 215,
+        "d-local-a": 89.19703532691607,
+        "a-home": 161
+      },
+      "normalHomeRemaining": 211.24615563745758,
+      "homeSaved": 3.7538443625424236,
+      "timeDelta": 3.8112938903064104,
+      "ledger": {
+        "A": {
+          "initial": 241.5,
+          "active": 0,
+          "withdrawn": 53.666666666666664,
+          "loss": 26.833333333333336,
+          "reserve": 161
+        },
+        "D": {
+          "initial": 322.5,
+          "active": 89.19703532691607,
+          "withdrawn": 0,
+          "loss": 18.302964673083935,
+          "reserve": 215
+        }
+      }
+    },
+    {
+      "id": 48,
+      "attackerBase": 127,
+      "defenderBase": 353,
+      "b": 0.3597733711048159,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.4462765733121032,
+      "normalElapsed": 0.801206905299703,
+      "initial": {
+        "a": 63.5,
+        "d": 353,
+        "d-local-a": 176.5,
+        "a-home": 127
+      },
+      "remaining": {
+        "a": 42.33333333333333,
+        "d": 353,
+        "d-local-a": 170.03561718390387,
+        "a-home": 127
+      },
+      "normalHomeRemaining": 351.5869490126865,
+      "homeSaved": 1.413050987313511,
+      "timeDelta": 1.6450696680124004,
+      "ledger": {
+        "A": {
+          "initial": 190.5,
+          "active": 0,
+          "withdrawn": 42.33333333333333,
+          "loss": 21.16666666666667,
+          "reserve": 127
+        },
+        "D": {
+          "initial": 529.5,
+          "active": 170.03561718390387,
+          "withdrawn": 0,
+          "loss": 6.464382816096133,
+          "reserve": 353
+        }
+      }
+    },
+    {
+      "id": 49,
+      "attackerBase": 64,
+      "defenderBase": 234,
+      "b": 0.27350427350427353,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 1.844015073562368,
+      "normalElapsed": 0.6085374677267514,
+      "initial": {
+        "a": 32,
+        "d": 234,
+        "d-local-a": 117,
+        "a-home": 64
+      },
+      "remaining": {
+        "a": 21.333333333333332,
+        "d": 234,
+        "d-local-a": 114.54305352622266,
+        "a-home": 64
+      },
+      "normalHomeRemaining": 233.45911953450684,
+      "homeSaved": 0.54088046549316,
+      "timeDelta": 1.2354776058356165,
+      "ledger": {
+        "A": {
+          "initial": 96,
+          "active": 0,
+          "withdrawn": 21.333333333333332,
+          "loss": 10.666666666666668,
+          "reserve": 64
+        },
+        "D": {
+          "initial": 351,
+          "active": 114.54305352622266,
+          "withdrawn": 0,
+          "loss": 2.456946473777336,
+          "reserve": 234
+        }
+      }
+    },
+    {
+      "id": 50,
+      "attackerBase": 110,
+      "defenderBase": 176,
+      "b": 0.625,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.439320422120561,
+      "normalElapsed": 1.3979326866953952,
+      "initial": {
+        "a": 55,
+        "d": 176,
+        "d-local-a": 88,
+        "a-home": 110
+      },
+      "remaining": {
+        "a": 36.666666666666664,
+        "d": 176,
+        "d-local-a": 77.8681221325161,
+        "a-home": 110
+      },
+      "normalHomeRemaining": 173.8651385981476,
+      "homeSaved": 2.1348614018523904,
+      "timeDelta": 3.041387735425166,
+      "ledger": {
+        "A": {
+          "initial": 165,
+          "active": 0,
+          "withdrawn": 36.666666666666664,
+          "loss": 18.333333333333336,
+          "reserve": 110
+        },
+        "D": {
+          "initial": 264,
+          "active": 77.8681221325161,
+          "withdrawn": 0,
+          "loss": 10.131877867483894,
+          "reserve": 176
+        }
+      }
+    },
+    {
+      "id": 51,
+      "attackerBase": 138,
+      "defenderBase": 393,
+      "b": 0.3511450381679389,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.385315217070994,
+      "normalElapsed": 0.7819123776013062,
+      "initial": {
+        "a": 69,
+        "d": 393,
+        "d-local-a": 196.5,
+        "a-home": 138
+      },
+      "remaining": {
+        "a": 46,
+        "d": 393,
+        "d-local-a": 189.65033614523335,
+        "a-home": 138
+      },
+      "normalHomeRemaining": 391.50152546886005,
+      "homeSaved": 1.4984745311399479,
+      "timeDelta": 1.6034028394696878,
+      "ledger": {
+        "A": {
+          "initial": 207,
+          "active": 0,
+          "withdrawn": 46,
+          "loss": 23,
+          "reserve": 138
+        },
+        "D": {
+          "initial": 589.5,
+          "active": 189.65033614523335,
+          "withdrawn": 0,
+          "loss": 6.849663854766646,
+          "reserve": 393
+        }
+      }
+    },
+    {
+      "id": 52,
+      "attackerBase": 123,
+      "defenderBase": 211,
+      "b": 0.5829383886255924,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.103683140898971,
+      "normalElapsed": 1.3027445513878082,
+      "initial": {
+        "a": 61.5,
+        "d": 211,
+        "d-local-a": 105.5,
+        "a-home": 123
+      },
+      "remaining": {
+        "a": 41,
+        "d": 211,
+        "d-local-a": 95.02105029939418,
+        "a-home": 123
+      },
+      "normalHomeRemaining": 208.7752646055349,
+      "homeSaved": 2.224735394465114,
+      "timeDelta": 2.800938589511163,
+      "ledger": {
+        "A": {
+          "initial": 184.5,
+          "active": 0,
+          "withdrawn": 41,
+          "loss": 20.5,
+          "reserve": 123
+        },
+        "D": {
+          "initial": 316.5,
+          "active": 95.02105029939418,
+          "withdrawn": 0,
+          "loss": 10.478949700605824,
+          "reserve": 211
+        }
+      }
+    },
+    {
+      "id": 53,
+      "attackerBase": 342,
+      "defenderBase": 295,
+      "b": 1.159322033898305,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.635853345717787,
+      "normalElapsed": 2.635853345717787,
+      "initial": {
+        "a": 171,
+        "d": 295,
+        "d-local-a": 147.5,
+        "a-home": 342
+      },
+      "remaining": {
+        "a": 114,
+        "d": 282.49778760195625,
+        "d-local-a": 141.24889380097812,
+        "a-home": 342
+      },
+      "normalHomeRemaining": 282.49778760195625,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 513,
+          "active": 0,
+          "withdrawn": 114,
+          "loss": 57,
+          "reserve": 342
+        },
+        "D": {
+          "initial": 442.5,
+          "active": 423.74668140293437,
+          "withdrawn": 0,
+          "loss": 18.75331859706563,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 54,
+      "attackerBase": 259,
+      "defenderBase": 226,
+      "b": 1.1460176991150441,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.6042001861327657,
+      "normalElapsed": 2.6042001861327657,
+      "initial": {
+        "a": 129.5,
+        "d": 226,
+        "d-local-a": 113,
+        "a-home": 259
+      },
+      "remaining": {
+        "a": 86.33333333333333,
+        "d": 216.6453265844066,
+        "d-local-a": 108.3226632922033,
+        "a-home": 259
+      },
+      "normalHomeRemaining": 216.6453265844066,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 388.5,
+          "active": 0,
+          "withdrawn": 86.33333333333333,
+          "loss": 43.16666666666667,
+          "reserve": 259
+        },
+        "D": {
+          "initial": 339,
+          "active": 324.9679898766099,
+          "withdrawn": 0,
+          "loss": 14.032010123390094,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 55,
+      "attackerBase": 312,
+      "defenderBase": 75,
+      "b": 4.16,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 5.246408145805062,
+      "normalElapsed": 5.246408145805062,
+      "initial": {
+        "a": 156,
+        "d": 75,
+        "d-local-a": 37.5,
+        "a-home": 312
+      },
+      "remaining": {
+        "a": 131.547519931012,
+        "d": 50,
+        "d-local-a": 25,
+        "a-home": 312
+      },
+      "normalHomeRemaining": 50,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 468,
+          "active": 131.547519931012,
+          "withdrawn": 0,
+          "loss": 24.452480068987995,
+          "reserve": 312
+        },
+        "D": {
+          "initial": 112.5,
+          "active": 0,
+          "withdrawn": 75,
+          "loss": 37.5,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 56,
+      "attackerBase": 477,
+      "defenderBase": 454,
+      "b": 1.050660792951542,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.3787919379189257,
+      "normalElapsed": 2.3787919379189257,
+      "initial": {
+        "a": 238.5,
+        "d": 454,
+        "d-local-a": 227,
+        "a-home": 477
+      },
+      "remaining": {
+        "a": 159,
+        "d": 438.2590558106016,
+        "d-local-a": 219.1295279053008,
+        "a-home": 477
+      },
+      "normalHomeRemaining": 438.2590558106016,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 715.5,
+          "active": 0,
+          "withdrawn": 159,
+          "loss": 79.5,
+          "reserve": 477
+        },
+        "D": {
+          "initial": 681,
+          "active": 657.3885837159023,
+          "withdrawn": 0,
+          "loss": 23.61141628409763,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 57,
+      "attackerBase": 321,
+      "defenderBase": 300,
+      "b": 1.07,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.4243064109457655,
+      "normalElapsed": 2.4243064109457655,
+      "initial": {
+        "a": 160.5,
+        "d": 300,
+        "d-local-a": 150,
+        "a-home": 321
+      },
+      "remaining": {
+        "a": 107,
+        "d": 289.2048485839137,
+        "d-local-a": 144.60242429195685,
+        "a-home": 321
+      },
+      "normalHomeRemaining": 289.2048485839137,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 481.5,
+          "active": 0,
+          "withdrawn": 107,
+          "loss": 53.5,
+          "reserve": 321
+        },
+        "D": {
+          "initial": 450,
+          "active": 433.8072728758706,
+          "withdrawn": 0,
+          "loss": 16.192727124129448,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 58,
+      "attackerBase": 332,
+      "defenderBase": 248,
+      "b": 1.3387096774193548,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 3.068080860828675,
+      "normalElapsed": 3.068080860828675,
+      "initial": {
+        "a": 166,
+        "d": 248,
+        "d-local-a": 124,
+        "a-home": 332
+      },
+      "remaining": {
+        "a": 110.66666666666666,
+        "d": 233.88041684312958,
+        "d-local-a": 116.94020842156479,
+        "a-home": 332
+      },
+      "normalHomeRemaining": 233.88041684312958,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 498,
+          "active": 0,
+          "withdrawn": 110.66666666666666,
+          "loss": 55.33333333333334,
+          "reserve": 332
+        },
+        "D": {
+          "initial": 372,
+          "active": 350.8206252646944,
+          "withdrawn": 0,
+          "loss": 21.17937473530563,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 59,
+      "attackerBase": 468,
+      "defenderBase": 264,
+      "b": 1.7727272727272727,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.166578571217816,
+      "normalElapsed": 4.166578571217816,
+      "initial": {
+        "a": 234,
+        "d": 264,
+        "d-local-a": 132,
+        "a-home": 468
+      },
+      "remaining": {
+        "a": 156,
+        "d": 237.01476747240875,
+        "d-local-a": 118.50738373620437,
+        "a-home": 468
+      },
+      "normalHomeRemaining": 237.01476747240875,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 702,
+          "active": 0,
+          "withdrawn": 156,
+          "loss": 78,
+          "reserve": 468
+        },
+        "D": {
+          "initial": 396,
+          "active": 355.52215120861314,
+          "withdrawn": 0,
+          "loss": 40.477848791386876,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 60,
+      "attackerBase": 80,
+      "defenderBase": 396,
+      "b": 0.20202020202020202,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 1.3550413926949618,
+      "normalElapsed": 0.44923577211900523,
+      "initial": {
+        "a": 40,
+        "d": 396,
+        "d-local-a": 198,
+        "a-home": 80
+      },
+      "remaining": {
+        "a": 26.666666666666664,
+        "d": 396,
+        "d-local-a": 195.74246118589372,
+        "a-home": 80
+      },
+      "normalHomeRemaining": 395.500870127494,
+      "homeSaved": 0.49912987250598917,
+      "timeDelta": 0.9058056205759566,
+      "ledger": {
+        "A": {
+          "initial": 120,
+          "active": 0,
+          "withdrawn": 26.666666666666664,
+          "loss": 13.333333333333336,
+          "reserve": 80
+        },
+        "D": {
+          "initial": 594,
+          "active": 195.74246118589372,
+          "withdrawn": 0,
+          "loss": 2.257538814106283,
+          "reserve": 396
+        }
+      }
+    },
+    {
+      "id": 61,
+      "attackerBase": 358,
+      "defenderBase": 169,
+      "b": 2.1183431952662723,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.116017247643443,
+      "normalElapsed": 5.116017247643443,
+      "initial": {
+        "a": 179,
+        "d": 169,
+        "d-local-a": 84.5,
+        "a-home": 358
+      },
+      "remaining": {
+        "a": 119.33333333333333,
+        "d": 143.6998328993762,
+        "d-local-a": 71.8499164496881,
+        "a-home": 358
+      },
+      "normalHomeRemaining": 143.6998328993762,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 537,
+          "active": 0,
+          "withdrawn": 119.33333333333333,
+          "loss": 59.66666666666667,
+          "reserve": 358
+        },
+        "D": {
+          "initial": 253.5,
+          "active": 215.54974934906429,
+          "withdrawn": 0,
+          "loss": 37.950250650935715,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 62,
+      "attackerBase": 284,
+      "defenderBase": 233,
+      "b": 1.2188841201716738,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.7782134228288857,
+      "normalElapsed": 2.7782134228288857,
+      "initial": {
+        "a": 142,
+        "d": 233,
+        "d-local-a": 116.5,
+        "a-home": 284
+      },
+      "remaining": {
+        "a": 94.66666666666666,
+        "d": 222.05907900354185,
+        "d-local-a": 111.02953950177093,
+        "a-home": 284
+      },
+      "normalHomeRemaining": 222.05907900354185,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 426,
+          "active": 0,
+          "withdrawn": 94.66666666666666,
+          "loss": 47.33333333333334,
+          "reserve": 284
+        },
+        "D": {
+          "initial": 349.5,
+          "active": 333.08861850531275,
+          "withdrawn": 0,
+          "loss": 16.41138149468722,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 63,
+      "attackerBase": 292,
+      "defenderBase": 186,
+      "b": 1.5698924731182795,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 3.642538461615006,
+      "normalElapsed": 3.642538461615006,
+      "initial": {
+        "a": 146,
+        "d": 186,
+        "d-local-a": 93,
+        "a-home": 292
+      },
+      "remaining": {
+        "a": 97.33333333333333,
+        "d": 171.26818187701062,
+        "d-local-a": 85.63409093850531,
+        "a-home": 292
+      },
+      "normalHomeRemaining": 171.26818187701062,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 438,
+          "active": 0,
+          "withdrawn": 97.33333333333333,
+          "loss": 48.66666666666667,
+          "reserve": 292
+        },
+        "D": {
+          "initial": 279,
+          "active": 256.9022728155159,
+          "withdrawn": 0,
+          "loss": 22.09772718448407,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 64,
+      "attackerBase": 334,
+      "defenderBase": 175,
+      "b": 1.9085714285714286,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.530244107701951,
+      "normalElapsed": 4.530244107701951,
+      "initial": {
+        "a": 167,
+        "d": 175,
+        "d-local-a": 87.5,
+        "a-home": 334
+      },
+      "remaining": {
+        "a": 111.33333333333333,
+        "d": 154.0740963319072,
+        "d-local-a": 77.0370481659536,
+        "a-home": 334
+      },
+      "normalHomeRemaining": 154.0740963319072,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 501,
+          "active": 0,
+          "withdrawn": 111.33333333333333,
+          "loss": 55.66666666666667,
+          "reserve": 334
+        },
+        "D": {
+          "initial": 262.5,
+          "active": 231.11114449786083,
+          "withdrawn": 0,
+          "loss": 31.38885550213918,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 65,
+      "attackerBase": 144,
+      "defenderBase": 325,
+      "b": 0.4430769230769231,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 3.044971060936983,
+      "normalElapsed": 0.9878173364143362,
+      "initial": {
+        "a": 72,
+        "d": 325,
+        "d-local-a": 162.5,
+        "a-home": 144
+      },
+      "remaining": {
+        "a": 48,
+        "d": 325,
+        "d-local-a": 153.38269133119292,
+        "a-home": 144
+      },
+      "normalHomeRemaining": 323.0247668523267,
+      "homeSaved": 1.9752331476732934,
+      "timeDelta": 2.0571537245226468,
+      "ledger": {
+        "A": {
+          "initial": 216,
+          "active": 0,
+          "withdrawn": 48,
+          "loss": 24,
+          "reserve": 144
+        },
+        "D": {
+          "initial": 487.5,
+          "active": 153.38269133119292,
+          "withdrawn": 0,
+          "loss": 9.117308668807084,
+          "reserve": 325
+        }
+      }
+    },
+    {
+      "id": 66,
+      "attackerBase": 443,
+      "defenderBase": 125,
+      "b": 3.544,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 6.410042758637289,
+      "normalElapsed": 6.410042758637289,
+      "initial": {
+        "a": 221.5,
+        "d": 125,
+        "d-local-a": 62.5,
+        "a-home": 443
+      },
+      "remaining": {
+        "a": 171.8458611663371,
+        "d": 83.33333333333333,
+        "d-local-a": 41.666666666666664,
+        "a-home": 443
+      },
+      "normalHomeRemaining": 83.33333333333333,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 664.5,
+          "active": 171.8458611663371,
+          "withdrawn": 0,
+          "loss": 49.6541388336629,
+          "reserve": 443
+        },
+        "D": {
+          "initial": 187.5,
+          "active": 0,
+          "withdrawn": 125,
+          "loss": 62.50000000000001,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 67,
+      "attackerBase": 326,
+      "defenderBase": 187,
+      "b": 1.7433155080213905,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.0892622716366995,
+      "normalElapsed": 4.0892622716366995,
+      "initial": {
+        "a": 163,
+        "d": 187,
+        "d-local-a": 93.5,
+        "a-home": 326
+      },
+      "remaining": {
+        "a": 108.66666666666666,
+        "d": 168.5489634688382,
+        "d-local-a": 84.2744817344191,
+        "a-home": 326
+      },
+      "normalHomeRemaining": 168.5489634688382,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 489,
+          "active": 0,
+          "withdrawn": 108.66666666666666,
+          "loss": 54.33333333333334,
+          "reserve": 326
+        },
+        "D": {
+          "initial": 280.5,
+          "active": 252.82344520325728,
+          "withdrawn": 0,
+          "loss": 27.676554796742707,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 68,
+      "attackerBase": 96,
+      "defenderBase": 116,
+      "b": 0.8275862068965517,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.224332258689027,
+      "normalElapsed": 1.8602806175831783,
+      "initial": {
+        "a": 48,
+        "d": 116,
+        "d-local-a": 58,
+        "a-home": 96
+      },
+      "remaining": {
+        "a": 32,
+        "d": 116,
+        "d-local-a": 45.65084884205331,
+        "a-home": 96
+      },
+      "normalHomeRemaining": 113.52141256657754,
+      "homeSaved": 2.4785874334224616,
+      "timeDelta": 4.364051641105849,
+      "ledger": {
+        "A": {
+          "initial": 144,
+          "active": 0,
+          "withdrawn": 32,
+          "loss": 16,
+          "reserve": 96
+        },
+        "D": {
+          "initial": 174,
+          "active": 45.65084884205331,
+          "withdrawn": 0,
+          "loss": 12.349151157946693,
+          "reserve": 116
+        }
+      }
+    },
+    {
+      "id": 69,
+      "attackerBase": 344,
+      "defenderBase": 491,
+      "b": 0.7006109979633401,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.068719824899069,
+      "normalElapsed": 1.5696942335894961,
+      "initial": {
+        "a": 172,
+        "d": 491,
+        "d-local-a": 245.5,
+        "a-home": 344
+      },
+      "remaining": {
+        "a": 114.66666666666666,
+        "d": 491,
+        "d-local-a": 209.36736719088879,
+        "a-home": 344
+      },
+      "normalHomeRemaining": 483.5041971296375,
+      "homeSaved": 7.495802870362525,
+      "timeDelta": 3.4990255913095725,
+      "ledger": {
+        "A": {
+          "initial": 516,
+          "active": 0,
+          "withdrawn": 114.66666666666666,
+          "loss": 57.33333333333334,
+          "reserve": 344
+        },
+        "D": {
+          "initial": 736.5,
+          "active": 209.36736719088879,
+          "withdrawn": 0,
+          "loss": 36.132632809111215,
+          "reserve": 491
+        }
+      }
+    },
+    {
+      "id": 70,
+      "attackerBase": 428,
+      "defenderBase": 157,
+      "b": 2.7261146496815285,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 7.052697355484178,
+      "normalElapsed": 7.052697355484178,
+      "initial": {
+        "a": 214,
+        "d": 157,
+        "d-local-a": 78.5,
+        "a-home": 428
+      },
+      "remaining": {
+        "a": 142.66666666666666,
+        "d": 115.50474310179796,
+        "d-local-a": 57.75237155089898,
+        "a-home": 428
+      },
+      "normalHomeRemaining": 115.50474310179796,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 642,
+          "active": 0,
+          "withdrawn": 142.66666666666666,
+          "loss": 71.33333333333334,
+          "reserve": 428
+        },
+        "D": {
+          "initial": 235.5,
+          "active": 173.25711465269694,
+          "withdrawn": 0,
+          "loss": 62.242885347303066,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 71,
+      "attackerBase": 466,
+      "defenderBase": 276,
+      "b": 1.6884057971014492,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 3.946172934150517,
+      "normalElapsed": 3.946172934150517,
+      "initial": {
+        "a": 233,
+        "d": 276,
+        "d-local-a": 138,
+        "a-home": 466
+      },
+      "remaining": {
+        "a": 155.33333333333331,
+        "d": 250.54202969157754,
+        "d-local-a": 125.27101484578877,
+        "a-home": 466
+      },
+      "normalHomeRemaining": 250.54202969157754,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 699,
+          "active": 0,
+          "withdrawn": 155.33333333333331,
+          "loss": 77.66666666666669,
+          "reserve": 466
+        },
+        "D": {
+          "initial": 414,
+          "active": 375.8130445373663,
+          "withdrawn": 0,
+          "loss": 38.18695546263369,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 72,
+      "attackerBase": 144,
+      "defenderBase": 466,
+      "b": 0.3090128755364807,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.090057106014847,
+      "normalElapsed": 0.687777955328436,
+      "initial": {
+        "a": 72,
+        "d": 466,
+        "d-local-a": 233,
+        "a-home": 144
+      },
+      "remaining": {
+        "a": 48,
+        "d": 466,
+        "d-local-a": 226.73552875542023,
+        "a-home": 144
+      },
+      "normalHomeRemaining": 464.6245796339233,
+      "homeSaved": 1.3754203660766962,
+      "timeDelta": 1.402279150686411,
+      "ledger": {
+        "A": {
+          "initial": 216,
+          "active": 0,
+          "withdrawn": 48,
+          "loss": 24,
+          "reserve": 144
+        },
+        "D": {
+          "initial": 699,
+          "active": 226.73552875542023,
+          "withdrawn": 0,
+          "loss": 6.264471244579767,
+          "reserve": 466
+        }
+      }
+    },
+    {
+      "id": 73,
+      "attackerBase": 437,
+      "defenderBase": 450,
+      "b": 0.9711111111111111,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 7.757510094626152,
+      "normalElapsed": 2.19257329310483,
+      "initial": {
+        "a": 218.5,
+        "d": 450,
+        "d-local-a": 225,
+        "a-home": 437
+      },
+      "remaining": {
+        "a": 145.66666666666666,
+        "d": 450,
+        "d-local-a": 155.24666752551497,
+        "a-home": 437
+      },
+      "normalHomeRemaining": 436.7056103640722,
+      "homeSaved": 13.294389635927814,
+      "timeDelta": 5.564936801521322,
+      "ledger": {
+        "A": {
+          "initial": 655.5,
+          "active": 0,
+          "withdrawn": 145.66666666666666,
+          "loss": 72.83333333333334,
+          "reserve": 437
+        },
+        "D": {
+          "initial": 675,
+          "active": 155.24666752551497,
+          "withdrawn": 0,
+          "loss": 69.75333247448503,
+          "reserve": 450
+        }
+      }
+    },
+    {
+      "id": 74,
+      "attackerBase": 347,
+      "defenderBase": 202,
+      "b": 1.7178217821782178,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 4.022628678190904,
+      "normalElapsed": 4.022628678190904,
+      "initial": {
+        "a": 173.5,
+        "d": 202,
+        "d-local-a": 101,
+        "a-home": 347
+      },
+      "remaining": {
+        "a": 115.66666666666666,
+        "d": 182.67825726947459,
+        "d-local-a": 91.33912863473729,
+        "a-home": 347
+      },
+      "normalHomeRemaining": 182.67825726947459,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 520.5,
+          "active": 0,
+          "withdrawn": 115.66666666666666,
+          "loss": 57.83333333333334,
+          "reserve": 347
+        },
+        "D": {
+          "initial": 303,
+          "active": 274.0173859042119,
+          "withdrawn": 0,
+          "loss": 28.982614095788122,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 75,
+      "attackerBase": 72,
+      "defenderBase": 159,
+      "b": 0.4528301886792453,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 3.1164115474970044,
+      "normalElapsed": 1.0097083616346987,
+      "initial": {
+        "a": 36,
+        "d": 159,
+        "d-local-a": 79.5,
+        "a-home": 72
+      },
+      "remaining": {
+        "a": 24,
+        "d": 159,
+        "d-local-a": 74.83481809959854,
+        "a-home": 72
+      },
+      "normalHomeRemaining": 157.99050604387597,
+      "homeSaved": 1.0094939561240324,
+      "timeDelta": 2.1067031858623055,
+      "ledger": {
+        "A": {
+          "initial": 108,
+          "active": 0,
+          "withdrawn": 24,
+          "loss": 12,
+          "reserve": 72
+        },
+        "D": {
+          "initial": 238.5,
+          "active": 74.83481809959854,
+          "withdrawn": 0,
+          "loss": 4.665181900401464,
+          "reserve": 159
+        }
+      }
+    },
+    {
+      "id": 76,
+      "attackerBase": 436,
+      "defenderBase": 132,
+      "b": 3.303030303030303,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 7.047874122830323,
+      "normalElapsed": 7.047874122830323,
+      "initial": {
+        "a": 218,
+        "d": 132,
+        "d-local-a": 66,
+        "a-home": 436
+      },
+      "remaining": {
+        "a": 160.44936896105264,
+        "d": 88,
+        "d-local-a": 44,
+        "a-home": 436
+      },
+      "normalHomeRemaining": 88,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 654,
+          "active": 160.44936896105264,
+          "withdrawn": 0,
+          "loss": 57.55063103894736,
+          "reserve": 436
+        },
+        "D": {
+          "initial": 198,
+          "active": 0,
+          "withdrawn": 132,
+          "loss": 66,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 77,
+      "attackerBase": 413,
+      "defenderBase": 479,
+      "b": 0.8622129436325678,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 6.567537994747976,
+      "normalElapsed": 1.940049315242416,
+      "initial": {
+        "a": 206.5,
+        "d": 479,
+        "d-local-a": 239.5,
+        "a-home": 413
+      },
+      "remaining": {
+        "a": 137.66666666666666,
+        "d": 479,
+        "d-local-a": 183.49417187232706,
+        "a-home": 413
+      },
+      "normalHomeRemaining": 467.88037935215453,
+      "homeSaved": 11.119620647845466,
+      "timeDelta": 4.62748867950556,
+      "ledger": {
+        "A": {
+          "initial": 619.5,
+          "active": 0,
+          "withdrawn": 137.66666666666666,
+          "loss": 68.83333333333334,
+          "reserve": 413
+        },
+        "D": {
+          "initial": 718.5,
+          "active": 183.49417187232706,
+          "withdrawn": 0,
+          "loss": 56.00582812767294,
+          "reserve": 479
+        }
+      }
+    },
+    {
+      "id": 78,
+      "attackerBase": 221,
+      "defenderBase": 387,
+      "b": 0.5710594315245479,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.010529409093573,
+      "normalElapsed": 1.2759050139935728,
+      "initial": {
+        "a": 110.5,
+        "d": 387,
+        "d-local-a": 193.5,
+        "a-home": 221
+      },
+      "remaining": {
+        "a": 73.66666666666666,
+        "d": 387,
+        "d-local-a": 175.0964813403678,
+        "a-home": 221
+      },
+      "normalHomeRemaining": 383.085008133691,
+      "homeSaved": 3.9149918663089807,
+      "timeDelta": 2.7346243951000004,
+      "ledger": {
+        "A": {
+          "initial": 331.5,
+          "active": 0,
+          "withdrawn": 73.66666666666666,
+          "loss": 36.83333333333334,
+          "reserve": 221
+        },
+        "D": {
+          "initial": 580.5,
+          "active": 175.0964813403678,
+          "withdrawn": 0,
+          "loss": 18.403518659632198,
+          "reserve": 387
+        }
+      }
+    },
+    {
+      "id": 79,
+      "attackerBase": 127,
+      "defenderBase": 312,
+      "b": 0.40705128205128205,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.783660013127127,
+      "normalElapsed": 0.9070386590579672,
+      "initial": {
+        "a": 63.5,
+        "d": 312,
+        "d-local-a": 156,
+        "a-home": 127
+      },
+      "remaining": {
+        "a": 42.33333333333333,
+        "d": 312,
+        "d-local-a": 148.6467662315972,
+        "a-home": 127
+      },
+      "normalHomeRemaining": 310.40035875631554,
+      "homeSaved": 1.5996412436844594,
+      "timeDelta": 1.8766213540691599,
+      "ledger": {
+        "A": {
+          "initial": 190.5,
+          "active": 0,
+          "withdrawn": 42.33333333333333,
+          "loss": 21.16666666666667,
+          "reserve": 127
+        },
+        "D": {
+          "initial": 468,
+          "active": 148.6467662315972,
+          "withdrawn": 0,
+          "loss": 7.353233768402788,
+          "reserve": 312
+        }
+      }
+    },
+    {
+      "id": 80,
+      "attackerBase": 113,
+      "defenderBase": 301,
+      "b": 0.3754152823920266,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.557254663524907,
+      "normalElapsed": 0.836200373510893,
+      "initial": {
+        "a": 56.5,
+        "d": 301,
+        "d-local-a": 150.5,
+        "a-home": 113
+      },
+      "remaining": {
+        "a": 37.666666666666664,
+        "d": 301,
+        "d-local-a": 144.4879848907091,
+        "a-home": 113
+      },
+      "normalHomeRemaining": 299.6878211129988,
+      "homeSaved": 1.3121788870012097,
+      "timeDelta": 1.7210542900140138,
+      "ledger": {
+        "A": {
+          "initial": 169.5,
+          "active": 0,
+          "withdrawn": 37.666666666666664,
+          "loss": 18.833333333333336,
+          "reserve": 113
+        },
+        "D": {
+          "initial": 451.5,
+          "active": 144.4879848907091,
+          "withdrawn": 0,
+          "loss": 6.0120151092909,
+          "reserve": 301
+        }
+      }
+    },
+    {
+      "id": 81,
+      "attackerBase": 474,
+      "defenderBase": 134,
+      "b": 3.537313432835821,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 6.425944816682516,
+      "normalElapsed": 6.425944816682516,
+      "initial": {
+        "a": 237,
+        "d": 134,
+        "d-local-a": 67,
+        "a-home": 474
+      },
+      "remaining": {
+        "a": 183.64095403803583,
+        "d": 89.33333333333333,
+        "d-local-a": 44.666666666666664,
+        "a-home": 474
+      },
+      "normalHomeRemaining": 89.33333333333333,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 711,
+          "active": 183.64095403803583,
+          "withdrawn": 0,
+          "loss": 53.35904596196417,
+          "reserve": 474
+        },
+        "D": {
+          "initial": 201,
+          "active": 0,
+          "withdrawn": 134,
+          "loss": 67,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 82,
+      "attackerBase": 335,
+      "defenderBase": 279,
+      "b": 1.200716845878136,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.7346762487014633,
+      "normalElapsed": 2.7346762487014633,
+      "initial": {
+        "a": 167.5,
+        "d": 279,
+        "d-local-a": 139.5,
+        "a-home": 335
+      },
+      "remaining": {
+        "a": 111.66666666666666,
+        "d": 266.2959460153262,
+        "d-local-a": 133.1479730076631,
+        "a-home": 335
+      },
+      "normalHomeRemaining": 266.2959460153262,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 502.5,
+          "active": 0,
+          "withdrawn": 111.66666666666666,
+          "loss": 55.83333333333334,
+          "reserve": 335
+        },
+        "D": {
+          "initial": 418.5,
+          "active": 399.4439190229893,
+          "withdrawn": 0,
+          "loss": 19.05608097701071,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 83,
+      "attackerBase": 248,
+      "defenderBase": 493,
+      "b": 0.5030425963488844,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 3.489401582531292,
+      "normalElapsed": 1.1225669128655014,
+      "initial": {
+        "a": 124,
+        "d": 493,
+        "d-local-a": 246.5,
+        "a-home": 248
+      },
+      "remaining": {
+        "a": 82.66666666666666,
+        "d": 493,
+        "d-local-a": 228.51701857362343,
+        "a-home": 248
+      },
+      "normalHomeRemaining": 489.13439542739525,
+      "homeSaved": 3.8656045726047523,
+      "timeDelta": 2.3668346696657907,
+      "ledger": {
+        "A": {
+          "initial": 372,
+          "active": 0,
+          "withdrawn": 82.66666666666666,
+          "loss": 41.33333333333334,
+          "reserve": 248
+        },
+        "D": {
+          "initial": 739.5,
+          "active": 228.51701857362343,
+          "withdrawn": 0,
+          "loss": 17.98298142637657,
+          "reserve": 493
+        }
+      }
+    },
+    {
+      "id": 84,
+      "attackerBase": 238,
+      "defenderBase": 309,
+      "b": 0.7702265372168284,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.68439813673957,
+      "normalElapsed": 1.7286535184105847,
+      "initial": {
+        "a": 119,
+        "d": 309,
+        "d-local-a": 154.5,
+        "a-home": 238
+      },
+      "remaining": {
+        "a": 79.33333333333333,
+        "d": 309,
+        "d-local-a": 126.50307418311138,
+        "a-home": 238
+      },
+      "normalHomeRemaining": 303.28939445704896,
+      "homeSaved": 5.710605542951043,
+      "timeDelta": 3.955744618328985,
+      "ledger": {
+        "A": {
+          "initial": 357,
+          "active": 0,
+          "withdrawn": 79.33333333333333,
+          "loss": 39.66666666666667,
+          "reserve": 238
+        },
+        "D": {
+          "initial": 463.5,
+          "active": 126.50307418311138,
+          "withdrawn": 0,
+          "loss": 27.99692581688862,
+          "reserve": 309
+        }
+      }
+    },
+    {
+      "id": 85,
+      "attackerBase": 80,
+      "defenderBase": 319,
+      "b": 0.2507836990595611,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 1.6877571262130264,
+      "normalElapsed": 0.5578752222821048,
+      "initial": {
+        "a": 40,
+        "d": 319,
+        "d-local-a": 159.5,
+        "a-home": 80
+      },
+      "remaining": {
+        "a": 26.666666666666664,
+        "d": 319,
+        "d-local-a": 156.6887395798151,
+        "a-home": 80
+      },
+      "normalHomeRemaining": 318.3801788296579,
+      "homeSaved": 0.6198211703421066,
+      "timeDelta": 1.1298819039309216,
+      "ledger": {
+        "A": {
+          "initial": 120,
+          "active": 0,
+          "withdrawn": 26.666666666666664,
+          "loss": 13.333333333333336,
+          "reserve": 80
+        },
+        "D": {
+          "initial": 478.5,
+          "active": 156.6887395798151,
+          "withdrawn": 0,
+          "loss": 2.811260420184908,
+          "reserve": 319
+        }
+      }
+    },
+    {
+      "id": 86,
+      "attackerBase": 271,
+      "defenderBase": 228,
+      "b": 1.1885964912280702,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.7056872033534085,
+      "normalElapsed": 2.7056872033534085,
+      "initial": {
+        "a": 135.5,
+        "d": 228,
+        "d-local-a": 114,
+        "a-home": 271
+      },
+      "remaining": {
+        "a": 90.33333333333333,
+        "d": 217.83159765807991,
+        "d-local-a": 108.91579882903996,
+        "a-home": 271
+      },
+      "normalHomeRemaining": 217.83159765807991,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 406.5,
+          "active": 0,
+          "withdrawn": 90.33333333333333,
+          "loss": 45.16666666666667,
+          "reserve": 271
+        },
+        "D": {
+          "initial": 342,
+          "active": 326.7473964871199,
+          "withdrawn": 0,
+          "loss": 15.252603512880128,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 87,
+      "attackerBase": 452,
+      "defenderBase": 196,
+      "b": 2.306122448979592,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 5.670531472136875,
+      "normalElapsed": 5.670531472136875,
+      "initial": {
+        "a": 226,
+        "d": 196,
+        "d-local-a": 98,
+        "a-home": 452
+      },
+      "remaining": {
+        "a": 150.66666666666666,
+        "d": 160.63823323016425,
+        "d-local-a": 80.31911661508212,
+        "a-home": 452
+      },
+      "normalHomeRemaining": 160.63823323016425,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 678,
+          "active": 0,
+          "withdrawn": 150.66666666666666,
+          "loss": 75.33333333333334,
+          "reserve": 452
+        },
+        "D": {
+          "initial": 294,
+          "active": 240.95734984524637,
+          "withdrawn": 0,
+          "loss": 53.04265015475363,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 88,
+      "attackerBase": 238,
+      "defenderBase": 191,
+      "b": 1.2460732984293195,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.8435665565207167,
+      "normalElapsed": 2.8435665565207167,
+      "initial": {
+        "a": 119,
+        "d": 191,
+        "d-local-a": 95.5,
+        "a-home": 238
+      },
+      "remaining": {
+        "a": 79.33333333333333,
+        "d": 181.61623492992985,
+        "d-local-a": 90.80811746496492,
+        "a-home": 238
+      },
+      "normalHomeRemaining": 181.61623492992985,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 357,
+          "active": 0,
+          "withdrawn": 79.33333333333333,
+          "loss": 39.66666666666667,
+          "reserve": 238
+        },
+        "D": {
+          "initial": 286.5,
+          "active": 272.42435239489475,
+          "withdrawn": 0,
+          "loss": 14.075647605105232,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 89,
+      "attackerBase": 410,
+      "defenderBase": 99,
+      "b": 4.141414141414141,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 5.274691195831163,
+      "normalElapsed": 5.274691195831163,
+      "initial": {
+        "a": 205,
+        "d": 99,
+        "d-local-a": 49.5,
+        "a-home": 410
+      },
+      "remaining": {
+        "a": 172.5507171819347,
+        "d": 66,
+        "d-local-a": 33,
+        "a-home": 410
+      },
+      "normalHomeRemaining": 66,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 615,
+          "active": 172.5507171819347,
+          "withdrawn": 0,
+          "loss": 32.44928281806531,
+          "reserve": 410
+        },
+        "D": {
+          "initial": 148.5,
+          "active": 0,
+          "withdrawn": 99,
+          "loss": 49.5,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 90,
+      "attackerBase": 214,
+      "defenderBase": 382,
+      "b": 0.5602094240837696,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 3.926033492502555,
+      "normalElapsed": 1.2514063210272297,
+      "initial": {
+        "a": 107,
+        "d": 382,
+        "d-local-a": 191,
+        "a-home": 214
+      },
+      "remaining": {
+        "a": 71.33333333333333,
+        "d": 382,
+        "d-local-a": 173.5524256368791,
+        "a-home": 214
+      },
+      "normalHomeRemaining": 378.2817553355608,
+      "homeSaved": 3.7182446644392257,
+      "timeDelta": 2.6746271714753256,
+      "ledger": {
+        "A": {
+          "initial": 321,
+          "active": 0,
+          "withdrawn": 71.33333333333333,
+          "loss": 35.66666666666667,
+          "reserve": 214
+        },
+        "D": {
+          "initial": 573,
+          "active": 173.5524256368791,
+          "withdrawn": 0,
+          "loss": 17.447574363120907,
+          "reserve": 382
+        }
+      }
+    },
+    {
+      "id": 91,
+      "attackerBase": 476,
+      "defenderBase": 149,
+      "b": 3.1946308724832213,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 7.387156050102786,
+      "normalElapsed": 7.387156050102786,
+      "initial": {
+        "a": 238,
+        "d": 149,
+        "d-local-a": 74.5,
+        "a-home": 476
+      },
+      "remaining": {
+        "a": 169.97867513308836,
+        "d": 99.33333333333333,
+        "d-local-a": 49.666666666666664,
+        "a-home": 476
+      },
+      "normalHomeRemaining": 99.33333333333333,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 714,
+          "active": 169.97867513308836,
+          "withdrawn": 0,
+          "loss": 68.02132486691164,
+          "reserve": 476
+        },
+        "D": {
+          "initial": 223.5,
+          "active": 0,
+          "withdrawn": 149,
+          "loss": 74.5,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 92,
+      "attackerBase": 250,
+      "defenderBase": 434,
+      "b": 0.576036866359447,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 4.049478647404155,
+      "normalElapsed": 1.2871488700682179,
+      "initial": {
+        "a": 125,
+        "d": 434,
+        "d-local-a": 217,
+        "a-home": 250
+      },
+      "remaining": {
+        "a": 83.33333333333333,
+        "d": 434,
+        "d-local-a": 195.98072467578143,
+        "a-home": 250
+      },
+      "normalHomeRemaining": 429.53227504885126,
+      "homeSaved": 4.467724951148739,
+      "timeDelta": 2.762329777335937,
+      "ledger": {
+        "A": {
+          "initial": 375,
+          "active": 0,
+          "withdrawn": 83.33333333333333,
+          "loss": 41.66666666666667,
+          "reserve": 250
+        },
+        "D": {
+          "initial": 651,
+          "active": 195.98072467578143,
+          "withdrawn": 0,
+          "loss": 21.01927532421857,
+          "reserve": 434
+        }
+      }
+    },
+    {
+      "id": 93,
+      "attackerBase": 312,
+      "defenderBase": 404,
+      "b": 0.7722772277227723,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.7031509615894,
+      "normalElapsed": 1.7333488531220058,
+      "initial": {
+        "a": 156,
+        "d": 404,
+        "d-local-a": 202,
+        "a-home": 312
+      },
+      "remaining": {
+        "a": 104,
+        "d": 404,
+        "d-local-a": 165.17869111964774,
+        "a-home": 312
+      },
+      "normalHomeRemaining": 396.4935196331853,
+      "homeSaved": 7.506480366814685,
+      "timeDelta": 3.9698021084673942,
+      "ledger": {
+        "A": {
+          "initial": 468,
+          "active": 0,
+          "withdrawn": 104,
+          "loss": 52,
+          "reserve": 312
+        },
+        "D": {
+          "initial": 606,
+          "active": 165.17869111964774,
+          "withdrawn": 0,
+          "loss": 36.82130888035226,
+          "reserve": 404
+        }
+      }
+    },
+    {
+      "id": 94,
+      "attackerBase": 491,
+      "defenderBase": 66,
+      "b": 7.4393939393939394,
+      "mode": "joint",
+      "outcome": "A",
+      "elapsed": 2.7563731910394966,
+      "normalElapsed": 2.7563731910394966,
+      "initial": {
+        "a": 245.5,
+        "d": 66,
+        "d-local-a": 33,
+        "a-home": 491
+      },
+      "remaining": {
+        "a": 234.14792333053055,
+        "d": 44,
+        "d-local-a": 22,
+        "a-home": 491
+      },
+      "normalHomeRemaining": 44,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 736.5,
+          "active": 234.14792333053055,
+          "withdrawn": 0,
+          "loss": 11.352076669469454,
+          "reserve": 491
+        },
+        "D": {
+          "initial": 99,
+          "active": 0,
+          "withdrawn": 66,
+          "loss": 33,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 95,
+      "attackerBase": 248,
+      "defenderBase": 350,
+      "b": 0.7085714285714285,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.137204594358624,
+      "normalElapsed": 1.5878295548483503,
+      "initial": {
+        "a": 124,
+        "d": 350,
+        "d-local-a": 175,
+        "a-home": 248
+      },
+      "remaining": {
+        "a": 82.66666666666666,
+        "d": 350,
+        "d-local-a": 148.60275158212173,
+        "a-home": 248
+      },
+      "normalHomeRemaining": 344.5336801970505,
+      "homeSaved": 5.466319802949499,
+      "timeDelta": 3.5493750395102737,
+      "ledger": {
+        "A": {
+          "initial": 372,
+          "active": 0,
+          "withdrawn": 82.66666666666666,
+          "loss": 41.33333333333334,
+          "reserve": 248
+        },
+        "D": {
+          "initial": 525,
+          "active": 148.60275158212173,
+          "withdrawn": 0,
+          "loss": 26.397248417878274,
+          "reserve": 350
+        }
+      }
+    },
+    {
+      "id": 96,
+      "attackerBase": 330,
+      "defenderBase": 302,
+      "b": 1.0927152317880795,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.4778937316368443,
+      "normalElapsed": 2.4778937316368443,
+      "initial": {
+        "a": 165,
+        "d": 302,
+        "d-local-a": 151,
+        "a-home": 330
+      },
+      "remaining": {
+        "a": 110,
+        "d": 290.65749220995104,
+        "d-local-a": 145.32874610497552,
+        "a-home": 330
+      },
+      "normalHomeRemaining": 290.65749220995104,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 495,
+          "active": 0,
+          "withdrawn": 110,
+          "loss": 55,
+          "reserve": 330
+        },
+        "D": {
+          "initial": 453,
+          "active": 435.9862383149266,
+          "withdrawn": 0,
+          "loss": 17.013761685073433,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 97,
+      "attackerBase": 173,
+      "defenderBase": 218,
+      "b": 0.7935779816513762,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 5.900255888382536,
+      "normalElapsed": 1.7821652191335287,
+      "initial": {
+        "a": 86.5,
+        "d": 218,
+        "d-local-a": 109,
+        "a-home": 173
+      },
+      "remaining": {
+        "a": 57.666666666666664,
+        "d": 218,
+        "d-local-a": 87.8873963913168,
+        "a-home": 173
+      },
+      "normalHomeRemaining": 213.72068422171384,
+      "homeSaved": 4.279315778286161,
+      "timeDelta": 4.118090669249007,
+      "ledger": {
+        "A": {
+          "initial": 259.5,
+          "active": 0,
+          "withdrawn": 57.666666666666664,
+          "loss": 28.833333333333336,
+          "reserve": 173
+        },
+        "D": {
+          "initial": 327,
+          "active": 87.8873963913168,
+          "withdrawn": 0,
+          "loss": 21.1126036086832,
+          "reserve": 218
+        }
+      }
+    },
+    {
+      "id": 98,
+      "attackerBase": 234,
+      "defenderBase": 226,
+      "b": 1.0353982300884956,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.3429406468206433,
+      "normalElapsed": 2.3429406468206433,
+      "initial": {
+        "a": 117,
+        "d": 226,
+        "d-local-a": 113,
+        "a-home": 234
+      },
+      "remaining": {
+        "a": 78,
+        "d": 218.39413911549914,
+        "d-local-a": 109.19706955774957,
+        "a-home": 234
+      },
+      "normalHomeRemaining": 218.39413911549914,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 351,
+          "active": 0,
+          "withdrawn": 78,
+          "loss": 39,
+          "reserve": 234
+        },
+        "D": {
+          "initial": 339,
+          "active": 327.59120867324873,
+          "withdrawn": 0,
+          "loss": 11.408791326751285,
+          "reserve": 0
+        }
+      }
+    },
+    {
+      "id": 99,
+      "attackerBase": 164,
+      "defenderBase": 486,
+      "b": 0.3374485596707819,
+      "mode": "intercept",
+      "outcome": "D",
+      "elapsed": 2.2889034852287486,
+      "normalElapsed": 0.7512964313057793,
+      "initial": {
+        "a": 82,
+        "d": 486,
+        "d-local-a": 243,
+        "a-home": 164
+      },
+      "remaining": {
+        "a": 54.666666666666664,
+        "d": 486,
+        "d-local-a": 235.18810438549914,
+        "a-home": 164
+      },
+      "normalHomeRemaining": 484.2889148911213,
+      "homeSaved": 1.7110851088787058,
+      "timeDelta": 1.5376070539229694,
+      "ledger": {
+        "A": {
+          "initial": 246,
+          "active": 0,
+          "withdrawn": 54.666666666666664,
+          "loss": 27.333333333333336,
+          "reserve": 164
+        },
+        "D": {
+          "initial": 729,
+          "active": 235.18810438549914,
+          "withdrawn": 0,
+          "loss": 7.811895614500855,
+          "reserve": 486
+        }
+      }
+    },
+    {
+      "id": 100,
+      "attackerBase": 145,
+      "defenderBase": 129,
+      "b": 1.124031007751938,
+      "mode": "joint",
+      "outcome": "D",
+      "elapsed": 2.552002806748619,
+      "normalElapsed": 2.552002806748619,
+      "initial": {
+        "a": 72.5,
+        "d": 129,
+        "d-local-a": 64.5,
+        "a-home": 145
+      },
+      "remaining": {
+        "a": 48.33333333333333,
+        "d": 123.86751185773923,
+        "d-local-a": 61.933755928869616,
+        "a-home": 145
+      },
+      "normalHomeRemaining": 123.86751185773923,
+      "homeSaved": 0,
+      "timeDelta": 0,
+      "ledger": {
+        "A": {
+          "initial": 217.5,
+          "active": 0,
+          "withdrawn": 48.33333333333333,
+          "loss": 24.16666666666667,
+          "reserve": 145
+        },
+        "D": {
+          "initial": 193.5,
+          "active": 185.80126778660883,
+          "withdrawn": 0,
+          "loss": 7.698732213391153,
+          "reserve": 0
+        }
+      }
+    }
+  ],
+  "additionalSummary": {
+    "interceptDefenderLossMean": 18.57938921040121,
+    "normalDefenderLossMean": 5.710427379477633,
+    "moreTotalLoss": 46,
+    "meanExtra": 12.868961830923581
+  }
+}
