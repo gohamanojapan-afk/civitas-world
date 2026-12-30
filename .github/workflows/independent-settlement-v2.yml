@@ -5,6 +5,7 @@ on:
       - 'engine/src/models/independent-settlement-v2.mjs'
       - 'scripts/test-independent-settlement-v2.mjs'
       - 'scripts/test-independent-settlement-v2-allocation.mjs'
+      - 'scripts/test-independent-settlement-v2-year.mjs'
       - '.github/workflows/independent-settlement-v2.yml'
   workflow_dispatch:
 permissions:
@@ -20,6 +21,8 @@ jobs:
       - run: node scripts/test-independent-settlement-v2.mjs
         timeout-minutes: 1
       - run: node scripts/test-independent-settlement-v2-allocation.mjs
+        timeout-minutes: 1
+      - run: node scripts/test-independent-settlement-v2-year.mjs
         timeout-minutes: 1
       - run: node scripts/test-settlement-single-tile.mjs
         timeout-minutes: 1

@@ -60,3 +60,29 @@ export function evaluatePhases56(input,forecast) {
   if(![...extra,...production,...projected,unassigned,target].every(finiteNonnegative)||!Number.isFinite(budgetResidual)||Math.abs(budgetResidual)>1e-10*Math.max(1,y.U))throw new RangeError("invalid allocation budget");
   return { ...y, p, forecast:[...forecast], shortage, needed, unproducible:shortage.map((v,i)=>p[i]===0?v:0), allocationA:a, allocationFood:food, allocationB:[0,optimum.I,optimum.Q], foodTarget:target, flatObjective:optimum.tie, extra, unassigned, production, projected, projectedShortage:forecast.map((d,i)=>Math.max(0,d-projected[i])), foodTargetShortage:Math.max(0,target-projected[0]), budgetResidual };
 }
+
+// S3: annual ledger, no migration. Production uses opening workers and happiness.
+export function stepSettlementYear(input) {
+  const {N,K,S,R,V}=input;
+  if(![N,K,S].every(finiteNonnegative)||!triple(R)||!triple(V))throw new RangeError("invalid annual state");
+  if(N===0){
+    // Abandoned settlements are terminal: retain infrastructure/state snapshot and all stock.
+    return {next:{N,K,S,R:[...R],V:[...V]},extinct:true,starvationDeaths:0,naturalDeaths:0,births:0,populationResidual:0,goodsResidual:[0,0,0],production:[0,0,0],consumed:[0,0,0],forecast:[0,0,0],allocation:null};
+  }
+  const y=evaluatePhases1234(input);
+  const starvationDeaths=Math.min(N,N*(1-y.f)**2);
+  const survivors=N-starvationDeaths;
+  // Agreed B: post-consumption happiness; cap natural deaths by survivors.
+  const naturalRequested=.02*N*Math.tanh(y.Snext-1);
+  const births=Math.max(0,naturalRequested);
+  const naturalDeaths=Math.min(survivors,Math.max(0,-naturalRequested));
+  const Nnext=survivors-naturalDeaths+births;
+  // No-migration next demand estimate using known annual end state.
+  const forecast=Nnext===0?[0,0,0]:[Nnext,y.Knext,Nnext];
+  const allocation=evaluatePhases56(input,forecast);
+  const next={N:Nnext,K:y.Knext,S:Nnext===0?0:y.Snext,R:[...R],V:[...allocation.projected]};
+  const populationResidual=next.N-(N-starvationDeaths-naturalDeaths+births);
+  const goodsResidual=next.V.map((v,i)=>v-(V[i]-y.C[i]+allocation.production[i]));
+  if(![next.N,next.K,next.S,...next.V,births,naturalDeaths,starvationDeaths].every(finiteNonnegative))throw new RangeError("invalid annual result");
+  return {next,extinct:Nnext===0,starvationDeaths,naturalDeaths,births,naturalRequested,populationResidual,goodsResidual,production:allocation.production,consumed:y.C,forecast,allocation};
+}

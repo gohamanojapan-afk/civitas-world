@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S3 — 年次台帳・人口更新
+- [設計と結果](roadmap-history/2026-12-30-p2-set-v2-s3-year.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2-year.mjs)・[実測](evaluation/independent-settlement-v2-s3/result.json)。S1/S2を再利用し、消費後幸福度の自然増減と翌年在庫接続を実装。移住は未接続。
+
 ## P2-SET-V2-S2 — 不足配分・食料バッファ・幸福度解析最適化
 - [設計と結果](roadmap-history/2026-12-30-p2-set-v2-s2-allocation.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2-allocation.mjs)。S1を直接利用、予測需要は明示入力。年度更新・移住は保留。
 
