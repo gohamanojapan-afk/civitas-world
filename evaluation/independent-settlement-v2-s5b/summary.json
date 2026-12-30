@@ -1,0 +1,366 @@
+{
+  "years": 100,
+  "elapsedMs": 243.98343899999998,
+  "results": [
+    {
+      "id": "baseline",
+      "R": [
+        4.5,
+        4.5,
+        4.5
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.27371678282555,
+        "K": 303.1525070321057,
+        "S": 1.9999999992980813,
+        "V": [
+          4547.691306262507,
+          307.77009058469827,
+          307.77009058469827
+        ],
+        "production": [
+          175.86862319125612,
+          307.77009058469827,
+          307.77009058469827
+        ],
+        "candidates": 34.63685839141277,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.339405156336109,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.9999999992980813,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "scarce",
+      "R": [
+        3,
+        3,
+        3
+      ],
+      "last": {
+        "year": 100,
+        "N": 20,
+        "K": 20,
+        "S": 1,
+        "V": [
+          20,
+          20,
+          20
+        ],
+        "production": [
+          20,
+          20,
+          20
+        ],
+        "candidates": 0,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 0,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": null
+    },
+    {
+      "id": "rich",
+      "R": [
+        6,
+        6,
+        6
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.32791705360673,
+        "K": 404.448744644866,
+        "S": 2,
+        "V": [
+          7585.82768766324,
+          410.60926065096953,
+          410.60926065096953
+        ],
+        "production": [
+          234.63386322912544,
+          410.60926065096953,
+          410.60926065096953
+        ],
+        "candidates": 34.66395852680336,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.340218342684696,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 2,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "food-rich",
+      "R": [
+        6,
+        4.5,
+        4.5
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.27546534000288,
+        "K": 303.15844472027544,
+        "S": 1.9999999992980813,
+        "V": [
+          7579.5186090374245,
+          307.77611871504,
+          307.77611871504
+        ],
+        "production": [
+          234.49609044955432,
+          307.77611871504,
+          307.77611871504
+        ],
+        "candidates": 34.63773267000144,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.3394313905580488,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.9999999992980813,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "industry-rich",
+      "R": [
+        4.5,
+        6,
+        4.5
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.32103657769758,
+        "K": 404.4175920115096,
+        "S": 1.9999999999997458,
+        "V": [
+          4551.3559253148405,
+          410.57763350434215,
+          307.9332251282567
+        ],
+        "production": [
+          175.96184293043237,
+          410.57763350434215,
+          307.9332251282567
+        ],
+        "candidates": 34.66051828884879,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.3401151124702175,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.9999999999997458,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "luxury-rich",
+      "R": [
+        4.5,
+        4.5,
+        6
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.32103657769758,
+        "K": 303.31319400863225,
+        "S": 1.9999999999997458,
+        "V": [
+          4551.3559253148405,
+          307.9332251282567,
+          410.57763350434226
+        ],
+        "production": [
+          175.96184293043237,
+          307.9332251282567,
+          410.57763350434226
+        ],
+        "candidates": 34.66051828884879,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.3401151124702175,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.9999999999997458,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "food-poor",
+      "R": [
+        3,
+        4.5,
+        4.5
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.04853117062193,
+        "K": 302.38782975253025,
+        "S": 1.9999999992980813,
+        "V": [
+          1521.6399981376906,
+          306.9937658301809,
+          306.9937658301809
+        ],
+        "production": [
+          116.9500060305451,
+          306.9937658301809,
+          306.9937658301809
+        ],
+        "candidates": 34.524265585310964,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.3360266169295785,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.9999999992980813,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "industry-poor",
+      "R": [
+        4.5,
+        3,
+        4.5
+      ],
+      "last": {
+        "year": 100,
+        "N": 88.91119776680758,
+        "K": 201.2807967054599,
+        "S": 1.99999806174796,
+        "V": [
+          4521.153000924665,
+          204.34667899807877,
+          306.52001849711814
+        ],
+        "production": [
+          175.15429628406753,
+          204.34667899807877,
+          306.52001849711814
+        ],
+        "candidates": 34.45559888340379,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.333964751398535,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.99999806174796,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "luxury-poor",
+      "R": [
+        4.5,
+        4.5,
+        3
+      ],
+      "last": {
+        "year": 100,
+        "N": 88.91119776680758,
+        "K": 301.92119505818994,
+        "S": 1.99999806174796,
+        "V": [
+          4521.153000924665,
+          306.52001849711814,
+          204.34667899807877
+        ],
+        "production": [
+          175.15429628406753,
+          306.52001849711814,
+          204.34667899807877
+        ],
+        "candidates": 34.45559888340379,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.333964751398535,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 1.99999806174796,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    },
+    {
+      "id": "non-agricultural",
+      "R": [
+        3,
+        6,
+        6
+      ],
+      "last": {
+        "year": 100,
+        "N": 89.3194467638849,
+        "K": 404.41039383408065,
+        "S": 2,
+        "V": [
+          1530.594992639402,
+          410.5703256851167,
+          410.5703256851167
+        ],
+        "production": [
+          117.30580733860478,
+          410.5703256851167,
+          410.5703256851167
+        ],
+        "candidates": 34.65972338194245,
+        "cumulativeMigrants": 0,
+        "migrants": 0,
+        "births": 1.3400912599313142,
+        "starvationDeaths": 0,
+        "naturalDeaths": 0
+      },
+      "failure": null,
+      "maxS": 2,
+      "maxPopulationResidual": 0,
+      "maxRelativeGoodsResidual": 0,
+      "extinctionYear": null,
+      "firstCandidateYear": 74
+    }
+  ]
+}

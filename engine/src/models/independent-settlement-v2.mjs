@@ -2,7 +2,12 @@
 // F,I,Q order. Resource potentials are non-depleting. S=1 is a reference, not a cap.
 const finiteNonnegative = n => Number.isFinite(n) && n >= 0;
 const triple = a => Array.isArray(a) && a.length === 3 && a.every(finiteNonnegative);
-export function evaluatePhases1234({N,K,S,R,V}) {
+// Approved S5b: only above-standard happiness is compressed; legacy remains default.
+export function boundHappiness(H) {
+  if(!finiteNonnegative(H))throw new RangeError("invalid raw happiness");
+  return H<=1?H:1+Math.tanh(H-1);
+}
+export function evaluatePhases1234({N,K,S,R,V},{boundedHappiness=false}={}) {
   if(![N,K,S].every(finiteNonnegative)||N===0||!triple(R)||!triple(V)) throw new RangeError("positive population and nonnegative finite inputs required");
   // Phase 1: identical basic assignment to each of the three industries.
   const B=2*N/3,U=N-B,Lbase=[B/3,B/3,B/3];
@@ -14,7 +19,7 @@ export function evaluatePhases1234({N,K,S,R,V}) {
   // No departure or reserved stock in this isolated phase; migration exact ledger is later.
   const C=[Math.min(V[0],D[0]),V[1],V[2]];
   const remaining=V.map((v,i)=>v-C[i]),unmet=D.map((d,i)=>Math.max(0,d-C[i]));
-  const Knext=C[1],f=C[0]/N,Snext=f*(Knext/N)*(C[2]/N);
+  const Knext=C[1],f=C[0]/N,H=f*(Knext/N)*(C[2]/N),Snext=boundedHappiness?boundHappiness(H):H;
   if(![...Pbase,...C,...remaining,...unmet,Knext,f,Snext].every(finiteNonnegative))throw new RangeError("nonfinite derived state");
   return {B,U,Lbase,Pbase,D,E,C,remaining,unmet,Knext,f,Snext};
 }
@@ -33,9 +38,9 @@ export function optimizeIndustryLuxury(W,I0,Q0,pI,pQ) {
   if(pQ>0&&I0>0)return {I:0,Q:W,unassigned:0,tie:false};
   return {I:0,Q:0,unassigned:W,tie:true};
 }
-export function evaluatePhases56(input,forecast) {
+export function evaluatePhases56(input,forecast,options={}) {
   if(!triple(forecast))throw new RangeError("explicit finite nonnegative forecast required");
-  const y=evaluatePhases1234(input);
+  const y=evaluatePhases1234(input,options);
   const p=input.R.map(r=>r*input.S);
   const available=y.remaining.map((v,i)=>v+y.Pbase[i]);
   const shortage=forecast.map((d,i)=>Math.max(0,d-available[i]));
@@ -62,14 +67,14 @@ export function evaluatePhases56(input,forecast) {
 }
 
 // S3: annual ledger, no migration. Production uses opening workers and happiness.
-export function stepSettlementYear(input) {
+export function stepSettlementYear(input,options={}) {
   const {N,K,S,R,V}=input;
   if(![N,K,S].every(finiteNonnegative)||!triple(R)||!triple(V))throw new RangeError("invalid annual state");
   if(N===0){
     // Abandoned settlements are terminal: retain infrastructure/state snapshot and all stock.
     return {next:{N,K,S,R:[...R],V:[...V]},extinct:true,starvationDeaths:0,naturalDeaths:0,births:0,populationResidual:0,goodsResidual:[0,0,0],production:[0,0,0],consumed:[0,0,0],forecast:[0,0,0],allocation:null};
   }
-  const y=evaluatePhases1234(input);
+  const y=evaluatePhases1234(input,options);
   const starvationDeaths=Math.min(N,N*(1-y.f)**2);
   const survivors=N-starvationDeaths;
   // Agreed B: post-consumption happiness; cap natural deaths by survivors.
@@ -79,7 +84,7 @@ export function stepSettlementYear(input) {
   const Nnext=survivors-naturalDeaths+births;
   // No-migration next demand estimate using known annual end state.
   const forecast=Nnext===0?[0,0,0]:[Nnext,y.Knext,Nnext];
-  const allocation=evaluatePhases56(input,forecast);
+  const allocation=evaluatePhases56(input,forecast,options);
   const next={N:Nnext,K:y.Knext,S:Nnext===0?0:y.Snext,R:[...R],V:[...allocation.projected]};
   const populationResidual=next.N-(N-starvationDeaths-naturalDeaths+births);
   const goodsResidual=next.V.map((v,i)=>v-(V[i]-y.C[i]+allocation.production[i]));
@@ -88,11 +93,11 @@ export function stepSettlementYear(input) {
 }
 
 // S4: independent migration ledger; candidates remain resident until departure.
-export function stepSettlementYearWithMigration(input) {
+export function stepSettlementYearWithMigration(input,options={}) {
   const {N,migrationCandidates=0,cumulativeMigrants=0}=input;
   if(![migrationCandidates,cumulativeMigrants].every(finiteNonnegative)||migrationCandidates>N)
     throw new RangeError("invalid migration ledger");
-  const y=stepSettlementYear(input), pre=y.next;
+  const y=stepSettlementYear(input,options), pre=y.next;
   const change=pre.N-N;
   const candidates=Math.min(pre.N,Math.max(0,migrationCandidates+(change>0?change/2:change)));
   // For a departure of M, home demand is (N-M,K,N-M) and cargo is (M,M,M).

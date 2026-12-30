@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S5B — 幸福度の上側飽和
+- [合意と結果](roadmap-history/2026-12-30-p2-set-v2-s5b-bounded-happiness.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[再現](evaluation/independent-settlement-v2-s5/run.mjs)・[概要](evaluation/independent-settlement-v2-s5b/summary.json)。S3のtanhを再利用、H<=1を保持、上側のみ飽和。旧式対照保持、10条件100年完走、移住の工業品不足は保留。
+
 ## P2-SET-V2-S4 — 年末移住・候補台帳
 - [設計と結果](roadmap-history/2026-12-30-p2-set-v2-s4-migration.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2-migration.mjs)・[実測](evaluation/independent-settlement-v2-s4/result.json)。S3直接再利用、旧SIMPLE-01台帳契約を維持。難民移住は別契約。人口と携行財の流出を記帳、地理・移住先未接続。
 
