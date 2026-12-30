@@ -7,14 +7,14 @@ export function boundHappiness(H) {
   if(!finiteNonnegative(H))throw new RangeError("invalid raw happiness");
   return H<=1?H:1+Math.tanh(H-1);
 }
-export function evaluatePhases1234({N,K,S,R,V},{boundedHappiness=false}={}) {
+export function evaluatePhases1234({N,K,S,R,V},{boundedHappiness=false,symmetricDemand=false}={}) {
   if(![N,K,S].every(finiteNonnegative)||N===0||!triple(R)||!triple(V)) throw new RangeError("positive population and nonnegative finite inputs required");
   // Phase 1: identical basic assignment to each of the three industries.
   const B=2*N/3,U=N-B,Lbase=[B/3,B/3,B/3];
   // Phase 2: current-year S is used; next S never feeds current production.
   const Pbase=R.map((r,i)=>r*Lbase[i]*S);
   // Phase 3: annual standard maintenance demand.
-  const D=[N,K,N],E=V.map((v,i)=>v-D[i]);
+  const D=[N,symmetricDemand?N:K,N],E=V.map((v,i)=>v-D[i]);
   // Phase 4: food is limited to need; industrial and luxury surplus are used for expansion/happiness.
   // No departure or reserved stock in this isolated phase; migration exact ledger is later.
   const C=[Math.min(V[0],D[0]),V[1],V[2]];
@@ -120,7 +120,7 @@ export function stepSettlementYearWithMigration(input,options={}) {
 
 // S5c: approved 0–4% demographic rule, 4% home forecast and protected migration stock.
 // V is freely consumable stock; migrationReserve is separate physical stock.
-export function stepSettlementYearWithReserve(input,{proportionalK=false}={}) {
+export function stepSettlementYearWithReserve(input,{proportionalK=false,symmetricDemand=false}={}) {
   const {N,K,S,R,V,migrationCandidates=0,cumulativeMigrants=0,migrationReserve=[0,0,0]}=input;
   if(![N,K,S,migrationCandidates,cumulativeMigrants].every(finiteNonnegative)||S>2||
     migrationCandidates>N||!triple(R)||!triple(V)||!triple(migrationReserve)||
@@ -129,12 +129,12 @@ export function stepSettlementYearWithReserve(input,{proportionalK=false}={}) {
     const next={N,K,S,R:[...R],V:V.map((v,i)=>v+migrationReserve[i]),migrationCandidates:0,cumulativeMigrants,migrationReserve:[0,0,0]};
     return {next,extinct:true,births:0,starvationDeaths:0,naturalDeaths:0,migrants:0,cargo:[0,0,0],production:[0,0,0],consumed:[0,0,0],homeForecast:[0,0,0],homeDemand:[0,0,0],populationResidual:0,goodsResidual:[0,0,0],budgetResidual:0};
   }
-  const y=evaluatePhases1234(input,{boundedHappiness:true});
+  const y=evaluatePhases1234(input,{boundedHappiness:true,symmetricDemand});
   const starvationDeaths=N*(1-y.f)**2,births=.02*N*y.Snext,preN=N-starvationDeaths+births,change=preN-N;
   const candidates=Math.min(preN,Math.max(0,migrationCandidates+(change>0?change/2:change)));
   const reserve=migrationReserve.map(v=>Math.min(v,candidates));
   const released=migrationReserve.map((v,i)=>v-reserve[i]);
-  const forecast=preN>0?[1.04*N,1.04*y.Knext,1.04*N]:[0,0,0];
+  const forecast=preN>0?[1.04*N,1.04*(symmetricDemand?N:y.Knext),1.04*N]:[0,0,0];
   const p=R.map(r=>r*S),extra=[0,0,0];
   const normal=y.remaining.map((v,i)=>v+y.Pbase[i]+released[i]);
   let W=y.U;
@@ -168,11 +168,11 @@ export function stepSettlementYearWithReserve(input,{proportionalK=false}={}) {
   // S5d: keep per-person standard industrial demand constant on departure.
   // K is a demand index, not a physical inventory; V and cargo remain unchanged.
   const homeK=m=>proportionalK&&m>0?y.Knext*((preN-m)/preN):y.Knext;
-  if(groups>0&&(normal[1]<homeK(20*groups)||normal[0]<preN-20*groups||normal[2]<preN-20*groups))groups=0;
+  if(groups>0&&(normal[1]<(symmetricDemand?preN-20*groups:homeK(20*groups))||normal[0]<preN-20*groups||normal[2]<preN-20*groups))groups=0;
   const migrants=20*groups,cargo=[migrants,migrants,migrants];
   const next={N:preN-migrants,K:homeK(migrants),S:preN>0?y.Snext:0,R:[...R],V:normal,migrationReserve:reserve.map(v=>v-migrants),
     migrationCandidates:candidates-migrants,cumulativeMigrants:cumulativeMigrants+migrants};
-  const homeDemand=next.N>0?[next.N,next.K,next.N]:[0,0,0];
+  const homeDemand=next.N>0?[next.N,symmetricDemand?next.N:next.K,next.N]:[0,0,0];
   const populationResidual=next.N+migrants-(N-starvationDeaths+births);
   const goodsResidual=next.V.map((v,i)=>v+next.migrationReserve[i]+cargo[i]-(V[i]+migrationReserve[i]-y.C[i]+production[i]));
   if(![next.N,next.K,next.S,...next.V,...next.migrationReserve,next.migrationCandidates,next.cumulativeMigrants,...production].every(finiteNonnegative)||
