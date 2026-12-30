@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S5C — 0〜4%自然増加・予測・隔離備蓄
+- [合意と結果](roadmap-history/2026-12-30-p2-set-v2-s5c-reserve.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[再現](evaluation/independent-settlement-v2-s5c/run.mjs)・[概要](evaluation/independent-settlement-v2-s5c/summary.json)。S1/S2/S4/S5bを再利用した独立追加。旧対照保持、9条件で初回移住成立、継続は工業備蓄不足。
+
 ## P2-SET-V2-S5B — 幸福度の上側飽和
 - [合意と結果](roadmap-history/2026-12-30-p2-set-v2-s5b-bounded-happiness.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[再現](evaluation/independent-settlement-v2-s5/run.mjs)・[概要](evaluation/independent-settlement-v2-s5b/summary.json)。S3のtanhを再利用、H<=1を保持、上側のみ飽和。旧式対照保持、10条件100年完走、移住の工業品不足は保留。
 

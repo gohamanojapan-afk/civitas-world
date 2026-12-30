@@ -117,3 +117,62 @@ export function stepSettlementYearWithMigration(input,options={}) {
   return {...y,next,extinct:next.N===0,preDeparturePopulation:pre.N,preDepartureStock:pre.V,
     candidateBeforeDeparture:candidates,groups,migrants,cargo,homeDemand,populationResidual,goodsResidual};
 }
+
+// S5c: approved 0–4% demographic rule, 4% home forecast and protected migration stock.
+// V is freely consumable stock; migrationReserve is separate physical stock.
+export function stepSettlementYearWithReserve(input) {
+  const {N,K,S,R,V,migrationCandidates=0,cumulativeMigrants=0,migrationReserve=[0,0,0]}=input;
+  if(![N,K,S,migrationCandidates,cumulativeMigrants].every(finiteNonnegative)||S>2||
+    migrationCandidates>N||!triple(R)||!triple(V)||!triple(migrationReserve)||
+    migrationReserve.some(v=>v>migrationCandidates+1e-9))throw new RangeError("invalid reserve state");
+  if(N===0){
+    const next={N,K,S,R:[...R],V:V.map((v,i)=>v+migrationReserve[i]),migrationCandidates:0,cumulativeMigrants,migrationReserve:[0,0,0]};
+    return {next,extinct:true,births:0,starvationDeaths:0,naturalDeaths:0,migrants:0,cargo:[0,0,0],production:[0,0,0],consumed:[0,0,0],homeForecast:[0,0,0],homeDemand:[0,0,0],populationResidual:0,goodsResidual:[0,0,0],budgetResidual:0};
+  }
+  const y=evaluatePhases1234(input,{boundedHappiness:true});
+  const starvationDeaths=N*(1-y.f)**2,births=.02*N*y.Snext,preN=N-starvationDeaths+births,change=preN-N;
+  const candidates=Math.min(preN,Math.max(0,migrationCandidates+(change>0?change/2:change)));
+  const reserve=migrationReserve.map(v=>Math.min(v,candidates));
+  const released=migrationReserve.map((v,i)=>v-reserve[i]);
+  const forecast=preN>0?[1.04*N,1.04*y.Knext,1.04*N]:[0,0,0];
+  const p=R.map(r=>r*S),extra=[0,0,0];
+  const normal=y.remaining.map((v,i)=>v+y.Pbase[i]+released[i]);
+  let W=y.U;
+  // Proportional labor allocation within a priority tier, retaining original S2 rule.
+  const allocate=target=>{
+    const need=target.map((d,i)=>p[i]>0?Math.max(0,d-normal[i])/p[i]:0);
+    const total=need.reduce((a,b)=>a+b,0),scale=total>W?W/total:1;
+    const used=need.map(n=>n*scale);
+    used.forEach((v,i)=>{extra[i]+=v;normal[i]+=p[i]*v;});
+    W=Math.max(0,W-used.reduce((a,b)=>a+b,0));
+    return used;
+  };
+  const homeLabor=allocate(forecast);
+  // Only after home needs are covered: produce and earmark candidate deficits.
+  let reserveLabor=[0,0,0];
+  const homeCovered=forecast.every((d,i)=>normal[i]+1e-9*Math.max(1,d)>=d);
+  if(homeCovered&&preN>0){
+    reserveLabor=allocate(forecast.map((d,i)=>d+Math.max(0,candidates-reserve[i])));
+    for(let i=0;i<3;i++){
+      const add=Math.min(Math.max(0,candidates-reserve[i]),Math.max(0,normal[i]-forecast[i]));
+      reserve[i]+=add;normal[i]-=add;
+    }
+  }
+  const optimum=optimizeIndustryLuxury(W,normal[1],normal[2],p[1],p[2]);
+  extra[1]+=optimum.I;extra[2]+=optimum.Q;
+  normal[1]+=p[1]*optimum.I;normal[2]+=p[2]*optimum.Q;
+  const production=y.Lbase.map((l,i)=>p[i]*(l+extra[i]));
+  const budgetResidual=y.U-extra.reduce((a,b)=>a+b,0)-optimum.unassigned;
+  // Keep the home populated, and ensure its actual next-year standard demand.
+  let groups=Math.max(0,Math.min(Math.floor(candidates/20),Math.ceil(preN/20)-1,...reserve.map(v=>Math.floor(v/20))));
+  if(groups>0&&(normal[1]<y.Knext||normal[0]<preN-20*groups||normal[2]<preN-20*groups))groups=0;
+  const migrants=20*groups,cargo=[migrants,migrants,migrants];
+  const next={N:preN-migrants,K:y.Knext,S:preN>0?y.Snext:0,R:[...R],V:normal,migrationReserve:reserve.map(v=>v-migrants),
+    migrationCandidates:candidates-migrants,cumulativeMigrants:cumulativeMigrants+migrants};
+  const homeDemand=next.N>0?[next.N,next.K,next.N]:[0,0,0];
+  const populationResidual=next.N+migrants-(N-starvationDeaths+births);
+  const goodsResidual=next.V.map((v,i)=>v+next.migrationReserve[i]+cargo[i]-(V[i]+migrationReserve[i]-y.C[i]+production[i]));
+  if(![next.N,next.K,next.S,...next.V,...next.migrationReserve,next.migrationCandidates,next.cumulativeMigrants,...production].every(finiteNonnegative)||
+     !Number.isFinite(budgetResidual)||Math.abs(budgetResidual)>1e-10*Math.max(1,y.U))throw new RangeError("invalid reserve annual result");
+  return {next,extinct:next.N===0,births,starvationDeaths,naturalDeaths:0,migrants,cargo,production,consumed:y.C,homeForecast:forecast,homeDemand,homeLabor,reserveLabor,released,homeCovered,populationResidual,goodsResidual,budgetResidual};
+}
