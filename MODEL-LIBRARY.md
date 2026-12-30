@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2 S5d PCA — 集落特性の探索的分析
+- [分析・合意](roadmap-history/2026-12-30-p2-set-v2-s5d-pca.md)・[コード](evaluation/independent-settlement-v2-pca/analyze.py)・[結果](evaluation/independent-settlement-v2-pca/result.json)・[散布図](evaluation/independent-settlement-v2-pca/scores.svg)・[経年図](evaluation/independent-settlement-v2-pca/trajectory.svg)。S5c保存データとS5d差分を再利用、数理モデル変更なし。年次移住簡略化は次工程。
+
 ## P2-SET-V2-S5D — 移住後の工業需要比例補正
 - [合意と結果](roadmap-history/2026-12-30-p2-set-v2-s5d-proportional-k.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[実験](evaluation/independent-settlement-v2-s5d/run.mjs)・[差分](evaluation/independent-settlement-v2-s5d/summary.json)。S5c直接再利用、旧対照保持。K/P不変確認、翌年全量消費で補正消失、継続移住未成立。
 
