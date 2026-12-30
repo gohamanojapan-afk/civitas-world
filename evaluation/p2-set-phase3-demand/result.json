@@ -1,0 +1,124 @@
+{
+  "fixtureCoefficients": [
+    2,
+    3,
+    4
+  ],
+  "adoptedCoefficients": null,
+  "checks": [
+    {
+      "name": "balance",
+      "actual": {
+        "D": [
+          20,
+          30,
+          20
+        ],
+        "E": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "D": [
+          20,
+          30,
+          20
+        ],
+        "E": [
+          0,
+          0,
+          0
+        ]
+      },
+      "pass": true
+    },
+    {
+      "name": "population",
+      "actual": [
+        40,
+        30,
+        40
+      ],
+      "expected": [
+        40,
+        30,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "capacity",
+      "actual": [
+        20,
+        60,
+        20
+      ],
+      "expected": [
+        20,
+        60,
+        20
+      ],
+      "pass": true
+    },
+    {
+      "name": "lower happiness",
+      "actual": [
+        20,
+        30,
+        30
+      ],
+      "expected": [
+        20,
+        30,
+        30
+      ],
+      "pass": true
+    },
+    {
+      "name": "full happiness",
+      "actual": [
+        20,
+        30,
+        0
+      ],
+      "expected": [
+        20,
+        30,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "surplus and shortage",
+      "actual": [
+        1,
+        -1,
+        0
+      ],
+      "expected": [
+        1,
+        -1,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "zero population",
+      "actual": [
+        0,
+        30,
+        0
+      ],
+      "expected": [
+        0,
+        30,
+        0
+      ],
+      "pass": true
+    }
+  ],
+  "elapsedMs": 1,
+  "repeatedChecksIdentical": true
+}

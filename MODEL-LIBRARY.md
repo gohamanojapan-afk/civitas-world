@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-PHASE3 — 三財年需要・過不足（設計合意、独立代数試験のみ）
+- [設計と既存係数の点検](roadmap-history/2026-12-30-p2-set-phase3-demand.md)・[再現試験](evaluation/p2-set-phase3-demand/verify.mjs)・[結果](evaluation/p2-set-phase3-demand/result.json)。既存SET-R05/R06/R08・SIMPLE-01を照合。需要係数は未確定、既存生産・消費・幸福度・人口動態の数理核を置換しない。
+
 ## 2026-12-30 P2-WAR-02c 追加 S2/3 迎撃モード（現行）
 S1専用CI成功。架空2タイルで解析解による勝敗予測を用いるユーザー承認済み迎撃モード追加、通常防衛との比較、留守部隊の保存を明示。共通q・a=.5、既存RK4/係数/試験不変。代表6条件旧RK4比較合格・最大差4.233058348290797e-11・台帳残差5.684341886080802e-14、S1回帰合格。防衛隊保全確認。ただし到着済み仮定の局所交戦時間は通常より長い例あり、早期終結は未証明、地理・移動・帰還未接続。詳細 [S2](roadmap-history/2026-12-30-p2-war-two-tile-analytic-s2.md)・[実測](evaluation/p2-war-two-tile-game/result.json)。基準861dc25、前CI 17/17成功。S2/3局所済、次S3ランダム100条件（生成範囲未確定）、新CI待ち。02b/d/e、SET–WAR編成比式、既存保留維持。基本1/84・WAR1/12・規模0/35、世界エンジン・公開不変。
 
