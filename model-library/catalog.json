@@ -1101,6 +1101,21 @@
       ],
       "scope": "Four V2 fixtures; zero population, reservation, binding residuals; 19 regression groups passed.",
       "limits": "S3-L01 resolved in new adapter only; conditional local pass, full integration pending."
+    },
+    {
+      "id": "WAR-07h-U1-EVENT-CLOCK",
+      "title": "WAR-07h U1 イベント来歴・共通時刻",
+      "tags": "イベント 時刻 来歴 人口 台帳",
+      "models": [
+        "codex/src/independent-war-event-clock.mjs",
+        "codex/src/independent-war-shared-return.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-event-clock/result.json"
+      ],
+      "runs": [],
+      "scope": "V1 four deterministic cases, zero population/reservation/binding residuals, T2/T3 unchanged.",
+      "limits": "Trusted caller resolver; conflicting same-time events and pause integration pending."
     }
   ],
   "inspectedExports": [
@@ -1566,6 +1581,13 @@
       "blob": "300b5cb4e33a6a7c2d975f95a7fb09429613566a",
       "exports": [
         "WarSharedReturn"
+      ]
+    },
+    {
+      "path": "codex/src/independent-war-event-clock.mjs",
+      "blob": "04fea3a606a9675a1aa83553fda232e4869a2c5e",
+      "exports": [
+        "WarEventClock"
       ]
     }
   ],
@@ -2490,6 +2512,7 @@
       "scripts/test-glutamate-oxidation.mjs",
       "scripts/test-independent-war-affiliation.mjs",
       "scripts/test-independent-war-continuation.mjs",
+      "scripts/test-independent-war-event-clock.mjs",
       "scripts/test-independent-war-groups.mjs",
       "scripts/test-independent-war-integration-r3.mjs",
       "scripts/test-independent-war-integration.mjs",
@@ -2718,6 +2741,7 @@
       ".github/workflows/ideal-region-transport.yml",
       ".github/workflows/independent-war-affiliation.yml",
       ".github/workflows/independent-war-continuation.yml",
+      ".github/workflows/independent-war-event-clock.yml",
       ".github/workflows/independent-war-integration-r3.yml",
       ".github/workflows/independent-war-integration.yml",
       ".github/workflows/independent-war-interval.yml",
@@ -3160,6 +3184,8 @@
       "evaluation/independent-war-continuation/result.json",
       "evaluation/independent-war-distance/README.md",
       "evaluation/independent-war-distance/result.json",
+      "evaluation/independent-war-event-clock/README.md",
+      "evaluation/independent-war-event-clock/result.json",
       "evaluation/independent-war-groups/README.md",
       "evaluation/independent-war-groups/local-result.json",
       "evaluation/independent-war-integration-r3/README.md",
@@ -3296,6 +3322,7 @@
       "codex/src/independence-laws.mjs",
       "codex/src/independent-war-affiliation.mjs",
       "codex/src/independent-war-continuation.mjs",
+      "codex/src/independent-war-event-clock.mjs",
       "codex/src/independent-war-pause.mjs",
       "codex/src/independent-war-priority.mjs",
       "codex/src/independent-war-shared-return.mjs",

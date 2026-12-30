@@ -1,0 +1,29 @@
+name: Independent WAR event clock U1
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-event-clock/**'
+      - '.github/workflows/independent-war-event-clock.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          timeout 2s node scripts/test-independent-war-event-clock.mjs > /tmp/u1.json
+          cmp evaluation/independent-war-event-clock/result.json /tmp/u1.json
+          timeout 2s node scripts/test-independent-war-event-clock.mjs > /tmp/u1-repeat.json
+          cmp /tmp/u1.json /tmp/u1-repeat.json
+          for f in shared-return shared-return-v2; do
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/u1-$f.json
+            cmp evaluation/independent-war-$f/result.json /tmp/u1-$f.json
+          done

@@ -1,0 +1,28 @@
+{
+  "stage": "WAR-07h-U1",
+  "policy": "V1",
+  "scenarios": [
+    {
+      "name": "confirmed-event-once",
+      "oldCompleted": true,
+      "newUnchanged": true
+    },
+    {
+      "name": "provenance-and-invalid-payload",
+      "recovered": true,
+      "rejectedWithoutMutation": 7
+    },
+    {
+      "name": "shared-clock-year-boundary",
+      "year": 1,
+      "receipts": 2
+    },
+    {
+      "name": "boundary-and-cross-campaign-replay",
+      "recovered": true
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxReservationResidual": 0,
+  "maxBindingResidual": 0
+}
