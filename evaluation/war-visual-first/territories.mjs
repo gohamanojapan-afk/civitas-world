@@ -1,0 +1,5 @@
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+function aggregate(base,partition){const keys=["N","F","I","Q","E","A","Df"],sum=a=>a.reduce((s,v)=>s+v,0),ids=partition.groups.flat();if(base.tiles.length!==91||partition.groups.length!==31||ids.length!==91||new Set(ids).size!==91||!partition.connected||partition.tiles.some((t,i)=>t.q!==base.tiles[i].q||t.r!==base.tiles[i].r))throw Error("partition mismatch");const territories=partition.groups.map((members,i)=>({id:i+1,members,...Object.fromEntries(keys.map(k=>[k,sum(members.map(j=>base.tiles[j][k]))]))}));const residuals=Object.fromEntries(keys.map(k=>[k,Math.abs(sum(territories.map(t=>t[k]))-sum(base.tiles.map(t=>t[k])))]));if(Object.values(residuals).some(v=>v>1e-8)||territories.some(t=>keys.some(k=>!Number.isFinite(t[k])||t[k]<0)))throw Error("aggregation invariant");return {...base,territories,residuals}}
+const load=name=>JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL(name,import.meta.url))],{encoding:'utf8',timeout:6000}));
+console.log(JSON.stringify(aggregate(load('./power.mjs'),load('./partition.mjs')),null,2));
