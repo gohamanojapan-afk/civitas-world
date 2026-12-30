@@ -1,0 +1,113 @@
+{
+  "s1Regression": {
+    "checks": 24,
+    "maxError": 8.220979452744359e-11,
+    "maxResidual": 7.105427357601002e-15,
+    "cases": [
+      {
+        "attackerBase": 100,
+        "days": 2,
+        "outcome": "ongoing",
+        "elapsed": 2
+      },
+      {
+        "attackerBase": 100,
+        "days": 365,
+        "outcome": "D",
+        "elapsed": 2.2600187245668333
+      },
+      {
+        "attackerBase": 300,
+        "days": 2,
+        "outcome": "ongoing",
+        "elapsed": 2
+      },
+      {
+        "attackerBase": 300,
+        "days": 365,
+        "outcome": "undecided",
+        "elapsed": 8.109302162163289
+      },
+      {
+        "attackerBase": 500,
+        "days": 2,
+        "outcome": "ongoing",
+        "elapsed": 2
+      },
+      {
+        "attackerBase": 500,
+        "days": 365,
+        "outcome": "A",
+        "elapsed": 4.238707110006838
+      }
+    ],
+    "elapsedMs": 21.25503600000002
+  },
+  "s2": {
+    "maxError": 4.233058348290797e-11,
+    "maxResidual": 5.684341886080802e-14,
+    "cases": [
+      {
+        "attackerBase": 50,
+        "q": 0.5,
+        "days": 365,
+        "mode": "intercept",
+        "outcome": "D",
+        "elapsed": 3.4665376412213553,
+        "normalElapsed": 1.1157204650276635,
+        "homeRemaining": 100
+      },
+      {
+        "attackerBase": 100,
+        "q": 0.5,
+        "days": 365,
+        "mode": "joint",
+        "outcome": "D",
+        "elapsed": 2.2600187245668333,
+        "normalElapsed": 2.2600187245668333,
+        "homeRemaining": 96.86442096757052
+      },
+      {
+        "attackerBase": 300,
+        "q": 0.5,
+        "days": 365,
+        "mode": "joint",
+        "outcome": "undecided",
+        "elapsed": 8.109302162163289,
+        "normalElapsed": 8.109302162163289,
+        "homeRemaining": 66.66666666666666
+      },
+      {
+        "attackerBase": 500,
+        "q": 0.5,
+        "days": 365,
+        "mode": "joint",
+        "outcome": "A",
+        "elapsed": 4.238707110006838,
+        "normalElapsed": 4.238707110006838,
+        "homeRemaining": 66.66666666666666
+      },
+      {
+        "attackerBase": 50,
+        "q": 0,
+        "days": 365,
+        "mode": "joint",
+        "outcome": "ongoing",
+        "elapsed": 365,
+        "normalElapsed": 365,
+        "homeRemaining": 100
+      },
+      {
+        "attackerBase": 50,
+        "q": 0.5,
+        "days": 1,
+        "mode": "intercept",
+        "outcome": "ongoing",
+        "elapsed": 1,
+        "normalElapsed": 1,
+        "homeRemaining": 100
+      }
+    ],
+    "elapsedMs": 42.776707000000016
+  }
+}

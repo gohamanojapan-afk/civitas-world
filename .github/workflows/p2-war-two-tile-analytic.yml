@@ -5,6 +5,7 @@ on:
       - 'engine/src/models/independent-war-*.mjs'
       - 'engine/src/models/numeric.mjs'
       - 'scripts/test-independent-war-two-tile-analytic.mjs'
+      - 'scripts/test-independent-war-two-tile-game.mjs'
       - '.github/workflows/p2-war-two-tile-analytic.yml'
   workflow_dispatch:
 jobs:
@@ -16,3 +17,5 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/test-independent-war-two-tile-analytic.mjs
+
+      - run: node scripts/test-independent-war-two-tile-game.mjs
