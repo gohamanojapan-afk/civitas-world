@@ -8,6 +8,10 @@ on:
       - 'evaluation/independent-market-02a/**'
       - 'evaluation/independent-market-02b/**'
       - 'evaluation/independent-market-03/**'
+      - 'evaluation/independent-market-04/**'
+      - 'scripts/test-independent-market-split.mjs'
+      - 'scripts/render-independent-market-split.mjs'
+      - 'docs/market-split-comparison.html'
       - 'scripts/test-independent-market-production.mjs'
       - 'scripts/render-independent-market-production.mjs'
       - 'docs/market-production-comparison.html'
@@ -40,3 +44,7 @@ jobs:
       - run: diff -u evaluation/independent-market-03/result.json /tmp/market-production.json
       - run: timeout 2s node scripts/render-independent-market-production.mjs > /tmp/market-production.html
       - run: diff -u docs/market-production-comparison.html /tmp/market-production.html
+      - run: timeout 2s node scripts/test-independent-market-split.mjs > /tmp/market-split.json
+      - run: diff -u evaluation/independent-market-04/result.json /tmp/market-split.json
+      - run: timeout 2s node scripts/render-independent-market-split.mjs > /tmp/market-split.html
+      - run: diff -u docs/market-split-comparison.html /tmp/market-split.html

@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-MARKET-04 — 卸売・小売分離（採用保留）
+- [記録](roadmap-history/2026-12-31-p2-set-market-04.md)・[比較](docs/market-split-comparison.html)・[モデル](docs/market-single-tile.html)・[試験](scripts/test-independent-market-split.mjs)・[結果](evaluation/independent-market-04/result.json)。MARKET-03雇用、02b板寄せ・価格を再利用、明示経路オプション。独立価格・商人在庫・実現粗利を検証。均衡未達、旧対照保持。
+
 ## P2-SET-MARKET-03 — 利益最大化・生産雇用調整（採用保留）
 - [記録](roadmap-history/2026-12-31-p2-set-market-03.md)・[比較](docs/market-production-comparison.html)・[モデル](docs/market-single-tile.html)・[試験](scripts/test-independent-market-production.mjs)・[結果](evaluation/independent-market-03/result.json)。MARKET-02b価格/台帳を再利用、SET-S2の資源×労働×幸福度と需要上限制約を参照、社会目的の配分核は変更なし。6年目雇用0、再開不能。旧対照保持。
 
