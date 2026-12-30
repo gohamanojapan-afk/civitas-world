@@ -1,0 +1,44 @@
+{
+  "checks": 24,
+  "maxError": 8.220979452744359e-11,
+  "maxResidual": 7.105427357601002e-15,
+  "cases": [
+    {
+      "attackerBase": 100,
+      "days": 2,
+      "outcome": "ongoing",
+      "elapsed": 2
+    },
+    {
+      "attackerBase": 100,
+      "days": 365,
+      "outcome": "D",
+      "elapsed": 2.2600187245668333
+    },
+    {
+      "attackerBase": 300,
+      "days": 2,
+      "outcome": "ongoing",
+      "elapsed": 2
+    },
+    {
+      "attackerBase": 300,
+      "days": 365,
+      "outcome": "undecided",
+      "elapsed": 8.109302162163289
+    },
+    {
+      "attackerBase": 500,
+      "days": 2,
+      "outcome": "ongoing",
+      "elapsed": 2
+    },
+    {
+      "attackerBase": 500,
+      "days": 365,
+      "outcome": "A",
+      "elapsed": 4.238707110006838
+    }
+  ],
+  "elapsedMs": 12.555110000000013
+}

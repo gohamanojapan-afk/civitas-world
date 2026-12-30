@@ -1,0 +1,18 @@
+name: Civitas two-tile analytic battle V1
+on:
+  push:
+    paths:
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'engine/src/models/numeric.mjs'
+      - 'scripts/test-independent-war-two-tile-analytic.mjs'
+      - '.github/workflows/p2-war-two-tile-analytic.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/test-independent-war-two-tile-analytic.mjs
