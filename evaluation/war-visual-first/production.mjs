@@ -1,0 +1,5 @@
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+function production(base){const sum=a=>a.reduce((s,v)=>s+v,0),tiles=base.tiles.map(t=>{const fraction=t.N*t.S/(t.N*t.S+100);return {...t,fraction,F:t.Fmax*fraction,I:t.Imax*fraction,Q:t.Qmax*fraction,demand:.005*t.N}});if(tiles.length!==91||tiles.some(t=>["F","I","Q"].some(k=>!Number.isFinite(t[k])||t[k]<0||t[k]>t[k+"max"]))||sum(tiles.map(t=>t.N))!==base.populationStats.total)throw Error("invariant");const stats=Object.fromEntries(["F","I","Q","demand"].map(k=>{const v=tiles.map(t=>t[k]);return [k,{total:sum(v),min:Math.min(...v),max:Math.max(...v),mean:sum(v)/91}]}));return {...base,tiles,productionStats:{...stats,shortage:tiles.filter(t=>t.F<t.demand).length,coverage:stats.F.total/stats.demand.total,populationResidual:0}}}
+const base=JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('./happiness.mjs',import.meta.url))],{encoding:'utf8',timeout:6000}));
+console.log(JSON.stringify(production(base),null,2));
