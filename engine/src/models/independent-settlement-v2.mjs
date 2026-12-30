@@ -86,3 +86,29 @@ export function stepSettlementYear(input) {
   if(![next.N,next.K,next.S,...next.V,births,naturalDeaths,starvationDeaths].every(finiteNonnegative))throw new RangeError("invalid annual result");
   return {next,extinct:Nnext===0,starvationDeaths,naturalDeaths,births,naturalRequested,populationResidual,goodsResidual,production:allocation.production,consumed:y.C,forecast,allocation};
 }
+
+// S4: independent migration ledger; candidates remain resident until departure.
+export function stepSettlementYearWithMigration(input) {
+  const {N,migrationCandidates=0,cumulativeMigrants=0}=input;
+  if(![migrationCandidates,cumulativeMigrants].every(finiteNonnegative)||migrationCandidates>N)
+    throw new RangeError("invalid migration ledger");
+  const y=stepSettlementYear(input), pre=y.next;
+  const change=pre.N-N;
+  const candidates=Math.min(pre.N,Math.max(0,migrationCandidates+(change>0?change/2:change)));
+  // For a departure of M, home demand is (N-M,K,N-M) and cargo is (M,M,M).
+  // Total F/Q requirement is thus pre.N; industry is K+M. Keep a living home.
+  const groups=pre.N>0&&pre.V[0]>=pre.N&&pre.V[2]>=pre.N
+    ? Math.max(0,Math.min(Math.floor(candidates/20),Math.ceil(pre.N/20)-1,Math.floor((pre.V[1]-pre.K)/20)))
+    : 0;
+  const migrants=20*groups, cargo=[migrants,migrants,migrants];
+  const next={...pre,N:pre.N-migrants,V:pre.V.map((v,i)=>v-cargo[i]),
+    migrationCandidates:candidates-migrants,cumulativeMigrants:cumulativeMigrants+migrants};
+  const homeDemand=next.N>0?[next.N,next.K,next.N]:[0,0,0];
+  const populationResidual=next.N+migrants-(N-y.starvationDeaths-y.naturalDeaths+y.births);
+  const goodsResidual=next.V.map((v,i)=>v+cargo[i]-(input.V[i]-y.consumed[i]+y.production[i]));
+  if(![next.N,...next.V,next.migrationCandidates,next.cumulativeMigrants].every(finiteNonnegative)
+      ||(groups>0&&homeDemand.some((d,i)=>next.V[i]<d)))
+    throw new RangeError("invalid migration result");
+  return {...y,next,extinct:next.N===0,preDeparturePopulation:pre.N,preDepartureStock:pre.V,
+    candidateBeforeDeparture:candidates,groups,migrants,cargo,homeDemand,populationResidual,goodsResidual};
+}

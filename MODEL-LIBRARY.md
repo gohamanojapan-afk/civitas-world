@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S4 — 年末移住・候補台帳
+- [設計と結果](roadmap-history/2026-12-30-p2-set-v2-s4-migration.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2-migration.mjs)・[実測](evaluation/independent-settlement-v2-s4/result.json)。S3直接再利用、旧SIMPLE-01台帳契約を維持。難民移住は別契約。人口と携行財の流出を記帳、地理・移住先未接続。
+
 ## P2-SET-V2-S3 — 年次台帳・人口更新
 - [設計と結果](roadmap-history/2026-12-30-p2-set-v2-s3-year.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2-year.mjs)・[実測](evaluation/independent-settlement-v2-s3/result.json)。S1/S2を再利用し、消費後幸福度の自然増減と翌年在庫接続を実装。移住は未接続。
 

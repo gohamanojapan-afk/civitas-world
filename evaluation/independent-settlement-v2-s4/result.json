@@ -1,0 +1,438 @@
+{
+  "results": [
+    {
+      "name": "departure",
+      "input": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          9,
+          9
+        ],
+        "V": [
+          60,
+          60,
+          60
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "next": {
+        "N": 40,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          9,
+          9
+        ],
+        "V": [
+          41.2,
+          188.8,
+          188.8
+        ],
+        "migrationCandidates": 0,
+        "cumulativeMigrants": 20
+      },
+      "migrants": 20,
+      "cargo": [
+        20,
+        20,
+        20
+      ],
+      "homeDemand": [
+        40,
+        60,
+        40
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "blocked industrial",
+      "input": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          0,
+          9
+        ],
+        "V": [
+          60,
+          60,
+          60
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "next": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          0,
+          9
+        ],
+        "V": [
+          61.2,
+          0,
+          120
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "migrants": 0,
+      "cargo": [
+        0,
+        0,
+        0
+      ],
+      "homeDemand": [
+        60,
+        60,
+        60
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "blocked food",
+      "input": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          0,
+          9,
+          9
+        ],
+        "V": [
+          60,
+          60,
+          60
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "next": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          0,
+          9,
+          9
+        ],
+        "V": [
+          0,
+          210.00000000000003,
+          210.00000000000003
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "migrants": 0,
+      "cargo": [
+        0,
+        0,
+        0
+      ],
+      "homeDemand": [
+        60,
+        60,
+        60
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "blocked luxury",
+      "input": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          9,
+          0
+        ],
+        "V": [
+          60,
+          60,
+          60
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "next": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          9,
+          0
+        ],
+        "V": [
+          61.2,
+          120,
+          0
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "migrants": 0,
+      "cargo": [
+        0,
+        0,
+        0
+      ],
+      "homeDemand": [
+        60,
+        60,
+        60
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "multi group",
+      "input": {
+        "N": 100,
+        "K": 100,
+        "S": 1,
+        "R": [
+          4.5,
+          18,
+          18
+        ],
+        "V": [
+          100,
+          100,
+          100
+        ],
+        "migrationCandidates": 80,
+        "cumulativeMigrants": 20
+      },
+      "next": {
+        "N": 20,
+        "K": 100,
+        "S": 1,
+        "R": [
+          4.5,
+          18,
+          18
+        ],
+        "V": [
+          22,
+          616.0000000000001,
+          616.0000000000001
+        ],
+        "migrationCandidates": 0,
+        "cumulativeMigrants": 100
+      },
+      "migrants": 80,
+      "cargo": [
+        80,
+        80,
+        80
+      ],
+      "homeDemand": [
+        20,
+        100,
+        20
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "candidate growth",
+      "input": {
+        "N": 20,
+        "K": 20,
+        "S": 1,
+        "R": [
+          4.5,
+          4.5,
+          4.5
+        ],
+        "V": [
+          20,
+          30,
+          30
+        ]
+      },
+      "next": {
+        "N": 20.339313455983007,
+        "K": 30,
+        "S": 2.25,
+        "R": [
+          4.5,
+          4.5,
+          4.5
+        ],
+        "V": [
+          20.4,
+          34.800000000000004,
+          34.8
+        ],
+        "migrationCandidates": 0.16965672799150333,
+        "cumulativeMigrants": 0
+      },
+      "migrants": 0,
+      "cargo": [
+        0,
+        0,
+        0
+      ],
+      "homeDemand": [
+        20.339313455983007,
+        30,
+        20.339313455983007
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "candidate decline",
+      "input": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          9,
+          9
+        ],
+        "V": [
+          30,
+          60,
+          60
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "next": {
+        "N": 44.44545941128799,
+        "K": 60,
+        "S": 0.5,
+        "R": [
+          4.5,
+          9,
+          9
+        ],
+        "V": [
+          61.2,
+          208.8,
+          208.8
+        ],
+        "migrationCandidates": 4.445459411287992,
+        "cumulativeMigrants": 0
+      },
+      "migrants": 0,
+      "cargo": [
+        0,
+        0,
+        0
+      ],
+      "homeDemand": [
+        44.44545941128799,
+        60,
+        44.44545941128799
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "extinction",
+      "input": {
+        "N": 60,
+        "K": 60,
+        "S": 1,
+        "R": [
+          4.5,
+          9,
+          9
+        ],
+        "V": [
+          0,
+          60,
+          60
+        ],
+        "migrationCandidates": 20,
+        "cumulativeMigrants": 0
+      },
+      "next": {
+        "N": 0,
+        "K": 60,
+        "S": 0,
+        "R": [
+          4.5,
+          9,
+          9
+        ],
+        "V": [
+          61.2,
+          208.8,
+          208.8
+        ],
+        "migrationCandidates": 0,
+        "cumulativeMigrants": 0
+      },
+      "migrants": 0,
+      "cargo": [
+        0,
+        0,
+        0
+      ],
+      "homeDemand": [
+        0,
+        0,
+        0
+      ],
+      "populationResidual": 0,
+      "goodsResidual": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "retryMigrants": 20,
+  "maxPopulationResidual": 0,
+  "maxGoodsResidual": 0,
+  "elapsedMs": 7.428074000000009
+}
