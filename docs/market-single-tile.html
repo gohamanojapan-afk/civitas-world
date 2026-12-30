@@ -1,0 +1,61 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Civitas 独立市場実験</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;background:#f5f5ef;color:#25382c;margin:0}main{max-width:980px;margin:auto;padding:22px}h1{line-height:1.25;font-size:27px}h2{font-size:20px;margin-top:24px}section{background:white;border:1px solid #dce3d9;border-radius:12px;padding:16px;margin:14px 0}label{display:inline-flex;align-items:center;gap:6px;margin:5px 14px 5px 0}input{width:76px;padding:6px;border:1px solid #aab9a9;border-radius:5px;font:inherit}button{background:#236545;color:white;border:0;border-radius:7px;padding:10px 22px;font:inherit;cursor:pointer}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:8px;border-bottom:1px solid #e5e8e0;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:#526656} .scroll{overflow:auto}small{color:#536559} .status{font-weight:bold;color:#236545}svg{width:100%;height:auto} .legend{font-size:13px} 
+</style><main><h1>Civitas｜単一タイル市場</h1><p>人口18・基礎生産2/3・余剰生産1/3の独立実験。人口・幸福度は固定し、生産量と指値は試験入力です。</p>
+<section><h2>試験条件</h2><div id="inputs"></div><button id="run">市場を実行</button> <span id="status" class="status"></span><p><small>全主体の初期現金30、年賃金6、政府の基礎生産は食料16・工業10・高級品8。通貨発行なし。余剰品の消費は強制しません。</small></p></section>
+<section><h2>フェーズ別の価格と取引量</h2><div id="chart"></div><div id="trades" class="scroll"></div></section>
+<section><h2>年末現金・在庫</h2><div id="balances" class="scroll"></div></section>
+<section><h2>消費と商人の実現利益</h2><div id="consumption" class="scroll"></div></section>
+<small>暫定板寄せ：購入上限価格と売却下限価格が重なる数量をマッチングし、限界注文の中間価格で約定。買付枠は現金以下。商人は前の価格に対して割安な順に買い付け、翌年以降に原価以上で販売。売却は保証されません。生産配分最適化・政府赤字通貨発行・税・現物支給は未実装。</small></main>
+<script id="model">
+const GOODS=['食料','工業品','高級品'], AGENTS=['政府','生産者','労働者','商人'], EPS=1e-9;
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const vec=()=>[0,0,0];
+function simulate({years=2,supply=[9,12,15],cash=30}={}){
+ if(!Number.isInteger(years)||years<1||years>100||supply.length!==3||[...supply,cash].some(x=>!Number.isFinite(x)||x<0))throw Error('入力範囲外');
+ const a=AGENTS.map(()=>({cash,stock:vec()})), ref=[1,1,1], cost=vec(), logs=[], annual=[], produced=vec(), consumed=vec();let maxResidual=0;
+ function move(s,b,g,q,p){if(q<-EPS||q>a[s].stock[g]+EPS||q*p>a[b].cash+EPS)throw Error('台帳違反');a[s].stock[g]-=q;a[b].stock[g]+=q;a[s].cash+=q*p;a[b].cash-=q*p;}
+ function auction(year,phase,g,b,qty,bid,offers){
+  const demand=Math.max(0,Math.min(qty,a[b].cash/bid)), orders=offers.filter(o=>o.s!==b&&o.ask<=bid&&a[o.s].stock[g]>EPS).sort((x,y)=>x.ask-y.ask||x.s-y.s);
+  let left=demand;const fills=[];for(const o of orders){const q=Math.min(left,a[o.s].stock[g]);if(q>EPS){fills.push({...o,q});left-=q;}if(left<=EPS)break;}
+  const price=fills.length?(fills.at(-1).ask+bid)/2:null;let profit=0;
+  for(const f of fills){move(f.s,b,g,f.q,price);if(f.s===3)profit+=f.q*(price-cost[g]);if(b===3){const old=a[3].stock[g]-f.q;cost[g]=(cost[g]*old+price*f.q)/a[3].stock[g];}}
+  if(price!==null&&b!==3)ref[g]=price;
+  const row={year,phase,g,b,price,qty:sum(fills.map(f=>f.q)),demand,profit, sellers:fills.map(f=>({agent:f.s,qty:f.q}))};logs.push(row);return row;
+ }
+ function offers(g,government=false){return [{s:1,ask:1},{s:3,ask:Math.max(.01,cost[g]*1.1)},...(government?[{s:0,ask:1}]:[])];}
+ function check(){const ca=Math.abs(sum(a.map(x=>x.cash))-4*cash);maxResidual=Math.max(maxResidual,ca);for(let g=0;g<3;g++)maxResidual=Math.max(maxResidual,Math.abs(sum(a.map(x=>x.stock[g]))+consumed[g]-produced[g]));if(maxResidual>EPS||a.some(x=>x.cash<-EPS||x.stock.some(v=>v<-EPS)))throw Error('保存則違反');}
+ for(let y=1;y<=years;y++){
+  const startCash=a.map(x=>x.cash), wage=Math.min(6,a[1].cash);a[1].cash-=wage;a[2].cash+=wage;
+  for(let g=0;g<3;g++){const base=[16,10,8][g];a[0].stock[g]+=base;a[1].stock[g]+=supply[g];produced[g]+=base+supply[g];}
+  for(let g=0;g<3;g++)auction(y,'1 政府調達',g,0,Math.max(0,12-a[0].stock[g]),2,offers(g));
+  const distribution=vec();for(let g=0;g<3;g++){distribution[g]=Math.min(12,a[0].stock[g]);move(0,2,g,distribution[g],0);}
+  for(let g=0;g<3;g++)auction(y,'2 生活購入',g,2,Math.max(0,18-a[2].stock[g]),1.5,offers(g,true));
+  // Optional extra demand is a fixture, not compulsory spending.
+  for(let g=1;g<3;g++)if(a[2].stock[0]>=18-EPS&&a[2].stock[1]>=18-EPS)auction(y,'3 追加購入',g,2,Math.max(0,20-a[2].stock[g]),1.2,offers(g,true));
+  const used=vec();for(let g=0;g<3;g++){used[g]=Math.min(g===0?18:20,a[2].stock[g]);a[2].stock[g]-=used[g];consumed[g]+=used[g];}
+  const ranking=[0,1,2].sort((i,j)=>.4/ref[i]-.4/ref[j]||i-j);
+  for(const g of ranking)auction(y,'4 商人仕入',g,3,a[1].stock[g],.7*ref[g],[{s:1,ask:.4}]);
+  check();annual.push({year:y,wage,distribution,used,merchantProfit:sum(logs.filter(r=>r.year===y).map(r=>r.profit)),cash:a.map(x=>x.cash),stock:a.map(x=>[...x.stock]),cashChange:a.map((x,i)=>x.cash-startCash[i])});
+ }
+ return {logs,annual,maxResidual,produced,consumed};
+}
+</script>
+<script>
+const f=n=>n===null?'—':(Math.round(n*1000)/1000).toLocaleString('ja-JP');
+document.getElementById('inputs').innerHTML=[[ '年数',2,'years'],['余剰食料',9,'s0'],['余剰工業品',12,'s1'],['余剰高級品',15,'s2'],['初期現金/主体',30,'cash']].map(([l,n,id])=>'<label>'+l+' <input type="number" min="0" id="'+id+'" value="'+n+'"></label>').join('');
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function render(){try{const get=id=>Number(document.getElementById(id).value),r=simulate({years:get('years'),supply:[get('s0'),get('s1'),get('s2')],cash:get('cash')});
+document.getElementById('status').textContent='保存則残差 '+r.maxResidual.toExponential(2);
+const keys=[...new Set(r.logs.map(x=>x.year+' / '+x.phase))],w=680,h=220,colors=['#3a8050','#457db1','#ad783d'],x=i=>45+i*(w-65)/Math.max(1,keys.length-1),max= Math.max(2,...r.logs.map(t=>t.price||0)),y=p=>h-36-p/max*(h-56);
+let svg='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="フェーズ別約定価格">';
+for(let i=0;i<=4;i++){const p=max*i/4;svg+='<line x1="45" x2="660" y1="'+y(p)+'" y2="'+y(p)+'" stroke="#ddd"/><text x="38" y="'+(y(p)+4)+'" text-anchor="end" font-size="11">'+f(p)+'</text>';}
+for(let g=0;g<3;g++){const points=r.logs.filter(t=>t.g===g&&t.price!==null).map(t=>[x(keys.indexOf(t.year+' / '+t.phase)),y(t.price)]);svg+='<polyline fill="none" stroke="'+colors[g]+'" stroke-width="2" points="'+points.map(p=>p.join(',')).join(' ')+'"/>';for(const p of points)svg+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="'+colors[g]+'"/>';}
+keys.forEach((k,i)=>{if(keys.length<=16||i%Math.ceil(keys.length/16)===0)svg+='<text x="'+x(i)+'" y="205" text-anchor="middle" font-size="10">'+k.split(' / ')[0]+'年-'+k.split(' / ')[1][0]+'</text>';});
+document.getElementById('chart').innerHTML=svg+'</svg><div class="legend">'+GOODS.map((g,i)=>'<span style="color:'+colors[i]+'">● '+g+'</span>').join('　')+'</div>';
+document.getElementById('trades').innerHTML=table(['年','フェーズ','財','価格','数量','売り手'],r.logs.map(t=>[t.year,t.phase,GOODS[t.g],f(t.price),f(t.qty),t.sellers.map(s=>AGENTS[s.agent]+': '+f(s.qty)).join('、')||'—']));
+document.getElementById('balances').innerHTML=table(['年','主体','現金','食料','工業品','高級品'],r.annual.flatMap(t=>AGENTS.map((s,i)=>[t.year,s,f(t.cash[i]),...t.stock[i].map(f)])));
+document.getElementById('consumption').innerHTML=table(['年','賃金','食料消費','工業消費','高級消費','商人利益'],r.annual.map(t=>[t.year,f(t.wage),...t.used.map(f),f(t.merchantProfit)]));
+}catch(e){document.getElementById('status').textContent=e.message;}}
+document.getElementById('run').onclick=render;render();
+</script></html>

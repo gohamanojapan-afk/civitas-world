@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+const src=fs.readFileSync(new URL('../docs/market-single-tile.html',import.meta.url),'utf8').match(/<script id="model">([\s\S]*?)<\/script>/)[1];
+const simulate=vm.runInNewContext(src+'\nsimulate');
+const cases=[{}, {cash:0}, {supply:[0,0,0]}, {years:5,supply:[30,5,1],cash:10}];
+const start=performance.now();
+const result=cases.map(input=>{const r=simulate(input);assert(r.maxResidual<1e-9);assert(r.logs.every(t=>t.qty>=0&&t.profit>=-1e-9));assert(r.annual.every(t=>t.cash.every(x=>x>=-1e-9)&&t.stock.flat().every(x=>x>=-1e-9)));return {input,...r};});
+assert(result[0].logs.some(t=>t.phase.startsWith('4')&&t.qty>0));
+assert(result[0].logs.some(t=>t.year===2&&t.sellers.some(s=>s.agent===3)));
+assert(result[1].logs.every(t=>t.qty===0));
+assert(performance.now()-start<2000);
+console.log(JSON.stringify(result,null,2));

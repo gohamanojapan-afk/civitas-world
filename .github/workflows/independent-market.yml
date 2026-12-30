@@ -1,0 +1,19 @@
+name: Independent market
+on:
+  push:
+    paths:
+      - 'docs/market-single-tile.html'
+      - 'scripts/test-independent-market.mjs'
+      - 'evaluation/independent-market/**'
+      - '.github/workflows/independent-market.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: timeout 2s node scripts/test-independent-market.mjs > /tmp/market-result.json
+      - run: diff -u evaluation/independent-market/result.json /tmp/market-result.json

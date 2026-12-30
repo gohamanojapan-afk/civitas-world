@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-MARKET-01 — 四主体・三財の独立市場（暫定fixture）
+- [設計・実測](roadmap-history/2026-12-31-p2-set-market-01.md)・[HTML/モデル](docs/market-single-tile.html)・[検証](scripts/test-independent-market.mjs)・[結果](evaluation/independent-market/result.json)。旧TECH-02c静的二財市場を照合、用途相違のため新設。現金・在庫保存、各フェーズ板寄せ、商人翌年販売を局所検証。係数未採用、集落未接続。
+
 ## P2-SET-V2 S5e — 三財需要対称化
 - [合意・結果](roadmap-history/2026-12-30-p2-set-v2-s5e-symmetric-demand.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[実験](evaluation/independent-settlement-v2-s5e/run.mjs)・[PCA](evaluation/independent-settlement-v2-s5e/pca.json)。S5d・既存PCA再利用、工業需要を人口基準へ置換、旧対照保持。移住継続成立・労働偏重解消、専門化未創発。移住簡略化は次工程。
 
