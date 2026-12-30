@@ -1,5 +1,10 @@
 # CIVITAS — 即時モード対応・小工程ロードマップ v1（2026-12-25 JST）
 
+## 2026-12-30 軽量開発方針の追加（現行）
+
+一回一目的・最小実装・過度な精緻化の禁止・早期終了／停止基準を `WORK-INSTRUCTIONS.md` と `AGENTS.md` に反映。既存モデル・実験・工程構成は変更しない。前回の方針コミット `e178f6c9e4c169b233ee6c213104da9b70852ea9` は対象CI 4/4成功。次工程は従来どおり U2/6（U1完了、詳細は直後の既存記録）。
+
+
 ## 2026-12-30 開発運用更新・U1 CI確定（最新）
 ユーザー明示承認で局所開発優先・段階別資料参照・思考量節約を [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md) と [AGENTS.md](AGENTS.md) に反映。基準main [8dac04b](https://github.com/gohamanojapan-afk/civitas-world/commit/8dac04b5bd8246eaace7b5c366e24819626ed79c) のpush CI全16成功（U1専用[52655847824](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847824)、数理[52655847812](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847812)、索引[52655847901](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847901)）。U1局所V1/CI済。親WAR総数未確定、子07 7/10、孫07h 8/8暫定、追加U1/6完了。次はU2 停戦状態と共通名簿の同期（U1来歴/時刻、既存停戦・共通名簿の直接接続契約、V1）。既存 [U1コード](codex/src/independent-war-event-clock.mjs)、[U1結果](evaluation/independent-war-event-clock/result.json)、[停戦同期](codex/src/independent-war-pause-sync.mjs)、[共通名簿](codex/src/independent-war-shared-return.mjs)、[U計画](roadmap-history/2026-12-29-war07-continuation-design.md) を必要範囲で参照。U3〜U6/全体統合V2の保留維持。今回文書のみ、数理モデル・係数・試験・対照・本体変更なし、新規実験/Pagesなし。文書CIはpush後確認。以下は履歴。
 
