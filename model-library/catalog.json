@@ -1062,9 +1062,36 @@
       "experiments": [
         "evaluation/independent-war-shared-return/result.json"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52608361682,
+          "name": "Independent WAR shared return T2",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "f2b44026301605d8f4db7ff10eca59a49b944f6c",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52608361682"
+        }
+      ],
       "scope": "V1 five fixtures, three residuals zero, five existing deterministic regressions identical.",
       "limits": "Fresh annual connection only; T3 V2 pending; no full application integration."
+    },
+    {
+      "id": "WAR-07h-T3-SHARED-RETURN-V2",
+      "title": "WAR-07h T3 共通名簿帰還 V2",
+      "tags": "人口 予約 帰還 部隊名簿 年度 保存",
+      "models": [
+        "codex/src/independent-war-reservation.mjs",
+        "codex/src/independent-war-reservation-year.mjs",
+        "codex/src/independent-war-return-sync.mjs",
+        "codex/src/independent-war-shared-return.mjs",
+        "engine/src/models/independent-war-population.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-war-shared-return-v2/result.json"
+      ],
+      "runs": [],
+      "scope": "Four V2 fixtures; zero population, reservation, binding residuals; 19 regression groups passed.",
+      "limits": "S3-L01 resolved in new adapter only; conditional local pass, full integration pending."
     }
   ],
   "inspectedExports": [
@@ -2467,6 +2494,7 @@
       "scripts/test-independent-war-reservation-year.mjs",
       "scripts/test-independent-war-reservation.mjs",
       "scripts/test-independent-war-return-sync.mjs",
+      "scripts/test-independent-war-shared-return-v2.mjs",
       "scripts/test-independent-war-shared-return.mjs",
       "scripts/test-independent-war-territory.mjs",
       "scripts/test-independent-war-year.mjs",
@@ -2692,6 +2720,7 @@
       ".github/workflows/independent-war-reservation-year.yml",
       ".github/workflows/independent-war-reservation.yml",
       ".github/workflows/independent-war-return-sync.yml",
+      ".github/workflows/independent-war-shared-return-v2.yml",
       ".github/workflows/independent-war-shared-return.yml",
       ".github/workflows/independent-war-territory.yml",
       ".github/workflows/independent-war-year.yml",
@@ -3159,6 +3188,8 @@
       "evaluation/independent-war-return-sync/result.json",
       "evaluation/independent-war-sensitivity/README.md",
       "evaluation/independent-war-sensitivity/local-result.json",
+      "evaluation/independent-war-shared-return-v2/README.md",
+      "evaluation/independent-war-shared-return-v2/result.json",
       "evaluation/independent-war-shared-return/README.md",
       "evaluation/independent-war-shared-return/result.json",
       "evaluation/independent-war-territory/README.md",

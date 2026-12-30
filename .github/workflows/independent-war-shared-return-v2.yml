@@ -1,0 +1,35 @@
+name: Independent WAR shared return T3
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-shared-return-v2/**'
+      - '.github/workflows/independent-war-shared-return-v2.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          timeout 2s node scripts/test-independent-war-shared-return-v2.mjs > /tmp/t3.json
+          cmp evaluation/independent-war-shared-return-v2/result.json /tmp/t3.json
+          timeout 2s node scripts/test-independent-war-shared-return-v2.mjs > /tmp/t3-repeat.json
+          cmp /tmp/t3.json /tmp/t3-repeat.json
+          for f in integration-r3 integration population territory priority pause continuation affiliation year pause-sync return-sync reservation reservation-year reservation-v2 shared-return; do
+            result=result
+            case "$f" in reservation|reservation-year) result=expected;; esac
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/t3-$f.json
+            cmp evaluation/independent-war-$f/$result.json /tmp/t3-$f.json
+          done
+          for f in interval groups journey; do
+            timeout 20s node scripts/test-independent-war-$f.mjs
+          done
+          timeout 20s node --test codex/tests/sovereignty.test.mjs

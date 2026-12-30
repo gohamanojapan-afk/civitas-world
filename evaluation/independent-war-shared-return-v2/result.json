@@ -1,0 +1,33 @@
+{
+  "stage": "WAR-07h-T3",
+  "policy": "V2",
+  "scenarios": [
+    {
+      "name": "S3-L01-same-year",
+      "oldReturnDay": 58,
+      "newUnchanged": true,
+      "civilianA": 91,
+      "civilianX": 100
+    },
+    {
+      "name": "annual-crossing-simultaneous-returns",
+      "arrivalDay": 367,
+      "campaignsCompleted": 2,
+      "replayIdempotent": true
+    },
+    {
+      "name": "same-origin-last-release-then-new-start",
+      "newStartDay": 369,
+      "oldCompleted": true
+    },
+    {
+      "name": "boundary-and-event-rejection-atomic",
+      "recovered": true,
+      "duplicateEventRejected": true
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxReservationResidual": 0,
+  "maxBindingResidual": 0,
+  "gate": "shared-return-conditional-pass-full-integration-pending"
+}
