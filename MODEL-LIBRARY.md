@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S1 — 新単位・資源ポテンシャル・消費
+- [合意と計画](roadmap-history/2026-12-30-p2-set-v2-roadmap.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[試験](scripts/test-independent-settlement-v2.mjs)・[実測](evaluation/independent-settlement-v2-s1/result.json)。旧P2-SET/SIMPLE-01の台帳契約を参照、新承認式による独立フェーズ1〜4のみ。旧核と対照保持。
+
 ## P2-SET-SINGLE-TILE-PHASE4 — 三財消費
 - [設計・結果](roadmap-history/2026-12-30-p2-set-single-tile-phase4.md)・[HTML](docs/settlement-single-tile.html)・[実測](evaluation/p2-set-single-tile-phase4/result.json)。SIMPLE-01の在庫制約minを参照し期首在庫のみを消費する独立フェーズを追加。既存生産・需要式、人口動態・交易核不変。
 
