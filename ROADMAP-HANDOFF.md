@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-30 P2-WAR-02a 2集落・2勢力最小構成点検（現行）
+ユーザー指示：WARの7タイル前に2集落・2勢力で点検・拮抗初期データ探索を準備。外部初期入力は戦力・地理のみの承認済方針維持。基準main [e9d9c0e](https://github.com/gohamanojapan-afk/civitas-world/commit/e9d9c0eb98ae783c9dace511ca7a61e81c72ea5c) 文書CI4/4成功（[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52715647493)）。[02a監査・実測](roadmap-history/2026-12-30-p2-war-02a-two-settlement-audit.md)：旧journey本隊のみfixtureから未動員第3起源を除き取得済み既存4ファイルの純JS実行（import/export包装のみ除去）、2起源2本隊で旧戦闘・帰還イベント、対象台帳・勝敗一致、帰還済、入力不変、人口残差1.1368683772161603e-13、11ms（予算1000/1500/2000ms）。旧人口回帰であり、新戦力のみ入力成功ではない。自動開戦/領土・共通台帳接続未検証。数理モデル・係数・試験・公開変更なし。第2/3段階、WAR分類5/7・着手1/7、02/12位置・詳細02a 1/5完了、基本1/84・WAR1/12、規模別0/35。02配下をa監査、b契約議論、c探索、d採否/7タイル前議論、e元02 fixtureへ分割（詳細分母5、基本84維持）。次02b。既存保留・U3〜U6維持。新文書CIはpush後確認。
+
 ## 2026-12-30 P2-WAR-01 議論合意・戦力と地理のみの7タイル入力（現行）
 ユーザー承認：提案A（一戦の開始〜終結・帰還と非開戦対照）を採用。ただし独立初期入力は人口・人的余剰を除外し、戦力（攻撃力・防衛力）と地理データのみ。幸福度・装備度・三財生産・SETの算出は外部入力に要求しない。地理は仮想座標・隣接・所属・距離等、細目は02で確定。既存warJourney/warGroups/warIntervalは人数・品質係数を受けるため、戦力のみから実人口/人的余剰を逆算しない。既存核の同質な抽象戦力単位への限定接続等を02で比較検討（未採用・別承認、既存人口保存の証明とは区別）、旧人口台帳・数理モデル・係数・対照・U3〜U6は保持。基準 [3a9a811](https://github.com/gohamanojapan-afk/civitas-world/commit/3a9a81125e21c2654d6c12757ea63a338fe8e2bb) 文書CI4/4成功（[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52715188199)、52715188190/52715188161/52715188123）。[議論合意](roadmap-history/2026-12-30-p2-war-01-audit.md)、[詳細計画](roadmap-history/2026-12-30-seven-part-integration-roadmap.md)。2/3段階、WAR分類5/7・着手順1/7、01閉鎖1/12・全1/84、実測0/35。次P2-WAR-02 2/12位置（入出力契約、独立fixture、合格基準）。今回は決定の記録のみ、実装・fixture・新規実験・数理変更・公開変更なし。新CIはpush後確認。
 
