@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-MARKET-02a — 取引済み台帳の通貨循環監査
+- [記録](roadmap-history/2026-12-31-p2-set-market-02a.md)・[可視化](docs/market-ledger.html)・[集計](evaluation/independent-market-02a/ledger.json)・[再現](scripts/analyze-independent-market-ledger.mjs)。MARKET-01既存出力から現金移動と三財保存を監査。数理モデル非変更。
+
 ## P2-SET-MARKET-01 — 四主体・三財の独立市場（暫定fixture）
 - [設計・実測](roadmap-history/2026-12-31-p2-set-market-01.md)・[HTML/モデル](docs/market-single-tile.html)・[検証](scripts/test-independent-market.mjs)・[結果](evaluation/independent-market/result.json)。旧TECH-02c静的二財市場を照合、用途相違のため新設。現金・在庫保存、各フェーズ板寄せ、商人翌年販売を局所検証。係数未採用、集落未接続。
 

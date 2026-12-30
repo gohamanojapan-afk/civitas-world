@@ -5,6 +5,9 @@ on:
       - 'docs/market-single-tile.html'
       - 'scripts/test-independent-market.mjs'
       - 'evaluation/independent-market/**'
+      - 'evaluation/independent-market-02a/**'
+      - 'scripts/analyze-independent-market-ledger.mjs'
+      - 'docs/market-ledger.html'
       - '.github/workflows/independent-market.yml'
   workflow_dispatch:
 jobs:
@@ -17,3 +20,7 @@ jobs:
           node-version: '22'
       - run: timeout 2s node scripts/test-independent-market.mjs > /tmp/market-result.json
       - run: diff -u evaluation/independent-market/result.json /tmp/market-result.json
+      - run: timeout 2s node scripts/analyze-independent-market-ledger.mjs > /tmp/market-ledger.json
+      - run: diff -u evaluation/independent-market-02a/ledger.json /tmp/market-ledger.json
+      - run: timeout 2s node scripts/analyze-independent-market-ledger.mjs --html > /tmp/market-ledger.html
+      - run: diff -u docs/market-ledger.html /tmp/market-ledger.html
