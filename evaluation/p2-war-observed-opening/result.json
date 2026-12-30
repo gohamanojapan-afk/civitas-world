@@ -1,0 +1,61 @@
+{
+  "rows": [
+    {
+      "observed": {
+        "attackerPopulation": 299,
+        "defenderPopulation": 100
+      },
+      "attackerQ": 0.5,
+      "defenderQ": 0.5,
+      "open": false,
+      "outcome": null,
+      "elapsed": null
+    },
+    {
+      "observed": {
+        "attackerPopulation": 300,
+        "defenderPopulation": 100
+      },
+      "attackerQ": 0.5,
+      "defenderQ": 0.5,
+      "open": false,
+      "outcome": null,
+      "elapsed": null
+    },
+    {
+      "observed": {
+        "attackerPopulation": 600,
+        "defenderPopulation": 150
+      },
+      "attackerQ": 0.5,
+      "defenderQ": 0.5,
+      "open": true,
+      "outcome": "A",
+      "elapsed": 5.50142969891541
+    },
+    {
+      "observed": {
+        "attackerPopulation": 600,
+        "defenderPopulation": 150
+      },
+      "attackerQ": 0.1,
+      "defenderQ": 0.5,
+      "open": true,
+      "outcome": "D",
+      "elapsed": 9.412009812299319
+    },
+    {
+      "observed": {
+        "attackerPopulation": 600,
+        "defenderPopulation": 150
+      },
+      "attackerQ": 0.5,
+      "defenderQ": 0.1,
+      "open": true,
+      "outcome": "A",
+      "elapsed": 5.086141259180641
+    }
+  ],
+  "maxResidual": 7.105427357601002e-15,
+  "elapsedMs": 13.237235999999996
+}

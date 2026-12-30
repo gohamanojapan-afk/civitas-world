@@ -7,6 +7,7 @@ on:
       - 'scripts/test-independent-war-two-tile-analytic.mjs'
       - 'scripts/test-independent-war-two-tile-game.mjs'
       - 'scripts/test-independent-war-two-tile-random.mjs'
+      - 'scripts/test-independent-war-two-tile-observed.mjs'
       - '.github/workflows/p2-war-two-tile-analytic.yml'
   workflow_dispatch:
 jobs:
@@ -22,3 +23,5 @@ jobs:
       - run: node scripts/test-independent-war-two-tile-game.mjs
 
       - run: node scripts/test-independent-war-two-tile-random.mjs > /tmp/civitas-two-tile-random.json
+
+      - run: node scripts/test-independent-war-two-tile-observed.mjs
