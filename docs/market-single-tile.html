@@ -11,10 +11,24 @@
 const GOODS=['食料','工業品','高級品'], AGENTS=['政府','生産者','労働者','商人'], EPS=1e-9;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const vec=()=>[0,0,0];
-function simulate({years=2,supply=[9,12,15],cash=30,priceAlpha=null}={}){
+// MARKET-03: maximize forecast cash margin with a fixed wage and sales cap.
+function allocateMarketProduction({sales,stock,price,productivity,cash}){
+ const wageRate=1, capacity=6;
+ const need=sales.map((q,g)=>Math.max(0,q-stock[g]));
+ const margin=productivity.map((r,g)=>price[g]*r-wageRate);
+ const labor=vec();let available=Math.min(capacity,Math.max(0,cash)/wageRate);
+ const rank=[0,1,2].sort((i,j)=>margin[j]-margin[i]||i-j);
+ for(const g of rank)if(margin[g]>0&&productivity[g]>0){
+  labor[g]=Math.min(available,need[g]/productivity[g]);available=Math.max(0,available-labor[g]);
+ }
+ const output=labor.map((l,g)=>l*productivity[g]);
+ return {need,margin,labor,output,employment:sum(labor),unemployed:capacity-sum(labor),wage:sum(labor)*wageRate};
+}
+function simulate({years=2,supply=[9,12,15],cash=30,priceAlpha=null,optimizeProduction=false}={}){
  if(!Number.isInteger(years)||years<1||years>100||supply.length!==3||[...supply,cash].some(x=>!Number.isFinite(x)||x<0))throw Error('入力範囲外');
  if(priceAlpha!==null&&(!Number.isFinite(priceAlpha)||priceAlpha<0))throw Error('価格調整係数範囲外');
  const adaptive=priceAlpha!==null, quotes=new Map();
+ const productivity=supply.map(q=>q/2);let forecast=[...supply],forecastPrice=[1,1,1];
  const a=AGENTS.map(()=>({cash,stock:vec()})), ref=[1,1,1], cost=vec(), logs=[], annual=[], produced=vec(), consumed=vec();let maxResidual=0;
  function move(s,b,g,q,p){if(q<-EPS||q>a[s].stock[g]+EPS||q*p>a[b].cash+EPS)throw Error('台帳違反');a[s].stock[g]-=q;a[b].stock[g]+=q;a[s].cash+=q*p;a[b].cash-=q*p;}
  function auction(year,phase,g,b,qty,bid,offers){
@@ -46,8 +60,11 @@ function simulate({years=2,supply=[9,12,15],cash=30,priceAlpha=null}={}){
  function offers(g,government=false){return [{s:1,ask:1},{s:3,ask:Math.max(.01,cost[g]*1.1)},...(government?[{s:0,ask:1}]:[])];}
  function check(){const ca=Math.abs(sum(a.map(x=>x.cash))-4*cash);maxResidual=Math.max(maxResidual,ca);for(let g=0;g<3;g++)maxResidual=Math.max(maxResidual,Math.abs(sum(a.map(x=>x.stock[g]))+consumed[g]-produced[g]));if(maxResidual>EPS||a.some(x=>x.cash<-EPS||x.stock.some(v=>v<-EPS)))throw Error('保存則違反');}
  for(let y=1;y<=years;y++){
-  const startCash=a.map(x=>x.cash), wage=Math.min(6,a[1].cash);a[1].cash-=wage;a[2].cash+=wage;
-  for(let g=0;g<3;g++){const base=[16,10,8][g];a[0].stock[g]+=base;a[1].stock[g]+=supply[g];produced[g]+=base+supply[g];}
+  const startCash=a.map(x=>x.cash);
+  const plan=optimizeProduction?allocateMarketProduction({sales:forecast,stock:a[1].stock,price:forecastPrice,productivity,cash:a[1].cash}):null;
+  const wage=plan?plan.wage:Math.min(6,a[1].cash);a[1].cash-=wage;a[2].cash+=wage;
+  const output=plan?plan.output:supply;
+  for(let g=0;g<3;g++){const base=[16,10,8][g];a[0].stock[g]+=base;a[1].stock[g]+=output[g];produced[g]+=base+output[g];}
   for(let g=0;g<3;g++)auction(y,'1 政府調達',g,0,Math.max(0,12-a[0].stock[g]),2,offers(g));
   const distribution=vec();for(let g=0;g<3;g++){distribution[g]=Math.min(12,a[0].stock[g]);move(0,2,g,distribution[g],0);}
   for(let g=0;g<3;g++)auction(y,'2 生活購入',g,2,Math.max(0,18-a[2].stock[g]),1.5,offers(g,true));
@@ -57,7 +74,14 @@ function simulate({years=2,supply=[9,12,15],cash=30,priceAlpha=null}={}){
   const wholesaleRatio=g=>.4*(adaptive?(quotes.get('4 商人仕入:'+g)?.scale??1):1)/ref[g];
   const ranking=[0,1,2].sort((i,j)=>wholesaleRatio(i)-wholesaleRatio(j)||i-j);
   for(const g of ranking)auction(y,'4 商人仕入',g,3,a[1].stock[g],.7*ref[g],[{s:1,ask:.4}]);
-  check();annual.push({year:y,wage,distribution,used,merchantProfit:sum(logs.filter(r=>r.year===y).map(r=>r.profit)),cash:a.map(x=>x.cash),stock:a.map(x=>[...x.stock]),cashChange:a.map((x,i)=>x.cash-startCash[i])});
+  check();const yearRow={year:y,wage,distribution,used,merchantProfit:sum(logs.filter(r=>r.year===y).map(r=>r.profit)),cash:a.map(x=>x.cash),stock:a.map(x=>[...x.stock]),cashChange:a.map((x,i)=>x.cash-startCash[i])};
+  if(plan){
+   const sales=vec(),revenue=vec();
+   for(const t of logs.filter(r=>r.year===y))for(const fill of t.sellers)if(fill.agent===1){sales[t.g]+=fill.qty;revenue[t.g]+=fill.qty*t.price;}
+   Object.assign(yearRow,{plan,forecast:[...forecast],forecastPrice:[...forecastPrice],sales,revenue});
+   forecast=sales;forecastPrice=sales.map((q,g)=>q>0?revenue[g]/q:0);
+  }
+  annual.push(yearRow);
  }
  return {logs,annual,maxResidual,produced,consumed};
 }

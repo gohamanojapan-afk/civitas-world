@@ -7,6 +7,10 @@ on:
       - 'evaluation/independent-market/**'
       - 'evaluation/independent-market-02a/**'
       - 'evaluation/independent-market-02b/**'
+      - 'evaluation/independent-market-03/**'
+      - 'scripts/test-independent-market-production.mjs'
+      - 'scripts/render-independent-market-production.mjs'
+      - 'docs/market-production-comparison.html'
       - 'scripts/test-independent-market-price.mjs'
       - 'scripts/render-independent-market-price.mjs'
       - 'docs/market-price-comparison.html'
@@ -32,3 +36,7 @@ jobs:
       - run: diff -u evaluation/independent-market-02b/result.json /tmp/market-price.json
       - run: timeout 2s node scripts/render-independent-market-price.mjs > /tmp/market-price.html
       - run: diff -u docs/market-price-comparison.html /tmp/market-price.html
+      - run: timeout 2s node scripts/test-independent-market-production.mjs > /tmp/market-production.json
+      - run: diff -u evaluation/independent-market-03/result.json /tmp/market-production.json
+      - run: timeout 2s node scripts/render-independent-market-production.mjs > /tmp/market-production.html
+      - run: diff -u docs/market-production-comparison.html /tmp/market-production.html

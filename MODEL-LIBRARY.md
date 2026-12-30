@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-MARKET-03 — 利益最大化・生産雇用調整（採用保留）
+- [記録](roadmap-history/2026-12-31-p2-set-market-03.md)・[比較](docs/market-production-comparison.html)・[モデル](docs/market-single-tile.html)・[試験](scripts/test-independent-market-production.mjs)・[結果](evaluation/independent-market-03/result.json)。MARKET-02b価格/台帳を再利用、SET-S2の資源×労働×幸福度と需要上限制約を参照、社会目的の配分核は変更なし。6年目雇用0、再開不能。旧対照保持。
+
 ## P2-SET-MARKET-02b — 需給比価格調整の独立比較（採用保留）
 - [記録](roadmap-history/2026-12-31-p2-set-market-02b.md)・[比較](docs/market-price-comparison.html)・[モデル](docs/market-single-tile.html)・[試験](scripts/test-independent-market-price.mjs)・[結果](evaluation/independent-market-02b/result.json)。MARKET-01板寄せ再利用、明示オプションのみ追加。100年で価格極小化・賃金不足、定常化未達。旧対照保持。
 
