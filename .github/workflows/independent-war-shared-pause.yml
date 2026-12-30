@@ -1,0 +1,29 @@
+name: Independent WAR shared pause U2
+on:
+  push:
+    paths:
+      - 'codex/src/independent-war-*.mjs'
+      - 'engine/src/models/independent-war-*.mjs'
+      - 'scripts/test-independent-war-*.mjs'
+      - 'evaluation/independent-war-shared-pause/**'
+      - '.github/workflows/independent-war-shared-pause.yml'
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -eo pipefail
+          timeout 2s node scripts/test-independent-war-shared-pause.mjs > /tmp/u2.json
+          cmp evaluation/independent-war-shared-pause/result.json /tmp/u2.json
+          timeout 2s node scripts/test-independent-war-shared-pause.mjs > /tmp/u2-repeat.json
+          cmp /tmp/u2.json /tmp/u2-repeat.json
+          for f in event-clock shared-return shared-return-v2 pause-sync pause; do
+            timeout 2s node scripts/test-independent-war-$f.mjs > /tmp/u2-$f.json
+            cmp evaluation/independent-war-$f/result.json /tmp/u2-$f.json
+          done

@@ -1,0 +1,29 @@
+{
+  "stage": "WAR-07h-U2",
+  "policy": "V1",
+  "scenarios": [
+    {
+      "name": "live-roster-and-pause-completion",
+      "passed": true
+    },
+    {
+      "name": "year-boundary-shared-addition",
+      "passed": true
+    },
+    {
+      "name": "exact-boundary-pause-end",
+      "passed": true
+    },
+    {
+      "name": "invalid-and-replayed-pause",
+      "passed": true
+    },
+    {
+      "name": "other-campaign-isolation",
+      "passed": true
+    }
+  ],
+  "maxPopulationResidual": 0,
+  "maxReservationResidual": 0,
+  "maxBindingResidual": 0
+}

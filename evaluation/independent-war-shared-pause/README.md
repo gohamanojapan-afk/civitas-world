@@ -1,0 +1,7 @@
+# WAR-07h U2 — shared pause synchronization (V1)
+
+Reuse beginWarPause (unchanged four-day rules), WarSharedReturn and WarEventClock. The event resolver provides confirmed battle identity, time, territory snapshot, adjacency and positions. U2 checks live campaign membership and provenance, uses only the shared clock and population/reservation bindings. The existing annual coordinator alone performs rollover and addition; the new group's stationary center follows old R1. Pause view reads current populations; no second annual ledger. At evaluation-ready the caller explicitly finishes the pause before advancing further or applying an end event; no new event priority or invented movement.
+
+V1 budget per deterministic fixture run: 1 s expected / 1.5 s diagnosis / 2 s stop. Five conditions: live population and completion, cross-year addition, exact boundary, invalid/replayed event, unrelated campaign isolation. After correcting an invalid isolation test fixture, final runs 0.339 s and 0.218 s, identical JSON. Population/reservation/binding residuals zero; five old regression outputs (event-clock, shared-return, shared-return-v2, pause-sync, pause) byte-identical. No physical model or old test changed.
+
+Limit U2-L01: trusted geographical inputs and explicit evaluation/position handoff remain caller responsibility; no persistent geography update (U4), no annual tribute linkage (U3), no midyear restore (U5), no full integration (U6). No Pages change.
