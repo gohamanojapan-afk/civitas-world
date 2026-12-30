@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-V2-S5D — 移住後の工業需要比例補正
+- [合意と結果](roadmap-history/2026-12-30-p2-set-v2-s5d-proportional-k.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[実験](evaluation/independent-settlement-v2-s5d/run.mjs)・[差分](evaluation/independent-settlement-v2-s5d/summary.json)。S5c直接再利用、旧対照保持。K/P不変確認、翌年全量消費で補正消失、継続移住未成立。
+
 ## P2-SET-V2-S5C — 0〜4%自然増加・予測・隔離備蓄
 - [合意と結果](roadmap-history/2026-12-30-p2-set-v2-s5c-reserve.md)・[モデル](engine/src/models/independent-settlement-v2.mjs)・[再現](evaluation/independent-settlement-v2-s5c/run.mjs)・[概要](evaluation/independent-settlement-v2-s5c/summary.json)。S1/S2/S4/S5bを再利用した独立追加。旧対照保持、9条件で初回移住成立、継続は工業備蓄不足。
 

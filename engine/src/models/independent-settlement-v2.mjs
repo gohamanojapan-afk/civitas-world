@@ -120,7 +120,7 @@ export function stepSettlementYearWithMigration(input,options={}) {
 
 // S5c: approved 0–4% demographic rule, 4% home forecast and protected migration stock.
 // V is freely consumable stock; migrationReserve is separate physical stock.
-export function stepSettlementYearWithReserve(input) {
+export function stepSettlementYearWithReserve(input,{proportionalK=false}={}) {
   const {N,K,S,R,V,migrationCandidates=0,cumulativeMigrants=0,migrationReserve=[0,0,0]}=input;
   if(![N,K,S,migrationCandidates,cumulativeMigrants].every(finiteNonnegative)||S>2||
     migrationCandidates>N||!triple(R)||!triple(V)||!triple(migrationReserve)||
@@ -165,9 +165,12 @@ export function stepSettlementYearWithReserve(input) {
   const budgetResidual=y.U-extra.reduce((a,b)=>a+b,0)-optimum.unassigned;
   // Keep the home populated, and ensure its actual next-year standard demand.
   let groups=Math.max(0,Math.min(Math.floor(candidates/20),Math.ceil(preN/20)-1,...reserve.map(v=>Math.floor(v/20))));
-  if(groups>0&&(normal[1]<y.Knext||normal[0]<preN-20*groups||normal[2]<preN-20*groups))groups=0;
+  // S5d: keep per-person standard industrial demand constant on departure.
+  // K is a demand index, not a physical inventory; V and cargo remain unchanged.
+  const homeK=m=>proportionalK&&m>0?y.Knext*((preN-m)/preN):y.Knext;
+  if(groups>0&&(normal[1]<homeK(20*groups)||normal[0]<preN-20*groups||normal[2]<preN-20*groups))groups=0;
   const migrants=20*groups,cargo=[migrants,migrants,migrants];
-  const next={N:preN-migrants,K:y.Knext,S:preN>0?y.Snext:0,R:[...R],V:normal,migrationReserve:reserve.map(v=>v-migrants),
+  const next={N:preN-migrants,K:homeK(migrants),S:preN>0?y.Snext:0,R:[...R],V:normal,migrationReserve:reserve.map(v=>v-migrants),
     migrationCandidates:candidates-migrants,cumulativeMigrants:cumulativeMigrants+migrants};
   const homeDemand=next.N>0?[next.N,next.K,next.N]:[0,0,0];
   const populationResidual=next.N+migrants-(N-starvationDeaths+births);

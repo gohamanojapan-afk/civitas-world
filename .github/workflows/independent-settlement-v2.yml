@@ -9,6 +9,7 @@ on:
       - 'scripts/test-independent-settlement-v2-migration.mjs'
       - 'evaluation/independent-settlement-v2-s5/run.mjs'
       - 'evaluation/independent-settlement-v2-s5c/run.mjs'
+      - 'evaluation/independent-settlement-v2-s5d/*.mjs'
       - '.github/workflows/independent-settlement-v2.yml'
   workflow_dispatch:
 permissions:
@@ -34,6 +35,10 @@ jobs:
       - run: node evaluation/independent-settlement-v2-s5/run.mjs --saturated --verify > /tmp/settlement-v2-s5b.json
         timeout-minutes: 1
       - run: node evaluation/independent-settlement-v2-s5c/run.mjs > /tmp/settlement-v2-s5c.json
+        timeout-minutes: 1
+      - run: node evaluation/independent-settlement-v2-s5d/run.mjs > /tmp/settlement-v2-s5d.json
+        timeout-minutes: 1
+      - run: node evaluation/independent-settlement-v2-s5d/compare.mjs /tmp/settlement-v2-s5c.json /tmp/settlement-v2-s5d.json
         timeout-minutes: 1
       - run: node scripts/test-settlement-single-tile.mjs
         timeout-minutes: 1
