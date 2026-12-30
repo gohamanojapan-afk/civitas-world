@@ -1113,7 +1113,16 @@
       "experiments": [
         "evaluation/independent-war-event-clock/result.json"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52655847824,
+          "name": "Independent WAR event clock U1",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "8dac04b5bd8246eaace7b5c366e24819626ed79c",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847824"
+        }
+      ],
       "scope": "V1 four deterministic cases, zero population/reservation/binding residuals, T2/T3 unchanged.",
       "limits": "Trusted caller resolver; conflicting same-time events and pause integration pending."
     }

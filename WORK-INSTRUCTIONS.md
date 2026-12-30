@@ -1,5 +1,15 @@
 # 開発指示
 
+## 2026-12-30 局所開発優先・段階別資料参照（ユーザー承認・現行）
+目的：目の前の工程の完成を優先し、毎回同じ長文資料や無関係モデルを精読して思考資源を消費しない。GitHub mainを唯一の正式記録とする原則を維持し、従来の再開時一律精読規則は以下の段階別参照に置換する（履歴は保存）。
+- 通常の小工程（V1）：AGENTS.md、DEVELOPMENT-STATE.md先頭の現行再開位置、WORK-INSTRUCTIONS.mdの本節、最新main HEADと対象/直前工程CI、直接関係するソース・試験・凍結条件のみ確認。ROADMAP-INSTANT/ROADMAP等は現行カードの必要な範囲だけ参照し、状態ファイルに十分な情報があれば重複読込み不要。引継ぎ・ナレッジ・過去の長文記録・他モデルは必要な箇所に限定する。
+- 親工程切替・関連機能の統合（V2）：該当ロードマップ、設計契約、依存コード、保留課題、関連回帰を確認。独立研究（V3）、全体監査、物理契約の矛盾時のみ必要な広範囲を調査する。異常（VD）は最小再現から対象を拡大。新数理機構の追加・変更時は既存資産の対象語検索と候補ソースの確認を維持し、索引全体の精読は不要。
+- 思考量は通常の既定を即時相当とし、中等度以上は新設計・複数機構の不明な接続・原因不明の不具合等で必要なときに限る。高い思考量を利用する場合も同じ資料を漫然と精読せず、現行タスクに集中する。周辺課題はID・影響・再検討条件を保存し、保存則違反・構造的矛盾・比較無効化など当該工程の阻害要因のみ即時対処。
+- 省略しない：承認範囲、保存則・非負性等の必須検証、事前計算予算と停止基準、対象CI・必要な公開確認、既存モデル/係数/対照維持、正式記録とコミット、適用範囲・保留事項の明記。資料参照の省力化は検証省略や未確認を合格扱いする根拠ではない。現行再開位置に必要なリンクを集約し、歴史的な精読規則より本節を優先する。
+
+## 2026-12-30 開発運用更新・U1 CI確定（最新）
+ユーザー明示承認で局所開発優先・段階別資料参照・思考量節約を [WORK-INSTRUCTIONS.md](WORK-INSTRUCTIONS.md) と [AGENTS.md](AGENTS.md) に反映。基準main [8dac04b](https://github.com/gohamanojapan-afk/civitas-world/commit/8dac04b5bd8246eaace7b5c366e24819626ed79c) のpush CI全16成功（U1専用[52655847824](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847824)、数理[52655847812](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847812)、索引[52655847901](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52655847901)）。U1局所V1/CI済。親WAR総数未確定、子07 7/10、孫07h 8/8暫定、追加U1/6完了。次はU2 停戦状態と共通名簿の同期（U1来歴/時刻、既存停戦・共通名簿の直接接続契約、V1）。既存 [U1コード](codex/src/independent-war-event-clock.mjs)、[U1結果](evaluation/independent-war-event-clock/result.json)、[停戦同期](codex/src/independent-war-pause-sync.mjs)、[共通名簿](codex/src/independent-war-shared-return.mjs)、[U計画](roadmap-history/2026-12-29-war07-continuation-design.md) を必要範囲で参照。U3〜U6/全体統合V2の保留維持。今回文書のみ、数理モデル・係数・試験・対照・本体変更なし、新規実験/Pagesなし。文書CIはpush後確認。以下は履歴。
+
 ## 2026-12-30 WAR-07h U1/6 イベント来歴・共通時刻 V1（最新工程）
 ユーザー追加計画採用・U1実装明示承認。基準main [97c5039](https://github.com/gohamanojapan-afk/civitas-world/commit/97c503936dbc9a6ab11fa465839f4670ba6c8bf7) の文書CI全4成功（索引[52652998441](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52652998441)、化学52652998391/52652998449/52652998499）。T3専用52650709522成功も確認。検索「イベント来歴・共通時刻・予約」：T2/T3 WarSharedReturnを正本の時刻/戦状態/帰還管理として直接再利用、S1/S2/07gを変更しない。独立WarEventClockは信頼済み外部確定イベントをIDで取得し、戦ID・現在日・eventId・sourceId・終戦確定結果を照合して既存処理を呼ぶ。成功後のみ来歴を記録、重複・別戦混同・時刻不一致・不正経路を拒否。時計や人口/予約の複製なし。既存年度境界先行を維持。同時刻の未確定優先順位は新設せず呼出側の明示順序、競合する確定イベントの優先順位は保留。外部の真実性は信頼済み読取り専用resolverの責任、認証・外部直接書込み・復元・停戦状態同期は未接続。
 V1予算1/1.5/2秒、代表4条件全合格、最終0.261秒、再実行0.165秒バイト一致、人口/予約/所属残差各0、旧T2/T3 JSONバイト一致。基準25入力blob一致。[U1詳細](evaluation/independent-war-event-clock/README.md)・[結果](evaluation/independent-war-event-clock/result.json)。局所V1条件付き合格、新CI未確認、全統合V2未採用。既存数理モデル/係数/旧試験/対照/本体不変、Pages公開変更なし。親WAR総数未確定、子07 7/10、孫07h 8/8暫定、U1/6局所V1済（CI待ち）。次はU1専用CI成功後U2停戦状態と共通名簿の接続契約/V1、U3〜U6および既存保留課題維持。以下は履歴。
