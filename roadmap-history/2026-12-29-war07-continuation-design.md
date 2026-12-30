@@ -1,5 +1,10 @@
 # WAR-07 設計改訂（2026-12-29 JST）
 
+## 2026-12-30 WAR 可視化先行・三段階ロードマップ（現行）
+ユーザー指示により開発順序を改訂。詳細は [三段階計画](2026-12-30-war-visual-first-roadmap.md)（歴史記録内からは同ディレクトリ参照）。第一段階：既存91タイル・陸続き1〜6タイル支配圏・貢納なし・期待戦力比較だけで開戦する超簡易モデルをまず可視化し、初期条件を段階的に最終版に近づけ、現行機能を評価。第二段階：従来の承認済みロードマップを再開・完成。第三段階：新しい経路・局地戦・撤退/捕虜・排他的戦争・開戦権再取得・区間別交易等を実装。
+基準main [7d44de4](https://github.com/gohamanojapan-afk/civitas-world/commit/7d44de4f5b4f7cef91e9d29414da83c768f33723) のCI全17成功（[U2](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52658887784)、[数理エンジン](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52658887813)）。U2検証済み、U3〜U6および従来の保留事項は第二段階へ移す（削除・変更なし）。現在は第1段階/全3段階、1-1/3、1-1a/4（子・孫分母暫定）未着手。次は既存91タイル資産の特定と連結分割の最小実装・検証。今回計画更新のみ、既存数理モデル・試験・本体変更なし、可視化実装・Pages公開なし。以下は履歴。
+
+
 ## 2026-12-30 WAR-07h U2/6 停戦・共通部隊名簿同期 V1（最新工程）
 基準main [15b41ee](https://github.com/gohamanojapan-afk/civitas-world/commit/15b41ee73a126ae79dfe82d1e9efe9ad72c9c9e8) 文書CI全4成功（[索引52658218733](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52658218733)）。承認済U2のみ、既存 beginWarPause の4日規則、U1のイベント来歴、T2/T3共通時刻・S1/S2人口予約台帳を再利用。共通名簿の生きた状態を停戦ビューに投影し、年境界の追加隊は既存R1と同じ出身地中心に置く。評価可能時に明示終了してから時刻を進める。別戦部隊の位置・所属を変更しない。既存数理式・係数・旧試験・対照・本体は変更なし。U2-L01 地理正本更新はU4、評価結果・位置の引渡しは信頼済み呼出側の責任、貢納接続U3・復元U5・統合V2 U6は保留。
 V1予算1/1.5/2秒、5条件合格、0.339秒/再実行0.218秒でJSON一致、人口/予約/所属残差0、旧 event-clock/shared-return/shared-return-v2/pause-sync/pause は出力バイト一致、基準コード・試験41件および旧結果5件blob一致。詳細 [U2記録](evaluation/independent-war-shared-pause/README.md)・[結果](evaluation/independent-war-shared-pause/result.json)。局所V1合格、専用CI未確認。親WAR総数未確定、子07 7/10、孫07h 8/8暫定、U2/6局所実装・検証済。次は専用CI成功後U3（年度処理・継戦貢納省略・確定追加隊の単一台帳接続V1）。Pages変更なし。以下は履歴。
