@@ -11,17 +11,37 @@
 const GOODS=['食料','工業品','高級品'], AGENTS=['政府','生産者','労働者','商人'], EPS=1e-9;
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const vec=()=>[0,0,0];
-function simulate({years=2,supply=[9,12,15],cash=30}={}){
+function simulate({years=2,supply=[9,12,15],cash=30,priceAlpha=null}={}){
  if(!Number.isInteger(years)||years<1||years>100||supply.length!==3||[...supply,cash].some(x=>!Number.isFinite(x)||x<0))throw Error('入力範囲外');
+ if(priceAlpha!==null&&(!Number.isFinite(priceAlpha)||priceAlpha<0))throw Error('価格調整係数範囲外');
+ const adaptive=priceAlpha!==null, quotes=new Map();
  const a=AGENTS.map(()=>({cash,stock:vec()})), ref=[1,1,1], cost=vec(), logs=[], annual=[], produced=vec(), consumed=vec();let maxResidual=0;
  function move(s,b,g,q,p){if(q<-EPS||q>a[s].stock[g]+EPS||q*p>a[b].cash+EPS)throw Error('台帳違反');a[s].stock[g]-=q;a[b].stock[g]+=q;a[s].cash+=q*p;a[b].cash-=q*p;}
  function auction(year,phase,g,b,qty,bid,offers){
+  const key=phase+':'+g;
+  let quote=null, scale=1, supplyAtOpen=0;
+  if(adaptive){
+   if(!quotes.has(key))quotes.set(key,{baseBid:bid,scale:1});
+   quote=quotes.get(key);scale=quote.scale;
+   // One reference per phase/good. Merchant resale floor and discount cap stay intact.
+   bid=quote.baseBid*scale;
+   if(b===3)bid=Math.min(bid,.7*ref[g]);
+   offers=offers.map(o=>({s:o.s,ask:o.s===3?o.ask:o.ask*scale}));
+   supplyAtOpen=sum(offers.filter(o=>o.s!==b).map(o=>Math.max(0,a[o.s].stock[g])));
+  }
   const demand=Math.max(0,Math.min(qty,a[b].cash/bid)), orders=offers.filter(o=>o.s!==b&&o.ask<=bid&&a[o.s].stock[g]>EPS).sort((x,y)=>x.ask-y.ask||x.s-y.s);
   let left=demand;const fills=[];for(const o of orders){const q=Math.min(left,a[o.s].stock[g]);if(q>EPS){fills.push({...o,q});left-=q;}if(left<=EPS)break;}
   const price=fills.length?(fills.at(-1).ask+bid)/2:null;let profit=0;
   for(const f of fills){move(f.s,b,g,f.q,price);if(f.s===3)profit+=f.q*(price-cost[g]);if(b===3){const old=a[3].stock[g]-f.q;cost[g]=(cost[g]*old+price*f.q)/a[3].stock[g];}}
   if(price!==null&&b!==3)ref[g]=price;
-  const row={year,phase,g,b,price,qty:sum(fills.map(f=>f.q)),demand,profit, sellers:fills.map(f=>({agent:f.s,qty:f.q}))};logs.push(row);return row;
+  const row={year,phase,g,b,price,qty:sum(fills.map(f=>f.q)),demand,profit, sellers:fills.map(f=>({agent:f.s,qty:f.q}))};if(adaptive){
+   const ratio=supplyAtOpen>EPS?(demand>EPS?demand/supplyAtOpen:.25):(demand>EPS?4:1);
+   const factor=ratio**priceAlpha;
+   quote.scale=scale*factor;
+   if(!Number.isFinite(quote.scale)||quote.scale<=0)throw Error('価格参照値異常');
+   Object.assign(row,{bid,supply:supplyAtOpen,reference:scale,nextReference:quote.scale,ratio,factor});
+  }
+  logs.push(row);return row;
  }
  function offers(g,government=false){return [{s:1,ask:1},{s:3,ask:Math.max(.01,cost[g]*1.1)},...(government?[{s:0,ask:1}]:[])];}
  function check(){const ca=Math.abs(sum(a.map(x=>x.cash))-4*cash);maxResidual=Math.max(maxResidual,ca);for(let g=0;g<3;g++)maxResidual=Math.max(maxResidual,Math.abs(sum(a.map(x=>x.stock[g]))+consumed[g]-produced[g]));if(maxResidual>EPS||a.some(x=>x.cash<-EPS||x.stock.some(v=>v<-EPS)))throw Error('保存則違反');}
@@ -34,7 +54,8 @@ function simulate({years=2,supply=[9,12,15],cash=30}={}){
   // Optional extra demand is a fixture, not compulsory spending.
   for(let g=1;g<3;g++)if(a[2].stock[0]>=18-EPS&&a[2].stock[1]>=18-EPS)auction(y,'3 追加購入',g,2,Math.max(0,20-a[2].stock[g]),1.2,offers(g,true));
   const used=vec();for(let g=0;g<3;g++){used[g]=Math.min(g===0?18:20,a[2].stock[g]);a[2].stock[g]-=used[g];consumed[g]+=used[g];}
-  const ranking=[0,1,2].sort((i,j)=>.4/ref[i]-.4/ref[j]||i-j);
+  const wholesaleRatio=g=>.4*(adaptive?(quotes.get('4 商人仕入:'+g)?.scale??1):1)/ref[g];
+  const ranking=[0,1,2].sort((i,j)=>wholesaleRatio(i)-wholesaleRatio(j)||i-j);
   for(const g of ranking)auction(y,'4 商人仕入',g,3,a[1].stock[g],.7*ref[g],[{s:1,ask:.4}]);
   check();annual.push({year:y,wage,distribution,used,merchantProfit:sum(logs.filter(r=>r.year===y).map(r=>r.profit)),cash:a.map(x=>x.cash),stock:a.map(x=>[...x.stock]),cashChange:a.map((x,i)=>x.cash-startCash[i])});
  }

@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-MARKET-02b — 需給比価格調整の独立比較（採用保留）
+- [記録](roadmap-history/2026-12-31-p2-set-market-02b.md)・[比較](docs/market-price-comparison.html)・[モデル](docs/market-single-tile.html)・[試験](scripts/test-independent-market-price.mjs)・[結果](evaluation/independent-market-02b/result.json)。MARKET-01板寄せ再利用、明示オプションのみ追加。100年で価格極小化・賃金不足、定常化未達。旧対照保持。
+
 ## P2-SET-MARKET-02a — 取引済み台帳の通貨循環監査
 - [記録](roadmap-history/2026-12-31-p2-set-market-02a.md)・[可視化](docs/market-ledger.html)・[集計](evaluation/independent-market-02a/ledger.json)・[再現](scripts/analyze-independent-market-ledger.mjs)。MARKET-01既存出力から現金移動と三財保存を監査。数理モデル非変更。
 

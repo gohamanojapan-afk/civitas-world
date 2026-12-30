@@ -6,6 +6,10 @@ on:
       - 'scripts/test-independent-market.mjs'
       - 'evaluation/independent-market/**'
       - 'evaluation/independent-market-02a/**'
+      - 'evaluation/independent-market-02b/**'
+      - 'scripts/test-independent-market-price.mjs'
+      - 'scripts/render-independent-market-price.mjs'
+      - 'docs/market-price-comparison.html'
       - 'scripts/analyze-independent-market-ledger.mjs'
       - 'docs/market-ledger.html'
       - '.github/workflows/independent-market.yml'
@@ -24,3 +28,7 @@ jobs:
       - run: diff -u evaluation/independent-market-02a/ledger.json /tmp/market-ledger.json
       - run: timeout 2s node scripts/analyze-independent-market-ledger.mjs --html > /tmp/market-ledger.html
       - run: diff -u docs/market-ledger.html /tmp/market-ledger.html
+      - run: timeout 2s node scripts/test-independent-market-price.mjs > /tmp/market-price.json
+      - run: diff -u evaluation/independent-market-02b/result.json /tmp/market-price.json
+      - run: timeout 2s node scripts/render-independent-market-price.mjs > /tmp/market-price.html
+      - run: diff -u docs/market-price-comparison.html /tmp/market-price.html
