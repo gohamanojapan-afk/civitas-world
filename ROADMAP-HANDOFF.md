@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-30 第二段階・7パーツ段階検証（現行・ユーザー承認）
+基準main [e99c149](https://github.com/gohamanojapan-afk/civitas-world/commit/e99c1492056daf81a40f633c60bd9ad3b3d99472) のpush CI全4成功（[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52712501831)、52712501847/52712501903/52712501964）。第一段階32/32点検済（機能完成ではない）。新方針 [7パーツ詳細ロードマップ](roadmap-history/2026-12-30-seven-part-integration-roadmap.md)：GEO地理・資源・道路、HYD水循環、ECO生態系、SET集落、WAR戦争、TRI貢納外交、PHAフェーズ管理を独立fixtureで7→19→37→61→91タイル検証し、各規模前に問題抽出・ユーザー議論を独立カード化。単独→実出力接続→全体統合。基本84小工程（旧案56＋拡張前議論28、規模別35）、接続・統合の分母未確定。既存G01〜G09、追加監査候補G10〜G15、U3〜U6・旧成果・第三段階を保持し、新規数理変更は別承認。現在2/3段階、GEO1/7、P2-GEO-01 1/12位置（0/84完了、0/35実測）。次はGEOの既存資産・問題抽出と議論のみ、ユーザー合意まで実装しない。今回計画文書のみ、数理モデル・係数・試験・本体・Pages変更なし。新文書CIはpush後確認。
+
 ## 2026-12-30 WAR 1-5g 第一段階最終点検（現行）
 基準main [f052de5](https://github.com/gohamanojapan-afk/civitas-world/commit/f052de5c8f7b8945291fadc4d93d884bd529b75c)、push CI全4成功（[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52711821151)、化学52711821155/52711821140/52711821259）。全32カードの結果と保留課題を照合・集約。○3（うち1は今回の記録整理）、△21、×1、―7、未点検0。親1/3、子5/5、孫7/7、第一段階32/32点検終了。これは機能完成ではない。91タイル31勢力の静的初期条件・開戦候補・外部確定入力による階層操作までを確認。実戦連続実行、実貢納・道路経路・動的保存則は未検証。詳細 [第一段階最終結果](roadmap-history/2026-12-30-war-visual-first-roadmap.md#第一段階最終結果war-1-5g)。今回文書のみ、既存数理モデル・実装・試験・公開変更なし、新CIはpush後確認。次：第二段階の現行契約・保留リスト確認後、既存WAR-07h U3/6を再開（U4〜U6・第三段階構想保持）。
 
