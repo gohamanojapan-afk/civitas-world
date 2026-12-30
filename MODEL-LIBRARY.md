@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-SINGLE-TILE — フェーズ1〜3独立試験
+- [設計・結果](roadmap-history/2026-12-30-p2-set-single-tile-phase123.md)・[HTML](docs/settlement-single-tile.html)・[試験](scripts/test-settlement-single-tile.mjs)。SET-R04飽和式・P2-SET-PHASE3需要を再利用、固定初期条件と仮係数による動作確認のみ。既存核非変更。
+
 ## P2-SET-PHASE3 — 三財年需要・過不足（設計合意、独立代数試験のみ）
 - [設計と既存係数の点検](roadmap-history/2026-12-30-p2-set-phase3-demand.md)・[再現試験](evaluation/p2-set-phase3-demand/verify.mjs)・[結果](evaluation/p2-set-phase3-demand/result.json)。既存SET-R05/R06/R08・SIMPLE-01を照合。需要係数は未確定、既存生産・消費・幸福度・人口動態の数理核を置換しない。
 

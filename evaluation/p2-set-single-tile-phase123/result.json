@@ -1,0 +1,58 @@
+{
+  "checks": [
+    "fixed baseline and ratio",
+    "demand and production balance",
+    "nonnegative and capacity bounds",
+    "render",
+    "reset and step",
+    "all and repeatability",
+    "inventory unchanged"
+  ],
+  "populationResidual": 0,
+  "fixture": {
+    "N": 100,
+    "K": 200,
+    "S": 0.8,
+    "a": 0.5,
+    "c": [
+      0.005,
+      0.005,
+      0.005
+    ]
+  },
+  "state": {
+    "B": 66.66666666666667,
+    "L": 33.33333333333333,
+    "f": 0.3478260869565218,
+    "production": [
+      0.5,
+      1,
+      0.09999999999999999
+    ],
+    "D": [
+      0.5,
+      1,
+      0.09999999999999998
+    ],
+    "E": [
+      0,
+      0,
+      0
+    ]
+  },
+  "initial": {
+    "capacity": [
+      1.4374999999999998,
+      2.8749999999999996,
+      0.2874999999999999
+    ],
+    "inventory": [
+      0.5,
+      1,
+      0.09999999999999998
+    ]
+  },
+  "elapsedMs": 11.827410999999984,
+  "oldDemandChecksPassed": true,
+  "browserVerified": false
+}

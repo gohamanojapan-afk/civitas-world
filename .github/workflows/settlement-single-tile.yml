@@ -1,0 +1,23 @@
+name: Single tile settlement phases 1-3
+on:
+  push:
+    paths:
+      - 'docs/settlement-single-tile.html'
+      - 'scripts/test-settlement-single-tile.mjs'
+      - 'evaluation/p2-set-phase3-demand/verify.mjs'
+      - '.github/workflows/settlement-single-tile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/test-settlement-single-tile.mjs
+        timeout-minutes: 1
+      - run: node evaluation/p2-set-phase3-demand/verify.mjs
+        timeout-minutes: 1
