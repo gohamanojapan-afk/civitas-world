@@ -1,5 +1,8 @@
 # CIVITAS — 現在の開発状態（最初に読む）
 
+## 2026-12-30 WAR 1-1h 再生操作点検（現行）
+前g CI4成功。公開対象docs/war-visual-first.htmlのソース確認：初期状態の静的データ・表示切替・支配圏選択のみ。連続実行・再生・一時停止・コマ送りは当該ページに未接続（―）。他画面の機能不存在は断定しない。f停止により時系列生成も未検証。WAR-G05 再生UIと時系列接続を保留。実行試験・モデル変更なし。全8/32点検、次1-1i。
+
 ## 2026-12-30 WAR 1-1g 独立占領継戦点検（現行）
 前CI4成功。既存07a/c/dと人口台帳の旧試験を純JSで再実行（Node importとassertの代替ハーネス）：[{"checks":8659,"scenarios":72,"maxPopulationResidual":0,"pauseDays":4,"territoryAndPopulationInputUnchanged":true},{"checks":1978,"scenarios":150,"maxPopulationResidual":0,"territoryPopulationPositionsUnchanged":true}]。91タイル戦闘接続はf停止のため未検証、g△。既存モデル変更なし。全7/32点検、次1-1h。
 
