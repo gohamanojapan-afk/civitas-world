@@ -1089,7 +1089,16 @@
       "experiments": [
         "evaluation/independent-war-shared-return-v2/result.json"
       ],
-      "runs": [],
+      "runs": [
+        {
+          "id": 52650709522,
+          "name": "Independent WAR shared return T3",
+          "status": "completed",
+          "conclusion": "success",
+          "head_sha": "62eb5a2fbad6a35092dc2b4f8abec1bc7fa610a7",
+          "html_url": "https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52650709522"
+        }
+      ],
       "scope": "Four V2 fixtures; zero population, reservation, binding residuals; 19 regression groups passed.",
       "limits": "S3-L01 resolved in new adapter only; conditional local pass, full integration pending."
     }
