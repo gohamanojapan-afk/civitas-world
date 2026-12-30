@@ -1,5 +1,8 @@
 # CIVITAS — 引継ぎ監査記録（2026-12-24〜25 JST）
 
+## 2026-12-30 WAR 1-5g 第一段階最終点検（現行）
+基準main [f052de5](https://github.com/gohamanojapan-afk/civitas-world/commit/f052de5c8f7b8945291fadc4d93d884bd529b75c)、push CI全4成功（[索引](https://github.com/gohamanojapan-afk/civitas-world/actions/runs/52711821151)、化学52711821155/52711821140/52711821259）。全32カードの結果と保留課題を照合・集約。○3（うち1は今回の記録整理）、△21、×1、―7、未点検0。親1/3、子5/5、孫7/7、第一段階32/32点検終了。これは機能完成ではない。91タイル31勢力の静的初期条件・開戦候補・外部確定入力による階層操作までを確認。実戦連続実行、実貢納・道路経路・動的保存則は未検証。詳細 [第一段階最終結果](roadmap-history/2026-12-30-war-visual-first-roadmap.md#第一段階最終結果war-1-5g)。今回文書のみ、既存数理モデル・実装・試験・公開変更なし、新CIはpush後確認。次：第二段階の現行契約・保留リスト確認後、既存WAR-07h U3/6を再開（U4〜U6・第三段階構想保持）。
+
 ## 2026-12-30 WAR 1-1c5 初期幸福度（現行）
 詳細5/8、全2/32。暫定幸福度の全91タイル固定点収束・人口不変を実測。既存モデル不変。次c6実生産能力。詳細は [現行状態](DEVELOPMENT-STATE.md) および [三段階計画](roadmap-history/2026-12-30-war-visual-first-roadmap.md)。
 
