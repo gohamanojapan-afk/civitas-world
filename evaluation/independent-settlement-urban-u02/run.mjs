@@ -4,6 +4,7 @@ import {boundHappiness,evaluatePhases1234,optimizeIndustryLuxury} from '../../en
 const R=[[5.1,3.8,5.4],[4.8,2.4,5.9],[5,5.1,2.5],[3.8,3.5,5.7],[4.6,5.3,3.8]], k=100/3;
 const sum=a=>a.reduce((a,b)=>a+b,0), round=x=>Number(x.toPrecision(11));
 const modes=[['linear-product',false,false],['linear-geometric',false,true],['sat-product',true,false],['sat-geometric',true,true]];
+const long=process.argv.includes('--long'), years=long?1000:100;
 const start=performance.now(), budget=2000;
 function allocate(y,N,S,r,cap,sat,forecast){
   const base=y.Lbase, W=y.U;
@@ -42,7 +43,7 @@ for(const [mode,sat,geo] of modes){
   for(let j=0;j<R.length;j++){
     const r=R[j], ref=reference(r), cap=r.map((v,i)=>v*(k+ref[i]));
     let s=opening(r), rows=[{year:0,N:18,S:1,V:s.V}], deaths=0, birthsTotal=0, infeasibleYears=0;
-    for(let year=1;year<=100;year++){
+    for(let year=1;year<=years;year++){
       if(performance.now()-start>budget)throw Error('2s budget exceeded');
       if(s.N===0){rows.push({year,N:0,S:0,V:s.V.map(round),P:[0,0,0],extra:[0,0,0],unassigned:0,births:0,deaths:0});continue;}
       const y=evaluatePhases1234(s,{boundedHappiness:true,symmetricDemand:true});
@@ -70,5 +71,19 @@ for(const [mode,sat,geo] of modes){
   results.push({mode,villages});
 }
 assert.ok(Object.values(max).every(x=>x<1e-10));
-console.log(JSON.stringify({years:100,results,max:Object.fromEntries(Object.entries(max).map(([k,v])=>[k,round(v)]))}));
+const residuals=Object.fromEntries(Object.entries(max).map(([k,v])=>[k,round(v)]));
+if(!long)console.log(JSON.stringify({years,results,max:residuals}));
+else {
+  const samples=[0,10,25,50,75,100,200,300,400,500,600,700,800,900,1000];
+  const range=(rows,k)=>[Math.min(...rows.map(r=>r[k])),Math.max(...rows.map(r=>r[k]))];
+  const summary=results.map(m=>({mode:m.mode,villages:m.villages.map(v=>{
+    const tail=v.rows.slice(-100);
+    return {name:v.name,R:v.R,cap:v.cap,referenceLabor:v.referenceLabor,
+      births:v.births,deaths:v.deaths,infeasibleYears:v.infeasibleYears,
+      minimumN:Math.min(...v.rows.map(r=>r.N)),yearsBelowOne:v.rows.filter(r=>r.N<1).length,
+      tail:{N:range(tail,'N'),S:range(tail,'S'),births:round(sum(tail.map(r=>r.births))),deaths:round(sum(tail.map(r=>r.deaths)))},
+      samples:samples.map(y=>v.rows[y])};
+  })}));
+  console.log(JSON.stringify({years,results:summary,max:residuals}));
+}
 

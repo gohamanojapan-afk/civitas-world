@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '24'
       - run: timeout 2s node evaluation/independent-settlement-urban-u02/run.mjs > /tmp/urban-result.json
+      - run: timeout 2s node evaluation/independent-settlement-urban-u02/run.mjs --long > /tmp/urban-long-result.json
       - run: |
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
@@ -26,6 +27,7 @@ jobs:
             assert.equal(a,b);
           }
           compare(parse('evaluation/independent-settlement-urban-u02/result.json'),parse('/tmp/urban-result.json'));
+          compare(parse('evaluation/independent-settlement-urban-u02/long-result.json'),parse('/tmp/urban-long-result.json'));
           JS
       - run: |
           for f in scripts/test-independent-settlement-v2{,-allocation,-year,-migration}.mjs; do
