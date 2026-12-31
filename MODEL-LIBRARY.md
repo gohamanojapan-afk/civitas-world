@@ -1,5 +1,8 @@
 # CIVITAS 数理モデル・研究資産ライブラリ（MODEL-LIBRARY v1）
 
+## P2-SET-URBAN-U02 — 飽和生産×相乗平均独立比較（採用保留）
+- [記録](roadmap-history/2026-12-31-p2-set-urban-u02-comparison.md)・[再現](evaluation/independent-settlement-urban-u02/run.mjs)・[結果](evaluation/independent-settlement-urban-u02/result.json)。SET-R04飽和式、S5e年次消費・人口式、S5b上側tanh、S2解析解再利用。初年一致、5×4×100年、人口/財/労働収支・再現・旧回帰合格。相乗平均で飽和5集落生存（長期未確認、食料不足あり）。達成不能な個別労働要求の有限打切りは比較専用、正式コード未変更。
+
 ## P2-SET-MARKET-04 — 卸売・小売分離（採用保留）
 - [記録](roadmap-history/2026-12-31-p2-set-market-04.md)・[比較](docs/market-split-comparison.html)・[モデル](docs/market-single-tile.html)・[試験](scripts/test-independent-market-split.mjs)・[結果](evaluation/independent-market-04/result.json)。MARKET-03雇用、02b板寄せ・価格を再利用、明示経路オプション。独立価格・商人在庫・実現粗利を検証。均衡未達、旧対照保持。
 

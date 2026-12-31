@@ -4,6 +4,21 @@
   "notice": "Inventory is discovery only; curated runs are historical, not validation of current HEAD. Check source, tests and compatibility before reuse.",
   "groups": [
     {
+      "id": "SET-URBAN-U02",
+      "title": "集落 飽和生産・相乗平均独立比較",
+      "tags": "集落 人口 労働 三財 生産 飽和 幸福度 settlement saturation happiness",
+      "models": [
+        "engine/src/models/independent-settlement-v2.mjs"
+      ],
+      "experiments": [
+        "evaluation/independent-settlement-urban-u02/run.mjs",
+        "evaluation/independent-settlement-urban-u02/result.json"
+      ],
+      "runs": [],
+      "scope": "100年独立比較、5集落4条件、年次在庫と人口式を統一。",
+      "limits": "有限労働打切りはfixture限定、正式採用/長期平衡未確定。"
+    },
+    {
       "id": "HYD-LOCAL",
       "title": "局所水循環・土壌水・根・毛管",
       "tags": "水 土壌水 降水 雨 蒸発 蒸散 浸透 地下水 毛管 根 drought water rain evaporation transpiration infiltration capillary root soil",

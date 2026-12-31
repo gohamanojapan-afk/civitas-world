@@ -1,0 +1,33 @@
+name: Independent settlement URBAN U02
+on:
+  push:
+    paths:
+      - 'evaluation/independent-settlement-urban-u02/**'
+      - 'engine/src/models/independent-settlement-v2.mjs'
+      - '.github/workflows/independent-settlement-urban-u02.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: timeout 2s node evaluation/independent-settlement-urban-u02/run.mjs > /tmp/urban-result.json
+      - run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const parse=p=>JSON.parse(readFileSync(p,'utf8'));
+          function compare(a,b){
+            if(typeof a==='number'){assert.ok(typeof b==='number'&&Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b)));return;}
+            if(a&&typeof a==='object'){assert.deepEqual(Object.keys(a),Object.keys(b));for(const k of Object.keys(a))compare(a[k],b[k]);return;}
+            assert.equal(a,b);
+          }
+          compare(parse('evaluation/independent-settlement-urban-u02/result.json'),parse('/tmp/urban-result.json'));
+          JS
+      - run: |
+          for f in scripts/test-independent-settlement-v2{,-allocation,-year,-migration}.mjs; do
+            timeout 2s node "$f" > /dev/null || exit 1
+          done
